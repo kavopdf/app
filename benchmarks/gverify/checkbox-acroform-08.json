@@ -1,161 +1,24 @@
 {
  "name": "checkbox-acroform-08",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-27T12:11:39",
- "docxml": "b73ace93228828d9a0aa03536a155c834ccfc993e96eaf031f9c03528dd3bdde",
- "passed": 39,
+ "rc": 0,
+ "at": "2026-12-27T19:54:31",
+ "docxml": "07e91a68df7f86153cfdfda6f85aae2ff046ddcff32709d83c68b569a6645268",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "17_matched_runs",
-  "18_displacement",
-  "51_field_values"
- ],
+ "failed": [],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 98.7,
-  "worst_dy": 175.0,
+  "med_dy": -0.8,
+  "worst_dy": 2.4,
   "med_dx": -0.4,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 20,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 20,
-    "n_out": 20,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 174.98,
-    "worst_over_tolerance": 66.66
-   }
-  ],
-  "n_out": 20,
-  "out_runs": [
-   {
-    "abs_pt": 174.98,
-    "dy": 174.98,
-    "size": 7.5,
-    "text": "Verified by"
-   },
-   {
-    "abs_pt": 174.98,
-    "dy": 174.98,
-    "size": 7.5,
-    "text": "Remarks"
-   },
-   {
-    "abs_pt": 166.85,
-    "dy": 166.85,
-    "size": 7.5,
-    "text": "Received by"
-   },
-   {
-    "abs_pt": 166.85,
-    "dy": 166.85,
-    "size": 7.5,
-    "text": "Date of receipt"
-   },
-   {
-    "abs_pt": 158.57,
-    "dy": 158.57,
-    "size": 8.5,
-    "text": "For office use only - membership cell"
-   },
-   {
-    "abs_pt": 148.97,
-    "dy": 148.97,
-    "size": 10.5,
-    "text": "Date: 04 December 2024"
-   },
-   {
-    "abs_pt": 137.76,
-    "dy": 137.76,
-    "size": 9.5,
-    "text": "I confirm that the particulars furnished"
-   },
-   {
-    "abs_pt": 127.27,
-    "dy": 127.27,
-    "size": 10.5,
-    "text": "PART 3 - DECLARATION"
-   },
-   {
-    "abs_pt": 115.85,
-    "dy": 115.85,
-    "size": 10.5,
-    "text": "No"
-   },
-   {
-    "abs_pt": 104.42,
-    "dy": 104.42,
-    "size": 10.5,
-    "text": "Do not include"
-   },
-   {
-    "abs_pt": 93.0,
-    "dy": 93.0,
-    "size": 10.5,
-    "text": "UPI"
-   },
-   {
-    "abs_pt": 81.57,
-    "dy": 81.57,
-    "size": 10.5,
-    "text": "Five years"
-   },
-   {
-    "abs_pt": 70.15,
-    "dy": 70.15,
-    "size": 10.5,
-    "text": "PART 2 - RENEWAL OPTIONS"
-   },
-   {
-    "abs_pt": 61.43,
-    "dy": 61.43,
-    "size": 10.0,
-    "text": "LM-2017-33842"
-   },
-   {
-    "abs_pt": 58.83,
-    "dy": 58.83,
-    "size": 10.0,
-    "text": "Membership number:"
-   },
-   {
-    "abs_pt": 50.58,
-    "dy": 50.58,
-    "size": 10.0,
-    "text": "Sundar V. Raghavan"
-   },
-   {
-    "abs_pt": 47.98,
-    "dy": 47.98,
-    "size": 10.0,
-    "text": "Full name:"
-   },
-   {
-    "abs_pt": 37.03,
-    "dy": 37.03,
-    "size": 10.5,
-    "text": "PART 1 - MEMBER DETAILS"
-   },
-   {
-    "abs_pt": 25.71,
-    "dy": 25.71,
-    "size": 10.0,
-    "text": "Fillable PDF   |   Membership year 2025 "
-   },
-   {
-    "abs_pt": 13.48,
-    "dy": 13.48,
-    "size": 15.0,
-    "text": "MEMBERSHIP RENEWAL FORM"
-   }
-  ]
+  "bad_pages": [],
+  "runs_matched": 32,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "04d72245eaacb503",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

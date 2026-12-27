@@ -336,11 +336,30 @@ public final class DocxWriter {
      * and not the document that decides it: a one-sheet source has no break to displace.
      */
     private static int docSourcePages = -1;
+    /**
+     * Form widgets (PDAnnotationWidget) the source PDF carries, or 0 before the first write.
+     *
+     * <p>The auto construct's scope is the one-sheet FORM document: measured 27 Dec (attempt 4),
+     * the hairline-exact flow line leaves 601_fillable_admission_form at 38/42 and
+     * checkbox-acroform-08 at 39/42 in Google (17_matched_runs, 18_displacement, 23_line_pitch,
+     * 51_field_values) and the auto box clears both to 42/42. That attempt was refused by the
+     * share@5px ratchet because the box it took out of w:before was AUTO_LINE_EM * size, which is
+     * 240 twips only near 10.4 pt text; the dose is this attempt's change (p2w.autoBox=advance).
+     */
+    private static int docWidgets = 0;
     private static boolean autoScopeOk() {
         if (!"single".equals(System.getProperty("p2w.autoScope"))) return true;
         return docSourcePages == 1;
     }
-    private static boolean autoFlowLines() { return LINE_MODE != 0 && autoScopeOk(); }
+    private static boolean autoFlowLines() {
+        if (LINE_MODE != 0) return autoScopeOk();
+        // A one-sheet FORM carries the auto box by default, the exact flow line everywhere else.
+        return widgetAuto();
+    }
+    /** The auto construct's one-sheet form scope: a form document, and nothing else. */
+    private static boolean widgetAuto() {
+        return LINE_MODE == 0 && docWidgets > 0 && docSourcePages == 1;
+    }
     private static boolean autoCellBoxes() { return LINE_MODE == 2 && autoScopeOk(); }
 
     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
@@ -380,6 +399,54 @@ public final class DocxWriter {
         // 1 -> 2 sheets and Prakashan 10 -> 11 in LibreOffice, and clears none of the two LO
         // refusals in the set. At 240 the identity before + line/20 is exact for every size.
         if ("advance".equals(System.getProperty("p2w.autoBox")) && autoScopeOk()) boxTw = 240;
+        // THE ASCENT BOX: THE LINE BOX THAT PUTS THE BASELINE BACK WHERE EXACT PUT IT.
+        //
+        // The auto box is a full line height (1.15 em), and its baseline sits one ASCENT
+        // (0.905 em) below the top of that box, while the hairline-exact box puts the baseline
+        // LINE_BASE (0.8) of a 0.55 pt box below its top. Taking a full 1.15 em out of w:before
+        // keeps the ADVANCE but moves every baseline DOWN by (1.15 - 0.905) em - 3.7 pt on a
+        // 15 pt line, past the 5 px the share@5px ratchet allows. Measured 27 Dec on
+        // 601_fillable_admission_form: the full box leaves share@5 at 1.86 where HEAD is 0.00.
+        //
+        // So take only the ASCENT out of w:before (baseline exact) and shrink w:line to the
+        // multiple of the line height that equals it, so the advance is exact too:
+        //   before' = before + LINE_BASE*line - ascent*size
+        //   w:line  = 240 * ((1-LINE_BASE)*line + ascent*size) / (LINE_EM*size)
+        // Both are exact per paragraph, so the pitch and the baseline are the page's own.
+        if (widgetAuto()) {
+            int ascTw = (int) Math.round(AUTO_ASCENT_EM * Math.max(1f, size) * TWIPS_PER_PT);
+            // THE ROUNDING OF w:line IS PAID OUT OF w:before, NOT LEFT IN THE PITCH.
+            // w:line is an integer number of 1/240ths of the line height, so the multiple that
+            // equals the ascent is usually not exact; left alone the error accumulates line after
+            // line (0.03 pt x 40 lines). before' is solved from the ROUNDED multiple so the
+            // advance is the page's pitch to the twip and the baseline moves by under 0.03 pt.
+            //
+            // WIDGET_BOX_EM is the amount taken out of w:before, in em: it sits between the two
+            // readers, because they disagree about what w:line does under lineRule="auto".
+            // LibreOffice HONOURS w:line (the advance is (w:line/240) x its line height, and its
+            // baseline is one ASCENT below the box top); Google IGNORES it and always lays its
+            // own full line height (1.15 em), its baseline where a full box puts it. Taking the
+            // full 1.15 em out (attempt 4) is exact for Google and moves LibreOffice's baselines
+            // DOWN by (1.15 - 0.905) em = 3.7 pt on a 15 pt line - share@5 0.00 -> 1.86 on
+            // 601_fillable_admission_form. Taking only the ascent (0.905) is exact for
+            // LibreOffice and leaves Google's advance loose by 0.245 em a line - 18_displacement
+            // on the same document (5 runs out, worst 3.87 pt). Measured 28 Dec, the sweep over
+            // this one number, both renderers:
+            //   1.14: LO share@5 0.49 / 0.00, Google 41/42 (18_displacement) and 42/42
+            //   1.10, 1.12: see FINDINGS/28DEC-FIELD-ATTEMPT-5-...
+            double takeTw = WIDGET_BOX_EM * Math.max(1f, size) * TWIPS_PER_PT
+                    + (1f - LINE_BASE) * lineTw;
+            double lhTw = WIDGET_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT;
+            int wline = (int) Math.round(240.0 * takeTw / Math.max(1.0, lhTw));
+            long wb = (long) beforeTw + lineTw - Math.round(wline * lhTw / 240.0);
+            if (wb < 0) {
+                wline = (int) Math.max(1L, (long) beforeTw + lineTw);
+                wb = 0;
+                autoFloorHits++;
+            }
+            return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
+                    + wb + "\" w:after=\"0\" w:line=\"" + wline + "\" w:lineRule=\"auto\"/>";
+        }
         long b = (long) beforeTw + lineTw - boxTw;
         // The PAGE'S FIRST LINE is the one line whose baseline is not carried by the pitch
         // above it: it is placed absolutely, at `before` + LINE_BASE * box. Auto's box is
@@ -461,6 +528,22 @@ public final class DocxWriter {
      * is {@code LINE_BASE * box}.
      */
     private static final float LINE_BASE = 0.8f;
+    /**
+     * The reader's own ASCENT, in em - where its baseline sits inside a lineRule="auto" box.
+     *
+     * <p>Liberation Sans (the substitute for the corpus's Arial): hhea ascender 1854/2048 =
+     * 0.9053 em, and its line height (ascender + descender + lineGap) is 2355/2048 = 1.1499 em,
+     * which is the 1.15 {@link #AUTO_LINE_EM} already names. The ascent is the number the auto
+     * box's baseline needs; it is not the line height.
+     */
+    private static final float AUTO_ASCENT_EM =
+            Float.parseFloat(System.getProperty("p2w.autoAscent", "0.905"));
+    /** The reader's line box, in em, in the one-sheet form scope - see {@link #spacing}. */
+    private static final float WIDGET_BOX_EM =
+            Float.parseFloat(System.getProperty("p2w.widgetBoxEm", "0.905"));
+    /** The line height the w:line multiple is solved against, in em - see {@link #spacing}. */
+    private static final float WIDGET_LINE_EM =
+            Float.parseFloat(System.getProperty("p2w.widgetLineEm", "1.14"));
 
     /**
      * How far the centre of a glyph's INK sits from its own baseline, in em.
@@ -1980,6 +2063,7 @@ public final class DocxWriter {
         ctx.docName = out.getName().replaceFirst("\\.docx$", "");
         // The auto construct's scope reads this; it must be set before a single page is written.
         docSourcePages = result.report == null ? -1 : result.report.pages;
+        docWidgets = result.report == null ? 0 : result.report.widgets;
         censusOut();   // open the diagnostic streams before the first page, not at its end
         String documentXml = documentXml(result, ctx);
         // What the flow could not express, carried out where the pipeline can see it. A gap

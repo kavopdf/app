@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-acroform-08.pdf",
-  "render": "/scratch/tmp/lo-one-ekt9dc06/checkbox-acroform-08.pdf",
+  "render": "/scratch/tmp/lo-one-2xxh08ga/checkbox-acroform-08.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "14_filled_shapes"
   ],
-  "engine": "a4814b5246bc0114",
+  "engine": "04d72245eaacb503",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,7 +54,7 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.0,
+        "med_dy": -1.6,
         "worst_dy": 2.6,
         "med_dx": 0.1,
         "bad_pages": [],
@@ -66,7 +66,7 @@
     },
     "23_line_pitch": {
       "source": 37.0,
-      "render": 37.0,
+      "render": 36.9,
       "ok": true
     },
     "25_invisible_text": {
@@ -121,7 +121,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 4,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -257,5 +257,5 @@
   "document": "checkbox-acroform-08",
   "name": "checkbox-acroform-08",
   "source_file": "/scratch/work/p2w/corpus/checkbox-acroform-08.pdf",
-  "render_file": "/scratch/tmp/lo-one-ekt9dc06/checkbox-acroform-08.pdf"
+  "render_file": "/scratch/tmp/lo-one-2xxh08ga/checkbox-acroform-08.pdf"
 }

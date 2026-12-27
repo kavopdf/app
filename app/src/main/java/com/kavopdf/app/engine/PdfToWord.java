@@ -839,6 +839,14 @@ public final class PdfToWord {
         public int ocrPages;
         public int skippedPages;
         /**
+         * Form widgets (PDAnnotationWidget) the source carries, counted in
+         * readAnnotationAppearances. A one-sheet source that carries a widget is a FORM: the
+         * auto line box is scoped to it (DocxWriter.autoFlowLines) because the hairline-exact
+         * flow line is what the 18_displacement / 23_line_pitch / 51_field_values failures on
+         * 601_fillable_admission_form and checkbox-acroform-08 are made of - measured 27 Dec.
+         */
+        public int widgets;
+        /**
          * Images the page drew that did NOT reach the .docx, and how many of those a retry at a
          * lower resolution brought back.
          *
@@ -2479,6 +2487,9 @@ public final class PdfToWord {
         if (anns == null || anns.isEmpty()) return;
         for (PDAnnotation ann : anns) {
             if (ann == null) continue;
+            // A FORM WIDGET IS THE DOCUMENT-LEVEL FACT THE AUTO LINE BOX'S SCOPE READS.
+            // Counted before the skip below: a hidden widget is still a form field.
+            if (ann instanceof PDAnnotationWidget && report != null) report.widgets++;
             try {
                 // A TEXT field's appearance is the field's /V, and that value is already read
                 // from /V and written by the caller; drawing the appearance as well would put

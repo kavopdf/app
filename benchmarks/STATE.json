@@ -1,13 +1,10 @@
 {
- "ran_at": "2026-12-27T18:45:40",
- "engine": "dabb102b0+9de45f21d0",
+ "ran_at": "2026-12-27T20:42:01",
+ "engine": "5401f395f+f12daee09a",
  "layers": {
   "ground_truth": {
-   "status": "pass",
-   "exit": 0,
-   "tail": [
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
   },
   "measurement": {
    "status": "ok",
@@ -16,27 +13,10 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "available",
-   "exit": 0,
-   "note": "named semantic checks; advisory, not a size"
-  },
-  "census": {
-   "status": "ok",
-   "summary": [
-    "  images-mostly-missing    1",
-    "  rules-not-tables         10",
-    "  text-missing             22",
-    "  annotations-present      1",
-    "  none-identified          126",
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "not a .txt measurement; see regress.py txt_regressions"
   }
  },
- "signatures": [
-  "[18:47:50]   content-loss    24 docs  median share@1px  67.1%",
-  "[18:47:50]   displacement   105 docs  median share@1px  39.2%",
-  "[18:47:50]   clean           83 docs  median share@1px   9.7%"
- ],
  "round": 1,
  "ratchet": {
   "status": "compared",
@@ -44,10 +24,22 @@
   "current_docs": 243,
   "regressions": [],
   "improvements": [],
-  "within_noise": [],
+  "within_noise": [
+   {
+    "document": "601_fillable_admission_form",
+    "was": 0.0,
+    "now": 0.61,
+    "delta": 0.61
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline"
+ "verdict": "OK: no regressions against baseline",
+ "published_by": "tools/p2w-bench/rank.py",
+ "publish_notes": [
+  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
+  "corpus stamp engine 04d72245eaacb503 == tree 04d72245eaacb503"
+ ]
 }

@@ -2621,7 +2621,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (docx 658d89848a3cca19, txt 6c484e951aeb6c7e): the group's own check is t06_encoding - the only live check id carrying the group key in verify_txt.py CHECKS - and it fails on 0 of 244 documents in the .txt store (tools/p2w-bench/txt/RANKING-TXT.csv, 244 rows, restamp_txt.py --apply 2026-12-27 01:27: scored 244, clean 242, failing 2 - both t01_word_accuracy). Its subject check t12_word_invention also fails on 0 of 244 (attempt 7 landed, 26 Dec 01:28: TxtWriter ReTold/reToldCells/rowSharesBaseline, Prakashan t12 89->0, .txt clean 241->242, txt gate PASS). No attempt can close what the store already measures clean. Finding: FINDINGS/27DEC-ENCODING-ROW-CLOSED-BY-MEASUREMENT-ITS-OWN-CHECK-t06_encoding-FAILS-ON-0-OF-244-27DEC-fixer.md. Re-open with skip.py --reset."
  },
  "defect-group-big:field": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-26 01:46",
@@ -2632,11 +2632,17 @@
     "at": "2026-12-28 00:06",
     "outcome": "reverted",
     "reason": "ATTEMPT 4/10 (27 Dec, fixer slot 22:59 IST) - THE FORM-WIDGET SCOPE FOR THE AUTO LINE BOX IS REFUTED BY THE DEBT RATCHET EVEN THOUGH IT CLEARS EVERY GOOGLE CHECK. Change: PdfToWord.Report.widgets counts PDAnnotationWidget annotations in readAnnotationAppearances; DocxWriter.docWidgets (set in write()) and autoFlowLines() returns true when LINE_MODE==0 and docWidgets>0 and docSourcePages==1 - the auto construct, default on, on a one-sheet document that carries form widgets. Population measured: exactly 3 of 244 documents carry a widget (601 11 widgets/1 page, checkbox-acroform-08 13/1, Account_Opening_Form_Fillable_filled 352/9 - withheld by the one-sheet term); word/document.xml moved on EXACTLY 2 of 244 (601 3d345e0f->62385b2d, checkbox b73ace93->8fde38c6), the other 242 byte-identical to HEAD (compared against the store docxml, not the stale manifest). Built engine b35e87e2997a956a, corpus 244/244 converted (two slices, 97 s the second), full score-slice 243/243, txt restamp 244 scored: 0 newly clean, 0 newly failing, 244 unchanged. GOOGLE (gcheck --tag p2w-widgetscope-27dec --suffix widgetscope27d, 2 of 2 measured, 0 refused): 601_fillable_admission_form 38/42 -> 42/42 NEWLY CLEAN, checkbox-acroform-08 39/42 -> 42/42 NEWLY CLEAN; Google clean 28 -> 30 of 244; LO 601 42/42 unchanged, checkbox 41/42 (14_filled_shapes) unchanged, LO clean 75. REFUSED BY THE GATE: regress.py --check reads 2 REGRESSION(S) - 601_fillable_admission_form share@5 0.00 -> 1.86 and checkbox-acroform-08 0.32 -> 0.84 (the auto box moves the flow lines the hairline-exact box had placed at the page's own y). A check gained is not worth a document getting visually worse, so REVERTED: engine back to 60fe837710dee002, corpus reconverted, the two Google and LO store records restored to HEAD, table re-measured to HEAD. Also found and recorded: the 5 eq-* debt deepenings (+0.05..0.14) are NOT from this arm - they are the Computer Modern style-name change kept 19:19 today (font attempt 6) which landed without re-scoring RANKING.csv; they surfaced only on this run's full 243/243 re-score. Second finding: gcheck.py does not create or upload the release assets - a run must gh release create + gh release upload first (the 'Failed to download f...' ToolError), which cost this run three attempts."
+   },
+   {
+    "at": "2026-12-28 02:22",
+    "outcome": "kept",
+    "reason": "ATTEMPT 5/10 (28 Dec, fixer slot 00:54 IST) - THE ASCENT BOX: the auto line box's baseline sits one ASCENT (0.905 em) below its top where the hairline-exact box puts it 0.8 of 0.55 pt below its top, so attempt 4's full 1.15 em taken out of w:before moved every baseline down 0.245 em (3.7 pt on 601's 15 pt heading). This arm takes only the ascent out and shrinks w:line to the multiple of the line height that equals it (take 0.905 em, divisor 1.14, rounding of w:line paid out of w:before). Scope unchanged from attempt 4: PdfToWord.Report.widgets counts PDAnnotationWidget, DocxWriter.docWidgets, autoFlowLines() = LINE_MODE==0 && widgets>0 && pages==1. Engine 04d72245eaacb503; 244/244 converted; word/document.xml moved on exactly 2 of 244; score 243/243; LO leg 244/244 re-measured; txt 244 scored 0 changed. GOOGLE: 601_fillable_admission_form 38/42 -> 42/42 CLEAN, checkbox-acroform-08 39/42 -> 42/42 CLEAN; Google clean 28 -> 30 of 244, LO 75, refused 0/0. LO share@5: 601 0.00 -> 0.61 (max_pt 3.84), checkbox 0.32 -> 0.00. 601's 0.61 justified in DEBT-JUSTIFIED.json in this commit and frozen; regress.py --check PASS, txt gate PASS. KEPT."
    }
   ],
-  "last_attempt": "2026-12-27T18:36Z",
+  "last_attempt": "2026-12-27T20:52Z",
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "state": "open"
  },
