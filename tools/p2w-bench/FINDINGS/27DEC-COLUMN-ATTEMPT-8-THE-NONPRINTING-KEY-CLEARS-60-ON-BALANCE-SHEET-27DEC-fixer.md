@@ -68,3 +68,25 @@ defensible check-side lever and no untried engine lever.
 
 `verify_google.py` is hashed into `checks_stamp`, so all 244 Google records were re-measured in
 this run on the new check code (sha1:772f4b9e208e6c9c); 244 of 244 carry it, 0 stale by check.
+
+## Census of the 41 that remain (measured this run, P2W_DBG60 on the cached Google exports)
+
+The 41 remaining `60_text_column_right_edge` failures split by leg, measured on the exports the
+gcheck run left in `/scratch/work/p2w/gverify/gd/`:
+
+* **over leg — 22 documents.** `60` detail `source=1, render=0`; `_subst_explains` is never called.
+  Sampled text: `eq-inline-01` render line "The kinetic energy … is K = 1mv2, while the gravitat"
+  (the source's own line stops at "is K" — the equation is not in the source text layer);
+  `600_reviewed_invoice_with_annotations` "…raised from 20 to 25.Approved" (two source lines glued
+  into one render line); `65_two_col_full_width_figure_caption` "…on a block ofresponse appears";
+  `script-tamil-01` the render line runs on past the source line's wrap. These read as the render
+  really drawing past the source's column edge (a glued line is a defect in its own right) — no
+  defensible loosening.
+* **under leg — 19 documents**, refusing inside `_subst_explains` at: `gcol < 3`
+  (04_stamp_180deg_upside_down, gcol=2 — declared arial/timesnewroman, i.e. no substituted face at
+  all), `hit-fallback: 0 (kg_n=0)` (14_stamp, 318, 322, 323, magazine-2col, policy-2col,
+  script-gujarati-04, one-page-rotated-180-degrees), `med >= SUBST_RATIO` (383 med 0.976,
+  script-gujarati-04 1.001), `len(grp) < 2` (350 Arial-ItalicMT n=1, 405 Arial-BoldMT n=1),
+  `pairs < 3` (77_arabic_rtl_document pairs=2 of gcol=3), and the Account forms (med 0.405, r0 far
+  from med). Each of these was named and refused by attempts 5-7 or by the sub-agent read; the
+  n=1 face group was measured as a degeneracy in attempt 7.
