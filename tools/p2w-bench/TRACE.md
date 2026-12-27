@@ -6,15 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 00:56 | ? | build-engine | engine unchanged, compile skipped |
-| 27 Dec 00:56 | fixer | build-engine | started |
-| 27 Dec 00:56 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 00:56 | fixer | build-engine | started |
-| 27 Dec 00:56 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 00:56 | fixer | claim | fixer claimed the slot |
-| 27 Dec 00:59 | fixer | build-engine | started |
-| 27 Dec 00:59 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 01:00 | fixer | build-engine | started |
 | 27 Dec 01:00 | fixer | build-engine | engine built in 7s |
 | 27 Dec 01:00 | fixer | build-engine | started |
 | 27 Dec 01:00 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +397,12 @@
 | 27 Dec 07:50 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 07:56 | fixer | build-engine | started |
 | 27 Dec 07:56 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 07:56 | fixer | build-engine | started |
+| 27 Dec 07:56 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 07:56 | fixer | build-engine | started |
+| 27 Dec 07:56 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 07:56 | fixer | build-engine | started |
+| 27 Dec 07:56 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 07:56 | fixer | build-engine | started |
+| 27 Dec 07:56 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 07:56 | fixer | attempt | defect-group-big:table -> kept (1/244 moved) |

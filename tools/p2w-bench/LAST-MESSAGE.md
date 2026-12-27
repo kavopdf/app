@@ -1,54 +1,8 @@
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 06:17 → running IST · 17 min**
+**27 Dec 2026 · slot 07:02 → running IST · 1h 02m**
 
-## Stage, and what this run did
-
-**STAGE B.** Google refused **0** of 244 and LibreOffice refused **0** of 244 on the page count
-(`gverify.py --report`), so no [page-count] row is the work; the gate is the frozen snapshot.
-`snapshot.py` read **68 frozen, 6 still open** at claim and reads **5 still open** after this run
-(`column`, `field`, `font`, `table`, `stamp`).
-
-**Row closed (by measurement): `defect-group:image`, 2/6 attempts.**
-Its own Google checks are the four check ids that carry the key `image` - `08_image_count`,
-`39_image_position`, `48_image_area`, `54_image_dpi` - each emitted unconditionally in
-`verify_google.py` (no abstain branch), each failing on **0 of 244** in the Google store and **0 of
-244** in the LibreOffice store, all 244 records on the engine in the tree (`a2bf1e37da63c69e`), and
-0 page-count refusals on both gates. Same test as `defect-group-big:annotation` and
-`defect-group-big:encoding`. Closed with `skip.py --skip`; the row stays in `ATTEMPTS.json`.
-
-**Attempt: `defect-group-big:table` 7/10 - REVERTED.** The 27DEC page-reader correction to
-`tablechecks.py` was applied and the 244 (source PDF, tree .docx) pairs re-scored locally
-(`tablechecks` reads no render). Control before: the stored 62-66 failed lists reproduced on all 244,
-**0 mismatches** (62:5 63:6 64:1 65:3 66:8). After: exactly **2 verdicts on 1 of 244** change -
-`75_merged_header_cell_three_columns` `65_table_span_down` (1,1,False)->(1,0,True) and
-`66_table_cell_width` (1,0,True)->(1,1,False); 243 documents unchanged; the document stays 43/47
-with its failed set swapped 64,65 -> 64,66. Reverted: it clears a proven false positive only by
-making a check that passed newly fail on the same document.
-
-**Stage D fix: the lost-check-name clause of `regress.py` was blind to a document whose bytes did
-not move.** It looped over `HEAD_STALE` only, so the 65 -> 66 swap above - same count, no .docx byte
-moved - would have passed the gate. The loop is now every document present on both sides (the
-`checks_stamp` guard inside it unchanged). Measured: with the swap written into the working tree
-`regress.py --check` prints **REFUSED**; with the tree clean it prints **PASS**.
-
-**Recorded, not fixed: `checks_stamp` covers `verify_google.py` only** (`gverify._checks_now()`),
-not `tablechecks.py`/`tablegrid.py`, which `verify_google.py:5202` imports for checks 62-66 - a
-change there leaves all 244 records reading current against a check code that produced different
-verdicts. Fixing it moves the stamp for all 244 and needs a full Google re-measure.
-
-**Subagents: 2 deployed.** (1) `defect-group:image measurement closure` - confirmed the four
-key-carrying checks are emitted unconditionally and fail 0 of 244 in both stores, all records on
-the tree engine: CLOSABLE BY MEASUREMENT. (2) `tablechecks page-reader patch landability` -
-measured that the patch applies (after a hunk-header fix) and changes exactly 2 verdicts on 1 of
-244, that `regress`'s name clause could not see it, and that no variant clears 65 without failing
-66 there: NOT LANDABLE.
-
-**Patches in hand: 0. Landed: 0.** **Rows closed: 1** (`defect-group:image`, by measurement).
-**Attempts: 1** (`defect-group-big:table` 7/10, reverted). **What remains:** the 5 frozen rows above,
-~29 attempts of attempt-limit work (column 5 left, field 7, font 7, table 3, stamp 5).
-
-
+> **8 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -57,26 +11,26 @@ measured that the patch applies (after a hunk-header fix) and changes exactly 2 
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | a2bf1e37da63c69e |
-| Age of that measurement | 44 min |
+| Age of that measurement | 9 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **47** documents - one class fix finishes each outright |
-| 2 checks from clean | 47 documents |
-| 3 or more | 122 documents |
+| **1 check from clean** | **48** documents - one class fix finishes each outright |
+| 2 checks from clean | 49 documents |
+| 3 or more | 119 documents |
 
 ## Progress
 
-| Check-instances passing | **9825** of 10639 (92.3%) on 244 documents |
-| Check-instances still failing | **814** |
-| Kept attempts vs documents clean | **44** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a51383bba); the other 0 carry a verdict from an older check code |
+| Check-instances passing | **9833** of 10639 (92.4%) on 244 documents |
+| Check-instances still failing | **806** |
+| Kept attempts vs documents clean | **45** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:96fd2c1e9); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | gate watermark: 5 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gate watermark: 4 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **8** — 2 attempt(s), 2 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.03%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -85,15 +39,20 @@ measured that the patch applies (after a hunk-header fix) and changes exactly 2 
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `defect-group-big:table` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 06:31 | **reverted** | None/None | ATTEMPT 7/10 (27 Dec, fixer slot 06:17 IST) - THE PAGE READER'S BOUNDING BOX READ AS A CELL. Applied the 27DEC tablechecks page-reader correction (FINDINGS/27DEC-defeA-04-...): _walls/_cut/_page_bands/_page_rects + measure() takes page_spans per page. Control before patch reproduces the stored 62-66 |
+| 07:26 | **kept** | 7/244 | ATTEMPT 6/10 (27 Dec) - THE UNIQUE-KEY PAIR FALLBACK: verify_google.py _subst_explains, when the +-10 pt window finds no candidate for a render line, pair it with the source line of the same text key only when that key occurs exactly once on the source page AND exactly once in the render column (the |
+| 07:56 | **kept** | 1/244 | ATTEMPT 8/10 (27 Dec) - THE PAGE'S GLYPH-BAND READER SCOPED TO 65: tablechecks.py gains _page_bands (the engine's own cellMerge discriminator, PdfToWord.java:8758-8760) and _page_rects_down, and measure() compares ok_down with the band-split page rects while 64 (ok_across) and 66 (ok_width) keep tod |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **No document became clean in this run, and the reason is the stage, not a failed patch.**
 >
@@ -112,9 +71,8 @@ measured that the patch applies (after a hunk-header fix) and changes exactly 2 
 > The row that DID close closed by measurement, not by an attempt: `defect-group:image`'s four
 > key-carrying Google checks (`08_image_count`, `39_image_position`, `48_image_area`, `54_image_dpi`)
 > are emitted unconditionally and fail on 0 of 244 in both stores, so no attempt can change anything.
-
-### The run before this one said
-
+>
+>
 >
 >
 > **STAGE B. Google refused 0 of 244 and LibreOffice refused 0 of 244, so the gate is the frozen
@@ -180,8 +138,8 @@ measured that the patch applies (after a hunk-header fix) and changes exactly 2 
 > **Next on this row:** 04 is now 40/42 in LibreOffice and 37/42 in Google; 03 is the one that
 > loses. The next arm must keep the box width at the old AABB so the text wraps as HEAD did, and
 > cannot accept an outline clip (measured this run: LO reads a clipped path as a broken stamp).
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 13% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -196,21 +154,18 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `defect-group:image measurement closure` | Explore | 06:32 | - | not recorded |
-| `tablechecks page-reader patch landability` | Explore | 06:32 | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:17 → running · 17 min |
+| Slot window | 07:02 → running · 1h 02m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
-| Longest silence | **12.5 min** — from 06:18:56, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **12 min of 15 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 31 |
+| Longest silence | **29.8 min** — from 07:26:47, after `column attempt 6 KEPT (60: 52->45); restamping the store onto the new ` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **58 min of 61 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -218,8 +173,9 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **12 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
+| fix - diagnose and change the engine | **48 min** | `#################` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

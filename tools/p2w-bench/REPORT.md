@@ -1,10 +1,11 @@
-# Fixer report - 2026-12-27 06:17
+# Fixer report - 2026-12-27 07:02
 
 ```
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 06:17 → running IST · 17 min**
+**27 Dec 2026 · slot 07:02 → running IST · 1h 02m**
 
+> **8 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -13,26 +14,26 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | a2bf1e37da63c69e |
-| Age of that measurement | 45 min |
+| Age of that measurement | 9 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **47** documents - one class fix finishes each outright |
-| 2 checks from clean | 47 documents |
-| 3 or more | 122 documents |
+| **1 check from clean** | **48** documents - one class fix finishes each outright |
+| 2 checks from clean | 49 documents |
+| 3 or more | 119 documents |
 
 ## Progress
 
-| Check-instances passing | **9825** of 10639 (92.3%) on 244 documents |
-| Check-instances still failing | **814** |
-| Kept attempts vs documents clean | **44** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a51383bba); the other 0 carry a verdict from an older check code |
+| Check-instances passing | **9833** of 10639 (92.4%) on 244 documents |
+| Check-instances still failing | **806** |
+| Kept attempts vs documents clean | **45** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:96fd2c1e9); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | gate watermark: 5 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gate watermark: 4 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **8** — 2 attempt(s), 2 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.03%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -41,15 +42,20 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `defect-group-big:table` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 06:31 | **reverted** | None/None | ATTEMPT 7/10 (27 Dec, fixer slot 06:17 IST) - THE PAGE READER'S BOUNDING BOX READ AS A CELL. Applied the 27DEC tablechecks page-reader correction (FINDINGS/27DEC-defeA-04-...): _walls/_cut/_page_bands/_page_rects + measure() takes page_spans per page. Control before patch reproduces the stored 62-66 |
+| 07:26 | **kept** | 7/244 | ATTEMPT 6/10 (27 Dec) - THE UNIQUE-KEY PAIR FALLBACK: verify_google.py _subst_explains, when the +-10 pt window finds no candidate for a render line, pair it with the source line of the same text key only when that key occurs exactly once on the source page AND exactly once in the render column (the |
+| 07:56 | **kept** | 1/244 | ATTEMPT 8/10 (27 Dec) - THE PAGE'S GLYPH-BAND READER SCOPED TO 65: tablechecks.py gains _page_bands (the engine's own cellMerge discriminator, PdfToWord.java:8758-8760) and _page_rects_down, and measure() compares ok_down with the band-split page rects while 64 (ok_across) and 66 (ok_width) keep tod |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **No document became clean in this run, and the reason is the stage, not a failed patch.**
 >
@@ -68,9 +74,8 @@
 > The row that DID close closed by measurement, not by an attempt: `defect-group:image`'s four
 > key-carrying Google checks (`08_image_count`, `39_image_position`, `48_image_area`, `54_image_dpi`)
 > are emitted unconditionally and fail on 0 of 244 in both stores, so no attempt can change anything.
-
-### The run before this one said
-
+>
+>
 >
 >
 > **STAGE B. Google refused 0 of 244 and LibreOffice refused 0 of 244, so the gate is the frozen
@@ -136,8 +141,8 @@
 > **Next on this row:** 04 is now 40/42 in LibreOffice and 37/42 in Google; 03 is the one that
 > loses. The next arm must keep the box width at the old AABB so the text wraps as HEAD did, and
 > cannot accept an outline clip (measured this run: LO reads a clipped path as a broken stamp).
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 13% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -152,21 +157,18 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `defect-group:image measurement closure` | Explore | 06:32 | - | not recorded |
-| `tablechecks page-reader patch landability` | Explore | 06:32 | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:17 → running · 17 min |
+| Slot window | 07:02 → running · 1h 02m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
-| Longest silence | **12.5 min** — from 06:18:56, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **12 min of 15 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 31 |
+| Longest silence | **29.8 min** — from 07:26:47, after `column attempt 6 KEPT (60: 52->45); restamping the store onto the new ` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **58 min of 61 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -174,8 +176,9 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **12 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
+| fix - diagnose and change the engine | **48 min** | `#################` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

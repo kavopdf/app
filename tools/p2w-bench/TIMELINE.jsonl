@@ -5695,3 +5695,19 @@
 {"t": 1798336607.176167, "ist": "07:26:47", "ev": "beat", "d": "column attempt 6 KEPT (60: 52->45); restamping the store onto the new check code"}
 {"t": 1798338396.5026455, "ist": "07:56:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798338396.528989, "ist": "07:56:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798338413.2132041, "ist": "07:56:53", "ev": "attempt", "d": "defect-group-big:table -> kept"}
+{"t": 1798338413.2387881, "ist": "07:56:53", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798338413.2605016, "ist": "07:56:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798338419.7268877, "ist": "07:56:59", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798338811.1629431, "ist": "08:03:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798338819.802121, "ist": "08:03:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798338829.3596518, "ist": "08:03:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798338838.2989726, "ist": "08:03:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798338899.2038429, "ist": "08:04:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798338915.5489132, "ist": "08:05:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798338937.7277627, "ist": "08:05:37", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798338937.7509704, "ist": "08:05:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798338947.8236928, "ist": "08:05:47", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798338947.854891, "ist": "08:05:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798338954.3330438, "ist": "08:05:54", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798338954.3599792, "ist": "08:05:54", "ev": "beat", "d": "pending.py: reading the pending gate"}

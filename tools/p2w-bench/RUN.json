@@ -1,17 +1,24 @@
 {
- "agents": [],
+ "agents": [
+  "defeA-06",
+  "defeB-06"
+ ],
  "attempts": 2,
- "class": "defect-group-big:column",
+ "class": "defect-group-big:table",
  "counted": [
   [
    "defect-group-big:column",
    7
+  ],
+  [
+   "defect-group-big:table",
+   1
   ]
  ],
- "docs_improved": 7,
+ "docs_improved": 8,
  "ended": null,
  "ended_ts": null,
- "kept": 1,
+ "kept": 2,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "07:02",
