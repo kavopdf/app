@@ -1,16 +1,13 @@
 {
- "agents": [
-  "clas60page-01-01",
-  "clas326slab-01-01"
- ],
- "attempts": 2,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1798361371.4715571,
+ "started": "14:19",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "13:31",
- "started_ts": 1798358506.7556908
+ "needs_human": 0
 }
