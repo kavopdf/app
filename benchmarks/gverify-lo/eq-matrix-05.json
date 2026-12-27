@@ -1,7 +1,7 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-matrix-05.pdf",
-  "render": "/scratch/tmp/lo-one-fkgor265/eq-matrix-05.pdf",
-  "passed": 30,
+  "render": "/scratch/tmp/lo-one-bavjtror/eq-matrix-05.pdf",
+  "passed": 31,
   "total": 42,
   "failed": [
     "05_chars_extra",
@@ -9,7 +9,6 @@
     "18_displacement",
     "23_line_pitch",
     "26_text_overlap",
-    "34c_span_weight_match",
     "38_list_markers",
     "42_justification_edges",
     "43_within_10pt_x",
@@ -17,7 +16,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "dc5072e4a11656a6",
+  "engine": "60fe837710dee002",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +56,7 @@
     },
     "17_matched_runs": {
       "source": 183,
-      "render": 128,
+      "render": 139,
       "ok": false
     },
     "18_displacement": {
@@ -71,19 +70,19 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 128,
+        "runs_matched": 139,
         "pages": [
           {
             "page": 1,
-            "runs": 128,
-            "n_out": 48,
+            "runs": 139,
+            "n_out": 57,
             "budget": 7,
             "every_run_out": false,
             "worst_pt": 189.38,
             "worst_over_tolerance": 49.64
           }
         ],
-        "n_out": 48,
+        "n_out": 57,
         "out_runs": [
           {
             "abs_pt": 189.38,
@@ -188,10 +187,10 @@
             "text": "4"
           },
           {
-            "abs_pt": 62.07,
-            "dy": 62.07,
+            "abs_pt": 55.28,
+            "dy": 55.28,
             "size": 10.9,
-            "text": "a"
+            "text": "A"
           },
           {
             "abs_pt": 51.22,
@@ -230,6 +229,12 @@
             "text": "(4)"
           },
           {
+            "abs_pt": 40.81,
+            "dy": 40.81,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
             "abs_pt": 40.38,
             "dy": -40.38,
             "size": 10.9,
@@ -240,12 +245,6 @@
             "dy": 39.17,
             "size": 8.0,
             "text": "12"
-          },
-          {
-            "abs_pt": 34.02,
-            "dy": 34.02,
-            "size": 10.9,
-            "text": "a"
           },
           {
             "abs_pt": 34.02,
@@ -314,16 +313,16 @@
             "text": "a"
           },
           {
-            "abs_pt": 12.87,
-            "dy": 12.87,
-            "size": 8.0,
-            "text": "11"
+            "abs_pt": 13.97,
+            "dy": 13.97,
+            "size": 10.9,
+            "text": "a"
           },
           {
-            "abs_pt": 12.48,
-            "dy": 12.48,
+            "abs_pt": 13.97,
+            "dy": 13.97,
             "size": 10.9,
-            "text": "1"
+            "text": "a"
           }
         ]
       }
@@ -340,10 +339,10 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 74,
+      "render": 75,
       "ok": false,
       "detail": {
-        "wrap": 54,
+        "wrap": 55,
         "line_on_line": 20,
         "anchored": 0
       }
@@ -380,8 +379,8 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 78,
-      "ok": false
+      "render": 100,
+      "ok": true
     },
     "35_rotation": {
       "source": 0,
@@ -423,7 +422,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 75,
+      "render": 71,
       "ok": false
     },
     "44_header_footer": {
@@ -442,8 +441,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 3.5,
-      "render": 71,
+      "source": 3.7,
+      "render": 84,
       "ok": false
     },
     "48_image_area": {
@@ -517,14 +516,14 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 3.5,
-      "worst_unregistered": 71,
+      "worst_median_pt": 3.7,
+      "worst_unregistered": 84,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 71,
-          "worst_pt": 273.6
+          "unregistered": 84,
+          "worst_pt": 326.8
         }
       ]
     }
@@ -532,5 +531,5 @@
   "document": "eq-matrix-05",
   "name": "eq-matrix-05",
   "source_file": "/scratch/work/p2w/corpus/eq-matrix-05.pdf",
-  "render_file": "/scratch/tmp/lo-one-fkgor265/eq-matrix-05.pdf"
+  "render_file": "/scratch/tmp/lo-one-bavjtror/eq-matrix-05.pdf"
 }

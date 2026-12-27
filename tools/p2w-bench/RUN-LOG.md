@@ -1,4 +1,3 @@
-| 25 Dec 01:14 | fixer | slot claimed - fixer running |
 | 25 Dec 01:16 | fixer | attempt defect-group-big:gate -> lead (0/? moved) |
 | 25 Dec 01:21 | fixer | attempt defect-group-big:measurement -> lead (0/? moved) |
 | 25 Dec 01:30 | fixer | slot claimed - fixer running |

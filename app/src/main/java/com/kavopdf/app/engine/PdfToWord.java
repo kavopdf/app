@@ -2348,6 +2348,23 @@ public final class PdfToWord {
             g.bold = n.contains("bold") || n.contains("black") || n.contains("heavy")
                     || n.contains("semibold") || n.contains("demi");
             g.italic = n.contains("italic") || n.contains("oblique");
+            // COMPUTER MODERN CARRIES ITS STYLE AS A NAME CODE, NOT AS A WORD.
+            //
+            // The six eq-* documents draw their mathematics in the TeX faces: CMMI10 / CMMI8
+            // (math italic), CMSY10 / CMSY8 (math symbols), CMTI (text italic), CMSL (slanted),
+            // CMBX (bold extended). None of those names contains "italic", "oblique" or "bold",
+            // so the two tests above write them as plain runs and the render reports what the
+            // docx asks for - the source span's flag (PyMuPDF bit 16 / 2, read off the font
+            // descriptor) says italic and the render's says not, which is what 34c_span_weight_match
+            // fails on (7 documents: the six eq-* and 305_vaccination_certificate).
+            // Measured on the corpus: 296 CMMI10 + 38 CMMI8 + 32 CMSY10 + 14 CMSY8 spans, all
+            // flagged italic by the source, in exactly those six documents.
+            String nf = n;
+            int plus = nf.lastIndexOf('+');
+            if (plus >= 0 && plus <= 7) nf = nf.substring(plus + 1);
+            if (nf.startsWith("cmmi") || nf.startsWith("cmti") || nf.startsWith("cmsl")
+                    || nf.startsWith("cmsy")) g.italic = true;
+            if (nf.startsWith("cmbx")) g.bold = true;
             // The page's own statement of style, for the table model - see Glyph#boldDesc.
             // PDF 32000-1 table 123: bit 7 is Italic, bit 19 is ForceBold (1-based, so
             // 1<<6 and 1<<18). A font may have no descriptor at all (a Type 3, or a face the

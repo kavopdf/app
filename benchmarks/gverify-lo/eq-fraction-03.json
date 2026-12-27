@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render": "/scratch/tmp/lo-one-8yyn6gz3/eq-fraction-03.pdf",
-  "passed": 32,
+  "render": "/scratch/tmp/lo-one-cwiuv6ej/eq-fraction-03.pdf",
+  "passed": 33,
   "total": 42,
   "failed": [
     "17_matched_runs",
     "18_displacement",
     "23_line_pitch",
-    "34c_span_weight_match",
     "36_underline_rules",
     "37_super_subscript",
     "42_justification_edges",
@@ -15,7 +14,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "dc5072e4a11656a6",
+  "engine": "60fe837710dee002",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +54,7 @@
     },
     "17_matched_runs": {
       "source": 182,
-      "render": 105,
+      "render": 107,
       "ok": false
     },
     "18_displacement": {
@@ -69,19 +68,19 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 105,
+        "runs_matched": 107,
         "pages": [
           {
             "page": 1,
-            "runs": 105,
-            "n_out": 69,
+            "runs": 107,
+            "n_out": 71,
             "budget": 6,
             "every_run_out": false,
             "worst_pt": 226.11,
             "worst_over_tolerance": 65.64
           }
         ],
-        "n_out": 69,
+        "n_out": 71,
         "out_runs": [
           {
             "abs_pt": 226.11,
@@ -162,12 +161,6 @@
             "text": "a"
           },
           {
-            "abs_pt": 98.44,
-            "dy": 98.44,
-            "size": 8.0,
-            "text": "3"
-          },
-          {
             "abs_pt": 94.48,
             "dy": 94.48,
             "size": 10.9,
@@ -184,6 +177,12 @@
             "dy": 93.02,
             "size": 8.0,
             "text": "0"
+          },
+          {
+            "abs_pt": 92.84,
+            "dy": 92.84,
+            "size": 8.0,
+            "text": "3"
           },
           {
             "abs_pt": 89.16,
@@ -373,8 +372,8 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 64,
-      "ok": false
+      "render": 98,
+      "ok": true
     },
     "35_rotation": {
       "source": 0,
@@ -436,7 +435,7 @@
     },
     "47_margins": {
       "source": 0.2,
-      "render": 45,
+      "render": 46,
       "ok": false
     },
     "48_image_area": {
@@ -511,12 +510,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.2,
-      "worst_unregistered": 45,
+      "worst_unregistered": 46,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 45,
+          "unregistered": 46,
           "worst_pt": 45.1
         }
       ]
@@ -525,5 +524,5 @@
   "document": "eq-fraction-03",
   "name": "eq-fraction-03",
   "source_file": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render_file": "/scratch/tmp/lo-one-8yyn6gz3/eq-fraction-03.pdf"
+  "render_file": "/scratch/tmp/lo-one-cwiuv6ej/eq-fraction-03.pdf"
 }

@@ -2,15 +2,14 @@
  "name": "eq-fraction-03",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T11:57:13",
- "docxml": "d08f5d4bf2fdda878bf845e1f35f529ddcab4ce77b353e1c1f36bc191225250f",
- "passed": 33,
+ "at": "2026-12-27T13:37:27",
+ "docxml": "e24a3f58e0e282daea77aafea9afb405c45925cb9107df364b0e790a9c44fcf4",
+ "passed": 34,
  "total": 42,
  "failed": [
   "17_matched_runs",
   "18_displacement",
   "23_line_pitch",
-  "34c_span_weight_match",
   "36_underline_rules",
   "37_super_subscript",
   "43_within_10pt_x",
@@ -282,6 +281,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "60fe837710dee002",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

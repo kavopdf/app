@@ -2,9 +2,9 @@
  "name": "eq-mixed-06",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T11:52:25",
- "docxml": "7febebdb0a76719cdc5b81d99390064b4fa259ea499b89797b05082da8394649",
- "passed": 31,
+ "at": "2026-12-27T13:37:47",
+ "docxml": "b895a88d7f2583d0842cb8f09938932ca8f543c38e5036434da23dd013ddb82d",
+ "passed": 32,
  "total": 42,
  "failed": [
   "04_chars_missing",
@@ -12,7 +12,6 @@
   "17_matched_runs",
   "18_displacement",
   "26_text_overlap",
-  "34c_span_weight_match",
   "37_super_subscript",
   "43_within_10pt_x",
   "45_char_accuracy",
@@ -22,44 +21,26 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 8.9,
-  "worst_dy": 318.5,
+  "med_dy": 9.0,
+  "worst_dy": 43.7,
   "med_dx": -0.5,
   "bad_pages": [
    0
   ],
-  "runs_matched": 183,
+  "runs_matched": 189,
   "pages": [
    {
     "page": 1,
-    "runs": 183,
-    "n_out": 106,
+    "runs": 189,
+    "n_out": 109,
     "budget": 10,
     "every_run_out": false,
-    "worst_pt": 318.51,
-    "worst_over_tolerance": 83.49
+    "worst_pt": 43.7,
+    "worst_over_tolerance": 11.72
    }
   ],
-  "n_out": 106,
+  "n_out": 109,
   "out_runs": [
-   {
-    "abs_pt": 318.51,
-    "dy": 318.51,
-    "size": 10.9,
-    "text": "="
-   },
-   {
-    "abs_pt": 318.51,
-    "dy": 318.51,
-    "size": 10.9,
-    "text": "="
-   },
-   {
-    "abs_pt": 73.95,
-    "dy": -73.95,
-    "size": 10.9,
-    "text": " ="
-   },
    {
     "abs_pt": 43.7,
     "dy": 43.7,
@@ -208,6 +189,24 @@
     "abs_pt": 16.33,
     "dy": 16.33,
     "size": 10.9,
+    "text": "j"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 10.9,
+    "text": "= 1"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 10.9,
+    "text": ", . . . , p."
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 10.9,
     "text": "(5)"
    },
    {
@@ -284,6 +283,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "60fe837710dee002",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

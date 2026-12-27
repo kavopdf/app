@@ -2,9 +2,9 @@
  "name": "eq-matrix-05",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T11:58:55",
- "docxml": "b165274e61d49dee37adcc9da16e9053ee255fccfde8f43c44e3ed7e59037682",
- "passed": 31,
+ "at": "2026-12-27T13:37:45",
+ "docxml": "bbf30b958c51bd95119c229408ae50ef2bd8b219ad30e840eb744fee2c1f5268",
+ "passed": 32,
  "total": 42,
  "failed": [
   "04_chars_missing",
@@ -12,7 +12,6 @@
   "17_matched_runs",
   "18_displacement",
   "23_line_pitch",
-  "34c_span_weight_match",
   "38_list_markers",
   "43_within_10pt_x",
   "45_char_accuracy",
@@ -22,25 +21,25 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 60.0,
+  "med_dy": 48.1,
   "worst_dy": 401.3,
-  "med_dx": 4.1,
+  "med_dx": 4.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 57,
+  "runs_matched": 63,
   "pages": [
    {
     "page": 1,
-    "runs": 57,
-    "n_out": 55,
-    "budget": 3,
+    "runs": 63,
+    "n_out": 62,
+    "budget": 4,
     "every_run_out": false,
     "worst_pt": 401.28,
     "worst_over_tolerance": 105.18
    }
   ],
-  "n_out": 55,
+  "n_out": 62,
   "out_runs": [
    {
     "abs_pt": 401.28,
@@ -169,6 +168,12 @@
     "text": "\uf8f9"
    },
    {
+    "abs_pt": 115.78,
+    "dy": -115.78,
+    "size": 10.9,
+    "text": "="
+   },
+   {
     "abs_pt": 111.33,
     "dy": 111.33,
     "size": 10.9,
@@ -247,6 +252,24 @@
     "text": "22"
    },
    {
+    "abs_pt": 38.4,
+    "dy": -38.4,
+    "size": 10.9,
+    "text": "="
+   },
+   {
+    "abs_pt": 34.51,
+    "dy": 34.51,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
+    "abs_pt": 31.01,
+    "dy": 31.01,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
     "abs_pt": 30.03,
     "dy": -30.03,
     "size": 10.9,
@@ -257,33 +280,9 @@
     "dy": 29.38,
     "size": 8.0,
     "text": "12"
-   },
-   {
-    "abs_pt": 27.72,
-    "dy": 27.72,
-    "size": 10.9,
-    "text": " a"
-   },
-   {
-    "abs_pt": 26.54,
-    "dy": 26.54,
-    "size": 10.9,
-    "text": "2"
-   },
-   {
-    "abs_pt": 26.54,
-    "dy": 26.54,
-    "size": 10.9,
-    "text": " \u00d7"
-   },
-   {
-    "abs_pt": 26.54,
-    "dy": 26.54,
-    "size": 10.9,
-    "text": " 2"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "60fe837710dee002",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }
