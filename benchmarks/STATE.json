@@ -1,10 +1,13 @@
 {
- "ran_at": "2026-12-26T22:25:06",
- "engine": "870690bea+4f753837b1",
+ "ran_at": "2026-12-27T10:13:18",
+ "engine": "e62d3309d",
  "layers": {
   "ground_truth": {
-   "status": "not-run",
-   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
+   "status": "pass",
+   "exit": 0,
+   "tail": [
+    "  warnings.warn("
+   ]
   },
   "measurement": {
    "status": "ok",
@@ -13,10 +16,27 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "not-run",
-   "reason": "not a .txt measurement; see regress.py txt_regressions"
+   "status": "available",
+   "exit": 0,
+   "note": "named semantic checks; advisory, not a size"
+  },
+  "census": {
+   "status": "ok",
+   "summary": [
+    "  images-mostly-missing    1",
+    "  rules-not-tables         10",
+    "  text-missing             22",
+    "  annotations-present      1",
+    "  none-identified          126",
+    "  warnings.warn("
+   ]
   }
  },
+ "signatures": [
+  "[10:15:26]   content-loss    24 docs  median share@1px  67.1%",
+  "[10:15:26]   displacement   105 docs  median share@1px  39.2%",
+  "[10:15:26]   clean           83 docs  median share@1px   9.7%"
+ ],
  "round": 1,
  "ratchet": {
   "status": "compared",
@@ -24,28 +44,10 @@
   "current_docs": 243,
   "regressions": [],
   "improvements": [],
-  "within_noise": [
-   {
-    "document": "eq-matrix-05",
-    "was": 32.78,
-    "now": 33.47,
-    "delta": 0.69
-   },
-   {
-    "document": "eq-inline-01",
-    "was": 32.39,
-    "now": 33.01,
-    "delta": 0.62
-   }
-  ],
+  "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
- "published_by": "tools/p2w-bench/rank.py",
- "publish_notes": [
-  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine a2bf1e37da63c69e == tree a2bf1e37da63c69e"
- ]
+ "verdict": "OK: no regressions against baseline"
 }

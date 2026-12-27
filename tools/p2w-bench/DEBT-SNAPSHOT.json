@@ -82,7 +82,7 @@
   "404_sudoku_grid": 3.63,
   "405_sheet_music_lyrics": 1.93,
   "406_passport_mrz_page": 8.3,
-  "40_devanagari_shaping_font": 55.64,
+  "40_devanagari_shaping_font": 55.69,
   "41_coloured_headings_white_bg": 19.72,
   "42_table_coloured_header_alternating_rows": 2.39,
   "43_red_stamp_over_black_text": 0.01,
@@ -109,7 +109,7 @@
   "72_bank_statement_no_rules_right_amounts": 0.23,
   "73_marksheet_subject_marks_grade": 0.42,
   "74_balance_sheet_indented_subitems": 0.23,
-  "76_devanagari_table": 12.25,
+  "76_devanagari_table": 12.24,
   "77_arabic_rtl_document": 73.12,
   "78_mixed_english_devanagari_line": 67.32,
   "79_inr_indian_digit_grouping_table": 2.12,
@@ -175,5 +175,5 @@
   "text-held-twice-shadow-text": 46.33
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-26 22:25"
+ "taken_at": "2026-12-27 10:10"
 }

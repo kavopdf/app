@@ -2612,7 +2612,7 @@
   "state": "open"
  },
  "defect-group-big:font": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-23 21:59",
@@ -2640,16 +2640,22 @@
     "outcome": "kept",
     "reason": "ATTEMPT 4/10 (27 Dec) - ONE RUN PER SIZE IN A SINGLE-PARAGRAPH TABLE CELL: PdfToWord.Table gains CellSpan/cellSpans, filled by sizeSpansOf/sizeSpansOfGlyphs (the same gap/word-boundary walk as textOf/glyphText; returns null unless the pieces join to the cell's own text exactly and logicalOrder leaves it alone), and DocxWriter's cell emission writes one w:r per span with its own w:sz. 5 of 244 word/document.xml moved (Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, 76_devanagari_table, script-gujarati-04, script-devanagari-heavy-08). GOOGLE 5 of 5 re-measured (release p2w-fontspan-dc5072-27dec, suffix fontspan27): deva 40/47->41/47 (10_font_sizes), 40_devanagari 43/47->45/47 (17_matched_runs, 38_list_markers), 76_devanagari_table 44/47->45/47 (17_matched_runs), gujarati 37/47 unchanged, Account form 24/47 unchanged; 0 lost. LO 244 of 244 re-measured on dc5072e4a11656a6: deva 44->45, 40_deva 42->45, 76_deva 44->46, gujarati 45->46, Account 28->28; 0 lost. 10_font_sizes failures Google 10->9. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-FONT-ATTEMPT-4-PER-SPAN-CELL-SIZES-CLEARS-10-FONT-SIZES-ON-DEVA-27DEC-fixer.md",
     "total": 244
+   },
+   {
+    "at": "2026-12-27 15:48",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 5/10 (27 Dec) - THE EPSILON SNAP IN halfPointsDown: floor(sizePt*2f + 1e-3f) so a size the page drew at 16.0 but the engine holds at 15.999756 (Tf 21.333008 under a 0.75 cm) writes w:sz 32, not 31. 1 of 244 word/document.xml moved (Prakashan, 6 sizes: 7.0/10.0/11.0/16.0/19.0/29.0). GOOGLE (release p2w-fontsnap-27dec, suffix fontsnap27, engine 60889c00b1e49852): Prakashan 29/47 -> 30/47, GAINED 10_font_sizes, 0 lost; 10_font_sizes failures 9 -> 8 of 244; LO 31/47 unchanged; Google clean 28 of 244, LO 75, refused 0/0. REFUSED BY THE GATE: regress.py --check, full corpus 243/243 scored on 60889c00b1e49852, reads 1 REGRESSION - Prakashan share@5px 68.16 -> 68.73. A check gained is not worth a document getting worse, so REVERTED (engine back to dc5072e4a11656a6, corpus reconverted 244/244, the Prakashan Google and LO store records restored to the HEAD records which are the true measurement of these bytes, table re-measured 243/243 on dc5072e4a11656a6, regress PASS, txt gate PASS). Finding: FINDINGS/27DEC-FONT-ATTEMPT-5-THE-EPSILON-SNAP-CLEARS-10-FONT-SIZES-ON-PRAKASHAN-AND-WORSENS-ITS-SHARE5-27DEC-fixer.md"
    }
   ],
   "last": "27 Dec 08:49",
-  "last_attempt": "2026-12-25T20:03Z",
+  "last_attempt": "2026-12-27T10:18Z",
   "last_engine": "f696187fe",
   "last_moved": 4,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
-   "kept"
+   "kept",
+   "reverted"
   ],
   "reason": "ATTEMPT 4/10 (27 Dec) - ONE RUN PER SIZE IN A SINGLE-PARAGRAPH TABLE CELL: PdfToWord.Table gains CellSpan/cellSpans, filled by sizeSpansOf/sizeSpansOfGlyphs (the same gap/word-boundary walk as textOf/glyphText; returns null unless the pieces join to the cell's own text exactly and logicalOrder leaves it alone), and DocxWriter's cell emission writes one w:r per span with its own w:sz. 5 of 244 word/document.xml moved (Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, 76_devanagari_table, script-gujarati-04, script-devanagari-heavy-08). GOOGLE 5 of 5 re-measured (release p2w-fontspan-dc5072-27dec, suffix fontspan27): deva 40/47->41/47 (10_font_sizes), 40_devanagari 43/47->45/47 (17_matched_runs, 38_list_markers), 76_devanagari_table 44/47->45/47 (17_matched_runs), gujarati 37/47 unchanged, Account form 24/47 unchanged; 0 lost. LO 244 of 244 re-measured on dc5072e4a11656a6: deva 44->45, 40_deva 42->45, 76_deva 44->46, gujarati 45->46, Account 28->28; 0 lost. 10_font_sizes failures Google 10->9. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-FONT-ATTEMPT-4-PER-SPAN-CELL-SIZES-CLEARS-10-FONT-SIZES-ON-DEVA-27DEC-fixer.md",
   "reasons": [
