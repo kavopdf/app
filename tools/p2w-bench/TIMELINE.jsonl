@@ -6968,3 +6968,4 @@
 {"t": 1798415492.527459, "ist": "05:21:32", "ev": "beat", "d": "Stage B: font attempt 10 - change built+measured (Prakashan Google 29->30, LO gate PASS); re-measuring the 243-document table on the new engine"}
 {"t": 1798415532.3233697, "ist": "05:22:12", "ev": "beat", "d": "p2w.py: scoring 301_lab_report_panel (2 in this pass)"}
 {"t": 1798415545.6445575, "ist": "05:22:25", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (4 in this pass)"}
+{"t": 1798415557.33789, "ist": "05:22:37", "ev": "beat", "d": "p2w.py: scoring 305_vaccination_certificate (6 in this pass)"}
