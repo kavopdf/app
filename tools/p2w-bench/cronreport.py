@@ -580,6 +580,20 @@ def corpus_total():
                 cands.append(n)
         except Exception:
             pass
+    # THE MANIFEST IS THE CORPUS, THE WAY stage.py ALREADY READS IT. A fresh pod has no
+    # /scratch/work/p2w at all (nothing is built until a run measures) and RANKING.csv is one row
+    # short, so on 27 Dec 2026 this printed "244 of 243 measured in Google" - a numerator larger
+    # than its own denominator, which is the exact contradiction the docstring above says it fixed.
+    for d in (ROOT, os.path.join(ROOT, "benchmarks"), HERE):
+        f = os.path.join(d, "corpus-manifest.txt")
+        if os.path.exists(f):
+            try:
+                n = len([l for l in open(f, encoding="utf-8") if l.strip()])
+            except Exception:
+                n = 0
+            if n:
+                cands.append(n)
+                break
     cands.append(len(rank_scores(RANK)) or 0)
     return max(cands)
 
