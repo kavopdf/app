@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "defeA-03",
-   "class": "defect-group-big:encoding",
-   "angle": "A",
-   "question": "is the t08 partner-population rule a false refusal and what is the narrowest non-weakening change",
-   "expected": "18:37",
-   "deployed": "00:22",
-   "status": "landed",
-   "finding": "FINDINGS/defeA-03-26DEC-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md",
-   "deployed_at": "2026-12-27T00:22",
-   "landed_at": "2026-12-27T00:22"
-  },
-  {
-   "id": "defeB-04",
-   "class": "defect-group-big:encoding",
-   "angle": "B",
-   "question": "design a narrow t08 rule that sees a row line's cells without inventing an inversion",
-   "expected": "18:37",
-   "deployed": "00:22",
-   "status": "landed",
-   "finding": "FINDINGS/defeB-04-26DEC-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md",
-   "deployed_at": "2026-12-27T00:22",
-   "landed_at": "2026-12-27T00:23"
-  },
-  {
    "id": "defeA-04",
    "class": "defect-group-big:table",
    "angle": "A",
@@ -276,6 +252,30 @@
    "finding": "FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md",
    "deployed_at": "2026-12-27T22:57",
    "landed_at": "2026-12-27T22:57"
+  },
+  {
+   "id": "fielfielC-01-01",
+   "class": "field",
+   "angle": "fielC-01",
+   "question": "which levers remain for 51_field_values on Account_Opening_Form_Fillable_filled",
+   "expected": "28DEC 03:50",
+   "deployed": "03:45",
+   "status": "landed",
+   "finding": "FINDINGS/28DEC-fielC-01-FIELD-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-6-28DEC-agent.md",
+   "deployed_at": "2026-12-28T03:45",
+   "landed_at": "2026-12-28T03:45"
+  },
+  {
+   "id": "fontfontC-01-01",
+   "class": "font",
+   "angle": "fontC-01",
+   "question": "which levers remain for 10_font_sizes after attempt 8",
+   "expected": "28DEC 03:50",
+   "deployed": "03:45",
+   "status": "landed",
+   "finding": "FINDINGS/28DEC-fontC-01-FONT-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-8-28DEC-agent.md",
+   "deployed_at": "2026-12-28T03:45",
+   "landed_at": "2026-12-28T03:45"
   }
  ],
  "context": "STAGE B: google refused 0 of 244, libreoffice refused 0 of 244, snapshot 68 frozen / 7 still open (column, encoding, field, font, table, image, stamp). Google clean 28 of 244, LibreOffice clean 75 of 244, .txt 242 of 244. This slot: defect-group-big:encoding attempt 5/10 REVERTED - the t08 cell reader (_t08_txt_seq, baseline-gated) rescored 244 .txt: 0 newly clean, 3 newly failing t08_line_order (315_gazette_notification, magazine-2col-pullquote-spanning, report-2col-table-spanning-both-columns), so the population drop attempt 4 was refused on is NOT a reader bug - the inversions are real. Do not rebuild that reader. Next: any of the 7 frozen rows by name; ~35 attempts of attempt-limit work remain. Engine 658d89848a3cca19 unchanged; regress PASS; selfcheck clean.",
@@ -389,25 +389,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 133 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 132 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.",
  "next_class": "",
  "notes": [
-  {
-   "at": "17:39",
-   "text": "agent landed: defeB-01 /  -> defeB-01-26DEC-IS-THE-SPLIT-ANCHOR-STAMP-ARM-SOUND-26DEC-agent.md"
-  },
-  {
-   "at": "18:23",
-   "text": "agent deployed: encoding / A - which clause of 13_text_colours fires on the Prakashan dropRetellings arm, and c"
-  },
-  {
-   "at": "18:23",
-   "text": "agent deployed: regress / B - does regress.py --check catch a moved document that loses a Google check name"
-  },
-  {
-   "at": "18:23",
-   "text": "agent landed: encoding / A -> (no file)"
-  },
   {
    "at": "18:23",
    "text": "agent landed: regress / B -> (no file)"
@@ -631,6 +615,22 @@
   {
    "at": "23:07",
    "text": "27 Dec fixer: gate row closed at 10/10 (reverted). The document-level autoflow scope was built in the engine (DocxWriter: Ctx.autoFlowOff probe + docWithholdsAuto: hairline flow, no multi-row table) and measured on 21 docs: 7 clean, 12 gained, 2 LOST - not landable. Instrument re-applied behind -Dp2w.docScope=1 default OFF and reverted (regress needs an LO re-measure for an inert engine change). field audit: 0 docs fail 51_field_values for a field-specific reason."
+  },
+  {
+   "at": "03:45",
+   "text": "agent deployed: field / fielC-01 - which levers remain for 51_field_values on Account_Opening_Form_Fillable_filled"
+  },
+  {
+   "at": "03:45",
+   "text": "agent deployed: font / fontC-01 - which levers remain for 10_font_sizes after attempt 8"
+  },
+  {
+   "at": "03:45",
+   "text": "agent landed: field / fielC-01 -> FINDINGS/28DEC-fielC-01-FIELD-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-6-28DEC-agent.md"
+  },
+  {
+   "at": "03:45",
+   "text": "agent landed: font / fontC-01 -> FINDINGS/28DEC-fontC-01-FONT-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-8-28DEC-agent.md"
   }
  ],
  "plan": "",
