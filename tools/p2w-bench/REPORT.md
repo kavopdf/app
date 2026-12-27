@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 21:16 → running IST · 48 min**
+**27 Dec 2026 · slot 21:16 → running IST · 52 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 60fe837710dee002 |
-| Age of that measurement | 178 min |
+| Age of that measurement | 182 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -53,32 +53,6 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
-> The attempt landed and no document became clean, because the six documents it repaired were
-> already failing other checks.
->
-> What moved: 34c_span_weight_match on the six eq-* documents (Google 36/33/32/31/31/31 -> 37/34/33/
-> 32/32/32, LibreOffice the same +1 each, 0 lost, page count 1 page before and after). 34c failing
-> documents 7 -> 1 (305_vaccination_certificate, whose faces the name test already reads correctly).
->
-> Why no clean document: the eq-* documents fail 10-13 other checks each (17_matched_runs,
-> 18_displacement, 23_line_pitch, 43_within_10pt_x, 47_margins, 60_text_column_right_edge), so one
-> more passing check does not finish any of them. The one document the census says still disagrees
-> with the source on style (Prakashan, 69 bold spans, Noto-Nastaliq-Urdu) already passes 34c.
->
-> The two frozen rows still open are defect-group-big:field (3/10) and defect-group-big:font (6/10
-> after this attempt). Both audits this run say the same thing: no untried narrow arm remains -
-> field attempt 4 is attempt-limit work (U+2713 tick arm dead, tblpPr population closed), and the
-> font style-name census says the name test now agrees with the source on 25,219 of 25,288 spans
-> with a descriptor-driven test moving 1,320 spans across 86 documents and fixing 0 of the 69.
->
->
->
-> Accounts share 1% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -101,12 +75,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 21:16 → running · 48 min |
+| Slot window | 21:16 → running · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 23 |
+| Tool beats | 25 |
 | Longest silence | **26.8 min** — from 21:20:25, after `Stage B: reading gate row state and starting attempt 9 on defect-group` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **41 min of 46 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **44 min of 49 = 89%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 

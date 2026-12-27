@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 21:16 → running IST · 48 min**
+**27 Dec 2026 · slot 21:16 → running IST · 52 min**
 
 **Stage B.** Refusals **0 Google / 0 LibreOffice** (page count), so the gate is the frozen snapshot:
 **68 frozen, 3 still open** — `defect-group-big:field`, `defect-group-big:font`,
@@ -72,6 +72,13 @@ the reason `--outcome`. It took `defect-group-big:gate` 8 → 10 and parked it a
 in the reason slot (exit 2, ledger untouched), and the attempt 9 entry's reason is restored in full.
 `selfcheck.py --save`: 221 tools parse clean, none broken, no revert needed.
 
+**Stage D, a second tool fix (landed).** `gverify.collect()` kept only `passed` / `total` / `failed`,
+while `verify_google.py` already computes the detail a fixer needs — so a failing check could not be
+read without another Drive upload. The record now carries `detail` for failing checks only. Bought
+by re-measuring `76_devanagari_table` on the scoped arm: `47_margins` fails on its **indent** clause
+(`margin_bad` empty, `indent_bad` page 1, 10 unregistered pairs of 65 against a budget of 3, worst
+9.9 pt) — nothing went outside a margin; the arm changed the x run-pairing. Reproducible twice.
+
 ## What remains
 
 * `defect-group-big:gate` 9 of 10 — one attempt left. It needs a term that drops
@@ -108,12 +115,12 @@ paragraphs, −138.0 pt), could not reproduce `47_margins`, and found no mechani
 
 | | |
 |:--|:--|
-| Slot window | 21:16 → running · 48 min |
+| Slot window | 21:16 → running · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 23 |
+| Tool beats | 25 |
 | Longest silence | **26.8 min** — from 21:20:25, after `Stage B: reading gate row state and starting attempt 9 on defect-group` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **41 min of 46 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **44 min of 49 = 89%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
