@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/script-gujarati-04.pdf",
-  "render": "/scratch/tmp/lo-one-s9ehhqym/script-gujarati-04.pdf",
+  "render": "/scratch/tmp/lo-one-_iu1lrd3/script-gujarati-04.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "43_within_10pt_x"
   ],
-  "engine": "60fe837710dee002",
+  "engine": "a4814b5246bc0114",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -101,7 +101,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 99,
+      "render": 100,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -174,7 +174,7 @@
     },
     "47_margins": {
       "source": 0.2,
-      "render": 4,
+      "render": 3,
       "ok": true
     },
     "48_image_area": {
@@ -274,7 +274,7 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.2,
-      "worst_unregistered": 4,
+      "worst_unregistered": 3,
       "margin_bad": [],
       "indent_bad": []
     }
@@ -282,5 +282,5 @@
   "document": "script-gujarati-04",
   "name": "script-gujarati-04",
   "source_file": "/scratch/work/p2w/corpus/script-gujarati-04.pdf",
-  "render_file": "/scratch/tmp/lo-one-s9ehhqym/script-gujarati-04.pdf"
+  "render_file": "/scratch/tmp/lo-one-_iu1lrd3/script-gujarati-04.pdf"
 }

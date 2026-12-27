@@ -2,8 +2,8 @@
  "name": "eq-display-02",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T13:37:22",
- "docxml": "c3652a61543b29e76a2e8223ee631a17f13b04023d23fa8cd7ee08ace1398e63",
+ "at": "2026-12-27T17:56:40",
+ "docxml": "a36a6adca27816b6e9fee93de5a4b867c23f6b232ee5fb65b41faba9abe39f5d",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -15,32 +15,70 @@
  ],
  "want": 1,
  "pages": 1,
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 2.8,
+   "worst_unregistered": 85,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 85,
+     "worst_pt": 39.3
+    }
+   ]
+  }
+ },
  "displacement": {
-  "med_dy": 3.1,
-  "worst_dy": 124.7,
+  "med_dy": 3.5,
+  "worst_dy": 129.4,
   "med_dx": -0.7,
   "bad_pages": [
    0
   ],
-  "runs_matched": 147,
+  "runs_matched": 153,
   "pages": [
    {
     "page": 1,
-    "runs": 147,
-    "n_out": 63,
+    "runs": 153,
+    "n_out": 69,
     "budget": 8,
     "every_run_out": false,
-    "worst_pt": 124.69,
-    "worst_over_tolerance": 44.53
+    "worst_pt": 129.38,
+    "worst_over_tolerance": 46.21
    }
   ],
-  "n_out": 63,
+  "n_out": 69,
   "out_runs": [
+   {
+    "abs_pt": 129.38,
+    "dy": 129.38,
+    "size": 8.0,
+    "text": "2"
+   },
    {
     "abs_pt": 124.69,
     "dy": 124.69,
     "size": 8.0,
     "text": "n"
+   },
+   {
+    "abs_pt": 122.89,
+    "dy": 122.89,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 119.74,
+    "dy": 119.74,
+    "size": 10.9,
+    "text": "n"
+   },
+   {
+    "abs_pt": 107.16,
+    "dy": 107.16,
+    "size": 10.9,
+    "text": "h"
    },
    {
     "abs_pt": 73.65,
@@ -49,28 +87,10 @@
     "text": "\u03b5"
    },
    {
-    "abs_pt": 70.89,
-    "dy": 70.89,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 68.75,
-    "dy": 68.75,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
     "abs_pt": 66.39,
     "dy": 66.39,
     "size": 10.9,
     "text": "="
-   },
-   {
-    "abs_pt": 66.39,
-    "dy": 66.39,
-    "size": 10.9,
-    "text": "n"
    },
    {
     "abs_pt": 66.39,
@@ -97,12 +117,6 @@
     "text": "r"
    },
    {
-    "abs_pt": 61.4,
-    "dy": 61.4,
-    "size": 10.9,
-    "text": "h"
-   },
-   {
     "abs_pt": 61.38,
     "dy": 61.38,
     "size": 10.9,
@@ -127,10 +141,22 @@
     "text": "(4)"
    },
    {
+    "abs_pt": 30.88,
+    "dy": 30.88,
+    "size": 8.0,
+    "text": "4"
+   },
+   {
     "abs_pt": 26.92,
     "dy": 26.92,
     "size": 10.9,
     "text": "1"
+   },
+   {
+    "abs_pt": 19.58,
+    "dy": 19.58,
+    "size": 8.0,
+    "text": "2"
    },
    {
     "abs_pt": 17.7,
@@ -145,6 +171,12 @@
     "text": "\u03b5"
    },
    {
+    "abs_pt": 15.62,
+    "dy": 15.62,
+    "size": 10.9,
+    "text": "h"
+   },
+   {
     "abs_pt": 13.38,
     "dy": 13.38,
     "size": 8.0,
@@ -155,6 +187,12 @@
     "dy": -13.23,
     "size": 8.0,
     "text": "n"
+   },
+   {
+    "abs_pt": 12.74,
+    "dy": 12.74,
+    "size": 8.0,
+    "text": "2"
    },
    {
     "abs_pt": 11.63,
@@ -251,33 +289,9 @@
     "dy": 9.69,
     "size": 10.9,
     "text": "hydrogen"
-   },
-   {
-    "abs_pt": 9.69,
-    "dy": 9.69,
-    "size": 10.9,
-    "text": "atom"
-   },
-   {
-    "abs_pt": 9.69,
-    "dy": 9.69,
-    "size": 10.9,
-    "text": "follows"
-   },
-   {
-    "abs_pt": 9.15,
-    "dy": 9.15,
-    "size": 8.0,
-    "text": "0"
-   },
-   {
-    "abs_pt": 8.59,
-    "dy": 8.59,
-    "size": 8.0,
-    "text": "0"
    }
   ]
  },
- "engine": "60fe837710dee002",
+ "engine": "a4814b5246bc0114",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

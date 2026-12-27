@@ -6,7 +6,7 @@ itr-computation-with-slab-table,content-missing-partly-replaced,77.77,77.76,1,1,
 77_arabic_rtl_document,content-missing-partly-replaced,73.12,42.72,1,1,681,647,0,0,16,1,25,0,0,none-identified,0.5,32.2,20.0,1.0
 legal-indian-court-03,content-partly-lost-and-displaced,71.5,32.64,1,2,2492,2410,0,0,6,0,0,0,0,none-identified,0.0,-29.8,13.0,3.0
 script-tamil-01,content-missing-partly-replaced,71.03,53.28,1,1,944,892,0,0,21,1,20,0,0,none-identified,0.0,-28.8,4.0,18.0
-eq-mixed-06,content-missing-partly-replaced,70.67,47.04,1,1,826,830,0,0,12,0,0,0,0,none-identified,-1.9,9.6,4.0,15.0
+eq-mixed-06,content-missing-partly-replaced,70.74,47.04,1,1,826,830,0,0,12,0,0,0,0,none-identified,-1.9,9.6,4.0,15.0
 product-catalogue-code-left-price-right,content-partly-lost-and-displaced,70.44,219.36,1,1,2238,2234,0,0,21,1,2,0,0,none-identified,0.0,-8.2,7.0,20.0
 Prakashan_Print_Fidelity_Handbook,content-missing-partly-replaced,68.16,276.48,9,10,23231,11000,300,33,1280,12,316,0,300,images-mostly-missing,51.3,-59.7,0.0,19.0
 78_mixed_english_devanagari_line,content-missing-partly-replaced,67.32,78.24,1,1,814,756,0,0,0,0,0,0,0,none-identified,0.0,79.2,4.0,17.0
@@ -14,11 +14,11 @@ Prakashan_Print_Fidelity_Handbook,content-missing-partly-replaced,68.16,276.48,9
 legal-pleading-us-02,content-missing-partly-replaced,64.03,55.2,1,2,1758,1571,0,0,8,0,0,0,0,none-identified,0.0,0.0,0.0,10.0
 table-of-contents-dot-leaders,content-partly-lost-and-displaced,63.93,80.64,1,1,3358,3215,0,0,2,0,0,0,0,none-identified,3.4,0.0,0.0,12.0
 12_stamp_across_page_break,content-present-wholly-displaced,62.76,7.68,2,2,2861,2856,0,0,10,0,0,0,0,none-identified,0.0,1.5,53.0,0.0
-eq-display-02,content-missing-partly-replaced,59.82,71.04,1,1,809,803,0,0,6,1,12,0,0,none-identified,-0.5,1.4,1.0,14.0
+eq-display-02,content-missing-partly-replaced,59.97,71.04,1,1,809,803,0,0,6,1,12,0,0,none-identified,-0.5,1.4,0.0,14.0
 350_question_paper,content-partly-lost-and-displaced,58.84,81.12,1,1,3090,3054,0,0,1,0,0,0,0,none-identified,0.0,-10.6,2.0,9.0
-eq-integral-04,content-missing-partly-replaced,58.59,65.76,1,1,688,670,0,0,7,0,0,0,0,none-identified,4.8,-1.4,1.0,16.0
+eq-integral-04,content-missing-partly-replaced,58.73,65.76,1,1,688,670,0,0,7,0,0,0,0,none-identified,4.3,-1.9,1.0,16.0
 39_small_caps_letter_spacing,content-present-wholly-displaced,57.37,11.52,1,1,1281,1183,0,0,2,1,2,0,0,none-identified,0.0,5.3,33.0,0.0
-eq-fraction-03,content-missing-partly-replaced,57.1,64.8,1,1,824,788,0,0,25,1,9,0,0,none-identified,1.4,0.0,1.0,23.0
+eq-fraction-03,content-missing-partly-replaced,57.24,64.8,1,1,824,788,0,0,25,1,9,0,0,none-identified,1.4,0.0,1.0,23.0
 40_devanagari_shaping_font,content-present-wholly-displaced,55.69,23.04,1,1,891,865,0,0,12,1,14,0,0,none-identified,0.5,11.5,15.0,2.0
 360_restaurant_menu,content-partly-lost-and-displaced,52.24,46.08,1,1,1778,2116,0,0,45,2,82,0,0,none-identified,0.0,-4.8,11.0,16.0
 34_monospace_document,content-partly-lost-and-displaced,51.54,46.56,1,1,1657,1555,0,0,2,0,0,0,0,none-identified,0.0,-7.2,6.0,12.0
@@ -41,8 +41,8 @@ annual-review-2col-uneven-columns,content-present-wholly-displaced,38.98,13.92,1
 28_value_overflows_cell_txtpos,content-partly-lost-and-displaced,37.57,16.8,1,1,1394,1309,0,0,11,0,0,0,0,none-identified,,,,
 checkbox-ticked-06,content-partly-lost-and-displaced,34.88,48.96,1,1,632,625,0,0,30,0,0,0,0,rules-not-tables,,,,
 salary-slip-factory-wages,content-present-wholly-displaced,34.21,12.48,1,1,1637,1541,0,0,49,3,92,0,0,none-identified,,,,
-eq-matrix-05,content-missing-partly-replaced,33.47,56.64,1,1,629,370,0,0,1,2,95,0,0,text-missing,,,,
-eq-inline-01,content-missing-partly-replaced,33.01,31.2,1,1,1191,801,0,0,5,0,0,0,0,text-missing,,,,
+eq-matrix-05,content-missing-partly-replaced,33.4,56.64,1,1,629,370,0,0,1,2,95,0,0,text-missing,,,,
+eq-inline-01,content-missing-partly-replaced,33.09,31.2,1,1,1191,801,0,0,5,0,0,0,0,text-missing,,,,
 70_magazine_drop_cap_photo_caption,content-partly-lost-and-displaced,32.69,19.2,1,1,1494,1418,1,1,3,0,0,0,1,none-identified,,,,
 property-tax-receipt,content-present-wholly-displaced,32.49,18.24,1,1,1609,1413,0,0,43,2,99,0,0,none-identified,,,,
 admit-card,content-present-wholly-displaced,31.93,19.2,1,1,1506,1322,0,0,36,2,60,0,0,none-identified,,,,
@@ -93,7 +93,7 @@ gst-invoice-with-qr-code,content-partly-lost-and-displaced,9.99,29.76,1,1,1637,1
 payslip-label-left-amount-right,content-present-partly-displaced,9.27,4.32,1,1,1491,1407,0,0,9,3,84,0,0,none-identified,,,,
 bus-timetable-station-left-times-right,content-present-wholly-displaced,9.0,12.96,1,1,1893,1726,0,0,36,1,165,0,0,none-identified,,,,
 script-kannada-05,content-present-wholly-displaced,8.97,39.84,1,1,1185,1151,0,0,4,0,0,0,0,none-identified,,,,
-salary-slip-corporate,content-present-wholly-displaced,8.83,8.16,1,1,1808,1599,0,0,45,3,123,0,0,none-identified,,,,
+salary-slip-corporate,content-present-wholly-displaced,8.87,8.16,1,1,1808,1599,0,0,45,3,123,0,0,none-identified,,,,
 57_centred_title_page_left_body_pages,content-present-wholly-displaced,8.46,4.32,1,2,1684,1658,0,0,3,0,0,0,0,none-identified,,,,
 406_passport_mrz_page,content-missing-partly-replaced,8.3,17.76,1,1,516,488,0,0,2,2,22,0,0,none-identified,,,,
 363_warranty_card,content-present-wholly-displaced,7.63,3.84,1,1,1093,1067,0,0,222,2,16,0,0,none-identified,,,,
@@ -139,12 +139,12 @@ price-list-2col-dense-right-aligned,content-present-partly-displaced,2.66,6.72,1
 very-long-single-column-table,content-present-partly-displaced,2.36,5.76,1,3,5112,4611,0,0,129,3,495,0,0,none-identified,,,,
 79_inr_indian_digit_grouping_table,content-missing-nothing-in-its-place,2.12,9.12,1,1,1156,1057,0,0,10,1,40,0,0,none-identified,,,,
 balance-sheet-two-columns-of-figures,content-present-partly-displaced,2.1,6.24,1,1,1563,1336,0,0,5,2,96,0,0,none-identified,,,,
-price-list-right-aligned-amounts,content-present-partly-displaced,2.08,5.76,1,1,2473,2320,0,0,42,1,152,0,0,none-identified,,,,
 344_customs_declaration,single-element-far-out,2.07,49.92,1,1,1128,1058,0,0,57,2,54,0,0,none-identified,,,,
 25_signature_block_underscores_txtpos,content-present-wholly-displaced,2.05,10.08,1,1,1555,1520,0,0,2,2,20,0,0,none-identified,,,,
 375_attendance_register,content-present-partly-displaced,2.03,7.2,1,1,1258,799,0,0,456,1,455,0,0,text-missing,,,,
 boq-tender-bill-of-quantities,content-present-partly-displaced,2.01,12.96,1,1,2794,2643,0,0,38,1,156,0,0,none-identified,,,,
 table-across-page-break-repeated-header,content-present-partly-displaced,2.01,12.0,3,3,4168,3712,0,0,90,3,450,0,0,none-identified,,,,
+price-list-right-aligned-amounts,content-present-partly-displaced,1.95,5.76,1,1,2473,2320,0,0,42,1,152,0,0,none-identified,,,,
 405_sheet_music_lyrics,content-present-wholly-displaced,1.93,4.8,1,1,371,382,0,0,144,0,0,0,0,rules-not-tables,,,,
 hand-note-stamp-04,content-present-partly-displaced,1.91,14.88,1,1,0,219,1,1,0,0,0,0,1,none-identified,,,,
 script-devanagari-heavy-08,content-present-partly-displaced,1.69,21.12,1,1,1083,1013,0,0,20,1,21,0,0,none-identified,,,,

@@ -2,8 +2,8 @@
  "name": "eq-matrix-05",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T13:37:45",
- "docxml": "bbf30b958c51bd95119c229408ae50ef2bd8b219ad30e840eb744fee2c1f5268",
+ "at": "2026-12-27T17:56:42",
+ "docxml": "5e41742ca72b133c01470cd02ca506285cafb25c52cc6afa14a46938077741cf",
  "passed": 32,
  "total": 42,
  "failed": [
@@ -20,26 +20,40 @@
  ],
  "want": 1,
  "pages": 1,
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 24.4,
+   "worst_unregistered": 52,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 52,
+     "worst_pt": 358.6
+    }
+   ]
+  }
+ },
  "displacement": {
-  "med_dy": 48.1,
+  "med_dy": 51.5,
   "worst_dy": 401.3,
   "med_dx": 4.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 63,
+  "runs_matched": 64,
   "pages": [
    {
     "page": 1,
-    "runs": 63,
-    "n_out": 62,
+    "runs": 64,
+    "n_out": 63,
     "budget": 4,
     "every_run_out": false,
     "worst_pt": 401.28,
     "worst_over_tolerance": 105.18
    }
   ],
-  "n_out": 62,
+  "n_out": 63,
   "out_runs": [
    {
     "abs_pt": 401.28,
@@ -82,6 +96,12 @@
     "dy": 330.68,
     "size": 10.9,
     "text": "0"
+   },
+   {
+    "abs_pt": 292.85,
+    "dy": 292.85,
+    "size": 10.9,
+    "text": " \u00b7"
    },
    {
     "abs_pt": 292.45,
@@ -274,15 +294,9 @@
     "dy": -30.03,
     "size": 10.9,
     "text": "\u0014"
-   },
-   {
-    "abs_pt": 29.38,
-    "dy": 29.38,
-    "size": 8.0,
-    "text": "12"
    }
   ]
  },
- "engine": "60fe837710dee002",
+ "engine": "a4814b5246bc0114",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

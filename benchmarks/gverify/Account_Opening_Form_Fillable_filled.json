@@ -2,8 +2,8 @@
  "name": "Account_Opening_Form_Fillable_filled",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T11:55:41",
- "docxml": "53ce828842e90e650454f10750305791da653c8c3c7d541970b4ae0569c87b1f",
+ "at": "2026-12-27T17:59:13",
+ "docxml": "36c8083096e1b329ab1561011853b5a096c3f75de02bfe6ec0439e3442a28047",
  "passed": 24,
  "total": 47,
  "failed": [
@@ -33,6 +33,46 @@
  ],
  "want": 9,
  "pages": 9,
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 131.1,
+   "worst_unregistered": 48,
+   "margin_bad": [
+    {
+     "page": 9,
+     "source": 25,
+     "render": 68
+    }
+   ],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 32,
+     "worst_pt": 130.0
+    },
+    {
+     "page": 2,
+     "unregistered": 16,
+     "worst_pt": 212.1
+    },
+    {
+     "page": 4,
+     "unregistered": 25,
+     "worst_pt": 100.6
+    },
+    {
+     "page": 7,
+     "unregistered": 23,
+     "worst_pt": 472.3
+    },
+    {
+     "page": 9,
+     "unregistered": 48,
+     "worst_pt": 73.8
+    }
+   ]
+  }
+ },
  "displacement": {
   "med_dy": -38.7,
   "worst_dy": 621.1,
@@ -376,6 +416,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "a4814b5246bc0114",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

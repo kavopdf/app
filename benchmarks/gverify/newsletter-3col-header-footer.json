@@ -2,8 +2,8 @@
  "name": "newsletter-3col-header-footer",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:04:36",
- "docxml": "fa7ba420350005c9cfa63170c3e27253c165381483b17eb294e8b3b3199a4cc7",
+ "at": "2026-12-27T18:00:15",
+ "docxml": "96a707f2bc149b2d603c0ee233beee5eac405bd30ca34db8cba8ec6a1ee5cd23",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -14,25 +14,25 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": -72.7,
+  "med_dy": -72.5,
   "worst_dy": 80.3,
   "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 125,
+  "runs_matched": 129,
   "pages": [
    {
     "page": 1,
-    "runs": 125,
-    "n_out": 123,
+    "runs": 129,
+    "n_out": 127,
     "budget": 7,
     "every_run_out": false,
     "worst_pt": 80.27,
     "worst_over_tolerance": 32.34
    }
   ],
-  "n_out": 123,
+  "n_out": 127,
   "out_runs": [
    {
     "abs_pt": 80.27,
@@ -276,6 +276,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "a4814b5246bc0114",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

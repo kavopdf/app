@@ -2641,7 +2641,7 @@
   "state": "open"
  },
  "defect-group-big:font": {
-  "attempts": 6,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-23 21:59",
@@ -2679,10 +2679,15 @@
     "at": "2026-12-27 19:19",
     "outcome": "kept",
     "reason": "ATTEMPT 6/10 (27 Dec, fixer slot claimed 18:59 IST) - THE COMPUTER MODERN NAME CODE IS THE STYLE: PdfToWord.GlyphCollector.processTextPosition, the run-level style test at :2348-2350, gains the TeX face codes (subset prefix stripped): cmmi/cmsy/cmti/cmsl -> italic, cmbx -> bold. Population counted this run over the 244 corpus PDFs: exactly 6 documents carry a cm* face (the six eq-* files) - 296 CMMI10, 38 CMMI8, 32 CMSY10, 14 CMSY8 spans, all flagged italic by the source descriptor, none by the name test the engine used. 6 of 244 word/document.xml moved (the six eq-*). GOOGLE (release p2w-cmstyle-27dec, suffix cmstyle27, 6 of 6 measured): every one of the six GAINS 34c_span_weight_match, 0 lost, page count unchanged 1 page: display 36->37, fraction 33->34, inline 32->33, integral 31->32, matrix 31->32, mixed 31->32. 34c failing docs 7 -> 1 (305_vaccination_certificate remains). LO 244 of 244 re-measured on 60fe837710dee002: the same six gain 34c, 0 lost. TXT: PdfToWord is shared, txt engine 75fe1788e5113f0c -> b305f297a37e8857, restamp_txt.py --run/--apply 244 scored: 0 newly clean, 0 newly failing, 244 unchanged. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: tools/p2w-bench/FINDINGS/27DEC-FONT-ATTEMPT-6-COMPUTER-MODERN-NAME-CODE-STYLE-CLEARS-34C-ON-ALL-SIX-EQ-DOCS-27DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-28 00:20",
+    "outcome": "kept",
+    "reason": "ATTEMPT 7/10 (27 Dec, fixer slot claimed 23:11 IST) - PER-PIECE FACE AND SIZE INSIDE BORDERLESS TABLE CELLS. PdfToWord.CellSpan gains a face; sizeSpansOf/sizeSpansOfGlyphs cut on the glyph's face (after DocxWriter.faceName) as well as its size and accept a split when either differs; the borderless column-table path (PdfToWord.java, ruled=false) now carries cellSpans at all (it carried none - the ruled-grid paths were the only ones attempt 4 gave spans to); DocxWriter's per-span cell emission writes that piece's rFonts. Effect: the rupee sign the page drew in DejaVu Sans at 7.36 pt was written as Arial at 8.0 pt inside an Arial cell; now its own run, rFonts DejaVuSans, w:sz 14 (7.0 pt). 7 of 244 word/document.xml moved (salary-slip-corporate, payslip-label-left-amount-right, price-list-right-aligned-amounts, price-list-2col-dense-right-aligned, newsletter-3col-header-footer, script-gujarati-04, Account_Opening_Form_Fillable_filled). GOOGLE (release p2w-cellface-27dec, suffix cellface27c/27d, 9 of 9 scored, 0 refused): salary-slip-corporate 45/47 -> 46/47 (+53_embedded_faces); payslip-label-left-amount-right 39/42 -> 41/42 (+53_embedded_faces, +17_matched_runs); price-list-right-aligned-amounts 39/42 -> 41/42 (+53_embedded_faces, +17_matched_runs); the other 6 unchanged; 0 checks lost anywhere. 53_embedded_faces failures 5 -> 2 (Prakashan, script-tamil-01 remain). LO 244 of 244 re-measured on a4814b5246bc0114: payslip 40->41, price-list-right 40->41, salary-slip 44->45, 0 lost. TXT restamp 244 scored: 0 newly clean, 0 newly failing; txt gate PASS. Corpus table re-measured 243/243 on a4814b5246bc0114 (gate.py OK); debt ratchet: 6 documents moved and each justified in DEBT-JUSTIFIED.json in this commit (5 eq-* are attempt 6's unratcheted deepening, measured here for the first time; salary-slip 8.83 -> 8.87, +0.04) and frozen; regress.py --check PASS. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. KEPT."
    }
   ],
   "last": "27 Dec 08:49",
-  "last_attempt": "2026-12-27T13:49Z",
+  "last_attempt": "2026-12-27T18:50Z",
   "last_engine": "f696187fe",
   "last_moved": 4,
   "last_moved_from": "google",
@@ -2690,6 +2695,7 @@
   "outcomes": [
    "kept",
    "reverted",
+   "kept",
    "kept"
   ],
   "reason": "ATTEMPT 4/10 (27 Dec) - ONE RUN PER SIZE IN A SINGLE-PARAGRAPH TABLE CELL: PdfToWord.Table gains CellSpan/cellSpans, filled by sizeSpansOf/sizeSpansOfGlyphs (the same gap/word-boundary walk as textOf/glyphText; returns null unless the pieces join to the cell's own text exactly and logicalOrder leaves it alone), and DocxWriter's cell emission writes one w:r per span with its own w:sz. 5 of 244 word/document.xml moved (Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, 76_devanagari_table, script-gujarati-04, script-devanagari-heavy-08). GOOGLE 5 of 5 re-measured (release p2w-fontspan-dc5072-27dec, suffix fontspan27): deva 40/47->41/47 (10_font_sizes), 40_devanagari 43/47->45/47 (17_matched_runs, 38_list_markers), 76_devanagari_table 44/47->45/47 (17_matched_runs), gujarati 37/47 unchanged, Account form 24/47 unchanged; 0 lost. LO 244 of 244 re-measured on dc5072e4a11656a6: deva 44->45, 40_deva 42->45, 76_deva 44->46, gujarati 45->46, Account 28->28; 0 lost. 10_font_sizes failures Google 10->9. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-FONT-ATTEMPT-4-PER-SPAN-CELL-SIZES-CLEARS-10-FONT-SIZES-ON-DEVA-27DEC-fixer.md",

@@ -2,280 +2,278 @@
  "name": "price-list-right-aligned-amounts",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:07:45",
- "docxml": "cd519029de93ed4dcbf53803d2501ae3f24931410cc340ebcff3377f5c13541a",
- "passed": 39,
+ "at": "2026-12-27T17:57:16",
+ "docxml": "36575e8051ec925858f18af4e23c3a67bd3c040d7b2f1e5fb76cd046bb835193",
+ "passed": 41,
  "total": 42,
  "failed": [
-  "17_matched_runs",
-  "18_displacement",
-  "53_embedded_faces"
+  "18_displacement"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 10.3,
-  "worst_dy": 125.0,
+  "med_dy": 15.8,
+  "worst_dy": 565.9,
   "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 160,
+  "runs_matched": 201,
   "pages": [
    {
     "page": 1,
-    "runs": 160,
-    "n_out": 123,
-    "budget": 8,
+    "runs": 201,
+    "n_out": 162,
+    "budget": 11,
     "every_run_out": false,
-    "worst_pt": 124.98,
-    "worst_over_tolerance": 42.51
+    "worst_pt": 565.94,
+    "worst_over_tolerance": 199.63
    }
   ],
-  "n_out": 123,
+  "n_out": 162,
   "out_runs": [
    {
-    "abs_pt": 124.98,
-    "dy": 124.98,
+    "abs_pt": 565.94,
+    "dy": 565.94,
+    "size": 8.1,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 206.99,
+    "dy": 206.99,
+    "size": 8.1,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 126.59,
+    "dy": 126.59,
     "size": 8.4,
     "text": "6"
    },
    {
-    "abs_pt": 94.51,
-    "dy": 94.51,
+    "abs_pt": 95.37,
+    "dy": 95.37,
     "size": 8.4,
     "text": "12"
    },
    {
-    "abs_pt": 79.3,
-    "dy": 79.3,
+    "abs_pt": 80.81,
+    "dy": 80.81,
     "size": 8.4,
     "text": "2"
    },
    {
-    "abs_pt": 71.11,
-    "dy": 71.11,
+    "abs_pt": 72.18,
+    "dy": 72.18,
     "size": 8.4,
     "text": "4"
    },
    {
-    "abs_pt": 49.25,
-    "dy": 49.25,
+    "abs_pt": 50.97,
+    "dy": 50.97,
     "size": 8.4,
     "text": "12"
    },
    {
-    "abs_pt": 34.78,
-    "dy": 34.78,
+    "abs_pt": 36.96,
+    "dy": 36.96,
+    "size": 8.8,
+    "text": "1,780.00"
+   },
+   {
+    "abs_pt": 36.39,
+    "dy": 36.39,
     "size": 8.3,
     "text": "Spice grinder, manual, ceramic burr"
    },
    {
-    "abs_pt": 34.78,
-    "dy": 34.78,
+    "abs_pt": 36.39,
+    "dy": 36.39,
     "size": 8.4,
     "text": "4"
    },
    {
-    "abs_pt": 33.75,
-    "dy": 33.75,
+    "abs_pt": 35.54,
+    "dy": 35.54,
+    "size": 8.8,
+    "text": "175.00"
+   },
+   {
+    "abs_pt": 35.47,
+    "dy": 35.47,
     "size": 8.3,
     "text": "Skimmer, 30 cm, SS 304"
    },
    {
-    "abs_pt": 33.6,
-    "dy": 33.6,
+    "abs_pt": 35.39,
+    "dy": 35.39,
+    "size": 8.8,
+    "text": "210.00"
+   },
+   {
+    "abs_pt": 35.32,
+    "dy": 35.32,
     "size": 8.3,
     "text": "Rolling pin, 40 cm, SS 304"
    },
    {
-    "abs_pt": 33.14,
-    "dy": 33.14,
+    "abs_pt": 34.75,
+    "dy": 34.75,
     "size": 7.4,
     "text": "KAS-SG-01"
    },
    {
-    "abs_pt": 32.96,
-    "dy": 32.96,
+    "abs_pt": 34.68,
+    "dy": 34.68,
     "size": 7.4,
     "text": "KAS-SK-30"
    },
    {
-    "abs_pt": 32.81,
-    "dy": 32.81,
+    "abs_pt": 34.58,
+    "dy": 34.58,
+    "size": 8.8,
+    "text": "2,090.00"
+   },
+   {
+    "abs_pt": 34.53,
+    "dy": 34.53,
     "size": 7.4,
     "text": "KAS-RP-40"
    },
    {
-    "abs_pt": 32.5,
-    "dy": 32.5,
+    "abs_pt": 34.01,
+    "dy": 34.01,
     "size": 8.3,
     "text": "Handi with lid, 3 litre, induction base"
    },
    {
-    "abs_pt": 32.41,
-    "dy": 32.41,
+    "abs_pt": 33.27,
+    "dy": 33.27,
     "size": 8.4,
     "text": "6"
    },
    {
-    "abs_pt": 31.48,
-    "dy": 31.48,
+    "abs_pt": 33.16,
+    "dy": 33.16,
+    "size": 8.8,
+    "text": "620.00"
+   },
+   {
+    "abs_pt": 33.09,
+    "dy": 33.09,
     "size": 8.3,
     "text": "Serving tray, 35 x 25 cm, SS 304"
    },
    {
-    "abs_pt": 31.33,
-    "dy": 31.33,
+    "abs_pt": 33.01,
+    "dy": 33.01,
+    "size": 8.8,
+    "text": "540.00"
+   },
+   {
+    "abs_pt": 32.94,
+    "dy": 32.94,
     "size": 8.3,
     "text": "Steel tumbler, 300 ml, set of 6"
    },
    {
-    "abs_pt": 31.21,
-    "dy": 31.21,
-    "size": 8.4,
-    "text": "6"
+    "abs_pt": 32.5,
+    "dy": 32.5,
+    "size": 8.8,
+    "text": "1,390.00"
    },
    {
-    "abs_pt": 30.91,
-    "dy": 30.91,
-    "size": 8.4,
-    "text": "4"
-   },
-   {
-    "abs_pt": 30.86,
-    "dy": 30.86,
+    "abs_pt": 32.37,
+    "dy": 32.37,
     "size": 7.4,
     "text": "KAS-HD-03"
    },
    {
-    "abs_pt": 30.69,
-    "dy": 30.69,
+    "abs_pt": 32.3,
+    "dy": 32.3,
     "size": 7.4,
     "text": "KAS-ST-35"
    },
    {
-    "abs_pt": 30.61,
-    "dy": 30.61,
-    "size": 8.4,
-    "text": "6"
-   },
-   {
-    "abs_pt": 30.54,
-    "dy": 30.54,
+    "abs_pt": 32.15,
+    "dy": 32.15,
     "size": 7.4,
     "text": "KAS-TB-30"
    },
    {
-    "abs_pt": 30.53,
-    "dy": 30.53,
+    "abs_pt": 32.07,
+    "dy": 32.07,
+    "size": 8.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 31.93,
+    "dy": 31.93,
     "size": 8.3,
     "text": "Dosa tawa, 30 cm, 5 mm base"
    },
    {
-    "abs_pt": 29.76,
-    "dy": 29.76,
+    "abs_pt": 31.77,
+    "dy": 31.77,
+    "size": 8.4,
+    "text": "4"
+   },
+   {
+    "abs_pt": 31.47,
+    "dy": 31.47,
+    "size": 8.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 30.42,
+    "dy": 30.42,
+    "size": 8.8,
+    "text": "1,120.00"
+   },
+   {
+    "abs_pt": 30.4,
+    "dy": 30.4,
     "size": 8.4,
     "text": "1"
    },
    {
-    "abs_pt": 28.89,
-    "dy": 28.89,
+    "abs_pt": 30.28,
+    "dy": 30.28,
     "size": 7.4,
     "text": "KAS-DT-30"
    },
    {
-    "abs_pt": 28.55,
-    "dy": 28.55,
+    "abs_pt": 29.84,
+    "dy": 29.84,
     "size": 8.3,
     "text": "Appam patra, 12 cavity, non-stick"
    },
    {
-    "abs_pt": 26.91,
-    "dy": 26.91,
+    "abs_pt": 28.34,
+    "dy": 28.34,
+    "size": 8.8,
+    "text": "1,560.00"
+   },
+   {
+    "abs_pt": 28.2,
+    "dy": 28.2,
     "size": 7.4,
     "text": "KAS-AP-12"
    },
    {
-    "abs_pt": 26.58,
-    "dy": 26.58,
+    "abs_pt": 27.76,
+    "dy": 27.76,
     "size": 8.3,
     "text": "Milk boiler, 1.5 litre, induction base"
    },
    {
-    "abs_pt": 24.94,
-    "dy": 24.94,
+    "abs_pt": 26.12,
+    "dy": 26.12,
     "size": 7.4,
     "text": "KAS-MB-15"
-   },
-   {
-    "abs_pt": 24.31,
-    "dy": 24.31,
-    "size": 8.3,
-    "text": "Knife set, 3 pieces, SS blade, wood hand"
-   },
-   {
-    "abs_pt": 23.28,
-    "dy": 23.28,
-    "size": 8.3,
-    "text": "Colander, 24 cm, perforated, SS 304"
-   },
-   {
-    "abs_pt": 23.13,
-    "dy": 23.13,
-    "size": 8.3,
-    "text": "Scissors, kitchen, 21 cm, forged"
-   },
-   {
-    "abs_pt": 23.03,
-    "dy": 23.03,
-    "size": 8.4,
-    "text": "12"
-   },
-   {
-    "abs_pt": 22.67,
-    "dy": 22.67,
-    "size": 7.4,
-    "text": "KAS-KN-03"
-   },
-   {
-    "abs_pt": 22.49,
-    "dy": 22.49,
-    "size": 7.4,
-    "text": "KAS-CL-24"
-   },
-   {
-    "abs_pt": 22.34,
-    "dy": 22.34,
-    "size": 7.4,
-    "text": "KAS-SC-21"
-   },
-   {
-    "abs_pt": 22.18,
-    "dy": 22.18,
-    "size": 8.3,
-    "text": "Casserole, 1.5 litre, casserole set of 2"
-   },
-   {
-    "abs_pt": 21.01,
-    "dy": 21.01,
-    "size": 8.3,
-    "text": "Cutting board, 40 x 28 cm, acacia"
-   },
-   {
-    "abs_pt": 20.54,
-    "dy": 20.54,
-    "size": 7.4,
-    "text": "KAS-CS-15"
-   },
-   {
-    "abs_pt": 20.22,
-    "dy": 20.22,
-    "size": 7.4,
-    "text": "KAS-CB-40"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "a4814b5246bc0114",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

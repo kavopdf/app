@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render": "/scratch/tmp/lo-one-_xv7jk19/price-list-right-aligned-amounts.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-mz7dmv02/price-list-right-aligned-amounts.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "18_displacement",
-    "53_embedded_faces"
+    "18_displacement"
   ],
-  "engine": "60fe837710dee002",
+  "engine": "a4814b5246bc0114",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -273,8 +272,8 @@
     },
     "53_embedded_faces": {
       "source": 4,
-      "render": 3,
-      "ok": false
+      "render": 4,
+      "ok": true
     },
     "54_image_dpi": {
       "source": 0,
@@ -319,5 +318,5 @@
   "document": "price-list-right-aligned-amounts",
   "name": "price-list-right-aligned-amounts",
   "source_file": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render_file": "/scratch/tmp/lo-one-_xv7jk19/price-list-right-aligned-amounts.pdf"
+  "render_file": "/scratch/tmp/lo-one-mz7dmv02/price-list-right-aligned-amounts.pdf"
 }

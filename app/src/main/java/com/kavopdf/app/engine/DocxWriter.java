@@ -10904,8 +10904,16 @@ public final class DocxWriter {
                     for (PdfToWord.Table.CellSpan sp : csp) {
                         if (sp.text.isEmpty()) continue;
                         inner.append("<w:r><w:rPr>");
-                        if (!face.isEmpty()) {
-                            String f = esc(faceName(face));
+                        // A CELL PIECE THE PAGE DREW IN ANOTHER FACE carries that face. The
+                        // cell's own face is its largest glyph's, so a rupee sign the page
+                        // drew in DejaVu Sans inside an Arial cell was written as Arial and
+                        // 53_embedded_faces read the family gone (salary-slip-corporate,
+                        // payslip-label-left-amount-right, price-list-right-aligned-amounts).
+                        // The flow path has always split on the glyph's face (runsOf keys on
+                        // g.font); a table cell is one run and did not.
+                        String spFace = (sp.face != null && !sp.face.isEmpty()) ? sp.face : face;
+                        if (!spFace.isEmpty()) {
+                            String f = esc(faceName(spFace));
                             inner.append("<w:rFonts w:ascii=\"").append(f)
                                     .append("\" w:hAnsi=\"").append(f)
                                     .append("\" w:cs=\"").append(f).append("\"/>");

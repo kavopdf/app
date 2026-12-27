@@ -2,8 +2,8 @@
  "name": "script-gujarati-04",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:13:55",
- "docxml": "5fd1e9372064931a2963fc706e8f6f575b8dbbc4aa386552319da1df0ef52cc7",
+ "at": "2026-12-27T18:00:17",
+ "docxml": "032fe0890a5697295f87a462f0e5406bb9f3218989854992f7c69f1c50994538",
  "passed": 37,
  "total": 47,
  "failed": [
@@ -20,6 +20,20 @@
  ],
  "want": 1,
  "pages": 1,
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 1.1,
+   "worst_unregistered": 9,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 9,
+     "worst_pt": 23.1
+    }
+   ]
+  }
+ },
  "displacement": {
   "med_dy": 113.2,
   "worst_dy": 163.0,
@@ -27,19 +41,19 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 72,
+  "runs_matched": 73,
   "pages": [
    {
     "page": 1,
-    "runs": 72,
-    "n_out": 72,
+    "runs": 73,
+    "n_out": 73,
     "budget": 4,
     "every_run_out": true,
     "worst_pt": 163.03,
     "worst_over_tolerance": 51.76
    }
   ],
-  "n_out": 72,
+  "n_out": 73,
   "out_runs": [
    {
     "abs_pt": 163.03,
@@ -94,6 +108,12 @@
     "dy": 138.89,
     "size": 11.0,
     "text": "\u0a9a\u0ac2\u0a95\u0ab5\u0ab5\u0abe\u0aa8\u0ac0 \u0ab0\u0a95\u0aae"
+   },
+   {
+    "abs_pt": 135.25,
+    "dy": 135.25,
+    "size": 10.0,
+    "text": "5%"
    },
    {
     "abs_pt": 134.35,
@@ -274,15 +294,9 @@
     "dy": 113.21,
     "size": 10.0,
     "text": "(\u20b9)"
-   },
-   {
-    "abs_pt": 113.21,
-    "dy": 113.21,
-    "size": 11.0,
-    "text": "\u0ab0\u0a95\u0aae "
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "a4814b5246bc0114",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

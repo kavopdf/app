@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-mixed-07.pdf",
-  "render": "/scratch/tmp/lo-one-ijv2oszx/checkbox-mixed-07.pdf",
+  "render": "/scratch/tmp/lo-one-fsyj_hyj/checkbox-mixed-07.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -9,7 +9,7 @@
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "60fe837710dee002",
+  "engine": "a4814b5246bc0114",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -441,5 +441,5 @@
   "document": "checkbox-mixed-07",
   "name": "checkbox-mixed-07",
   "source_file": "/scratch/work/p2w/corpus/checkbox-mixed-07.pdf",
-  "render_file": "/scratch/tmp/lo-one-ijv2oszx/checkbox-mixed-07.pdf"
+  "render_file": "/scratch/tmp/lo-one-fsyj_hyj/checkbox-mixed-07.pdf"
 }

@@ -2,8 +2,8 @@
  "name": "price-list-2col-dense-right-aligned",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:07:21",
- "docxml": "14214ff0402c38ef8223ca7edbfb783fc1cface6dac1aa1fc016adeaa5ef3c1e",
+ "at": "2026-12-27T17:57:04",
+ "docxml": "023b64a3446b22c61e461c3562f7f1592d0216a80d8f9f177b35124960af75d8",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -19,11 +19,11 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 253,
+  "runs_matched": 254,
   "pages": [
    {
     "page": 1,
-    "runs": 253,
+    "runs": 254,
     "n_out": 139,
     "budget": 13,
     "every_run_out": false,
@@ -275,6 +275,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "a4814b5246bc0114",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

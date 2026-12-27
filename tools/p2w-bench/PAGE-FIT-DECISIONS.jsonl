@@ -88,3 +88,4 @@
 {"key": "781594553d87e0d6504075bd089dc8629e7001c30ed10d8e1282ed89e47c1c90", "costs": true, "doc": "one-page-rotated-180-degrees", "a": 43.32, "b": 67.85, "at": "2026-12-27T16:10:32"}
 {"key": "27d20df5c0b21af45b5798805f47c22fc922309951fe41570b39025122219305", "costs": true, "doc": "table-across-page-break-repeated-header", "a": 2.01, "b": 35.45, "at": "2026-12-27T16:10:42"}
 {"key": "a2bc8ed579213d1f32c48fb382490fddda00588dab759d352aa7fbffdc00be37", "costs": true, "doc": "very-long-single-column-table", "a": 2.36, "b": 39.25, "at": "2026-12-27T16:10:51"}
+{"key": "49c36b2a929a0b00e72401c295f2df8e7e24e53e5355c2c73a4139dce9408a30", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-27T17:51:48"}

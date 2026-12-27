@@ -434,10 +434,17 @@ public final class PdfToWord {
         public static final class CellSpan {
             public String text = "";
             public float size = Float.NaN;
+            /** The family the page drew this piece in, after DocxWriter.faceName. */
+            public String face = null;
             public CellSpan() { }
             public CellSpan(String text, float size) {
                 this.text = text == null ? "" : text;
                 this.size = size;
+            }
+            public CellSpan(String text, float size, String face) {
+                this.text = text == null ? "" : text;
+                this.size = size;
+                this.face = face;
             }
         }
 
@@ -5206,7 +5213,9 @@ public final class PdfToWord {
         StringBuilder all = new StringBuilder();
         java.util.List<Integer> ends = new java.util.ArrayList<>();
         java.util.List<Float> sizes = new java.util.ArrayList<>();
+        java.util.List<String> faces = new java.util.ArrayList<>();
         float cur = Float.NaN;
+        String curFace = null;
         Glyph prev = null;
         for (Glyph g : glyphs) {
             if (prev != null) {
@@ -5223,10 +5232,14 @@ public final class PdfToWord {
                     if (!ends.isEmpty()) ends.set(ends.size() - 1, all.length());
                 }
             }
-            if (Float.isNaN(cur) || Math.abs(g.size - cur) > 0.01f) {
+            String gf = cellFace(g.font);
+            if (Float.isNaN(cur) || Math.abs(g.size - cur) > 0.01f
+                    || !gf.equals(curFace == null ? "" : curFace)) {
                 sizes.add(g.size);
+                faces.add(gf);
                 ends.add(all.length());
                 cur = g.size;
+                curFace = gf;
             }
             all.append(g.text);
             ends.set(ends.size() - 1, all.length());
@@ -5241,16 +5254,23 @@ public final class PdfToWord {
         java.util.List<Table.CellSpan> out = new java.util.ArrayList<>();
         int start = 0;
         java.util.Set<Float> distinct = new java.util.HashSet<>();
+        java.util.Set<String> distinctFaces = new java.util.HashSet<>();
         for (int i = 0; i < ends.size(); i++) {
             int a = Math.max(start, lo), b = Math.min(ends.get(i), hi);
             if (b > a) {
-                out.add(new Table.CellSpan(raw.substring(a, b), sizes.get(i)));
+                out.add(new Table.CellSpan(raw.substring(a, b), sizes.get(i), faces.get(i)));
                 distinct.add(sizes.get(i));
+                distinctFaces.add(faces.get(i));
             }
             start = ends.get(i);
         }
-        if (out.size() < 2 || distinct.size() < 2) return null;
+        if (out.size() < 2 || (distinct.size() < 2 && distinctFaces.size() < 2)) return null;
         return out;
+    }
+
+    /** The family name the writer will write into w:rFonts for a glyph's face. */
+    private static String cellFace(String font) {
+        return font == null ? "" : DocxWriter.faceName(font);
     }
 
 
@@ -5283,7 +5303,9 @@ public final class PdfToWord {
         StringBuilder all = new StringBuilder();
         java.util.List<Integer> ends = new java.util.ArrayList<>();
         java.util.List<Float> sizes = new java.util.ArrayList<>();
+        java.util.List<String> faces = new java.util.ArrayList<>();
         float cur = Float.NaN;
+        String curFace = null;
         Glyph prev = null;
         for (Glyph g : sorted) {
             if (prev != null) {
@@ -5297,10 +5319,14 @@ public final class PdfToWord {
                     if (!ends.isEmpty()) ends.set(ends.size() - 1, all.length());
                 }
             }
-            if (Float.isNaN(cur) || Math.abs(g.size - cur) > 0.01f) {
+            String gf = cellFace(g.font);
+            if (Float.isNaN(cur) || Math.abs(g.size - cur) > 0.01f
+                    || !gf.equals(curFace == null ? "" : curFace)) {
                 sizes.add(g.size);
+                faces.add(gf);
                 ends.add(all.length());
                 cur = g.size;
+                curFace = gf;
             }
             all.append(g.text);
             ends.set(ends.size() - 1, all.length());
@@ -5315,15 +5341,17 @@ public final class PdfToWord {
         java.util.List<Table.CellSpan> out = new java.util.ArrayList<>();
         int start = 0;
         java.util.Set<Float> distinct = new java.util.HashSet<>();
+        java.util.Set<String> distinctFaces = new java.util.HashSet<>();
         for (int i = 0; i < ends.size(); i++) {
             int a = Math.max(start, lo), b = Math.min(ends.get(i), hi);
             if (b > a) {
-                out.add(new Table.CellSpan(raw.substring(a, b), sizes.get(i)));
+                out.add(new Table.CellSpan(raw.substring(a, b), sizes.get(i), faces.get(i)));
                 distinct.add(sizes.get(i));
+                distinctFaces.add(faces.get(i));
             }
             start = ends.get(i);
         }
-        if (out.size() < 2 || distinct.size() < 2) return null;
+        if (out.size() < 2 || (distinct.size() < 2 && distinctFaces.size() < 2)) return null;
         return out;
     }
 
@@ -10587,6 +10615,24 @@ public final class PdfToWord {
                 paraRow.add(cp.size() >= 2 ? cp : new ArrayList<Table.CellPara>());
             }
             t.paras.add(paraRow);
+            // THE CELL'S OWN FACES AND SIZES, one per piece, the way the ruled grid carries them.
+            // The salary slip's amount column is a cell the page drew in two faces - the rupee
+            // sign in DejaVu Sans, the digits in Liberation Sans - and a cell is one run at one
+            // face, so the sign was written as Arial and 53_embedded_faces read the family gone
+            // (salary-slip-corporate, payslip-label-left-amount-right,
+            // price-list-right-aligned-amounts). sizeSpansOf refuses any split that does not
+            // reproduce the cell's own text exactly, so the text is unchanged.
+            List<List<Table.CellSpan>> spanRow = new ArrayList<>();
+            for (int c = 0; c < columns.size(); c++) {
+                List<Line> cell = pieces.get(c);
+                List<Table.CellSpan> sp = null;
+                if (cell != null && cell.size() == 1
+                        && texts.get(c) != null && !texts.get(c).isEmpty()) {
+                    sp = sizeSpansOf(cell.get(0).glyphs, texts.get(c));
+                }
+                spanRow.add(sp);
+            }
+            t.cellSpans.add(spanRow);
             // Where each cell's own first line sits, so the writer can place it inside the row
             // from the page's y instead of at a fixed fraction of the row's pitch.
             List<Float> textYs = new ArrayList<>();

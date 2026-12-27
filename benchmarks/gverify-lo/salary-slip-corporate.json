@@ -1,14 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/salary-slip-corporate.pdf",
-  "render": "/scratch/tmp/lo-one-j07on98x/salary-slip-corporate.pdf",
-  "passed": 44,
+  "render": "/scratch/tmp/lo-one-ieqx04sx/salary-slip-corporate.pdf",
+  "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
-    "53_embedded_faces",
     "59_shape_anchor"
   ],
-  "engine": "60fe837710dee002",
+  "engine": "a4814b5246bc0114",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -466,8 +465,8 @@
     },
     "53_embedded_faces": {
       "source": 2,
-      "render": 1,
-      "ok": false
+      "render": 2,
+      "ok": true
     },
     "54_image_dpi": {
       "source": 0,
@@ -537,5 +536,5 @@
   "document": "salary-slip-corporate",
   "name": "salary-slip-corporate",
   "source_file": "/scratch/work/p2w/corpus/salary-slip-corporate.pdf",
-  "render_file": "/scratch/tmp/lo-one-j07on98x/salary-slip-corporate.pdf"
+  "render_file": "/scratch/tmp/lo-one-ieqx04sx/salary-slip-corporate.pdf"
 }

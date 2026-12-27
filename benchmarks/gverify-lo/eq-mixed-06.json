@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-mixed-06.pdf",
-  "render": "/scratch/tmp/lo-one-btj0v8oj/eq-mixed-06.pdf",
+  "render": "/scratch/tmp/lo-one-0jayrspv/eq-mixed-06.pdf",
   "passed": 31,
   "total": 42,
   "failed": [
@@ -16,7 +16,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "60fe837710dee002",
+  "engine": "a4814b5246bc0114",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -531,5 +531,5 @@
   "document": "eq-mixed-06",
   "name": "eq-mixed-06",
   "source_file": "/scratch/work/p2w/corpus/eq-mixed-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-btj0v8oj/eq-mixed-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-0jayrspv/eq-mixed-06.pdf"
 }

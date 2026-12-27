@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render": "/scratch/tmp/lo-one-p03lv7st/price-list-2col-dense-right-aligned.pdf",
+  "render": "/scratch/tmp/lo-one-6l3j9iyx/price-list-2col-dense-right-aligned.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "46_text_crossing_rule"
   ],
-  "engine": "60fe837710dee002",
+  "engine": "a4814b5246bc0114",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -47,7 +47,7 @@
     },
     "17_matched_runs": {
       "source": 254,
-      "render": 253,
+      "render": 254,
       "ok": true
     },
     "18_displacement": {
@@ -61,11 +61,11 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 253,
+        "runs_matched": 254,
         "pages": [
           {
             "page": 1,
-            "runs": 253,
+            "runs": 254,
             "n_out": 9,
             "budget": 13,
             "every_run_out": false,
@@ -242,7 +242,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "48_image_area": {
@@ -317,7 +317,7 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 0,
+      "worst_unregistered": 1,
       "margin_bad": [],
       "indent_bad": []
     }
@@ -325,5 +325,5 @@
   "document": "price-list-2col-dense-right-aligned",
   "name": "price-list-2col-dense-right-aligned",
   "source_file": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render_file": "/scratch/tmp/lo-one-p03lv7st/price-list-2col-dense-right-aligned.pdf"
+  "render_file": "/scratch/tmp/lo-one-6l3j9iyx/price-list-2col-dense-right-aligned.pdf"
 }

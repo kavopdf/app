@@ -2,49 +2,71 @@
  "name": "payslip-label-left-amount-right",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:03:39",
- "docxml": "2401c97e4d0f1489031e8d8d9dbb65f2c762b21c37c7ff2aeb8bc16fd8a275e3",
- "passed": 39,
+ "at": "2026-12-27T17:56:58",
+ "docxml": "c1cc31d3fbe14e5be5bc98d2c6347a9fa0aefc9195415bb5a7d853b9e22187b8",
+ "passed": 41,
  "total": 42,
  "failed": [
-  "17_matched_runs",
-  "18_displacement",
-  "53_embedded_faces"
+  "18_displacement"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 7.2,
+  "med_dy": 7.3,
   "worst_dy": 91.4,
   "med_dx": -0.7,
   "bad_pages": [
    0
   ],
-  "runs_matched": 100,
+  "runs_matched": 117,
   "pages": [
    {
     "page": 1,
-    "runs": 100,
-    "n_out": 82,
-    "budget": 5,
+    "runs": 117,
+    "n_out": 97,
+    "budget": 6,
     "every_run_out": false,
-    "worst_pt": 91.41,
-    "worst_over_tolerance": 38.41
+    "worst_pt": 91.4,
+    "worst_over_tolerance": 38.4
    }
   ],
-  "n_out": 82,
+  "n_out": 97,
   "out_runs": [
    {
-    "abs_pt": 91.41,
-    "dy": -91.41,
+    "abs_pt": 91.4,
+    "dy": -91.4,
     "size": 6.8,
     "text": "This is a system generated pay slip and "
    },
    {
-    "abs_pt": 91.41,
-    "dy": -91.41,
+    "abs_pt": 91.4,
+    "dy": -91.4,
     "size": 7.0,
     "text": "NPI/PAY/2026/09/0447"
+   },
+   {
+    "abs_pt": 71.68,
+    "dy": 71.68,
+    "size": 7.2,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 13.93,
+    "dy": 13.93,
+    "size": 7.6,
+    "text": "TDS deducted"
+   },
+   {
+    "abs_pt": 13.93,
+    "dy": 13.93,
+    "size": 7.6,
+    "text": "Provident fund (employee)"
+   },
+   {
+    "abs_pt": 13.93,
+    "dy": 13.93,
+    "size": 7.6,
+    "text": "Professional tax"
    },
    {
     "abs_pt": 13.92,
@@ -56,25 +78,37 @@
     "abs_pt": 13.92,
     "dy": 13.92,
     "size": 7.6,
-    "text": "Professional tax"
-   },
-   {
-    "abs_pt": 13.92,
-    "dy": 13.92,
-    "size": 7.6,
     "text": "Net pay credited"
    },
    {
-    "abs_pt": 13.92,
-    "dy": 13.92,
-    "size": 7.6,
-    "text": "TDS deducted"
+    "abs_pt": 13.68,
+    "dy": 13.68,
+    "size": 7.8,
+    "text": "8,700.00"
    },
    {
-    "abs_pt": 13.92,
-    "dy": 13.92,
-    "size": 7.6,
-    "text": "Provident fund (employee)"
+    "abs_pt": 13.68,
+    "dy": 13.68,
+    "size": 7.8,
+    "text": "15,480.00"
+   },
+   {
+    "abs_pt": 13.68,
+    "dy": 13.68,
+    "size": 7.8,
+    "text": "1,200.00"
+   },
+   {
+    "abs_pt": 13.68,
+    "dy": 13.68,
+    "size": 7.8,
+    "text": "2,02,110.00"
+   },
+   {
+    "abs_pt": 13.67,
+    "dy": 13.67,
+    "size": 7.8,
+    "text": "48,930.00"
    },
    {
     "abs_pt": 13.54,
@@ -89,6 +123,24 @@
     "text": "Gross earnings"
    },
    {
+    "abs_pt": 13.07,
+    "dy": 13.07,
+    "size": 7.8,
+    "text": "2,51,040.00"
+   },
+   {
+    "abs_pt": 11.53,
+    "dy": 11.53,
+    "size": 7.6,
+    "text": "Sick leave"
+   },
+   {
+    "abs_pt": 11.53,
+    "dy": 11.53,
+    "size": 7.6,
+    "text": "Compensatory off"
+   },
+   {
     "abs_pt": 11.52,
     "dy": 11.52,
     "size": 7.6,
@@ -101,16 +153,28 @@
     "text": "Casual leave"
    },
    {
-    "abs_pt": 11.52,
-    "dy": 11.52,
-    "size": 7.6,
-    "text": "Sick leave"
+    "abs_pt": 11.39,
+    "dy": 11.39,
+    "size": 7.9,
+    "text": "\u20b9"
    },
    {
-    "abs_pt": 11.52,
-    "dy": 11.52,
-    "size": 7.6,
-    "text": "Compensatory off"
+    "abs_pt": 11.39,
+    "dy": 11.39,
+    "size": 8.6,
+    "text": "42,725.00"
+   },
+   {
+    "abs_pt": 11.39,
+    "dy": 11.39,
+    "size": 7.9,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 11.39,
+    "dy": 11.39,
+    "size": 8.6,
+    "text": "8,155.00"
    },
    {
     "abs_pt": 11.33,
@@ -125,6 +189,18 @@
     "text": "Total deductions"
    },
    {
+    "abs_pt": 11.28,
+    "dy": 11.28,
+    "size": 7.8,
+    "text": "6.0 days"
+   },
+   {
+    "abs_pt": 11.28,
+    "dy": 11.28,
+    "size": 7.8,
+    "text": "1.0 day"
+   },
+   {
     "abs_pt": 11.27,
     "dy": 11.27,
     "size": 7.8,
@@ -137,18 +213,6 @@
     "text": "3.0 days"
    },
    {
-    "abs_pt": 11.27,
-    "dy": 11.27,
-    "size": 7.8,
-    "text": "6.0 days"
-   },
-   {
-    "abs_pt": 11.27,
-    "dy": 11.27,
-    "size": 7.8,
-    "text": "1.0 day"
-   },
-   {
     "abs_pt": 10.93,
     "dy": 10.93,
     "size": 8.0,
@@ -159,6 +223,30 @@
     "dy": 10.93,
     "size": 8.0,
     "text": "Canteen recovery"
+   },
+   {
+    "abs_pt": 10.76,
+    "dy": 10.76,
+    "size": 7.5,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 10.76,
+    "dy": 10.76,
+    "size": 8.2,
+    "text": "1,500.00"
+   },
+   {
+    "abs_pt": 10.76,
+    "dy": 10.76,
+    "size": 7.5,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 10.76,
+    "dy": 10.76,
+    "size": 8.2,
+    "text": "480.00"
    },
    {
     "abs_pt": 9.64,
@@ -183,99 +271,9 @@
     "dy": 9.34,
     "size": 7.0,
     "text": "AMOUNT (RS)"
-   },
-   {
-    "abs_pt": 9.34,
-    "dy": 9.34,
-    "size": 7.0,
-    "text": "DEDUCTIONS"
-   },
-   {
-    "abs_pt": 9.34,
-    "dy": 9.34,
-    "size": 7.0,
-    "text": "AMOUNT (RS)"
-   },
-   {
-    "abs_pt": 9.29,
-    "dy": 9.29,
-    "size": 10.0,
-    "text": "Net pay for the month"
-   },
-   {
-    "abs_pt": 9.29,
-    "dy": 9.29,
-    "size": 10.1,
-    "text": "\u20b9"
-   },
-   {
-    "abs_pt": 9.29,
-    "dy": 9.29,
-    "size": 11.0,
-    "text": "34,570.00"
-   },
-   {
-    "abs_pt": 7.63,
-    "dy": 7.63,
-    "size": 8.0,
-    "text": "Overtime (18.5 hours)"
-   },
-   {
-    "abs_pt": 7.63,
-    "dy": 7.63,
-    "size": 8.0,
-    "text": "TDS on salary"
-   },
-   {
-    "abs_pt": 7.53,
-    "dy": 7.53,
-    "size": 8.0,
-    "text": "Shift allowance"
-   },
-   {
-    "abs_pt": 7.53,
-    "dy": 7.53,
-    "size": 8.0,
-    "text": "Labour welfare fund"
-   },
-   {
-    "abs_pt": 7.43,
-    "dy": 7.43,
-    "size": 8.0,
-    "text": "Special allowance"
-   },
-   {
-    "abs_pt": 7.43,
-    "dy": 7.43,
-    "size": 8.0,
-    "text": "Professional tax"
-   },
-   {
-    "abs_pt": 7.43,
-    "dy": 7.43,
-    "size": 7.5,
-    "text": "\u20b9"
-   },
-   {
-    "abs_pt": 7.43,
-    "dy": 7.43,
-    "size": 8.2,
-    "text": "2,775.00"
-   },
-   {
-    "abs_pt": 7.43,
-    "dy": 7.43,
-    "size": 7.5,
-    "text": "\u20b9"
-   },
-   {
-    "abs_pt": 7.43,
-    "dy": 7.43,
-    "size": 8.2,
-    "text": "1,450.00"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "a4814b5246bc0114",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

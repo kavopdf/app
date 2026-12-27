@@ -2,37 +2,48 @@
  "name": "salary-slip-corporate",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:03:51",
- "docxml": "dbef37d8819da165aa782191f5c0d11404eaba0bc16d28030d503cfdc0b9a31e",
- "passed": 45,
+ "at": "2026-12-27T17:57:22",
+ "docxml": "12a5291564bb3050f8a3636511150929f02cba4d683646d4fc3c15f76c612174",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "53_embedded_faces"
+  "18_displacement"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 10.0,
-  "worst_dy": 23.2,
+  "med_dy": 10.8,
+  "worst_dy": 49.6,
   "med_dx": -0.5,
   "bad_pages": [
    0
   ],
-  "runs_matched": 147,
+  "runs_matched": 155,
   "pages": [
    {
     "page": 1,
-    "runs": 147,
-    "n_out": 142,
+    "runs": 155,
+    "n_out": 150,
     "budget": 8,
     "every_run_out": false,
-    "worst_pt": 23.23,
-    "worst_over_tolerance": 9.48
+    "worst_pt": 49.58,
+    "worst_over_tolerance": 19.14
    }
   ],
-  "n_out": 142,
+  "n_out": 150,
   "out_runs": [
+   {
+    "abs_pt": 49.58,
+    "dy": 49.58,
+    "size": 7.4,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 24.38,
+    "dy": 24.38,
+    "size": 7.4,
+    "text": "\u20b9"
+   },
    {
     "abs_pt": 23.23,
     "dy": 23.23,
@@ -260,21 +271,9 @@
     "dy": 17.03,
     "size": 7.0,
     "text": "5,616"
-   },
-   {
-    "abs_pt": 17.03,
-    "dy": 17.03,
-    "size": 7.0,
-    "text": "5,616"
-   },
-   {
-    "abs_pt": 17.03,
-    "dy": 17.03,
-    "size": 7.0,
-    "text": "5,616"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "a4814b5246bc0114",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }
