@@ -2,7 +2,7 @@
  "name": "375_attendance_register",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T09:43:31",
+ "at": "2026-12-27T00:06:44",
  "docxml": "d6f8e9acd098fe9171f0343d670a0d3ec2b15b508ac41b0ae750d3ad0ec39a37",
  "passed": 44,
  "total": 47,
@@ -276,6 +276,6 @@
    }
   ]
  },
- "engine": "86cd59adce42ed88",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "a2bf1e37da63c69e",
+ "checks_stamp": "sha1:a51383bba7177e00"
 }

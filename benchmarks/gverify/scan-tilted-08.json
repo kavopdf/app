@@ -2,7 +2,7 @@
  "name": "scan-tilted-08",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-26T12:04:47",
+ "at": "2026-12-27T00:18:39",
  "docxml": "0d8411c16b0cc65a2217d2067235324c81aa93af1a563beafbf13b475986b8ac",
  "passed": 41,
  "total": 41,
@@ -19,6 +19,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "658d89848a3cca19",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "a2bf1e37da63c69e",
+ "checks_stamp": "sha1:a51383bba7177e00"
 }
