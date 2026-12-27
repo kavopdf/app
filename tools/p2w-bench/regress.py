@@ -1823,8 +1823,23 @@ def docx_regressions(gbase=None):
     # two check codes name the same defect differently, and a re-score in which no document got
     # worse must not read as a loss. A row with no name record on either side is named and skipped,
     # never silently dropped.
+    # THE SCOPE IS EVERY DOCUMENT, NOT ONLY THE ONES WHOSE BYTES MOVED.
+    #
+    # Measured 27 Dec 2026 (fixer slot 06:17 IST): the 27DEC tablechecks page-reader correction
+    # (tools/p2w-bench/tablechecks.py) changes exactly two verdicts on one document -
+    # 75_merged_header_cell_three_columns 65_table_span_down (1,1,False)->(1,0,True) and
+    # 66_table_cell_width (1,0,True)->(1,1,False) - and moves no .docx byte. Its failed set swaps
+    # 64,65 -> 64,66 at the same 43/47, so the count clause reads 43 -> 43 and is silent; and
+    # because this loop ran over HEAD_STALE only, and a document whose word/document.xml did not
+    # move is not in HEAD_STALE, the name clause was silent too. A check that passed became a
+    # check that failed and the gate would print PASS.
+    #
+    # A check name that was passing and now fails is a document getting worse whatever moved its
+    # bytes - a check-side change moves no byte at all. So the loop is every document present on
+    # both sides; the checks_stamp guard inside it is what keeps a re-score under a different
+    # check code from reading as a loss.
     _stale_names = []
-    for _d in sorted(HEAD_STALE):
+    for _d in sorted(set(HEAD_FAILED_NAMES) & set(NOW_FAILED_NAMES)):
         _old = HEAD_FAILED_NAMES.get(_d)
         _new = NOW_FAILED_NAMES.get(_d)
         if _old is None or _new is None:
@@ -1838,13 +1853,15 @@ def docx_regressions(gbase=None):
         if _added:
             _stale_names.append((_d, _added))
     if _stale_names:
-        _lines = ['%d document(s) whose bytes this change moved newly fail Google check(s) the'
-                  ' committed verdict passed:' % len(_stale_names)]
+        _lines = ['%d document(s) newly fail Google check(s) the committed verdict passed:'
+                  % len(_stale_names)]
         for _d, _names in _stale_names[:10]:
             _lines.append('  %s  newly fails %s' % (_d, ', '.join(_names)))
-        _lines.append('A document whose word/document.xml moved is the one case a before/after'
-                      ' comparison is FOR - the check-count clause above cannot see it because a'
-                      ' count does not name the check, and this row left g_before as HEAD_STALE.')
+        _lines.append('A check name is not a count: the check-count clause above cannot see a'
+                      ' document that swaps one failing check for another, and it is blind to a'
+                      ' document whose bytes did not move at all - a check-side change moves no'
+                      ' byte. A document whose word/document.xml moved is still the case a'
+                      ' before/after comparison is FOR.')
         return _kept, chr(10).join(_lines)
     # A DISPLACEMENT COMPARISON ACROSS TWO CHECK CODES IS NOT A COMPARISON. Say so, and name the
     # documents, so the skip is evidence a reader can act on rather than a detector going quiet.

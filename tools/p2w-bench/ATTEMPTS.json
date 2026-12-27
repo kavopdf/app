@@ -3197,7 +3197,7 @@
   "state": "open"
  },
  "defect-group-big:table": {
-  "attempts": 6,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-20 03:11",
@@ -3228,10 +3228,16 @@
     "at": "2026-12-27 02:13",
     "outcome": "reverted",
     "reason": "ATTEMPT 6/10 (27 Dec 01:50 IST slot) - THE CHECK-SIDE FALSE POSITIVE THE 26 DEC TABLE FINDING NAMED, BUILT AND MEASURED ON THE FULL CORPUS. Change: tools/p2w-bench/tablechecks.py - _page_rects split a lattice rectangle on the rules the page draws inside it (_page_walls/_cut/_walls from tablegrid._segments) and on the glyph bands its text occupies (_page_bands), replacing the bounding-box cells; measure() builds ptabs through TG.page_spans/page_tables/fill_text so the page side carries _spans/_vw/_hw. Measured: tablechecks.checks_for over all 244 documents before and after - 15 documents fail any of 62-66 both sides, and EXACTLY ONE document changes: 75_merged_header_cell_three_columns 65_table_span_down False->True and 66_table_cell_width True->False. The 65 false positive is real and cleared; but the same change charges a NEW failure of 66 on the same document (its row-0/1 gridSpan=2 cell covers a rule the page draws at x=456 - a true defect the old bounding box hid), so the document loses a check: 43/47 -> 43/47 with 65 out and 66 in. REFUSED - OWNERSHIP 4d, a document may not lose a check - and reverted. The strictly-smaller row-band-only variant (no walls) measured the same 66 flip. PROVED: the page reader is wrong about 65 and the docx is wrong about 64/66 at once; no change to the measurer alone clears this document, and the engine lever (emit two cells for the last two header columns) is a rule for one document."
+   },
+   {
+    "at": "2026-12-27 06:31",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 7/10 (27 Dec, fixer slot 06:17 IST) - THE PAGE READER'S BOUNDING BOX READ AS A CELL. Applied the 27DEC tablechecks page-reader correction (FINDINGS/27DEC-defeA-04-...): _walls/_cut/_page_bands/_page_rects + measure() takes page_spans per page. Control before patch reproduces the stored 62-66 failed lists exactly on all 244 (source PDF + tree .docx; tablechecks reads no render): 62:5 63:6 64:1 65:3 66:8, 0 mismatches. After: exactly 2 verdicts change, on 1 document - 75_merged_header_cell_three_columns 65_table_span_down (1,1,False)->(1,0,True) and 66_table_cell_width (1,0,True)->(1,1,False); 62:5 63:6 64:1 65:2 66:9; the other 243 documents unchanged; the document stays 43/47 with its failed set swapped 64,65 -> 64,66. REVERTED: it clears a proven false positive (65) only by making a check that passed (66) newly fail on the same document - the .docx really does fuse two columns the page draws apart at x=456 in row 1, so 66's pass today was vacuous and the swap is a name change, not a gain. No document becomes clean from it, and the tree's regress name clause does not see the swap only because it is scoped to HEAD_STALE (a scope bug recorded this run). checks_stamp is sha1(verify_google.py) only, so a tablechecks change leaves all 244 records reading current - a second hole recorded this run."
    }
   ],
-  "last_attempt": "2026-12-26T20:43Z",
+  "last_attempt": "2026-12-27T01:01Z",
   "outcomes": [
+   "reverted",
    "reverted"
   ],
   "state": "open"
@@ -3544,7 +3550,9 @@
   "reasons": [
    "zip-clock determinism landed (DocxWriter.entry + FIXED_ZIP_TIME). Same PDF twice 2s apart: HEAD gave bcf65fe4/ee125305, patched gives 36d234c1 both runs. 0 of 244 .docx moved; regress --stamp + --check exit 0, no new debt. Group owns no Google check so no document goes clean from it; the gain is that every before/after instrument now compares content, not a build timestamp."
   ],
-  "state": "open"
+  "skipped_at": "2026-12-27T01:01Z",
+  "state": "skipped",
+  "why": "VERIFIED CLOSED by measurement on the engine in the tree (a2bf1e37da63c69e): the group's own checks are the four Google check ids carrying the key 'image' - 08_image_count, 39_image_position, 48_image_area, 54_image_dpi - each emitted unconditionally in verify_google.py (no abstain branch) and each failing on 0 of 244 documents in the Google store (244 of 244 records on a2bf1e37da63c69e) and 0 of 244 in the LibreOffice store; page-count refusals 0 of 244 on both gates, so the group's page-count subject is gone too. Same test as defect-group-big:annotation and defect-group-big:encoding."
  },
  "defect-group:instrument_failure_retirement": {
   "attempts": 1,

@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "06:32",
+        "claim": 1798332446.5606337,
+        "result": "CLOSABLE BY MEASUREMENT: 4 Google check ids carry the key image (08_image_count, 39_image_position, 48_image_area, 54_image_dpi), all emitted unconditionally, all 0 of 244 in both stores on engine a2bf1e37da63c69e; 0 page-count refusals both gates",
+        "role": "Explore",
+        "title": "defect-group:image measurement closure"
+      },
+      {
+        "at": "06:32",
+        "claim": 1798332446.5606337,
+        "result": "NOT LANDABLE: patch applies after a hunk-header fix and changes exactly 2 verdicts on 1 of 244 (75_merged 65 pass, 66 fail; count stays 43/47); regress name clause cannot see it because it is scoped to HEAD_STALE; checks_stamp hashes verify_google.py only, not tablechecks.py/tablegrid.py",
+        "role": "Explore",
+        "title": "tablechecks page-reader patch landability"
+      }
+    ],
     "agents_for_claim": 1798332446.5606337
   },
   "fixer_doing": "column attempt 5 landed (60 false positive on 3 docs); restamping the other 189 Google records onto the new check code",
