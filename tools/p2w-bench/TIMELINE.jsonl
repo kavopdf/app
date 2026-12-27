@@ -5589,3 +5589,19 @@
 {"t": 1798331746.8681006, "ist": "06:05:46", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798331749.8560083, "ist": "06:05:49", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798331749.8907218, "ist": "06:05:49", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798331744.2786505, "ist": "06:05:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798331752.9412923, "ist": "06:05:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798331815.0924203, "ist": "06:06:55", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798331831.6989553, "ist": "06:07:11", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798331833.6870332, "ist": "06:07:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798331833.7117229, "ist": "06:07:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798331844.1542044, "ist": "06:07:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798331844.1846676, "ist": "06:07:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798331850.6475987, "ist": "06:07:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798331850.674709, "ist": "06:07:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798331863.9533436, "ist": "06:07:43", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798331863.9810667, "ist": "06:07:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798331870.514773, "ist": "06:07:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798331870.542096, "ist": "06:07:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798331921.7385914, "ist": "06:08:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798331938.2188401, "ist": "06:08:58", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
