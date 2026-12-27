@@ -1,14 +1,20 @@
 {
 "changed": [
-"03_stamp_vertical_90deg",
-"04_stamp_180deg_upside_down"
+"40_devanagari_shaping_font",
+"76_devanagari_table",
+"Account_Opening_Form_Fillable_filled",
+"script-devanagari-heavy-08",
+"script-gujarati-04"
 ],
 "unmeasured": [],
 "todo": [
-"03_stamp_vertical_90deg",
-"04_stamp_180deg_upside_down"
+"40_devanagari_shaping_font",
+"76_devanagari_table",
+"Account_Opening_Form_Fillable_filled",
+"script-devanagari-heavy-08",
+"script-gujarati-04"
 ],
 "of": 244,
-"at": "2026-12-26T22:25:57",
-"engine": "a2bf1e37da63c69e"
+"at": "2026-12-27T03:08:41",
+"engine": "dc5072e4a11656a6"
 }

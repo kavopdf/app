@@ -1,14 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/script-devanagari-heavy-08.pdf",
-  "render": "/scratch/tmp/lo-one-pf2z7awv/script-devanagari-heavy-08.pdf",
-  "passed": 44,
+  "render": "/scratch/tmp/lo-one-mnohf4ma/script-devanagari-heavy-08.pdf",
+  "passed": 45,
   "total": 47,
   "failed": [
-    "10_font_sizes",
     "18_displacement",
     "47_margins"
   ],
-  "engine": "a2bf1e37da63c69e",
+  "engine": "dc5072e4a11656a6",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -33,8 +32,8 @@
     },
     "10_font_sizes": {
       "source": 5,
-      "render": 3,
-      "ok": false
+      "render": 4,
+      "ok": true
     },
     "13_text_colours": {
       "source": 4,
@@ -207,7 +206,7 @@
     },
     "47_margins": {
       "source": 0.8,
-      "render": 19,
+      "render": 12,
       "ok": false
     },
     "48_image_area": {
@@ -265,7 +264,7 @@
     },
     "59_shape_anchor": {
       "source": 33,
-      "render": 15,
+      "render": 33,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -307,12 +306,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.8,
-      "worst_unregistered": 19,
+      "worst_unregistered": 12,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 19,
+          "unregistered": 12,
           "worst_pt": 9.3
         }
       ]
@@ -321,5 +320,5 @@
   "document": "script-devanagari-heavy-08",
   "name": "script-devanagari-heavy-08",
   "source_file": "/scratch/work/p2w/corpus/script-devanagari-heavy-08.pdf",
-  "render_file": "/scratch/tmp/lo-one-pf2z7awv/script-devanagari-heavy-08.pdf"
+  "render_file": "/scratch/tmp/lo-one-mnohf4ma/script-devanagari-heavy-08.pdf"
 }

@@ -1,26 +1,13 @@
 {
- "agents": [
-  "defeA-06",
-  "defeB-06"
- ],
- "attempts": 2,
- "class": "defect-group-big:table",
- "counted": [
-  [
-   "defect-group-big:column",
-   7
-  ],
-  [
-   "defect-group-big:table",
-   1
-  ]
- ],
- "docs_improved": 8,
- "ended": "08:09",
- "ended_ts": 1798339167.2035513,
- "kept": 2,
- "needs_human": 0,
+ "started_ts": 1798339949.3413181,
+ "started": "08:22",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "07:02",
- "started_ts": 1798335171.5261824
+ "needs_human": 0
 }

@@ -1,14 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/76_devanagari_table.pdf",
-  "render": "/scratch/tmp/lo-one-95ri9zgz/76_devanagari_table.pdf",
-  "passed": 44,
+  "render": "/scratch/tmp/lo-one-e68a_k3k/76_devanagari_table.pdf",
+  "passed": 46,
   "total": 47,
   "failed": [
-    "18_displacement",
-    "34a_span_size_match",
-    "47_margins"
+    "18_displacement"
   ],
-  "engine": "a2bf1e37da63c69e",
+  "engine": "dc5072e4a11656a6",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -33,7 +31,7 @@
     },
     "10_font_sizes": {
       "source": 2,
-      "render": 1,
+      "render": 2,
       "ok": true
     },
     "13_text_colours": {
@@ -92,8 +90,8 @@
       }
     },
     "23_line_pitch": {
-      "source": 26.5,
-      "render": 25.2,
+      "source": 14.9,
+      "render": 15.2,
       "ok": true
     },
     "25_invisible_text": {
@@ -128,8 +126,8 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 83,
-      "ok": false
+      "render": 100,
+      "ok": true
     },
     "34b_span_colour_match": {
       "source": 100,
@@ -148,7 +146,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 24,
+      "render": 40,
       "ok": true
     },
     "37_super_subscript": {
@@ -201,8 +199,8 @@
     },
     "47_margins": {
       "source": 0.6,
-      "render": 6,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -259,7 +257,7 @@
     },
     "59_shape_anchor": {
       "source": 51,
-      "render": 19,
+      "render": 51,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -301,19 +299,13 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.6,
-      "worst_unregistered": 6,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 6,
-          "worst_pt": 2.6
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "76_devanagari_table",
   "name": "76_devanagari_table",
   "source_file": "/scratch/work/p2w/corpus/76_devanagari_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-95ri9zgz/76_devanagari_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-e68a_k3k/76_devanagari_table.pdf"
 }

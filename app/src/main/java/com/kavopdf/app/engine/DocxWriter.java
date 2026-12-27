@@ -10891,7 +10891,44 @@ public final class DocxWriter {
                     inner.append("<w:ind w:left=\"").append(indTw).append("\"/>");
                 }
                 inner.append("</w:pPr>");
-                if (!cell.isEmpty()) {
+                // A CELL THE PAGE DREW IN MORE THAN ONE SIZE is written one run per size-run.
+                // A cell's string is ONE run at the cell's largest glyph size, so a smaller size
+                // the page drew inside it (the Devanagari conjunct table's "+" separators at
+                // 10.5 pt inside 11 pt cells) was never written at all and 10_font_sizes could
+                // not see it. sizeSpansOf refuses any split that does not reproduce the cell's
+                // own text, so the text is unchanged and only the size of each piece differs;
+                // a cell whose text the tick pass altered keeps the single run.
+                java.util.List<PdfToWord.Table.CellSpan> csp =
+                        (c < row.size() && cell.equals(row.get(c))) ? t.spansAt(r, c) : null;
+                if (csp != null && csp.size() > 1) {
+                    for (PdfToWord.Table.CellSpan sp : csp) {
+                        if (sp.text.isEmpty()) continue;
+                        inner.append("<w:r><w:rPr>");
+                        if (!face.isEmpty()) {
+                            String f = esc(faceName(face));
+                            inner.append("<w:rFonts w:ascii=\"").append(f)
+                                    .append("\" w:hAnsi=\"").append(f)
+                                    .append("\" w:cs=\"").append(f).append("\"/>");
+                        }
+                        if (cellBold || isBoldFace(face)
+                                || (r == 0 && t.header && face.isEmpty())) {
+                            inner.append("<w:b/>");
+                        }
+                        if (cellItalic) inner.append("<w:i/>");
+                        if (r < t.colors.size() && c < t.colors.get(r).size()) {
+                            int cellColor = t.colors.get(r).get(c);
+                            if (cellColor >= 0) {
+                                inner.append(String.format("<w:color w:val=\"%06X\"/>",
+                                        cellColor & 0xFFFFFF));
+                            }
+                        }
+                        int half = Math.max(2, halfPointsDown(sp.size));
+                        inner.append("<w:sz w:val=\"").append(half)
+                                .append("\"/><w:szCs w:val=\"").append(half).append("\"/>");
+                        inner.append("</w:rPr><w:t xml:space=\"preserve\">")
+                                .append(esc(sp.text)).append("</w:t></w:r>");
+                    }
+                } else if (!cell.isEmpty()) {
                     inner.append("<w:r><w:rPr>");
                     // Written in schema order - rFonts, b, i, color, sz, szCs. It was sz, szCs,
                     // rFonts, color, b, which is not the order the schema defines; a reader

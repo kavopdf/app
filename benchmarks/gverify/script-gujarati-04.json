@@ -2,8 +2,8 @@
  "name": "script-gujarati-04",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T01:55:23",
- "docxml": "b757ae6d0cbf56e7f4bca6e60a9a0305cef8af40e7199fe9122b9e671a414f2e",
+ "at": "2026-12-27T03:05:20",
+ "docxml": "5fd1e9372064931a2963fc706e8f6f575b8dbbc4aa386552319da1df0ef52cc7",
  "passed": 37,
  "total": 47,
  "failed": [
@@ -21,25 +21,25 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 102.1,
+  "med_dy": 113.2,
   "worst_dy": 163.0,
-  "med_dx": -0.1,
+  "med_dx": 0.0,
   "bad_pages": [
    0
   ],
-  "runs_matched": 60,
+  "runs_matched": 72,
   "pages": [
    {
     "page": 1,
-    "runs": 60,
-    "n_out": 60,
-    "budget": 3,
+    "runs": 72,
+    "n_out": 72,
+    "budget": 4,
     "every_run_out": true,
     "worst_pt": 163.03,
     "worst_over_tolerance": 51.76
    }
   ],
-  "n_out": 60,
+  "n_out": 72,
   "out_runs": [
    {
     "abs_pt": 163.03,
@@ -78,6 +78,12 @@
     "text": ": "
    },
    {
+    "abs_pt": 143.1,
+    "dy": 143.1,
+    "size": 11.0,
+    "text": "\u0a95\u0abf\u0ab2\u0acb"
+   },
+   {
     "abs_pt": 138.9,
     "dy": 138.9,
     "size": 10.0,
@@ -114,6 +120,18 @@
     "text": "\u20b9 2,670.00"
    },
    {
+    "abs_pt": 120.18,
+    "dy": 120.18,
+    "size": 10.0,
+    "text": "12 "
+   },
+   {
+    "abs_pt": 120.18,
+    "dy": 120.18,
+    "size": 11.0,
+    "text": "\u0aa8\u0a82\u0a97"
+   },
+   {
     "abs_pt": 119.29,
     "dy": 119.29,
     "size": 10.0,
@@ -136,6 +154,18 @@
     "dy": 118.99,
     "size": 11.0,
     "text": "\u0ab8\u0ac2\u0ab0\u0acd\u0aaf\u0aae\u0ac1\u0a96\u0ac0 \u0aa4\u0ac7\u0ab2"
+   },
+   {
+    "abs_pt": 118.99,
+    "dy": 118.99,
+    "size": 10.0,
+    "text": "5 "
+   },
+   {
+    "abs_pt": 118.99,
+    "dy": 118.99,
+    "size": 11.0,
+    "text": "\u0ab2\u0abf\u0a9f\u0ab0"
    },
    {
     "abs_pt": 118.09,
@@ -162,6 +192,12 @@
     "text": "\u0a96\u0abe\u0a82\u0aa1"
    },
    {
+    "abs_pt": 116.9,
+    "dy": 116.9,
+    "size": 10.0,
+    "text": "10 "
+   },
+   {
     "abs_pt": 116.0,
     "dy": 116.0,
     "size": 10.0,
@@ -184,6 +220,12 @@
     "dy": 115.0,
     "size": 11.0,
     "text": "\u0a98\u0a89\u0a82\u0aa8\u0acb \u0ab2\u0acb\u0a9f"
+   },
+   {
+    "abs_pt": 115.0,
+    "dy": 115.0,
+    "size": 10.0,
+    "text": "25 "
    },
    {
     "abs_pt": 114.11,
@@ -222,67 +264,25 @@
     "text": "\u0a9c\u0aa5\u0acd\u0aa5\u0acb"
    },
    {
-    "abs_pt": 91.03,
-    "dy": 91.03,
+    "abs_pt": 113.21,
+    "dy": 113.21,
     "size": 11.0,
-    "text": "\u0a9a\u0ac1\u0a95\u0ab5\u0aa3\u0ac0"
+    "text": "\u0aad\u0abe\u0ab5 "
    },
    {
-    "abs_pt": 91.03,
-    "dy": 91.03,
-    "size": 11.0,
-    "text": "\u0ab0\u0acb\u0a95\u0aa1   "
-   },
-   {
-    "abs_pt": 91.03,
-    "dy": 91.03,
+    "abs_pt": 113.21,
+    "dy": 113.21,
     "size": 10.0,
-    "text": "|   "
+    "text": "(\u20b9)"
    },
    {
-    "abs_pt": 91.03,
-    "dy": 91.03,
+    "abs_pt": 113.21,
+    "dy": 113.21,
     "size": 11.0,
-    "text": "\u0aae\u0ac1\u0aa6\u0aa4"
-   },
-   {
-    "abs_pt": 91.03,
-    "dy": 91.03,
-    "size": 10.0,
-    "text": ": "
-   },
-   {
-    "abs_pt": 91.03,
-    "dy": 91.03,
-    "size": 11.0,
-    "text": "\u0aa4\u0abe\u0aa4\u0acd\u0a95\u0abe\u0ab2\u0abf\u0a95"
-   },
-   {
-    "abs_pt": 77.34,
-    "dy": 77.34,
-    "size": 10.0,
-    "text": ": 12, "
-   },
-   {
-    "abs_pt": 77.34,
-    "dy": 77.34,
-    "size": 11.0,
-    "text": "\u0aae\u0abe\u0aa3\u0ac7\u0a95 \u0a9a\u0acb\u0a95"
-   },
-   {
-    "abs_pt": 77.34,
-    "dy": 77.34,
-    "size": 10.0,
-    "text": ", "
-   },
-   {
-    "abs_pt": 77.34,
-    "dy": 77.34,
-    "size": 11.0,
-    "text": "\u0a85\u0aae\u0aa6\u0abe\u0ab5\u0abe\u0aa6 \u2013 "
+    "text": "\u0ab0\u0a95\u0aae "
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
+ "engine": "dc5072e4a11656a6",
  "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

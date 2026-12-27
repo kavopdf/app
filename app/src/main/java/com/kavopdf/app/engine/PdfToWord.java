@@ -423,6 +423,40 @@ public final class PdfToWord {
         }
 
         /**
+         * ONE SIZE-RUN of a single-paragraph cell: the text the page drew at one size.
+         *
+         * <p>A cell's string is written as ONE run at the cell's own size, which is the size of
+         * its largest glyph. A cell the page drew in two sizes - the Devanagari conjunct table
+         * draws its "+" separators at 10.5 pt inside 11 pt cells - therefore reached Word as one
+         * size and the second size was never written at all. This carries the pieces, in
+         * reading order, so the writer can write one run per size.
+         */
+        public static final class CellSpan {
+            public String text = "";
+            public float size = Float.NaN;
+            public CellSpan() { }
+            public CellSpan(String text, float size) {
+                this.text = text == null ? "" : text;
+                this.size = size;
+            }
+        }
+
+        /**
+         * PER-CELL SIZE-RUNS for a single-paragraph cell, when the page drew it in more than
+         * one size. Empty (or a null entry) means "one run at the cell's size", exactly as
+         * before - only a cell whose own glyphs disagree is described here.
+         */
+        public final List<List<List<CellSpan>>> cellSpans = new ArrayList<>();
+
+        /** The size-runs of cell (r, c), or null when the cell has none. */
+        public List<CellSpan> spansAt(int r, int c) {
+            if (r < 0 || r >= cellSpans.size()) return null;
+            List<List<CellSpan>> row = cellSpans.get(r);
+            if (row == null || c < 0 || c >= row.size()) return null;
+            return row.get(c);
+        }
+
+        /**
          * The paragraphs the page drew in cell (r, c), top to bottom - empty when the cell is a
          * single paragraph and {@link #rows} describes it.
          */
@@ -5138,6 +5172,143 @@ public final class PdfToWord {
         return logicalOrder(sb.toString());
     }
 
+    /**
+     * A cell line's glyphs split into the sizes the page drew them at, or null when the split
+     * cannot be proved to reproduce the cell's own text exactly.
+     *
+     * <p>The walk is {@link #textOf}'s, character for character - the same gap test, the same
+     * word-boundary rule - and a piece is cut where the glyph's size changes. The result is
+     * returned ONLY when the pieces join to the text the cell already carries and logical order
+     * leaves that text alone: a split that could reorder or lose a character is refused, because
+     * a missing size is a defect and a missing character is the product.
+     */
+    private static List<Table.CellSpan> sizeSpansOf(List<Glyph> glyphs, String text) {
+        if (glyphs == null || glyphs.isEmpty() || text == null || text.isEmpty()) return null;
+        if (text.indexOf('\n') >= 0) return null;
+        boolean backward = glyphs.get(0).mirror;
+        StringBuilder all = new StringBuilder();
+        java.util.List<Integer> ends = new java.util.ArrayList<>();
+        java.util.List<Float> sizes = new java.util.ArrayList<>();
+        float cur = Float.NaN;
+        Glyph prev = null;
+        for (Glyph g : glyphs) {
+            if (prev != null) {
+                float gap = backward ? (prev.x - g.x) - prev.width
+                                     : g.x - (prev.x + prev.width);
+                float gs = g.sizePt > 0f ? g.sizePt : Math.max(1f, Math.round(g.size));
+                boolean prevAdvances = prev.width > prev.size * 0.05f;
+                boolean nextAdvances = g.width > g.size * 0.05f;
+                boolean willSpace = prevAdvances && nextAdvances
+                        && (gap > gs * 0.18f || gap < -gs * 0.6f)
+                        && all.length() > 0 && all.charAt(all.length() - 1) != ' ';
+                if (willSpace) {
+                    all.append(' ');
+                    if (!ends.isEmpty()) ends.set(ends.size() - 1, all.length());
+                }
+            }
+            if (Float.isNaN(cur) || Math.abs(g.size - cur) > 0.01f) {
+                sizes.add(g.size);
+                ends.add(all.length());
+                cur = g.size;
+            }
+            all.append(g.text);
+            ends.set(ends.size() - 1, all.length());
+            prev = g;
+        }
+        String raw = all.toString();
+        if (!logicalOrder(raw).equals(raw)) return null;
+        int lo = 0, hi = raw.length();
+        while (lo < hi && Character.isWhitespace(raw.charAt(lo))) lo++;
+        while (hi > lo && Character.isWhitespace(raw.charAt(hi - 1))) hi--;
+        if (!raw.substring(lo, hi).equals(text)) return null;
+        java.util.List<Table.CellSpan> out = new java.util.ArrayList<>();
+        int start = 0;
+        java.util.Set<Float> distinct = new java.util.HashSet<>();
+        for (int i = 0; i < ends.size(); i++) {
+            int a = Math.max(start, lo), b = Math.min(ends.get(i), hi);
+            if (b > a) {
+                out.add(new Table.CellSpan(raw.substring(a, b), sizes.get(i)));
+                distinct.add(sizes.get(i));
+            }
+            start = ends.get(i);
+        }
+        if (out.size() < 2 || distinct.size() < 2) return null;
+        return out;
+    }
+
+
+    /**
+     * The same split for a table cell's glyph list, walked the way {@link #glyphText} joins it
+     * (the ruled-grid path). Returns null on anything that walk would reorder or turn into more
+     * than one line - the cell keeps its single run exactly as before.
+     */
+    private static List<Table.CellSpan> sizeSpansOfGlyphs(List<Glyph> gs, String text) {
+        if (gs == null || gs.isEmpty() || text == null || text.isEmpty()) return null;
+        if (text.indexOf('\n') >= 0) return null;
+        List<Glyph> sorted = orderedByRun(gs);
+        if (sorted == null) {
+            sorted = new ArrayList<>(gs);
+            Collections.sort(sorted, new Comparator<Glyph>() {
+                @Override
+                public int compare(Glyph a, Glyph b) {
+                    if (Math.abs(a.y - b.y) > 2f) return Float.compare(a.y, b.y);
+                    return Float.compare(a.x, b.x);
+                }
+            });
+        }
+        java.util.List<Float> cg = new java.util.ArrayList<>();
+        for (int k = 1; k < sorted.size(); k++) {
+            Glyph a = sorted.get(k - 1), b = sorted.get(k);
+            if (Math.abs(a.y - b.y) <= 2f) cg.add(b.x - (a.x + a.width));
+        }
+        java.util.Collections.sort(cg);
+        float cellMedian = cg.isEmpty() ? 3f : cg.get(cg.size() / 2);
+        StringBuilder all = new StringBuilder();
+        java.util.List<Integer> ends = new java.util.ArrayList<>();
+        java.util.List<Float> sizes = new java.util.ArrayList<>();
+        float cur = Float.NaN;
+        Glyph prev = null;
+        for (Glyph g : sorted) {
+            if (prev != null) {
+                if (Math.abs(g.y - prev.y) > Math.max(2f, prev.size * 0.5f)) return null;
+                float gap = g.x - (prev.x + prev.width);
+                if (gap > Math.max(24f, cellMedian * 2.5f)) return null;
+                boolean prevAdvances = prev.width > prev.size * 0.05f;
+                if (prevAdvances && gap > Math.max(1.5f, prev.size * 0.18f)
+                        && all.length() > 0 && all.charAt(all.length() - 1) != ' ') {
+                    all.append(' ');
+                    if (!ends.isEmpty()) ends.set(ends.size() - 1, all.length());
+                }
+            }
+            if (Float.isNaN(cur) || Math.abs(g.size - cur) > 0.01f) {
+                sizes.add(g.size);
+                ends.add(all.length());
+                cur = g.size;
+            }
+            all.append(g.text);
+            ends.set(ends.size() - 1, all.length());
+            prev = g;
+        }
+        String raw = all.toString();
+        if (!logicalOrder(raw).equals(raw)) return null;
+        int lo = 0, hi = raw.length();
+        while (lo < hi && Character.isWhitespace(raw.charAt(lo))) lo++;
+        while (hi > lo && Character.isWhitespace(raw.charAt(hi - 1))) hi--;
+        if (!raw.substring(lo, hi).equals(text)) return null;
+        java.util.List<Table.CellSpan> out = new java.util.ArrayList<>();
+        int start = 0;
+        java.util.Set<Float> distinct = new java.util.HashSet<>();
+        for (int i = 0; i < ends.size(); i++) {
+            int a = Math.max(start, lo), b = Math.min(ends.get(i), hi);
+            if (b > a) {
+                out.add(new Table.CellSpan(raw.substring(a, b), sizes.get(i)));
+                distinct.add(sizes.get(i));
+            }
+            start = ends.get(i);
+        }
+        if (out.size() < 2 || distinct.size() < 2) return null;
+        return out;
+    }
 
     /**
      * Where a running head should be cut, or -1.
@@ -8865,6 +9036,7 @@ public final class PdfToWord {
             List<List<Table.CellPara>> paraRow = new ArrayList<>();
             List<Integer> rowSpanC = new ArrayList<>();
             List<Integer> rowSpanR = new ArrayList<>();
+            List<List<Table.CellSpan>> rowSpans = new ArrayList<>();
             for (int c = 0; c < ncol; c++) {
                 List<Table.CellPara> cp = parasOfGlyphs(buckets.get(r).get(c));
                 paraRow.add(cp.size() >= 2 ? cp : new ArrayList<Table.CellPara>());
@@ -8881,6 +9053,7 @@ public final class PdfToWord {
                 rowItalics.add(italicOf(buckets.get(r).get(c)));
                 rowSpanC.add(sc[r][c]);
                 rowSpanR.add(sr[r][c]);
+                rowSpans.add(sizeSpansOfGlyphs(buckets.get(r).get(c), str));
             }
             t.spanC.add(rowSpanC);
             t.spanR.add(rowSpanR);
@@ -8894,6 +9067,7 @@ public final class PdfToWord {
             t.bolds.add(rowBolds);
             t.italics.add(rowItalics);
             t.paras.add(paraRow);
+            t.cellSpans.add(rowSpans);
         }
         // A QR code, a logo or a chart is drawn from the same rectangles a table is, so the
         // cells are real but the words are not there. A real table has text in a good share of
@@ -9881,6 +10055,14 @@ public final class PdfToWord {
                 for (int cc = 0; cc < cols; cc++) prow.add(new ArrayList<Line>());
                 pieces.add(prow);
             }
+            // The per-cell size-runs, filled below for a cell the page drew in more than one
+            // size. Page-column indexed, like `pieces`, and trimmed with `keep` below.
+            List<List<List<Table.CellSpan>>> spans = new ArrayList<>();
+            for (int rr = 0; rr < rows; rr++) {
+                List<List<Table.CellSpan>> prow = new ArrayList<>();
+                for (int cc = 0; cc < cols; cc++) prow.add(null);
+                spans.add(prow);
+            }
             for (Line line : lines) {
                 float cx = (line.x + line.right) / 2f;
                 int r = band(ys, line.y);
@@ -9904,6 +10086,17 @@ public final class PdfToWord {
             for (String[] row : cells) for (String cell : row) if (cell != null) filled++;
             if (filled < 2) continue;                     // a box, not a table
 
+            // A single-line cell the page drew in more than one size carries its pieces; the
+            // writer writes one run per size instead of one run at the largest. Only a cell
+            // whose glyphs reproduce its own text exactly is described (see sizeSpansOf).
+            for (int rr = 0; rr < rows; rr++) {
+                for (int cc = 0; cc < cols; cc++) {
+                    List<Line> ls = pieces.get(rr).get(cc);
+                    if (ls == null || ls.size() != 1 || cells[rr][cc] == null) continue;
+                    spans.get(rr).set(cc, sizeSpansOf(ls.get(0).glyphs, cells[rr][cc]));
+                }
+            }
+
             // A column nobody wrote in carries nothing but its separators. A drawing sheet's
             // frame produces a grid of six columns where four are always empty, and the output
             // was a page of "|  |  |  |" with the real text buried in it.
@@ -9923,7 +10116,11 @@ public final class PdfToWord {
                 float[][] trimmedX = new float[rows][keep.size()];
                 float[][] trimmedY = new float[rows][keep.size()];
                 int[][] trimmedColours = new int[rows][keep.size()];
+                List<List<List<Table.CellSpan>>> trimmedSpans = new ArrayList<>();
                 for (int r = 0; r < rows; r++) {
+                    List<List<Table.CellSpan>> prow = new ArrayList<>();
+                    for (int k = 0; k < keep.size(); k++) prow.add(spans.get(r).get(keep.get(k)));
+                    trimmedSpans.add(prow);
                     for (int k = 0; k < keep.size(); k++) {
                         trimmedY[r][k] = firstY[r][keep.get(k)];
                         trimmed[r][k] = cells[r][keep.get(k)];
@@ -9937,6 +10134,7 @@ public final class PdfToWord {
                 firstX = trimmedX;
                 firstY = trimmedY;
                 colours = trimmedColours;
+                spans = trimmedSpans;
                 cols = keep.size();
             }
 
@@ -9984,6 +10182,7 @@ public final class PdfToWord {
                 t.cellX.add(rowXs);
                 t.cellY.add(rowYs);
                 t.colors.add(rowColours);
+                t.cellSpans.add(new ArrayList<>(spans.get(r)));
             }
             t.shapeParas(rows, cols);
             for (int rr = 0; rr < rows; rr++) {

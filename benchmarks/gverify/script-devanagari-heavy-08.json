@@ -2,13 +2,12 @@
  "name": "script-devanagari-heavy-08",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:18:07",
- "docxml": "1b92ff0295585c58227b893c3263fd8030298103c17779dcd019642a8a143ec0",
- "passed": 40,
+ "at": "2026-12-27T03:05:35",
+ "docxml": "58839853750fcd80dcdafd5a9f46c7e5ff4fb2296fc59f0b8a9b47035aaf2fdc",
+ "passed": 41,
  "total": 47,
  "failed": [
   "04_chars_missing",
-  "10_font_sizes",
   "17_matched_runs",
   "18_displacement",
   "23_line_pitch",
@@ -18,31 +17,67 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 189.6,
-  "worst_dy": 200.4,
-  "med_dx": 0.3,
+  "med_dy": 190.8,
+  "worst_dy": 344.9,
+  "med_dx": 0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 23,
+  "runs_matched": 40,
   "pages": [
    {
     "page": 1,
-    "runs": 23,
-    "n_out": 23,
+    "runs": 40,
+    "n_out": 40,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 200.38,
-    "worst_over_tolerance": 60.98
+    "worst_pt": 344.88,
+    "worst_over_tolerance": 93.84
    }
   ],
-  "n_out": 23,
+  "n_out": 40,
   "out_runs": [
+   {
+    "abs_pt": 344.88,
+    "dy": 344.88,
+    "size": 10.5,
+    "text": "+ "
+   },
+   {
+    "abs_pt": 287.08,
+    "dy": 287.08,
+    "size": 11.0,
+    "text": "\u0926\u094d "
+   },
+   {
+    "abs_pt": 285.13,
+    "dy": 285.13,
+    "size": 11.0,
+    "text": "\u0936\u094d "
+   },
+   {
+    "abs_pt": 285.13,
+    "dy": 285.13,
+    "size": 10.5,
+    "text": "+ "
+   },
+   {
+    "abs_pt": 225.27,
+    "dy": 225.27,
+    "size": 10.5,
+    "text": "+ "
+   },
    {
     "abs_pt": 200.38,
     "dy": 200.38,
     "size": 11.0,
     "text": "\u0909\u0926\u094d\u0918\u093e\u091f\u0928"
+   },
+   {
+    "abs_pt": 200.38,
+    "dy": 200.38,
+    "size": 11.0,
+    "text": "\u0918"
    },
    {
     "abs_pt": 200.38,
@@ -60,6 +95,12 @@
     "abs_pt": 198.43,
     "dy": 198.43,
     "size": 11.0,
+    "text": "\u0928"
+   },
+   {
+    "abs_pt": 198.43,
+    "dy": 198.43,
+    "size": 11.0,
     "text": "\u0938\u0935\u093e\u0932"
    },
    {
@@ -72,7 +113,19 @@
     "abs_pt": 196.37,
     "dy": 196.37,
     "size": 11.0,
+    "text": "\u0926\u094d "
+   },
+   {
+    "abs_pt": 196.37,
+    "dy": 196.37,
+    "size": 11.0,
     "text": "\u091b\u093e\u0924\u094d\u0930"
+   },
+   {
+    "abs_pt": 194.22,
+    "dy": 194.22,
+    "size": 11.0,
+    "text": "\u0935"
    },
    {
     "abs_pt": 194.22,
@@ -96,6 +149,12 @@
     "abs_pt": 191.96,
     "dy": 191.96,
     "size": 11.0,
+    "text": "\u0930\u0943"
+   },
+   {
+    "abs_pt": 191.96,
+    "dy": 191.96,
+    "size": 11.0,
     "text": "\u0938\u093f\u0932\u0938\u093f\u0932\u093e"
    },
    {
@@ -103,6 +162,18 @@
     "dy": 189.61,
     "size": 11.0,
     "text": "\u0915\u0943\u0937\u094d\u0923"
+   },
+   {
+    "abs_pt": 189.61,
+    "dy": 189.61,
+    "size": 11.0,
+    "text": "\u0937\u094d "
+   },
+   {
+    "abs_pt": 189.61,
+    "dy": 189.61,
+    "size": 11.0,
+    "text": "\u0923"
    },
    {
     "abs_pt": 189.61,
@@ -123,16 +194,46 @@
     "text": "\u0905\u0930\u094d\u0925"
    },
    {
+    "abs_pt": 165.32,
+    "dy": 165.32,
+    "size": 10.5,
+    "text": "+ "
+   },
+   {
     "abs_pt": 159.77,
     "dy": 159.77,
     "size": 11.0,
     "text": "\u0932\u093f\u0916\u093f\u090f\u0964"
    },
    {
+    "abs_pt": 107.52,
+    "dy": 107.52,
+    "size": 11.0,
+    "text": "\u0926\u094d "
+   },
+   {
+    "abs_pt": 105.26,
+    "dy": 105.26,
+    "size": 11.0,
+    "text": "\u0936\u094d "
+   },
+   {
+    "abs_pt": 105.26,
+    "dy": 105.26,
+    "size": 10.5,
+    "text": "+ "
+   },
+   {
     "abs_pt": 60.73,
     "dy": 60.73,
     "size": 11.5,
     "text": ", "
+   },
+   {
+    "abs_pt": 45.11,
+    "dy": 45.11,
+    "size": 10.5,
+    "text": "+ "
    },
    {
     "abs_pt": 10.12,
@@ -178,6 +279,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
+ "engine": "dc5072e4a11656a6",
  "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/script-gujarati-04.pdf",
-  "render": "/scratch/tmp/lo-one-vzg0e498/script-gujarati-04.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-2apkldzi/script-gujarati-04.pdf",
+  "passed": 46,
   "total": 47,
   "failed": [
-    "43_within_10pt_x",
-    "47_margins"
+    "43_within_10pt_x"
   ],
-  "engine": "a2bf1e37da63c69e",
+  "engine": "dc5072e4a11656a6",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -102,7 +101,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 91,
+      "render": 99,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -175,8 +174,8 @@
     },
     "47_margins": {
       "source": 0.2,
-      "render": 6,
-      "ok": false
+      "render": 4,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -233,7 +232,7 @@
     },
     "59_shape_anchor": {
       "source": 31,
-      "render": 19,
+      "render": 31,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -275,19 +274,13 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.2,
-      "worst_unregistered": 6,
+      "worst_unregistered": 4,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 6,
-          "worst_pt": 23.3
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "script-gujarati-04",
   "name": "script-gujarati-04",
   "source_file": "/scratch/work/p2w/corpus/script-gujarati-04.pdf",
-  "render_file": "/scratch/tmp/lo-one-vzg0e498/script-gujarati-04.pdf"
+  "render_file": "/scratch/tmp/lo-one-2apkldzi/script-gujarati-04.pdf"
 }
