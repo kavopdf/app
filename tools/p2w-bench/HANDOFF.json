@@ -397,10 +397,6 @@
  "notes": [
   {
    "at": "13:14",
-   "text": "agent deployed: frozen-rows / A - is any of the 11 frozen rows closable without an engine build or a Google render"
-  },
-  {
-   "at": "13:14",
    "text": "agent deployed: tally / B - does any tool read an attempt tally from one ledger key instead of the sibling s"
   },
   {
@@ -634,6 +630,10 @@
   {
    "at": "15:51",
    "text": "agent deployed: column / B - is the 22-document over leg of 60_text_column_right_edge a true overrun or a sho"
+  },
+  {
+   "at": "17:49",
+   "text": "attempt 9 on defect-group-big:column -> kept (2/244 moved)"
   }
  ],
  "plan": "",

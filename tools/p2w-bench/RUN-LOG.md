@@ -1,7 +1,6 @@
 | 25 Dec 01:14 | fixer | slot claimed - fixer running |
 | 25 Dec 01:14 | fixer | slot claimed - fixer running |
 | 25 Dec 01:14 | fixer | slot claimed - fixer running |
-| 25 Dec 01:14 | fixer | slot claimed - fixer running |
 | 25 Dec 01:16 | fixer | attempt defect-group-big:gate -> lead (0/? moved) |
 | 25 Dec 01:21 | fixer | attempt defect-group-big:measurement -> lead (0/? moved) |
 | 25 Dec 01:30 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 27 Dec 13:32 | fixer | slot claimed - fixer running |
 | 27 Dec 14:19 | fixer | slot claimed - fixer running |
 | 27 Dec 17:03 | fixer | slot claimed - fixer running |
+| 27 Dec 17:49 | fixer | attempt defect-group-big:column -> kept (2/244 moved) |

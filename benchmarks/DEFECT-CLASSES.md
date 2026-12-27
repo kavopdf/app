@@ -61,8 +61,8 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 25 | `332_bom_on_drawing` | content-present-wholly-displaced | 10.67 | 7.68 | 1 | OPEN | - |
 | 26 | `07_stamp_over_table` | content-missing-partly-replaced | 3.65 | 66.24 | 1 | OPEN | - |
 | 27 | `31_times_body_arial_headings` | content-present-wholly-displaced | 4.28 | 15.84 | 1 | OPEN | - |
-| 28 | `40_devanagari_shaping_font` | content-present-wholly-displaced | 55.64 | 23.04 | 1 | OPEN | - |
-| 29 | `76_devanagari_table` | content-missing-partly-replaced | 12.25 | 32.16 | 1 | OPEN | - |
+| 28 | `40_devanagari_shaping_font` | content-present-wholly-displaced | 55.69 | 23.04 | 1 | OPEN | - |
+| 29 | `76_devanagari_table` | content-missing-partly-replaced | 12.24 | 32.16 | 1 | OPEN | - |
 | 30 | `magazine-2col-pullquote-spanning` | content-partly-lost-and-displaced | 12.72 | 45.60 | 1 | OPEN | - |
 | 31 | `61_two_col_abstract_spanning` | content-present-wholly-displaced | 22.18 | 15.36 | 1 | OPEN | - |
 | 32 | `table-with-no-header-row` | content-present-wholly-displaced | 0.72 | 11.52 | 1 | FIXED | no defect |

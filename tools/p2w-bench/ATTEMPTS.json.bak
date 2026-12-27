@@ -2443,7 +2443,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:column": {
-  "attempts": 6,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-24 00:46",
@@ -2496,16 +2496,28 @@
     "outcome": "kept",
     "reason": "ATTEMPT 6/10 (27 Dec) - THE UNIQUE-KEY PAIR FALLBACK: verify_google.py _subst_explains, when the +-10 pt window finds no candidate for a render line, pair it with the source line of the same text key only when that key occurs exactly once on the source page AND exactly once in the render column (the uniqueness test attempt 5 used for the widest line alone, now for every line). Control: HEAD over the 52 Google exports of the tree's .docx reproduces the stored failed lists exactly (52 of 52, 0 mismatches). After: 60_text_column_right_edge 52 -> 45 of 244; 7 documents gained the check (302 40->41, 312 41->42, 317 39->40, 335 42->43, 340 41->42, 363 41->42, 401 40->41), 0 lost. LO: 35 records failing 60 re-rendered and re-scored, 0 changed. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS, txt gate PASS. Committed 0477f4f61. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-6-THE-UNIQUE-KEY-PAIR-FALLBACK-CLEARS-60-ON-7-DOCS-27DEC-fixer.md",
     "total": 244
+   },
+   {
+    "at": "2026-12-27 10:50",
+    "outcome": "kept",
+    "reason": "ATTEMPT 7/10 (27 Dec) - THE TWO-PAIR FACE GROUP: verify_google.py _subst_explains, the per-face pair floor 3->2, with a two-pair agreement test (rr[1]-rr[0] <= SUBST_SPREAD, ratio = midpoint; a bare n>=2 makes med=rr[1]=the larger ratio so abs(r0-med)=0 and predicted collapses onto the render's own edge). Measured on the 45 Google documents that fail 60 (the only population the guard can touch), Google exports of the tree's .docx: control HEAD reproduces the stored failed lists 45 of 45, LO control 35 of 35; after: 301_lab_report_panel 45->46, 326_itr_computation 44->45, 373_leave_application_form 44->45, all gaining 60_text_column_right_edge, 0 lost; 60 failures 45->42 of 244; LO 35 re-rendered 0 changed; Google clean 28 of 244, LO 75, refused 0/0; regress PASS, txt gate PASS. n=1 variant REFUTED (301 41/42, 318 34/42, 383 36/42, script-gujarati-04 32/42). Committed d31695677. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-7-THE-TWO-PAIR-FACE-GROUP-CLEARS-60-ON-3-DOCS-27DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-27 12:37",
+    "outcome": "kept",
+    "reason": "ATTEMPT 8/10 (27 Dec) - THE LINE-TEXT KEY IGNORES NON-PRINTING GLYPHS: verify_google.py check-60 _key now maps Cc/Cf to a space after the six zero-width characters it already stripped. False positive proven on a named line: balance-sheet-two-columns-of-figures was charged over by the centred header '( in crore unless otherwise stated)' whose source twin carries U+0000, so the text match missed and the nearest-left-edge fallback filed a non-column line into the figures column. Control: HEAD check code over the same Google exports reproduces the committed verdicts exactly (balance-sheet 40/42 fails 18,60; 301 46/47; 326 45/47). After: ALL 244 Google records re-measured on the new check code (gcheck release p2w-restamp7-27dec suffix keynp27a, 244 of 244 scored, 0 refused) and compared by check NAME to the committed store: 1 gained (balance-sheet-two-columns-of-figures 40/42 -> 41/42, 60_text_column_right_edge), 0 lost, 0 newly failing; 60 failures 42 -> 41 of 244. LO balance-sheet 40/42 -> 41/42, 0 lost. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-8-THE-NONPRINTING-KEY-CLEARS-60-ON-BALANCE-SHEET-27DEC-fixer.md"
    }
   ],
   "last": "27 Dec 07:26",
-  "last_attempt": "2026-12-26T23:57Z",
+  "last_attempt": "2026-12-27T07:07Z",
   "last_engine": "46c5b58b7",
   "last_moved": 7,
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
    "reverted",
+   "kept",
+   "kept",
    "kept",
    "kept",
    "kept"
@@ -2600,7 +2612,7 @@
   "state": "open"
  },
  "defect-group-big:font": {
-  "attempts": 3,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-23 21:59",
@@ -2616,9 +2628,39 @@
     "at": "2026-12-26 01:33",
     "outcome": "reverted",
     "reason": "ATTEMPT 3/10 (26 Dec, this run) - HUNK 1 ALONE (the glyph-field scaling) of FINDINGS/22DEC-041122-THE-TEXT-IS-WRITTEN-AT-1PT-BECAUSE-Tf-IS-NOT-THE-SIZE is REFUTED IN BOTH RENDERERS: IT TAKES GOOGLE REFUSALS 0 -> 2 AND LO REFUSALS 0 -> 2. Change: one line in PdfToWord's glyph parse loop, 'if (g.size > 0f && g.sizePt >= 2f * g.size) g.size = g.sizePt;' - the half the 25 Dec attempt 2 removed (that attempt kept drawnPt and its three emission sites and dropped this line). Built engine dec7cec8506b7c36, corpus converted 244/244 (3.3 min). word/document.xml vs the manifest: exactly 2 of 244 moved - 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled. GOOGLE (gcheck --tag p2w-fonthunk1-25dec --suffix fonth1-26dec, 2 of 2 measured, both REFUSED): 041122 renders 12 pages against the source's 9 (pages 10-12: 579/125/0 words), Fillable the same 12 vs 9. LO (gverify --lo on both): both page_count_refused; 041122 29/47 (HEAD 29/47) with 01_page_count,14_filled_shapes,32_stroke_lines,55_orientation_mix lost and 23_line_pitch,25_invisible_text,34a_span_size_match,42_justification_edges gained; Fillable 27/47 (HEAD 28/47) losing one. So the whole 22DEC patch refuses the pair in Google too - the sizePt/size split is not a page-fit lever at any dose: emission alone refuses LO (attempt 2), field scaling alone refuses both. REVERTED: PdfToWord.java and the 4 store records restored from HEAD, engine rebuilt at 108b18688a15b3fc, corpus reconverted 244/244."
+   },
+   {
+    "at": "2026-12-27 08:49",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "27dec fixer: Stage B defect-group-big:font attempt 4/10 KEPT - per-span w:sz in a single-p"
+    },
+    "completed": 0,
+    "moved": 4,
+    "outcome": "kept",
+    "reason": "ATTEMPT 4/10 (27 Dec) - ONE RUN PER SIZE IN A SINGLE-PARAGRAPH TABLE CELL: PdfToWord.Table gains CellSpan/cellSpans, filled by sizeSpansOf/sizeSpansOfGlyphs (the same gap/word-boundary walk as textOf/glyphText; returns null unless the pieces join to the cell's own text exactly and logicalOrder leaves it alone), and DocxWriter's cell emission writes one w:r per span with its own w:sz. 5 of 244 word/document.xml moved (Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, 76_devanagari_table, script-gujarati-04, script-devanagari-heavy-08). GOOGLE 5 of 5 re-measured (release p2w-fontspan-dc5072-27dec, suffix fontspan27): deva 40/47->41/47 (10_font_sizes), 40_devanagari 43/47->45/47 (17_matched_runs, 38_list_markers), 76_devanagari_table 44/47->45/47 (17_matched_runs), gujarati 37/47 unchanged, Account form 24/47 unchanged; 0 lost. LO 244 of 244 re-measured on dc5072e4a11656a6: deva 44->45, 40_deva 42->45, 76_deva 44->46, gujarati 45->46, Account 28->28; 0 lost. 10_font_sizes failures Google 10->9. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-FONT-ATTEMPT-4-PER-SPAN-CELL-SIZES-CLEARS-10-FONT-SIZES-ON-DEVA-27DEC-fixer.md",
+    "total": 244
+   },
+   {
+    "at": "2026-12-27 15:48",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 5/10 (27 Dec) - THE EPSILON SNAP IN halfPointsDown: floor(sizePt*2f + 1e-3f) so a size the page drew at 16.0 but the engine holds at 15.999756 (Tf 21.333008 under a 0.75 cm) writes w:sz 32, not 31. 1 of 244 word/document.xml moved (Prakashan, 6 sizes: 7.0/10.0/11.0/16.0/19.0/29.0). GOOGLE (release p2w-fontsnap-27dec, suffix fontsnap27, engine 60889c00b1e49852): Prakashan 29/47 -> 30/47, GAINED 10_font_sizes, 0 lost; 10_font_sizes failures 9 -> 8 of 244; LO 31/47 unchanged; Google clean 28 of 244, LO 75, refused 0/0. REFUSED BY THE GATE: regress.py --check, full corpus 243/243 scored on 60889c00b1e49852, reads 1 REGRESSION - Prakashan share@5px 68.16 -> 68.73. A check gained is not worth a document getting worse, so REVERTED (engine back to dc5072e4a11656a6, corpus reconverted 244/244, the Prakashan Google and LO store records restored to the HEAD records which are the true measurement of these bytes, table re-measured 243/243 on dc5072e4a11656a6, regress PASS, txt gate PASS). Finding: FINDINGS/27DEC-FONT-ATTEMPT-5-THE-EPSILON-SNAP-CLEARS-10-FONT-SIZES-ON-PRAKASHAN-AND-WORSENS-ITS-SHARE5-27DEC-fixer.md"
    }
   ],
-  "last_attempt": "2026-12-25T20:03Z",
+  "last": "27 Dec 08:49",
+  "last_attempt": "2026-12-27T10:18Z",
+  "last_engine": "f696187fe",
+  "last_moved": 4,
+  "last_moved_from": "google",
+  "last_total": 244,
+  "outcomes": [
+   "kept",
+   "reverted"
+  ],
+  "reason": "ATTEMPT 4/10 (27 Dec) - ONE RUN PER SIZE IN A SINGLE-PARAGRAPH TABLE CELL: PdfToWord.Table gains CellSpan/cellSpans, filled by sizeSpansOf/sizeSpansOfGlyphs (the same gap/word-boundary walk as textOf/glyphText; returns null unless the pieces join to the cell's own text exactly and logicalOrder leaves it alone), and DocxWriter's cell emission writes one w:r per span with its own w:sz. 5 of 244 word/document.xml moved (Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, 76_devanagari_table, script-gujarati-04, script-devanagari-heavy-08). GOOGLE 5 of 5 re-measured (release p2w-fontspan-dc5072-27dec, suffix fontspan27): deva 40/47->41/47 (10_font_sizes), 40_devanagari 43/47->45/47 (17_matched_runs, 38_list_markers), 76_devanagari_table 44/47->45/47 (17_matched_runs), gujarati 37/47 unchanged, Account form 24/47 unchanged; 0 lost. LO 244 of 244 re-measured on dc5072e4a11656a6: deva 44->45, 40_deva 42->45, 76_deva 44->46, gujarati 45->46, Account 28->28; 0 lost. 10_font_sizes failures Google 10->9. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-FONT-ATTEMPT-4-PER-SPAN-CELL-SIZES-CLEARS-10-FONT-SIZES-ON-DEVA-27DEC-fixer.md",
+  "reasons": [
+   "ATTEMPT 4/10 (27 Dec) - ONE RUN PER SIZE IN A SINGLE-PARAGRAPH TABLE CELL: PdfToWord.Table gains CellSpan/cellSpans, filled by sizeSpansOf/sizeSpansOfGlyphs (the same gap/word-boundary walk as textOf/glyphText; returns null unless the pieces join to the cell's own text exactly and logicalOrder leaves it alone), and DocxWriter's cell emission writes one w:r per span with its own w:sz. 5 of 244 word/document.xml moved (Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, 76_devanagari_table, script-gujarati-04, script-devanagari-heavy-08). GOOGLE 5 of 5 re-measured (release p2w-fontspan-dc5072-27dec, suffix fontspan27): deva 40/47->41/47 (10_font_sizes), 40_devanagari 43/47->45/47 (17_matched_runs, 38_list_markers), 76_devanagari_table 44/47->45/47 (17_matched_runs), gujarati 37/47 unchanged, Account form 24/47 unchanged; 0 lost. LO 244 of 244 re-measured on dc5072e4a11656a6: deva 44->45, 40_deva 42->45, 76_deva 44->46, gujarati 45->46, Account 28->28; 0 lost. 10_font_sizes failures Google 10->9. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-FONT-ATTEMPT-4-PER-SPAN-CELL-SIZES-CLEARS-10-FONT-SIZES-ON-DEVA-27DEC-fixer.md"
+  ],
   "state": "open"
  },
  "defect-group-big:gate": {
@@ -3222,7 +3264,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (a2bf1e37da63c69e): the group's own check is 35_rotation and it fails on 0 of 244 in the Google store and 0 of 244 in the LibreOffice store (244 records each, both stores 244 of 244 current on the tree engine per gverify.py --report). 35_rotation is not vacuous: verify_google.py:3762 passes only when the source draws no rotated run (len(s_rot)==0), a drawn rotated run is either measured at its angle or fails (:3722-3725). Ownership proved by three measurements, not by the key: no registry check id carries 'stamp' (so closed_is_measured's key test cannot name it - stated as the one deviation), the group's own census of 22 Dec names the check and counts 12 of 244 failing (FINDINGS/35-ROTATION-CUSTGEOM-MECHANISM-22DEC-agent.md:59), attempt 1 (kept, 23 Dec) gained 35_rotation on 10 stamp documents (01,02,06,07,08,09,11,13,15,43) and attempt 5 (kept, 27 Dec) on 03 and 04 - 10+2 = the 12. No non-stamp document ever failed it. No attempt can close what the store already measures clean. Finding: FINDINGS/27DEC-STAMP-ROW-CLOSED-BY-MEASUREMENT-35-ROTATION-FAILS-0-OF-244-27DEC-fixer.md. Re-open with skip.py --reset."
  },
  "defect-group-big:table": {
-  "attempts": 8,
+  "attempts": 10,
   "history": [
    {
     "at": "2026-12-20 03:11",
@@ -3270,10 +3312,20 @@
     "outcome": "kept",
     "reason": "ATTEMPT 8/10 (27 Dec) - THE PAGE'S GLYPH-BAND READER SCOPED TO 65: tablechecks.py gains _page_bands (the engine's own cellMerge discriminator, PdfToWord.java:8758-8760) and _page_rects_down, and measure() compares ok_down with the band-split page rects while 64 (ok_across) and 66 (ok_width) keep today's lattice reading. Attempt 7's full \u00a72.2 patch was refused because it made 66 newly fail on 75_merged; this form changes exactly ONE verdict in 244 pairs (75_merged 65_table_span_down (1,1,False)->(1,0,True)), 65 failures 3->2, 0 documents newly fail anything. Re-scored both legs: GOOGLE 75_merged 43/47 -> 44/47, LIBRE 43/47 -> 44/47, fail 18_displacement, 59_shape_anchor, 64_table_span_across. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS. KEPT. Finding: FINDINGS/27DEC-TABLE-ATTEMPT-8-THE-PAGE-BAND-READER-SCOPED-TO-65-CLEARS-THE-FALSE-POSITIVE-27DEC-fixer.md",
     "total": 244
+   },
+   {
+    "at": "2026-12-27 13:41",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 9/10 (27 Dec, this run) - THE 'RULED OUTER GRID WINS OVER ITS UNRULED SUBSET' ARM, the row-set lever the 27 Dec sub-agent named (FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md section 4). Change: PdfToWord.keepTables (line ~1464) dropped any table that CONTAINED a smaller table, so on 326_itr_computation the ruled 4x10 slab grid the ruled pass reads was dropped in favour of the row-pass (whitespace) 4x7 table. New rule: when the outer table is ruled and the inner one is not, keep the ruled grid and drop the unruled subset. Built (engine fad5a5e57bc2d9a2, 8 s), corpus converted 244/244 (1.8 min). MEASURED: word/document.xml moved on 5 of 244 (40_devanagari_shaping_font, 76_devanagari_table, Account_Opening_Form_Fillable_filled, script-devanagari-heavy-08, script-gujarati-04); 63_table_rows failures 6 -> 6 - 326_itr_computation, 314_tender_rfp_boq and itr-computation-with-slab-table are UNCHANGED (still 7/8/9 docx rows against 10/11/11 page rows), and TableDump shows the ruled slab table is NOT BUILT AT ALL for that region, so keepTables was never the drop point: the hypothesis is refuted. No gain on any of the three 63 failures; the 5 moved documents are unmeasured in Google and gain no table check locally (Account form still fails 62/63/65/66, the other 4 pass 62-66 before and after). REVERTED: PdfToWord.java restored from HEAD, engine rebuilt (dc5072e4a11656a6), corpus reconverted 244/244, 5 docxml hashes match benchmarks/DOCX-HASHES.json again, gverify --report google 28 / libreoffice 75 / refused 0 of 244."
+   },
+   {
+    "at": "2026-12-27 14:02",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 10/10 (27 Dec, this run) - THE ADJACENCY-GATED WORD-CUT JOIN in tableFromCells (PdfToWord.java:9082), the lever the 27 Dec agent trace named (FINDINGS/27DEC-TABLE-326-RULED-PASS-LOSES-THE-SLAB-LATTICE-27DEC-agent.md): the ruled slab lattice IS found (4x10) and thrown away by the word-cut guard (return null) because three label rows are one centred run straddling the rules (gap 0.0 pt), while every other document where the guard fires has the two cells 52.7-220 pt apart. Change: the guard joins the two touching fragments into the cell the run started in (and continues across a second rule) instead of dropping the table; a gap > 0.5 pt still returns null. Built (engine 9f40c6306db5ccdb, 7 s), corpus converted 244/244 (1.8 min), word/document.xml moved on 3 of 244 (041122-Account_Opening_Form, 326_itr_computation, Account_Opening_Form_Fillable_filled). MEASURED IN GOOGLE (release p2w-tbl10-27dec, gcheck --suffix tbl10a, 3 of 3 scored): 326_itr_computation 45/47 failing [18_displacement, 63_table_rows] -> 44/47 failing [18_displacement, 43_within_10pt_x, 47_margins] - it GAINS 63_table_rows (the docx table goes 4x7 -> 4x10, rows 'Tax before cess' / 'Health and education cess @ 4%' / 'Total tax payable' joined correctly) and LOSES 43_within_10pt_x and 47_margins because the three ruled rows push the sheet down; net -1. 041122-Account_Opening_Form 26/47 and Account_Opening_Form_Fillable_filled 24/47: failed sets identical to HEAD. LibreOffice: 326 43/47 (fail 18,43,47,59), 041122 29/47 and Fillable 28/47 - same sets as before. NO DOCUMENT GETS WORSE forbids the trade, so REVERTED: PdfToWord.java and the 6 store records restored from HEAD, engine rebuilt (dc5072e4a11656a6), corpus reconverted 244/244. This was the last attempt on the row (10/10)."
    }
   ],
   "last": "27 Dec 07:56",
-  "last_attempt": "2026-12-27T01:01Z",
+  "last_attempt": "2026-12-27T08:32Z",
   "last_engine": "46c5b58b7",
   "last_moved": 1,
   "last_moved_from": "proxy",
@@ -3281,13 +3333,16 @@
   "outcomes": [
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "reverted",
+   "reverted"
   ],
   "reason": "ATTEMPT 8/10 (27 Dec) - THE PAGE'S GLYPH-BAND READER SCOPED TO 65: tablechecks.py gains _page_bands (the engine's own cellMerge discriminator, PdfToWord.java:8758-8760) and _page_rects_down, and measure() compares ok_down with the band-split page rects while 64 (ok_across) and 66 (ok_width) keep today's lattice reading. Attempt 7's full \u00a72.2 patch was refused because it made 66 newly fail on 75_merged; this form changes exactly ONE verdict in 244 pairs (75_merged 65_table_span_down (1,1,False)->(1,0,True)), 65 failures 3->2, 0 documents newly fail anything. Re-scored both legs: GOOGLE 75_merged 43/47 -> 44/47, LIBRE 43/47 -> 44/47, fail 18_displacement, 59_shape_anchor, 64_table_span_across. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS. KEPT. Finding: FINDINGS/27DEC-TABLE-ATTEMPT-8-THE-PAGE-BAND-READER-SCOPED-TO-65-CLEARS-THE-FALSE-POSITIVE-27DEC-fixer.md",
   "reasons": [
    "ATTEMPT 8/10 (27 Dec) - THE PAGE'S GLYPH-BAND READER SCOPED TO 65: tablechecks.py gains _page_bands (the engine's own cellMerge discriminator, PdfToWord.java:8758-8760) and _page_rects_down, and measure() compares ok_down with the band-split page rects while 64 (ok_across) and 66 (ok_width) keep today's lattice reading. Attempt 7's full \u00a72.2 patch was refused because it made 66 newly fail on 75_merged; this form changes exactly ONE verdict in 244 pairs (75_merged 65_table_span_down (1,1,False)->(1,0,True)), 65 failures 3->2, 0 documents newly fail anything. Re-scored both legs: GOOGLE 75_merged 43/47 -> 44/47, LIBRE 43/47 -> 44/47, fail 18_displacement, 59_shape_anchor, 64_table_span_across. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS. KEPT. Finding: FINDINGS/27DEC-TABLE-ATTEMPT-8-THE-PAGE-BAND-READER-SCOPED-TO-65-CLEARS-THE-FALSE-POSITIVE-27DEC-fixer.md"
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 10 attempts without closing"
  },
  "defect-group-big:text-position": {
   "attempts": 10,
