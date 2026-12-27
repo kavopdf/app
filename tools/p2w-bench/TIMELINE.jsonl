@@ -6106,3 +6106,4 @@
 {"t": 1798365334.3119135, "ist": "15:25:34", "ev": "beat", "d": "p2w.py: scoring electricity-bill (10 in this pass)"}
 {"t": 1798365347.6280913, "ist": "15:25:47", "ev": "beat", "d": "p2w.py: scoring eq-fraction-03 (12 in this pass)"}
 {"t": 1798365412.3173754, "ist": "15:26:52", "ev": "beat", "d": "Stage B font attempt 5: epsilon snap built+measured (Prakashan 29/47->30/47 Google, +10_font_sizes, 0 lost); re-measuring the corpus table on the new engine (166/243)"}
+{"t": 1798365452.488555, "ist": "15:27:32", "ev": "beat", "d": "p2w.py: scoring eq-integral-04 (2 in this pass)"}
