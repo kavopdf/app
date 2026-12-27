@@ -1,32 +1,5 @@
 [
  {
-  "agents": [
-   "row-pitch constructs: ranked what can lower the laid row hei",
-   "frozen-row triage: read GATE-SNAPSHOT + findings-group for t"
-  ],
-  "attempts": 3,
-  "class": "35_rotation",
-  "counted": [
-   [
-    "35_rotation",
-    10
-   ]
-  ],
-  "docs_improved": 10,
-  "ended": "(never)",
-  "ended_ts": 1798033095.1594691,
-  "kept": 1,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "18:01",
-  "started_ts": 1798029095.332267,
-  "window_for_claim": 1798029095.332267,
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - cleared by a force release",
-  "duration_min": 66.7,
-  "produced_nothing": false
- },
- {
   "started_ts": 1798036177.6385245,
   "started": "19:59",
   "ended_ts": 1798039806.0,
@@ -1267,5 +1240,26 @@
   "ended_source": "last heartbeat",
   "duration_min": 26.7,
   "produced_nothing": false
+ },
+ {
+  "agents": [
+   "coluA-01",
+   "coluB-01"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798348797.8335679,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "10:01",
+  "started_ts": 1798345895.577458,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 48.4,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
