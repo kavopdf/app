@@ -1484,3 +1484,20 @@ cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs"
 cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then
 cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
 cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## 2026-12-27 18:05 IST — fixer slot released with --force: the remaining attempt does not fit the slot
+
+Stage B, snapshot 3 frozen rows open: `defect-group-big:column` (9 of 10 attempts after this run's
+KEPT attempt 9), `defect-group-big:field` (3 of 10), `defect-group-big:font` (5 of 10).
+
+Both remaining rows other than `column` have no lever (27 Dec audits: `fielB-01`, and
+`defe10_font_sizes-01`). The one untried arm left on `column` — `coluB-01`, the ±10 pt y-window
+drop in `_subst_explains` pairing (`verify_google.py:3138`) — is a CHECK-SIDE change, and a
+check-code change invalidates every stored Google verdict: measuring it means re-rendering and
+re-scoring all 244 documents through Drive (measured today: 244 of 244 at `--jobs 8` took 30 min of
+wall time across six calls). This run's slot had ~15 min left when the report was committed and the
+platform kills a fixer at about 80 minutes; a partial re-measure leaves the store half-stamped on
+two check codes, which is the report disagreement OWNERSHIP 4f forbids.
+
+What would unblock it: a fresh slot (the next fixer run takes attempt 10 first thing), or a
+measurement path that re-scores stored Google exports without a new Drive round-trip.
