@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 04:22 → running IST · 21 min**
+**28 Dec 2026 · slot 04:22 → running IST · 22 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 04d72245eaacb503 |
-| Age of that measurement | 199 min |
+| Age of that measurement | 200 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -75,12 +75,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:22 → running · 21 min |
+| Slot window | 04:22 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
+| Tool beats | 28 |
 | Longest silence | **10.4 min** — from 04:29:19, after `Stage B: font row attempt 9 (tblpPr narrowing) - reading the anchor pa` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **15 min of 20 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **15 min of 21 = 70%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -89,7 +89,13 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **8 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `###########` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 308 min, found dead, no beat`
+- `post-attempt: ledger record repair for font attempt 1`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

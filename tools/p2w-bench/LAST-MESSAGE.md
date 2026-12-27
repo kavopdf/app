@@ -52,12 +52,12 @@ Two deployed, both read-only audits, both returned within this turn:
 
 | | |
 |:--|:--|
-| Slot window | 04:22 → running · 20 min |
+| Slot window | 04:22 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
+| Tool beats | 28 |
 | Longest silence | **10.4 min** — from 04:29:19, after `Stage B: font row attempt 9 (tblpPr narrowing) - reading the anchor pa` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **15 min of 20 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **15 min of 21 = 70%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -66,7 +66,13 @@ Two deployed, both read-only audits, both returned within this turn:
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **8 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `###########` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 308 min, found dead, no beat`
+- `post-attempt: ledger record repair for font attempt 1`
 
 
 ## Progress

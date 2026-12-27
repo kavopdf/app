@@ -2658,7 +2658,7 @@
    {
     "at": "2026-12-23 21:59",
     "outcome": "reverted",
-    "reason": ""
+    "reason": "ATTEMPT 1/10 (23 Dec 21:59 IST) - THE 'CHEAPEST LANDABLE' PATCH (FINDINGS/22DEC-041122-THE-TEXT-IS-WRITTEN-AT-1PT-BECAUSE-Tf-IS-NOT-THE-SIZE-22DEC-relay.patch, three hunks, PdfToWord.java) APPLIED AND MEASURED: it makes both Account forms REFUSED - Google renders 12 pages for 9 on 041122-Account_Opening_Form and on Account_Opening_Form_Fillable_filled (refusals 0 -> 2; engine 6be4f94ad44d616c, corpus 244 reconverted). Reverted. FINDINGS/23DEC-THE-CHEAPEST-LANDABLE-FONT-PATCH-REFUSES-TWO-DOCUMENTS-MEASURED-23DEC-fixer.md."
    },
    {
     "at": "2026-12-25 22:35",
@@ -2715,6 +2715,9 @@
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
+   "reverted",
+   "reverted",
+   "reverted",
    "kept",
    "reverted",
    "kept",

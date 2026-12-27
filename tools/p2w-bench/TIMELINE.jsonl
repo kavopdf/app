@@ -6899,3 +6899,5 @@
 {"t": 1798413215.067402, "ist": "04:43:35", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1798413231.623006, "ist": "04:43:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1798413253.9230433, "ist": "04:44:13", "ev": "beat", "d": "post-attempt: ledger record repair for font attempt 1"}
+{"t": 1798413289.6536436, "ist": "04:44:49", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798413306.3858254, "ist": "04:45:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
