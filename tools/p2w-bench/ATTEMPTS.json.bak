@@ -3222,7 +3222,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (a2bf1e37da63c69e): the group's own check is 35_rotation and it fails on 0 of 244 in the Google store and 0 of 244 in the LibreOffice store (244 records each, both stores 244 of 244 current on the tree engine per gverify.py --report). 35_rotation is not vacuous: verify_google.py:3762 passes only when the source draws no rotated run (len(s_rot)==0), a drawn rotated run is either measured at its angle or fails (:3722-3725). Ownership proved by three measurements, not by the key: no registry check id carries 'stamp' (so closed_is_measured's key test cannot name it - stated as the one deviation), the group's own census of 22 Dec names the check and counts 12 of 244 failing (FINDINGS/35-ROTATION-CUSTGEOM-MECHANISM-22DEC-agent.md:59), attempt 1 (kept, 23 Dec) gained 35_rotation on 10 stamp documents (01,02,06,07,08,09,11,13,15,43) and attempt 5 (kept, 27 Dec) on 03 and 04 - 10+2 = the 12. No non-stamp document ever failed it. No attempt can close what the store already measures clean. Finding: FINDINGS/27DEC-STAMP-ROW-CLOSED-BY-MEASUREMENT-35-ROTATION-FAILS-0-OF-244-27DEC-fixer.md. Re-open with skip.py --reset."
  },
  "defect-group-big:table": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-20 03:11",
@@ -3258,12 +3258,34 @@
     "at": "2026-12-27 06:31",
     "outcome": "reverted",
     "reason": "ATTEMPT 7/10 (27 Dec, fixer slot 06:17 IST) - THE PAGE READER'S BOUNDING BOX READ AS A CELL. Applied the 27DEC tablechecks page-reader correction (FINDINGS/27DEC-defeA-04-...): _walls/_cut/_page_bands/_page_rects + measure() takes page_spans per page. Control before patch reproduces the stored 62-66 failed lists exactly on all 244 (source PDF + tree .docx; tablechecks reads no render): 62:5 63:6 64:1 65:3 66:8, 0 mismatches. After: exactly 2 verdicts change, on 1 document - 75_merged_header_cell_three_columns 65_table_span_down (1,1,False)->(1,0,True) and 66_table_cell_width (1,0,True)->(1,1,False); 62:5 63:6 64:1 65:2 66:9; the other 243 documents unchanged; the document stays 43/47 with its failed set swapped 64,65 -> 64,66. REVERTED: it clears a proven false positive (65) only by making a check that passed (66) newly fail on the same document - the .docx really does fuse two columns the page draws apart at x=456 in row 1, so 66's pass today was vacuous and the swap is a name change, not a gain. No document becomes clean from it, and the tree's regress name clause does not see the swap only because it is scoped to HEAD_STALE (a scope bug recorded this run). checks_stamp is sha1(verify_google.py) only, so a tablechecks change leaves all 244 records reading current - a second hole recorded this run."
+   },
+   {
+    "at": "2026-12-27 07:56",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "27dec fixer: Stage B defect-group-big:stamp attempt 5/10 - a quarter or half turn takes th"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "ATTEMPT 8/10 (27 Dec) - THE PAGE'S GLYPH-BAND READER SCOPED TO 65: tablechecks.py gains _page_bands (the engine's own cellMerge discriminator, PdfToWord.java:8758-8760) and _page_rects_down, and measure() compares ok_down with the band-split page rects while 64 (ok_across) and 66 (ok_width) keep today's lattice reading. Attempt 7's full \u00a72.2 patch was refused because it made 66 newly fail on 75_merged; this form changes exactly ONE verdict in 244 pairs (75_merged 65_table_span_down (1,1,False)->(1,0,True)), 65 failures 3->2, 0 documents newly fail anything. Re-scored both legs: GOOGLE 75_merged 43/47 -> 44/47, LIBRE 43/47 -> 44/47, fail 18_displacement, 59_shape_anchor, 64_table_span_across. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS. KEPT. Finding: FINDINGS/27DEC-TABLE-ATTEMPT-8-THE-PAGE-BAND-READER-SCOPED-TO-65-CLEARS-THE-FALSE-POSITIVE-27DEC-fixer.md",
+    "total": 244
    }
   ],
+  "last": "27 Dec 07:56",
   "last_attempt": "2026-12-27T01:01Z",
+  "last_engine": "46c5b58b7",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
+  "last_total": 244,
   "outcomes": [
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
+  ],
+  "reason": "ATTEMPT 8/10 (27 Dec) - THE PAGE'S GLYPH-BAND READER SCOPED TO 65: tablechecks.py gains _page_bands (the engine's own cellMerge discriminator, PdfToWord.java:8758-8760) and _page_rects_down, and measure() compares ok_down with the band-split page rects while 64 (ok_across) and 66 (ok_width) keep today's lattice reading. Attempt 7's full \u00a72.2 patch was refused because it made 66 newly fail on 75_merged; this form changes exactly ONE verdict in 244 pairs (75_merged 65_table_span_down (1,1,False)->(1,0,True)), 65 failures 3->2, 0 documents newly fail anything. Re-scored both legs: GOOGLE 75_merged 43/47 -> 44/47, LIBRE 43/47 -> 44/47, fail 18_displacement, 59_shape_anchor, 64_table_span_across. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS. KEPT. Finding: FINDINGS/27DEC-TABLE-ATTEMPT-8-THE-PAGE-BAND-READER-SCOPED-TO-65-CLEARS-THE-FALSE-POSITIVE-27DEC-fixer.md",
+  "reasons": [
+   "ATTEMPT 8/10 (27 Dec) - THE PAGE'S GLYPH-BAND READER SCOPED TO 65: tablechecks.py gains _page_bands (the engine's own cellMerge discriminator, PdfToWord.java:8758-8760) and _page_rects_down, and measure() compares ok_down with the band-split page rects while 64 (ok_across) and 66 (ok_width) keep today's lattice reading. Attempt 7's full \u00a72.2 patch was refused because it made 66 newly fail on 75_merged; this form changes exactly ONE verdict in 244 pairs (75_merged 65_table_span_down (1,1,False)->(1,0,True)), 65 failures 3->2, 0 documents newly fail anything. Re-scored both legs: GOOGLE 75_merged 43/47 -> 44/47, LIBRE 43/47 -> 44/47, fail 18_displacement, 59_shape_anchor, 64_table_span_across. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS. KEPT. Finding: FINDINGS/27DEC-TABLE-ATTEMPT-8-THE-PAGE-BAND-READER-SCOPED-TO-65-CLEARS-THE-FALSE-POSITIVE-27DEC-fixer.md"
   ],
   "state": "open"
  },

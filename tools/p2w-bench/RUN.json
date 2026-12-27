@@ -1,13 +1,19 @@
 {
  "agents": [],
- "attempts": 1,
- "class": "",
- "docs_improved": 0,
+ "attempts": 2,
+ "class": "defect-group-big:font",
+ "docs_improved": 4,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "08:22",
- "started_ts": 1798339949.3413181
+ "started_ts": 1798339949.3413181,
+ "counted": [
+  [
+   "defect-group-big:font",
+   4
+  ]
+ ]
 }

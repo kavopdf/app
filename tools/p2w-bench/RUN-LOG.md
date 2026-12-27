@@ -1,4 +1,3 @@
-| 25 Dec 00:25 | fixer | slot claimed - fixer running |
 | 25 Dec 01:10 | fixer | slot claimed - fixer running |
 | 25 Dec 01:13 | fixer | slot claimed - fixer running |
 | 25 Dec 01:14 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 27 Dec 07:56 | fixer | attempt defect-group-big:table -> kept (1/244 moved) |
 | 27 Dec 08:09 | fixer | slot FORCED released - two attempts landed (column 6/10 KEPT 60 52->45, table 8/10 KEPT 65 3->2) and one frozen row closed by measurement (stamp, snapshot 5->4); the next arms named are engine work (font per-span w:sz in ce |
 | 27 Dec 08:22 | fixer | slot claimed - fixer running |
+| 27 Dec 08:49 | fixer | attempt defect-group-big:font -> kept (4/244 moved) |
