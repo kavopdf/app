@@ -2,7 +2,7 @@
  "name": "17_three_column_widths_txtpos",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-27T06:42:26",
+ "at": "2026-12-27T12:14:32",
  "docxml": "8736dc402e1c2e900e8e09a618d8017bf08da4b9c1f7bd10540f978824c78364",
  "passed": 42,
  "total": 42,
@@ -20,5 +20,5 @@
   "out_runs": []
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

@@ -2,7 +2,7 @@
  "name": "table-inside-two-column-page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T07:04:49",
+ "at": "2026-12-27T11:58:44",
  "docxml": "8934bb06fdc447a4aa19a49af44d0cfc404bd21b4a77f193c20c2e5d28b6b6be",
  "passed": 45,
  "total": 47,
@@ -276,5 +276,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

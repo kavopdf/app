@@ -2,9 +2,9 @@
  "name": "eq-display-02",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T06:57:07",
+ "at": "2026-12-27T11:38:05",
  "docxml": "cf1ed7f51b7ebec5f28d232dee3b76cfbbba519e51186b4a48edd48f59791b49",
- "passed": 35,
+ "passed": 36,
  "total": 42,
  "failed": [
   "17_matched_runs",
@@ -12,8 +12,7 @@
   "34c_span_weight_match",
   "37_super_subscript",
   "43_within_10pt_x",
-  "47_margins",
-  "60_text_column_right_edge"
+  "47_margins"
  ],
  "want": 1,
  "pages": 1,
@@ -281,5 +280,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

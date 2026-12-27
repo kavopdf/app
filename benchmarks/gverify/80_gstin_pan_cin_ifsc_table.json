@@ -2,7 +2,7 @@
  "name": "80_gstin_pan_cin_ifsc_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T06:54:33",
+ "at": "2026-12-27T12:05:21",
  "docxml": "14f2a3b99c28c8cbd017819e4c90195647bbbcfd88c10fff9f05d253752d8c2d",
  "passed": 35,
  "total": 42,
@@ -281,5 +281,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

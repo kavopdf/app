@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/75_merged_header_cell_three_columns.pdf",
-  "render": "/scratch/tmp/lo-one-zi1833q5/75_merged_header_cell_three_columns.pdf",
+  "render": "/scratch/tmp/lo-one-xl1lcpwl/75_merged_header_cell_three_columns.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -321,5 +321,5 @@
   "document": "75_merged_header_cell_three_columns",
   "name": "75_merged_header_cell_three_columns",
   "source_file": "/scratch/work/p2w/corpus/75_merged_header_cell_three_columns.pdf",
-  "render_file": "/scratch/tmp/lo-one-zi1833q5/75_merged_header_cell_three_columns.pdf"
+  "render_file": "/scratch/tmp/lo-one-xl1lcpwl/75_merged_header_cell_three_columns.pdf"
 }

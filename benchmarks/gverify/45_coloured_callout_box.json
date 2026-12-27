@@ -2,7 +2,7 @@
  "name": "45_coloured_callout_box",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-27T06:51:50",
+ "at": "2026-12-27T12:12:37",
  "docxml": "e88306ed6a875447d65afcfa32d1000682fbbd68573719af6f783781bfee0521",
  "passed": 42,
  "total": 42,
@@ -20,5 +20,5 @@
   "out_runs": []
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

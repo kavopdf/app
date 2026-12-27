@@ -2,7 +2,7 @@
  "name": "invoice-line-items-qty-rate-amount",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T07:00:34",
+ "at": "2026-12-27T12:02:58",
  "docxml": "bc0b2bc3f44452dbcebd741407664e0d70a0d70cab4c9f095ff9c45240a2a39d",
  "passed": 46,
  "total": 47,
@@ -275,5 +275,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

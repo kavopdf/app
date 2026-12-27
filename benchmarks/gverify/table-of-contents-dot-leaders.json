@@ -2,14 +2,13 @@
  "name": "table-of-contents-dot-leaders",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T07:04:51",
+ "at": "2026-12-27T11:57:07",
  "docxml": "4ab254dfcbb90ac82477ea6ec2c07199a90c2f0b6449d9a7974268ce9117d744",
- "passed": 39,
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
-  "47_margins",
-  "60_text_column_right_edge"
+  "47_margins"
  ],
  "want": 1,
  "pages": 1,
@@ -139,5 +138,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

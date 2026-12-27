@@ -2,7 +2,7 @@
  "name": "boq-horizontal-rules-only",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T06:56:13",
+ "at": "2026-12-27T11:57:39",
  "docxml": "b12a39f82e9c9f3fecffee44eacfd3917498556fc6b589f73784d41e49877504",
  "passed": 39,
  "total": 42,
@@ -277,5 +277,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

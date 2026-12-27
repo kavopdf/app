@@ -2,7 +2,7 @@
  "name": "310_court_judgment",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T06:44:43",
+ "at": "2026-12-27T12:09:17",
  "docxml": "810dd79176d104994195d3497e6a7452d00b4e60304ba3d9ff7c78693f161205",
  "passed": 41,
  "total": 42,
@@ -131,5 +131,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

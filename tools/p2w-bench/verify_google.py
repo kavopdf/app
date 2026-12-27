@@ -2841,7 +2841,7 @@ def extra_checks2(src, gd, docx_path=None):
 
     GUTTER = 2.0            # a gap this wide inside a "line" is a cell gutter, not kerning
 
-    def page_lines(page):
+    def page_lines(page, src=False):
         """Ink runs, not MuPDF "line" objects.
 
         A MuPDF line object is whatever the renderer chose to put on one baseline, and
@@ -2865,9 +2865,9 @@ def extra_checks2(src, gd, docx_path=None):
         52 unchanged, 10 over -> pass, 1 over -> under (still failing). No document goes
         pass -> fail, because a split can only shrink a box.
         """
-        return [b for b, _t in page_lines_t(page)]
+        return [b for b, _t in page_lines_t(page, src)]
 
-    def page_lines_t(page):
+    def page_lines_t(page, src=False):
         """The same runs as page_lines(), each with the text it carries.
 
         page_lines() throws the text away, and 60 needs it: two runs are the same line
@@ -2875,9 +2875,9 @@ def extra_checks2(src, gd, docx_path=None):
         substitution cannot break. One implementation, so the two lists are the same
         runs in the same order by construction rather than by assertion.
         """
-        return [(b, t) for b, t, _fa in page_lines_tf(page)]
+        return [(b, t) for b, t, _fa in page_lines_tf(page, src)]
 
-    def page_lines_tf(page):
+    def page_lines_tf(page, src=False):
         """page_lines_t(), plus the FACES each run was drawn with.
 
         60 has to tell "the column moved" from "the renderer substituted the typeface", and
@@ -2895,7 +2895,16 @@ def extra_checks2(src, gd, docx_path=None):
                     continue
                 group = [spans[0]]
                 for sp in spans[1:]:
-                    if sp["bbox"][0] - group[-1]["bbox"][2] >= GUTTER:
+                    # THE SOURCE SIDE SPLITS AT ITS OWN TYPE SIZE, NOT AT A FIXED 2 PT.
+                    # GUTTER was measured on the RENDER (62 Google exports: 5,603 of 5,843
+                    # gaps under 0.5 pt, then 169 at 3-6 pt). The source is a different
+                    # producer: a page can draw a heading and a column's text in one line
+                    # object with a gap that is a layout gutter, not kerning. Splitting the
+                    # source at max(GUTTER, 0.5 * span size) keeps every kerning join (a
+                    # gap under half the type size is inside a word or a space) and cuts a
+                    # layout gutter between two separately placed pieces of text.
+                    _floor = max(GUTTER, 0.5 * float(sp.get("size", 0) or 0)) if src else GUTTER
+                    if sp["bbox"][0] - group[-1]["bbox"][2] >= _floor:
                         ls.append((_union(group), "".join(s["text"] for s in group),
                                    [s.get("font", "") for s in group]))
                         group = [sp]
@@ -2909,7 +2918,7 @@ def extra_checks2(src, gd, docx_path=None):
         return (min(s["bbox"][0] for s in spans), min(s["bbox"][1] for s in spans),
                 max(s["bbox"][2] for s in spans), max(s["bbox"][3] for s in spans))
 
-    def columns(page):
+    def columns(page, src=False):
         """[(left edge, [line bboxes]), ...] - every column on the page.
 
         The bands are dropped ALWAYS, not only when enough mid-page lines survive. A
@@ -2919,7 +2928,7 @@ def extra_checks2(src, gd, docx_path=None):
         A band line is kept when it starts at the left edge of a column that continues
         outside the band - that is a body line the fraction cut off, not a masthead.
         """
-        ls = page_lines(page)
+        ls = page_lines(page, src)
         if not ls:
             return []
         H = page.rect.height
@@ -3131,7 +3140,7 @@ def extra_checks2(src, gd, docx_path=None):
         for b, t, fa in page_lines_tf(page_g):
             gmap.setdefault(b, (t, fa))
         smap = {}
-        for b, t, _fa in page_lines_tf(page_s):
+        for b, t, _fa in page_lines_tf(page_s, True):
             smap.setdefault(_key(t), []).append(b)
         gcol = [b for b in g_col if b in gmap]
         if len(gcol) < 3:
@@ -3293,14 +3302,14 @@ def extra_checks2(src, gd, docx_path=None):
 
     over = under = 0
     for i in range(min(src.page_count, gd.page_count)):
-        sc, gc = columns(src[i]), columns(gd[i])
+        sc, gc = columns(src[i], True), columns(gd[i])
         if not sc or not gc:
             continue
         # The words are what a re-break moves, so they are read once per page rather
         # than per column.
         s_words = [w for w in src[i].get_text("words") if w[4].strip()]
         g_words = [w for w in gd[i].get_text("words") if w[4].strip()]
-        g_by_src = render_columns(page_lines_t(src[i]), sc, page_lines_t(gd[i]), gc)
+        g_by_src = render_columns(page_lines_t(src[i], True), sc, page_lines_t(gd[i]), gc)
         for j, (a, s_col) in enumerate(sc):
             g_col = g_by_src.get(j)
             if not g_col:
@@ -3325,7 +3334,7 @@ def extra_checks2(src, gd, docx_path=None):
         # cells, a caption set at its own left edge. 23 of 26 lines on 331_pid_diagram
         # widened 30 % were invisible because no cluster of 3 lines held them. Two lines
         # running far past the source's own widest line is not line breaking.
-        s_max = max((b[2] for b in page_lines(src[i])), default=0)
+        s_max = max((b[2] for b in page_lines(src[i], True)), default=0)
         far = sum(1 for b in page_lines(gd[i]) if b[2] > s_max + 3 * RIGHT_OVERRUN)
         if far >= 2 and not over:
             over += 1

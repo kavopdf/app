@@ -2,7 +2,7 @@
  "name": "412_page_labels_roman",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T06:50:56",
+ "at": "2026-12-27T12:17:08",
  "docxml": "ba8bb039d65f2d12178ef81e7e22142332ec717f908983247e59f38b9ff432cf",
  "passed": 39,
  "total": 42,
@@ -167,5 +167,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

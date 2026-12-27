@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/table-of-contents-dot-leaders.pdf",
-  "render": "/scratch/tmp/lo-one-_3wqvxza/table-of-contents-dot-leaders.pdf",
-  "passed": 38,
+  "render": "/scratch/tmp/lo-one-n2hyoq19/table-of-contents-dot-leaders.pdf",
+  "passed": 39,
   "total": 42,
   "failed": [
     "18_displacement",
     "23_line_pitch",
-    "47_margins",
-    "60_text_column_right_edge"
+    "47_margins"
   ],
   "engine": "dc5072e4a11656a6",
   "ok": false,
@@ -492,9 +491,9 @@
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -519,5 +518,5 @@
   "document": "table-of-contents-dot-leaders",
   "name": "table-of-contents-dot-leaders",
   "source_file": "/scratch/work/p2w/corpus/table-of-contents-dot-leaders.pdf",
-  "render_file": "/scratch/tmp/lo-one-_3wqvxza/table-of-contents-dot-leaders.pdf"
+  "render_file": "/scratch/tmp/lo-one-n2hyoq19/table-of-contents-dot-leaders.pdf"
 }

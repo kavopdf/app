@@ -2,7 +2,7 @@
  "name": "415_inline_images",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T06:51:10",
+ "at": "2026-12-27T12:16:53",
  "docxml": "e553e5020504190bf01a2b4dd3dceb158c672d5d3eb4e6312061d974d30d7e9b",
  "passed": 41,
  "total": 42,
@@ -47,5 +47,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

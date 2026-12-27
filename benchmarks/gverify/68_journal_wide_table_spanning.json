@@ -2,7 +2,7 @@
  "name": "68_journal_wide_table_spanning",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T06:53:43",
+ "at": "2026-12-27T12:01:06",
  "docxml": "525216fbed8a4900dfbf2d0eae8b53f4282016f8426c3dc054a50a30111c140e",
  "passed": 40,
  "total": 42,
@@ -276,5 +276,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

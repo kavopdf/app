@@ -2,7 +2,7 @@
  "name": "script-bengali-02",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T07:03:59",
+ "at": "2026-12-27T12:07:05",
  "docxml": "ed74cbcfed1705c38085ab750dc59c825f5b692cf6006b849c6020736507d032",
  "passed": 36,
  "total": 42,
@@ -142,5 +142,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

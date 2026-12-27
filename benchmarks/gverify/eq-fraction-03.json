@@ -2,7 +2,7 @@
  "name": "eq-fraction-03",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T06:58:20",
+ "at": "2026-12-27T11:57:13",
  "docxml": "d08f5d4bf2fdda878bf845e1f35f529ddcab4ce77b353e1c1f36bc191225250f",
  "passed": 33,
  "total": 42,
@@ -283,5 +283,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:772f4b9e208e6c9c"
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

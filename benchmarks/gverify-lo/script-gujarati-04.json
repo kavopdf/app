@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/script-gujarati-04.pdf",
-  "render": "/scratch/tmp/lo-one-armro54f/script-gujarati-04.pdf",
+  "render": "/scratch/tmp/lo-one-nsbgpy21/script-gujarati-04.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -282,5 +282,5 @@
   "document": "script-gujarati-04",
   "name": "script-gujarati-04",
   "source_file": "/scratch/work/p2w/corpus/script-gujarati-04.pdf",
-  "render_file": "/scratch/tmp/lo-one-armro54f/script-gujarati-04.pdf"
+  "render_file": "/scratch/tmp/lo-one-nsbgpy21/script-gujarati-04.pdf"
 }
