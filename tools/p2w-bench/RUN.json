@@ -1,16 +1,11 @@
 {
- "agents": [
-  "fielC2-01",
-  "fontC2-01"
- ],
- "attempts": 1,
- "class": "",
- "docs_improved": 0,
- "ended": "04:47",
- "ended_ts": 1798413442.5796702,
+ "started_ts": 1798413807.9979389,
+ "started": "04:53",
+ "window_for_claim": 1798413807.9979389,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "04:22",
- "started_ts": 1798411948.3975992
+ "agents": [],
+ "docs_improved": 0
 }
