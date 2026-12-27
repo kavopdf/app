@@ -1546,3 +1546,69 @@ paused or resumed. The exact calls that are not available: cron(action="list");
 cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
 cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
 next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 27 Dec 21:10 IST — fix read stopped on a dead fixer claim and the dead claim was released (round.py --release-dead-fixer --force); the trend row is flat on all four columns; the clean count is STALE at 0 of 244 on engine 60fe837710dee002; the last two closed fixer records produced nothing; snapshot 7 frozen rows open; stall decision stands; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 0 of 244, engine 60fe837710dee002, measured 125 min ago,
+STALE — 28 rows pass every check but were measured on another engine and are not counted. The
+19:20 IST landing (font attempt 6, engine dabb102b0) moved 6 of 244 document.xml, so those 28 are
+not a measurement of the bytes this tree emits.
+
+**Stages** (health.py): measure-google unreadable 6 of 244, 1.9 h — 238 of 244 verdicts carry a
+word/document.xml hash whose .docx is not on this pod, so this pod cannot compare the store to the
+engine in the tree; that is a corpus not built here, not a stage that stopped. matrix done 244 of
+244, 1.9 h. classify waiting, 0.4 h. fix stopped, 2 attempt(s) in 3 h, 0.0 h. txt moving, 242
+clean, 2 failing, 1.6 h. health.py --stalled exited 1, STOPPED: fix, before the action below;
+after it, exit 0 and fix reads moving. round.py --phase: fix.
+
+**Trend (STEP 2): flat on all four columns.** progress.py found today's row already present and
+appended nothing: Google clean 28 -> 28, Google measured 244 -> 244, .docx open 160 -> 160, .txt
+failing 2 -> 2.
+
+**What was stopped, and what I did (STEP 4 D).** The fixer claim was 20:01:30 IST (ROUND.json
+fixer_started, commit 7957e2dcb) with the last beat 19:02:47 IST (origin/beacon-fixer 5700e56cb):
+70 min with no beat after the claim, past CLAIM_STALE_MIN of 45 and the 25-minute beacon contract.
+status.py read LIKELY DEAD; health.py read fix stopped; RUN.json still held the 18:58 run open
+(ended null). I ran round.py --release-dead-fixer --force --reason "watchdog 21:1x pass: fixer claim
+20:01:30 IST, no beat since 19:02:47 (70 min, past the 45-min stale window and the 25-min beacon
+contract, status.py LIKELY DEAD); the 20:52-21:06 fixer work was done by a sandbox that does not
+hold the claim (timeline beats say 'does not hold fixer'); releasing the dead claim so the next
+claim is not blocked". It released the dead claim (claimed 20:01, last activity 71 min ago), set
+fixer_started to 0, and closed the dead 18:58 run record as "killed - released by a later run"
+(4.7 min, 1 attempt, 0 documents improved) in RUN-HISTORY.json. It warned that the engine moved
+under the dead run (e62d3309d -> dabb102b0) and does not revert it. Why release now and not wait:
+the 05:2x pass recorded that a claim past the stale window is reaped by the next claim, and that
+the action would be a force release if the next pass found the same claim still stale with no new
+claim taken. This pass found exactly that: same claim, 70 min stale, no claim commit since
+20:01:30 — the fixer fires at :50 and :10 would have claimed once the 25-minute grace expired at
+20:26. The fixer-side work committed at 20:52-21:06 (TRACE fixer build-engine; attempt.py
+8c0f704e0; ATTEMPTS.json 7f2d00ec1, defect-group-big:gate 8 attempts, skipped -> open) came from a
+sandbox that does not hold the claim — the timeline beats at 20:49-20:51 say "heartbeat from a run
+that does not hold fixer" — so the release touched no live holder.
+
+**Wasted slots (STEP 2b): two in a row.** RUN-HISTORY.json, last three closed records: 17:03
+released the slot itself (forced), 55.3 min, 1 attempt, 2 docs, produced_nothing false; 18:18
+killed - never released the slot, 40.8 min, 0 attempts, 0 docs, produced_nothing true; 18:58
+killed - released by a later run, 4.7 min, 1 attempt, 0 docs, produced_nothing true. The last two
+both produced nothing, so this is a stall: 2 closed slots, 1 attempt between them, 45.5 minutes of
+slot time, 0 documents improved.
+
+**Snapshot.** snapshot.py --status: 68 frozen, 7 still open — defect-group-big:field,
+defect-group-big:font, defect-group-big:gate, regression:60_page_border,
+regression:itr-computation-with-slab-table, regression:332_bom_on_drawing,
+regression:333_datasheet_spec_tables. 3 frozen rows carry no attempt record at all:
+page-count:60_page_border, regression:332_bom_on_drawing, regression:333_datasheet_spec_tables.
+
+**Stall decision (STEP 5, stands).** The approach was decided wrong on 25 Dec. Its overturn
+condition is NOT met: Google clean 28 -> 28 on the trend row, no document became clean through an
+attempt. What would overturn it: a document becoming clean in Google on the engine in the tree
+through an attempt; a kept attempt on a frozen row that makes a document clean; or snapshot.py
+closing to no open rows.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned only unrelated Hugging Face, Google Drive and
+Google Sheets operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created,
+paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
+cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
+next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).

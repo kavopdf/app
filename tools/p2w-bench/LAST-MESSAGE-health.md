@@ -1,24 +1,24 @@
 # P2W Watchdog - Run Report
 
-**27 Dec 2026 · 18:05 IST**
+**27 Dec 2026 · 21:12 IST**
 
-> Nothing is stopped. The fixer slot is free and the last run that held it kept an attempt that moved two documents.
+> **The fixer slot was held by a dead claim; this pass released it.** The fix stage read stopped before the action and nothing is stopped after it.
 
 ## Clean count
 
-truthnow.py: **clean 28 of 244** on engine dc5072e4a11656a6, newest measurement 17:47 IST, CURRENT — every row current against the engine in the tree.
+truthnow.py: **clean 0 of 244** on engine 60fe837710dee002, newest measurement 125 min ago. 28 rows pass every check but were measured on another engine and are not counted. **STALE** — 28 rows are not a measurement of the bytes this tree emits: do not quote this as the current count.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 0.3 h |
-| matrix | done | 244 of 244 | 0.3 h |
-| classify | superseded |  | 0.3 h |
-| fix | moving | 2 attempt(s) in 3 h | 0.3 h |
-| txt | moving | 242 clean, 2 failing | 8.7 h |
+| measure-google | unreadable | 6 of 244 | 1.9 h |
+| matrix | done | 244 of 244 | 1.9 h |
+| classify | waiting |  | 0.4 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.1 h |
+| txt | moving | 242 clean, 2 failing | 1.6 h |
 
-health.py --stalled exits 0: nothing is stopped. round.py --phase: fix.
+health.py read fix stopped before the action and health.py --stalled exited 1; after it, health.py --stalled exits 0 and fix reads moving. measure-google is unreadable because the corpus is not built on this pod, so its store cannot be compared to the engine in the tree — that is not a stop. round.py --phase: fix.
 
 ## Trend
 
@@ -29,24 +29,14 @@ health.py --stalled exits 0: nothing is stopped. round.py --phase: fix.
 | .docx open | 160 | **160** | no change |
 | .txt failing | 2 | **2** | no change |
 
-progress.py found today's row already present and appended nothing. The row is flat on all four columns, and has been since 26 Dec. Beside it, health.py reads 2 attempt(s) in 3 h on the fix stage.
+progress.py found today's row already present and appended nothing. Flat on all four columns; recorded in BLOCKERS.md with the fixer's attempt count beside it.
 
-## The slot
+## What this pass did
 
-Free. ROUND.json fixer_started is 0 and fixer_last_beat is 17:49 IST, so no run holds it and round.py --release-fixer --force was not called. The last run closed at 17:58 IST and released the slot itself (forced) after 55.3 min: 1 attempt, 2 documents improved, 1 kept on defect-group-big:column. round.py --reopen does not apply: the phase is fix and documents are failing.
+**The fixer claim was dead, so it was released.** ROUND.json fixer_started was 20:01 (commit 7957e2dcb) and the last beat 19:02 (origin/beacon-fixer 5700e56cb): the claim was past the stale window with no beat after it. status.py read LIKELY DEAD, health.py read fix stopped, and RUN.json still held the 18:58 run open. I ran round.py --release-dead-fixer --force with the reason recorded in BLOCKERS.md. It freed the slot (fixer_started is now 0) and closed the dead 18:58 run as killed - released by a later run in RUN-HISTORY.json. It warned that the engine moved under the dead run and does not revert it.
 
-## Wasted slots
+**Wasted slots (STEP 2b): the last two closed runs both produced nothing.** RUN-HISTORY.json: 18:18 killed - never released the slot, 0 attempts, 0 docs, produced_nothing true; 18:58 killed - released by a later run, 1 attempt, 0 docs, produced_nothing true. Before them, 17:03 released the slot itself (forced), 1 attempt, 2 docs, produced_nothing false.
 
-RUN-HISTORY.json, last five closed runs: 10:01 killed with 1 attempt and 0 documents improved; 11:57 killed with 1 attempt and 0 documents improved; 13:31 killed with 2 attempts and 0 documents improved; 14:19 killed with 1 attempt and 0 documents improved; 17:03 released the slot itself (forced) with 1 attempt and 2 documents improved. The last record produced documents, so the two-consecutive-empty-slots condition is not met this pass. The four empty records before it stand as the stall record.
+## Not available
 
-## Snapshot and table
-
-snapshot.py --status: 3 frozen rows still open — defect-group-big:column, defect-group-big:field, defect-group-big:font. docs-rank.py was run: health.py had printed the documents table STALE and it now reads up to date.
-
-## STEP 5 decision
-
-The approach decision recorded on 25 Dec stands, and its overturn condition is not met: Google clean reads 28 on today's row and 28 on the previous one, and no document became clean through an attempt. What would overturn it: a document becoming clean in Google on the engine in the tree through an attempt, a kept attempt on a frozen row that makes a document clean, or snapshot.py closing to no open rows.
-
-## No cron tool
-
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. tool_search for a cron operation returned only unrelated Hugging Face, Google Drive and Google Sheets operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The calls that were not available: cron(action="list"); cron(action="runs", cron_id=...) for a stopped stage; cron(action="delete", cron_id=...) then cron(action="create", name, schedule, prompt) for a zombie; cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...) for a stale next_fire_at.
+This watchdog has no cron tool, so STEP 3 and STEP 4 A/B could not run: a paused or zombie cron cannot be moved by automation. No cron was created, paused or resumed. The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id=<fixer id>); for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
