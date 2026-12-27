@@ -2443,7 +2443,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:column": {
-  "attempts": 9,
+  "attempts": 10,
   "history": [
    {
     "at": "2026-12-24 00:46",
@@ -2518,10 +2518,15 @@
     "outcome": "kept",
     "reason": "ATTEMPT 9/10 (27 Dec) - THE SOURCE-SIDE GUTTER SPLIT: verify_google.py page_lines_tf(page, src) splits a SOURCE line at max(GUTTER=2.0, 0.5*span size) instead of a fixed 2.0 pt (render side unchanged). The source draws eq-* word-per-span (eq-display-02 page 1: 13 spans, 3.61-3.62 pt gaps at 10.91 pt = 0.332 em), so the 2.0 pt rule split every word into its own box; the threshold was measured on the RENDER (62 exports: 5,603 of 5,843 gaps under 0.5 pt). All 244 Google and LibreOffice records re-measured on the new check code (gcheck release p2w-colsplit-27dec, tree docx dc5072e4a11656a6, suffix colsplit27, 244 of 244 scored, 0 refused), compared by check NAME to the committed store: eq-display-02 35/42->36/42 and table-of-contents-dot-leaders 45/47->46/47 both GAIN 60_text_column_right_edge, 0 documents lost a check, 0 newly failing; 60 failures 41->39 of 244; LO the same two gained, 0 lost; Google clean 28 of 244, LO 75, refused 0/0; regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-9-THE-SOURCE-SIDE-GUTTER-SPLIT-CLEARS-60-ON-TWO-27DEC-fixer.md",
     "total": 244
+   },
+   {
+    "at": "2026-12-27 18:40",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 10/10 (27 Dec) - THE +/-10 PT Y-WINDOW DROP IN _subst_explains PAIRING IS INERT ON ALL 39. Applied: cand = smap.get(k) or [] (the window filter deleted; the nearest same-text source line at any baseline distance pairs). No engine change; the tree .docx dc5072e4a11656a6 from release p2w-colsplit-27dec. All 39 Google documents failing 60_text_column_right_edge (the only population the guard can reach - it is called only inside the under leg, verify_google.py:3330) re-measured on the new check code (gcheck --tag p2w-colsplit-27dec --suffix win10a-27dec, 39 of 39 scored, 0 refused; checks_stamp sha1:7f52ee3e28ef4e46 -> sha1:3aba57ef94a8037e), Google + LibreOffice: 488 records compared by check NAME, 488 same failed-set, 0 gained, 0 lost, 0 newly failing; Google clean 28 of 244, LO 75, refused 0/0 unchanged; 60 failures 39 -> 39. Stop-reason census after the drop (P2W_DBG60 on the 39 cached exports): gcol<3 x3, nohit x11, pairs<3 x5, face group of 1 x3, ratio spread 0.134 x1, guard never entered (over leg/far net) x16. The window was not the binding constraint on any document. REVERTED with the 39 re-measured records restored to HEAD (checks_stamp back to 7f52ee3e); regress PASS. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-10-THE-Y-WINDOW-DROP-IS-INERT-ON-ALL-39-27DEC-fixer.md"
    }
   ],
   "last": "27 Dec 17:49",
-  "last_attempt": "2026-12-27T07:07Z",
+  "last_attempt": "2026-12-27T13:10Z",
   "last_engine": "e62d3309d",
   "last_moved": 2,
   "last_moved_from": "google",
@@ -2533,7 +2538,8 @@
    "kept",
    "kept",
    "kept",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "pending_moved": 7,
   "reason": "ATTEMPT 9/10 (27 Dec) - THE SOURCE-SIDE GUTTER SPLIT: verify_google.py page_lines_tf(page, src) splits a SOURCE line at max(GUTTER=2.0, 0.5*span size) instead of a fixed 2.0 pt (render side unchanged). The source draws eq-* word-per-span (eq-display-02 page 1: 13 spans, 3.61-3.62 pt gaps at 10.91 pt = 0.332 em), so the 2.0 pt rule split every word into its own box; the threshold was measured on the RENDER (62 exports: 5,603 of 5,843 gaps under 0.5 pt). All 244 Google and LibreOffice records re-measured on the new check code (gcheck release p2w-colsplit-27dec, tree docx dc5072e4a11656a6, suffix colsplit27, 244 of 244 scored, 0 refused), compared by check NAME to the committed store: eq-display-02 35/42->36/42 and table-of-contents-dot-leaders 45/47->46/47 both GAIN 60_text_column_right_edge, 0 documents lost a check, 0 newly failing; 60 failures 41->39 of 244; LO the same two gained, 0 lost; Google clean 28 of 244, LO 75, refused 0/0; regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-9-THE-SOURCE-SIDE-GUTTER-SPLIT-CLEARS-60-ON-TWO-27DEC-fixer.md",
@@ -2542,7 +2548,8 @@
    "ATTEMPT 6/10 (27 Dec) - THE UNIQUE-KEY PAIR FALLBACK: verify_google.py _subst_explains, when the +-10 pt window finds no candidate for a render line, pair it with the source line of the same text key only when that key occurs exactly once on the source page AND exactly once in the render column (the uniqueness test attempt 5 used for the widest line alone, now for every line). Control: HEAD over the 52 Google exports of the tree's .docx reproduces the stored failed lists exactly (52 of 52, 0 mismatches). After: 60_text_column_right_edge 52 -> 45 of 244; 7 documents gained the check (302 40->41, 312 41->42, 317 39->40, 335 42->43, 340 41->42, 363 41->42, 401 40->41), 0 lost. LO: 35 records failing 60 re-rendered and re-scored, 0 changed. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS, txt gate PASS. Committed 0477f4f61. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-6-THE-UNIQUE-KEY-PAIR-FALLBACK-CLEARS-60-ON-7-DOCS-27DEC-fixer.md",
    "ATTEMPT 9/10 (27 Dec) - THE SOURCE-SIDE GUTTER SPLIT: verify_google.py page_lines_tf(page, src) splits a SOURCE line at max(GUTTER=2.0, 0.5*span size) instead of a fixed 2.0 pt (render side unchanged). The source draws eq-* word-per-span (eq-display-02 page 1: 13 spans, 3.61-3.62 pt gaps at 10.91 pt = 0.332 em), so the 2.0 pt rule split every word into its own box; the threshold was measured on the RENDER (62 exports: 5,603 of 5,843 gaps under 0.5 pt). All 244 Google and LibreOffice records re-measured on the new check code (gcheck release p2w-colsplit-27dec, tree docx dc5072e4a11656a6, suffix colsplit27, 244 of 244 scored, 0 refused), compared by check NAME to the committed store: eq-display-02 35/42->36/42 and table-of-contents-dot-leaders 45/47->46/47 both GAIN 60_text_column_right_edge, 0 documents lost a check, 0 newly failing; 60 failures 41->39 of 244; LO the same two gained, 0 lost; Google clean 28 of 244, LO 75, refused 0/0; regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-9-THE-SOURCE-SIDE-GUTTER-SPLIT-CLEARS-60-ON-TWO-27DEC-fixer.md"
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 10 attempts without closing"
  },
  "defect-group-big:encoding": {
   "attempts": 7,

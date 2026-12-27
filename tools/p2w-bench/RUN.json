@@ -1,22 +1,13 @@
 {
- "agents": [
-  "coluB-03",
-  "fielB-01"
- ],
- "attempts": 1,
- "class": "defect-group-big:column",
- "counted": [
-  [
-   "defect-group-big:column",
-   2
-  ]
- ],
- "docs_improved": 2,
- "ended": "17:58",
- "ended_ts": 1798374526.1095843,
- "kept": 1,
- "needs_human": 0,
+ "started_ts": 1798375711.178072,
+ "started": "18:18",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "17:03",
- "started_ts": 1798371209.6697595
+ "needs_human": 0
 }
