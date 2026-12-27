@@ -65,9 +65,12 @@ script-kannada-05.
 
 **The one loss — the reason it does not land:** `76_devanagari_table` 45/47
 [18_displacement, 23_line_pitch] -> 44/47 **adds `47_margins`**. It is the one document in the 44
-with `n_floor == 0` that loses: its arm bytes rewrite 6 flow paragraphs (`before` 517 -> 277,
-1061 -> 821), the same 240-twip box the other winners take, and the flow's accumulated upward drift
-crosses a margin on it. NO DOCUMENT GETS WORSE forbids it.
+with `n_floor == 0` that loses: its arm bytes rewrite 14 flow paragraphs (indices 0-5 and 38-45),
+12 of them dropping `w:before` by exactly 240 twips (12 pt each), one (`मुख्य अनुवादक`) rising
+463 -> 823 tw, and `w:pgMar w:top` falling 1322 -> 1082 tw (the first paragraph's `before` folds
+into the margin, `DocxWriter.foldTopGapIntoMargin`): **-138.0 pt at the foot of the flow**. Nothing
+else in `word/document.xml` differs (indents, alignment, table grid, run sizes and text are
+byte-identical). NO DOCUMENT GETS WORSE forbids it.
 
 The 5 other 25 Dec losers (`600_reviewed_invoice_with_annotations`, `legal-lineno-table-04`,
 `magazine-2col-pullquote-spanning`, `script-gujarati-04`, `script-telugu-03`) all have
@@ -91,3 +94,21 @@ The 5 other 25 Dec losers (`600_reviewed_invoice_with_annotations`, `legal-linen
 verdicts are not a claim about the product. Engine rebuilt at HEAD `60fe837710dee002`, corpus at
 HEAD, `gverify.py --report`: 244 verified, **28 pass every check offered**, LO 75, refused 0/0.
 Release `p2w-scoped44-27dec` kept (never delete). Row `defect-group-big:gate` **9 of 10**.
+
+## Second sub-agent, same run — the last loss
+
+A second read-only sub-agent rebuilt the engine at HEAD, converted the corpus twice (product and
+`-Dp2w.lineRule=autoflow`) and read the arm's bytes on `76_devanagari_table` itself. It confirmed
+the 14 rewritten paragraphs and the -138.0 pt drift above, and reconstructed `47_margins` from the
+check's own code: **no x-bearing byte changed** (`w:ind`, `w:jc`, the table grid, `w:sz`, every
+run's text identical; `w:pgMar w:left` is 0 in both), so the only channel is the check's clause (b)
+run pairing, and its own assignment over a reconstructed render gives 2 unregistered pairs at 8.7 pt
+against a budget of 3 — a pass in both builds. **It could not reproduce the loss**, and the check's
+DETAIL (page, edge, points) is in no committed record (the Google store keeps only passed/total/
+failed ids), so it is stated as not determined rather than guessed.
+
+Gate candidates it ranked: nothing mechanism-flavoured works — `n_floor == 0` cannot exclude 76,
+"no table" keeps only 6 of the 8, and drift magnitude, rewritten-paragraph count and every other
+drift term fail. Only SIZE separates it: source spans/runs <= 60 keeps 8/8 and drops 76 plus 10 of
+the other 35; <= 40 keeps 8/8 and drops 21 of 35; duplicate-text-at-different-x <= 2 keeps 8/8 and
+drops 11 of 35. Every working threshold is a size proxy fitted on the 14 labelled documents.
