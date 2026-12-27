@@ -1412,3 +1412,26 @@ cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs"
 cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then
 cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
 cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## 2026-12-27 12:50 IST - fixer: slot released with --force, Stage B four frozen rows still owed
+
+The release gate refused (`refused: 4 frozen row(s) still owed by the snapshot`). Released with
+`--force` because the slot reached the end of what it could attempt, not because the rows are gone.
+
+State: Stage B, Google refused 0 / LibreOffice refused 0 of 244, snapshot 68 frozen / 4 still open
+(`defect-group-big:column` 8/10, `field` 3/10, `font` 4/10, `table` 8/10). This run landed column
+attempt 8 (the check-60 line-text key now ignores Cc/Cf: 60 failures 42 -> 41 of 244,
+balance-sheet-two-columns-of-figures 40/42 -> 41/42 in Google and LO, 0 lost, all 244 Google
+records re-measured on the new check code).
+
+What blocks the next attempt: no untried lever with evidence on any of the four rows.
+- column: the 41 that remain were censused this run with P2W_DBG60 on the cached exports -
+  22 over leg (render line glued past the source edge, e.g. "…raised from 20 to 25.Approved") and
+  19 under leg at `gcol < 3`, `hit-fallback kg_n=0`, `med >= SUBST_RATIO`, `len(grp) < 2`,
+  `pairs < 3`; each already measured and refused by attempts 5-7.
+- table: the only measured untried lever is an ENGINE row-set change - 326_itr_computation,
+  314_tender_rfp_boq and itr-computation-with-slab-table emit fewer table rows than the page's
+  rules enclose (326's slab grid is 4 cols x 10 rows at x 28..438 / 168,228,338 y 253..393; the docx
+  table has 7 rows and the last 3 are tab paragraphs). The cause in the engine was not reached in
+  this slot. FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md carries the measurement.
+- font, field: no lever on record since 26 Dec.
