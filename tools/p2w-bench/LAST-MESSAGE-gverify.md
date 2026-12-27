@@ -1,6 +1,8 @@
 # P2W Google Verify - Run Report
 
-**27 Dec 2026 · 09:33 IST · stage fix**
+**27 Dec 2026 · 14:32 IST · stage fix**
+
+> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 75 of the 244 pairs measured on the same engine.
 
 **not my stage - fix.** `stage.py` reads the stage as fix, which belongs to the fixer cron, so this run measured nothing through Google, wrote no result and changed no engine code.
 

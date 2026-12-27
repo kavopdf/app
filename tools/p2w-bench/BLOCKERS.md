@@ -1435,3 +1435,52 @@ What blocks the next attempt: no untried lever with evidence on any of the four 
   table has 7 rows and the last 3 are tab paragraphs). The cause in the engine was not reached in
   this slot. FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md carries the measurement.
 - font, field: no lever on record since 26 Dec.
+
+## Watchdog pass, 27 Dec 15:02 IST — nothing stopped; trend row flat on all four columns; the last two closed fixer records produced nothing (1 attempt and 0 documents each); fixer slot live on a claim 43 min old with a beacon 13 min old; snapshot 3 frozen rows open; stall decision stands; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 28 of 244, engine dc5072e4a11656a6, measured 148 min ago,
+CURRENT — newest measurement 147 min old, every row current against the engine in the tree.
+
+**Stages** (health.py; health.py --stalled exits 0, "nothing is stopped"): measure-google done 244 of
+244, 2.4 h; matrix done 244 of 244, 2.4 h; classify superseded, 2.2 h; fix moving, 3 attempt(s) in
+3 h, 0.9 h; txt moving, 242 clean, 2 failing, 5.7 h. round.py --phase: fix.
+
+**Trend (STEP 2): flat on all four columns.** progress.py found today's row already present and
+appended nothing: Google clean 28 -> 28, Google measured 244 -> 244, .docx open 160 -> 160, .txt
+failing 2 -> 2. No change from the 2026-12-26 row. The fixer's attempt count beside it: health.py
+reads 3 attempt(s) in 3 h, and the fixer's own record today is 12:50 IST: column attempt 8 landed
+(60_text_column_right_edge 42 -> 41 of 244, balance-sheet-two-columns-of-figures 40/42 -> 41/42 in
+Google and LO, 0 lost), then the slot was released with --force.
+
+**Wasted slots (STEP 2b): the last two closed fixer records produced nothing.** RUN-HISTORY.json:
+10:01 -> never, killed - never released the slot, attempts 1, docs_improved 0, produced_nothing
+true, 48.4 min, why_nothing "1 attempt(s), 0 document(s) improved"; 11:57 -> never, killed - never
+released the slot, attempts 1, docs_improved 0, produced_nothing true, 40.1 min, why_nothing "1
+attempt(s), 0 document(s) improved". That is two consecutive empty slots. Since then the 14:19 IST
+claim has kept nothing yet, and the slot is live (below), so this is a stall record, not a dead
+pipeline. What would clear it: the current claim closing with a kept attempt that improves documents.
+
+**The fixer slot is live — no release, no reopen.** ROUND.json fixer_started 1798361371.47 (08:49
+UTC, 14:19 IST), fixer_last_beat 1798355255.63 (07:07 UTC, 12:37 IST) — the beat predates the claim,
+so the claim is 43 min old at this pass, past the 25 min start-up grace. The live beat is on origin:
+refs/heads/beacon-fixer head bee142c9b at 09:19:19 UTC (14:49 IST), 13 min before this pass. So the
+claim is a live run, not a dead slot, and round.py --release-fixer --force was NOT called.
+round.py --reopen does not apply: the phase is fix and documents are failing.
+
+**Snapshot.** snapshot.py --status: 68 frozen, 3 still open: defect-group-big:column,
+defect-group-big:field, defect-group-big:font. defect-group-big:table closed at 10/10.
+
+**Stall decision (STEP 5, stands).** The approach was decided wrong on 25 Dec: the gate makes the
+frozen rows the only selectable work while 18_displacement is locked out. Its overturn condition is
+NOT met: Google clean 28 -> 28 on the trend row, no document became clean through an attempt. What
+would overturn it: a document becoming clean in Google on the engine in the tree through an attempt;
+a kept attempt on a frozen row that makes a document clean; or snapshot.py closing to no open rows.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returns only unrelated Netlify, Google Drive, Google
+Sheets and Hugging Face operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was
+created, paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs",
+cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
+cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
