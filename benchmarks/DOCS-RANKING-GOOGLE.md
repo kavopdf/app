@@ -16,8 +16,8 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 49 |
-| 2 | 52 |
+| 1 | 50 |
+| 2 | 51 |
 | 3 | 36 |
 | 4 | 21 |
 | 5 | 16 |
@@ -69,6 +69,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `73_marksheet_subject_marks_grade` | **1** | `18_displacement` |
 | `annual-review-2col-uneven-columns` | **1** | `18_displacement` |
 | `balance-sheet-and-profit-loss` | **1** | `18_displacement` |
+| `balance-sheet-two-columns-of-figures` | **1** | `18_displacement` |
 | `bus-timetable-station-left-times-right` | **1** | `18_displacement` |
 | `electricity-bill` | **1** | `18_displacement` |
 | `eway-bill` | **1** | `18_displacement` |
@@ -127,7 +128,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `74_balance_sheet_indented_subitems` | **2** | `18_displacement`, `43_within_10pt_x` |
 | `76_devanagari_table` | **2** | `18_displacement`, `23_line_pitch` |
 | `79_inr_indian_digit_grouping_table` | **2** | `18_displacement`, `59_shape_anchor` |
-| `balance-sheet-two-columns-of-figures` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `boq-tender-bill-of-quantities` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `checkbox-ticked-06` | **2** | `18_displacement`, `59_shape_anchor` |
 | `legal-indian-court-03` | **2** | `18_displacement`, `44_header_footer` |
