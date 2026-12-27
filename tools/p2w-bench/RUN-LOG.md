@@ -2,8 +2,6 @@
 | 25 Dec 01:31 | fixer | slot claimed - fixer running |
 | 25 Dec 01:31 | fixer | slot claimed - fixer running |
 | 25 Dec 01:31 | fixer | slot claimed - fixer running |
-| 25 Dec 01:31 | fixer | slot claimed - fixer running |
-| 25 Dec 01:31 | fixer | slot claimed - fixer running |
 | 25 Dec 01:37 | fixer | attempt defect-group-big:gate -> lead (0/? moved) |
 | 25 Dec 01:39 | fixer | slot FORCED released - no reason given |
 | 25 Dec 02:05 | fixer | slot claimed - fixer running |
