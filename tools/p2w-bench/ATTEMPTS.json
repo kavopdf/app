@@ -2621,7 +2621,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (docx 658d89848a3cca19, txt 6c484e951aeb6c7e): the group's own check is t06_encoding - the only live check id carrying the group key in verify_txt.py CHECKS - and it fails on 0 of 244 documents in the .txt store (tools/p2w-bench/txt/RANKING-TXT.csv, 244 rows, restamp_txt.py --apply 2026-12-27 01:27: scored 244, clean 242, failing 2 - both t01_word_accuracy). Its subject check t12_word_invention also fails on 0 of 244 (attempt 7 landed, 26 Dec 01:28: TxtWriter ReTold/reToldCells/rowSharesBaseline, Prakashan t12 89->0, .txt clean 241->242, txt gate PASS). No attempt can close what the store already measures clean. Finding: FINDINGS/27DEC-ENCODING-ROW-CLOSED-BY-MEASUREMENT-ITS-OWN-CHECK-t06_encoding-FAILS-ON-0-OF-244-27DEC-fixer.md. Re-open with skip.py --reset."
  },
  "defect-group-big:field": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-26 01:46",
@@ -2637,12 +2637,18 @@
     "at": "2026-12-28 02:22",
     "outcome": "kept",
     "reason": "ATTEMPT 5/10 (28 Dec, fixer slot 00:54 IST) - THE ASCENT BOX: the auto line box's baseline sits one ASCENT (0.905 em) below its top where the hairline-exact box puts it 0.8 of 0.55 pt below its top, so attempt 4's full 1.15 em taken out of w:before moved every baseline down 0.245 em (3.7 pt on 601's 15 pt heading). This arm takes only the ascent out and shrinks w:line to the multiple of the line height that equals it (take 0.905 em, divisor 1.14, rounding of w:line paid out of w:before). Scope unchanged from attempt 4: PdfToWord.Report.widgets counts PDAnnotationWidget, DocxWriter.docWidgets, autoFlowLines() = LINE_MODE==0 && widgets>0 && pages==1. Engine 04d72245eaacb503; 244/244 converted; word/document.xml moved on exactly 2 of 244; score 243/243; LO leg 244/244 re-measured; txt 244 scored 0 changed. GOOGLE: 601_fillable_admission_form 38/42 -> 42/42 CLEAN, checkbox-acroform-08 39/42 -> 42/42 CLEAN; Google clean 28 -> 30 of 244, LO 75, refused 0/0. LO share@5: 601 0.00 -> 0.61 (max_pt 3.84), checkbox 0.32 -> 0.00. 601's 0.61 justified in DEBT-JUSTIFIED.json in this commit and frozen; regress.py --check PASS, txt gate PASS. KEPT."
+   },
+   {
+    "at": "2026-12-28 03:25",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 6/10 (28 Dec, fixer slot 03:0x IST) - THE WIDGET AUTO SCOPE WIDENED TO EVERY WIDGET-CARRYING DOCUMENT IS REFUTED IN GOOGLE: it removes the one-sheet term from DocxWriter.widgetAuto() (LINE_MODE==0 && docWidgets>0), so the ascent box of attempt 5 also lands on Account_Opening_Form_Fillable_filled (352 widgets, 9 pages). word/document.xml moved on exactly 1 of 244. Engine 0da55b4228fe33c0, corpus 244/244 converted. LO (gverify --lo): 28/47 unchanged (same failing list), 18_displacement med_dy -50.6 -> -8.7 pt (n_out 922 -> 879), 51_field_values 112 -> 116 of 142, 23_line_pitch 12.8 -> 13.8, 59_shape_anchor 100 -> 137, but 43_within_10pt_x 95 -> 93, 44_header_footer 12 -> 9, 47_margins 29 -> 51; share@5 99.02 unchanged. GOOGLE (release p2w-widgetscope28dec, gcheck --suffix ws28, 1 of 1 scored, 0 refused): 24/47 -> 23/47, LOST 25_invisible_text, gained none. REVERTED: engine back to 04d72245eaacb503, corpus reconverted 244/244, both store records restored to HEAD; Google clean 30 of 244, LO 75, refused 0/0. Finding: FINDINGS/28DEC-FIELD-ATTEMPT-6-WIDGET-AUTO-SCOPE-ON-THE-9-PAGE-FORM-LOSES-25-INVISIBLE-TEXT-28DEC-fixer.md"
    }
   ],
-  "last_attempt": "2026-12-27T20:52Z",
+  "last_attempt": "2026-12-27T21:55Z",
   "outcomes": [
    "reverted",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "state": "open"
  },
