@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-27 11:57
+# Fixer report - 2026-12-27 13:31
 
 ```
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 11:57 → running IST · 51 min**
+**27 Dec 2026 · slot 13:31 → running IST · 37 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | dc5072e4a11656a6 |
-| Age of that measurement | 14 min |
+| Age of that measurement | 94 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Queued for re-measure | gate watermark: 4 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries clas60page-01-01, clas326slab-01-0 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Queued for re-measure | gate watermark: 3 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.03%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -47,15 +47,38 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 12:37 | **kept** | None/None | ATTEMPT 8/10 (27 Dec) - THE LINE-TEXT KEY IGNORES NON-PRINTING GLYPHS: verify_google.py check-60 _key now maps Cc/Cf to a space after the six zero-width characters it already stripped. False positive proven on a named line: balance-sheet-two-columns-of-figures was charged over by the centred header  |
+| 13:41 | **reverted** | None/None | ATTEMPT 9/10 (27 Dec, this run) - THE 'RULED OUTER GRID WINS OVER ITS UNRULED SUBSET' ARM, the row-set lever the 27 Dec sub-agent named (FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md section 4). Change: PdfToWord.keepTables (line ~1464) dropped any table that CONTAINED a smaller table |
+| 14:02 | **reverted** | None/None | ATTEMPT 10/10 (27 Dec, this run) - THE ADJACENCY-GATED WORD-CUT JOIN in tableFromCells (PdfToWord.java:9082), the lever the 27 Dec agent trace named (FINDINGS/27DEC-TABLE-326-RULED-PASS-LOSES-THE-SLAB-LATTICE-27DEC-agent.md): the ruled slab lattice IS found (4x10) and thrown away by the word-cut gua |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Both frozen-row attempts this run were reverted after measurement, and the row they belonged to
+> (defect-group-big:table) is now SKIPPED at its 10-attempt limit. The reason nothing became clean
+> is structural, not a mistake in the arm.
+>
+> Attempt 9 assumed the ruled 4x10 slab table on 326_itr_computation was being dropped by the
+> keepTables containment loop. It was not: TableDump shows the ruled table is never built for that
+> region, and the change moved five unrelated Indic documents and left 63_table_rows at 6 of 244.
+>
+> Attempt 10 used the sub-agent's trace and hit the real line (PdfToWord.java:9087, the word-cut
+> guard). The adjacency-gated join does exactly what it promises: the docx table goes 4x7 -> 4x10,
+> the three straddling rows are joined correctly, and 63_table_rows passes. But the three ruled rows
+> it restores push the sheet down, so Google drops 43_within_10pt_x and 47_margins: 45/47 -> 44/47.
+> The check that counts rows and the checks that measure position pull in opposite directions on
+> this document, and "no document gets worse" decides between them.
+>
+> What that leaves: 63_table_rows still fails on 5 of 244; the three remaining frozen rows (column
+> 8/10, field 3/10, font 4/10) have no untried lever on record; and Stage C stays shut behind them.
+> The one pipeline defect this run did find - the gate reading a stale partial pod build as
+> evidence - is fixed and tested.
 
 ### The run before this one said
 
 >
+>
+>
+
+Accounts share 4% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -72,19 +95,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `defeA-07` | next untried arm after attempt 7 and whether any eng | 12:45 | 12:45 | not recorded |
-| `defeB-07` | is any remaining table-check failure a provable chec | 12:45 | 12:45 | not recorded |
+| `clas60page-01-01` | 60_page_border: Google failures are the 47 anchored  | 14:07 | - | - |
+| `clas326slab-01-01` | where the ruled pass loses the 326 slab lattice: Pdf | 14:07 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:57 → running · 51 min |
+| Slot window | 13:31 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 25 |
-| Longest silence | **33.7 min** — from 12:03:38, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **45 min of 49 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 19 |
+| Longest silence | **21.6 min** — from 13:41:10, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **34 min of 35 = 96%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -92,8 +115,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -106,9 +129,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 133. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 132. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 133 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 132 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
