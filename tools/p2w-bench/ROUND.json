@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "19:28",
+        "claim": 1798378085.4876175,
+        "result": "name test + CM codes agree with the source on 25,219 of 25,288 spans (99.73%); residual 69 bold spans, one doc (Prakashan, Noto-Nastaliq-Urdu); descriptor-driven test moves 1,320 spans / 86 docs and fixes 0 of 69 - not landable. Finding tools/p2w-bench/FINDINGS/27DEC-AGENT-FONT-STYLE-NAME-CENSUS-RESIDUAL-69-SPANS-ONE-DOC-DESCRIPTOR-ARM-NOT-LANDABLE-27DEC-agent.md",
+        "role": "Explore",
+        "title": "font style-name census after attempt 6"
+      },
+      {
+        "at": "19:28",
+        "claim": 1798378085.4876175,
+        "result": "attempt 4 is attempt-limit work: no untried narrow arm. 601 38/42, checkbox 39/42, Account 24/47; 601 enclosed_1 is position-bound not a face issue; U+2713 tick arm untried but dead (4 docs, 7 runs, moves nothing); floating table needs 3/6/14 placements on page 1 against a measured one-per-page limit. Finding tools/p2w-bench/FINDINGS/27DEC-AGENT-FIELD-ATTEMPT-4-IS-ATTEMPT-LIMIT-WORK-U2713-DEAD-TBLPR-POPULATION-CLOSED-27DEC-agent.md",
+        "role": "Explore",
+        "title": "field row attempt 4 - any untried narrow arm"
+      }
+    ],
     "agents_for_claim": 1798378085.4876175
   },
   "fixer_doing": "Stage B: 2 frozen rows open (field 3/10, font 5/10); reading DocxWriter anchorShape for font attempt 6",
