@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 23:15 → running IST · 3h 16m**
+**28 Dec 2026 · slot 23:15 → running IST · 3h 17m**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 04d72245eaacb503 |
-| Age of that measurement | 67 min |
+| Age of that measurement | 68 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -61,6 +61,8 @@
 >
 >
 >
+>
+>
 > Why nothing moved: the document-level autoflow scope, built in the engine for the first time,
 > selects 21 documents and LOSES a check on two of them (script-mixed-indian-07 44_header_footer,
 > script-telugu-03 34a_span_size_match). Every term that widens the scope past the measured
@@ -86,7 +88,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:15 → running · 3h 16m |
+| Slot window | 23:15 → running · 3h 17m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 205 |
 | Longest silence | **47.2 min** — from 00:09:03, after `fixer released (forced) (dead claim, not this run's)` |
