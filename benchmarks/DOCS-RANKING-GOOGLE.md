@@ -6,9 +6,11 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       28
-    failing at least one     203
+    failing at least one     201
     not scored (page count)  0
-    on another engine        13   <- their verdict is not this engine's
+    on another engine        15   <- their verdict is not this engine's
+    of which clean           2   <- no failing check on their own engine
+        601_fillable_admission_form, checkbox-acroform-08
     engine                   dc5072e4a11656a6
 
 ## Distance to clean
@@ -19,8 +21,8 @@ A document with one check left is finished outright by one class fix. This is th
 |---:|---:|
 | 1 | 50 |
 | 2 | 50 |
-| 3 | 32 |
-| 4 | 21 |
+| 3 | 31 |
+| 4 | 20 |
 | 5 | 16 |
 | 6 | 11 |
 | 7 | 8 |
@@ -159,7 +161,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `bank-statement-horizontal-rules-only` | **3** | `18_displacement`, `23_line_pitch`, `45_char_accuracy` |
 | `boq-horizontal-rules-only` | **3** | `18_displacement`, `23_line_pitch`, `45_char_accuracy` |
 | `brochure-3col-with-sidebar-box` | **3** | `18_displacement`, `26_text_overlap`, `59_shape_anchor` |
-| `checkbox-acroform-08` | **3** | `17_matched_runs`, `18_displacement`, `51_field_values` |
 | `checkbox-blank-05` | **3** | `17_matched_runs`, `18_displacement`, `23_line_pitch` |
 | `form16-part-b` | **3** | `18_displacement`, `44_header_footer`, `59_shape_anchor` |
 | `gst-invoice-multipage-item-table` | **3** | `18_displacement`, `25_invisible_text`, `44_header_footer` |
@@ -182,7 +183,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `38_faux_bold_italic_synthesised` | **4** | `04_chars_missing`, `18_displacement`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `404_sudoku_grid` | **4** | `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `406_passport_mrz_page` | **4** | `18_displacement`, `26_text_overlap`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `601_fillable_admission_form` | **4** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `51_field_values` |
 | `bank-statement-5-pages` | **4** | `18_displacement`, `25_invisible_text`, `44_header_footer`, `59_shape_anchor` |
 | `delivery-challan` | **4** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `26_text_overlap` |
 | `gst-invoice-with-qr-code` | **4** | `18_displacement`, `26_text_overlap`, `59_shape_anchor`, `66_table_cell_width` |
@@ -277,7 +277,9 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | engine |
 |---|---|
+| `601_fillable_admission_form` | `04d72245eaacb503` |
 | `Account_Opening_Form_Fillable_filled` | `a4814b5246bc0114` |
+| `checkbox-acroform-08` | `04d72245eaacb503` |
 | `eq-display-02` | `a4814b5246bc0114` |
 | `eq-fraction-03` | `60fe837710dee002` |
 | `eq-inline-01` | `60fe837710dee002` |
