@@ -1,91 +1,60 @@
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 18:18 → running IST**
+**27 Dec 2026 · slot 18:58 → running IST · 31 min**
 
-## Stage, and the two refusal counts that decide it
-
-**STAGE B** - the frozen snapshot. Google refused **0** of 244 and LibreOffice refused **0** of 244
-on the page count, so Stage A is clear; `classpick.py` reads `PENDING FIRST: 2 frozen row(s) still
-open: defect-group-big:field, defect-group-big:font`. `snapshot.py`: 68 frozen, **2 still open**,
-129 deferred (the live `pending.py` list is 131 and is not the work order).
-
-## The attempt this run carried
-
-**`defect-group-big:column` 9/10 -> 10/10 - the ±10 pt y-window drop in the substitution guard's
-pairing. REVERTED, no effect. The row closes by its attempt limit (SKIPPED, 10 of 10).**
-
-The arm (the one the 27 Dec `coluA-01` audit named as the last untried lever):
-`tools/p2w-bench/verify_google.py`, `_subst_explains`, `cand = [sb for sb in smap.get(k, []) if
-abs(sb[1] - b[1]) <= 10]` -> `cand = smap.get(k) or []` - a render line now pairs with the nearest
-source line of the same exact text key at ANY baseline distance. Everything else in the guard is
-unchanged.
-
-The population the guard can reach is exactly the documents that fail `60_text_column_right_edge`
-in Google - the guard is called only inside the under leg (`verify_google.py:3330`) - so the 39
-documents that fail 60 were all re-measured on the new check code (`gcheck.py --tag
-p2w-colsplit-27dec --suffix win10a-27dec`, 39 of 39 scored, 0 refused, `checks_stamp`
-`sha1:7f52ee3e28ef4e46` -> `sha1:3aba57ef94a8037e`).
-
-| | before | after |
-|---|---:|---:|
-| Google clean | 28 / 244 | 28 / 244 |
-| LibreOffice clean | 75 / 244 | 75 / 244 |
-| refused Google / LO | 0 / 0 | 0 / 0 |
-| `60_text_column_right_edge` failures (Google) | 39 | 39 |
-| records compared by check NAME (244 Google + 244 LO) | 488 | 488 same failed-set |
-| checks gained / lost / newly failing | - | **0 / 0 / 0** |
-
-Stop-reason census after the drop (P2W_DBG60 on the 39 cached Google exports): `gcol < 3` x3,
-`nohit` (the widest source line's text key occurs nowhere in the render column) x11, `pairs < 3` x5,
-face group of 1 x3, ratio spread 0.134 against `SUBST_SPREAD` 0.10 x1, guard never entered (the
-`over` leg / `far` net) x16. The window was not the binding constraint on any document. Patch and
-the 39 re-measured records restored to HEAD; `regress.py --check` PASS, txt gate PASS.
-
-**Patches in hand: 1. Landed: 0.** **Rows closed: 1** (`defect-group-big:column`, by its 10-attempt
-limit). **Attempts: 1**, on `defect-group-big:column` (10/10).
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **28** of 244 |
-| **Documents clean in LibreOffice** | **75** of 244 |
-| refused, Google / LibreOffice | 0 / 0 |
-| measured on this engine | google 244 of 244, libreoffice 244 of 244 (engine `dc5072e4a11656a6`) |
+| **Documents clean in Google (every applicable check)** | **28** |
+| **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
+| Engine the count describes | 60fe837710dee002 |
+| Age of that measurement | 21 min |
+| Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
+| **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **50** documents - one class fix finishes each outright |
+| 2 checks from clean | 52 documents |
+| 3 or more | 114 documents |
 
-Google is primary; LibreOffice is the second gate and is reported beside it, never alone.
+## Progress
 
-## What remains
+| Check-instances passing | **9849** of 10639 (92.6%) on 244 documents |
+| Check-instances still failing | **790** |
+| Kept attempts vs documents clean | **46** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **28** of those 0 were scored on the check code in the tree (sha1:7f52ee3e2); the other -28 carry a verdict from an older check code |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
+| | |
+|:--|:--|
+| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries font style-name , field row attemp - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 244 scored in Google;  242 clean of 244 in txt vs the stores say: ['today       0 clean of 6 scored in Google;  242 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Queued for re-measure | gate watermark: 2 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **33** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-122.04%** — mean 6.71 → 14.91 |
+| Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
+| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
+| **Fixed - Google, every applicable check** | **28** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
+| Moved but still open | **22** — improved, not fixed |
+| Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-Stage B still owes **2 frozen rows**: `defect-group-big:field` (3/10) and `defect-group-big:font`
-(5/10). Both audits this run (two sub-agents, read-only) say no untried defensible lever exists:
+## What was tried
 
-* **font** - no untried construct makes Google's import carry the TEXT of an anchored text box.
-  `wp:inline`, wrap/behindDoc/anchor position, `mc:AlternateContent` + VML fallback, `w:framePr`,
-  VML `v:textbox` are all measured and refuted; the `wps:txbx` hoist is spent (10/10). One candidate
-  is untried-and-excluded: a duplicate text layer in the body flow (nearest measurement a net loss;
-  52 of 244 documents carry `w:txbxContent`).
-* **field** - the value is never dropped and never positioned by its rect; the only absolute-y
-  constructs (`w:framePr`, `w:position`, `wp:anchor`) are measured-refused and `w:tblpPr` is blocked
-  by a measured one-per-page limit against a population of 3 documents / 23 valued widgets.
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 19:19 | **kept** | None/None | ATTEMPT 6/10 (27 Dec, fixer slot claimed 18:59 IST) - THE COMPUTER MODERN NAME CODE IS THE STYLE: PdfToWord.GlyphCollector.processTextPosition, the run-level style test at :2348-2350, gains the TeX face codes (subset prefix stripped): cmmi/cmsy/cmti/cmsl -> italic, cmbx -> bold. Population counted t |
 
-Stage C stays gated until the snapshot is clear (`classpick.py` exit 3, PENDING FIRST).
+## Why nothing moved, in this run's own words
 
-## Also this run - Stage D
-
-* `tools/p2w-bench/gcache.py` committed: caches a document's Google export PDF so a check-side arm
-  can be re-scored offline with `verify_google.py <src> <export> --docx <docx>` in about a second
-  per document instead of a 4-minute Drive round trip. This run scored the 39 exports twice with it
-  (HEAD code and patched code) to build the census above.
-* `selfcheck.py`: 221 tools, 0 that do not start, every tool parses clean - no broken tool.
-* Sub-agents: 2, both returned - the font txbx lever audit and the field lever audit, both committed
-  to `tools/p2w-bench/FINDINGS/`.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-27 09:20** - 9.7 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-27 19:18** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **242** (99.2%) |
 | Failing at least one check | **2** |
@@ -96,19 +65,19 @@ Stage C stays gated until the snapshot is clear (`classpick.py` exit 3, PENDING 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `fontA-02` | is any untried docx construct making Google carry an | 18:59 | 19:00 | 1 min |
-| `fielA-01` | is there an untried engine arm for 51_field_values o | 18:59 | 19:00 | 1 min |
+| `font style-name census after attempt 6` | Explore | 19:28 | - | not recorded |
+| `field row attempt 4 - any untried narrow arm` | Explore | 19:28 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:18 → running · 43 min |
+| Slot window | 18:58 → running · 31 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
-| Longest silence | **20.8 min** — from 18:19:52, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **37 min of 42 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 19 |
+| Longest silence | **16.6 min** — from 19:02:47, after `Stage B: 2 frozen rows open (field 3/10, font 5/10); reading DocxWrite` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **16 min of 21 = 77%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -116,12 +85,25 @@ Stage C stays gated until the snapshot is clear (`classpick.py` exit 3, PENDING 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **37 min** | `###################` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `##################` |
+## Best results this round
 
-## Numbers this report is checked against
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 39/42, failing 17_matched_runs, 18_displacement |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 38/42, failing 17_matched_runs, 18_displacement |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
 
-`gverify.py --report` - 244 verified, 28 pass every check offered, 216 fail at least one, 0 refused;
-`gverify.py --matrix` - LibreOffice 75 of 244, Google 28 of 244; `snapshot.py` - 68 frozen, 2 still
-open; `pending.py` - 131; `selfcheck.py` - 221 tools, 0 do not start; `regress.py --check` - PASS;
-txt gate - GATE PASSED.
+## Next run
+
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 133. Read from the store by this report, not from HANDOFF.
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 133 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
+
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

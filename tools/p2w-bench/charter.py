@@ -106,9 +106,33 @@ def google():
         if not isinstance(d.get("failed"), list):
             refused += 1
             continue
-        _e = str(d.get("engine") or "")
-        if _now and _e and _e != _now and not (_now.startswith(_e) or _e.startswith(_now)):
-            continue          # a verdict from an older engine is not this engine's
+        # A VERDICT ON THE SAME BYTES IS CURRENT ON THIS ENGINE - the rule gverify.py:380
+        # (`_record_current`) already applies to --report, and this line did not.
+        #
+        # Measured 27 Dec 2026, this run: the font attempt 6 moved word/document.xml on 6 of 244
+        # documents (the six eq-*), and this test dropped the other 238 records because their
+        # `engine` field names the engine that measured them - so `charter.py --write` put
+        # "today 0 clean of 6 scored in Google" at the top of FIXER-BRIEF, the first line every
+        # run reads, while gverify.py --report on the same tree said "28 clean of 244, 244 of 244
+        # current". The 238 records describe bytes this build still emits, which is a measurement
+        # of this engine's output, not an older engine's opinion.
+        #
+        # One rule, one owner: ask gverify's own currency test and fall back to the engine test
+        # only if it cannot be imported.
+        _nm = d.get("name") or d.get("document") or os.path.basename(f)[:-5]
+        _cur = None
+        try:
+            import sys as _sys2
+            _sys2.path.insert(0, HERE)
+            import gverify as _gv
+            _cur = bool(_gv._record_current(_nm, d))
+        except Exception:
+            _cur = None
+        if _cur is None:
+            _e = str(d.get("engine") or "")
+            _cur = not (_now and _e and _e != _now and not (_now.startswith(_e) or _e.startswith(_now)))
+        if not _cur:
+            continue          # a verdict on bytes this build does not emit is not this engine's
         scored += 1
         if not d.get("failed"):
             clean += 1
