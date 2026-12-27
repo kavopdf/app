@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:05` agent deployed: defect-group-big:font / B - blast radius of the per-span w:sz lever in cellParaXml - 10 docs / 106 lines, cl
 - `08:49` attempt 4 on defect-group-big:font -> kept (4/244 moved)
 - `11:20` agent deployed: column / A - falsify the n=2 face-group relaxation: does it excuse a column that genuinely mo
 - `11:20` agent deployed: column / B - next untried arm after attempt 7, and is there any untried engine lever left on 
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `22:57` agent deployed: defect-group-big:field / B - does any document fail 51_field_values for a field-specific reason
 - `22:57` agent landed: defect-group-big:gate / A -> FINDINGS/27DEC-AGENT-DOCLEVEL-SCOPE-IMPLEMENTATION-READING-27DEC-agent.md
 - `22:57` agent landed: defect-group-big:field / B -> FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md
+- `23:07` 27 Dec fixer: gate row closed at 10/10 (reverted). The document-level autoflow scope was built in the engine (DocxWriter: Ctx.autoFlowOff probe + docWithholdsAuto: hairline flow, no multi-row table) and measured on 21 docs: 7 clean, 12 gained, 2 LOST - not landable. Instrument re-applied behind -Dp2w.docScope=1 default OFF and reverted (regress needs an LO re-measure for an inert engine change). field audit: 0 docs fail 51_field_values for a field-specific reason.
 
 ## Where the rest of the state lives
 

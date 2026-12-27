@@ -394,10 +394,6 @@
  "notes": [
   {
    "at": "17:39",
-   "text": "agent landed: defeA-05 /  -> defeA-05-26DEC-WHICH-FROZEN-ROW-CLOSES-BY-MEASUREMENT-26DEC-agent.md"
-  },
-  {
-   "at": "17:39",
    "text": "agent landed: defeB-01 /  -> defeB-01-26DEC-IS-THE-SPLIT-ANCHOR-STAMP-ARM-SOUND-26DEC-agent.md"
   },
   {
@@ -631,6 +627,10 @@
   {
    "at": "22:57",
    "text": "agent landed: defect-group-big:field / B -> FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md"
+  },
+  {
+   "at": "23:07",
+   "text": "27 Dec fixer: gate row closed at 10/10 (reverted). The document-level autoflow scope was built in the engine (DocxWriter: Ctx.autoFlowOff probe + docWithholdsAuto: hairline flow, no multi-row table) and measured on 21 docs: 7 clean, 12 gained, 2 LOST - not landable. Instrument re-applied behind -Dp2w.docScope=1 default OFF and reverted (regress needs an LO re-measure for an inert engine change). field audit: 0 docs fail 51_field_values for a field-specific reason."
   }
  ],
  "plan": "",

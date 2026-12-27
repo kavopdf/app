@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 22:16 → running IST · 42 min**
+**27 Dec 2026 · slot 22:16 → running IST · 50 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 60fe837710dee002 |
-| Age of that measurement | 231 min |
+| Age of that measurement | 239 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -94,6 +94,14 @@ class-level flow displacement, so the row cannot close by measurement either.
   rows, and the whole of Stage B. Stage C is not open.
 * Both refusals stay at 0; the snapshot is the gate.
 
+**A second, inert change was tried and reverted: the scope as an instrument.** The same
+`docWithholdsAuto` scope was re-applied behind `-Dp2w.docScope=1`, default OFF — 244 of 244
+`word/document.xml` byte-identical to HEAD, corpus reconverted, `regress.py --check` — and the gate
+REFUSED it: an engine change needs the LibreOffice leg re-measured on the new engine stamp even when
+every byte is the same. Not worth a full LO re-measure for a flag no document uses, so it was
+reverted and the engine is back at `60fe837710dee002`. The design is in the finding and in the
+sub-agent's report; recreating it is a ten-minute job for the next run.
+
 ## The txt
 
 | | |
@@ -116,12 +124,12 @@ class-level flow displacement, so the row cannot close by measurement either.
 
 | | |
 |:--|:--|
-| Slot window | 22:16 → running · 42 min |
+| Slot window | 22:16 → running · 50 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
+| Tool beats | 51 |
 | Longest silence | **35.7 min** — from 22:17:39, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **39 min of 41 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **38 min of 44 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -129,7 +137,7 @@ class-level flow displacement, so the row cannot close by measurement either.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
 ## Best results this round
 
