@@ -1,21 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 1,
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798043883.78059,
-  "kept": 0,
-  "started": "21:50",
-  "started_ts": 1798042808.3135493,
-  "window_for_claim": 1798042808.3135493,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 17.9,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
   "started_ts": 1798046923.6104875,
   "started": "22:58",
   "window_for_claim": 1798046923.6104875,
@@ -1260,5 +1244,26 @@
   "duration_min": 40.1,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "clas60page-01-01",
+   "clas326slab-01-01"
+  ],
+  "attempts": 2,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798361382.066862,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "13:31",
+  "started_ts": 1798358506.7556908,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 47.9,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
