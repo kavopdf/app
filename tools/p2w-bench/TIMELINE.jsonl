@@ -6048,3 +6048,4 @@
 {"t": 1798364408.883187, "ist": "15:10:08", "ev": "beat", "d": "p2w.py: scoring 320_balance_sheet_statutory (8 in this pass)"}
 {"t": 1798364420.736423, "ist": "15:10:20", "ev": "beat", "d": "p2w.py: scoring 322_mutual_fund_factsheet (10 in this pass)"}
 {"t": 1798364434.2325666, "ist": "15:10:34", "ev": "beat", "d": "p2w.py: scoring 325_demat_holdings_statement (12 in this pass)"}
+{"t": 1798364457.483299, "ist": "15:10:57", "ev": "beat", "d": "p2w.py: scoring 32_serif_nondefault_body (2 in this pass)"}
