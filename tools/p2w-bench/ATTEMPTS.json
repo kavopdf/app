@@ -3258,7 +3258,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (a2bf1e37da63c69e): the group's own check is 35_rotation and it fails on 0 of 244 in the Google store and 0 of 244 in the LibreOffice store (244 records each, both stores 244 of 244 current on the tree engine per gverify.py --report). 35_rotation is not vacuous: verify_google.py:3762 passes only when the source draws no rotated run (len(s_rot)==0), a drawn rotated run is either measured at its angle or fails (:3722-3725). Ownership proved by three measurements, not by the key: no registry check id carries 'stamp' (so closed_is_measured's key test cannot name it - stated as the one deviation), the group's own census of 22 Dec names the check and counts 12 of 244 failing (FINDINGS/35-ROTATION-CUSTGEOM-MECHANISM-22DEC-agent.md:59), attempt 1 (kept, 23 Dec) gained 35_rotation on 10 stamp documents (01,02,06,07,08,09,11,13,15,43) and attempt 5 (kept, 27 Dec) on 03 and 04 - 10+2 = the 12. No non-stamp document ever failed it. No attempt can close what the store already measures clean. Finding: FINDINGS/27DEC-STAMP-ROW-CLOSED-BY-MEASUREMENT-35-ROTATION-FAILS-0-OF-244-27DEC-fixer.md. Re-open with skip.py --reset."
  },
  "defect-group-big:table": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-20 03:11",
@@ -3306,10 +3306,15 @@
     "outcome": "kept",
     "reason": "ATTEMPT 8/10 (27 Dec) - THE PAGE'S GLYPH-BAND READER SCOPED TO 65: tablechecks.py gains _page_bands (the engine's own cellMerge discriminator, PdfToWord.java:8758-8760) and _page_rects_down, and measure() compares ok_down with the band-split page rects while 64 (ok_across) and 66 (ok_width) keep today's lattice reading. Attempt 7's full \u00a72.2 patch was refused because it made 66 newly fail on 75_merged; this form changes exactly ONE verdict in 244 pairs (75_merged 65_table_span_down (1,1,False)->(1,0,True)), 65 failures 3->2, 0 documents newly fail anything. Re-scored both legs: GOOGLE 75_merged 43/47 -> 44/47, LIBRE 43/47 -> 44/47, fail 18_displacement, 59_shape_anchor, 64_table_span_across. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS. KEPT. Finding: FINDINGS/27DEC-TABLE-ATTEMPT-8-THE-PAGE-BAND-READER-SCOPED-TO-65-CLEARS-THE-FALSE-POSITIVE-27DEC-fixer.md",
     "total": 244
+   },
+   {
+    "at": "2026-12-27 13:41",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 9/10 (27 Dec, this run) - THE 'RULED OUTER GRID WINS OVER ITS UNRULED SUBSET' ARM, the row-set lever the 27 Dec sub-agent named (FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md section 4). Change: PdfToWord.keepTables (line ~1464) dropped any table that CONTAINED a smaller table, so on 326_itr_computation the ruled 4x10 slab grid the ruled pass reads was dropped in favour of the row-pass (whitespace) 4x7 table. New rule: when the outer table is ruled and the inner one is not, keep the ruled grid and drop the unruled subset. Built (engine fad5a5e57bc2d9a2, 8 s), corpus converted 244/244 (1.8 min). MEASURED: word/document.xml moved on 5 of 244 (40_devanagari_shaping_font, 76_devanagari_table, Account_Opening_Form_Fillable_filled, script-devanagari-heavy-08, script-gujarati-04); 63_table_rows failures 6 -> 6 - 326_itr_computation, 314_tender_rfp_boq and itr-computation-with-slab-table are UNCHANGED (still 7/8/9 docx rows against 10/11/11 page rows), and TableDump shows the ruled slab table is NOT BUILT AT ALL for that region, so keepTables was never the drop point: the hypothesis is refuted. No gain on any of the three 63 failures; the 5 moved documents are unmeasured in Google and gain no table check locally (Account form still fails 62/63/65/66, the other 4 pass 62-66 before and after). REVERTED: PdfToWord.java restored from HEAD, engine rebuilt (dc5072e4a11656a6), corpus reconverted 244/244, 5 docxml hashes match benchmarks/DOCX-HASHES.json again, gverify --report google 28 / libreoffice 75 / refused 0 of 244."
    }
   ],
   "last": "27 Dec 07:56",
-  "last_attempt": "2026-12-27T01:01Z",
+  "last_attempt": "2026-12-27T08:11Z",
   "last_engine": "46c5b58b7",
   "last_moved": 1,
   "last_moved_from": "proxy",
@@ -3317,7 +3322,8 @@
   "outcomes": [
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "reason": "ATTEMPT 8/10 (27 Dec) - THE PAGE'S GLYPH-BAND READER SCOPED TO 65: tablechecks.py gains _page_bands (the engine's own cellMerge discriminator, PdfToWord.java:8758-8760) and _page_rects_down, and measure() compares ok_down with the band-split page rects while 64 (ok_across) and 66 (ok_width) keep today's lattice reading. Attempt 7's full \u00a72.2 patch was refused because it made 66 newly fail on 75_merged; this form changes exactly ONE verdict in 244 pairs (75_merged 65_table_span_down (1,1,False)->(1,0,True)), 65 failures 3->2, 0 documents newly fail anything. Re-scored both legs: GOOGLE 75_merged 43/47 -> 44/47, LIBRE 43/47 -> 44/47, fail 18_displacement, 59_shape_anchor, 64_table_span_across. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS. KEPT. Finding: FINDINGS/27DEC-TABLE-ATTEMPT-8-THE-PAGE-BAND-READER-SCOPED-TO-65-CLEARS-THE-FALSE-POSITIVE-27DEC-fixer.md",
   "reasons": [
