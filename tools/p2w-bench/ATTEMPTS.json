@@ -2443,7 +2443,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:column": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-24 00:46",
@@ -2506,13 +2506,25 @@
     "at": "2026-12-27 12:37",
     "outcome": "kept",
     "reason": "ATTEMPT 8/10 (27 Dec) - THE LINE-TEXT KEY IGNORES NON-PRINTING GLYPHS: verify_google.py check-60 _key now maps Cc/Cf to a space after the six zero-width characters it already stripped. False positive proven on a named line: balance-sheet-two-columns-of-figures was charged over by the centred header '( in crore unless otherwise stated)' whose source twin carries U+0000, so the text match missed and the nearest-left-edge fallback filed a non-column line into the figures column. Control: HEAD check code over the same Google exports reproduces the committed verdicts exactly (balance-sheet 40/42 fails 18,60; 301 46/47; 326 45/47). After: ALL 244 Google records re-measured on the new check code (gcheck release p2w-restamp7-27dec suffix keynp27a, 244 of 244 scored, 0 refused) and compared by check NAME to the committed store: 1 gained (balance-sheet-two-columns-of-figures 40/42 -> 41/42, 60_text_column_right_edge), 0 lost, 0 newly failing; 60 failures 42 -> 41 of 244. LO balance-sheet 40/42 -> 41/42, 0 lost. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-8-THE-NONPRINTING-KEY-CLEARS-60-ON-BALANCE-SHEET-27DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-27 17:49",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "27dec fixer: Stage B defect-group-big:font attempt 4/10 KEPT - per-span w:sz in a single-p"
+    },
+    "completed": 0,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "ATTEMPT 9/10 (27 Dec) - THE SOURCE-SIDE GUTTER SPLIT: verify_google.py page_lines_tf(page, src) splits a SOURCE line at max(GUTTER=2.0, 0.5*span size) instead of a fixed 2.0 pt (render side unchanged). The source draws eq-* word-per-span (eq-display-02 page 1: 13 spans, 3.61-3.62 pt gaps at 10.91 pt = 0.332 em), so the 2.0 pt rule split every word into its own box; the threshold was measured on the RENDER (62 exports: 5,603 of 5,843 gaps under 0.5 pt). All 244 Google and LibreOffice records re-measured on the new check code (gcheck release p2w-colsplit-27dec, tree docx dc5072e4a11656a6, suffix colsplit27, 244 of 244 scored, 0 refused), compared by check NAME to the committed store: eq-display-02 35/42->36/42 and table-of-contents-dot-leaders 45/47->46/47 both GAIN 60_text_column_right_edge, 0 documents lost a check, 0 newly failing; 60 failures 41->39 of 244; LO the same two gained, 0 lost; Google clean 28 of 244, LO 75, refused 0/0; regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-9-THE-SOURCE-SIDE-GUTTER-SPLIT-CLEARS-60-ON-TWO-27DEC-fixer.md",
+    "total": 244
    }
   ],
-  "last": "27 Dec 07:26",
+  "last": "27 Dec 17:49",
   "last_attempt": "2026-12-27T07:07Z",
-  "last_engine": "46c5b58b7",
-  "last_moved": 7,
-  "last_moved_from": "proxy",
+  "last_engine": "e62d3309d",
+  "last_moved": 2,
+  "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
    "reverted",
@@ -2520,13 +2532,15 @@
    "kept",
    "kept",
    "kept",
+   "kept",
    "kept"
   ],
   "pending_moved": 7,
-  "reason": "ATTEMPT 6/10 (27 Dec) - THE UNIQUE-KEY PAIR FALLBACK: verify_google.py _subst_explains, when the +-10 pt window finds no candidate for a render line, pair it with the source line of the same text key only when that key occurs exactly once on the source page AND exactly once in the render column (the uniqueness test attempt 5 used for the widest line alone, now for every line). Control: HEAD over the 52 Google exports of the tree's .docx reproduces the stored failed lists exactly (52 of 52, 0 mismatches). After: 60_text_column_right_edge 52 -> 45 of 244; 7 documents gained the check (302 40->41, 312 41->42, 317 39->40, 335 42->43, 340 41->42, 363 41->42, 401 40->41), 0 lost. LO: 35 records failing 60 re-rendered and re-scored, 0 changed. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS, txt gate PASS. Committed 0477f4f61. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-6-THE-UNIQUE-KEY-PAIR-FALLBACK-CLEARS-60-ON-7-DOCS-27DEC-fixer.md",
+  "reason": "ATTEMPT 9/10 (27 Dec) - THE SOURCE-SIDE GUTTER SPLIT: verify_google.py page_lines_tf(page, src) splits a SOURCE line at max(GUTTER=2.0, 0.5*span size) instead of a fixed 2.0 pt (render side unchanged). The source draws eq-* word-per-span (eq-display-02 page 1: 13 spans, 3.61-3.62 pt gaps at 10.91 pt = 0.332 em), so the 2.0 pt rule split every word into its own box; the threshold was measured on the RENDER (62 exports: 5,603 of 5,843 gaps under 0.5 pt). All 244 Google and LibreOffice records re-measured on the new check code (gcheck release p2w-colsplit-27dec, tree docx dc5072e4a11656a6, suffix colsplit27, 244 of 244 scored, 0 refused), compared by check NAME to the committed store: eq-display-02 35/42->36/42 and table-of-contents-dot-leaders 45/47->46/47 both GAIN 60_text_column_right_edge, 0 documents lost a check, 0 newly failing; 60 failures 41->39 of 244; LO the same two gained, 0 lost; Google clean 28 of 244, LO 75, refused 0/0; regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-9-THE-SOURCE-SIDE-GUTTER-SPLIT-CLEARS-60-ON-TWO-27DEC-fixer.md",
   "reasons": [
    "ATTEMPT 2 (24 Dec, this run) - THE GOOGLE LEG THE LAST ATTEMPT COULD NOT TAKE, TAKEN: THE COLUMN PATCH DOES NOT LAND. Applied FINDINGS/TXT-RESIDUAL-REBASED-05DEC-fixer.patch (81 lines, PdfToWord.mergeRaisedFragments) to HEAD, built engine ccade969f338f0fb, corpus-converted 244/244, corpus-changed --record: 25 of 244 word/document.xml moved. Measured all 25 in GOOGLE through the release-asset path (release p2w-col-ccade96-24dec, gcheck.py --suffix colccade96 --jobs 4, 25 of 25 measured, each verdict on engine ccade969f338f0fb) and in LibreOffice. GOOGLE: 3 documents gained a check (legal-pleading-us-02 3f->1f gained 04_chars_missing + 45_char_accuracy; eq-mixed-06 11f->10f gained 26_text_overlap; legal-lineno-table-04 8f->7f gained 43_within_10pt_x), 15 unchanged, and 7 LOST a check: 20_numbered_list_separate_column_txtpos lost 43_within_10pt_x + 47_margins, 352_certificate_ornate_border lost 43_within_10pt_x + 47_margins, table-of-contents-dot-leaders lost 26_text_overlap + 43_within_10pt_x, 331_pid_diagram lost 23_line_pitch, legal-pleading-us-01 lost 47_margins, and TWO documents that were CLEAN in Google became unclean: 70_magazine_drop_cap_photo_caption 0f->1f (18_displacement) and checkbox-mixed-07 0f->1f (18_displacement). 0 documents became clean. NO DOCUMENT GETS WORSE: reverted, engine rebuilt at HEAD (f909929be1cbc03c), corpus re-converted 244/244 and 244 of 244 word/document.xml match the HEAD manifest byte for byte, the 25 Google and LibreOffice verdicts restored from HEAD (same bytes, same measurement), regress.py --check PASS. The .txt gain the last attempt measured (legal-pleading-us-02 t08_line_order) is real but the docx leg it rides on costs 7 Google checks and 2 clean documents, and Google is primary.",
-   "ATTEMPT 6/10 (27 Dec) - THE UNIQUE-KEY PAIR FALLBACK: verify_google.py _subst_explains, when the +-10 pt window finds no candidate for a render line, pair it with the source line of the same text key only when that key occurs exactly once on the source page AND exactly once in the render column (the uniqueness test attempt 5 used for the widest line alone, now for every line). Control: HEAD over the 52 Google exports of the tree's .docx reproduces the stored failed lists exactly (52 of 52, 0 mismatches). After: 60_text_column_right_edge 52 -> 45 of 244; 7 documents gained the check (302 40->41, 312 41->42, 317 39->40, 335 42->43, 340 41->42, 363 41->42, 401 40->41), 0 lost. LO: 35 records failing 60 re-rendered and re-scored, 0 changed. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS, txt gate PASS. Committed 0477f4f61. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-6-THE-UNIQUE-KEY-PAIR-FALLBACK-CLEARS-60-ON-7-DOCS-27DEC-fixer.md"
+   "ATTEMPT 6/10 (27 Dec) - THE UNIQUE-KEY PAIR FALLBACK: verify_google.py _subst_explains, when the +-10 pt window finds no candidate for a render line, pair it with the source line of the same text key only when that key occurs exactly once on the source page AND exactly once in the render column (the uniqueness test attempt 5 used for the widest line alone, now for every line). Control: HEAD over the 52 Google exports of the tree's .docx reproduces the stored failed lists exactly (52 of 52, 0 mismatches). After: 60_text_column_right_edge 52 -> 45 of 244; 7 documents gained the check (302 40->41, 312 41->42, 317 39->40, 335 42->43, 340 41->42, 363 41->42, 401 40->41), 0 lost. LO: 35 records failing 60 re-rendered and re-scored, 0 changed. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS, txt gate PASS. Committed 0477f4f61. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-6-THE-UNIQUE-KEY-PAIR-FALLBACK-CLEARS-60-ON-7-DOCS-27DEC-fixer.md",
+   "ATTEMPT 9/10 (27 Dec) - THE SOURCE-SIDE GUTTER SPLIT: verify_google.py page_lines_tf(page, src) splits a SOURCE line at max(GUTTER=2.0, 0.5*span size) instead of a fixed 2.0 pt (render side unchanged). The source draws eq-* word-per-span (eq-display-02 page 1: 13 spans, 3.61-3.62 pt gaps at 10.91 pt = 0.332 em), so the 2.0 pt rule split every word into its own box; the threshold was measured on the RENDER (62 exports: 5,603 of 5,843 gaps under 0.5 pt). All 244 Google and LibreOffice records re-measured on the new check code (gcheck release p2w-colsplit-27dec, tree docx dc5072e4a11656a6, suffix colsplit27, 244 of 244 scored, 0 refused), compared by check NAME to the committed store: eq-display-02 35/42->36/42 and table-of-contents-dot-leaders 45/47->46/47 both GAIN 60_text_column_right_edge, 0 documents lost a check, 0 newly failing; 60 failures 41->39 of 244; LO the same two gained, 0 lost; Google clean 28 of 244, LO 75, refused 0/0; regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-9-THE-SOURCE-SIDE-GUTTER-SPLIT-CLEARS-60-ON-TWO-27DEC-fixer.md"
   ],
   "state": "open"
  },
