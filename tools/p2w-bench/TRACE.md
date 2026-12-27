@@ -7,8 +7,6 @@
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 11:57 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 11:57 | fixer | build-engine | started |
-| 27 Dec 11:57 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 11:57 | fixer | stale-claim | fixer slot was stale (68 min) - the previous run ended without releasing it |
 | 27 Dec 12:35 | fixer | build-engine | started |
 | 27 Dec 12:35 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +404,5 @@
 | 27 Dec 15:27 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 15:27 | fixer | build-engine | started |
 | 27 Dec 15:27 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 15:28 | fixer | build-engine | started |
+| 27 Dec 15:28 | fixer | build-engine | engine unchanged, compile skipped |
