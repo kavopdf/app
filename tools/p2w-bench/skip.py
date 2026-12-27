@@ -548,7 +548,20 @@ def main(argv):
         # 'reverted', which is what every refuted attempt is.
         _kept = '--kept' in argv
         _rest = [a for a in argv[3:] if a != '--kept']
-        return cmd_attempt(d, argv[2], _rest[0] if _rest else '',
+        _why = _rest[0] if _rest else ''
+        # A FLAG IN THE REASON SLOT IS NOT A REASON, AND IT IS RECORDED AS THE WHOLE ATTEMPT.
+        #
+        # The reason is positional: `skip.py --attempt <id> [--kept] "why"`. This file has no
+        # --outcome flag, so `skip.py --attempt defect-group-big:gate --outcome reverted "..."`
+        # takes '--outcome' as the reason and 'reverted' is silently ignored. Measured 27 Dec
+        # 2026: the gate row's attempt 9/10 was recorded with the whole reason `--outcome`, and
+        # two such entries on 25 Dec took the same row 8 -> 10 and parked it at its limit
+        # (repaired by hand at 21:06 the same day). Refuse the flag instead of recording it.
+        if _why.startswith('-'):
+            print("  refused: %r is a flag, not a reason - the reason is POSITIONAL:" % _why)
+            print("           skip.py --attempt <id> [--kept] \"what was changed, what it measured\"")
+            return 2
+        return cmd_attempt(d, argv[2], _why,
                            'kept' if _kept else 'reverted')
     if c == '--skip' and len(argv) >= 4:
         return cmd_skip(d, argv[2], argv[3])
