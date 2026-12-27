@@ -1669,3 +1669,50 @@ paused or resumed. The exact calls that are not available: cron(action="list");
 cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
 cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
 next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 28 Dec 03:10 IST — nothing stopped; the flat trend broke: Google clean 28 -> 30 on a kept fixer attempt; the 25 Dec stall decision is overturned by that measurement; the clean count is STALE at 2 of 244 on engine 04d72245eaacb503; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 2 of 244, engine 04d72245eaacb503, measured 100 min ago,
+STALE — 28 rows pass every check but were measured on another engine and are not counted. Do not
+quote 2 as the current count.
+
+**Stages** (health.py): measure-google unreadable 2 of 244, 0.6 h — 242 of 244 verdicts carry a
+word/document.xml hash whose .docx is not on this pod, so this pod cannot compare the store to the
+engine in the tree; that is a corpus not built here, not a stage that stopped. matrix done 244 of
+244, 0.6 h. classify waiting, 0.2 h. fix moving, 3 attempt(s) in 3 h, 0.6 h. txt moving, 242 clean,
+2 failing, 0.6 h. health.py --stalled exited 0: nothing is stopped. round.py --phase: fix.
+status.py: fixer WORKING, beacon 1 min ago.
+
+**Trend (STEP 2): the row moved for the first time in three days.** progress.py found today's row
+present but disagreeing with the live tables (google clean stored 28, live 30) and I ran
+progress.py --amend, which rewrote TODAY's row only and named what it used to say: was google 2/28,
+docx 160, txt 244. The row now reads google clean 30, google measured 244, docx open 160, txt
+failing 2. Against the previous row: google clean 28 -> 30, +2; google measured 244 -> 244 no
+change; docx open 160 -> 160 no change; txt failing 2 -> 2 no change. No past row was edited.
+
+**Wasted slots (STEP 2b): the last two closed records produced nothing, and the run after them
+broke the stall.** RUN-HISTORY.json: 21:16 killed - never released the slot, 3.5 min, 1 attempt,
+0 docs, produced_nothing true; 22:16 released by a later run, 52.1 min, 1 attempt, 0 docs,
+produced_nothing true. The next run kept attempt 5/10 on defect-group-big:field (commit 81331a4ec):
+the ASCENT box for the one-sheet form scope, 601_fillable_admission_form 38/42 -> 42/42 and
+checkbox-acroform-08 39/42 -> 42/42, both clean in Google, 28 -> 30.
+
+**Stall decision (STEP 5): overturned by measurement.** The 25 Dec decision that the approach was
+wrong named its own overturn condition: "a document becoming clean in Google on the engine in the
+tree through an attempt". That happened — two documents. So the approach is not parked and no class
+is exhausted. What would put the decision back: google clean falling back to 28 on a later row, or
+three days of rows flat again with the fixer attempting.
+
+**Snapshot.** snapshot.py --status: 68 frozen, 6 still open — defect-group-big:field,
+defect-group-big:font, regression:60_page_border, regression:itr-computation-with-slab-table,
+regression:332_bom_on_drawing, regression:333_datasheet_spec_tables. 3 frozen rows carry no attempt
+record at all: page-count:60_page_border, regression:332_bom_on_drawing,
+regression:333_datasheet_spec_tables.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned only unrelated Hugging Face, Google Drive and
+Google Sheets operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created,
+paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
+cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
+next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
