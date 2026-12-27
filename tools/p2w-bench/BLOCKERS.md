@@ -1236,3 +1236,61 @@ cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs"
 cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then
 cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
 cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 27 Dec 06:05 IST — nothing stopped; the trend row is flat on all four columns; the last two closed fixer records produced nothing; the fixer slot is live (claim 05:03, last commit 05:51) but its beat is past the beacon contract; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 28 of 244, engine a2bf1e37da63c69e, measured 12 min ago,
+CURRENT — every row is current against the engine in the tree by gverify._record_current().
+
+**Stages** (health.py; health.py --stalled exits 0, "nothing is stopped"): measure-google done 244 of
+244, 0.2 h; matrix done 244 of 244, 1.9 h; classify superseded, 0.3 h; fix moving, 2 attempt(s) in
+3 h, 0.6 h; txt moving, 242 clean, 2 failing, 1.3 h. round.py --phase: fix; round.py --status: round 1
+of 3, 243 of 244 documents scored, 138 open classes. docs-rank.py was run: health.py had printed the
+documents table STALE and it now reads "up to date".
+
+**Trend (STEP 2): flat on all four columns.** progress.py appended the 2026-12-27 row: Google clean
+28 -> 28, Google measured 244 -> 244, .docx open 160 -> 160, .txt failing 2 -> 2. No change from the
+2026-12-26 row. Beside it health.py counts 2 attempt(s) in 3 h, and ATTEMPTS.json records two kept
+attempts today: defect-group-big:stamp attempt 5 at 04:10 and defect-group-big:column attempt 5 at
+05:27 — with Google clean 28 before and after them.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json: the last two closed records both carry produced_nothing
+true — 02:53 -> never, "killed - never released the slot", 76.4 min, 1 attempt, 0 documents improved;
+00:56 -> 01:34, "released the slot itself (forced)", 38.0 min, 2 attempts, 0 documents improved. The
+last closed record with docs_improved above zero is the 18:56 record of 24 Dec (2 documents); every
+one of the thirty-five records after it reads 0 documents improved and produced_nothing true.
+
+**The fixer slot is live — no release, no reopen.** ROUND.json fixer_started 1798328009.4 (23:33 UTC,
+05:03 IST), fixer_last_beat 1798329484.0 (23:58 UTC, 05:28 IST); origin's beacon-fixer ref is
+7a2926dae at 23:58:04 UTC, "fixer beat at 05:28". The holder committed on main at 00:21 UTC (05:51
+IST): 8ab56bc2e restamped the Google store onto the tree's check code (244 of 244 carry the stamp,
+Google clean 28 of 244 measured on this engine) and 69767fb99 trace. That is a live run, not a dead
+slot, so round.py --release-fixer --force was NOT called. round.py --reopen does not apply: the phase
+is fix.
+
+**What to watch next pass: the beat is past the beacon contract.** fixer_last_beat is 33 minutes old
+against BEACON_MAX_MIN = 25, so round.py's own claim path will treat the claim as reclaimable and the
+06:10 relay can take the slot mid-run — the shape of the 26 Dec 17:40 UTC takeover. The holder
+committed 10 minutes before this pass, so this is a live run whose heartbeat lapsed, not a dead slot.
+If the next pass reads the same claim with no newer commit and no newer beat, the release is the
+correct call.
+
+**Snapshot.** snapshot.py --status: 68 frozen, 6 still open (10 at the 03:10 pass). Still owed:
+defect-group-big:column, defect-group-big:field, defect-group-big:font, defect-group-big:table,
+defect-group:image, defect-group-big:stamp.
+
+**Stall decision (STEP 5, stands).** The approach was decided wrong on 25 Dec: the gate makes the
+frozen rows the only selectable work while 18_displacement is locked out twice. Its overturn condition
+is NOT met: Google clean 28 -> 28, snapshot.py still owes six frozen rows, no document became clean
+through an attempt. What would overturn it: a document becoming clean in Google on the engine in the
+tree through an attempt; a kept attempt on a frozen row that makes a document clean; or snapshot.py
+closing to no open rows.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returns only unrelated Netlify, Google Drive, Google
+Sheets and Hugging Face operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was
+created, paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs",
+cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
+cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
