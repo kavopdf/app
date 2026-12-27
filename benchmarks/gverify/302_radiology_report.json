@@ -2,7 +2,7 @@
  "name": "302_radiology_report",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T01:52:02",
+ "at": "2026-12-27T05:03:40",
  "docxml": "48b51562332806fcfae78f953267bfac806207be576bca4b1f37f54430224bb9",
  "passed": 41,
  "total": 42,
@@ -214,6 +214,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:0f63389400e027af"
 }

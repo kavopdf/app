@@ -2,7 +2,7 @@
  "name": "14_stamp_chars_positioned_td",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T01:51:57",
+ "at": "2026-12-27T05:14:51",
  "docxml": "94bd5375f0a6b7207814aa57a78d73ff3b23866ba0fe02047c41d2d93457848f",
  "passed": 36,
  "total": 42,
@@ -249,6 +249,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

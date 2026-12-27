@@ -2,7 +2,7 @@
  "name": "27_two_column_left_short_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:01:47",
+ "at": "2026-12-27T05:03:37",
  "docxml": "c4e6a22f9b0159833e0c9e230e871248e9a63b86f57cc154177e9f0b663d671d",
  "passed": 41,
  "total": 42,
@@ -106,6 +106,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:0f63389400e027af"
 }

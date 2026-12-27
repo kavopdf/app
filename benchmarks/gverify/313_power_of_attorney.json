@@ -2,7 +2,7 @@
  "name": "313_power_of_attorney",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:02:05",
+ "at": "2026-12-27T05:04:17",
  "docxml": "688c0c6a9bec940c5d61126f91d5e8cd26f0f9c2ae3efc3d88cebc9e7e403c4b",
  "passed": 41,
  "total": 42,
@@ -148,6 +148,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:0f63389400e027af"
 }

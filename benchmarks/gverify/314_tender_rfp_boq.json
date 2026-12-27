@@ -2,7 +2,7 @@
  "name": "314_tender_rfp_boq",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:02:06",
+ "at": "2026-12-27T05:04:42",
  "docxml": "4994a6fb8c0cfb708b3ac3ac1b92f530833573c81b1be51d1404661bca169a5e",
  "passed": 44,
  "total": 47,
@@ -276,6 +276,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:0f63389400e027af"
 }

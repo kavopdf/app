@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/script-tamil-01.pdf",
-  "render": "/scratch/tmp/lo-one-h66zo2vx/script-tamil-01.pdf",
+  "render": "/scratch/tmp/lo-one-zrwcz4sx/script-tamil-01.pdf",
   "passed": 39,
   "total": 47,
   "failed": [
@@ -553,5 +553,5 @@
   "document": "script-tamil-01",
   "name": "script-tamil-01",
   "source_file": "/scratch/work/p2w/corpus/script-tamil-01.pdf",
-  "render_file": "/scratch/tmp/lo-one-h66zo2vx/script-tamil-01.pdf"
+  "render_file": "/scratch/tmp/lo-one-zrwcz4sx/script-tamil-01.pdf"
 }

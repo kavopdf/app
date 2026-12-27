@@ -3218,11 +3218,28 @@ def extra_checks2(src, gd, docx_path=None):
         if not hit:
             return False
         sb0, gb0, face0 = hit[0]
+        # A TWO-PAIR FACE GROUP IS EVIDENCE TOO, AND ONLY WHEN THE TWO PAIRS AGREE.
+        #
+        # MEASURED 27 DEC 2026 (P2W_DBG60 on the Google exports of the tree's .docx): 301, 326
+        # and 373 refuse at this floor with the substitution proven - the widest line is drawn in
+        # ArialMT where the .docx declares DejaVuSerif, the column is >= 80 % substituted, and the
+        # face group IS the substitution (301: ArialMT n=2, both ratios 0.857; 326: 0.857/0.859;
+        # 373: 0.839/0.854). LibreOffice, which HAS the declared face, passes 60 on all three.
+        # The floor of 3 refused them for the size of the group, not for anything about the column.
+        #
+        # THE FLOOR IS LOWERED ONLY WHERE IT DOES NOT GO VACUOUS. With n == 2 the old
+        # `med = rr[len(rr)//2]` is the LARGER of the two ratios, so whenever the widest line's own
+        # ratio is the larger one `abs(r0 - med)` is 0 by construction and `predicted` collapses
+        # onto the render's own edge - the guard would clear any two-pair group, however far the
+        # second pair is from the first. So a two-pair group must agree with itself within
+        # SUBST_SPREAD and its ratio is the midpoint; n >= 3 keeps the median exactly as before.
         grp = by_face.get(face0, [])
-        if len(grp) < 3:
+        if len(grp) < 2:
             return False
         rr = sorted((gb[2] - gb[0]) / (sb[2] - sb[0]) for sb, gb in grp)
-        med = rr[len(rr) // 2]
+        if len(rr) == 2 and (rr[1] - rr[0]) > SUBST_SPREAD:
+            return False
+        med = rr[len(rr) // 2] if len(rr) != 2 else 0.5 * (rr[0] + rr[1])
         lo = rr[int(0.1 * (len(rr) - 1))]
         hi = rr[int(0.9 * (len(rr) - 1))]
         # THE WIDEST LINE'S OWN RATIO AGAINST ITS FACE GROUP'S MEDIAN, NOT THE GROUP'S p10-p90.

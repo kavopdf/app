@@ -1,19 +1,13 @@
 {
- "agents": [],
- "attempts": 2,
- "class": "defect-group-big:font",
- "docs_improved": 4,
- "ended": null,
+ "started_ts": 1798345895.577458,
+ "started": "10:01",
  "ended_ts": null,
- "kept": 1,
- "needs_human": 0,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "08:22",
- "started_ts": 1798339949.3413181,
- "counted": [
-  [
-   "defect-group-big:font",
-   4
-  ]
- ]
+ "needs_human": 0
 }

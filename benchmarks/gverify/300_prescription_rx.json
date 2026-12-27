@@ -2,7 +2,7 @@
  "name": "300_prescription_rx",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:01:51",
+ "at": "2026-12-27T05:03:38",
  "docxml": "c83fd0d12408df8a74b33feb4137e075d5b96c276bd21c4f7ab58d52ca1ef34a",
  "passed": 45,
  "total": 47,
@@ -275,6 +275,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:0f63389400e027af"
 }

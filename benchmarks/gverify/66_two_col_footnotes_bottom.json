@@ -2,7 +2,7 @@
  "name": "66_two_col_footnotes_bottom",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T01:52:44",
+ "at": "2026-12-27T05:15:29",
  "docxml": "a30336c6546ae3bd27c6f06c76f4ce00670e740cc65013cd7c16b7acb168f439",
  "passed": 35,
  "total": 42,
@@ -64,6 +64,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

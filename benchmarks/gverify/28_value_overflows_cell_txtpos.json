@@ -2,7 +2,7 @@
  "name": "28_value_overflows_cell_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T01:51:59",
+ "at": "2026-12-27T05:14:53",
  "docxml": "af1e3baf12459452d4278f9788382b7a9664c861885cb0481ab33c6435005832",
  "passed": 38,
  "total": 42,
@@ -103,6 +103,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

@@ -2,7 +2,7 @@
  "name": "317_rti_response",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T01:52:08",
+ "at": "2026-12-27T05:04:34",
  "docxml": "3f630674477b17ede9d6575616e00c1f0fee0969e067439ba84887017860ea42",
  "passed": 40,
  "total": 42,
@@ -191,6 +191,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:0f63389400e027af"
 }

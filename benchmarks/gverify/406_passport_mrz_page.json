@@ -2,7 +2,7 @@
  "name": "406_passport_mrz_page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T01:52:39",
+ "at": "2026-12-27T05:15:24",
  "docxml": "8e96864091f0338defa8ce5869f44ca6bc88f9e4e6a0cd96bf8d3228f6c0b6ee",
  "passed": 38,
  "total": 42,
@@ -205,6 +205,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

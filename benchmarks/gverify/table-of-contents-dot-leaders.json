@@ -2,7 +2,7 @@
  "name": "table-of-contents-dot-leaders",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T01:55:29",
+ "at": "2026-12-27T05:18:22",
  "docxml": "4ab254dfcbb90ac82477ea6ec2c07199a90c2f0b6449d9a7974268ce9117d744",
  "passed": 39,
  "total": 42,
@@ -138,6 +138,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

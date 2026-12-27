@@ -2,7 +2,7 @@
  "name": "30_mixed_font_sizes_one_baseline_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:02:01",
+ "at": "2026-12-27T05:03:59",
  "docxml": "5f57e4aeea65ef8b4aaeec90e4cbcd8d438a827263618b1ef7ebb01d48edcb3c",
  "passed": 40,
  "total": 42,
@@ -113,6 +113,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:0f63389400e027af"
 }

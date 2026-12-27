@@ -2,7 +2,7 @@
  "name": "371_experience_certificate",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:06:29",
+ "at": "2026-12-27T05:09:01",
  "docxml": "89d0f29864149c68b0df9bf86e3ca429d9c9fe94a4b67f709978930d4c796ade",
  "passed": 36,
  "total": 42,
@@ -81,6 +81,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:0f63389400e027af"
 }
