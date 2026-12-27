@@ -2,7 +2,7 @@
  "name": "marksheet-subject-left-marks-right",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:40:22",
+ "at": "2026-12-27T07:01:32",
  "docxml": "51a5cfc5e1cea9831ca7508899b15e67719d0ec42e311433847ccc2613c52b5d",
  "passed": 46,
  "total": 47,
@@ -275,5 +275,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:7724978f4d4a6172"
+ "checks_stamp": "sha1:772f4b9e208e6c9c"
 }

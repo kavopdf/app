@@ -2443,7 +2443,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:column": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-24 00:46",
@@ -2501,16 +2501,22 @@
     "at": "2026-12-27 10:50",
     "outcome": "kept",
     "reason": "ATTEMPT 7/10 (27 Dec) - THE TWO-PAIR FACE GROUP: verify_google.py _subst_explains, the per-face pair floor 3->2, with a two-pair agreement test (rr[1]-rr[0] <= SUBST_SPREAD, ratio = midpoint; a bare n>=2 makes med=rr[1]=the larger ratio so abs(r0-med)=0 and predicted collapses onto the render's own edge). Measured on the 45 Google documents that fail 60 (the only population the guard can touch), Google exports of the tree's .docx: control HEAD reproduces the stored failed lists 45 of 45, LO control 35 of 35; after: 301_lab_report_panel 45->46, 326_itr_computation 44->45, 373_leave_application_form 44->45, all gaining 60_text_column_right_edge, 0 lost; 60 failures 45->42 of 244; LO 35 re-rendered 0 changed; Google clean 28 of 244, LO 75, refused 0/0; regress PASS, txt gate PASS. n=1 variant REFUTED (301 41/42, 318 34/42, 383 36/42, script-gujarati-04 32/42). Committed d31695677. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-7-THE-TWO-PAIR-FACE-GROUP-CLEARS-60-ON-3-DOCS-27DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-27 12:37",
+    "outcome": "kept",
+    "reason": "ATTEMPT 8/10 (27 Dec) - THE LINE-TEXT KEY IGNORES NON-PRINTING GLYPHS: verify_google.py check-60 _key now maps Cc/Cf to a space after the six zero-width characters it already stripped. False positive proven on a named line: balance-sheet-two-columns-of-figures was charged over by the centred header '( in crore unless otherwise stated)' whose source twin carries U+0000, so the text match missed and the nearest-left-edge fallback filed a non-column line into the figures column. Control: HEAD check code over the same Google exports reproduces the committed verdicts exactly (balance-sheet 40/42 fails 18,60; 301 46/47; 326 45/47). After: ALL 244 Google records re-measured on the new check code (gcheck release p2w-restamp7-27dec suffix keynp27a, 244 of 244 scored, 0 refused) and compared by check NAME to the committed store: 1 gained (balance-sheet-two-columns-of-figures 40/42 -> 41/42, 60_text_column_right_edge), 0 lost, 0 newly failing; 60 failures 42 -> 41 of 244. LO balance-sheet 40/42 -> 41/42, 0 lost. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-8-THE-NONPRINTING-KEY-CLEARS-60-ON-BALANCE-SHEET-27DEC-fixer.md"
    }
   ],
   "last": "27 Dec 07:26",
-  "last_attempt": "2026-12-27T05:20Z",
+  "last_attempt": "2026-12-27T07:07Z",
   "last_engine": "46c5b58b7",
   "last_moved": 7,
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
    "reverted",
+   "kept",
    "kept",
    "kept",
    "kept",

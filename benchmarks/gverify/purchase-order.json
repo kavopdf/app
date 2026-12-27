@@ -2,7 +2,7 @@
  "name": "purchase-order",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:41:24",
+ "at": "2026-12-27T07:02:39",
  "docxml": "1dfe95e52583d3b7c82f2a6da84e98767b6c6b5d047c198ce35f951b3b604937",
  "passed": 46,
  "total": 47,
@@ -275,5 +275,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:7724978f4d4a6172"
+ "checks_stamp": "sha1:772f4b9e208e6c9c"
 }

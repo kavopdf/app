@@ -2,7 +2,7 @@
  "name": "20_numbered_list_separate_column_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:22:57",
+ "at": "2026-12-27T06:42:35",
  "docxml": "e06c5593b3bc88557521280ba4912ccf4af7f3103f6898e9f3a88724dd7a8fe6",
  "passed": 36,
  "total": 42,
@@ -208,5 +208,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:7724978f4d4a6172"
+ "checks_stamp": "sha1:772f4b9e208e6c9c"
 }

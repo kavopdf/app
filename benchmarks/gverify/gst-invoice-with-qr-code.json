@@ -2,7 +2,7 @@
  "name": "gst-invoice-with-qr-code",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:37:54",
+ "at": "2026-12-27T06:59:22",
  "docxml": "cf17305a7ccf40d1dcf0fb5a4e10fbb070ff1b8264b67f8bd0a9f29ba707dc81",
  "passed": 43,
  "total": 47,
@@ -278,5 +278,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:7724978f4d4a6172"
+ "checks_stamp": "sha1:772f4b9e208e6c9c"
 }

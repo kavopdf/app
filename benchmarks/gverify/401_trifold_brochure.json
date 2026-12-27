@@ -2,7 +2,7 @@
  "name": "401_trifold_brochure",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:30:41",
+ "at": "2026-12-27T06:50:12",
  "docxml": "793a17943731dfa6521603bc8e988cb2c7579b1dc470cde76a31a4a13a368ef8",
  "passed": 36,
  "total": 42,
@@ -154,5 +154,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:7724978f4d4a6172"
+ "checks_stamp": "sha1:772f4b9e208e6c9c"
 }

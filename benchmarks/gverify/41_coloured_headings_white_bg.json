@@ -2,7 +2,7 @@
  "name": "41_coloured_headings_white_bg",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:32:28",
+ "at": "2026-12-27T06:51:35",
  "docxml": "d227d14410e37c0cbf697e3d63e0d88cbf5fcfb39fa5e5a03cd237ba6211012d",
  "passed": 41,
  "total": 42,
@@ -209,5 +209,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:7724978f4d4a6172"
+ "checks_stamp": "sha1:772f4b9e208e6c9c"
 }

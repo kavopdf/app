@@ -2991,7 +2991,18 @@ def extra_checks2(src, gd, docx_path=None):
     ZW = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff\u00ad"), None)
 
     def _key(t):
-        return " ".join(t.translate(ZW).split())
+        # A GLYPH THE SOURCE DRAWS AND THE RENDER CANNOT SHOW IS NOT A DIFFERENT LINE.
+        # The PDF text layer carries U+0000 where the page draws a zero-width cell separator
+        # (FINDINGS/t12-is-five-faults-and-three-are-the-instrument-1925.md: 3 documents' t12
+        # failures were that artifact). The render (and the engine's .txt) drops it, so the two
+        # sides' keys differ and a line that is the SAME line cannot pair. MEASURED 27 Dec:
+        # balance-sheet-two-columns-of-figures is charged `over` by the centred header
+        # "(\u0000 in crore unless otherwise stated)" whose source twin carries the NUL, so the
+        # text match misses and the nearest-left-edge fallback files it into the figures column
+        # (the check's own docstring: a line that is not in a source column cannot overrun one).
+        # Cc/Cf become a space, not nothing, so "Total\n5" cannot weld into "Total5".
+        return " ".join("".join(" " if unicodedata.category(ch) in ("Cc", "Cf") else ch
+                                for ch in t.translate(ZW)).split())
 
     def _src_column(bbox, cols):
         for j, (_a, ls) in enumerate(cols):

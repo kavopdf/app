@@ -2,7 +2,7 @@
  "name": "itr-computation-with-slab-table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:39:37",
+ "at": "2026-12-27T07:00:32",
  "docxml": "a60b2d13f4cdfe0a08ffc47810f46f5c715db87fd6a0342207c880f24c7946d2",
  "passed": 44,
  "total": 47,
@@ -277,5 +277,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:7724978f4d4a6172"
+ "checks_stamp": "sha1:772f4b9e208e6c9c"
 }

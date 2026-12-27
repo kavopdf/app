@@ -2,13 +2,12 @@
  "name": "balance-sheet-two-columns-of-figures",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:17:45",
+ "at": "2026-12-27T06:40:18",
  "docxml": "60e5f188656268cdbaa8eea7172510f5482749485d2035bc41611a26a9a562f3",
- "passed": 40,
+ "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement",
-  "60_text_column_right_edge"
+  "18_displacement"
  ],
  "want": 1,
  "pages": 1,
@@ -276,5 +275,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:7724978f4d4a6172"
+ "checks_stamp": "sha1:772f4b9e208e6c9c"
 }

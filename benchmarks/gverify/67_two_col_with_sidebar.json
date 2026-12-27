@@ -2,7 +2,7 @@
  "name": "67_two_col_with_sidebar",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:34:49",
+ "at": "2026-12-27T06:53:45",
  "docxml": "d20c0bfd70e0ebbb61a07b05fd3e9ed241aa8b1559c242793d0ff11c08ea870b",
  "passed": 39,
  "total": 42,
@@ -217,5 +217,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:7724978f4d4a6172"
+ "checks_stamp": "sha1:772f4b9e208e6c9c"
 }
