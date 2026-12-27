@@ -283,11 +283,6 @@
  "context": "STAGE B: google refused 0 of 244, libreoffice refused 0 of 244, snapshot 68 frozen / 7 still open (column, encoding, field, font, table, image, stamp). Google clean 28 of 244, LibreOffice clean 75 of 244, .txt 242 of 244. This slot: defect-group-big:encoding attempt 5/10 REVERTED - the t08 cell reader (_t08_txt_seq, baseline-gated) rescored 244 .txt: 0 newly clean, 3 newly failing t08_line_order (315_gazette_notification, magazine-2col-pullquote-spanning, report-2col-table-spanning-both-columns), so the population drop attempt 4 was refused on is NOT a reader bug - the inversions are real. Do not rebuild that reader. Next: any of the 7 frozen rows by name; ~35 attempts of attempt-limit work remain. Engine 658d89848a3cca19 unchanged; regress PASS; selfcheck clean.",
  "history": [
   {
-   "at": "01:39",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "08:21",
    "how": "forced",
    "plan": ""
@@ -379,6 +374,11 @@
   },
   {
    "at": "08:09",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "17:58",
    "how": "forced",
    "plan": ""
   }
@@ -638,7 +638,7 @@
  "plan": "",
  "run": {
   "started": "17:03",
-  "ended": null,
-  "ended_how": null
+  "ended": "17:58",
+  "ended_how": "forced"
  }
 }
