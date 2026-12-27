@@ -1,16 +1,13 @@
 {
- "agents": [
-  "coluA-01",
-  "coluB-01"
- ],
- "attempts": 1,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1798352852.093383,
+ "started": "11:57",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "10:01",
- "started_ts": 1798345895.577458
+ "needs_human": 0
 }
