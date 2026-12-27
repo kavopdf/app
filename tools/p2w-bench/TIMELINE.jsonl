@@ -5693,3 +5693,5 @@
 {"t": 1798336593.7385957, "ist": "07:26:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798336600.1904798, "ist": "07:26:40", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1798336607.176167, "ist": "07:26:47", "ev": "beat", "d": "column attempt 6 KEPT (60: 52->45); restamping the store onto the new check code"}
+{"t": 1798338396.5026455, "ist": "07:56:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798338396.528989, "ist": "07:56:36", "ev": "beat", "d": "pending.py: reading the pending gate"}

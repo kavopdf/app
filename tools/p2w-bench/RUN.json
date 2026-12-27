@@ -2,6 +2,12 @@
  "agents": [],
  "attempts": 2,
  "class": "defect-group-big:column",
+ "counted": [
+  [
+   "defect-group-big:column",
+   7
+  ]
+ ],
  "docs_improved": 7,
  "ended": null,
  "ended_ts": null,
@@ -9,11 +15,5 @@
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "07:02",
- "started_ts": 1798335171.5261824,
- "counted": [
-  [
-   "defect-group-big:column",
-   7
-  ]
- ]
+ "started_ts": 1798335171.5261824
 }
