@@ -12,8 +12,6 @@
 | 27 Dec 07:56 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 07:56 | fixer | build-engine | started |
 | 27 Dec 07:56 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 07:56 | fixer | build-engine | started |
-| 27 Dec 07:56 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 07:56 | fixer | attempt | defect-group-big:table -> kept (1/244 moved) |
 | 27 Dec 08:06 | fixer | build-engine | started |
 | 27 Dec 08:06 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +404,5 @@
 | 27 Dec 15:11 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 15:11 | fixer | build-engine | started |
 | 27 Dec 15:11 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 15:12 | fixer | build-engine | started |
+| 27 Dec 15:12 | fixer | build-engine | engine unchanged, compile skipped |
