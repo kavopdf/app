@@ -2,7 +2,7 @@
  "name": "hand-note-mixed-03",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-27T02:15:51",
+ "at": "2026-12-27T05:38:06",
  "docxml": "db61d661f3ddbe8ea3e5d9ee40642e6a4d7c6ae6aced9f94aa71f82228ddfa6f",
  "passed": 41,
  "total": 41,
@@ -19,6 +19,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

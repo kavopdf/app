@@ -2,7 +2,7 @@
  "name": "admission-form-labels-left-boxes-right",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:11:28",
+ "at": "2026-12-27T05:36:23",
  "docxml": "c87234d7dca75e4a68acd1d1a82adacee2344edfa63ea3fbc03ccbcc70430fc1",
  "passed": 39,
  "total": 42,
@@ -240,6 +240,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

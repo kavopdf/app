@@ -2,7 +2,7 @@
  "name": "brochure-3col-with-sidebar-box",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:15:17",
+ "at": "2026-12-27T05:36:41",
  "docxml": "9890f0e1ff57bc9c94038150dfff58234700b9e6f8ca148844d3a0a6a6d3cb7f",
  "passed": 39,
  "total": 42,
@@ -276,6 +276,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

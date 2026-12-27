@@ -2,7 +2,7 @@
  "name": "10_stamp_as_image",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:01:36",
+ "at": "2026-12-27T05:22:08",
  "docxml": "b443487a7c2551c0b8615a9c58ac759a4006e952085dedef4eaf253900c0a189",
  "passed": 40,
  "total": 42,
@@ -156,5 +156,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:0f63389400e027af"
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

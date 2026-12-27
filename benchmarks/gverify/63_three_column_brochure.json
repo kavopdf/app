@@ -2,7 +2,7 @@
  "name": "63_three_column_brochure",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-27T02:11:05",
+ "at": "2026-12-27T05:34:47",
  "docxml": "b4ef22e0784f0f46f15faa6645371f4968bd23fc5bbce5a165ae1cfc0bf3e9d6",
  "passed": 42,
  "total": 42,
@@ -32,6 +32,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

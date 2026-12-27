@@ -2,7 +2,7 @@
  "name": "72_bank_statement_no_rules_right_amounts",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:11:15",
+ "at": "2026-12-27T05:35:37",
  "docxml": "9b7ba2b49c3be85637a3f4a3d83ba4db3605c63c89c9737b1ea7d646d98bba38",
  "passed": 40,
  "total": 42,
@@ -275,6 +275,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

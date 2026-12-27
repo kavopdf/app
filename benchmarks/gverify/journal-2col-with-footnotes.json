@@ -2,7 +2,7 @@
  "name": "journal-2col-with-footnotes",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:16:36",
+ "at": "2026-12-27T05:39:30",
  "docxml": "f81771d9eb6237a86e6eaaa3edf8da46cd8db5d3812697e3db61a150478902ba",
  "passed": 38,
  "total": 42,
@@ -277,6 +277,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

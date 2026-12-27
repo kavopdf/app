@@ -2,7 +2,7 @@
  "name": "340_bill_of_lading",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:06:28",
+ "at": "2026-12-27T05:26:59",
  "docxml": "a698d7b853e48e532ee1d2746a8289e48a3fceefb23073b957440e2161570681",
  "passed": 40,
  "total": 42,
@@ -276,5 +276,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:0f63389400e027af"
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

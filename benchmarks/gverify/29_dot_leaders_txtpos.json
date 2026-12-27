@@ -2,7 +2,7 @@
  "name": "29_dot_leaders_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:03:32",
+ "at": "2026-12-27T05:23:36",
  "docxml": "b221e7cd0ec74ee87bf3023fed93814a102726d4995ba57370daebf87ed6d64b",
  "passed": 41,
  "total": 42,
@@ -107,5 +107,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:0f63389400e027af"
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

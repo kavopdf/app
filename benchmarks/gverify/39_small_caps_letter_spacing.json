@@ -2,7 +2,7 @@
  "name": "39_small_caps_letter_spacing",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:06:59",
+ "at": "2026-12-27T05:30:37",
  "docxml": "ad0e7a17151a4cae4295256fc5964d2a0ffc8b883b6f6591293092533ea6aa0a",
  "passed": 37,
  "total": 42,
@@ -278,6 +278,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

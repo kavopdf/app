@@ -2,7 +2,7 @@
  "name": "48_form_coloured_border_coloured_values",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-27T02:10:37",
+ "at": "2026-12-27T05:33:15",
  "docxml": "07e41f7071c2515bc4f0b5a0aa5c2a4c357ad56e67b4602321a80fd2854d56f8",
  "passed": 42,
  "total": 42,
@@ -19,6 +19,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

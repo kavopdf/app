@@ -2,7 +2,7 @@
  "name": "19_hanging_indent_txtpos",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-27T05:02:19",
+ "at": "2026-12-27T05:22:50",
  "docxml": "805bd583654ae65ff2dcd388be7c9d490b4fa4d3b1fc5563596c059f6cd52007",
  "passed": 42,
  "total": 42,
@@ -20,5 +20,5 @@
   "out_runs": []
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:0f63389400e027af"
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

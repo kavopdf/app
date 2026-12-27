@@ -2,7 +2,7 @@
  "name": "360_restaurant_menu",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:08:14",
+ "at": "2026-12-27T05:28:16",
  "docxml": "a28751244c63221cb466dc67e599fe6c5c4b5ffe53b5602125263ba4a19917c1",
  "passed": 38,
  "total": 42,
@@ -278,5 +278,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:0f63389400e027af"
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

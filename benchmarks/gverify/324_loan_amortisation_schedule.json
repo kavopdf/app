@@ -2,7 +2,7 @@
  "name": "324_loan_amortisation_schedule",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T05:07:17",
+ "at": "2026-12-27T05:26:27",
  "docxml": "37f6f6a38ade6ba6fd1afe72a03746c29d78582e15f973245263c4cd31d32e7f",
  "passed": 43,
  "total": 47,
@@ -338,5 +338,5 @@
   ]
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:0f63389400e027af"
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

@@ -2,7 +2,7 @@
  "name": "32_serif_nondefault_body",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-27T05:05:03",
+ "at": "2026-12-27T05:25:22",
  "docxml": "2ce26a392542f81c41bc079182e040d7260a635150117f70b8467f81aa7bd202",
  "passed": 42,
  "total": 42,
@@ -20,5 +20,5 @@
   "out_runs": []
  },
  "engine": "dc5072e4a11656a6",
- "checks_stamp": "sha1:0f63389400e027af"
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

@@ -2,7 +2,7 @@
  "name": "table-across-page-break-repeated-header",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:18:14",
+ "at": "2026-12-27T05:43:39",
  "docxml": "c3f232c5c1436c5990877e73363b226f19eb006480b7f8d2ec0af8d50513073f",
  "passed": 44,
  "total": 47,
@@ -296,6 +296,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

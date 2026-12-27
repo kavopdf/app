@@ -2,7 +2,7 @@
  "name": "74_balance_sheet_indented_subitems",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:11:18",
+ "at": "2026-12-27T05:35:35",
  "docxml": "bc0f25d9b20deff252040e700cb65a0fe50dd6415833243db2de6c4c2d2ca58f",
  "passed": 40,
  "total": 42,
@@ -275,6 +275,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }

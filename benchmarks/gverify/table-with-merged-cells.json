@@ -2,7 +2,7 @@
  "name": "table-with-merged-cells",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T02:18:18",
+ "at": "2026-12-27T05:43:37",
  "docxml": "8a325c438c202c3e0359b53e321103e4fbdafdf443db6137c734942df88c4e28",
  "passed": 46,
  "total": 47,
@@ -274,6 +274,6 @@
    }
   ]
  },
- "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:96fd2c1e969ca23b"
+ "engine": "dc5072e4a11656a6",
+ "checks_stamp": "sha1:7724978f4d4a6172"
 }
