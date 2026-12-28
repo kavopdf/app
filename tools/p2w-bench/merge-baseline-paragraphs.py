@@ -109,12 +109,33 @@ def _collapsed_line(p):
     return line < 0.5 * _natural_tw(p)
 
 
-def _continues(p):
-    """True when this paragraph STARTS on the line the previous one is standing on."""
+def _continues(p, head=None):
+    """True when this paragraph STARTS on the line the previous one is standing on.
+
+    The ratio gate is 0.75, not 1.0: measured 28 Dec (hoist v5), a fragment at 0.778-0.944 of
+    its natural line is the NEXT PDF line, not a same-baseline fragment, and merging it makes
+    the merged paragraph wrap in LibreOffice - eq-inline-01's three fragments at 0.778/0.829
+    dragged a second line of prose into the head and drifted the flow 56.8 pt (share@5px
+    33.09 -> 47.57).
+
+    AND A FRAGMENT THAT CARRIES THE HEAD'S OWN `w:before` IS A CONTINUATION OF THE SAME BLOCK.
+    The writer gave the head and the fragment the same gap above them - measured 28 Dec on
+    65_two_col_full_width_figure_caption (head before 192, fragment before 192, line 12) and
+    66_two_col_footnotes_bottom (189/189, 201/201, 189/189) - where eq-inline-01's fragments
+    all carry before 183 against heads of 245/258/437. Dropping the merge on 65_two_col cost
+    it `23_line_pitch` in Google (34/42 -> 33/42); the same-before clause keeps that merge and
+    leaves eq-inline-01's three out.
+    """
     if not _collapsed_line(p):
         return False
     sp, before, line, _rule = _spacing(p)
-    return before + line < _natural_tw(p)
+    if before + line < 0.75 * _natural_tw(p):
+        return True
+    if head is not None and before + line < _natural_tw(p):
+        h = _spacing(head)
+        if h is not None and before == h[1]:
+            return True
+    return False
 
 
 def merge_docx(path, dry_run=False):
@@ -142,7 +163,7 @@ def merge_docx(path, dry_run=False):
         i += 1
         while i < len(kids):
             n = kids[i]
-            if etree.QName(n).localname != "p" or _has_anchor(n) or not _continues(n):
+            if etree.QName(n).localname != "p" or _has_anchor(n) or not _continues(n, grp[0]):
                 break
             grp.append(n)
             i += 1

@@ -748,7 +748,7 @@
   "suspect": 1
  },
  "04_chars_missing": {
-  "attempts": 7,
+  "attempts": 8,
   "first_seen": null,
   "history": [
    {
@@ -806,10 +806,15 @@
     "at": "2026-12-28 18:24",
     "outcome": "reverted",
     "reason": "attempt 6: hoist v3 + anchorBox hoist width clamp + hoist flow-preservation + merge-baseline-paragraphs _continues threshold 0.75*natural. Google (release p2w-hoistv5-28dec, suffix hoistv5, 13/13 measured, 0 refused): 323_credit_card 36->42, 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-01 33->34, policy-2col 32->33, but 65_two_col_full_width_figure_caption 34->33 (lost 23_line_pitch). LO share@5px all equal or better: eq-inline-01 33.09->20.77, policy-2col 6.38->2.36, 66_two_col 78.06->7.28, 69_two_col 17.71->3.38, 65_two_col 12.16->3.44, 322_mutual_fund 7.04->0.00, 323_credit_card 4.55->0.05, gst-invoice 46.21->41.50. REVERTED: a Google check lost is a regression. Threshold 0.96 leaves eq-inline-01 at 48.2. FINDINGS/28DEC-HOIST-V5-RATIO-GATE-5-GOOGLE-GAINS-LO-ALL-BETTER-ONE-GOOGLE-CHECK-LOST-65-TWO-COL-28DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-28 20:34",
+    "outcome": "kept",
+    "reason": "attempt 8: textbox hoist v3+v4/v5 + merge gate 0.75 + same-before clause (before==head.before, ratio<1.0). Google on all 13 moved docs (release p2w-hoistv6-28dec, suffix hoistv6/hoistv6b): 323_credit_card 36->42, 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-01 33->34, policy-2col 32->33, 65_two_col 34->34 (restored), 0 lost, 0 page-count refused. Full corpus p2w re-measured on d18f7d0f42813e8d, 244 LO verdicts re-measured, regress PASS, txt gate PASS"
    }
   ],
   "last": "28 Dec 13:39",
-  "last_attempt": "2026-12-28T12:54Z",
+  "last_attempt": "2026-12-28T15:04Z",
   "last_engine": "71701eaa7",
   "last_moved": 9,
   "last_moved_from": "google",
@@ -821,7 +826,8 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "reason": "attempt 3/3: the textbox hoist (FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch) plus the stamp guard the 07 Dec finding asked for (ctx.inHoist set around stampBox's anchorShape, so a stamp stays a box). Built engine be18fcd95db3a4c5, 244 converted, 32 of 244 docxml moved. GOOGLE measured on all 32 through gcheck (release p2w-txbxhoist-28dec, suffix hoist28dec): 9 documents GAIN checks (20_numbered_list 36->42, 323_credit_card 36->40, 69_two_col 31->35, gst-invoice 32->35, 80_gstin 35->37, 311_fir 42->44, 65_two_col 34->35, 66_two_col 35->36, Prakashan 30->31), 2 LOSE (400_comic_page_speech_bubbles 35->33, legal-lineno-table-04 39->38) and 5 become PAGE-COUNT REFUSED (322_mutual_fund_factsheet, 330_cad_drawing_sheet, 331_pid_diagram, eq-matrix-05, magazine-2col-pullquote-spanning: 2 pages for 1). LibreOffice 23 worse / 1 better. A refusal on Google is not a trade: Stage A forbids it and regress.py refuses a newly refused document. Reverted, engine back to 2adf93eb9e144e04, corpus reconverted, stores restored, gverify google 30 clean of 244 / libreoffice 75 / refused 0 of 244 both gates, snapshot CLEAR.",
   "reasons": [
@@ -830,11 +836,11 @@
    "attempt 3/3: the textbox hoist (FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch) plus the stamp guard the 07 Dec finding asked for (ctx.inHoist set around stampBox's anchorShape, so a stamp stays a box). Built engine be18fcd95db3a4c5, 244 converted, 32 of 244 docxml moved. GOOGLE measured on all 32 through gcheck (release p2w-txbxhoist-28dec, suffix hoist28dec): 9 documents GAIN checks (20_numbered_list 36->42, 323_credit_card 36->40, 69_two_col 31->35, gst-invoice 32->35, 80_gstin 35->37, 311_fir 42->44, 65_two_col 34->35, 66_two_col 35->36, Prakashan 30->31), 2 LOSE (400_comic_page_speech_bubbles 35->33, legal-lineno-table-04 39->38) and 5 become PAGE-COUNT REFUSED (322_mutual_fund_factsheet, 330_cad_drawing_sheet, 331_pid_diagram, eq-matrix-05, magazine-2col-pullquote-spanning: 2 pages for 1). LibreOffice 23 worse / 1 better. A refusal on Google is not a trade: Stage A forbids it and regress.py refuses a newly refused document. Reverted, engine back to 2adf93eb9e144e04, corpus reconverted, stores restored, gverify google 30 clean of 244 / libreoffice 75 / refused 0 of 244 both gates, snapshot CLEAR."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-28T12:54Z",
+  "reset_at": "2026-12-28T15:04Z",
   "skipped_at": "28 Dec 13:39",
   "state": "skipped",
   "status": "OPEN",
-  "why": "re-opened 2026-12-28T12:54Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T12:28Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T10:48Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T10:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-28T15:04Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T12:54Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T12:28Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T10:48Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T10:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "06_rect_paid_stamp_red_transparent": {
   "attempts": 1,

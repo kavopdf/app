@@ -2,8 +2,8 @@
  "name": "041122-Account_Opening_Form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T11:54:39",
- "docxml": "8c207e78e62992bf3a9a572b86427c535ef08e9f15729a6e45bb4d20cbd7eea9",
+ "at": "2026-12-28T14:11:31",
+ "docxml": "1cc6039c6ca9ba9f0c2ae2909440f6016411783a366bb068185523d2b853615e",
  "passed": 26,
  "total": 47,
  "failed": [
@@ -31,8 +31,47 @@
  ],
  "want": 9,
  "pages": 9,
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 131.1,
+   "worst_unregistered": 61,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 61,
+     "worst_pt": 188.6
+    },
+    {
+     "page": 2,
+     "unregistered": 16,
+     "worst_pt": 212.1
+    },
+    {
+     "page": 3,
+     "unregistered": 15,
+     "worst_pt": 534.5
+    },
+    {
+     "page": 4,
+     "unregistered": 25,
+     "worst_pt": 100.6
+    },
+    {
+     "page": 7,
+     "unregistered": 23,
+     "worst_pt": 472.3
+    },
+    {
+     "page": 9,
+     "unregistered": 48,
+     "worst_pt": 73.8
+    }
+   ]
+  }
+ },
  "displacement": {
-  "med_dy": -113.0,
+  "med_dy": -111.3,
   "worst_dy": 621.1,
   "med_dx": -0.3,
   "bad_pages": [
@@ -46,7 +85,7 @@
    7,
    8
   ],
-  "runs_matched": 841,
+  "runs_matched": 870,
   "pages": [
    {
     "page": 1,
@@ -68,12 +107,12 @@
    },
    {
     "page": 3,
-    "runs": 25,
-    "n_out": 24,
-    "budget": 2,
+    "runs": 42,
+    "n_out": 40,
+    "budget": 3,
     "every_run_out": false,
-    "worst_pt": 58.53,
-    "worst_over_tolerance": 27.87
+    "worst_pt": 295.43,
+    "worst_over_tolerance": 140.68
    },
    {
     "page": 4,
@@ -122,15 +161,15 @@
    },
    {
     "page": 9,
-    "runs": 98,
-    "n_out": 98,
-    "budget": 5,
-    "every_run_out": true,
-    "worst_pt": 217.77,
-    "worst_over_tolerance": 103.7
+    "runs": 110,
+    "n_out": 108,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 223.85,
+    "worst_over_tolerance": 106.6
    }
   ],
-  "n_out": 812,
+  "n_out": 838,
   "out_runs": [
    {
     "abs_pt": 621.12,
@@ -374,6 +413,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "d18f7d0f42813e8d",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

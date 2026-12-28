@@ -2,9 +2,9 @@
  "name": "policy-2col-spanning-section-heading",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:04:39",
- "docxml": "37f28aa96459a1040d9da5e1aeaa777823f38f5ec62146fdab448d223a32bdea",
- "passed": 32,
+ "at": "2026-12-28T14:08:45",
+ "docxml": "b9277971126c04e55dca29f9cb0861c9ed85697f369cbe1dd484f0e4210fb55a",
+ "passed": 33,
  "total": 42,
  "failed": [
   "04_chars_missing",
@@ -12,7 +12,6 @@
   "13_text_colours",
   "17_matched_runs",
   "18_displacement",
-  "43_within_10pt_x",
   "44_header_footer",
   "45_char_accuracy",
   "59_shape_anchor",
@@ -21,8 +20,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 26.2,
-  "worst_dy": 45.7,
+  "med_dy": 43.4,
+  "worst_dy": 76.3,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -35,41 +34,41 @@
     "n_out": 7,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 45.72,
-    "worst_over_tolerance": 14.2
+    "worst_pt": 76.27,
+    "worst_over_tolerance": 23.69
    }
   ],
   "n_out": 7,
   "out_runs": [
    {
-    "abs_pt": 45.72,
-    "dy": 45.72,
+    "abs_pt": 76.27,
+    "dy": 76.27,
     "size": 9.2,
     "text": "employees, the procedure for applying fo"
    },
    {
-    "abs_pt": 36.02,
-    "dy": 36.02,
+    "abs_pt": 66.57,
+    "dy": 66.57,
     "size": 9.2,
     "text": "This section sets out the entitlement to"
    },
    {
-    "abs_pt": 34.8,
-    "dy": 34.8,
-    "size": 8.4,
-    "text": "Section 4"
-   },
-   {
-    "abs_pt": 26.21,
-    "dy": 26.21,
+    "abs_pt": 56.76,
+    "dy": 56.76,
     "size": 9.6,
     "text": "Entitlement, procedure and consequences "
    },
    {
-    "abs_pt": 12.8,
-    "dy": 12.8,
+    "abs_pt": 43.35,
+    "dy": 43.35,
     "size": 24.0,
     "text": "Leave and Attendance"
+   },
+   {
+    "abs_pt": 19.9,
+    "dy": 19.9,
+    "size": 8.4,
+    "text": "Section 4"
    },
    {
     "abs_pt": 10.2,
@@ -85,6 +84,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "d18f7d0f42813e8d",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

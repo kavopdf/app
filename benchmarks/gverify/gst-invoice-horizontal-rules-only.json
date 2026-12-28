@@ -2,8 +2,8 @@
  "name": "gst-invoice-horizontal-rules-only",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T23:43:57",
- "docxml": "0e78176d2f1682ad19d1802b70cbd408bf822f3744012b4be8769ffeff3ded12",
+ "at": "2026-12-28T14:08:25",
+ "docxml": "c604805c529cc7cca144660ae8b3ebb553c8e33f773d0b69a1fae13b0270f630",
  "passed": 32,
  "total": 42,
  "failed": [
@@ -23,20 +23,20 @@
  "detail": {
   "47_margins": {
    "worst_median_pt": 0.4,
-   "worst_unregistered": 25,
+   "worst_unregistered": 23,
    "margin_bad": [],
    "indent_bad": [
     {
      "page": 1,
-     "unregistered": 25,
-     "worst_pt": 106.8
+     "unregistered": 23,
+     "worst_pt": 133.2
     }
    ]
   }
  },
  "displacement": {
-  "med_dy": 136.3,
-  "worst_dy": 256.5,
+  "med_dy": 109.6,
+  "worst_dy": 229.8,
   "med_dx": -0.7,
   "bad_pages": [
    0
@@ -49,254 +49,254 @@
     "n_out": 63,
     "budget": 4,
     "every_run_out": true,
-    "worst_pt": 256.49,
-    "worst_over_tolerance": 101.78
+    "worst_pt": 229.8,
+    "worst_over_tolerance": 91.19
    }
   ],
   "n_out": 63,
   "out_runs": [
    {
-    "abs_pt": 256.49,
-    "dy": 256.49,
+    "abs_pt": 229.8,
+    "dy": 229.8,
     "size": 7.2,
     "text": "18"
    },
    {
-    "abs_pt": 212.64,
-    "dy": 212.64,
+    "abs_pt": 185.95,
+    "dy": 185.95,
     "size": 7.2,
     "text": "18"
    },
    {
-    "abs_pt": 194.18,
-    "dy": 194.18,
+    "abs_pt": 167.5,
+    "dy": 167.5,
     "size": 7.0,
     "text": "Bank: ICICI Bank, Chakan  \u00b7  A/c 0044050"
    },
    {
-    "abs_pt": 186.63,
-    "dy": 186.63,
+    "abs_pt": 159.95,
+    "dy": 159.95,
     "size": 7.0,
     "text": "CGST 9%: 11,348.10   \u00b7   SGST 9%: 11,348"
    },
    {
-    "abs_pt": 179.09,
-    "dy": 179.09,
+    "abs_pt": 152.4,
+    "dy": 152.4,
     "size": 7.2,
     "text": "Amount in words: Rupees One Lakh Forty E"
    },
    {
-    "abs_pt": 171.54,
-    "dy": 171.54,
+    "abs_pt": 144.85,
+    "dy": 144.85,
     "size": 7.2,
     "text": "Total"
    },
    {
-    "abs_pt": 171.54,
-    "dy": 171.54,
+    "abs_pt": 144.85,
+    "dy": 144.85,
     "size": 7.2,
     "text": "1,26,090.00"
    },
    {
-    "abs_pt": 171.54,
-    "dy": 171.54,
+    "abs_pt": 144.85,
+    "dy": 144.85,
     "size": 7.2,
     "text": "22,696.20"
    },
    {
-    "abs_pt": 168.79,
-    "dy": 168.79,
+    "abs_pt": 142.11,
+    "dy": 142.11,
     "size": 7.2,
     "text": "18"
    },
    {
-    "abs_pt": 164.49,
-    "dy": 164.49,
+    "abs_pt": 137.8,
+    "dy": 137.8,
     "size": 7.2,
     "text": "6"
    },
    {
-    "abs_pt": 164.49,
-    "dy": 164.49,
+    "abs_pt": 137.8,
+    "dy": 137.8,
     "size": 7.2,
     "text": "Anti-vibration Mount, M8"
    },
    {
-    "abs_pt": 164.49,
-    "dy": 164.49,
+    "abs_pt": 137.8,
+    "dy": 137.8,
     "size": 7.2,
     "text": "4016"
    },
    {
-    "abs_pt": 164.49,
-    "dy": 164.49,
+    "abs_pt": 137.8,
+    "dy": 137.8,
     "size": 7.2,
     "text": "3,456.00"
    },
    {
-    "abs_pt": 164.49,
-    "dy": 164.49,
+    "abs_pt": 137.8,
+    "dy": 137.8,
     "size": 7.2,
     "text": "622.08"
    },
    {
-    "abs_pt": 157.44,
-    "dy": 157.44,
+    "abs_pt": 130.75,
+    "dy": 130.75,
     "size": 7.2,
     "text": "5"
    },
    {
-    "abs_pt": 157.44,
-    "dy": 157.44,
+    "abs_pt": 130.75,
+    "dy": 130.75,
     "size": 7.2,
     "text": "Copper Lug 25 sq mm, crimping"
    },
    {
-    "abs_pt": 157.44,
-    "dy": 157.44,
+    "abs_pt": 130.75,
+    "dy": 130.75,
     "size": 7.2,
     "text": "8536"
    },
    {
-    "abs_pt": 157.44,
-    "dy": 157.44,
+    "abs_pt": 130.75,
+    "dy": 130.75,
     "size": 7.2,
     "text": "2,556.00"
    },
    {
-    "abs_pt": 157.44,
-    "dy": 157.44,
+    "abs_pt": 130.75,
+    "dy": 130.75,
     "size": 7.2,
     "text": "460.08"
    },
    {
-    "abs_pt": 150.39,
-    "dy": 150.39,
+    "abs_pt": 123.71,
+    "dy": 123.71,
     "size": 7.2,
     "text": "4"
    },
    {
-    "abs_pt": 150.39,
-    "dy": 150.39,
+    "abs_pt": 123.71,
+    "dy": 123.71,
     "size": 7.2,
     "text": "Hydraulic Hose 1/2 inch, per metre"
    },
    {
-    "abs_pt": 150.39,
-    "dy": 150.39,
+    "abs_pt": 123.71,
+    "dy": 123.71,
     "size": 7.2,
     "text": "4009"
    },
    {
-    "abs_pt": 150.39,
-    "dy": 150.39,
+    "abs_pt": 123.71,
+    "dy": 123.71,
     "size": 7.2,
     "text": "38,250.00"
    },
    {
-    "abs_pt": 150.39,
-    "dy": 150.39,
+    "abs_pt": 123.71,
+    "dy": 123.71,
     "size": 7.2,
     "text": "6,885.00"
    },
    {
-    "abs_pt": 143.34,
-    "dy": 143.34,
+    "abs_pt": 116.66,
+    "dy": 116.66,
     "size": 7.2,
     "text": "3"
    },
    {
-    "abs_pt": 143.34,
-    "dy": 143.34,
+    "abs_pt": 116.66,
+    "dy": 116.66,
     "size": 7.2,
     "text": "V-Belt A-42, wrapped"
    },
    {
-    "abs_pt": 143.34,
-    "dy": 143.34,
+    "abs_pt": 116.66,
+    "dy": 116.66,
     "size": 7.2,
     "text": "4010"
    },
    {
-    "abs_pt": 143.34,
-    "dy": 143.34,
+    "abs_pt": 116.66,
+    "dy": 116.66,
     "size": 7.2,
     "text": "5,148.00"
    },
    {
-    "abs_pt": 143.34,
-    "dy": 143.34,
+    "abs_pt": 116.66,
+    "dy": 116.66,
     "size": 7.2,
     "text": "926.64"
    },
    {
-    "abs_pt": 136.29,
-    "dy": 136.29,
+    "abs_pt": 109.61,
+    "dy": 109.61,
     "size": 7.2,
     "text": "2"
    },
    {
-    "abs_pt": 136.29,
-    "dy": 136.29,
+    "abs_pt": 109.61,
+    "dy": 109.61,
     "size": 7.2,
     "text": "Chain Sprocket 12T, 1/2 inch pitch"
    },
    {
-    "abs_pt": 136.29,
-    "dy": 136.29,
+    "abs_pt": 109.61,
+    "dy": 109.61,
     "size": 7.2,
     "text": "8483"
    },
    {
-    "abs_pt": 136.29,
-    "dy": 136.29,
+    "abs_pt": 109.61,
+    "dy": 109.61,
     "size": 7.2,
     "text": "49,860.00"
    },
    {
-    "abs_pt": 136.29,
-    "dy": 136.29,
+    "abs_pt": 109.61,
+    "dy": 109.61,
     "size": 7.2,
     "text": "8,974.80"
    },
    {
-    "abs_pt": 129.24,
-    "dy": 129.24,
+    "abs_pt": 102.56,
+    "dy": 102.56,
     "size": 7.2,
     "text": "1"
    },
    {
-    "abs_pt": 129.24,
-    "dy": 129.24,
+    "abs_pt": 102.56,
+    "dy": 102.56,
     "size": 7.2,
     "text": "Gasket Sheet CAF, 3mm, 1 sq m"
    },
    {
-    "abs_pt": 129.24,
-    "dy": 129.24,
+    "abs_pt": 102.56,
+    "dy": 102.56,
     "size": 7.2,
     "text": "8484"
    },
    {
-    "abs_pt": 129.24,
-    "dy": 129.24,
+    "abs_pt": 102.56,
+    "dy": 102.56,
     "size": 7.2,
     "text": "26,820.00"
    },
    {
-    "abs_pt": 129.24,
-    "dy": 129.24,
+    "abs_pt": 102.56,
+    "dy": 102.56,
     "size": 7.2,
     "text": "4,827.60"
    },
    {
-    "abs_pt": 124.94,
-    "dy": 124.94,
+    "abs_pt": 98.26,
+    "dy": 98.26,
     "size": 7.2,
     "text": "18"
    }
   ]
  },
- "engine": "2adf93eb9e144e04",
+ "engine": "d18f7d0f42813e8d",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

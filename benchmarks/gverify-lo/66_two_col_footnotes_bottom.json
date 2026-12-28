@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/66_two_col_footnotes_bottom.pdf",
-  "render": "/scratch/tmp/lo-one-610h3pds/66_two_col_footnotes_bottom.pdf",
+  "render": "/scratch/tmp/lo-one-h4l3xykl/66_two_col_footnotes_bottom.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "2adf93eb9e144e04",
+  "engine": "d18f7d0f42813e8d",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -48,7 +48,7 @@
     },
     "17_matched_runs": {
       "source": 31,
-      "render": 12,
+      "render": 13,
       "ok": false
     },
     "18_displacement": {
@@ -57,28 +57,28 @@
       "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 259.6,
+        "worst_dy": 151.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
         ],
-        "runs_matched": 12,
+        "runs_matched": 13,
         "pages": [
           {
             "page": 1,
-            "runs": 12,
+            "runs": 13,
             "n_out": 1,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 259.65,
-            "worst_over_tolerance": 84.3
+            "worst_pt": 151.95,
+            "worst_over_tolerance": 49.33
           }
         ],
         "n_out": 1,
         "out_runs": [
           {
-            "abs_pt": 259.65,
-            "dy": 259.65,
+            "abs_pt": 151.95,
+            "dy": 151.95,
             "size": 8.8,
             "text": "per cent of the samples below the minimu"
           }
@@ -278,5 +278,5 @@
   "document": "66_two_col_footnotes_bottom",
   "name": "66_two_col_footnotes_bottom",
   "source_file": "/scratch/work/p2w/corpus/66_two_col_footnotes_bottom.pdf",
-  "render_file": "/scratch/tmp/lo-one-610h3pds/66_two_col_footnotes_bottom.pdf"
+  "render_file": "/scratch/tmp/lo-one-h4l3xykl/66_two_col_footnotes_bottom.pdf"
 }

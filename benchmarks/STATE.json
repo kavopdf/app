@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-28T00:22:43",
- "engine": "81331a4ec+e750c1c669",
+ "ran_at": "2026-12-28T14:52:19",
+ "engine": "71701eaa7+738335ae9e",
  "layers": {
   "ground_truth": {
    "status": "pass",
@@ -25,17 +25,17 @@
    "summary": [
     "  images-mostly-missing    1",
     "  rules-not-tables         10",
-    "  text-missing             22",
+    "  text-missing             19",
     "  annotations-present      1",
-    "  none-identified          126",
+    "  none-identified          127",
     "  warnings.warn("
    ]
   }
  },
  "signatures": [
-  "[00:26:08]   content-loss    24 docs  median share@1px  67.1%",
-  "[00:26:08]   displacement   105 docs  median share@1px  39.2%",
-  "[00:26:08]   clean           83 docs  median share@1px  11.2%"
+  "[14:53:26]   content-loss    23 docs  median share@1px  67.1%",
+  "[14:53:26]   displacement   103 docs  median share@1px  39.2%",
+  "[14:53:26]   clean           85 docs  median share@1px  10.0%"
  ],
  "round": 1,
  "ratchet": {
@@ -43,8 +43,52 @@
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [],
-  "within_noise": [],
+  "improvements": [
+   {
+    "document": "69_two_col_legal_numbered_clauses",
+    "was": 17.71,
+    "now": 3.38,
+    "delta": -14.33
+   },
+   {
+    "document": "66_two_col_footnotes_bottom",
+    "was": 78.06,
+    "now": 65.57,
+    "delta": -12.49
+   },
+   {
+    "document": "eq-inline-01",
+    "was": 33.09,
+    "now": 20.77,
+    "delta": -12.32
+   },
+   {
+    "document": "322_mutual_fund_factsheet",
+    "was": 7.04,
+    "now": 0.0,
+    "delta": -7.04
+   }
+  ],
+  "within_noise": [
+   {
+    "document": "gst-invoice-horizontal-rules-only",
+    "was": 46.21,
+    "now": 41.5,
+    "delta": -4.71
+   },
+   {
+    "document": "323_credit_card_statement",
+    "was": 4.55,
+    "now": 0.05,
+    "delta": -4.5
+   },
+   {
+    "document": "policy-2col-spanning-section-heading",
+    "was": 6.38,
+    "now": 2.36,
+    "delta": -4.02
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []

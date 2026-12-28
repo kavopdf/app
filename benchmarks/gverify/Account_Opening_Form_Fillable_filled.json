@@ -2,8 +2,8 @@
  "name": "Account_Opening_Form_Fillable_filled",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T17:59:13",
- "docxml": "36c8083096e1b329ab1561011853b5a096c3f75de02bfe6ec0439e3442a28047",
+ "at": "2026-12-28T14:10:22",
+ "docxml": "cb97ef805477cbb8ba99eb8ec2ed594b83f4a7303287639b0a07834aaeb3316d",
  "passed": 24,
  "total": 47,
  "failed": [
@@ -37,13 +37,7 @@
   "47_margins": {
    "worst_median_pt": 131.1,
    "worst_unregistered": 48,
-   "margin_bad": [
-    {
-     "page": 9,
-     "source": 25,
-     "render": 68
-    }
-   ],
+   "margin_bad": [],
    "indent_bad": [
     {
      "page": 1,
@@ -54,6 +48,11 @@
      "page": 2,
      "unregistered": 16,
      "worst_pt": 212.1
+    },
+    {
+     "page": 3,
+     "unregistered": 15,
+     "worst_pt": 534.5
     },
     {
      "page": 4,
@@ -74,7 +73,7 @@
   }
  },
  "displacement": {
-  "med_dy": -38.7,
+  "med_dy": -36.4,
   "worst_dy": 621.1,
   "med_dx": -0.4,
   "bad_pages": [
@@ -88,7 +87,7 @@
    7,
    8
   ],
-  "runs_matched": 841,
+  "runs_matched": 870,
   "pages": [
    {
     "page": 1,
@@ -110,12 +109,12 @@
    },
    {
     "page": 3,
-    "runs": 25,
-    "n_out": 24,
-    "budget": 2,
+    "runs": 42,
+    "n_out": 40,
+    "budget": 3,
     "every_run_out": false,
-    "worst_pt": 58.53,
-    "worst_over_tolerance": 27.87
+    "worst_pt": 295.43,
+    "worst_over_tolerance": 140.68
    },
    {
     "page": 4,
@@ -164,15 +163,15 @@
    },
    {
     "page": 9,
-    "runs": 98,
-    "n_out": 98,
-    "budget": 5,
-    "every_run_out": true,
-    "worst_pt": 217.77,
-    "worst_over_tolerance": 103.7
+    "runs": 110,
+    "n_out": 108,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 223.85,
+    "worst_over_tolerance": 106.6
    }
   ],
-  "n_out": 802,
+  "n_out": 828,
   "out_runs": [
    {
     "abs_pt": 621.12,
@@ -416,6 +415,6 @@
    }
   ]
  },
- "engine": "a4814b5246bc0114",
+ "engine": "d18f7d0f42813e8d",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

@@ -2,8 +2,8 @@
  "name": "400_comic_page_speech_bubbles",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:16:55",
- "docxml": "0962e8921fe88959aa1fa0b6de46a8b156ecc062fa9485aaee62dfee56b803fb",
+ "at": "2026-12-28T14:08:06",
+ "docxml": "204bcce57518e9abd1f166036ab69c8e2427535f90c826508bbb2da6b6827c80",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -18,20 +18,20 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 10.2,
+  "med_dy": 4.7,
   "worst_dy": 10.2,
-  "med_dx": -0.6,
+  "med_dx": -0.5,
   "bad_pages": [
    0
   ],
-  "runs_matched": 1,
+  "runs_matched": 2,
   "pages": [
    {
     "page": 1,
-    "runs": 1,
+    "runs": 2,
     "n_out": 1,
     "budget": 2,
-    "every_run_out": true,
+    "every_run_out": false,
     "worst_pt": 10.22,
     "worst_over_tolerance": 4.17
    }
@@ -46,6 +46,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "d18f7d0f42813e8d",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

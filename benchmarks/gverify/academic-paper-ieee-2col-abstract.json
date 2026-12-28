@@ -2,9 +2,9 @@
  "name": "academic-paper-ieee-2col-abstract",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T11:57:52",
- "docxml": "219e1a34ae3c6342c7171b9b1ae32034e90a85eea91117d07b29081e35225d16",
- "passed": 38,
+ "at": "2026-12-28T14:07:25",
+ "docxml": "0db0e339e19e071bd5fe8ab172f26050006b5a4c286054277b0084c375baa706",
+ "passed": 39,
  "total": 47,
  "failed": [
   "04_chars_missing",
@@ -14,29 +14,42 @@
   "26_text_overlap",
   "44_header_footer",
   "45_char_accuracy",
-  "47_margins",
-  "60_text_column_right_edge"
+  "47_margins"
  ],
  "want": 2,
  "pages": 2,
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 1,
+   "margin_bad": [
+    {
+     "page": 1,
+     "source": 45,
+     "render": 126
+    }
+   ],
+   "indent_bad": []
+  }
+ },
  "displacement": {
   "med_dy": -36.0,
-  "worst_dy": 144.9,
+  "worst_dy": 164.7,
   "med_dx": -0.2,
   "bad_pages": [
    0,
    1
   ],
-  "runs_matched": 81,
+  "runs_matched": 83,
   "pages": [
    {
     "page": 1,
-    "runs": 18,
-    "n_out": 18,
+    "runs": 20,
+    "n_out": 20,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 144.94,
-    "worst_over_tolerance": 46.53
+    "worst_pt": 164.74,
+    "worst_over_tolerance": 52.89
    },
    {
     "page": 2,
@@ -48,31 +61,55 @@
     "worst_over_tolerance": 39.79
    }
   ],
-  "n_out": 81,
+  "n_out": 83,
   "out_runs": [
    {
-    "abs_pt": 144.94,
-    "dy": 144.94,
+    "abs_pt": 164.74,
+    "dy": 164.74,
     "size": 8.9,
     "text": "annotated by two annotators working inde"
    },
    {
-    "abs_pt": 135.77,
-    "dy": 135.77,
+    "abs_pt": 155.56,
+    "dy": 155.56,
     "size": 8.9,
     "text": "collected from an internal conversion se"
    },
    {
-    "abs_pt": 126.59,
-    "dy": 126.59,
+    "abs_pt": 146.39,
+    "dy": 146.39,
     "size": 8.9,
     "text": "spreads supplied by a publisher, and 215"
    },
    {
-    "abs_pt": 117.42,
-    "dy": 117.42,
+    "abs_pt": 137.21,
+    "dy": 137.21,
     "size": 8.9,
     "text": "archive of IEEE conference proceedings, "
+   },
+   {
+    "abs_pt": 128.23,
+    "dy": 128.23,
+    "size": 8.9,
+    "text": "Our evaluation corpus is drawn from thre"
+   },
+   {
+    "abs_pt": 127.93,
+    "dy": 127.93,
+    "size": 9.2,
+    "text": "I. Introduction"
+   },
+   {
+    "abs_pt": 118.29,
+    "dy": 118.29,
+    "size": 8.6,
+    "text": "Index Terms\u2014"
+   },
+   {
+    "abs_pt": 116.89,
+    "dy": 116.89,
+    "size": 8.4,
+    "text": "document conversion, reading order, colu"
    },
    {
     "abs_pt": 111.42,
@@ -81,40 +118,28 @@
     "text": "2"
    },
    {
-    "abs_pt": 108.44,
-    "dy": 108.44,
-    "size": 8.9,
-    "text": "Our evaluation corpus is drawn from thre"
-   },
-   {
-    "abs_pt": 108.14,
-    "dy": 108.14,
-    "size": 9.2,
-    "text": "I. Introduction"
-   },
-   {
-    "abs_pt": 98.5,
-    "dy": 98.5,
-    "size": 8.6,
-    "text": "Index Terms\u2014"
-   },
-   {
-    "abs_pt": 97.1,
-    "dy": 97.1,
+    "abs_pt": 109.22,
+    "dy": 109.22,
     "size": 8.4,
-    "text": "document conversion, reading order, colu"
+    "text": "the method fails."
+   },
+   {
+    "abs_pt": 100.63,
+    "dy": 100.63,
+    "size": 8.4,
+    "text": "the number of pages requiring manual cor"
+   },
+   {
+    "abs_pt": 92.03,
+    "dy": 92.03,
+    "size": 8.4,
+    "text": "documents the median line ordering accur"
    },
    {
     "abs_pt": 89.92,
     "dy": -89.92,
     "size": 7.4,
     "text": "TR-2023-04, Document Engineering Group, "
-   },
-   {
-    "abs_pt": 89.43,
-    "dy": 89.43,
-    "size": 8.4,
-    "text": "the method fails."
    },
    {
     "abs_pt": 86.64,
@@ -129,16 +154,16 @@
     "text": "2002, pp. 188\u2013199."
    },
    {
+    "abs_pt": 83.43,
+    "dy": 83.43,
+    "size": 8.4,
+    "text": "column structure, removes the specific f"
+   },
+   {
     "abs_pt": 81.2,
     "dy": -81.2,
     "size": 7.4,
     "text": "[5] T. Breuel, \"Two geometric algorithms"
-   },
-   {
-    "abs_pt": 80.83,
-    "dy": 80.83,
-    "size": 8.4,
-    "text": "the number of pages requiring manual cor"
    },
    {
     "abs_pt": 79.06,
@@ -153,16 +178,16 @@
     "text": "[4] M. Hasan and R. Ghosh, \"Reading orde"
    },
    {
+    "abs_pt": 74.83,
+    "dy": 74.83,
+    "size": 8.4,
+    "text": "conversion pipeline. We show that modell"
+   },
+   {
     "abs_pt": 73.62,
     "dy": -73.62,
     "size": 7.4,
     "text": "2020."
-   },
-   {
-    "abs_pt": 72.23,
-    "dy": 72.23,
-    "size": 8.4,
-    "text": "documents the median line ordering accur"
    },
    {
     "abs_pt": 70.23,
@@ -175,6 +200,12 @@
     "dy": -69.89,
     "size": 7.4,
     "text": "scanned periodicals,\" Int. J. Document A"
+   },
+   {
+    "abs_pt": 68.72,
+    "dy": 68.72,
+    "size": 8.4,
+    "text": "The extraction of reading order from mul"
    },
    {
     "abs_pt": 68.6,
@@ -207,6 +238,12 @@
     "text": "[3] S. Ray and P. Nair, \"Geometric heuri"
    },
    {
+    "abs_pt": 66.12,
+    "dy": 66.12,
+    "size": 8.6,
+    "text": "Abstract\u2014"
+   },
+   {
     "abs_pt": 65.35,
     "dy": -65.35,
     "size": 8.9,
@@ -223,12 +260,6 @@
     "dy": -63.72,
     "size": 8.9,
     "text": "detected reliably, and a false boundary "
-   },
-   {
-    "abs_pt": 63.63,
-    "dy": 63.63,
-    "size": 8.4,
-    "text": "column structure, removes the specific f"
    },
    {
     "abs_pt": 62.1,
@@ -249,6 +280,12 @@
     "text": "because the failure is now structural ra"
    },
    {
+    "abs_pt": 59.65,
+    "dy": 59.65,
+    "size": 8.2,
+    "text": "{rohit.k, shalini.m, arindam.b}@iitb.ac."
+   },
+   {
     "abs_pt": 59.03,
     "dy": -59.03,
     "size": 7.4,
@@ -265,33 +302,9 @@
     "dy": -57.22,
     "size": 8.9,
     "text": "reduces variance: on the 39 pages with a"
-   },
-   {
-    "abs_pt": 55.59,
-    "dy": -55.59,
-    "size": 8.9,
-    "text": "two-column case with a spanning element."
-   },
-   {
-    "abs_pt": 55.29,
-    "dy": -55.29,
-    "size": 7.4,
-    "text": "reading order,\" in Proc. ACM Symp. Docum"
-   },
-   {
-    "abs_pt": 53.97,
-    "dy": -53.97,
-    "size": 8.9,
-    "text": "largest exactly where the baseline is we"
-   },
-   {
-    "abs_pt": 53.37,
-    "dy": 53.37,
-    "size": 8.4,
-    "text": "The extraction of reading order from mul"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "d18f7d0f42813e8d",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

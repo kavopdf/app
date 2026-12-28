@@ -2,8 +2,8 @@
  "name": "66_two_col_footnotes_bottom",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T11:51:43",
- "docxml": "a30336c6546ae3bd27c6f06c76f4ce00670e740cc65013cd7c16b7acb168f439",
+ "at": "2026-12-28T14:13:55",
+ "docxml": "b4f8055683a45f10fe9edaf2ab98acd6aa3caaea05d67406bc27b0095a14bec6",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -19,7 +19,7 @@
  "pages": 1,
  "displacement": {
   "med_dy": 26.9,
-  "worst_dy": 301.0,
+  "worst_dy": 210.5,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -32,15 +32,15 @@
     "n_out": 4,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 301.05,
-    "worst_over_tolerance": 97.74
+    "worst_pt": 210.5,
+    "worst_over_tolerance": 68.34
    }
   ],
   "n_out": 4,
   "out_runs": [
    {
-    "abs_pt": 301.05,
-    "dy": 301.05,
+    "abs_pt": 210.5,
+    "dy": 210.5,
     "size": 8.8,
     "text": "per cent of the samples below the minimu"
    },
@@ -64,6 +64,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "d18f7d0f42813e8d",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

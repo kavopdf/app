@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render": "/scratch/tmp/lo-one-ce51ov1o/041122-Account_Opening_Form.pdf",
+  "render": "/scratch/tmp/lo-one-v_uyxmbx/041122-Account_Opening_Form.pdf",
   "passed": 29,
   "total": 47,
   "failed": [
@@ -23,7 +23,7 @@
     "65_table_span_down",
     "66_table_cell_width"
   ],
-  "engine": "2adf93eb9e144e04",
+  "engine": "d18f7d0f42813e8d",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -63,7 +63,7 @@
     },
     "17_matched_runs": {
       "source": 1344,
-      "render": 1002,
+      "render": 953,
       "ok": false
     },
     "18_displacement": {
@@ -71,7 +71,7 @@
       "render": 9,
       "ok": false,
       "detail": {
-        "med_dy": -97.9,
+        "med_dy": -137.0,
         "worst_dy": 734.1,
         "med_dx": 0.2,
         "bad_pages": [
@@ -85,7 +85,7 @@
           7,
           8
         ],
-        "runs_matched": 1002,
+        "runs_matched": 953,
         "pages": [
           {
             "page": 1,
@@ -107,12 +107,12 @@
           },
           {
             "page": 3,
-            "runs": 138,
-            "n_out": 113,
-            "budget": 7,
+            "runs": 103,
+            "n_out": 90,
+            "budget": 6,
             "every_run_out": false,
-            "worst_pt": 19.33,
-            "worst_over_tolerance": 9.2
+            "worst_pt": 464.95,
+            "worst_over_tolerance": 221.4
           },
           {
             "page": 4,
@@ -161,15 +161,15 @@
           },
           {
             "page": 9,
-            "runs": 156,
-            "n_out": 97,
+            "runs": 142,
+            "n_out": 78,
             "budget": 8,
             "every_run_out": false,
-            "worst_pt": 22.45,
-            "worst_over_tolerance": 10.69
+            "worst_pt": 37.67,
+            "worst_over_tolerance": 17.94
           }
         ],
-        "n_out": 912,
+        "n_out": 870,
         "out_runs": [
           {
             "abs_pt": 734.15,
@@ -415,8 +415,8 @@
       }
     },
     "23_line_pitch": {
-      "source": 16.7,
-      "render": 7.9,
+      "source": 16.6,
+      "render": 6.7,
       "ok": false
     },
     "25_invisible_text": {
@@ -436,7 +436,7 @@
     },
     "28_clipped_at_edge": {
       "source": 0,
-      "render": 1,
+      "render": 4,
       "ok": true
     },
     "31_pages_lost_their_text": {
@@ -471,7 +471,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 21,
+      "render": 26,
       "ok": true
     },
     "37_super_subscript": {
@@ -484,7 +484,7 @@
     },
     "38_list_markers": {
       "source": 52,
-      "render": 51,
+      "render": 47,
       "ok": true
     },
     "39_image_position": {
@@ -498,18 +498,18 @@
       "ok": true
     },
     "42_justification_edges": {
-      "source": 20,
+      "source": 17,
       "render": 6,
       "ok": false
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 91,
+      "render": 90,
       "ok": false
     },
     "44_header_footer": {
       "source": 17,
-      "render": 12,
+      "render": 11,
       "ok": false
     },
     "45_char_accuracy": {
@@ -638,6 +638,11 @@
           "worst_pt": 187.6
         },
         {
+          "page": 3,
+          "unregistered": 13,
+          "worst_pt": 498.6
+        },
+        {
           "page": 4,
           "unregistered": 16,
           "worst_pt": 51.0
@@ -663,5 +668,5 @@
   "document": "041122-Account_Opening_Form",
   "name": "041122-Account_Opening_Form",
   "source_file": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render_file": "/scratch/tmp/lo-one-ce51ov1o/041122-Account_Opening_Form.pdf"
+  "render_file": "/scratch/tmp/lo-one-v_uyxmbx/041122-Account_Opening_Form.pdf"
 }

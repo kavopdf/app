@@ -2157,6 +2157,29 @@ public final class DocxWriter {
          * normal text-layer document, and empty is what keeps this change out of one.
          */
         java.util.List<float[]> ticks = new java.util.ArrayList<>();
+        /**
+         * Text boxes held for the y-order window of the hoist - see {@link #hoistTxbx}.
+         *
+         * <p>A diagram is drawn in whatever order the PDF wrote it, so the bar "120" can come
+         * before the category label that stands above it. Written in that order the second line
+         * is above the flow, its gap is negative, is written as 0, and it lands a whole line
+         * low. The window holds a few lines and flushes them in y order.
+         */
+        final java.util.List<Float> hoistY = new java.util.ArrayList<>();
+        final java.util.List<PdfToWord.Box> hoistB = new java.util.ArrayList<>();
+        /**
+         * True while a hoisted line is being written.
+         *
+         * <p>A line the flow cannot spend the gap for is ANCHORED, and {@code anchorBox} writes a
+         * text box - which is the very construct the hoist is removing. Without this flag the
+         * hoist sees that new box, hoists it, and the anchor inside that write sees another: the
+         * recursion never returns and the JVM dies on memory. A box written from inside a hoist
+         * stays a box.
+         */
+        boolean inHoist;
+        /** Hoistable text boxes written on THIS page, and whether the page has given up hoisting. */
+        int hoistCount;
+        boolean hoistOff;
         /** One flag per entry in {@link #ticks}: the tick has been written on its row. */
         boolean[] tickUsed = new boolean[0];
         int shapeSeq = 1;
@@ -2630,6 +2653,8 @@ public final class DocxWriter {
             ctx.cellGrowTw = 0;
             ctx.cellGrowPinnedTw = 0;
         ctx.cellGrowPinnedTw = 0;
+            ctx.hoistCount = 0;
+            ctx.hoistOff = false;
             ctx.pageTopGapTw = 0;
             // THE AUTO CONSTRUCT IS A DECISION ABOUT ONE PAGE AND MUST NOT SURVIVE IT.
             //
@@ -2729,6 +2754,55 @@ public final class DocxWriter {
             ctx.measuring = false;
             int needTw = ctx.flowTw;
             int writtenTw = spacingTw(pg);
+            // A PAGE THAT DOES NOT FIT WITH ITS HOISTS GIVES THEM BACK.
+            //
+            // The hoisted lines are flow lines: measured 28 Dec, on 322_mutual_fund_factsheet the
+            // page's flow at the first hoist was 7640 twips of a 16836 budget, each of the eight
+            // lines fitted the room when it was written, and together they were 14198 - the page
+            // went to a second sheet in Google. The page's own measured height is the number that
+            // says whether they fit, and it is the one the other arms use: the written height plus
+            // the Google line excess the page will be laid at (written 15644 + extra 1650 against
+            // a 16836 budget on 322). A page whose sum crosses the paper is written again with
+            // {@code ctx.hoistOff}: every box on it stays an anchored box, which is exactly the
+            // page HEAD writes. (The measuring pass alone cannot decide it: fitPage clamps the gap
+            // in measuring mode, so flowTw reads exactly the budget and never above it.)
+            if (writtenTw + ctx.googleExtraTw > pageBudgetTw
+                    && ctx.hoistCount > 0 && !ctx.hoistOff) {
+                ctx.media.subList(mediaMark, ctx.media.size()).clear();
+                ctx.shapeSeq = shapeMark;
+                ctx.anchorCount = anchorMark;
+                ctx.flowCount = flowMark;
+                ctx.fitted = fittedMark;
+                ctx.brokePage = brokeMark;
+                for (int i = 0; i < outlines.size(); i++) {
+                    outlines.get(i).consumed = consumedMark.get(i);
+                }
+                pg.setLength(0);
+                ctx.hoistOff = true;
+                ctx.hoistCount = 0;
+                ctx.flowTw = 0;
+                ctx.googleExtraTw = 0;
+                ctx.cellGrowTw = 0;
+                ctx.cellGrowPinnedTw = 0;
+                ctx.lastBaseline = -1f;
+                ctx.lastLinePt = 0f;
+                ctx.flowY = -1f;
+                ctx.flowBoxPt = 0f;
+                ctx.positioned = false;
+                ctx.newPage = true;
+                ctx.lastWasTable = false;
+                ctx.inColumn = false;
+                ctx.cellLeftPt = 0f;
+                ctx.cellRightPt = 0f;
+                ctx.afterTablePt = -1f;
+                ctx.hoistB.clear();
+                ctx.hoistY.clear();
+                ctx.measuring = true;
+                pageBody(pg, page, ctx, pw, ph, secGap);
+                ctx.measuring = false;
+                needTw = ctx.flowTw;
+                writtenTw = spacingTw(pg);
+            }
             // What the page carries that the flow is not charged for. Kept out of the budget the
             // guard works to, so that the page's own w:before + w:line + w:trHeight is what
             // ends at the paper's edge and not the model's idea of it.
@@ -4004,6 +4078,9 @@ public final class DocxWriter {
         ctx.ticks = tickMarks(page.blocks);
         ctx.tickUsed = new boolean[ctx.ticks.size()];
         cenReset(ctx);
+        flushHoist(sb, ctx);
+        ctx.hoistY.clear();
+        ctx.hoistB.clear();
         // HOW FULL THE PAGE IS, measured off the page's own ink. See the spacer guard in
         // emitTable: the gap is only worth spending where the page has room for it.
         ctx.pageInkBottomPt = pageInkBottom(page);
@@ -4012,7 +4089,7 @@ public final class DocxWriter {
         ctx.spacerSplitTw = 0;
         // A page is written more than once by the budget guard; each pass writes its own shapes.
         ctx.shapeCarrier.setLength(0);
-        if (columnPage(sb, page, ctx, pw)) { flushShapes(sb, ctx); cenEmit(ctx, page); return; }
+        if (columnPage(sb, page, ctx, pw)) { flushHoist(sb, ctx); flushShapes(sb, ctx); cenEmit(ctx, page); return; }
         // Which of this page's short lines are drawn beside a table rather than in its text, and
         // so must not charge the flow. Decided from the page's own geometry before anything is
         // written, so both of the budget guard's passes see the same answer (see pinShortParas).
@@ -4086,6 +4163,7 @@ public final class DocxWriter {
             sb.append("<w:p><w:pPr>").append(SHAPE_PARA_PPR).append("</w:pPr>")
                     .append(orphanShapeRuns).append("</w:p>");
         }
+        flushHoist(sb, ctx);
         flushShapes(sb, ctx);
         cenEmit(ctx, page);
     }
@@ -5547,6 +5625,10 @@ public final class DocxWriter {
         float needed = chars * b.size * 0.5f;
         if (advance < needed * 0.6f) advance = needed;
         float wPt = Math.max(4f, advance) * 1.12f + b.size * 1.5f;
+        // A hoisted line's advance is an estimate (chars * size * 0.5) and the pad above can push
+        // the box off the sheet; anchor() then clamps it LEFT and the line lands 7.9-58.3 pt left.
+        // Measured 28 Dec on policy-2col-spanning-section-heading: 18 of 59 lines moved left.
+        if (ctx.inHoist) wPt = Math.max(4f, Math.min(wPt, ctx.pageWidthPt - b.x));
         float hPt = Math.max(4f, b.size * LINE_FACTOR);
         anchor(sb, ctx, b.x, b.y - ASCENT * b.size, wPt, hPt, inner.toString(), 0f, -1, 0.6f);
     }
@@ -7397,6 +7479,15 @@ public final class DocxWriter {
             beforeTw = absBeforeTw;
         }
         int lineTw = (int) Math.max(1L, Math.round(linePt * TWIPS_PER_PT));
+        // A HOISTED LINE IS A FLOW LINE AND CARRIES GOOGLE'S LINE EXCESS LIKE ONE.
+        //
+        // flowRow (:6507) and the field row (:7553) both charge googleLineExcessTw; flowFromBox
+        // never did, because until the hoist existed every line it wrote was already charged by
+        // the caller or sat inside a w:txbxContent that spacingTw skipped. A hoisted line is
+        // neither, so it entered writtenTw and added zero to googleExtraTw - measured 28 Dec,
+        // one hoisted line at 10 pt is (11.8 - 0.6485) x 20 = 223 twips, three times the 72 twips
+        // of slack 331_pid_diagram had, which is why the page-fit rule could not see the overrun.
+        if (!ctx.autoPage && ctx.inHoist) ctx.googleExtraTw += googleLineExcessTw(b.size);
         // A page's flow must end where the paper does. The gap above is clamped per line, but
         // 43 of them add up, and a page whose flow overruns by a few points sends its last line
         // - and every anchored shape after it - to a second sheet. Give up the gap first, then
@@ -7448,7 +7539,23 @@ public final class DocxWriter {
             if (err >= ZERO_GAP_FLOOR_PT && thisBoxBottom <= prevBoxTop) {
                 ctx.zeroGapAnchored++;
                 ctx.cenAnchorRule++;
+                // A HOISTED LINE IS ANCHORED TO THE PAGE AND DOES NOT MOVE THE FLOW.
+                //
+                // The box is anchored to the page and its carrier paragraph is w:line="1" exact,
+                // so no renderer advances the flow for it - but the writer set ctx.flowY = b.y.
+                // Measured 28 Dec with -Dp2w.traceLines on policy-2col: after the anchored hoist
+                // boxes the model read flowY 228.38 while LibreOffice was still at 149.8, and
+                // "Earned leave accrues..." was written at 161.9 instead of 226.5.
+                float hoistFlowY = ctx.flowY;
+                float hoistLastBaseline = ctx.lastBaseline;
+                float hoistLastLinePt = ctx.lastLinePt;
                 anchorBox(sb, p, b, ctx);
+                if (ctx.inHoist) {
+                    ctx.flowY = hoistFlowY;
+                    ctx.lastBaseline = hoistLastBaseline;
+                    ctx.lastLinePt = hoistLastLinePt;
+                    return;
+                }
                 // The anchored box's baseline IS b.y, so that is where the flow now is.
                 ctx.lastLinePt = linePt;
                 ctx.lastBaseline = b.y;
@@ -8801,10 +8908,20 @@ public final class DocxWriter {
         // attaches to the page's FIRST paragraph - the stamp costs the flow nothing at all and
         // cannot be the thing that spills.
         StringBuilder box = new StringBuilder(2048);
-        anchorShape(box, ctx, boxX, boxY,
-                (rotBox || turnBox) ? boxW / 2f : 0f,
-                (rotBox || turnBox) ? boxH / 2f : 0f, bw, bh, boxRot,
-                geomXml, lnXml, inner.toString(), 0f, 0f);
+        // A STAMP IS NOT A TEXT BOX TO HOIST. ctx.inHoist means "a box written from here stays a
+        // box" (the hoist's own recursion guard); set around the stamp's anchor write it keeps a
+        // stamp's words out of the flow - measured 28 Dec: without it the 07 Dec port made five
+        // stamp documents worse.
+        boolean hoistWas = ctx.inHoist;
+        ctx.inHoist = true;
+        try {
+            anchorShape(box, ctx, boxX, boxY,
+                    (rotBox || turnBox) ? boxW / 2f : 0f,
+                    (rotBox || turnBox) ? boxH / 2f : 0f, bw, bh, boxRot,
+                    geomXml, lnXml, inner.toString(), 0f, 0f);
+        } finally {
+            ctx.inHoist = hoistWas;
+        }
         int runAt = box.indexOf("<w:r>");
         int runEnd = box.lastIndexOf("</w:r>");
         if (runAt >= 0 && runEnd > runAt) {
@@ -9047,6 +9164,15 @@ public final class DocxWriter {
                 offXpt = fitX;
             }
         }
+        // A TEXT BOX IS NOT A SHAPE GOOGLE CAN READ. It drops the text inside a wps:txbx on
+        // import, so the document is complete and the render is not. Hoisting the box's text
+        // into the flow is the only route that survives all four of the variants refuted on
+        // 04 Dec (carrier merge, behindDoc, wp:inline, mc:AlternateContent). See
+        // FINDINGS/txbx-01-TEXTBOX-HOIST-PROVEN-AND-CENSUS-04DEC-fixer.md.
+        if (rotDeg == 0f && vert == null && hoistOn() && !ctx.inHoist
+                && hoistTxbx(sb, ctx, pageX, pageY, inner)) {
+            return;
+        }
         int id = ctx.shapeSeq++;
         long cx = Math.max(1, Math.round(wPt * EMU_PER_PT));
         long cy = Math.max(1, Math.round(hPt * EMU_PER_PT));
@@ -9140,6 +9266,248 @@ public final class DocxWriter {
             }
         }
         ctx.anchorCount++;
+    }
+
+    // ------------------------------------------------------------------ hoist
+
+    /** Is the text-box hoist on? {@code -Dp2w.hoistTxbx=0} restores the anchored box. */
+    private static boolean hoistOn() {
+        return !"0".equals(System.getProperty("p2w.hoistTxbx", "1"));
+    }
+
+    /** {@code -Dp2w.hoistTxbx=2} hoists without joining same-baseline boxes into one row. */
+    private static boolean hoistNoRow() {
+        return "2".equals(System.getProperty("p2w.hoistTxbx", "1"));
+    }
+
+    /** How far apart two lines may be drawn and still be flushed as one y-ordered group. */
+    private static final float HOIST_REORDER_PT = 24f;
+
+    /**
+     * Move an upright text box's text into the document flow. Returns true when the box was
+     * consumed - hoisted or deliberately dropped - and the caller must not write the shape.
+     *
+     * <p>The placement is already in the box: each inner {@code w:p} carries the line's own
+     * {@code w:before}, {@code w:line} and {@code w:ind} RELATIVE TO THE BOX, so the line's page
+     * position is the box's position plus those numbers. Hoisting is a change of container, not
+     * a re-measurement.
+     *
+     * <p>A box is left alone when it carries a table (a table inside a text box is a table) and
+     * dropped when its text is already in the flow - 31 hoistable boxes in 16 documents repeat
+     * text that is written outside them, and hoisting one adds characters Google already
+     * renders, which cannot help {@code 04_chars_missing} and risks {@code 05_chars_extra}.
+     */
+    private static boolean hoistTxbx(StringBuilder sb, Ctx ctx, float textX, float textTop,
+                                     String inner) {
+        if (inner == null || inner.isEmpty()) return true;
+        // A LAYOUT-TABLE CELL IS A COLUMN, NOT A FLOW: the cell is a fixed rectangle whose
+        // height is what it writes, and hoisting a box out of it re-flows the column.
+        if (ctx.inColumn) return false;
+        if (inner.contains("<w:tbl")) { if (System.getProperty("p2w.hoistDbg") != null) System.err.println("SKIP tbl"); return false; }
+        String text = txbxText(inner);
+        if (text.trim().isEmpty()) return true;
+        // A SINGLE GLYPH IS A POSITIONED MARK, NOT A WORD. An equation is drawn as one box per
+        // symbol; hoisting those puts every symbol on its own flowed line.
+        if (text.trim().length() < 2) return false;
+        // A BOX IS NEVER DROPPED AS A DUPLICATE, AND THAT IS A MEASUREMENT.
+        //
+        // The census found 31 hoistable boxes in 16 documents that repeat text already written
+        // outside them, and dropping those looks free. It is not: the page is written TWICE by
+        // the budget guard, and on the second pass the first pass's text is still in the
+        // builder, so every such box matched "already in the flow" and was dropped - and the
+        // text it carried went with the discarded pass. Measured on 80_gstin_pan_cin_ifsc_table:
+        // the box "Status: VERIFIED" was dropped as a duplicate and the document lost 14
+        // characters. A duplicate costs 05_chars_extra on 16 documents; a wrong drop costs
+        // 04_chars_missing, which is the check this whole change exists to clear.
+        if (false && inFlowText(sb, text)) return true;
+        int beforeTw = txbxInt(inner, "w:before=\"", 0);
+        int lineTw = txbxInt(inner, "w:line=\"", 0);
+        int indTw = txbxInt(inner, "w:left=\"", 0);
+        int szHalf = txbxInt(inner, "w:sz w:val=\"", 0);
+        float size = szHalf > 0 ? szHalf / 2f : 8f;
+        float linePt = lineTw > 0 ? lineTw / 20f : hairlinePt(size);
+        // The line keeps the baseline it would have had: the box's own top, its own before, and
+        // the same part of the line box above the baseline that every flowed line uses.
+        float baseline = textTop + beforeTw / 20f + LINE_BASE * linePt;
+        PdfToWord.Box b = new PdfToWord.Box();
+        b.x = textX + indTw / 20f;
+        b.y = baseline;
+        b.size = size;
+        b.right = b.x + text.length() * size * 0.5f;
+        b.bottom = baseline + size * 0.2f;
+        // THE RUN KEEPS THE FACE AND THE COLOUR THE PAGE DREW IT IN.
+        //
+        // The hoist wrote a plain run (font "", colour -1) and runXml emits no w:rFonts and no
+        // w:color for one: measured 28 Dec, 400_comic_page_speech_bubbles lost 34b_span_colour_match
+        // and 53_embedded_faces and legal-lineno-table-04 lost 53_embedded_faces, because both
+        // checks read the .docx's faces and colours. They are in the box's own XML.
+        b.runs.add(new PdfToWord.Run(text, false, false, size, hoistFace(inner), hoistColor(inner)));
+        // A HOIST IS A FLOW LINE, AND A PAGE THAT CANNOT HOLD ITS HOISTS LEAVES THE BOXES ALONE.
+        //
+        // Measured 28 Dec: the hoist without a page-fit rule gained checks on 9 documents and put
+        // 5 page-count-clean documents onto a second sheet in Google - a hoisted line is a flow
+        // line now, so the page it lands on has to hold it. A per-line room test is not enough:
+        // on 322_mutual_fund_factsheet the page read flow 7640 of a 16836 budget when the boxes
+        // were hoisted, each line fitted the room at the moment it was written, and the eight of
+        // them together were 14198 twips. The rule is therefore about the PAGE (see writePage):
+        // if the page does not fit with its hoists, the whole page is rewritten with
+        // {@code ctx.hoistOff} and every box on it stays the anchored box it was, byte for byte.
+        if (ctx.hoistOff) return false;
+        ctx.hoistCount++;
+        float minY = Float.MAX_VALUE;
+        for (Float y : ctx.hoistY) if (y < minY) minY = y;
+        if (!ctx.hoistY.isEmpty() && baseline - minY > HOIST_REORDER_PT) flushHoist(sb, ctx);
+        if (System.getProperty("p2w.hoistDbg") != null) {
+            System.err.println("HOIST x=" + b.x + " y=" + baseline + " sz=" + size + " [" + text + "]");
+        }
+        ctx.hoistY.add(Float.valueOf(baseline));
+        ctx.hoistB.add(b);
+        return true;
+    }
+
+    /** Write the held lines, in y order, joining same-baseline boxes into one row. */
+    private static void flushHoist(StringBuilder sb, Ctx ctx) {
+        if (ctx.hoistB.isEmpty() || ctx.inHoist) return;
+        ctx.inHoist = true;
+        try {
+            flushHoist0(sb, ctx);
+        } finally {
+            ctx.inHoist = false;
+        }
+    }
+
+    private static void flushHoist0(StringBuilder sb, Ctx ctx) {
+        java.util.List<Integer> order = new java.util.ArrayList<>();
+        for (int i = 0; i < ctx.hoistB.size(); i++) order.add(Integer.valueOf(i));
+        final java.util.List<Float> ys = ctx.hoistY;
+        order.sort((a, b) -> Float.compare(ys.get(a.intValue()), ys.get(b.intValue())));
+        int i = 0;
+        while (i < order.size()) {
+            java.util.List<PdfToWord.Box> group = new java.util.ArrayList<>();
+            float y0 = ys.get(order.get(i).intValue());
+            group.add(ctx.hoistB.get(order.get(i).intValue()));
+            int j = i + 1;
+            while (j < order.size() && !hoistNoRow()
+                    && Math.abs(ys.get(order.get(j).intValue()) - y0) <= 0.6f) {
+                group.add(ctx.hoistB.get(order.get(j).intValue()));
+                j++;
+            }
+            if (System.getProperty("p2w.hoistDbg") != null) {
+                StringBuilder d = new StringBuilder("FLUSH n=" + group.size());
+                for (PdfToWord.Box gb : group) d.append(" [").append(gb.text()).append("]");
+                System.err.println(d);
+            }
+            PdfToWord.Para p = new PdfToWord.Para();
+            p.align = 0;
+            p.boxes.addAll(group);
+            if (group.size() == 1) {
+                flowFromBox(sb, p, group.get(0), ctx);
+            } else {
+                // A row is laid out by absolute tab stops at each field's own page x - the one
+                // construct that puts two strings on one line at two known x without a shape.
+                flowRow(sb, p, ctx);
+            }
+            i = j;
+        }
+        ctx.hoistB.clear();
+        ctx.hoistY.clear();
+    }
+
+    /**
+     * Is {@code text} already in the body OUTSIDE every shape?
+     *
+     * <p>The whole builder is not the test: a box's own markup is in it too, so a box whose text
+     * also sits in ANOTHER box matched here, was dropped, and the other box stayed a box - which
+     * is a character Google never renders. Measured on 65_two_col_full_width_figure_caption:
+     * the plain {@code indexOf} dropped the bar labels 120/110/100/90/80/70 and lost 7
+     * characters (0x3, 1, 2, 9, 7) from the document.
+     */
+    private static boolean inFlowText(StringBuilder sb, String text) {
+        String s = sb.toString();
+        if (s.indexOf("<wps:txbx>") < 0) return s.indexOf(">" + text + "<") >= 0;
+        // A box's own words live between <wps:txbx> and </wps:txbx>, and they are not flow text:
+        // they are exactly what the hoist exists to move. Searching the whole builder found a
+        // box's label inside ANOTHER box and dropped it, which is a character Google then never
+        // renders - measured on 65_two_col: the bar labels 120 and 90 were dropped and the
+        // document lost 5 characters (1, 2, 0, 9, 0).
+        StringBuilder flow = new StringBuilder(s.length());
+        int p = 0, i = s.indexOf("<wps:txbx>");
+        while (i >= 0) {
+            flow.append(s, p, i);
+            int j = s.indexOf("</wps:txbx>", i);
+            if (j < 0) { p = s.length(); break; }
+            p = j + "</wps:txbx>".length();
+            i = s.indexOf("<wps:txbx>", p);
+        }
+        if (p < s.length()) flow.append(s, p, s.length());
+        // The whole run, not a substring of a longer one: "120" is not in the flow because
+        // "(control = 100)" happens to contain "10".
+        return flow.indexOf(">" + text + "<") >= 0;
+    }
+
+    /** Every {@code <w:t>} inside a text box, joined. */
+    private static String txbxText(String inner) {
+        StringBuilder out = new StringBuilder();
+        int i = 0;
+        while (true) {
+            i = inner.indexOf("<w:t", i);
+            if (i < 0) break;
+            int gt = inner.indexOf('>', i);
+            if (gt < 0) break;
+            if (i + 4 >= inner.length()) break;
+            char c = inner.charAt(i + 4);
+            if (c != '>' && c != ' ') { i = gt + 1; continue; }
+            int end = inner.indexOf("</w:t>", gt);
+            if (end < 0) break;
+            out.append(txbxUnescape(inner.substring(gt + 1, end)));
+            i = end + 6;
+        }
+        return out.toString();
+    }
+
+    private static String txbxUnescape(String s) {
+        if (s.indexOf('&') < 0) return s;
+        return s.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"")
+                .replace("&apos;", "'").replace("&amp;", "&");
+    }
+
+    /** The first {@code <w:rFonts w:ascii="X">} the box's own XML declares, or "". */
+    private static String hoistFace(String inner) {
+        int i = inner.indexOf("<w:rFonts");
+        if (i < 0) return "";
+        int j = inner.indexOf("w:ascii=\"", i);
+        if (j < 0) return "";
+        int k = inner.indexOf('"', j + 9);
+        if (k < 0) return "";
+        return txbxUnescape(inner.substring(j + 9, k));
+    }
+
+    /** The first {@code <w:color w:val="XXXXXX">} the box's own XML declares, or -1. */
+    private static int hoistColor(String inner) {
+        int i = inner.indexOf("<w:color w:val=\"");
+        if (i < 0) return -1;
+        int j = i + "<w:color w:val=\"".length();
+        int k = inner.indexOf('"', j);
+        if (k < 0) return -1;
+        try {
+            return Integer.parseInt(inner.substring(j, k), 16);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    /** The integer after {@code key} in the box's own XML, or {@code dflt}. */
+    private static int txbxInt(String inner, String key, int dflt) {
+        int i = inner.indexOf(key);
+        if (i < 0) return dflt;
+        int j = i + key.length(), k = j;
+        while (k < inner.length() && (Character.isDigit(inner.charAt(k)) || inner.charAt(k) == '-')) k++;
+        if (k == j) return dflt;
+        try {
+            return Integer.parseInt(inner.substring(j, k));
+        } catch (NumberFormatException e) {
+            return dflt;
+        }
     }
 
     // ------------------------------------------------------------------ tables
