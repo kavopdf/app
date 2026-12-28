@@ -283,11 +283,6 @@
  "context": "STAGE C IS OPEN. snapshot.py: 68 frozen, 0 still open, 132 deferred - CLEAR. Google refused 0 of 244, LibreOffice refused 0 of 244. Google clean 30 of 244, LibreOffice clean 75 of 244, .txt 242 of 244. This slot closed the last frozen row: defect-group-big:field attempt 9 (page-1 ascent box with the first body paragraph excluded, forced exact) and attempt 10 (same box, first paragraph left on HEAD's auto path) were both refused by the page-1 top-gap guard (w:before-first-para 1 vs mark 0) and reverted - the row is 10/10 SKIPPED. Engine 2adf93eb9e144e04 unchanged, corpus 244/244 reconverted, 244 docxml hashes equal to the store, regress PASS, selfcheck 0 broken.",
  "history": [
   {
-   "at": "21:49",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "00:40",
    "how": "forced",
    "plan": ""
@@ -380,6 +375,11 @@
   {
    "at": "12:30",
    "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "13:43",
+   "how": "released",
    "plan": ""
   }
  ],
@@ -638,7 +638,7 @@
  "plan": "",
  "run": {
   "started": "12:59",
-  "ended": null,
-  "ended_how": null
+  "ended": "13:43",
+  "ended_how": "released"
  }
 }
