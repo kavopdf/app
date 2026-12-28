@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "defeA-02",
+  "defeB-02"
+ ],
  "attempts": 2,
  "class": "",
  "docs_improved": 0,

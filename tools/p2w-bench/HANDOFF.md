@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 131 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 133 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: snapshot 68 frozen, 1 open - defect-group-big:field at 8/10, 2 attempts left. Attempt 9: the guard-safe page-1 box (gate the auto argument at DocxWriter.java:6514/:7555 with !(widgetBox() && ctx.newPage)); attempt 10 closes the row by its limit. Google clean 30 of 244, LO 75, txt 242, refused 0/0.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| stamA-01 | stamp | A | does anchorShape put the rotation centre on frame.cx,frame.cy and can  | 04:11 | 04:20 | running |  |
-| stamB-01 | stamp | B | how does LibreOffice place the glyphs of a wps:wsp text box carrying a | 04:11 | 04:35 | running |  |
 | defe60 leg-01 | defect-group-big:column | 60 leg | which leg of 60 fires on the 7 two-fail docs and is there an untried e | 06:07 | 05:40 | landed | FINDINGS/27DEC-AGENT-COLUMN-60-FAILING-LEG-UNDER-IS-THE-SUBSTITUTED-FACE-NO-UNTRIED-LEVER-27DEC-agent.md |
 | defe10_font_sizes-01 | defect-group-big:font | 10_font_sizes | which sizes are missing on the 10 10_font_sizes docs and is there an u | 06:07 | 05:55 | landed | FINDINGS/27DEC-AGENT-FONT-10-FONT-SIZES-MISSING-SETS-ENGINE-AND-RENDERER-NO-UNTRIED-LEVER-27DEC-agent.md |
 | defeA-06 | defect-group-big:table | A | is there a landable variant of the page-reader correction (band test s | 08:05 | 08:50 | running |  |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | fontfontC-01-01 | font | fontC-01 | which levers remain for 10_font_sizes after attempt 8 | 03:45 | 28DEC 03:50 | landed | FINDINGS/28DEC-fontC-01-FONT-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-8-28DEC-agent.md |
 | fielC2-01 | field | C2 | is the widened floor-guard widget scope a defensible next arm | 04:42 | no - guard is a no-op on both one-sheet forms, finding self-contradictory | landed | FINDINGS/28DEC-fielC-02-WIDENED-FLOOR-GUARD-WIDGET-SCOPE-IS-NOT-A-DEFENSIBLE-ARM-28DEC-agent.md |
 | fontC2-01 | font | C2 | is any defensible arm left for attempts 9 and 10 | 04:42 | yes - the tblpPr narrowing scoped to three upright docs | landed | FINDINGS/28DEC-fontC-02-ONE-ARM-LEFT-THE-TBLPR-NARROWING-SCOPED-TO-THREE-DOCS-28DEC-agent.md |
+| defeA-02 | defect-group-big:field | A | is there a guard-safe page-1 variant and any untried lever for 51_fiel | 08:10 | 08:30 | running |  |
+| defeB-02 | defect-group-big:field | B | what run becomes 25_invisible_text and is it a checker artifact | 08:10 | 08:30 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:45` agent landed: defeB-07 /  -> tools/p2w-bench/FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md
-- `14:07` agent deployed: class / 60page-01 - 60_page_border: Google failures are the 47 anchored text boxes (53 chars); capti
-- `14:07` agent deployed: class / 326slab-01 - where the ruled pass loses the 326 slab lattice: PdfToWord.java:9087 word-cut gu
 - `15:51` agent deployed: font / A - is the near-half-point glyph size truncated by halfPointsDown and what is the bl
 - `15:51` agent deployed: column / B - is the 22-document over leg of 60_text_column_right_edge a true overrun or a sho
 - `17:49` attempt 9 on defect-group-big:column -> kept (2/244 moved)
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:42` agent deployed: font / C2 - is any defensible arm left for attempts 9 and 10
 - `04:42` agent landed: field / C2 -> FINDINGS/28DEC-fielC-02-WIDENED-FLOOR-GUARD-WIDGET-SCOPE-IS-NOT-A-DEFENSIBLE-ARM-28DEC-agent.md
 - `04:42` agent landed: font / C2 -> FINDINGS/28DEC-fontC-02-ONE-ARM-LEFT-THE-TBLPR-NARROWING-SCOPED-TO-THREE-DOCS-28DEC-agent.md
+- `08:10` agent deployed: defect-group-big:field / A - is there a guard-safe page-1 variant and any untried lever for 51_field_values a
+- `08:10` agent deployed: defect-group-big:field / B - what run becomes 25_invisible_text and is it a checker artifact
+- `08:10` 28dec fixer: defect-group-big:field 8/10. Attempt 7 (ascent box on the 9-page form, gates at HEAD) reverted: Google 24/47 -> 23/47, lost 25_invisible_text, med_dy -38.7 -> -10.3. Attempt 8 (box scoped to page 1 only) reverted: Google 24/47 unchanged, med_dy -19.5, but regress.py --check refuses 'w:before-first-para 1 now' (google_safe page-1 top gap). Sub-agent A: the guard-safe variant is to gate the auto argument at DocxWriter.java:6514 and :7555 with !(widgetBox() && ctx.newPage) so the first body paragraph of page 1 keeps HEAD's exact box; it is a strict subset of attempt 8 (0 checks gained) and no other untried lever for 51_field_values exists. Sub-agent B: the 25_invisible_text loss is navy #2A2076 text over the navy #2A2076 logo blocks on page 1 - a real occlusion, not a checker artifact. Engine 2adf93eb9e144e04 unchanged.
 
 ## Where the rest of the state lives
 
