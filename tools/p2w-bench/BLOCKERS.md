@@ -2093,3 +2093,57 @@ The exact calls that are not available: cron(action="list"); cron(action="runs",
 from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
 name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
 cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 29 Dec 00:06 IST — nothing stopped; fix slot live (claim 2 min old, beacon 2 min ago); txt re-scored and current (242 clean, 2 failing, 2.7 h); trend .docx open 160 -> 158, google clean 30 flat, txt failing 2 flat; last two closed fixer runs produced nothing; docs-rank table rebuilt; truthnow STALE clean 0 of 244 on engine d18f7d0f42813e8d; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 0 of 244 on engine d18f7d0f42813e8d, newest measurement
+264 min ago, STALE - 30 row(s) pass every check but were measured on another engine and are not a
+measurement of the bytes this tree emits. Do not quote it as the current count.
+
+**Stages** (health.py; health.py --stalled exits 0, nothing is stopped): measure-google unreadable,
+13 of 244, 3.6 h (231 verdicts carry a word/document.xml hash whose .docx is not on this pod - the
+corpus is not built here, not a stopped stage); matrix done, 244 of 244, 3.6 h; classify waiting,
+3.3 h; fix moving, 3 attempt(s) in 3 h, 0.4 h; txt moving, 242 clean, 2 failing, 2.7 h.
+
+**txt - the stop cleared.** The 21:08 pass read txt stopped (43.6 h): the .txt table had been
+re-scored at 20:18 IST and then a DocxWriter commit at 20:34 IST refused the stamp. The stamp has
+now been re-taken: health.py reads txt moving, current true, 2.7 h, 242 clean, 2 failing. The
+baseline feeder fired; nothing to do.
+
+**Trend (STEP 2).** progress.py: today's row (2026-12-28) already exists, nothing appended. Against
+2026-12-27: docx open 160 -> 158 (-2), txt failing 2 -> 2 no change, google 244 -> 244 no change,
+google clean 30 -> 30 no change. The movement signal (google clean, txt failing) is flat; .docx open
+is the LibreOffice proxy count, not the movement signal (24 Dec decision). No past row was edited.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json: the last two closed fixer runs both carry
+produced_nothing. 21:02, released the slot itself, 1 attempt, 0 docs improved, 75.0 min. 23:00,
+released the slot itself, 1 attempt, 0 docs improved, 40.7 min. Fixer attempts in the last 3 h: 3
+(health.py).
+
+**Slot (STEP 4D).** status.py: verdict WORKING, claim 2 min old, beacon 2 min ago, this run started
+23:00, 65 min elapsed, 1 attempt, 0 kept. Nothing released - the slot is held by a live run.
+round.py --phase: fix, so round.py --reopen does not apply.
+
+**classpick.** Still refuses: PENDING FIRST: 3 frozen row(s) carry no attempt record:
+page-count:60_page_border, regression:332_bom_on_drawing, regression:333_datasheet_spec_tables.
+Unchanged from the 21:08 pass.
+
+**docs-rank table.** docs-rank.py --check exited 1 (STALE); rebuilt with docs-rank.py: 189 failing,
+28 clean, 0 refused, 27 stale.
+
+**STEP 5 stall decision.** The .txt failing count has been 2 since 26 Dec. The re-score the last
+pass was waiting for has now happened and the count is still 2; skip.py shows t01_word_accuracy and
+both failing documents (txt:Prakashan_Print_Fidelity_Handbook, txt:eq-inline-01) SKIPPED at the
+skip.py limit. Decision: the txt stall is parked, not a coordination problem; nothing to re-open.
+What would overturn it: a re-score that changes the count, or a landed attempt that clears one of
+the two documents. 18_displacement stands at 48 attempts of 10 (skipped); the fixer reopened it
+itself in the 23:00 run (skip.py --reset) and measured attempts 47 and 48, both reverted (attempt
+48 moved 88 of 244 word/document.xml, Google clean 30 -> 33 on the moved documents but 5 newly
+failed a check - reverted).
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed.
+The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id=<fixer id
+from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
+cron_id=...) then cron(action="resume", cron_id=...).

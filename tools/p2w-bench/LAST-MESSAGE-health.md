@@ -1,24 +1,23 @@
 # P2W Watchdog - Run Report
 
-**28 Dec 2026 · 21:08 IST**
+**29 Dec 2026 · 00:08 IST**
 
-> **1 stage(s) stopped: txt**
-
-The txt stage is stopped: the .txt table was re-scored at 20:18 IST on the live txt fingerprint, then the fixer's kept attempt at 20:34 IST changed DocxWriter.java and health.py refuses the .txt stamp after it, so the age falls back to the table's 26 Dec commit (43.6 h). The fixer slot is live - a claim and beacon 7 min old - so nothing was released. classpick.py refuses (PENDING FIRST: 3 frozen rows carry no attempt record), so the fixer's pick step is blocked. No cron was created, paused or resumed - this watchdog has no cron tool.
+> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
 
 ## Clean count
 
-truthnow.py: **clean 0 of 244** on engine d18f7d0f42813e8d, **STALE** - 30 row(s) pass every check but were measured on another engine and are not a measurement of the bytes this tree emits.
+truthnow.py: **clean 0 of 244** on engine d18f7d0f42813e8d, newest measurement 19:43 IST. 30 row(s) pass every check but were measured on another engine and are not counted. **STALE** - 30 row(s) are not a measurement of the bytes this tree emits: do not quote this as the current count; measure, then read it again.
 
 ## Stages
 
+
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 13 of 244 | 0.6 h |
-| matrix | done | 244 of 244 | 0.6 h |
-| classify | waiting | | 0.3 h |
-| fix | moving | 5 attempt(s) in 3 h | 0.6 h |
-| txt | **stopped** | 242 clean, 2 failing | 43.6 h |
+| measure-google | unreadable | 13 of 244 | 3.6 h |
+| matrix | done | 244 of 244 | 3.6 h |
+| classify | waiting |  | 3.3 h |
+| fix | moving | 3 attempt(s) in 3 h | 0.4 h |
+| txt | moving | 242 clean, 2 failing | 2.7 h |
 
 ## Trend
 
@@ -31,6 +30,15 @@ truthnow.py: **clean 0 of 244** on engine d18f7d0f42813e8d, **STALE** - 30 row(s
 
 ## What this pass did
 
-* Read truthnow.py, health.py, health.py --stalled, progress.py, round.py --phase, status.py, snapshot.py and classpick.py.
-* Amended today's trend row to the live tables (it had stored docx open 160 against a live 158).
-* A stage is stopped - see BLOCKERS.md.
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod that has one.
+
+
+## Watchdog pass (this run)
+
+* The fixer slot is live - a claim and beacon 2 min old - so nothing was released; round.py --reopen does not apply, the phase is fix.
+* The txt stage reads moving again: the .txt table was re-scored and its stamp is current, 242 clean, 2 failing.
+* The movement signal is flat: Google clean 30 and .txt failing 2 are unchanged from the previous row; .docx open moved 160 to 158.
+* The last two closed fixer runs both produced nothing; recorded in BLOCKERS.md with the fixer's attempt count.
+* Rebuilt the STALE documents table with docs-rank.py.
+* No cron was created, paused or resumed - this watchdog has no cron tool.
