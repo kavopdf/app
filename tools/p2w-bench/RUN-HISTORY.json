@@ -1240,5 +1240,26 @@
   "duration_min": 54.4,
   "produced_nothing": true,
   "why_nothing": "4 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798439648.279336,
+  "started": "12:04",
+  "ended_ts": 1798441213.1776445,
+  "ended": "12:30",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [
+   "04_cA-01",
+   "txtA-01"
+  ],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "ended_how": "released the slot itself (forced)",
+  "ended_source": "its own release",
+  "duration_min": 26.1,
+  "produced_nothing": true,
+  "why_nothing": "released with 0 attempts"
  }
 ]
