@@ -1,16 +1,13 @@
 {
- "started_ts": 1798470328.2696576,
- "started": "20:35",
+ "started_ts": 1798471930.1166284,
+ "started": "21:02",
  "ended_ts": null,
  "ended": null,
  "class": "",
  "attempts": 0,
  "kept": 0,
  "docs_improved": 0,
- "agents": [
-  "04_chars_missing after hoist v6: which docs still fail, whic",
-  "txt t01: is there a narrower mate-attach change that clears "
- ],
+ "agents": [],
  "obstacles_cleared": 0,
  "needs_human": 0
 }

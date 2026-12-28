@@ -469,6 +469,35 @@ def cmd_attempt(d, key, reason='', outcome='reverted'):
     # for "is this class moving", so a landed class could read as stuck. attempt.py:1029 appends
     # the outcome here; skip.py did not. One line, the same rule.
     e.setdefault('outcomes', []).append(outcome)
+    # A LANDED ATTEMPT DOES NOT PARK THE ROW IT LANDED ON.
+    #
+    # The skip rule's own sentence (this file's docstring): "a row that is not fixed after its
+    # limit is SKIPPED". OWNERSHIP.md puts it the same way: "A row closes two ways only: an
+    # attempt that lands, or attempts that prove it cannot." Neither describes what this function
+    # did with a KEPT attempt.
+    #
+    # Measured 28 Dec 2026, 20:34 IST: the previous run landed hoist v6 on `04_chars_missing`
+    # (`skip.py --attempt 04_chars_missing --kept`, outcome kept, 13 documents moved, 5 Google
+    # checks gained) and this branch, two lines below, set `state: "skipped"` and left the old
+    # `why` ("reached 3 attempts without closing") on the row - because the lifetime tally is 9
+    # against a limit of 3 and the branch reads only the tally, never the outcome. 24 minutes
+    # later `classpick.py` read that ledger and printed:
+    #
+    #     ceiling, skipped classes stay skipped: 32 of 244   (goal 243)
+    #     documents held back by a skipped class: 212   (04_chars_missing 61)
+    #     NO CLASS classpick CAN HAND OUT REACHES 243
+    #
+    # i.e. the pipeline parked the one class that had just landed a change, cut its own ceiling
+    # from 38 to 32, and told the next run the only work left was to reopen a skipped class -
+    # which was the class that had just moved. A ledger that calls a landed attempt "reached its
+    # limit without closing" is a ledger that lies about the tree, which is the defect class this
+    # file has already had to fix twice (the outcome not written to `outcomes`, the reason cut at
+    # 200 chars).
+    #
+    # So a kept attempt leaves the row OPEN. The tally is NOT reset and the next non-kept attempt
+    # at the limit parks the row exactly as before - this lifts one park, it does not grant a
+    # fresh budget to a class that is only churning.
+    _kept_now = (outcome == 'kept')
     _lim = limit_for(key)
     # A PAGE-COUNT ROW IS NEVER PARKED WHILE A REFUSAL STANDS.
     #
@@ -482,14 +511,16 @@ def cmd_attempt(d, key, reason='', outcome='reverted'):
     _mandatory = (_kind in ('page-count', 'page-count-lo', '00_page_count')
                   and count_refusals())
     _total = attempts_for(d, key)
-    if _total >= _lim and not _mandatory:
+    if _total >= _lim and not _mandatory and not _kept_now:
         e['state'] = 'skipped'
         e.setdefault('why', 'reached %d attempts without closing' % _lim)
         print("  %s: attempt %d/%d - NOW SKIPPED. Move to the next row." % (key, _total, _lim))
     else:
         e['state'] = 'open'
         print("  %s: attempt %d/%d%s" % (key, _total, _lim,
-              " - held open: a page-count row is the only work while a refusal stands" if _mandatory else ""))
+              " - held open: a page-count row is the only work while a refusal stands" if _mandatory else
+              (" - held open: this attempt LANDED (kept); the tally is unchanged, and the next "
+               "non-kept attempt at the limit parks the row" if _kept_now else "")))
     save(d)
     return 0
 

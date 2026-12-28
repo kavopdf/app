@@ -850,11 +850,11 @@
    "attempt 8: textbox hoist v3+v4/v5 + merge gate 0.75 + same-before clause (before==head.before, ratio<1.0). Google on all 13 moved docs: 323_credit_card 36->42, 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-01 33->34, policy-2col 32->33, 65_two_col 34->34, 0 lost, 0 refused. Full corpus re-measured on d18f7d0f42813e8d, 244 LO verdicts re-measured, regress PASS"
   ],
   "requeues": 0,
-  "reset_at": "2026-12-28T15:04Z",
+  "reset_at": "2026-12-28T15:39Z",
   "skipped_at": "28 Dec 13:39",
-  "state": "skipped",
+  "state": "open",
   "status": "OPEN",
-  "why": "re-opened 2026-12-28T15:04Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T12:54Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T12:28Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T10:48Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T10:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-28T15:39Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T15:04Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T12:54Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T12:28Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T10:48Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T10:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "06_rect_paid_stamp_red_transparent": {
   "attempts": 1,
