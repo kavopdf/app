@@ -6,8 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 02:50 | classifier | build-engine | started |
-| 28 Dec 02:50 | classifier | build-engine | engine unchanged, compile skipped |
 | 28 Dec 02:50 | classifier | claim | classifier claimed the slot |
 | 28 Dec 02:50 | classifier | build-engine | started |
 | 28 Dec 02:50 | classifier | build-engine | engine unchanged, compile skipped |
@@ -400,6 +398,8 @@
 | 28 Dec 05:33 | fixer | build-engine | engine unchanged, compile skipped |
 | 28 Dec 05:33 | fixer | build-engine | started |
 | 28 Dec 05:33 | fixer | build-engine | engine unchanged, compile skipped |
+| 28 Dec 05:34 | fixer | build-engine | started |
+| 28 Dec 05:34 | fixer | build-engine | engine unchanged, compile skipped |
 | 28 Dec 05:34 | fixer | build-engine | started |
 | 28 Dec 05:34 | fixer | build-engine | engine unchanged, compile skipped |
 | 28 Dec 05:34 | fixer | build-engine | started |
