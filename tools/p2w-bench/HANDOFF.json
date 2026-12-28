@@ -283,11 +283,6 @@
  "context": "STAGE C. Google refused 0 of 244, LO refused 0 of 244; snapshot CLEAR; Google clean 30 of 244, LO 77. classpick ceiling 38 of 244 because 18_displacement is skipped at 53 attempts - reopened this run and attempted. ATTEMPT 53 (reverted): the BOX-EXACT construct - lineRule=exact with w:line = the face's own GOOGLE line box (1.2002*size twips) and before = pitch - that box, so LO honours w:line as twips and Google ignores it and lays its own box; BOTH advance the pitch the page drew (313 42/42 GOOGLE and 42/42 LO as a byte arm). In the engine 26 of 244 docxml moved, all measured: Google clean 30->33 (310, 313, 321), 352/371 gain 18_displacement, 405 gains 46_text_crossing_rule, 0 page-count refused, ONE Google check lost (312 +59_shape_anchor), LO loses 18_displacement on 370 and 405 (77->75); regress REFUSED. The cost is systematic: LO puts a lineRule=exact baseline at 0.8*box, so the construct sits 0.2*box (0.24 em) high; adding 0.25*r_g*size to w:line fails 23_line_pitch; lineRule=atLeast measured the same in LO. NEXT: an ascent-box form of the same idea, or a scope that keeps 24 pt text out. Also landed: Stage D - the committed DOCX-HASHES manifest was 7.5 h older than the last engine commit, re-recorded for d18f7d0f42813e8d.",
  "history": [
   {
-   "at": "17:38",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "18:26",
    "how": "forced",
    "plan": ""
@@ -379,6 +374,11 @@
   },
   {
    "at": "04:44",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "05:22",
    "how": "released",
    "plan": ""
   }
@@ -638,7 +638,7 @@
  "plan": "",
  "run": {
   "started": "04:59",
-  "ended": null,
-  "ended_how": null
+  "ended": "05:22",
+  "ended_how": "released"
  }
 }
