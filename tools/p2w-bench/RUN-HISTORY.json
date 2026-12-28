@@ -1,25 +1,5 @@
 [
  {
-  "agents": [
-   "defeB-01",
-   "defeC-01"
-  ],
-  "attempts": 3,
-  "class": "defect-group-big:gate",
-  "docs_improved": 0,
-  "ended": "01:39",
-  "ended_ts": 1798142953.5120773,
-  "kept": 0,
-  "started": "00:55",
-  "started_ts": 1798140348.8990903,
-  "window_for_claim": 1798140348.8990903,
-  "ended_how": "released the slot itself (forced)",
-  "ended_source": "its own release",
-  "duration_min": 43.4,
-  "produced_nothing": true,
-  "why_nothing": "3 attempt(s), 0 document(s) improved"
- },
- {
   "started_ts": 1798144428.088724,
   "started": "02:03",
   "window_for_claim": 1798144428.088724,
@@ -1270,6 +1250,24 @@
   "ended_how": "released the slot itself",
   "ended_source": "its own release",
   "duration_min": 39.6,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "04:45",
+  "ended_ts": 1798499702.6683433,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "04:15",
+  "started_ts": 1798497905.7821622,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 29.9,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
