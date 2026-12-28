@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | d18f7d0f42813e8d |
-| Age of that measurement | 238 min |
+| Age of that measurement | 246 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -47,8 +47,13 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 23:33 | **reverted** | 0/244 | attempt 47: arm15 in the ENGINE as a paragraph-level w:pBdr/w:bottom on each cell's last paragraph, every row but the last, with tblBorders/insideH set to nil - SCOPED by row slack (applied only where a majority of rows hold their measured cell baseline within 20 pt of the row's bottom rule; 402_cal |
+| 23:46 | **reverted** | 4/244 | attempt 48 (same run as the unscoped arm; the ledger's attempt 47 was the row-slack-scoped arm from the 23:00 slot): arm15 as paragraph-level w:pBdr/w:bottom (sz 4, 9B9B9B, space 0) on every cell's last paragraph, every row but the last, wherever tblBorders/insideH is drawn, insideH LEFT DRAWN (atte |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The refusal gate is clear on both renderers (0 refused of 244 on Google, 0 of 244 on LibreOffice) and the frozen snapshot is clear (68 frozen, 0 still open), so this run was in Stage C. The one class with leverage is `18_displacement`: 206 documents fail it, 100.3 clean documents of leverage, and every other check's leverage is 0 - the ceiling is 38 of 244 while it is skipped.
 >
@@ -59,9 +64,8 @@
 > The second sub-agent measured what the 26 solo-18 documents' failure actually is, which is the number that says how much is left in this class: 949 of the 988 stored out-runs are table-body drift, 9 of the 26 also carry a page-footer tail no table-border change touches, and only 6 have all out-runs under 30 pt. So even a perfect drift arm clears at most a handful of the 26, and the footer tail is a separate owner.
 >
 > Nothing was reverted wholesale and no detector was touched. The engine source is back at HEAD, the engine rebuilt (d18f7d0f42813e8d), the corpus reconverted 244 of 244 to it, both measurement stores restored to HEAD, and regress.py --check passes on the tree. The post-commit gate undid the attempt commit at 18:03Z while the arm's store records were in the tree; the stores were restored and the record re-committed, and the gate passes.
-
-### The run before this one said
-
+>
+>
 >
 >
 > This run changed no engine code that stayed, so no document became clean: Google 30 of 244, LibreOffice 77 of 244, refused 0 of 244 on both - the same numbers the run opened on.
@@ -202,8 +206,8 @@
 > Accounts share 14% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 24% of their significant words - a different account (the cut is 50%).
-
-Accounts share 22% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 22% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
