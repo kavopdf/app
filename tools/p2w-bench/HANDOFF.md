@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| clas60page-01-01 | class | 60page-01 | 60_page_border: Google failures are the 47 anchored text boxes (53 cha | 14:07 | 13:25 | running |  |
-| clas326slab-01-01 | class | 326slab-01 | where the ruled pass loses the 326 slab lattice: PdfToWord.java:9087 w | 14:07 | 14:10 | running |  |
 | fontA-01 | font | A | is the near-half-point glyph size truncated by halfPointsDown and what | 15:51 | Prakashan only: engine holds 15.999756 for a page that drew 16.0 (Tf 21.333008 under 0.75 cm); 1 of 244 docx moves; 10_font_sizes would go common 10 -> 13 of need 12 | running |  |
 | coluB-02 | column | B | is the 22-document over leg of 60_text_column_right_edge a true overru | 15:51 | false positive on eq-display-02 (source column edge is a heading, not the column) and 600 (page draws an annotation the text layer lacks); eq-inline-01 is a TRUE overrun; arm: source-side gutter split at max(2.0, 0.5*span size) clears 60 on 2 docs, 0 lost | running |  |
 | coluB-03 | column | B | falsify the check-60 source-side gutter split: can it excuse a genuine | 17:53 | read-only audit | landed | FINDINGS/27DEC-coluB-03-CHECK60-GUTTER-SPLIT-FALSIFIED-SOURCE-SELF-PAIR-11-OF-24-27DEC-agent.md |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | t01_A-01 | t01_word_accuracy | A | why eq-inline-01 loses t01_word_accuracy in the .txt and is there one  | 13:42 | done: the loss is upstream in PdfToWord same-baseline mate claiming (6019/6107/6176), not TxtWriter; t01 skipped at 4 attempts | landed | FINDINGS/28DEC-t01_A-01-WHY-EQ-INLINE-01-LOSES-T01-THE-LOSS-IS-UPSTREAM-28DEC-agent.md |
 | 04_cA-03 | 04_chars_missing | A | does the hoisted Run lose its w:rFonts and w:color, and does that expl | 16:19 | 16:15 | running |  |
 | 04_cB-01 | 04_chars_missing | B | what charge does the hoist page-fit rule not see, and is there a gener | 16:19 | 16:15 | running |  |
+| 18_dA-01 | 18_displacement | A | is 18_displacement a false positive on 413/414/415 - the every_run_out | 18:57 | 18:40 | landed | FINDINGS/28DEC-AGENT-18_DISPLACEMENT-413-414-415-VERDICT-THE-CHECK-IS-RIGHT-28DEC-agent.md |
+| 18_dB-01 | 18_displacement | B | were the 14 refuted arms measured on an engine older than the one in t | 18:57 | 18:40 | landed | FINDINGS/28DEC-AGENT-18_DISPLACEMENT-EVERY-REFUTED-ARM-PREDATES-TODAYS-ENGINE-28DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `22:57` agent landed: defect-group-big:field / B -> FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md
-- `23:07` 27 Dec fixer: gate row closed at 10/10 (reverted). The document-level autoflow scope was built in the engine (DocxWriter: Ctx.autoFlowOff probe + docWithholdsAuto: hairline flow, no multi-row table) and measured on 21 docs: 7 clean, 12 gained, 2 LOST - not landable. Instrument re-applied behind -Dp2w.docScope=1 default OFF and reverted (regress needs an LO re-measure for an inert engine change). field audit: 0 docs fail 51_field_values for a field-specific reason.
-- `03:45` agent deployed: field / fielC-01 - which levers remain for 51_field_values on Account_Opening_Form_Fillable_filled
-- `03:45` agent deployed: font / fontC-01 - which levers remain for 10_font_sizes after attempt 8
 - `03:45` agent landed: field / fielC-01 -> FINDINGS/28DEC-fielC-01-FIELD-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-6-28DEC-agent.md
 - `03:45` agent landed: font / fontC-01 -> FINDINGS/28DEC-fontC-01-FONT-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-8-28DEC-agent.md
 - `04:42` agent deployed: field / C2 - is the widened floor-guard widget scope a defensible next arm
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:42` agent landed: t01_word_accuracy / A -> (no file)
 - `16:19` agent deployed: 04_chars_missing / A - does the hoisted Run lose its w:rFonts and w:color, and does that explain 53_emb
 - `16:19` agent deployed: 04_chars_missing / B - what charge does the hoist page-fit rule not see, and is there a general criteri
+- `18:57` agent deployed: 18_displacement / A - is 18_displacement a false positive on 413/414/415 - the every_run_out clause on
+- `18:57` agent deployed: 18_displacement / B - were the 14 refuted arms measured on an engine older than the one in the tree
+- `18:58` agent landed: 18_displacement / A -> FINDINGS/28DEC-AGENT-18_DISPLACEMENT-413-414-415-VERDICT-THE-CHECK-IS-RIGHT-28DEC-agent.md
+- `18:58` agent landed: 18_displacement / B -> FINDINGS/28DEC-AGENT-18_DISPLACEMENT-EVERY-REFUTED-ARM-PREDATES-TODAYS-ENGINE-28DEC-agent.md
 
 ## Where the rest of the state lives
 

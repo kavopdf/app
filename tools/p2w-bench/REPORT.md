@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-28 17:22
+# Fixer report - 2026-12-28 18:23
 
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 17:22 → running IST · 1h 04m**
+**28 Dec 2026 · slot 18:23 → running IST · 35 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 793 min |
+| Age of that measurement | 824 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -31,8 +31,8 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (25 h ago) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (26 h ago) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -47,11 +47,40 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 17:51 | **reverted** | None/None | measured the suggested class's document set from txt/RANKING-TXT.csv: 0 rows fail t12_word_invention - the only failing rows are 2 on t01_word_accuracy. The class existed only in the 25 Dec txt/DEFECT-CLASSES-TXT.md (stale since 26 Dec). Root cause: restamp_txt.py --apply writes RANKING-TXT.csv and  |
-| 17:58 | **reverted** | None/None | attempt 5 (row reset): hoist v3 (FINDINGS/TXBX-HOIST-V3-28DEC.patch) + anchorBox hoist width clamp + hoist flow-preservation after a zero-gap anchor + merge-baseline-paragraphs indent guard. LO: eq-inline-01 33.09->19.37, policy-2col 6.38 (bytes=HEAD). Google (gcheck release p2w-hoistv4-28dec suffix |
 | 18:24 | **reverted** | None/None | attempt 6: hoist v3 + anchorBox hoist width clamp + hoist flow-preservation + merge-baseline-paragraphs _continues threshold 0.75*natural. Google (release p2w-hoistv5-28dec, suffix hoistv5, 13/13 measured, 0 refused): 323_credit_card 36->42, 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-0 |
 
 ## Why nothing moved, in this run's own words
+
+> The clean count did not move because this run changed no engine code, and that was the decision the
+> measurement forced.
+>
+> The number this run found is the one the pipeline has never printed: **the ceiling is 32 of 244**.
+> 30 documents are clean; 206 fail `18_displacement` (skipped in ATTEMPTS.json since 23 Dec) and 61
+> fail `04_chars_missing` (skipped at 5 attempts). A document that fails a skipped check cannot become
+> clean by any class classpick will hand out, so no class the gate offers can raise the clean count
+> above 32 against a goal of 243. Nothing said so: snapshot.py was CLEAR, and classpick printed
+> `18_displacement 100.2` under the header "worth, in CLEAN documents" and then suggested
+> `51_field_values`, a class one document wide whose own failure is displacement.
+>
+> Both defects are fixed in classpick.py and committed: the leverage table now prints the share and
+> the count clearing the check alone produces (18_displacement: share 100.2, alone -> clean 53; every
+> other check: 0), and both the --leverage branch and the plain rotation path print the ceiling block.
+>
+> With the ceiling measured, the run reset `18_displacement` (skip.py --reset; the 43 attempts are
+> kept) because attempt.py refuses an attempt on a skipped class and the class is the ceiling. The
+> rotation now hands it out again.
+>
+> No engine attempt was recorded: a sub-agent found that all 14 refuted arms on this class were
+> measured on an engine older than the one in the tree (14 docx-changing commits landed since the last
+> attempt; 37 of the 53 solo documents' .docx have changed since), and a second sub-agent proved the
+> check itself is right on its three thinnest documents (the page's whole text is two spans, displaced
+> 9.82 and 21.82 pt against a 3.85 pt tolerance; the same .docx is 42/42 in LibreOffice). A third
+> measurement located the mechanism behind the .txt half's remaining document: Prakashan's 5 lost
+> characters are glyphs with no /ToUnicode, and the obvious fix - resolving the glyph through the
+> font's own cmap - is refuted because that cmap maps gid 52 to U+0A3F, not to the `4` the source
+> says.
+
+### The run before this one said
 
 > Nothing became clean this run because the one arm worth taking - the textbox hoist, which the
 > previous run had narrowed to two LibreOffice regressions - is now measured to the last detail and
@@ -76,9 +105,8 @@
 >
 > Both attempts were reverted, the findings are filed, and the next run has the exact numbers:
 > the usable threshold window is (0.683, 0.778) and 65_two_col's 0.944 continuation sits above it.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -110,14 +138,16 @@
 > documents.
 >
 > Accounts share 6% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 17% of their significant words - a different account (the cut is 50%).
 
-Accounts share 17% of their significant words - a different account (the cut is 50%).
+Accounts share 13% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-28 14:31** |
+| Measured | **2026-12-28 18:54** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **242** (99.2%) |
 | Failing at least one check | **2** |
@@ -128,19 +158,19 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `TXT-STRUCTURE-CLEAN-COUNT` |  | - | - | not recorded |
-| `GOOGLE-STORE-CURRENCY` |  | - | - | not recorded |
+| `18_dA-01` | is 18_displacement a false positive on 413/414/415 - | 18:57 | 18:58 | 1 min |
+| `18_dB-01` | were the 14 refuted arms measured on an engine older | 18:57 | 18:58 | 1 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:22 → running · 1h 04m |
+| Slot window | 18:23 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 112 |
-| Longest silence | **14.8 min** — from 17:58:24, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **38 min of 62 = 62%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 12 |
+| Longest silence | **29.5 min** — from 18:24:49, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **32 min of 33 = 98%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -148,15 +178,8 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **17 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `###############` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 81 min, last heartbeat`
-- `committed the txt class-table staleness fix; picking the class for an attempt`
-- `score-slice: slice 1 starting, 243 to go`
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
