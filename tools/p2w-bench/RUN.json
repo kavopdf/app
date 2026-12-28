@@ -1,18 +1,16 @@
 {
- "agents": [
-  "defeA-02",
-  "defeB-02",
-  "defeC-01",
-  "defeD-01"
- ],
- "attempts": 4,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1798439648.279336,
+ "started": "12:04",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [
+  "04_cA-01",
+  "txtA-01"
+ ],
  "obstacles_cleared": 0,
- "started": "07:02",
- "started_ts": 1798421542.6695335
+ "needs_human": 0
 }

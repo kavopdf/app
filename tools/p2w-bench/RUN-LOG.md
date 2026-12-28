@@ -1,4 +1,3 @@
-| 25 Dec 01:39 | fixer | slot FORCED released - no reason given |
 | 25 Dec 02:05 | fixer | slot claimed - fixer running |
 | 25 Dec 02:10 | fixer | slot claimed - fixer running |
 | 25 Dec 03:11 | fixer | slot FORCED released - watchdog 25 Dec 03:1x IST: fixer claim from 02:03 IST run last beat 02:05 IST, 66 min without a beat, past the 45-min stale window; status.py LIKELY DEAD; RUN-HISTORY closed it 'killed - never release |
@@ -198,3 +197,4 @@
 | 28 Dec 04:47 | fixer | slot FORCED released - slot's attempt spent: defect-group-big:font attempt 9/10 measured and reverted (floating table with both narrowings: WORSE 5 / BETTER 0 / SAME 26 on the LibreOffice leg); the field floor-guard lead is |
 | 28 Dec 06:45 | classifier | slot claimed - classifier running |
 | 28 Dec 07:02 | fixer | slot claimed - fixer running |
+| 28 Dec 12:04 | fixer | slot claimed - fixer running |
