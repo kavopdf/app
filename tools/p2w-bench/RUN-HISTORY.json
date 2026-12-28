@@ -1,25 +1,6 @@
 [
  {
   "agents": [
-   "defeB-05",
-   "deferead-02"
-  ],
-  "attempts": 1,
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798083800.0361857,
-  "kept": 0,
-  "started": "09:02",
-  "started_ts": 1798083128.1525242,
-  "window_for_claim": 1798083128.1525242,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 11.2,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "eq-inline-01 txt third variant",
    "401 trifold third arm"
   ],
@@ -1254,8 +1235,8 @@
   "obstacles_cleared": 0,
   "started": "07:02",
   "started_ts": 1798421542.6695335,
-  "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
+  "ended_how": "killed - released by a later run",
   "duration_min": 54.4,
   "produced_nothing": true,
   "why_nothing": "4 attempt(s), 0 document(s) improved"
