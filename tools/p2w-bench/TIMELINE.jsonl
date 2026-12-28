@@ -8149,3 +8149,4 @@
 {"t": 1798459509.8950748, "ist": "17:35:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798459518.800997, "ist": "17:35:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798459525.5220325, "ist": "17:35:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798459633.1123753, "ist": "17:37:13", "ev": "beat", "d": "committed the txt class-table staleness fix; picking the class for an attempt"}
