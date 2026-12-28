@@ -1,6 +1,4 @@
 | 25 Dec 04:37 | fixer | slot claimed - fixer running |
-| 25 Dec 04:37 | fixer | slot claimed - fixer running |
-| 25 Dec 04:37 | fixer | slot claimed - fixer running |
 | 25 Dec 04:56 | fixer | slot claimed - fixer running |
 | 25 Dec 05:00 | fixer | slot claimed - fixer running |
 | 25 Dec 05:00 | fixer | slot claimed - fixer running |
@@ -198,3 +196,5 @@
 | 28 Dec 20:34 | fixer | attempt 04_chars_missing -> kept (5/243 moved) |
 | 28 Dec 20:35 | fixer | slot claimed - fixer running |
 | 28 Dec 21:02 | fixer | slot claimed - fixer running |
+| 28 Dec 23:00 | fixer | slot claimed - fixer running |
+| 28 Dec 23:34 | fixer | attempt 18_displacement -> reverted (0/244 moved) |
