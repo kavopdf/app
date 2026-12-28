@@ -1873,3 +1873,35 @@ paused or resumed. The exact calls that are not available: cron(action="list");
 cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
 cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
 next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+---
+
+## 2026-12-28 12:04 IST (fixer, Stage C) — UNRESOLVED: no class that can clear a document has a landable lever
+
+Stage C is open: Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR (0 of 68
+frozen rows open). Google clean 30, LibreOffice clean 75, .txt clean 242 of 244.
+
+This run deployed two sub-agents and measured the classes the gate points at. Neither found a
+change that can land, and every class that can clear a document is at its attempt limit or blocked
+by a gate:
+
+* `18_displacement` — the sole failing check of all 53 one-check-away documents; at its skip limit
+  (43 attempts, PARKED, skipped 23 Dec). Re-classified this run: 4 of 53 are line-box ramps (310,
+  313, 321 at +0.45–0.50 pt/line; legal-pleading-us-01 at -0.17) — the 3 positive ramps are the
+  exact three a per-face autoEm arm cleared on 25 Dec at 3 gained / 1 lost, row skipped at 10/10
+  (`defect-group-big:text-position`). The other 49 are constant or scatter with no untried
+  Google-safe lever in the record.
+* `04_chars_missing` (61 docs, the classpick suggestion) — sub-agent 04_cA-01: 49 of 61 carry every
+  source character in the .docx, so the loss is in Google's export and 48 of those 49 carry
+  `<w:txbxContent>` (Google does not export text-box text; the textbox hoist was blocked by the LO
+  proxy on 07 Dec); 5 are source-side overprint (`dup_chars`, which verify_txt's t01 subtracts and
+  verify_google's 04 does not); 1 is a real writer loss (eq-inline-01). **0 of the 61 fail 04
+  alone**, so clearing the check makes no document clean — and a check-code edit would stale all
+  244 verdicts.
+* `.txt` (242 of 244, 2 failing `t01_word_accuracy`) — sub-agent txtA-01: eq-inline-01 loses 3 whole
+  lines in PdfToWord's row-mate claim (not a TxtWriter fault; its fix already fails t04_structure
+  and the docx ratchet); Prakashan's 57 lost tokens are 56 boundary disagreements with a 5-char
+  deficit blocking the cap (best TxtWriter-only outcome 98.8 against a 99.0 bar).
+
+Released with `--force`: 0 attempts recorded because no change was made (skip.py: "if nothing was
+changed, it is not an attempt").
