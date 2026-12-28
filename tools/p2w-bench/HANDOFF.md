@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 23:00 |
-| ended | still running |
-| how it ended | - |
+| ended | 23:41 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
