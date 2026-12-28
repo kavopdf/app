@@ -2621,7 +2621,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (docx 658d89848a3cca19, txt 6c484e951aeb6c7e): the group's own check is t06_encoding - the only live check id carrying the group key in verify_txt.py CHECKS - and it fails on 0 of 244 documents in the .txt store (tools/p2w-bench/txt/RANKING-TXT.csv, 244 rows, restamp_txt.py --apply 2026-12-27 01:27: scored 244, clean 242, failing 2 - both t01_word_accuracy). Its subject check t12_word_invention also fails on 0 of 244 (attempt 7 landed, 26 Dec 01:28: TxtWriter ReTold/reToldCells/rowSharesBaseline, Prakashan t12 89->0, .txt clean 241->242, txt gate PASS). No attempt can close what the store already measures clean. Finding: FINDINGS/27DEC-ENCODING-ROW-CLOSED-BY-MEASUREMENT-ITS-OWN-CHECK-t06_encoding-FAILS-ON-0-OF-244-27DEC-fixer.md. Re-open with skip.py --reset."
  },
  "defect-group-big:field": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-26 01:46",
@@ -2647,12 +2647,18 @@
     "at": "2026-12-28 07:31",
     "outcome": "reverted",
     "reason": "ATTEMPT 7/10 (28 Dec, fixer slot 07:02 IST) - THE ASCENT BOX ON THE 9-PAGE FORM WITHOUT THE FOUR autoFlowLines GATES IS REFUTED IN GOOGLE THE SAME WAY ATTEMPT 6 WAS. Attempt 6 (reverted) dropped the one-sheet term from DocxWriter.widgetAuto(), which did TWO things: put the ascent box on every paragraph of Account_Opening_Form_Fillable_filled AND turned autoFlowLines() true, switching off the four flow-fitting gates (2788/2837/3227/3291). This arm separated them: new predicate widgetBox() = LINE_MODE==0 && docWidgets>0 drives the ascent branch in spacing() and the two flow spacing() call sites, while autoFlowLines() keeps reading widgetAuto() so the four gates stay exactly as HEAD wrote them. Built engine 65fef85635805ecc, corpus 244/244 converted (two slices, 154 s the second); word/document.xml vs the store docxml: EXACTLY 1 of 244 moved (Account_Opening_Form_Fillable_filled 36c80830 -> 8d11af75), the other 243 byte-identical to HEAD. LO leg (gverify --lo): 28/47 before and after, same 19-check failing list, nothing gained or lost. GOOGLE (release p2w-fieldbox-28dec, gcheck --tag p2w-fieldbox-28dec --suffix fieldbox28, 1 of 1 scored, 0 refused): 24/47 -> 23/47, LOST 25_invisible_text, gained none; displacement improved (med_dy -38.7 -> -10.3 pt, runs_matched 841 -> 849) but NO DOCUMENT GETS WORSE forbids a lost check, so REVERTED: DocxWriter.java and both store records restored from HEAD, engine rebuilt at 2adf93eb9e144e04, corpus reconverted 244/244, all 244 docxml hashes verified equal to the store."
+   },
+   {
+    "at": "2026-12-28 07:57",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 8/10 (28 Dec, fixer slot 07:02 IST) - THE ASCENT BOX SCOPED TO PAGE 1 ONLY (the page that carries every valued widget) IS REFUTED BY THE GOOGLE-SAFE GUARD, NOT BY A LOST CHECK. Attempt 7 proved the box itself costs 25_invisible_text on Account_Opening_Form_Fillable_filled at document scope. All 14 valued widgets of that document are on page 1 (9 Text + 5 CheckBox with a value; pages 2-9 carry 0 of 75/87/30/2/0/0/0/47), so this arm added a static curPageNo (set beside ctx.pageNo++) and widgetBox() = LINE_MODE==0 && docWidgets>0 && curPageNo==1, leaving autoFlowLines() and the four gates at HEAD. Engine 2e9c060fe01b9b3a, corpus 244/244 converted; word/document.xml vs the store: EXACTLY 1 of 244 moved (Account_Opening_Form_Fillable_filled), 243 byte-identical. LO leg: 28/47 before and after, same 19-check failing list. GOOGLE (release p2w-fieldpage1-28dec, gcheck --suffix fieldpage1, 1 of 1 scored, 0 refused): 24/47 -> 24/47, no check gained, no check lost; med_dy -38.7 -> -19.5 pt, page 1 worst_pt 335.84 -> 288.58, runs_matched 841 -> 844. REFUSED BY regress.py --check: 'Account_Opening_Form_Fillable_filled: w:before-first-para 1 now, the mark has 0 for this document' - the auto box writes a w:before on the first body paragraph, the page-1 top gap google_safe.py lists as a construct Google drops; the guard has no override, so REVERTED: DocxWriter.java and both store records restored from HEAD, engine rebuilt at 2adf93eb9e144e04, corpus reconverted 244/244, 244 docxml hashes verified equal to the store, regress PASS."
    }
   ],
-  "last_attempt": "2026-12-28T02:01Z",
+  "last_attempt": "2026-12-28T02:27Z",
   "outcomes": [
    "reverted",
    "kept",
+   "reverted",
    "reverted",
    "reverted"
   ],
