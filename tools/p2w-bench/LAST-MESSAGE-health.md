@@ -1,11 +1,10 @@
 # P2W Watchdog - Run Report
 
-**28 Dec 2026 · 06:09 IST**
+**28 Dec 2026 · 09:06 IST**
 
 > **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
 
-This pass found nothing stopped, so no slot was released and no round was reopened. The fixer run holding the slot landed a kept attempt that moved the engine, and the store has not been re-measured on the engine it left behind, so the clean count stays STALE. The documents ranking table was stale and was rebuilt. This watchdog has no cron tool in its tool list, so no cron could be listed, paused, resumed, deleted or recreated; the exact calls it would have made are written in BLOCKERS.md.
-
+This pass found nothing stopped, so no slot was released and no round was reopened. The fixer slot was claimed fresh shortly before this pass, after the previous run's two attempts on defect-group-big:field both reverted, so the fix stage is moving while no document improved. The trend row is flat on all four columns and the clean count is STALE on the engine in the tree. This watchdog has no cron tool in its tool list, so no cron could be listed, paused, resumed, deleted or recreated; the exact calls it would have made are written in BLOCKERS.md.
 
 ## Clean count
 
@@ -16,11 +15,11 @@ truthnow.py: **clean 0 of 244** on engine 2adf93eb9e144e04, newest measurement 0
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 3 of 244 | 0.1 h |
-| matrix | done | 244 of 244 | 0.1 h |
-| classify | waiting |  | 3.3 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.1 h |
-| txt | moving | 242 clean, 2 failing | 0.1 h |
+| measure-google | unreadable | 3 of 244 | 3.0 h |
+| matrix | done | 244 of 244 | 3.0 h |
+| classify | waiting |  | 2.3 h |
+| fix | moving | 2 attempt(s) in 3 h | 1.2 h |
+| txt | moving | 242 clean, 2 failing | 0.9 h |
 
 ## Trend
 

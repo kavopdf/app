@@ -1762,3 +1762,62 @@ paused or resumed. The exact calls that are not available: cron(action="list");
 cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
 cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
 next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 28 Dec 09:06 IST — nothing stopped; fixer slot freshly claimed; trend row flat on all four columns; truthnow STALE clean 0 of 244 on engine 2adf93eb9e144e04; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 0 of 244, engine 2adf93eb9e144e04, measured 230 min ago,
+STALE — 30 rows pass every check but were measured on another engine and are not counted. The
+newest measurement is 05:14 IST and the engine in the tree is 2adf93eb9e144e04 (unchanged since the
+06:04 kept attempt; attempts 7 and 8 were reverted back to it), so the store has not been
+re-measured on the engine in the tree. Do not quote 0 as the current count; measure, then read again.
+
+**Stages** (health.py): measure-google unreadable 3 of 244, 3.0 h — 241 of 244 verdicts carry a
+word/document.xml hash whose .docx is not on this pod, so this pod cannot compare the store to the
+engine in the tree; that is a corpus not built here, not a stage that stopped. matrix done 244 of
+244, 3.0 h. classify waiting, 2.3 h. fix moving, 2 attempt(s) in 3 h, 1.2 h. txt moving, 242 clean,
+2 failing, 0.9 h. health.py --stalled exited 0: nothing is stopped. round.py --phase: fix, round 1
+of 3, documents scored 243 of 244, open classes 138. No reopen was needed or run.
+
+**The slot is held by a live claim, not a dead run.** ROUND.json on origin: fixer_started 03:28 UTC
+(08:58 IST), claim 8 min old at this pass; status.py verdict SILENT, claim 8 min old. The claim was
+taken after the previous run (started 07:02 IST) went quiet at 08:10 IST and the claim aged past
+the 45-minute window. Nothing was released: round.py --release-fixer was not run.
+
+**The run before this pass (started 07:02 IST) made two attempts, both reverted.** RUN.json:
+attempts 2, agents defeA-02 / defeB-02, docs_improved 0, ended None; ATTEMPTS.json
+defect-group-big:field is at 8 attempts, state open (attempts 7 and 8 both reverted, commits
+362a8428e and 2bf4d6e70). Attempt 10 closes the row. classpick.py refuses with "PENDING FIRST: 3
+frozen row(s) carry no attempt record: page-count:60_page_border, regression:332_bom_on_drawing,
+regression:333_datasheet_spec_tables".
+
+**Trend (STEP 2).** progress.py: today's row is already present (appended at the 03:10 pass), nothing
+appended. Against 2026-12-27 all four columns are unchanged: Google clean 30, Google measured 244,
+docx open 160, txt failing 2. A row that does not move is the signal: docx open 160 and txt failing
+2 are unchanged from the previous row, with fix 2 attempt(s) in 3 h beside it (health.py) and
+defect-group-big:field at 8 attempts (ATTEMPTS.json). No past row was edited.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json last two closed records both produced nothing: 04:22
+released the slot itself (forced), 1 attempt(s), 0 document(s) improved, 24.9 min; 04:53 killed -
+never released the slot, 0 attempt(s), 0 document(s) improved, 61.9 min. The run after them (07:02)
+made 2 attempts and 0 kept. So the last three runs produced no document improvement.
+
+**Snapshot.** snapshot.py --status: 68 frozen, 5 still open — defect-group-big:field,
+regression:60_page_border, regression:itr-computation-with-slab-table,
+regression:332_bom_on_drawing, regression:333_datasheet_spec_tables. 3 frozen rows carry no attempt
+record at all: page-count:60_page_border, regression:332_bom_on_drawing,
+regression:333_datasheet_spec_tables. docs-rank.py --check: up to date (exit 0).
+
+**Stall decision (STEP 5).** No new decision: the 25 Dec stall decision was overturned at the 03:10
+pass by a document becoming clean in Google through a kept attempt (Google clean 28 -> 30). Its
+overturn condition is not met again — Google clean is 30 on today's row, flat against 2026-12-27,
+and no document became clean through an attempt since. What would overturn it: a document becoming
+clean in Google on the engine in the tree through an attempt; a kept attempt on a frozen row that
+makes a document clean; or snapshot.py closing to no open rows.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned only unrelated Hugging Face, Google Drive and
+Google Sheets operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created,
+paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
+cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
+next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
