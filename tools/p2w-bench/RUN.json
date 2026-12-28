@@ -1,7 +1,9 @@
 {
  "agents": [
   "defeA-02",
-  "defeB-02"
+  "defeB-02",
+  "defeC-01",
+  "defeD-01"
  ],
  "attempts": 4,
  "class": "",
