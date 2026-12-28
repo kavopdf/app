@@ -8938,3 +8938,4 @@
 {"t": 1798490494.9449117, "ist": "02:11:34", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
 {"t": 1798490505.3362658, "ist": "02:11:45", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
 {"t": 1798490744.8679612, "ist": "02:15:44", "ev": "beat", "d": "attempt 52: measuring 25 moved documents in Google"}
+{"t": 1798491120.0206487, "ist": "02:22:00", "ev": "beat", "d": "attempt 52 measured and reverted; reconverting corpus at HEAD"}
