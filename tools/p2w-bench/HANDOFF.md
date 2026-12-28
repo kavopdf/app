@@ -42,8 +42,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| fielB-01 | field | B | is there any untried lever left in defect-group-big:field or is the ro | 17:54 | read-only audit | landed | FINDINGS/27DEC-fielB-01-DEFECT-GROUP-BIG-FIELD-HAS-NO-LEVER-ATTEMPT-LIMIT-WORK-27DEC-agent.md |
-| gateA-01 | gate | A | what separates the 8 autoflow winners from the 6 losers | 22:03 | 22:0x | running |  |
 | gateB-01 | gate | B | what moved on 76_devanagari_table and is there a mechanism gate | 22:03 | 22:0x | running |  |
 | defeA-01 | defect-group-big:gate | A | minimal DocxWriter source change making the autoflow construct documen | 22:57 | 17:25 | landed | FINDINGS/27DEC-AGENT-DOCLEVEL-SCOPE-IMPLEMENTATION-READING-27DEC-agent.md |
 | defeB-01 | defect-group-big:field | B | does any document fail 51_field_values for a field-specific reason | 22:57 | 17:40 | landed | FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md |
@@ -66,14 +64,14 @@ unfinished work, not as a result.
 | --he-01 | --help |  |  | 20:20 |  | running |  |
 | 18_dA-02 | 18_displacement | A | is the FOOTERGAP shave of cellGrowTw wrong on table-with-no-header-row | 20:26 | 20:05 | landed | FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md |
 | 18_dB-02 | 18_displacement | B | what is the LibreOffice displacement of the combined arm and which hal | 20:26 | 20:20 | landed | /scratch/input/lo-displacement-table-with-no-header-row.md |
+| 18_dA-03 | 18_displacement | A | is 'no word/footer1.xml part' a valid construct gate for arm15 (inside | 22:14 | 16:05 | running |  |
+| 18_dB-03 | 18_displacement | B | arm15 corpus blast radius: how many of the 82 drawn-insideH docs fail  | 22:14 | 16:15 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:10` 28dec fixer: defect-group-big:field 8/10. Attempt 7 (ascent box on the 9-page form, gates at HEAD) reverted: Google 24/47 -> 23/47, lost 25_invisible_text, med_dy -38.7 -> -10.3. Attempt 8 (box scoped to page 1 only) reverted: Google 24/47 unchanged, med_dy -19.5, but regress.py --check refuses 'w:before-first-para 1 now' (google_safe page-1 top gap). Sub-agent A: the guard-safe variant is to gate the auto argument at DocxWriter.java:6514 and :7555 with !(widgetBox() && ctx.newPage) so the first body paragraph of page 1 keeps HEAD's exact box; it is a strict subset of attempt 8 (0 checks gained) and no other untried lever for 51_field_values exists. Sub-agent B: the 25_invisible_text loss is navy #2A2076 text over the navy #2A2076 logo blocks on page 1 - a real occlusion, not a checker artifact. Engine 2adf93eb9e144e04 unchanged.
-- `10:05` 28dec fixer: STAGE B CLOSED - defect-group-big:field attempt 9/10 and 10/10 both REVERTED by the page-1 top-gap guard (w:before-first-para 1); row 10/10 SKIPPED; snapshot CLEAR (68 frozen, 0 open); classpick open -> Stage C. Two sub-agents: Stage C target ranking (18_displacement sole failure on 53 docs, clean 30 -> 83) and 18_displacement lever audit (no untried google-safe lever). Google clean 30, LO 75, txt 242, refused 0/0, engine 2adf93eb9e144e04.
 - `12:24` agent deployed: 04_chars_missing / A - characterise the 61 04_chars_missing failures: overprint vs writer loss, and whe
 - `12:25` agent deployed: txt / A - the two remaining .txt t01_word_accuracy failures: mechanism and whether a narro
 - `12:25` agent landed: 04_chars_missing / A -> FINDINGS/28DEC-04chars-AGENT-CENSUS-61-THE-DEFICIT-IS-OVERPRINT-5-AND-TEXTBOX-49-28DEC-agent.md
@@ -97,6 +95,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:26` agent landed: 18_displacement / A -> FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md
 - `20:26` agent landed: 18_displacement / B -> /scratch/input/lo-displacement-table-with-no-header-row.md
 - `20:34` attempt 9 on 04_chars_missing -> kept (5/243 moved)
+- `22:14` agent deployed: 18_displacement / A - is 'no word/footer1.xml part' a valid construct gate for arm15 (insideH->pBdr + 
+- `22:14` agent deployed: 18_displacement / B - arm15 corpus blast radius: how many of the 82 drawn-insideH docs fail 18 alone? 
 
 ## Where the rest of the state lives
 

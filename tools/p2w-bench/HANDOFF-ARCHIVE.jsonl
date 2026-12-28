@@ -2238,3 +2238,7 @@
 {"_list": "notes", "_entry": {"at": "07:56", "text": "attempt 8 on defect-group-big:table -> kept (1/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "08:05", "text": "agent deployed: defect-group-big:table / A - is there a landable variant of the page-reader correction (band test scoped to 6"}}
 {"_list": "notes", "_entry": {"at": "08:05", "text": "agent deployed: defect-group-big:font / B - blast radius of the per-span w:sz lever in cellParaXml - 10 docs / 106 lines, cl"}}
+{"_list": "notes", "_entry": {"at": "08:49", "text": "attempt 4 on defect-group-big:font -> kept (4/244 moved)"}}
+{"_list": "agents", "_entry": {"id": "fielB-01", "class": "field", "angle": "B", "question": "is there any untried lever left in defect-group-big:field or is the row attempt-limit work", "expected": "read-only audit", "deployed": "17:54", "status": "landed", "finding": "FINDINGS/27DEC-fielB-01-DEFECT-GROUP-BIG-FIELD-HAS-NO-LEVER-ATTEMPT-LIMIT-WORK-27DEC-agent.md", "deployed_at": "2026-12-27T17:54", "landed_at": "2026-12-27T17:54"}}
+{"_list": "notes", "_entry": {"at": "11:20", "text": "agent deployed: column / A - falsify the n=2 face-group relaxation: does it excuse a column that genuinely mo"}}
+{"_list": "agents", "_entry": {"id": "gateA-01", "class": "gate", "angle": "A", "question": "what separates the 8 autoflow winners from the 6 losers", "expected": "22:0x", "deployed": "22:03", "status": "running", "finding": "", "deployed_at": "2026-12-27T22:03"}}

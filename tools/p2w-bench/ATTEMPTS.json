@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 45,
+  "attempts": 46,
   "first_seen": null,
   "history": [
    {
@@ -1237,9 +1237,15 @@
     "outcome": "reverted",
     "reason": "attempt 45: arm 15 (insideH->w:pBdr + spacer before 172->55) PLUS the footer gap un-shaved (w:before 98 -> 4362) on table-with-no-header-row, byte-edited from the HEAD .docx, engine 2adf93eb9e144e04. GOOGLE 47/47 PASS (n_out 0, med_dy -1.2, pages 1, release p2w-att15d-28dec suffix att15d-28dec) and LIBREOFFICE 47/47 PASS (n_out 2 of budget 11, worst_pt 2.47, soffice + verify_google.py). The document is clean on both renderers with this pair; neither half alone does it (arm 15 alone 46/47 both; un-shaved alone 46/47 Google with n_out 196). NOT landed in the engine: arm 15 alone loses 59_shape_anchor on 402_calendar_month_grid and clears no other measured doc, and the FOOTERGAP shave (DocxWriter.java:2932, cellGrowTw 4264, pinned 1086, real Google growth ~434) has no construct-based skip condition that keeps the four landed wins (320/341/360/390) - shaving pinned 1086 or the band bound 508 both put the footer outside LO's 4322-4500 window. FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md",
     "total": 244
+   },
+   {
+    "at": "2026-12-28 21:57",
+    "outcome": "reverted",
+    "reason": "attempt 46: arm15 in the ENGINE as insideH->per-cell w:tcBorders (DocxWriter.java:10058 insideHToCells + the existing sepSz tcBorders path, insideH written nil). Built engine 721ed6b09eaa90ac, 244/244 reconverted, 82 of 244 docxml moved (the full drawn-insideH population). All 82 measured in Google (release p2w-arm15cells-28dec, suffix arm15cells, 3 gcheck passes): 0 gained, 0 lost, 82 identical - table-with-no-header-row n_out still 196, med_dy 11.1 (HEAD 196/11.1), exactly the HEAD displacement detail. So Google lays w:tcBorders/w:bottom as NOTHING: the arm's measured effect (n_out 196->4) belongs to the PARAGRAPH-level w:pBdr, not to the cell border. Refuted: the cell-border form is inert on all 82; the pBdr form is the next arm."
    }
   ],
   "last": "28 Dec 20:25",
+  "last_attempt": "2026-12-28T16:27Z",
   "last_engine": "71701eaa7",
   "last_moved": 1,
   "last_moved_from": "proxy",
@@ -1287,6 +1293,7 @@
    "reverted",
    "lead",
    "kept",
+   "reverted",
    "reverted",
    "reverted",
    "reverted",
@@ -1345,11 +1352,11 @@
    "attempt 45: arm 15 (insideH->w:pBdr + spacer before 172->55) PLUS the footer gap un-shaved (w:before 98 -> 4362) on table-with-no-header-row, byte-edited from the HEAD .docx, engine 2adf93eb9e144e04. GOOGLE 47/47 PASS (n_out 0, med_dy -1.2, pages 1, release p2w-att15d-28dec suffix att15d-28dec) and LIBREOFFICE 47/47 PASS (n_out 2 of budget 11, worst_pt 2.47, soffice + verify_google.py). The document is clean on both renderers with this pair; neither half alone does it (arm 15 alone 46/47 both; un-shaved alone 46/47 Google with n_out 196). NOT landed in the engine: arm 15 alone loses 59_shape_anchor on 402_calendar_month_grid and clears no other measured doc, and the FOOTERGAP shave (DocxWriter.java:2932, cellGrowTw 4264, pinned 1086, real Google growth ~434) has no construct-based skip condition that keeps the four landed wins (320/341/360/390) - shaving pinned 1086 or the band bound 508 both put the footer outside LO's 4322-4500 window. FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md"
   ],
   "requeues": 0,
-  "reset_at": "2026-12-28T13:20Z",
+  "reset_at": "2026-12-28T16:26Z",
   "skipped_at": "28 Dec 20:16",
   "state": "skipped",
   "status": "PARKED",
-  "why": "reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-28T16:26Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

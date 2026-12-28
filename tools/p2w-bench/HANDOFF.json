@@ -1,29 +1,6 @@
 {
  "agents": [
   {
-   "id": "fielB-01",
-   "class": "field",
-   "angle": "B",
-   "question": "is there any untried lever left in defect-group-big:field or is the row attempt-limit work",
-   "expected": "read-only audit",
-   "deployed": "17:54",
-   "status": "landed",
-   "finding": "FINDINGS/27DEC-fielB-01-DEFECT-GROUP-BIG-FIELD-HAS-NO-LEVER-ATTEMPT-LIMIT-WORK-27DEC-agent.md",
-   "deployed_at": "2026-12-27T17:54",
-   "landed_at": "2026-12-27T17:54"
-  },
-  {
-   "id": "gateA-01",
-   "class": "gate",
-   "angle": "A",
-   "question": "what separates the 8 autoflow winners from the 6 losers",
-   "expected": "22:0x",
-   "deployed": "22:03",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-27T22:03"
-  },
-  {
    "id": "gateB-01",
    "class": "gate",
    "angle": "B",
@@ -280,6 +257,28 @@
    "finding": "/scratch/input/lo-displacement-table-with-no-header-row.md",
    "deployed_at": "2026-12-28T20:26",
    "landed_at": "2026-12-28T20:26"
+  },
+  {
+   "id": "18_dA-03",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "is 'no word/footer1.xml part' a valid construct gate for arm15 (insideH->pBdr + spacer)? no - 6 of 7 have a footer part, the one without is the doc arm15 helps; the five 'unchanged' docs are not in the 82 at all",
+   "expected": "16:05",
+   "deployed": "22:14",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-28T22:14"
+  },
+  {
+   "id": "18_dB-03",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "arm15 corpus blast radius: how many of the 82 drawn-insideH docs fail 18 alone? 82 carry drawn insideH, all 82 fail 18, 26 fail it ALONE (30 -> 56 clean), no construct separates the one doc it hurt (402, 59_shape_anchor)",
+   "expected": "16:15",
+   "deployed": "22:14",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-28T22:14"
   }
  ],
  "context": "STAGE C IS OPEN. snapshot.py: 68 frozen, 0 still open - CLEAR. Google refused 0 of 244, LibreOffice refused 0 of 244. Google clean 30 of 244, LibreOffice clean 75 of 244. Engine 2adf93eb9e144e04 unchanged.\n\nThis run re-measured 18_displacement attempt 15 on today's engine (attempt 44, reverted, 0/244): insideH->w:pBdr + spacer w:before 172->55 removes the drift (n_out 196->4, med_dy 11.1->-1.2) but the check still fails on its tail clause (worst_over_tolerance 96.5, the footer at -216 pt); on five more solo-18 ruled-table docs it changes nothing and on 402_calendar_month_grid it LOSES 59_shape_anchor.\n\nAttempt 45 (reverted, 1/244 moved): the same arm PLUS the footer gap un-shaved (w:before 98 -> 4362) makes table-with-no-header-row 47/47 in GOOGLE and 47/47 in LIBREOFFICE (soffice, same docx). The two edits are byte-level arms on the HEAD .docx; the engine equivalent is not written yet. The shave is DocxWriter.java:2932 FOOTERGAP: cellGrowTw 4264 shaved out of the footer's before=4362, pinned 1086 (25.5%), real Google growth ~434 tw. SHAVECAP at :2904 does not fire (it tests pinned*4 < grow; 4344 >= 4264). Shaving pinned (1086) or the band bound (508) both land the footer outside LO's passing window 4322-4500; only no shave passes both. The four landed FOOTERGAP wins are 320 (52%), 341 (38%), 360 (84%), 390 (57%).\n\nNEXT: implement insideH->pBdr in DocxWriter.tbl and the FOOTERGAP skip in the engine, measure the moved set in Google and LO; the two must land together (each alone is a regression or a no-op).",
@@ -396,14 +395,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 131 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).",
  "next_class": "",
  "notes": [
-  {
-   "at": "08:49",
-   "text": "attempt 4 on defect-group-big:font -> kept (4/244 moved)"
-  },
-  {
-   "at": "11:20",
-   "text": "agent deployed: column / A - falsify the n=2 face-group relaxation: does it excuse a column that genuinely mo"
-  },
   {
    "at": "11:20",
    "text": "agent deployed: column / B - next untried arm after attempt 7, and is there any untried engine lever left on "
@@ -635,6 +626,14 @@
   {
    "at": "20:34",
    "text": "attempt 9 on 04_chars_missing -> kept (5/243 moved)"
+  },
+  {
+   "at": "22:14",
+   "text": "agent deployed: 18_displacement / A - is 'no word/footer1.xml part' a valid construct gate for arm15 (insideH->pBdr + "
+  },
+  {
+   "at": "22:14",
+   "text": "agent deployed: 18_displacement / B - arm15 corpus blast radius: how many of the 82 drawn-insideH docs fail 18 alone? "
   }
  ],
  "plan": "",
