@@ -127,3 +127,7 @@ dbb6077a8:tools/p2w-bench/ROUND.json
 dbb6077a8:tools/p2w-bench/RUN.json
 #   PER-RUN STATE - beacon.py/round.py rewrite it on every beat and claim (ac2d23838 wrote its own
 #   beat over it). A slot file overwritten by design, like ROUND.json above. Fails on unmodified HEAD.
+
+1a643af41:tools/p2w-bench/RUN.json
+#   PER-RUN STATE - round.py --heartbeat/--agent rewrite it on every beat and claim; 3b0d175d0's
+#   claim/heartbeat wrote its own beat over it. Same shape as dbb6077a8 above. Fails on unmodified HEAD.

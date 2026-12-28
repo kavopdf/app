@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "17:45",
+        "claim": 1798458767.0461495,
+        "result": "the .txt 242 of 244 is the 12-check number only; under every check offered (12 + 4 structure) it is at most 219 and most likely 218 - 25 docs fail a structure check (t15 21, t16 4, t18 2) and none of t15-t18 is in the scored universe or the gate",
+        "role": "Explore",
+        "title": "TXT-STRUCTURE-CLEAN-COUNT"
+      },
+      {
+        "at": "17:45",
+        "claim": 1798458767.0461495,
+        "result": "the Google store is current for 2adf93eb9e144e04 by the word/document.xml byte proof: 244 of 244 records (3 by stamp, 241 by byte proof), 30 clean; truth.py's WARNING was a false alarm because it read only the engine stamp",
+        "role": "Explore",
+        "title": "GOOGLE-STORE-CURRENCY"
+      }
+    ],
     "agents_for_claim": 1798458767.0461495
   },
   "fixer_doing": "committed the txt class-table staleness fix; picking the class for an attempt",

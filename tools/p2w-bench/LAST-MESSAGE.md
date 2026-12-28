@@ -1,27 +1,6 @@
-# Fixer report - 2026-12-28 14:54
-
-```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 14:54 → running IST · 1h 26m**
-
-
-## Stage
-
-**STAGE C - new document fixing.** Google refused **0 of 244**, LibreOffice refused **0 of 244**
-(page count), and `snapshot.py` is CLEAR (68 frozen, 0 still open).
-
-**This run's arm: `04_chars_missing` - the textbox hoist, three forms, all measured in Google on
-every moved document.** v1 hoist only (32 moved): 9 gain, 2 lose, 5 refused. v2 + page-level fit
-rule (11 moved): 1 gain, 2 lose, 2 refused. **v3 + run face/colour preserved + googleLineExcessTw
-charged for a hoisted line (8 moved): 2 documents gain 8 Google checks (323_credit_card_statement
-36/47 -> 42/47, policy-2col-spanning-section-heading 32/42 -> 34/42), 0 lose, 0 refused.**
-v3 was refused by the docx gate anyway: the full 243-row re-score on the new engine reads
-`REGRESSION: 2 document(s) worse` on the LibreOffice share5 proxy (eq-inline-01 33.09 -> 47.57,
-policy-2col 6.38 -> 13.80). **Landed: 0. Patches in hand: 2** (FINDINGS/TXBX-HOIST-PAGEFIT-28DEC.patch,
-FINDINGS/TXBX-HOIST-V3-28DEC.patch). Engine reverted, corpus at HEAD 244/244, `regress.py --check`
-PASS. Two sub-agents deployed and both answered (04_cA-03: hoisted run lost w:rFonts/w:color;
-04_cB-01: flowFromBox never charges googleLineExcessTw) - both fixes worked in v3.
+**28 Dec 2026 · slot 17:22 → running IST · 23 min**
 
 
 ## Clean count
@@ -31,7 +10,7 @@ PASS. Two sub-agents deployed and both answered (04_cA-03: hoisted run lost w:rF
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 666 min |
+| Age of that measurement | 752 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -49,7 +28,8 @@ PASS. Two sub-agents deployed and both answered (04_cA-03: hoisted run lost w:rF
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (25 h ago) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -60,14 +40,11 @@ PASS. Two sub-agents deployed and both answered (04_cA-03: hoisted run lost w:rF
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 15:40 | **reverted** | None/None | attempt 4 (row reset): textbox hoist PLUS a page-level fit rule (hoist only when the page's written+google-extra fits the budget; a page that overruns is rewritten with hoistOff so its boxes stay anchored). Built, 244 converted. Google measured on every moved document: v1 hoist-only 32 moved - 9 gai |
-| 16:18 | **reverted** | None/None | attempt 5: textbox hoist v3 = hoist + page-level fit rule + run face/colour preserved + googleLineExcessTw charged for hoisted lines. 244 converted, 8 moved, all 8 measured in Google: 323_credit_card 36->42, policy-2col 32->34, 0 lose, 0 page-count refused (v2's 2 losses and 2 refusals both gone). R |
-
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing became clean this run because the one arm I built was refused by a gate, not by Google.
 >
@@ -84,17 +61,16 @@ PASS. Two sub-agents deployed and both answered (04_cA-03: hoisted run lost w:rF
 > a hoisted line score worse on the LibreOffice proxy on those two documents. The hoisted line is
 > placed by the flow's own pitch to the previous line rather than by the box's own top, which is the
 > most likely reason and is checkable on the two documents alone.
-
-### The run before this one said
-
+>
+>
 > Nothing moved in the clean count because this run's patch is a pipeline one (the gate was
 > pointing at a class skip.py had closed) and it touched no engine code. The run that follows
 > now gets an honest suggestion: `51_field_values` on the .docx half and `t12_word_invention` on
 > the .txt half, instead of two rows the ledger had already closed. The blocker on the clean
 > count is unchanged and is named above: 18_displacement, skipped, holds all 53 one-check-away
 > documents.
-
-Accounts share 6% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 6% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -111,19 +87,18 @@ Accounts share 6% of their significant words - a different account (the cut is 5
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `04_cA-03` | does the hoisted Run lose its w:rFonts and w:color,  | 16:19 | - | - |
-| `04_cB-01` | what charge does the hoist page-fit rule not see, an | 16:19 | - | - |
+| `TXT-STRUCTURE-CLEAN-COUNT` | Explore | 17:45 | - | not recorded |
+| `GOOGLE-STORE-CURRENCY` | Explore | 17:45 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:54 → running · 1h 26m |
+| Slot window | 17:22 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 238 |
-| Longest silence | **17.1 min** — from 15:27:54, after `corpus-slice: 20 of 157 converted` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **51 min of 85 = 60%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 79 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 14 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -131,16 +106,8 @@ Accounts share 6% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **16 min** | `####` |
-| build - compiling the engine | **6 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 01m** | `################` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 132 to go`
-- `score-slice: slice 1 starting, 12 to go`
+| setup - claim, housekeeping, reading the gate | **14 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -161,9 +128,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.

@@ -365,6 +365,18 @@ def answer(rows):
     except Exception:
         tree = ""
 
+    # THE BYTE PROOF, COUNTED THE SAME WAY gverify.py COUNTS IT. A record is current when its
+    # word/document.xml hash is the one this build emits, whatever engine stamp it carries.
+    _byte_current = 0
+    if tree:
+        try:
+            import gverify as _gv
+            for _r in scored:
+                if _gv._record_current(_r.get("name") or "", _r):
+                    _byte_current += 1
+        except Exception:
+            _byte_current = 0
+
     # checks that fail most, on this engine only
     per_check = collections.Counter()
     for r in failing:
@@ -384,6 +396,12 @@ def answer(rows):
         "engine": engine,
         "tree_engine": tree,
         "engine_matches_tree": (engine == tree) if tree else None,
+        # OWNERSHIP 4b: a verdict measured on a byte-identical document is true of this engine.
+        # gverify.py --report already counts such a record as current by the word/document.xml
+        # hash; this tool read only the engine stamp and warned "this store is from an older
+        # engine" about a store whose 244 of 244 records are current by that proof (28 Dec audit).
+        "byte_current": _byte_current,
+        "byte_current_total": len(scored) if tree else 0,
         "measured_newest": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(newest)) if newest else "",
         "measured_oldest": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(oldest)) if oldest else "",
         "age_minutes": round(age_min, 1) if age_min is not None else None,
@@ -425,8 +443,16 @@ def render(p):
     L.append("  window     %s -> %s" % (p["measured_oldest"], p["measured_newest"]))
     L.append("  engine     %s" % p["engine"])
     if p.get("engine_matches_tree") is False:
-        L.append("  WARNING    the tree builds %s - this store is from an older engine"
-                 % p["tree_engine"])
+        if p.get("byte_current_total") and p.get("byte_current") == p["byte_current_total"]:
+            L.append("  tree       matches by word/document.xml byte proof - all %d records are "
+                     "current for %s (the same document, not the same code)"
+                     % (p["byte_current_total"], p["tree_engine"]))
+        else:
+            L.append("  WARNING    the tree builds %s - this store is from an older engine"
+                     % p["tree_engine"])
+            if p.get("byte_current_total"):
+                L.append("             %d of %d records are current by word/document.xml byte proof"
+                         % (p["byte_current"], p["byte_current_total"]))
     elif p.get("engine_matches_tree") is True:
         L.append("  tree       matches - these verdicts are about the engine in the tree")
     L.append("")
