@@ -8,11 +8,16 @@
  "attempts": 4,
  "class": "",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "(never)",
+ "ended_ts": 1798424804.599952,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "07:02",
- "started_ts": 1798421542.6695335
+ "started_ts": 1798421542.6695335,
+ "ended_source": "last heartbeat",
+ "ended_how": "killed - released by a later run",
+ "duration_min": 54.4,
+ "produced_nothing": true,
+ "why_nothing": "4 attempt(s), 0 document(s) improved"
 }

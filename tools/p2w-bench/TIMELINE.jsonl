@@ -7408,3 +7408,5 @@
 {"t": 1798431386.0192387, "ist": "09:46:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1798431411.6893544, "ist": "09:46:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1798431428.4873292, "ist": "09:47:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798439673.9996593, "ist": "12:04:33", "ev": "release", "d": "fixer released (dead claim, not this run's)"}
+{"t": 1798439674.005044, "ist": "12:04:34", "ev": "killed", "d": "fixer: dead claim released by a later run - ran 54 min"}
