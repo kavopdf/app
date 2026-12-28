@@ -1171,7 +1171,12 @@ def main(argv):
         print("  current : %s" % (rot.get("class") or "-"))
         print("  since   : %s" % (rot.get("since") or "-"))
         print("  ranking :")
-        dead = rot.get("exhausted") or {}
+        # THE SAME DEAD SET _pick USES. This printed ROTATION.json's two hand-written entries
+        # while the picker was skipping 93 classes, so the status showed a class as open that the
+        # picker had already refused - a display that disagrees with the thing it displays.
+        dead = dict(exhausted())
+        for _k, _v in skipped_classes().items():
+            dead.setdefault(_k, _v)
         if dead:
             print("  exhausted:")
             for k, v in dead.items():
