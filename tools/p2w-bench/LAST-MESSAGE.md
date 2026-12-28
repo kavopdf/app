@@ -60,7 +60,7 @@ Reverted: engine back at `d18f7d0f42813e8d`, corpus 244/244 reconverted, both st
   Google's own `med_dy` (gains 107.4 / 114.7 / 190.8 / 113.2 pt, losses 9.1 / 9.6 / 21.4 / 16.7 /
   15.5 pt) and the arm's row-height term is 2.0–3.0 pt for three of the four gains — so that gain is
   **not** a row-height effect.
-* `18_dB-06` — of the 53 documents whose only failing check is `18_displacement`, **27 carry no drawn
+* `18_dB-05` — of the 53 documents whose only failing check is `18_displacement`, **27 carry no drawn
   `insideH` table at all** (18 whitespace tables, 9 body-text-only) and are outside the pBdr arm's
   reach; their dominant dy shape is a **ramp** (12 of 27), which is what led to the attempt above.
 

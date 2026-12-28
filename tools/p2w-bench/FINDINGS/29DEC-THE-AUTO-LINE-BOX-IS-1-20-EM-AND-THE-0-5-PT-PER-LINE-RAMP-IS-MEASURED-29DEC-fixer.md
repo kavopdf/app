@@ -14,7 +14,7 @@ Two sub-agents deployed this run (see `HANDOFF.json`):
   (gains 107.4 / 114.7 / 190.8 / 113.2 pt; losses 9.1 / 9.6 / 21.4 / 16.7 / 15.5 pt). And the arm's
   row-height term is at most 0.5 pt × Σ(rows−1) = **2.0–3.0 pt for three of the four gains** whose
   displacement is 107–191 pt, so the gain is NOT a row-height effect at all.
-* `18_dB-06` — `FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md`:
+* `18_dB-05` — `FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md`:
   of the 53 documents whose only failing check is `18_displacement`, **27 carry no drawn
   `w:tblBorders/w:insideH` table at all** (18 whitespace tables, 9 body-text-only), so the pBdr arm
   cannot reach them. Their dominant dy shape is a **ramp** (12 of 27), median step 3.1 % of the PDF

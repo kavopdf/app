@@ -275,18 +275,14 @@
    "question": "what are the 27 solo-18 documents that carry no drawn insideH table",
    "expected": "01:15",
    "deployed": "00:35",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-29T00:35"
+   "status": "landed",
+   "finding": "FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md",
+   "deployed_at": "2026-12-29T00:35",
+   "landed_at": "2026-12-29T01:10"
   }
  ],
  "context": "STAGE C IS OPEN. snapshot.py: 68 frozen, 0 still open - CLEAR. Google refused 0 of 244, LibreOffice refused 0 of 244. Google clean 30 of 244, LibreOffice clean 75 of 244. Engine 2adf93eb9e144e04 unchanged.\n\nThis run re-measured 18_displacement attempt 15 on today's engine (attempt 44, reverted, 0/244): insideH->w:pBdr + spacer w:before 172->55 removes the drift (n_out 196->4, med_dy 11.1->-1.2) but the check still fails on its tail clause (worst_over_tolerance 96.5, the footer at -216 pt); on five more solo-18 ruled-table docs it changes nothing and on 402_calendar_month_grid it LOSES 59_shape_anchor.\n\nAttempt 45 (reverted, 1/244 moved): the same arm PLUS the footer gap un-shaved (w:before 98 -> 4362) makes table-with-no-header-row 47/47 in GOOGLE and 47/47 in LIBREOFFICE (soffice, same docx). The two edits are byte-level arms on the HEAD .docx; the engine equivalent is not written yet. The shave is DocxWriter.java:2932 FOOTERGAP: cellGrowTw 4264 shaved out of the footer's before=4362, pinned 1086 (25.5%), real Google growth ~434 tw. SHAVECAP at :2904 does not fire (it tests pinned*4 < grow; 4344 >= 4264). Shaving pinned (1086) or the band bound (508) both land the footer outside LO's passing window 4322-4500; only no shave passes both. The four landed FOOTERGAP wins are 320 (52%), 341 (38%), 360 (84%), 390 (57%).\n\nNEXT: implement insideH->pBdr in DocxWriter.tbl and the FOOTERGAP skip in the engine, measure the moved set in Google and LO; the two must land together (each alone is a regression or a no-op).",
  "history": [
-  {
-   "at": "13:21",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "15:46",
    "how": "forced",
@@ -381,6 +377,11 @@
    "at": "23:50",
    "how": "released",
    "plan": ""
+  },
+  {
+   "at": "01:10",
+   "how": "released",
+   "plan": ""
   }
  ],
  "needs_human": [
@@ -394,10 +395,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 130 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).",
  "next_class": "",
  "notes": [
-  {
-   "at": "15:51",
-   "text": "agent deployed: font / A - is the near-half-point glyph size truncated by halfPointsDown and what is the bl"
-  },
   {
    "at": "15:51",
    "text": "agent deployed: column / B - is the 22-document over leg of 60_text_column_right_edge a true overrun or a sho"
@@ -633,12 +630,16 @@
   {
    "at": "01:06",
    "text": "attempt 49 on 18_displacement -> reverted (15/193 moved)"
+  },
+  {
+   "at": "01:10",
+   "text": "agent landed: 18_dB-05 /  -> FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md"
   }
  ],
  "plan": "",
  "run": {
   "started": "00:03",
-  "ended": null,
-  "ended_how": null
+  "ended": "01:10",
+  "ended_how": "released"
  }
 }

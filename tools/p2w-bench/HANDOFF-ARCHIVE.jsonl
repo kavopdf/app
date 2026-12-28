@@ -2255,3 +2255,4 @@
 {"_list": "agents", "_entry": {"id": "fielfielC-01-01", "class": "field", "angle": "fielC-01", "question": "which levers remain for 51_field_values on Account_Opening_Form_Fillable_filled", "expected": "28DEC 03:50", "deployed": "03:45", "status": "landed", "finding": "FINDINGS/28DEC-fielC-01-FIELD-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-6-28DEC-agent.md", "deployed_at": "2026-12-28T03:45", "landed_at": "2026-12-28T03:45"}}
 {"_list": "notes", "_entry": {"at": "14:07", "text": "agent deployed: class / 60page-01 - 60_page_border: Google failures are the 47 anchored text boxes (53 chars); capti"}}
 {"_list": "notes", "_entry": {"at": "14:07", "text": "agent deployed: class / 326slab-01 - where the ruled pass loses the 326 slab lattice: PdfToWord.java:9087 word-cut gu"}}
+{"_list": "notes", "_entry": {"at": "15:51", "text": "agent deployed: font / A - is the near-half-point glyph size truncated by halfPointsDown and what is the bl"}}

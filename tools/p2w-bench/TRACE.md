@@ -6,22 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 17:20 | fixer | build-engine | started |
-| 28 Dec 17:20 | fixer | build-engine | engine built in 8s |
-| 28 Dec 17:22 | fixer | build-engine | started |
-| 28 Dec 17:22 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 17:22 | fixer | build-engine | started |
-| 28 Dec 17:22 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 17:22 | fixer | build-engine | started |
-| 28 Dec 17:22 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 17:22 | fixer | claim | fixer claimed the slot |
-| 28 Dec 17:23 | fixer | build-engine | started |
-| 28 Dec 17:23 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 17:23 | fixer | build-engine | started |
-| 28 Dec 17:23 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 17:23 | fixer | stale-claim | fixer slot was stale (67 min) - the previous run ended without releasing it |
-| 28 Dec 17:37 | fixer | build-engine | started |
 | 28 Dec 17:37 | fixer | build-engine | engine unchanged, compile skipped |
 | 28 Dec 17:37 | fixer | build-engine | started |
 | 28 Dec 17:37 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +390,19 @@
 | 29 Dec 01:09 | fixer | build-engine | engine unchanged, compile skipped |
 | 29 Dec 01:09 | fixer | build-engine | started |
 | 29 Dec 01:09 | fixer | build-engine | engine unchanged, compile skipped |
+| 29 Dec 01:09 | fixer | build-engine | started |
+| 29 Dec 01:09 | fixer | build-engine | engine unchanged, compile skipped |
+| 29 Dec 01:09 | fixer | build-engine | started |
+| 29 Dec 01:09 | fixer | build-engine | engine unchanged, compile skipped |
+| 29 Dec 01:09 | fixer | build-engine | started |
+| 29 Dec 01:09 | fixer | build-engine | engine unchanged, compile skipped |
+| 29 Dec 01:10 | ? | build-engine | started |
+| 29 Dec 01:10 | ? | build-engine | engine unchanged, compile skipped |
+| 29 Dec 01:10 | ? | build-engine | started |
+| 29 Dec 01:10 | ? | build-engine | engine unchanged, compile skipped |
+| 29 Dec 01:10 | ? | build-engine | started |
+| 29 Dec 01:10 | ? | build-engine | engine unchanged, compile skipped |
+| 29 Dec 01:10 | ? | build-engine | started |
+| 29 Dec 01:10 | ? | build-engine | engine unchanged, compile skipped |
+| 29 Dec 01:10 | ? | build-engine | started |
+| 29 Dec 01:10 | ? | build-engine | engine unchanged, compile skipped |
