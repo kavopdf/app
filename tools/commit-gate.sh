@@ -295,6 +295,22 @@ if txt_live; then
   done
 fi
 
+# THE BUILD MANIFEST IS THE ONLY EVIDENCE A FRESH POD HAS.
+#
+# gverify._manifest_docxml reads benchmarks/DOCX-HASHES.json when the pod holds no build, and it
+# refuses a manifest that is older than the newest engine commit. Measured 28 Dec: the engine
+# commit 71701eaa7 (00:34) landed without re-recording it, so a pod with no build read 0 of 244
+# Google records current, snapshot.py counted 3 frozen rows as "carrying no attempt record" and
+# the gate was shut on a queue that had closed hours earlier. A manifest that does not move with
+# the engine is the gate being a property of the pod again.
+if file_changed "benchmarks/DOCX-HASHES.json"; then
+  say "  ok    DOCX-HASHES.json changed with it"
+else
+  bad "benchmarks/DOCX-HASHES.json unchanged - the build manifest is not this engine's build"
+  bad "run: python3 tools/p2w-bench/corpus-changed.py --record   (after a full corpus build)"
+  FAILED=1
+fi
+
 # ATTEMPTS.json appears on the first recorded attempt, so it may legitimately
 # be absent on a first run; once it exists it must move with the engine.
 if [ -f "$BENCH/ATTEMPTS.json" ]; then

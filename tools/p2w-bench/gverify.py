@@ -333,6 +333,37 @@ def _docxml_sha(name, path=None):
 _MANIFEST_CACHE = {}
 
 
+def _engine_commit_recorded_manifest():
+    """Did the newest commit touching app/src also rewrite benchmarks/DOCX-HASHES.json?
+
+    THE MANIFEST IS RECORDED BEFORE THE COMMIT THAT LANDS ITS ENGINE EXISTS.
+
+    `_manifest_docxml` trusted the manifest only when its `at` was at or after the newest engine
+    commit's timestamp, and that comparison cannot be met by the run that LANDS the engine change:
+    it builds, runs corpus-changed.py --record (which stamps `at` = the build time) and commits a
+    minute later, so `at` is always a little BEFORE the commit timestamp of its own commit.
+    Measured 28 Dec: the manifest recorded 2026-12-27T03:08:41 was committed with the engine change
+    e62d3309d at 03:20:21, so the rule said "untrusted" for a manifest that is exactly that
+    engine's build.
+
+    So a second, equally mechanical proof is accepted: if the newest engine commit rewrote the
+    manifest itself, the manifest in the tree is that engine's build. The docxml compare is
+    unchanged - this only decides whether the manifest may be read at all.
+    """
+    try:
+        h = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%H", "--", "app/src"],
+                           capture_output=True, text=True, timeout=60)
+        sha = (h.stdout or "").strip()
+        if not sha:
+            return False
+        n = subprocess.run(
+            ["git", "-C", ROOT, "diff-tree", "--no-commit-id", "--name-only", "-r", sha],
+            capture_output=True, text=True, timeout=60)
+        return "benchmarks/DOCX-HASHES.json" in (n.stdout or "").split()
+    except Exception:
+        return False
+
+
 def _manifest_docxml(name):
     """sha256 of word/document.xml for `name` from HEAD's committed build manifest, or None."""
     if "map" not in _MANIFEST_CACHE:
@@ -349,7 +380,10 @@ def _manifest_docxml(name):
                 ["git", "-C", ROOT, "log", "-1", "--format=%ct", "--", "app/src"],
                 capture_output=True, text=True, timeout=60)
             _eng = float((_r.stdout or "").strip()) if _r.returncode == 0 and _r.stdout.strip() else None
-            if _t is not None and _eng is not None and _t >= _eng:
+            _trusted = _t is not None and _eng is not None and _t >= _eng
+            if not _trusted and _eng is not None:
+                _trusted = _engine_commit_recorded_manifest()
+            if _trusted:
                 _MANIFEST_CACHE["map"] = _docs if isinstance(_docs, dict) else {}
         except Exception:
             _MANIFEST_CACHE["map"] = {}
