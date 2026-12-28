@@ -7025,3 +7025,4 @@
 {"t": 1798416501.4663477, "ist": "05:38:21", "ev": "beat", "d": "p2w.py: scoring 74_balance_sheet_indented_su (6 in this pass)"}
 {"t": 1798416514.360593, "ist": "05:38:34", "ev": "beat", "d": "p2w.py: scoring 76_devanagari_table (8 in this pass)"}
 {"t": 1798416527.344425, "ist": "05:38:47", "ev": "beat", "d": "p2w.py: scoring 78_mixed_english_devanagari_ (10 in this pass)"}
+{"t": 1798416539.012808, "ist": "05:38:59", "ev": "beat", "d": "p2w.py: scoring 80_gstin_pan_cin_ifsc_table (12 in this pass)"}
