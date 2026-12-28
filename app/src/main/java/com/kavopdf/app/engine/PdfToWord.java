@@ -405,6 +405,19 @@ public final class PdfToWord {
              */
             public float indentPt = Float.NaN;
 
+            /**
+             * The pieces this paragraph was drawn in when the page used more than one face or
+             * size on its one line; null when it was drawn in one face at one size.
+             *
+             * <p>A CellPara is one run with one face - the face most of its characters were drawn
+             * in. A cell whose single line the page drew in two faces therefore lost the second
+             * one: Prakashan's language list draws the language name in Lohit-Devanagari and the
+             * rest of the row in Noto-Sans, and the whole cell was written in Noto-Sans, so
+             * 53_embedded_faces read the Lohit family gone. The same split the single-paragraph
+             * cell already carries (see {@link CellSpan}) is carried here.
+             */
+            public java.util.List<CellSpan> spans = null;
+
             public CellPara() { }
 
             public CellPara(String text, String face, float size, int colour,
@@ -9487,9 +9500,18 @@ public final class PdfToWord {
         for (List<Glyph> band : bands) {
             String txt = glyphText(band);
             if (txt.trim().isEmpty()) continue;
-            out.add(new Table.CellPara(txt, fontOf(band), sizeOf(band), colourOfLine(band),
-                    boldOf(band), italicOf(band), glyphFirstX(band), glyphLastRight(band),
-                    glyphFirstBaseline(band)));
+            Table.CellPara cp = new Table.CellPara(txt, fontOf(band), sizeOf(band),
+                    colourOfLine(band), boldOf(band), italicOf(band), glyphFirstX(band),
+                    glyphLastRight(band), glyphFirstBaseline(band));
+            if (txt.equals(txt.trim()) && txt.indexOf('\n') < 0) {
+                java.util.List<Table.CellSpan> sp = sizeSpansOfGlyphs(band, txt);
+                if (sp != null && sp.size() > 1) {
+                    StringBuilder join = new StringBuilder();
+                    for (Table.CellSpan piece : sp) join.append(piece.text);
+                    if (join.toString().equals(txt)) cp.spans = sp;
+                }
+            }
+            out.add(cp);
         }
         if (out.size() < 2) return none;
         return out;

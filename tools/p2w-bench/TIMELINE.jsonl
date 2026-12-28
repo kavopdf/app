@@ -7073,3 +7073,4 @@
 {"t": 1798417469.8848772, "ist": "05:54:29", "ev": "beat", "d": "p2w.py: scoring bank-statement-5-pages (2 in this pass)"}
 {"t": 1798417494.1856945, "ist": "05:54:54", "ev": "beat", "d": "p2w.py: scoring 041122-Account_Opening_Form (4 in this pass)"}
 {"t": 1798417524.2573118, "ist": "05:55:24", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (6 in this pass)"}
+{"t": 1798418061.4238274, "ist": "06:04:21", "ev": "beat", "d": "pending.py: reading the pending gate"}

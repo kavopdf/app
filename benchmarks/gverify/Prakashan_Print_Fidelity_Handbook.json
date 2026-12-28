@@ -2,9 +2,9 @@
  "name": "Prakashan_Print_Fidelity_Handbook",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T11:53:38",
- "docxml": "8180b7648723e3594d055f14f552b8942e4a84ed7a5b59a5b066709e8690c943",
- "passed": 29,
+ "at": "2026-12-27T23:44:48",
+ "docxml": "7ae88ac0470fd03063a857e33738f5b5d1dd4b60c36814e7b2192424abaac8db",
+ "passed": 30,
  "total": 47,
  "failed": [
   "04_chars_missing",
@@ -22,12 +22,40 @@
   "45_char_accuracy",
   "47_margins",
   "52_outline",
-  "53_embedded_faces",
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
  "want": 10,
  "pages": 10,
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 4.8,
+   "worst_unregistered": 43,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 21,
+     "worst_pt": 273.8
+    },
+    {
+     "page": 8,
+     "unregistered": 17,
+     "worst_pt": 157.5
+    },
+    {
+     "page": 9,
+     "unregistered": 43,
+     "worst_pt": 48.3
+    },
+    {
+     "page": 10,
+     "unregistered": 2,
+     "worst_pt": 122.4
+    }
+   ]
+  }
+ },
  "displacement": {
   "med_dy": -19.2,
   "worst_dy": 413.3,
@@ -44,7 +72,7 @@
    8,
    9
   ],
-  "runs_matched": 611,
+  "runs_matched": 627,
   "pages": [
    {
     "page": 1,
@@ -111,12 +139,12 @@
    },
    {
     "page": 8,
-    "runs": 109,
-    "n_out": 103,
-    "budget": 6,
+    "runs": 125,
+    "n_out": 118,
+    "budget": 7,
     "every_run_out": false,
-    "worst_pt": 93.06,
-    "worst_over_tolerance": 45.07
+    "worst_pt": 202.79,
+    "worst_over_tolerance": 82.77
    },
    {
     "page": 9,
@@ -137,7 +165,7 @@
     "worst_over_tolerance": 64.27
    }
   ],
-  "n_out": 592,
+  "n_out": 607,
   "out_runs": [
    {
     "abs_pt": 413.34,
@@ -381,6 +409,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "2adf93eb9e144e04",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

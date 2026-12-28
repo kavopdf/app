@@ -11325,7 +11325,40 @@ public final class DocxWriter {
                 .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false));
         if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
         inner.append("</w:pPr>");
-        if (!cp.text.isEmpty()) {
+        if (cp.spans != null && cp.spans.size() > 1 && cp.text.indexOf('\n') < 0) {
+            // A CELL PARAGRAPH THE PAGE DREW IN MORE THAN ONE FACE (or size) IS WRITTEN ONE RUN
+            // PER PIECE. It used to be one run at the face most of its characters were drawn in,
+            // so a row the page set in two faces lost the second: Prakashan's language list draws
+            // the language name in Lohit-Devanagari and the rest in Noto-Sans, and
+            // 53_embedded_faces read nine families gone. The pieces reproduce the paragraph's
+            // own text exactly (sizeSpansOfGlyphs refuses any split that does not), so the text
+            // is unchanged and only the face and size of each piece differ.
+            for (PdfToWord.Table.CellSpan sp : cp.spans) {
+                if (sp.text.isEmpty()) continue;
+                inner.append("<w:r><w:rPr>");
+                String spFace = (sp.face != null && !sp.face.isEmpty()) ? sp.face : cp.face;
+                if (spFace != null && !spFace.isEmpty()) {
+                    String f = esc(faceName(spFace));
+                    inner.append("<w:rFonts w:ascii=\"").append(f)
+                            .append("\" w:hAnsi=\"").append(f)
+                            .append("\" w:cs=\"").append(f).append("\"/>");
+                }
+                if (cp.bold) inner.append("<w:b/>");
+                if (cp.italic) inner.append("<w:i/>");
+                if (cp.colour >= 0) {
+                    inner.append(String.format("<w:color w:val=\"%06X\"/>",
+                            cp.colour & 0xFFFFFF));
+                }
+                float psz = (sp.size > 0f) ? sp.size : sz;
+                if (!Float.isNaN(psz) && psz > 0f) {
+                    int half = Math.max(2, halfPointsDown(psz));
+                    inner.append("<w:sz w:val=\"").append(half)
+                            .append("\"/><w:szCs w:val=\"").append(half).append("\"/>");
+                }
+                inner.append("</w:rPr><w:t xml:space=\"preserve\">")
+                        .append(esc(sp.text)).append("</w:t></w:r>");
+            }
+        } else if (!cp.text.isEmpty()) {
             inner.append("<w:r><w:rPr>");
             if (cp.face != null && !cp.face.isEmpty()) {
                 String f = esc(faceName(cp.face));
