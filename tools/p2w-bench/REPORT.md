@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-29 00:03
+# Fixer report - 2026-12-29 01:16
 
 ```
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 00:03 → running IST · 1h 04m**
+**29 Dec 2026 · slot 01:16 → running IST · 37 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | d18f7d0f42813e8d |
-| Age of that measurement | 324 min |
+| Age of that measurement | 369 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dB-05 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (32 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-06, 18_dB-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (33 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.44%** — mean 6.71 → 14.67 |
 | Regressions | **142** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -41,14 +41,20 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:06 | **reverted** | 15/193 | AUTO_LINE_EM 1.15 -> 1.20 (DocxWriter.java:323) on the measured 1.20 em Google line box for 10 pt DejaVuSerif (313_power_of_attorney: dy 0.50 pt per line). 193 of 244 docxml moved; all 193 measured in Google (gcheck --tag p2w-autoem-29dec --suffix autoem29). 15 documents gained a check and 4 became  |
+| 01:50 | **reverted** | None/None | attempt 50: the reader's auto line box is a PER-FACE quantity, measured in Google (DejaVuSerif 1.2002, DejaVuSans 1.215, NotoSans 1.362, NotoSansDevanagari 1.304, NotoSerifDevanagari 1.555, NotoSerifTamil 1.561, NotoSansTelugu 1.352, NotoSansTamil 1.240, Liberation Serif/Sans 1.200, Courier New 1.13 |
+| 01:50 | **reverted** | None/None | attempt 51: NARROWED - the same per-face table with DejaVuSerif 1.2002 as its ONLY entry (every other face back to AUTO_LINE_EM 1.15), because DejaVuSans 1.215 and the Noto faces carried the losses. Engine fbfbcf72c2d278ca, 31 of 244 docxml moved, 30 measured in Google + 1 refused (release p2w-facee |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Stage C, both refusal counts 0, snapshot CLEAR, Google clean 30 of 244 and LibreOffice 77 of 244.
 >
@@ -69,11 +75,10 @@
 > The one number this run adds: on 313_power_of_attorney the auto line box the engine writes assumes
 > 1.15 em (AUTO_LINE_EM, DocxWriter.java:323) and Google lays 1.20 em for 10 pt DejaVuSerif - a measured
 > +0.50 pt per line ramp, 78 of 244 documents are w:lineRule="auto"-dominant.
-
-### The run before this one said
-
-
-Accounts share 5% of their significant words - a different account (the cut is 50%).
+>
+>
+>
+> Accounts share 5% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -90,19 +95,19 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-05` | is there an engine-visible quantity separating the 4 | 00:29 | 00:29 | not recorded |
-| `18_dB-05` | what are the 27 solo-18 documents that carry no draw | 00:35 | - | - |
+| `18_dA-06` | every Google-measured per-face line-box ratio in the | 01:52 | - | - |
+| `18_dB-06` | per-document face/size/auto-exact and per-line drift | 01:52 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:03 → running · 1h 04m |
+| Slot window | 01:16 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 73 |
-| Longest silence | **28.3 min** — from 00:35:51, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **55 min of 63 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 41 |
+| Longest silence | **26.6 min** — from 01:23:53, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **30 min of 36 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -110,16 +115,8 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **13 min** | `#####` |
-| fix - diagnose and change the engine | **28 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `#######` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `stage C; reopening 18_displacement and building the per-row pBdr arm`
-- `18_displacement -> reverted`
+| setup - claim, housekeeping, reading the gate | **10 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

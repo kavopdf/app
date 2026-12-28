@@ -42,8 +42,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| fontfontC-01-01 | font | fontC-01 | which levers remain for 10_font_sizes after attempt 8 | 03:45 | 28DEC 03:50 | landed | FINDINGS/28DEC-fontC-01-FONT-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-8-28DEC-agent.md |
-| fielC2-01 | field | C2 | is the widened floor-guard widget scope a defensible next arm | 04:42 | no - guard is a no-op on both one-sheet forms, finding self-contradictory | landed | FINDINGS/28DEC-fielC-02-WIDENED-FLOOR-GUARD-WIDGET-SCOPE-IS-NOT-A-DEFENSIBLE-ARM-28DEC-agent.md |
 | fontC2-01 | font | C2 | is any defensible arm left for attempts 9 and 10 | 04:42 | yes - the tblpPr narrowing scoped to three upright docs | landed | FINDINGS/28DEC-fontC-02-ONE-ARM-LEFT-THE-TBLPR-NARROWING-SCOPED-TO-THREE-DOCS-28DEC-agent.md |
 | defeA-02 | defect-group-big:field | A | is there a guard-safe page-1 variant and any untried lever for 51_fiel | 08:10 | 08:30 | landed | FINDINGS/28DEC-FIELD-ATTEMPT-8-PAGE-1-SCOPED-ASCENT-BOX-IS-REFUSED-BY-THE-PAGE-1-TOP-GAP-GUARD-28DEC-fixer.md |
 | defeB-02 | defect-group-big:field | B | what run becomes 25_invisible_text and is it a checker artifact | 08:10 | 08:30 | landed | FINDINGS/28DEC-FIELD-ATTEMPT-7-THE-ASCENT-BOX-WITHOUT-THE-FOUR-GATES-LOSES-THE-SAME-25-INVISIBLE-TEXT-28DEC-fixer.md |
@@ -66,14 +64,14 @@ unfinished work, not as a result.
 | 18_dB-04 | 18_displacement | B | what the 18_displacement failure consists of across the 26 solo docume | 23:39 | 17:44 | running |  |
 | 18_dA-05 | 18_displacement | A | is there an engine-visible quantity separating the 4 pBdr gains from t | 00:29 | 01:05 | landed | FINDINGS/29DEC-AGENT-NO-ENGINE-VISIBLE-PREDICATE-SEPARATES-PBDR-GAINS-FROM-LOSSES-29DEC-agent.md |
 | 18_dB-05 | 18_displacement | B | what are the 27 solo-18 documents that carry no drawn insideH table | 00:35 | 01:15 | landed | FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md |
+| 18_dA-06 | 18_displacement | A | every Google-measured per-face line-box ratio in the record: DejaVuSer | 01:52 | 01:55 | running |  |
+| 18_dB-06 | 18_displacement | B | per-document face/size/auto-exact and per-line drift for the 53 solo-1 | 01:52 | 02:05 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:19` agent deployed: 04_chars_missing / B - what charge does the hoist page-fit rule not see, and is there a general criteri
-- `18:57` agent deployed: 18_displacement / A - is 18_displacement a false positive on 413/414/415 - the every_run_out clause on
 - `18:57` agent deployed: 18_displacement / B - were the 14 refuted arms measured on an engine older than the one in the tree
 - `18:58` agent landed: 18_displacement / A -> FINDINGS/28DEC-AGENT-18_DISPLACEMENT-413-414-415-VERDICT-THE-CHECK-IS-RIGHT-28DEC-agent.md
 - `18:58` agent landed: 18_displacement / B -> FINDINGS/28DEC-AGENT-18_DISPLACEMENT-EVERY-REFUTED-ARM-PREDATES-TODAYS-ENGINE-28DEC-agent.md
@@ -97,6 +95,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:35` agent landed: 18_displacement / B -> FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md
 - `01:06` attempt 49 on 18_displacement -> reverted (15/193 moved)
 - `01:10` agent landed: 18_dB-05 /  -> FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md
+- `01:52` agent deployed: 18_displacement / A - every Google-measured per-face line-box ratio in the record: DejaVuSerif 1.2002,
+- `01:52` agent deployed: 18_displacement / B - per-document face/size/auto-exact and per-line drift for the 53 solo-18 docs: 35
 
 ## Where the rest of the state lives
 
