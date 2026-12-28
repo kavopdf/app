@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "04_cA-02",
+  "t01_A-01"
+ ],
+ "attempts": 1,
  "class": "04_chars_missing",
  "docs_improved": 0,
  "ended": null,

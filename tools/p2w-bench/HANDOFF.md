@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| coluA-01 | column | A | falsify the n=2 face-group relaxation: does it excuse a column that ge | 11:20 | 10:20 | landed | RISKY, not refuted: the three clearances (301/326/373) are corroborated by the LO control, but at n=2 med=rr[1]=max(r0,r1) makes abs(r0-med)=0 and the predicted edge collapse onto the render's own edge; concrete counterexample shows a 45pt-narrow column clearing. Prescribed the two-pair agreement test (rr[1]-rr[0] <= SUBST_SPREAD, midpoint) which this run adopted. |
-| coluB-01 | column | B | next untried arm after attempt 7, and is there any untried engine leve | 11:20 | 11:20 | landed | column next arm: drop the +-10pt y window in _subst_explains pairing (verify_google.py:3138), exact-text pairs at any baseline distance; untried (attempts 5-7 went around the window). font: no lever left - 3 engine-fault docs are the Tf-vs-drawn-size field already reverted twice, 6 are renderer-fault (text inside w:txbxContent dropped by Google). |
 | defeA-07 | defect-group-big:column | A | next untried arm after attempt 7 and whether any engine lever is left | 12:45 | 12:10 | landed | tools/p2w-bench/FINDINGS/27DEC-COLUMN-NEXT-ARM-AFTER-ATTEMPT-7-27DEC-agent.md |
 | defeB-07 | defect-group-big:table | B | is any remaining table-check failure a provable checker false positive | 12:45 | 12:10 | landed | tools/p2w-bench/FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md |
 | clas60page-01-01 | class | 60page-01 | 60_page_border: Google failures are the 47 anchored text boxes (53 cha | 14:07 | 13:25 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | defeD-01 | 18_displacement | D | what has been tried on 18_displacement and is there an untried google- | 10:12 | 10:20 | landed | FINDINGS/28DEC-AGENT-18_DISPLACEMENT-NO-UNTRIED-GOOGLE-SAFE-LEVER-ON-THE-53-SOLO-DOCS-28DEC-agent.md |
 | 04_cA-01 | 04_chars_missing | A | characterise the 61 04_chars_missing failures: overprint vs writer los | 12:24 | 13:10 | landed | FINDINGS/28DEC-04chars-AGENT-CENSUS-61-THE-DEFICIT-IS-OVERPRINT-5-AND-TEXTBOX-49-28DEC-agent.md |
 | txtA-01 | txt | A | the two remaining .txt t01_word_accuracy failures: mechanism and wheth | 12:25 | 13:05 | landed | FINDINGS/28DEC-TXT-AGENT-THE-TWO-REMAINING-FAILURES-ARE-MODEL-AND-CAP-28DEC-agent.md |
+| 04_cA-02 | 04_chars_missing | A | what mechanism causes 04_chars_missing on the 61 documents failing it, | 13:42 | done: 50 of 61 carry wps:txbx (33 fully hoistable), 11 are eq/script loss in the docx; ledger 2 of 3 attempts used | landed |  |
+| t01_A-01 | t01_word_accuracy | A | why eq-inline-01 loses t01_word_accuracy in the .txt and is there one  | 13:42 | done: the loss is upstream in PdfToWord same-baseline mate claiming (6019/6107/6176), not TxtWriter; t01 skipped at 4 attempts | landed |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `17:54` agent landed: field / B -> FINDINGS/27DEC-fieldB-04-DEFECT-GROUP-BIG-FIELD-HAS-NO-LEVER-ATTEMPT-LIMIT-WORK-27DEC-agent.md
-- `22:03` agent deployed: gate / A - what separates the 8 autoflow winners from the 6 losers
-- `22:03` agent deployed: gate / B - what moved on 76_devanagari_table and is there a mechanism gate
-- `22:57` agent deployed: defect-group-big:gate / A - minimal DocxWriter source change making the autoflow construct document-scoped
 - `22:57` agent deployed: defect-group-big:field / B - does any document fail 51_field_values for a field-specific reason
 - `22:57` agent landed: defect-group-big:gate / A -> FINDINGS/27DEC-AGENT-DOCLEVEL-SCOPE-IMPLEMENTATION-READING-27DEC-agent.md
 - `22:57` agent landed: defect-group-big:field / B -> FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:25` agent landed: 04_chars_missing / A -> FINDINGS/28DEC-04chars-AGENT-CENSUS-61-THE-DEFICIT-IS-OVERPRINT-5-AND-TEXTBOX-49-28DEC-agent.md
 - `12:25` agent landed: txt / A -> FINDINGS/28DEC-TXT-AGENT-THE-TWO-REMAINING-FAILURES-ARE-MODEL-AND-CAP-28DEC-agent.md
 - `13:39` attempt 3 on 04_chars_missing -> reverted (9/244 moved)
+- `13:42` agent deployed: 04_chars_missing / A - what mechanism causes 04_chars_missing on the 61 documents failing it, and is on
+- `13:42` agent deployed: t01_word_accuracy / A - why eq-inline-01 loses t01_word_accuracy in the .txt and is there one general ru
+- `13:42` agent landed: 04_chars_missing / A -> (no file)
+- `13:42` agent landed: t01_word_accuracy / A -> (no file)
 
 ## Where the rest of the state lives
 

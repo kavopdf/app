@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "coluA-01",
-   "class": "column",
-   "angle": "A",
-   "question": "falsify the n=2 face-group relaxation: does it excuse a column that genuinely moved?",
-   "expected": "10:20",
-   "deployed": "11:20",
-   "status": "landed",
-   "finding": "RISKY, not refuted: the three clearances (301/326/373) are corroborated by the LO control, but at n=2 med=rr[1]=max(r0,r1) makes abs(r0-med)=0 and the predicted edge collapse onto the render's own edge; concrete counterexample shows a 45pt-narrow column clearing. Prescribed the two-pair agreement test (rr[1]-rr[0] <= SUBST_SPREAD, midpoint) which this run adopted.",
-   "deployed_at": "2026-12-27T11:20",
-   "landed_at": "2026-12-27T11:21"
-  },
-  {
-   "id": "coluB-01",
-   "class": "column",
-   "angle": "B",
-   "question": "next untried arm after attempt 7, and is there any untried engine lever left on defect-group-big:font?",
-   "expected": "11:20",
-   "deployed": "11:20",
-   "status": "landed",
-   "finding": "column next arm: drop the +-10pt y window in _subst_explains pairing (verify_google.py:3138), exact-text pairs at any baseline distance; untried (attempts 5-7 went around the window). font: no lever left - 3 engine-fault docs are the Tf-vs-drawn-size field already reverted twice, 6 are renderer-fault (text inside w:txbxContent dropped by Google).",
-   "deployed_at": "2026-12-27T11:20",
-   "landed_at": "2026-12-27T11:21"
-  },
-  {
    "id": "defeA-07",
    "class": "defect-group-big:column",
    "angle": "A",
@@ -278,6 +254,30 @@
    "finding": "FINDINGS/28DEC-TXT-AGENT-THE-TWO-REMAINING-FAILURES-ARE-MODEL-AND-CAP-28DEC-agent.md",
    "deployed_at": "2026-12-28T12:25",
    "landed_at": "2026-12-28T12:25"
+  },
+  {
+   "id": "04_cA-02",
+   "class": "04_chars_missing",
+   "angle": "A",
+   "question": "what mechanism causes 04_chars_missing on the 61 documents failing it, and is one general untried engine lever left",
+   "expected": "done: 50 of 61 carry wps:txbx (33 fully hoistable), 11 are eq/script loss in the docx; ledger 2 of 3 attempts used",
+   "deployed": "13:42",
+   "status": "landed",
+   "finding": "",
+   "deployed_at": "2026-12-28T13:42",
+   "landed_at": "2026-12-28T13:42"
+  },
+  {
+   "id": "t01_A-01",
+   "class": "t01_word_accuracy",
+   "angle": "A",
+   "question": "why eq-inline-01 loses t01_word_accuracy in the .txt and is there one general rule in the txt writer",
+   "expected": "done: the loss is upstream in PdfToWord same-baseline mate claiming (6019/6107/6176), not TxtWriter; t01 skipped at 4 attempts",
+   "deployed": "13:42",
+   "status": "landed",
+   "finding": "",
+   "deployed_at": "2026-12-28T13:42",
+   "landed_at": "2026-12-28T13:42"
   }
  ],
  "context": "STAGE C IS OPEN. snapshot.py: 68 frozen, 0 still open, 132 deferred - CLEAR. Google refused 0 of 244, LibreOffice refused 0 of 244. Google clean 30 of 244, LibreOffice clean 75 of 244, .txt 242 of 244. This slot closed the last frozen row: defect-group-big:field attempt 9 (page-1 ascent box with the first body paragraph excluded, forced exact) and attempt 10 (same box, first paragraph left on HEAD's auto path) were both refused by the page-1 top-gap guard (w:before-first-para 1 vs mark 0) and reverted - the row is 10/10 SKIPPED. Engine 2adf93eb9e144e04 unchanged, corpus 244/244 reconverted, 244 docxml hashes equal to the store, regress PASS, selfcheck 0 broken.",
@@ -394,22 +394,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 130 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).",
  "next_class": "",
  "notes": [
-  {
-   "at": "00:22",
-   "text": "agent deployed: defect-group-big:encoding / A - is the t08 partner-population rule a false refusal and what is the narrowest non"
-  },
-  {
-   "at": "00:22",
-   "text": "agent deployed: defect-group-big:encoding / B - design a narrow t08 rule that sees a row line's cells without inventing an inver"
-  },
-  {
-   "at": "00:22",
-   "text": "agent landed: defect-group-big:encoding / A -> tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md"
-  },
-  {
-   "at": "00:23",
-   "text": "agent landed: defect-group-big:encoding / B -> tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md"
-  },
   {
    "at": "02:15",
    "text": "agent deployed: defect-group-big:table / A - is the 64/65 failure on 75_merged_header_cell_three_columns a false positive of "
@@ -633,6 +617,22 @@
   {
    "at": "13:39",
    "text": "attempt 3 on 04_chars_missing -> reverted (9/244 moved)"
+  },
+  {
+   "at": "13:42",
+   "text": "agent deployed: 04_chars_missing / A - what mechanism causes 04_chars_missing on the 61 documents failing it, and is on"
+  },
+  {
+   "at": "13:42",
+   "text": "agent deployed: t01_word_accuracy / A - why eq-inline-01 loses t01_word_accuracy in the .txt and is there one general ru"
+  },
+  {
+   "at": "13:42",
+   "text": "agent landed: 04_chars_missing / A -> (no file)"
+  },
+  {
+   "at": "13:42",
+   "text": "agent landed: t01_word_accuracy / A -> (no file)"
   }
  ],
  "plan": "",

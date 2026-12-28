@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-28 12:04
+# Fixer report - 2026-12-28 12:58
 
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 12:04 → running IST · 23 min**
+**28 Dec 2026 · slot 12:58 → running IST · 44 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 433 min |
+| Age of that measurement | 508 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,8 +30,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 04_cA-02, t01_A-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -40,44 +40,53 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `04_chars_missing` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 13:39 | **reverted** | 9/244 | attempt 3/3: the textbox hoist (FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch) plus the stamp guard the 07 Dec finding asked for (ctx.inHoist set around stampBox's anchorShape, so a stamp stays a box). Built engine be18fcd95db3a4c5, 244 converted, 32 of 244 docxml moved. GOOGLE measured on all 32 thr |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Stage C opened today (refusals 0/0, snapshot CLEAR). This run deployed two sub-agents and
 > measured the two classes the gate points at; it landed no engine change, so no document became
 > clean.
 >
 > 1. 18_displacement (206 docs failing, 53 solo). Already at the skip limit (43 attempts, PARKED
->    06 Dec, skipped 23 Dec). A re-classification of the 53 solo documents this run reads 4 ramps
->    (310, 313, 321 at +0.45..0.50 pt/line; legal-pleading-us-01 at -0.17) and 49 constant/scatter.
->    The 3 positive ramps are exactly the documents the per-face autoEm arm cleared on 25 Dec
->    (attempt 9/10, defect-group-big:text-position, skipped at 10/10): 3 gained, 1 lost
->    (315_gazette_notification), refused. The remaining 49 have no untried Google-safe lever in the
->    record.
+> 06 Dec, skipped 23 Dec). A re-classification of the 53 solo documents this run reads 4 ramps
+> (310, 313, 321 at +0.45..0.50 pt/line; legal-pleading-us-01 at -0.17) and 49 constant/scatter.
+> The 3 positive ramps are exactly the documents the per-face autoEm arm cleared on 25 Dec
+> (attempt 9/10, defect-group-big:text-position, skipped at 10/10): 3 gained, 1 lost
+> (315_gazette_notification), refused. The remaining 49 have no untried Google-safe lever in the
+> record.
 >
 > 2. 04_chars_missing (61 docs failing, the classpick suggestion). Measured by sub-agent 04_cA-01:
->    49 of 61 carry every source character in the .docx, so the loss is in Google's export — 48 of
->    those 49 carry <w:txbxContent> (Google does not export text-box text; the textbox hoist was
->    blocked by the LO proxy on 07 Dec). 5 are source-side overprint (dup_chars: script-kannada-05,
->    script-devanagari-heavy-08, script-telugu-03, script-gujarati-04, script-tamil-01) — verify_txt's
->    t01 subtracts dup_chars, verify_google's 04 does not, but 0 of the 61 fail 04 alone, so clearing
->    it would make no document clean. 1 is a real writer loss (eq-inline-01, the PdfToWord row-mate
->    claim, whose fix already fails t04_structure and the docx ratchet).
+> 49 of 61 carry every source character in the .docx, so the loss is in Google's export — 48 of
+> those 49 carry <w:txbxContent> (Google does not export text-box text; the textbox hoist was
+> blocked by the LO proxy on 07 Dec). 5 are source-side overprint (dup_chars: script-kannada-05,
+> script-devanagari-heavy-08, script-telugu-03, script-gujarati-04, script-tamil-01) — verify_txt's
+> t01 subtracts dup_chars, verify_google's 04 does not, but 0 of the 61 fail 04 alone, so clearing
+> it would make no document clean. 1 is a real writer loss (eq-inline-01, the PdfToWord row-mate
+> claim, whose fix already fails t04_structure and the docx ratchet).
 >
 > 3. .txt (242 of 244; 2 failing on t01_word_accuracy). Sub-agent txtA-01: eq-inline-01 loses 3 whole
->    lines in PdfToWord (row-mate claim) — not a TxtWriter fault, and the fix is gated; Prakashan's 57
->    lost tokens are 56 boundary disagreements (cap blocked by a 5-char deficit) — the best
->    TxtWriter-only outcome is 98.8 against a 99.0 bar.
+> lines in PdfToWord (row-mate claim) — not a TxtWriter fault, and the fix is gated; Prakashan's 57
+> lost tokens are 56 boundary disagreements (cap blocked by a 5-char deficit) — the best
+> TxtWriter-only outcome is 98.8 against a 99.0 bar.
 >
 > So: no patch in hand that can land this run. Both sub-agent findings are recorded in FINDINGS/
 > with their agent ids so the next run can read them.
-
-### The run before this one said
-
 >
-
-Accounts share 1% of their significant words - a different account (the cut is 50%).
+>
+>
+>
+> Accounts share 1% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -94,19 +103,19 @@ Accounts share 1% of their significant words - a different account (the cut is 5
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `04_cA-01` | characterise the 61 04_chars_missing failures: overp | 12:24 | 12:25 | 1 min |
-| `txtA-01` | the two remaining .txt t01_word_accuracy failures: m | 12:25 | 12:25 | not recorded |
+| `04_cA-02` | what mechanism causes 04_chars_missing on the 61 doc | 13:42 | 13:42 | not recorded |
+| `t01_A-01` | why eq-inline-01 loses t01_word_accuracy in the .txt | 13:42 | 13:42 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:04 → running · 23 min |
+| Slot window | 12:58 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Longest silence | **16.7 min** — from 12:07:45, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **16 min of 21 = 77%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 82 |
+| Longest silence | **26.4 min** — from 13:12:38, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **28 min of 44 = 64%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -114,8 +123,10 @@ Accounts share 1% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `######` |
+| build - compiling the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `##############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
