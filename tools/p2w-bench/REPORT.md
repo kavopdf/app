@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-28 12:58
+# Fixer report - 2026-12-28 13:57
 
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 12:58 → 13:43 IST · 45 min**
+**28 Dec 2026 · slot 13:57 → 14:14 IST · 17 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 510 min |
+| Age of that measurement | 559 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -25,13 +25,13 @@
 
 | Check-instances passing | **9862** of 10639 (92.7%) on 244 documents |
 | Check-instances still failing | **777** |
-| Kept attempts vs documents clean | **47** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **48** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **30** of those 0 were scored on the check code in the tree (sha1:7f52ee3e2); the other -30 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries skip-blindness a, audit the 13 ben - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -40,13 +40,13 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `04_chars_missing` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:39 | **reverted** | 9/244 | attempt 3/3: the textbox hoist (FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch) plus the stamp guard the 07 Dec finding asked for (ctx.inHoist set around stampBox's anchorShape, so a stamp stays a box). Built engine be18fcd95db3a4c5, 244 converted, 32 of 244 docxml moved. GOOGLE measured on all 32 thr |
+| 14:22 | **kept** | None/None | classpick's dead set was ROTATION.json's two hand-written entries and exhausted() had no caller, so it suggested 04_chars_missing (.docx) and t15_page_width (.txt) - both state=skipped in skip.py's ledger, the .txt row keyed TXT_PAGE_WIDTH. Fixed: attempts_for follows TXT_CHECK_LEDGER, decide() call |
 
 ## Why nothing moved, in this run's own words
 
@@ -54,6 +54,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Stage C opened today (refusals 0/0, snapshot CLEAR). This run deployed two sub-agents and
@@ -94,7 +96,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-28 08:06** |
+| Measured | **2026-12-28 14:31** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **242** (99.2%) |
 | Failing at least one check | **2** |
@@ -105,19 +107,18 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `04_cA-02` | what mechanism causes 04_chars_missing on the 61 doc | 13:42 | 13:42 | not recorded |
-| `t01_A-01` | why eq-inline-01 loses t01_word_accuracy in the .txt | 13:42 | 13:42 | not recorded |
+| `skip-blindness audit of the other bench tools` | Explore | 14:31 | - | not recorded |
+| `audit the 13 bench self-tests for blind stubs` | Explore | 14:31 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:58 → 13:43 · 45 min |
+| Slot window | 13:57 → 14:14 · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 87 |
-| Longest silence | **26.4 min** — from 13:12:38, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **28 min of 45 = 63%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 101 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 16 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -125,10 +126,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `######` |
-| build - compiling the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `#############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **17 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
