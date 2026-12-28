@@ -2147,3 +2147,54 @@ The exact calls that are not available: cron(action="list"); cron(action="runs",
 from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
 name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
 cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 29 Dec 03:12 IST — nothing stopped; fix slot live (claim 8 min old, SILENT, inside the 45-min window); trend flat a second day (google clean 30, txt failing 2); three closed fixer runs in a row produced nothing; classpick still refuses PENDING FIRST on 3 frozen rows; truthnow STALE clean 0 of 244 on engine d18f7d0f42813e8d; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 0 of 244, engine d18f7d0f42813e8d, newest measurement
+448 min ago, STALE - 30 row(s) pass every check but were measured on another engine and are not a
+measurement of the bytes this tree emits. Do not quote it as the current count.
+
+**Stages** (health.py; health.py --stalled exited 0, nothing is stopped): measure-google unreadable,
+13 of 244, 6.6 h (231 of 244 verdicts carry a word/document.xml hash whose .docx is not on this pod -
+the corpus is not built here, not a stopped stage); matrix done, 244 of 244, 6.6 h; classify waiting,
+6.4 h; fix moving, 4 attempt(s) in 3 h, 0.7 h; txt moving, 242 clean, 2 failing, 0.6 h, current.
+
+**Trend (STEP 2).** progress.py: today's row (2026-12-28) already exists - nothing appended, and no
+past row was edited. Against 2026-12-27: docx open 160 -> 158 (-2), txt failing 2 -> 2 no change,
+google 244 -> 244 no change, google clean 30 -> 30 no change. The movement signal is flat a second
+day; fix carries 4 attempt(s) in 3 h beside it (health.py).
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json: the last three closed fixer runs all carry
+produced_nothing - 23:00, released the slot itself, 1 attempt, 0 docs improved, 40.7 min; 00:03,
+released the slot itself, 1 attempt, 0 docs improved, 66.9 min; 01:56, released the slot itself,
+1 attempt, 0 docs improved, 39.6 min. That is a stall signal and it is recorded here with the
+attempts and the minutes.
+
+**Slot (STEP 4D).** status.py: verdict SILENT, no beacon for 8 min, claim 8 min old, this run started
+01:56. The stale window is 45 min, so the claim is live and round.py --release-fixer was NOT run.
+round.py --phase: fix, round 1 of 3, so round.py --reopen does not apply.
+
+**classpick.** Still refuses: PENDING FIRST: 3 frozen row(s) carry no attempt record:
+page-count:60_page_border, regression:332_bom_on_drawing, regression:333_datasheet_spec_tables.
+snapshot.py --status: the snapshot is NOT clear - 3 frozen row(s) carry no attempt record at all.
+ATTEMPTS.json holds a 0-attempt record for page-count:60_page_border and none for the other two.
+Unchanged from the 00:06 pass.
+
+**docs-rank table.** docs-rank.py --check: up to date. No rebuild was needed.
+
+**STEP 5 stall decision.** Not triggered on the 24-hour clock, and the discrepancy matters.
+RUN-HISTORY.json's newest run with docs_improved above zero is 27 Dec 17:03 IST (2 documents),
+34 h ago. But ATTEMPTS.json records 04_chars_missing attempt 8 KEPT at 28 Dec 20:34 IST, moved 5
+documents, Google 323_credit_card 36->42 on engine d18f7d0f42813e8d - 6.5 h ago - and engine commit
+c2d4be4a1 is the one in the tree. So a document did improve inside the last 24 h and the standing
+decision's overturn condition is met for that attempt. The RUN-HISTORY run record for that slot
+reads 0 documents improved, so the two ledgers disagree. What would overturn this: the 29 Dec
+progress row still reading google clean 30 with no further kept attempt, which would put the stall
+back past 24 h and require a park (classpick.py --exhaust) or a named replacement approach.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed.
+The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id=<fixer id
+from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
+cron_id=...) then cron(action="resume", cron_id=...).

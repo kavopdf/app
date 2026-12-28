@@ -1,6 +1,6 @@
 # P2W Watchdog - Run Report
 
-**29 Dec 2026 · 00:08 IST**
+**29 Dec 2026 · 03:12 IST**
 
 > **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
 
@@ -13,11 +13,11 @@ truthnow.py: **clean 0 of 244** on engine d18f7d0f42813e8d, newest measurement 1
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 13 of 244 | 3.6 h |
-| matrix | done | 244 of 244 | 3.6 h |
-| classify | waiting |  | 3.3 h |
-| fix | moving | 3 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 242 clean, 2 failing | 2.7 h |
+| measure-google | unreadable | 13 of 244 | 6.6 h |
+| matrix | done | 244 of 244 | 6.6 h |
+| classify | waiting |  | 6.4 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.7 h |
+| txt | moving | 242 clean, 2 failing | 0.6 h |
 
 ## Trend
 
@@ -36,9 +36,10 @@ truthnow.py: **clean 0 of 244** on engine d18f7d0f42813e8d, newest measurement 1
 
 ## Watchdog pass (this run)
 
-* The fixer slot is live - a claim and beacon 2 min old - so nothing was released; round.py --reopen does not apply, the phase is fix.
-* The txt stage reads moving again: the .txt table was re-scored and its stamp is current, 242 clean, 2 failing.
-* The movement signal is flat: Google clean 30 and .txt failing 2 are unchanged from the previous row; .docx open moved 160 to 158.
-* The last two closed fixer runs both produced nothing; recorded in BLOCKERS.md with the fixer's attempt count.
-* Rebuilt the STALE documents table with docs-rank.py.
+* The fixer slot is live - claim and beacon 8 min old, SILENT, inside the stale window - so nothing was released; round.py --reopen does not apply, the phase is fix.
+* Nothing is stopped: health.py --stalled exited 0. measure-google is unreadable because the corpus is not built on this pod, not because it stopped.
+* The movement signal is flat a second day: Google clean 30 and .txt failing 2 unchanged from the previous row; .docx open moved 160 to 158.
+* The last three closed fixer runs all produced nothing (1 attempt each, 0 documents improved, 40.7, 66.9 and 39.6 min); recorded in BLOCKERS.md with the attempt counts.
+* classpick still refuses PENDING FIRST: 3 frozen rows carry no attempt record, and snapshot.py reads the snapshot NOT clear. Recorded in BLOCKERS.md, unchanged from the 00:06 pass.
+* STEP 5 is not triggered: a kept attempt on 04_chars_missing at 20:34 IST on 28 Dec moved 5 documents, 6.5 h ago, though the RUN-HISTORY record for that slot reads 0 documents improved. Recorded in BLOCKERS.md with what would overturn it.
 * No cron was created, paused or resumed - this watchdog has no cron tool.
