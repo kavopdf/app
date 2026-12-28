@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 23:00 → running IST · 39 min**
+**28 Dec 2026 · slot 23:00 → 23:41 IST · 40 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | d18f7d0f42813e8d |
-| Age of that measurement | 236 min |
+| Age of that measurement | 238 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -50,10 +50,20 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The refusal gate is clear on both renderers (0 refused of 244 on Google, 0 of 244 on LibreOffice) and the frozen snapshot is clear (68 frozen, 0 still open), so this run was in Stage C. The one class with leverage is `18_displacement`: 206 documents fail it, 100.3 clean documents of leverage, and every other check's leverage is 0 - the ceiling is 38 of 244 while it is skipped.
+>
+> The previous run refuted the cell-border form of the arm (attempt 46: insideH -> per-cell w:tcBorders, inert on all 82 documents) and named the paragraph-level form as the next arm. This run built that in the engine: tblBorders/insideH written nil, and a w:pBdr/w:bottom on the last paragraph of every cell in every row but the last, at the table's own insideH weight and colour. It also built the scope the first sub-agent's measurement demanded: the arm fires only where a majority of a table's rows hold their measured cell baseline within 20 pt of the row's bottom rule. 402_calendar_month_grid (median slack 32.56 pt, the largest in the insideH population) was skipped exactly as designed and keeps its 59_shape_anchor; table-with-no-header-row (6.14 pt) took the arm.
+>
+> It does not work. Engine 166db4d8d5a8bc38, 244 of 244 reconverted, 84 of 244 word/document.xml moved. Ten of the 25 changed solo-18 documents were measured in Google (release p2w-att47b-28dec, suffix att47b-28dec): 0 gained, 3 LOST a check - 320_balance_sheet_statutory gained 25_invisible_text, 325_demat_holdings_statement gained 59_shape_anchor, 381_incident_report_timeline gained 25_invisible_text. The displacement itself barely moved (301 n_out 86 -> 79, 303 37 -> 37, 320 72 -> 72, 325 82 -> 80) and no document became clean. Because the scope worked and the cost stayed, the cost is not the row geometry: the paragraph-border form is not a free replacement for insideH in the engine at this scope. Recorded as attempt 47, reverted, 0 of 244 moved; the class is skipped again at 47 attempts of 10.
+>
+> The second sub-agent measured what the 26 solo-18 documents' failure actually is, which is the number that says how much is left in this class: 949 of the 988 stored out-runs are table-body drift, 9 of the 26 also carry a page-footer tail no table-border change touches, and only 6 have all out-runs under 30 pt. So even a perfect drift arm clears at most a handful of the 26, and the footer tail is a separate owner.
+>
+> Nothing was reverted wholesale and no detector was touched. The engine source is back at HEAD, the engine rebuilt (d18f7d0f42813e8d), the corpus reconverted 244 of 244 to it, both measurement stores restored to HEAD, and regress.py --check passes on the tree. The post-commit gate undid the attempt commit at 18:03Z while the arm's store records were in the tree; the stores were restored and the record re-committed, and the gate passes.
 
 ### The run before this one said
 
+>
+>
 > This run changed no engine code that stayed, so no document became clean: Google 30 of 244, LibreOffice 77 of 244, refused 0 of 244 on both - the same numbers the run opened on.
 >
 > What it did land is a pipeline defect that was holding the ceiling down. skip.py cmd_attempt parked a row on its lifetime attempt tally without ever reading the outcome: the previous run recorded `04_chars_missing` as KEPT (hoist v6 landed, 13 documents moved, 5 Google checks gained) and the same call set state "skipped" and left the old "reached 3 attempts without closing" reason on it. Twenty-four minutes later classpick read that ledger and printed "ceiling 32 of 244, 212 documents held back by a skipped class" and told the next run the only work left was to reopen a skipped class - which was the class that had just landed. The fix: a kept attempt leaves the row open (the tally is unchanged, and the next non-kept attempt at the limit parks it as before). With `04_chars_missing` reset, classpick's ceiling reads 38 of 244, not 32.
@@ -193,6 +203,8 @@
 >
 > Accounts share 24% of their significant words - a different account (the cut is 50%).
 
+Accounts share 22% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -215,12 +227,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:00 → running · 39 min |
+| Slot window | 23:00 → 23:41 · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 54 |
+| Tool beats | 59 |
 | Longest silence | **27.8 min** — from 23:05:12, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **32 min of 39 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **32 min of 40 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -230,13 +242,14 @@
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **6 min** | `####` |
 | fix - diagnose and change the engine | **27 min** | `################` |
-| record - attempt, handoff, class rows | **2 min** | `##` |
+| record - attempt, handoff, class rows | **2 min** | `#` |
 | other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `18_displacement -> reverted`
 - `attempt 47 reverted, committing the record`
+- `fixer released`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
