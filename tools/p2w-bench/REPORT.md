@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 17:22 → running IST · 27 min**
+**28 Dec 2026 · slot 17:22 → running IST · 28 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 755 min |
+| Age of that measurement | 757 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (25 h ago) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,12 +43,20 @@
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 17:51 | **reverted** | None/None | measured the suggested class's document set from txt/RANKING-TXT.csv: 0 rows fail t12_word_invention - the only failing rows are 2 on t01_word_accuracy. The class existed only in the 25 Dec txt/DEFECT-CLASSES-TXT.md (stale since 26 Dec). Root cause: restamp_txt.py --apply writes RANKING-TXT.csv and  |
+
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Nothing became clean this run because the one arm I built was refused by a gate, not by Google.
@@ -99,11 +107,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:22 → running · 27 min |
+| Slot window | 17:22 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 79 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 14 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 80 |
+| Longest silence | **13.7 min** — from 17:37:13, after `committed the txt class-table staleness fix; picking the class for an ` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **13 min of 28 = 49%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 

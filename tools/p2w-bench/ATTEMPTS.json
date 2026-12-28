@@ -8689,7 +8689,7 @@
   "status": "OPEN"
  },
  "t12_word_invention": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -8703,18 +8703,26 @@
     "outcome": "kept",
     "reason": "t12 charged the writer for a character the source census holds as a control code. eq-matrix-05: source U+0015 x1 and U+0014 x1 where the .txt carries the '[' and ']' the page draws (source line '\\x15 \\x14x' vs txt '[      ]'). Forgive non-alphanumeric surplus up to the number of control codes the page drew - the same shape as the existing tick budget. eq-matrix-05 1->0. Full corpus 1 better, 0 worse. txt 239->240 of 244. gate PASS.",
     "total": null
+   },
+   {
+    "at": "2026-12-28 17:51",
+    "outcome": "reverted",
+    "reason": "measured the suggested class's document set from txt/RANKING-TXT.csv: 0 rows fail t12_word_invention - the only failing rows are 2 on t01_word_accuracy. The class existed only in the 25 Dec txt/DEFECT-CLASSES-TXT.md (stale since 26 Dec). Root cause: restamp_txt.py --apply writes RANKING-TXT.csv and never runs classify_txt.py. Fixed in 3b0d175d0: records regenerated (244 scored, 2 failing) and restamp_txt.py now refreshes them after the write. 0 documents in the class, 0 moved."
    }
   ],
   "last": "23 Dec 05:57",
+  "last_attempt": "2026-12-28T12:21Z",
   "last_engine": "5960a6ecad",
   "outcomes": [
-   "kept"
+   "kept",
+   "reverted"
   ],
   "reason": "t12 charged the writer for a character the source census holds as a control code. eq-matrix-05: source U+0015 x1 and U+0014 x1 where the .txt carries the '[' and ']' the page draws (source line '\\x15 \\x14x' vs txt '[      ]'). Forgive non-alphanumeric surplus up to the number of control codes the page drew - the same shape as the existing tick budget. eq-matrix-05 1->0. Full corpus 1 better, 0 worse. txt 239->240 of 244. gate PASS.",
   "reasons": [
    "t12 charged the writer for a character the source census holds as a control code. eq-matrix-05: source U+0015 x1 and U+0014 x1 where the .txt carries the '[' and ']' the page draws (source line '\\x15 \\x14x' vs txt '[      ]'). Forgive non-alphanumeric surplus up to the number of control codes the page drew - the same shape as the existing tick budget. eq-matrix-05 1->0. Full corpus 1 better, 0 worse. txt 239->240 of 244. gate PASS."
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "t16_columns": {

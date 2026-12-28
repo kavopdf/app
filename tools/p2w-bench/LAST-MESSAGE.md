@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-28 17:56
+# Fixer report - 2026-12-28 18:05
 
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 17:22 → running IST · 27 min**
+**28 Dec 2026 · slot 17:22 → running IST · 28 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 755 min |
+| Age of that measurement | 756 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (25 h ago) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,12 +43,20 @@
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 17:51 | **reverted** | None/None | measured the suggested class's document set from txt/RANKING-TXT.csv: 0 rows fail t12_word_invention - the only failing rows are 2 on t01_word_accuracy. The class existed only in the 25 Dec txt/DEFECT-CLASSES-TXT.md (stale since 26 Dec). Root cause: restamp_txt.py --apply writes RANKING-TXT.csv and  |
+
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Nothing became clean this run because the one arm I built was refused by a gate, not by Google.
@@ -99,11 +107,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:22 → running · 27 min |
+| Slot window | 17:22 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 79 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 14 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 80 |
+| Longest silence | **13.7 min** — from 17:37:13, after `committed the txt class-table staleness fix; picking the class for an ` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **13 min of 28 = 49%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -134,28 +143,28 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 ```
 
-## What this run did (Stage D - the pipeline; no document attempt)
+## What this run did (Stage D - the pipeline; one attempt, on a class with no document in it)
 
 **Stage C is open**: Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR (68
 frozen, 0 still open). The class the gate named was a class with no document in it.
 
-**1. `3b0d175d0` - the .txt class table was two days stale.** `classpick.py` printed `suggest :
-t12_word_invention ... 2 documents`; `txt/RANKING-TXT.csv` holds ZERO rows failing t12 (the only
-failing check there is t01_word_accuracy, on 2 documents). `txt/DEFECT-CLASSES-TXT.md` was the
-25 Dec build while the CSV last moved 26 Dec. `restamp_txt.py --apply` is the one supported writer
-of that CSV and never refreshed the four records; it now runs `classify_txt.py` after the write.
-Also added four per-run state files to `tools/regressions-known.txt` that `check-regressions.py`
-flagged on unmodified HEAD (REPORT.md, LAST-MESSAGE.md, ROUND.json, RUN.json), so precommit passes.
+**Attempt 1 (recorded on `t12_word_invention`, the class classpick.py suggested).** Measured its
+document set from `txt/RANKING-TXT.csv`: ZERO rows fail t12_word_invention - the only failing rows
+are 2 on t01_word_accuracy. The class existed only in the 25 Dec `txt/DEFECT-CLASSES-TXT.md`, stale
+since the CSV moved on 26 Dec (Prakashan t12 FAIL->PASS). Root cause: `restamp_txt.py --apply` is
+the one supported writer of that CSV and never ran `classify_txt.py`. **Fixed in `3b0d175d0`**:
+the four .txt records regenerated (244 scored, 2 failing) and restamp_txt.py now refreshes them
+after the write. 0 documents in the class, 0 moved.
 
-**2. `46a15d2d1` - `truth.py` called a current Google store stale.** It read only the engine stamp.
-The store is current: 244 of 244 records carry the `word/document.xml` hash this build emits (3 by
-stamp, 241 by byte proof - the rule `gverify.py --report` already applies, OWNERSHIP 4b). truth.py
-now counts that proof and prints `tree matches by word/document.xml byte proof`.
+**Second fix, `46a15d2d1` - `truth.py` called a current Google store stale.** It read only the
+engine stamp and printed WARNING "this store is from an older engine". The store is current: 244
+of 244 records carry the `word/document.xml` hash this build emits (3 by stamp, 241 by byte proof -
+the rule `gverify.py --report` already applies, OWNERSHIP 4b). truth.py now counts that proof.
 
-**Patches in hand: 0 new. Landed: those two pipeline commits. Document rows closed: 0.
-Document attempts this run: 0.** The suggested class had zero documents; the next suggestion
-(`51_field_values`, 1 document, worth 0.0 clean) carries today's agent finding that no untried
-lever remains.
+Also added four per-run state files to `tools/regressions-known.txt` (REPORT.md, LAST-MESSAGE.md,
+ROUND.json, RUN.json) that `check-regressions.py` flagged on unmodified HEAD, so precommit passes.
+
+**Patches in hand: 0 new. Landed: those two pipeline commits. Document rows closed: 0.**
 
 ## The .txt number, corrected
 
@@ -182,5 +191,5 @@ check offered the .txt clean count is at most 219 and most likely 218. Quote bot
 
 ## How long the run took
 
-Claimed 17:22 IST, released 17:56 IST - 34 minutes. Two commits, both pushed; precommit PASS
+Claimed 17:22 IST, released 18:05 IST - 43 minutes. Two commits, both pushed; precommit PASS
 (only check-permissions could not run - no pyaxmlparser here); regress.py --check PASS.
