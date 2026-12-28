@@ -6,11 +6,12 @@
  "next": "docx",
  "docx": {
   "class": "04_chars_missing",
-  "since": "2026-12-07 08:38"
+  "since": "2026-12-28 09:43"
  },
  "txt": {
   "class": "t07_symbol_counts",
   "since": "2026-12-06 11:33"
  },
- "class": null
+ "class": null,
+ "docx_since_txt": 1
 }

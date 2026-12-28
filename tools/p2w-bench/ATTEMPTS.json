@@ -2621,7 +2621,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (docx 658d89848a3cca19, txt 6c484e951aeb6c7e): the group's own check is t06_encoding - the only live check id carrying the group key in verify_txt.py CHECKS - and it fails on 0 of 244 documents in the .txt store (tools/p2w-bench/txt/RANKING-TXT.csv, 244 rows, restamp_txt.py --apply 2026-12-27 01:27: scored 244, clean 242, failing 2 - both t01_word_accuracy). Its subject check t12_word_invention also fails on 0 of 244 (attempt 7 landed, 26 Dec 01:28: TxtWriter ReTold/reToldCells/rowSharesBaseline, Prakashan t12 89->0, .txt clean 241->242, txt gate PASS). No attempt can close what the store already measures clean. Finding: FINDINGS/27DEC-ENCODING-ROW-CLOSED-BY-MEASUREMENT-ITS-OWN-CHECK-t06_encoding-FAILS-ON-0-OF-244-27DEC-fixer.md. Re-open with skip.py --reset."
  },
  "defect-group-big:field": {
-  "attempts": 8,
+  "attempts": 10,
   "history": [
    {
     "at": "2026-12-26 01:46",
@@ -2652,17 +2652,30 @@
     "at": "2026-12-28 07:57",
     "outcome": "reverted",
     "reason": "ATTEMPT 8/10 (28 Dec, fixer slot 07:02 IST) - THE ASCENT BOX SCOPED TO PAGE 1 ONLY (the page that carries every valued widget) IS REFUTED BY THE GOOGLE-SAFE GUARD, NOT BY A LOST CHECK. Attempt 7 proved the box itself costs 25_invisible_text on Account_Opening_Form_Fillable_filled at document scope. All 14 valued widgets of that document are on page 1 (9 Text + 5 CheckBox with a value; pages 2-9 carry 0 of 75/87/30/2/0/0/0/47), so this arm added a static curPageNo (set beside ctx.pageNo++) and widgetBox() = LINE_MODE==0 && docWidgets>0 && curPageNo==1, leaving autoFlowLines() and the four gates at HEAD. Engine 2e9c060fe01b9b3a, corpus 244/244 converted; word/document.xml vs the store: EXACTLY 1 of 244 moved (Account_Opening_Form_Fillable_filled), 243 byte-identical. LO leg: 28/47 before and after, same 19-check failing list. GOOGLE (release p2w-fieldpage1-28dec, gcheck --suffix fieldpage1, 1 of 1 scored, 0 refused): 24/47 -> 24/47, no check gained, no check lost; med_dy -38.7 -> -19.5 pt, page 1 worst_pt 335.84 -> 288.58, runs_matched 841 -> 844. REFUSED BY regress.py --check: 'Account_Opening_Form_Fillable_filled: w:before-first-para 1 now, the mark has 0 for this document' - the auto box writes a w:before on the first body paragraph, the page-1 top gap google_safe.py lists as a construct Google drops; the guard has no override, so REVERTED: DocxWriter.java and both store records restored from HEAD, engine rebuilt at 2adf93eb9e144e04, corpus reconverted 244/244, 244 docxml hashes verified equal to the store, regress PASS."
+   },
+   {
+    "at": "2026-12-28 09:33",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 9/10 (28 Dec, fixer slot 08:59 IST) - THE PAGE-1 ASCENT BOX WITH THE FIRST BODY PARAGRAPH EXCLUDED IS STILL REFUSED BY THE PAGE-1 TOP-GAP GUARD AND GAINS NO GOOGLE CHECK. Change: static curPageNo set beside ctx.pageNo++, widgetBox() = LINE_MODE==0 && docWidgets>0 && curPageNo==1; the ascent branch in spacing() reads widgetBox() && !pageFirstLine; new static pageFirstLine captured at the two flow call sites just before ctx.newPage=false (ctx.newPage is cleared BEFORE spacing() is called, so a ctx.newPage guard at the call site is always false - measured on the first build: the guard did nothing); the auto argument at both flow call sites forced false for that paragraph. Engine built; corpus 244/244 converted; word/document.xml vs the store: EXACTLY 1 of 244 moved (Account_Opening_Form_Fillable_filled 36c80830 -> 09cd1c32 -> 3cd0b28e on the final variant), 243 byte-identical. GOOGLE (release p2w-fieldpage1b-28dec, gcheck --suffix fieldpage1b, 1 of 1 scored, 0 refused): 24/47 -> 24/47, no check gained, no check lost; med_dy -38.7 -> -19.5 pt, page 1 worst_pt 335.84 -> 288.58, runs_matched 841 -> 844 - the same numbers attempt 8 measured. REFUSED by regress.py --check: 'w:before-first-para 1 now, the mark has 0' - the first body paragraph still carries w:before=1178 exact (HEAD's own first paragraph is 0 only through the page squeeze; forcing it exact makes the guard worse). REVERTED."
+   },
+   {
+    "at": "2026-12-28 09:33",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 10/10 (28 Dec, fixer slot 08:59 IST) - THE PAGE-1 ASCENT BOX WITH THE FIRST BODY PARAGRAPH LEFT ON HEAD'S OWN AUTO PATH IS REFUSED BY THE SAME PAGE-1 TOP-GAP GUARD. What attempt 9 proved wrong: forcing the first paragraph to the exact branch writes w:before=1178 on it (HEAD writes 0), so the exclusion has to leave the paragraph on HEAD's auto path. This arm keeps widgetBox() = LINE_MODE==0 && docWidgets>0 && curPageNo==1 and gates ONLY the ascent branch (widgetBox() && !pageFirstLine); the auto argument at the two flow call sites is back to autoFlowLines() || ctx.autoPage || widgetBox() as HEAD has it. Engine built, the one document converted: the first body paragraph is now w:before=1156 w:line=240 auto (attempt 9: 1178 exact; HEAD: 0) - still a positive w:before on the first body paragraph, so google_safe.py reports w:before-first-para 1 against the mark 0 and regress.py --check refuses it. The cause is not the box on that paragraph: the box shortens the page, the page squeeze loop changes, and the first paragraph's beforeTw comes out 1156 instead of the 22 that HEAD's squeezed page leaves. No Google measurement was taken because the guard refuses the arm before any commit; the arm's Google result is the one measured on attempt 9's bytes (24/47, no check gained or lost). REVERTED. Row 10/10 - closed by its limit."
    }
   ],
-  "last_attempt": "2026-12-28T02:27Z",
+  "last_attempt": "2026-12-28T04:03Z",
   "outcomes": [
    "reverted",
    "kept",
    "reverted",
    "reverted",
+   "reverted",
+   "reverted",
    "reverted"
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 10 attempts without closing"
  },
  "defect-group-big:font": {
   "attempts": 10,
