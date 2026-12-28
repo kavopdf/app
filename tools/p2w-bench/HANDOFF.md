@@ -36,14 +36,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 144 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 130 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| gateB-01 | gate | B | what moved on 76_devanagari_table and is there a mechanism gate | 22:03 | 22:0x | running |  |
-| defeA-01 | defect-group-big:gate | A | minimal DocxWriter source change making the autoflow construct documen | 22:57 | 17:25 | landed | FINDINGS/27DEC-AGENT-DOCLEVEL-SCOPE-IMPLEMENTATION-READING-27DEC-agent.md |
 | defeB-01 | defect-group-big:field | B | does any document fail 51_field_values for a field-specific reason | 22:57 | 17:40 | landed | FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md |
 | fielfielC-01-01 | field | fielC-01 | which levers remain for 51_field_values on Account_Opening_Form_Fillab | 03:45 | 28DEC 03:50 | landed | FINDINGS/28DEC-fielC-01-FIELD-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-6-28DEC-agent.md |
 | fontfontC-01-01 | font | fontC-01 | which levers remain for 10_font_sizes after attempt 8 | 03:45 | 28DEC 03:50 | landed | FINDINGS/28DEC-fontC-01-FONT-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-8-28DEC-agent.md |
@@ -66,14 +64,14 @@ unfinished work, not as a result.
 | 18_dB-02 | 18_displacement | B | what is the LibreOffice displacement of the combined arm and which hal | 20:26 | 20:20 | landed | /scratch/input/lo-displacement-table-with-no-header-row.md |
 | 18_dA-03 | 18_displacement | A | is 'no word/footer1.xml part' a valid construct gate for arm15 (inside | 22:14 | 16:05 | running |  |
 | 18_dB-03 | 18_displacement | B | arm15 corpus blast radius: how many of the 82 drawn-insideH docs fail  | 22:14 | 16:15 | running |  |
+| 18_dA-04 | 18_displacement | A | why the paragraph-level w:pBdr arm loses 59_shape_anchor on 402_calend | 23:39 | 17:40 | running |  |
+| 18_dB-04 | 18_displacement | B | what the 18_displacement failure consists of across the 26 solo docume | 23:39 | 17:44 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:25` agent deployed: txt / A - the two remaining .txt t01_word_accuracy failures: mechanism and whether a narro
-- `12:25` agent landed: 04_chars_missing / A -> FINDINGS/28DEC-04chars-AGENT-CENSUS-61-THE-DEFICIT-IS-OVERPRINT-5-AND-TEXTBOX-49-28DEC-agent.md
 - `12:25` agent landed: txt / A -> FINDINGS/28DEC-TXT-AGENT-THE-TWO-REMAINING-FAILURES-ARE-MODEL-AND-CAP-28DEC-agent.md
 - `13:39` attempt 3 on 04_chars_missing -> reverted (9/244 moved)
 - `13:42` agent deployed: 04_chars_missing / A - what mechanism causes 04_chars_missing on the 61 documents failing it, and is on
@@ -97,6 +95,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `22:14` agent deployed: 18_displacement / A - is 'no word/footer1.xml part' a valid construct gate for arm15 (insideH->pBdr + 
 - `22:14` agent deployed: 18_displacement / B - arm15 corpus blast radius: how many of the 82 drawn-insideH docs fail 18 alone? 
 - `23:34` attempt 47 on 18_displacement -> reverted (0/244 moved)
+- `23:39` agent deployed: 18_displacement / A - why the paragraph-level w:pBdr arm loses 59_shape_anchor on 402_calendar_month_g
+- `23:39` agent deployed: 18_displacement / B - what the 18_displacement failure consists of across the 26 solo documents - tabl
 
 ## Where the rest of the state lives
 

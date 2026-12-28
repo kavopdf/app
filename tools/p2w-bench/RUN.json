@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "18_dA-04",
+  "18_dB-04"
+ ],
+ "attempts": 1,
  "class": "18_displacement",
  "docs_improved": 0,
  "ended": null,

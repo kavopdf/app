@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 21:02 → running IST · 1h 12m**
+**28 Dec 2026 · slot 23:00 → running IST · 39 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | d18f7d0f42813e8d |
-| Age of that measurement | 151 min |
+| Age of that measurement | 236 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -28,7 +28,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (29 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (31 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.44%** — mean 6.71 → 14.67 |
@@ -38,15 +38,18 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 21:57 | **reverted** | None/None | attempt 46: arm15 in the ENGINE as insideH->per-cell w:tcBorders (DocxWriter.java:10058 insideHToCells + the existing sepSz tcBorders path, insideH written nil). Built engine 721ed6b09eaa90ac, 244/244 reconverted, 82 of 244 docxml moved (the full drawn-insideH population). All 82 measured in Google  |
+| 23:33 | **reverted** | 0/244 | attempt 47: arm15 in the ENGINE as a paragraph-level w:pBdr/w:bottom on each cell's last paragraph, every row but the last, with tblBorders/insideH set to nil - SCOPED by row slack (applied only where a majority of rows hold their measured cell baseline within 20 pt of the row's bottom rule; 402_cal |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > This run changed no engine code that stayed, so no document became clean: Google 30 of 244, LibreOffice 77 of 244, refused 0 of 244 on both - the same numbers the run opened on.
 >
@@ -57,9 +60,8 @@
 > The blast radius that makes the next arm worth taking comes from a sub-agent: 82 of 244 built .docx carry a drawn insideH, ALL 82 fail 18_displacement, and 26 of them fail it ALONE - Google clean 30 -> 56 if the paragraph-border form lands on all of them. No construct separates the one document it hurt (402_calendar_month_grid, 59_shape_anchor) from the one it helped, so it has to be measured on all 82. A second sub-agent refuted the gate I proposed from my own zip listing ("no word/footer1.xml"): six of the seven packages in question have a footer part; the one without is table-with-no-header-row itself. It also found that the five documents earlier recorded as "unchanged" under arm15 are not in the 82 at all (their insideH is already nil), so that null result was never evidence of inertness.
 >
 > Nothing was reverted wholesale and no detector was touched. The engine is back at HEAD (d18f7d0f42813e8d), the corpus is reconverted 244/244 at it, both measurement stores are restored to HEAD, and regress.py --check passes.
-
-### The run before this one said
-
+>
+>
 >
 >
 > Nothing became clean this run because the arm that does make a document clean on both renderers
@@ -185,14 +187,14 @@
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 14% of their significant words - a different account (the cut is 50%).
-
-Accounts share 24% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 24% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-28 20:17** |
+| Measured | **2026-12-28 21:23** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **242** (99.2%) |
 | Failing at least one check | **2** |
@@ -203,19 +205,19 @@ Accounts share 24% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-03` | is 'no word/footer1.xml part' a valid construct gate | 22:14 | - | - |
-| `18_dB-03` | arm15 corpus blast radius: how many of the 82 drawn- | 22:14 | - | - |
+| `18_dA-04` | why the paragraph-level w:pBdr arm loses 59_shape_an | 23:39 | - | - |
+| `18_dB-04` | what the 18_displacement failure consists of across  | 23:39 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:02 → running · 1h 12m |
+| Slot window | 23:00 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 141 |
-| Longest silence | **16.8 min** — from 21:40:05, after `corpus-slice: 7 of 7 converted` |
-| Silences over 2 min | 8 |
-| Time with no tool call | **47 min of 72 = 66%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 54 |
+| Longest silence | **27.8 min** — from 23:05:12, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **32 min of 39 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -223,9 +225,15 @@ Accounts share 24% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **18 min** | `######` |
-| build - compiling the engine | **23 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
+| fix - diagnose and change the engine | **27 min** | `################` |
+| record - attempt, handoff, class rows | **2 min** | `##` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `18_displacement -> reverted`
+- `attempt 47 reverted, committing the record`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -238,44 +246,11 @@ Accounts share 24% of their significant words - a different account (the cut is 
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 131. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 130. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 131 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 130 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
-## This run, in the owner's own reading
-
-**STAGE C - new document fixing.** Google refused **0 of 244**, LibreOffice refused **0 of 244** on
-the page count, and `snapshot.py` is **CLEAR** (68 frozen, 0 still open), so Stage A and Stage B
-owe nothing and the class ranking is open. Google clean **30 of 244**, LibreOffice clean **77 of
-244** - quoted Google first, and neither moved this run. The gate's ceiling reads **38 of 244**
-after this run's fix (it read 32 when the run opened).
-
-**Patches in hand: 1. Landed: 1.** `skip.py`: a KEPT attempt no longer parks the row it landed on
-(`cmd_attempt` set `state: skipped` on the kept outcome, so `04_chars_missing` - landed 24 minutes
-earlier - was read as "reached 3 attempts without closing" and classpick's ceiling fell 38 -> 32).
-`04_chars_missing` skip reset (9 attempts kept) and the class is open again.
-
-**Attempts: 1** - `18_displacement` attempt 46, `reverted`, moved 0 of 82: arm15 in the engine as
-`w:tcBorders` (insideH written nil + the existing per-cell bottom border) built at engine
-`721ed6b09eaa90ac`, 82 of 244 `word/document.xml` moved, all 82 measured in Google (release
-`p2w-arm15cells-28dec`, suffix `arm15cells`): 0 gained, 0 lost, 82 identical. Refuted with a
-number: Google lays `w:tcBorders` as nothing, so the arm's measured effect belongs to the
-paragraph-level `w:pBdr` on the cell's last paragraph. Engine, corpus and both stores are back at
-HEAD; `regress.py --check` PASS.
-
-**Sub-agents: 2.** (1) Is "no `word/footer1.xml` part" a valid gate for arm15? No - six of the
-seven packages in question carry a footer part, and the one that does not is
-`table-with-no-header-row`, the document arm15 helps. (2) What is arm15's blast radius? 82 of 244
-built `.docx` carry a drawn `insideH`; all 82 fail `18_displacement` and **26 fail it alone**
-(Google clean 30 -> 56 if the paragraph-border form lands on all of them); no construct separates
-the one document it hurt (`402_calendar_month_grid`, `59_shape_anchor`) from the one it helped.
-
-**Rows closed: 0** (one pipeline row fixed). **Remaining:** the `w:pBdr` form of arm15, measured on
-all 82. **Run time: 1 h 12 m.**
