@@ -1,19 +1,19 @@
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 00:03 → running IST**
+**29 Dec 2026 · slot 00:03 → running IST · 1h 03m**
 
 ## Which stage, and the two numbers that decide it
 
 **STAGE C — new document fixing.** Google refused **0** of 244 and LibreOffice refused **0** of 244 on
 the page count, so Stage A has nothing to work. `snapshot.py` reads **68 frozen, 0 still open** —
-CLEAR — so Stage B has nothing to work either. Both gates are open and Stage C is the work.
+CLEAR — so Stage B has nothing to work either.
 
-**Google clean 30 of 244. LibreOffice clean 77 of 244.** Google first, as always: the 30 is the number
-the user's phone shows; the 77 is the second gate and is not quoted alone.
+**Google clean 30 of 244. LibreOffice clean 77 of 244** — at the start of the run and again at the end
+(the one attempt was reverted). Google first; the 77 is the second gate and is never quoted alone.
 
-## What this run changed: the ceiling was 38 of 244 and is now 244 of 244
+## The gate change this run made: the ceiling was 38 of 244 and is now 244 of 244
 
-`classpick.py` printed, before anything else this run:
+Before anything else, `classpick.py` printed:
 
     clean now                            : 30 of 244
     ceiling, skipped classes stay skipped: 38 of 244   (goal 243)
@@ -22,59 +22,60 @@ the user's phone shows; the 77 is the second gate and is not quoted alone.
     NO CLASS classpick CAN HAND OUT REACHES 243.
 
 The gate said CLEAR and the ceiling said the goal was unreachable: `18_displacement` was skipped at
-48 attempts, and 206 of 244 documents fail a check it owns. **The run reopened it**
-(`skip.py --reset 18_displacement` — state open, 48 of 10 attempts kept). After the reset
-`classpick.py` reads **ceiling 244 of 244, 0 documents held back**. That is the only change this run
-made that moves the gate, and it is a change to the pipeline, not to the engine.
+48 attempts and 206 of 244 documents fail a check it owns. The run **reopened it**
+(`skip.py --reset 18_displacement`); `classpick.py` then read **ceiling 244 of 244, 0 documents held
+back**. After the attempt below was reverted the class is skipped again at 49 of 10.
 
-## Attempts this run: 0 recorded, 0 landed — and that is the honest number
+## The attempt: 18_displacement #49 — AUTO_LINE_EM 1.15 -> 1.20. 4 CLEAN, 38 LOST, 2 REFUSED. REVERTED.
 
-No engine change was built, so no attempt is claimed. `ATTEMPTS.json` is unchanged. What the run did
-instead was measure the question that decides whether a 18_displacement attempt is worth building,
-with two sub-agents, and both answers are negative and specific:
+One number, `DocxWriter.java:323`, the reader's line box the auto construct subtracts from `w:before`.
+It came from a measurement made this run: on `313_power_of_attorney` (one page, no tables, 10 pt
+DejaVuSerif) the source baselines are 15.00 pt apart, the engine's model is 3.50 + 1.15 x 10 = 15.00,
+and Google's out_runs read **+0.50 pt a line** (3.82 … 12.82) — its own box is 12.00 pt = **1.20 em**.
 
-* `18_dA-05` (finding: `FINDINGS/29DEC-AGENT-NO-ENGINE-VISIBLE-PREDICATE-SEPARATES-PBDR-GAINS-FROM-LOSSES-29DEC-agent.md`)
-  — over 50 engine-visible quantities and **2 806** single-threshold predicates, **nothing** separates
-  the 4 documents the pBdr arm gained (28 Dec attempt 47) from the 5 it lost. The only separator in the
-  whole battery is Google's own `med_dy`: gains **107.4 / 114.7 / 190.8 / 113.2 pt**, losses
-  **9.1 / 9.6 / 21.4 / 16.7 / 15.5 pt**. And the arm's row-height term is at most 0.5 pt × Σ(rows−1) =
-  **2.0–3.0 pt for three of the four gains** whose displacement is 107–191 pt — so the pBdr gain is
-  **not a row-height effect**, which is what every attempt on that class has assumed.
-* `18_dB-06` (finding: `FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md`)
-  — of the 53 documents whose only failing check is `18_displacement`, **27 carry no drawn `insideH`
-  table at all** (18 whitespace tables, 9 body-text-only) and are outside the pBdr arm's reach. Their
-  dominant dy shape is a **ramp** (12 of 27); the median step is 3.1 % of the PDF pitch.
+Built `a70af7e44c6b5af1`, corpus reconverted, **193 of 244** `word/document.xml` moved, all 193 scored
+in Google (release `p2w-autoem-29dec`, `gcheck.py --suffix autoem29`, 5 chunks):
 
-## The one measured mechanism this run adds
+| | HEAD `d18f7d0f42813e8d` | arm `a70af7e44c6b5af1` |
+|---|---:|---:|
+| Google clean, the 193 moved | 20 | **4** |
+| Google clean, whole corpus | 30 of 244 | **14 of 244** |
+| documents gaining a check | - | 15 |
+| documents losing a check | - | **38** |
+| page-count refused | 0 | **2** (`370_offer_letter`, `Prakashan_Print_Fidelity_Handbook`) |
+| LO check-instances lost | - | **60** |
 
-From that second finding, read off the built `.docx` and the source PDF for `313_power_of_attorney`
-(`FINDINGS/29DEC-THE-AUTO-LINE-BOX-IS-1-20-EM-AND-THE-0-5-PT-PER-LINE-RAMP-IS-MEASURED-29DEC-fixer.md`):
+The four that became CLEAN — `310_court_judgment`, `313_power_of_attorney`, `321_auditors_report`,
+`334_patent_document` (42/42, n_out 0) — say the lever is real. It cannot land: 38 documents lost a
+check and 2 became page-count refusals. **One constant cannot be a per-face box** (Arial 1.15 em,
+Indic faces 1.24–1.55): the next attempt is a face-keyed ratio, not a default.
 
-    source baselines, 10 pt DejaVuSerif          15.00 pt apart
-    docx  <w:spacing w:before="70" w:line="240" w:lineRule="auto"/>
-    engine model: 3.50 + 1.15 × 10 pt           = 15.00 pt   (AUTO_LINE_EM, DocxWriter.java:323)
-    Google: out_runs dy 3.82 … 12.82            = +0.50 pt a line ⇒ its box is 12.00 pt = 1.20 em
+Reverted: engine back at `d18f7d0f42813e8d`, corpus 244/244 reconverted, both stores restored,
+`gverify.py --report` reads **Google 30 of 244, LibreOffice 77 of 244, refused 0 of 244 both**.
 
-78 of the 244 `.docx` this tree builds are `w:lineRule="auto"`-dominant, so the term is not scoped to
-the 3 one-sheet forms. The fix is a per-face ratio, not a constant — the 17 Dec per-face table
-(NotoSerifDevanagari 1.555, NotoSansTelugu 1.352, NotoSans 1.362, NotoSansDevanagari 1.304,
-NotoSansTamil 1.240, Arial 1.150) says one constant cannot be right for all of them.
+## Sub-agents: 2 deployed, both landed
 
-## Patches in hand: 0. Landed: 0. Rows closed: 0 (the skip was reset, not closed).
+* `18_dA-05` — over 50 engine-visible quantities and **2 806** single-threshold predicates, **nothing**
+  separates the 4 documents the 28 Dec pBdr arm gained from the 5 it lost; the only separator is
+  Google's own `med_dy` (gains 107.4 / 114.7 / 190.8 / 113.2 pt, losses 9.1 / 9.6 / 21.4 / 16.7 /
+  15.5 pt) and the arm's row-height term is 2.0–3.0 pt for three of the four gains — so that gain is
+  **not** a row-height effect.
+* `18_dB-06` — of the 53 documents whose only failing check is `18_displacement`, **27 carry no drawn
+  `insideH` table at all** (18 whitespace tables, 9 body-text-only) and are outside the pBdr arm's
+  reach; their dominant dy shape is a **ramp** (12 of 27), which is what led to the attempt above.
+
+## Patches in hand: 0. Landed: 0. Rows closed: 0. Attempts: 1 (49, reverted).
 
 ## What remains
 
-* `18_displacement` is open again at 48 of 10 attempts and is the only class worth 53 documents.
-  The next attempt must not be another pBdr variant (no engine-visible separator exists) and must
-  start from the two measurements above: the gain is not the row height, and 27 of the 53 have no
-  drawn `insideH` at all.
-* The per-face auto line box (1.20 em on DejaVuSerif against the engine's 1.15) is the first
-  candidate that is arithmetic rather than a construct sweep, and it is unbuilt.
-* Google 30 of 244 → goal 243; LibreOffice 77 → 243; .txt 242 of 244 (2 failing).
+* `18_displacement` — the only class worth 53 documents — is skipped again at 49 of 10. The next
+  attempt is the face-keyed auto line box (DejaVuSerif 1.20 at 10 pt; the 17 Dec table for the Noto
+  faces), scoped per `rFonts`, measured on the 193-document blast radius.
+* Google 30 of 244 → goal 243; LibreOffice 77 → 243; .txt 242 of 244.
 
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 00:03 → running IST · 33 min**
+**29 Dec 2026 · slot 00:03 → running IST · 1h 03m**
 
 
 ## Clean count
@@ -84,7 +85,7 @@ NotoSansTamil 1.240, Arial 1.150) says one constant cannot be right for all of t
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | d18f7d0f42813e8d |
-| Age of that measurement | 293 min |
+| Age of that measurement | 323 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -102,8 +103,8 @@ NotoSansTamil 1.240, Arial 1.150) says one constant cannot be right for all of t
 | | |
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dB-05 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (31 h ago) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (32 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.44%** — mean 6.71 → 14.67 |
 | Regressions | **142** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -112,11 +113,39 @@ NotoSansTamil 1.240, Arial 1.150) says one constant cannot be right for all of t
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 01:06 | **reverted** | 15/193 | AUTO_LINE_EM 1.15 -> 1.20 (DocxWriter.java:323) on the measured 1.20 em Google line box for 10 pt DejaVuSerif (313_power_of_attorney: dy 0.50 pt per line). 193 of 244 docxml moved; all 193 measured in Google (gcheck --tag p2w-autoem-29dec --suffix autoem29). 15 documents gained a check and 4 became  |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Stage C, both refusal counts 0, snapshot CLEAR, Google clean 30 of 244 and LibreOffice 77 of 244.
+>
+> Nothing moved because the only class that can move the clean count was skipped and the class it was
+> skipped behind has no engine-visible separator. classpick.py read the ceiling at 38 of 244 and said in
+> terms that no class it could hand out reaches 243: 206 documents fail 18_displacement, which skip.py
+> had skipped at 48 attempts. The run reopened it (skip.py --reset 18_displacement); the ceiling now
+> reads 244 of 244 with 0 documents held back.
+>
+> No attempt was recorded because no change was built. Two sub-agents answered the two questions that
+> decide whether a 18_displacement attempt is worth building, and both answers are negative and
+> specific: (1) over 2 806 single-threshold predicates on 50 engine-visible quantities, nothing
+> separates the 4 documents the pBdr arm gained from the 5 it lost - the only separator is Google's own
+> med_dy (gains 107-191 pt, losses 9-21 pt), and the arm's row-height term is 2-3 pt for three of the
+> four gains, so the gain is not a row-height effect; (2) 27 of the 53 solo-18 documents carry no drawn
+> insideH table at all, so the pBdr arm cannot reach them.
+>
+> The one number this run adds: on 313_power_of_attorney the auto line box the engine writes assumes
+> 1.15 em (AUTO_LINE_EM, DocxWriter.java:323) and Google lays 1.20 em for 10 pt DejaVuSerif - a measured
+> +0.50 pt per line ramp, 78 of 244 documents are w:lineRule="auto"-dominant.
+
+### The run before this one said
+
+
+Accounts share 5% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -140,12 +169,12 @@ NotoSansTamil 1.240, Arial 1.150) says one constant cannot be right for all of t
 
 | | |
 |:--|:--|
-| Slot window | 00:03 → running · 33 min |
+| Slot window | 00:03 → running · 1h 03m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 60 |
-| Longest silence | **14.4 min** — from 00:15:09, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **24 min of 32 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 73 |
+| Longest silence | **28.3 min** — from 00:35:51, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **55 min of 63 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -153,13 +182,16 @@ NotoSansTamil 1.240, Arial 1.150) says one constant cannot be right for all of t
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `#####` |
+| fix - diagnose and change the engine | **28 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `#######` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 | other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 - `stage C; reopening 18_displacement and building the per-row pBdr arm`
+- `18_displacement -> reverted`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

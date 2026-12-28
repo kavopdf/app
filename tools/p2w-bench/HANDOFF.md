@@ -72,7 +72,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:42` agent landed: t01_word_accuracy / A -> (no file)
 - `16:19` agent deployed: 04_chars_missing / A - does the hoisted Run lose its w:rFonts and w:color, and does that explain 53_emb
 - `16:19` agent deployed: 04_chars_missing / B - what charge does the hoist page-fit rule not see, and is there a general criteri
 - `18:57` agent deployed: 18_displacement / A - is 18_displacement a false positive on 413/414/415 - the every_run_out clause on
@@ -97,6 +96,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:29` agent landed: 18_dA-05 /  -> FINDINGS/29DEC-AGENT-NO-ENGINE-VISIBLE-PREDICATE-SEPARATES-PBDR-GAINS-FROM-LOSSES-29DEC-agent.md
 - `00:35` agent deployed: 18_displacement / B - what are the 27 solo-18 documents that carry no drawn insideH table
 - `00:35` agent landed: 18_displacement / B -> FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md
+- `01:06` attempt 49 on 18_displacement -> reverted (15/193 moved)
 
 ## Where the rest of the state lives
 

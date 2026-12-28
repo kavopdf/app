@@ -395,10 +395,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "14:07",
-   "text": "agent deployed: class / 326slab-01 - where the ruled pass loses the 326 slab lattice: PdfToWord.java:9087 word-cut gu"
-  },
-  {
    "at": "15:51",
    "text": "agent deployed: font / A - is the near-half-point glyph size truncated by halfPointsDown and what is the bl"
   },
@@ -633,6 +629,10 @@
   {
    "at": "00:35",
    "text": "agent landed: 18_displacement / B -> FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md"
+  },
+  {
+   "at": "01:06",
+   "text": "attempt 49 on 18_displacement -> reverted (15/193 moved)"
   }
  ],
  "plan": "",

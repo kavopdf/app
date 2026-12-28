@@ -116,3 +116,10 @@
 {"key": "7990f10c16296f08a3bf5f1e65b37a630dc5eb194d6f68c981ad57c0249e0f99", "costs": true, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 70.41, "b": 71.43, "at": "2026-12-28T17:51:25"}
 {"key": "aef10a1281ce3f33c3f5378c444f91d3eb547f41930cf9cda8213c2220686783", "costs": false, "doc": "041122-Account_Opening_Form", "a": 99.02, "b": 99.02, "at": "2026-12-28T17:51:57"}
 {"key": "dee7cfaad59a2f87ad847a8e5d7b3ef21bfbeab3f6cc8caba397630cda994e4c", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-28T17:51:57"}
+{"key": "8e09bdac2c00154d44737502a16e6d0c96974a13980f743a720c574fe2480063", "costs": true, "doc": "balance-sheet-and-profit-loss", "a": 19.29, "b": 58.33, "at": "2026-12-28T19:10:17"}
+{"key": "09cfe3d4cf55600afa41c7c61012bf9f20e53f094f9a49132b3f6dd168d3e88f", "costs": true, "doc": "one-page-rotated-180-degrees", "a": 66.57, "b": 67.98, "at": "2026-12-28T19:11:16"}
+{"key": "c80238574835b7a6b92fa328bfeae479e26fadfe0d75dbc631b0dce2942b2f87", "costs": true, "doc": "table-across-page-break-repeated-header", "a": 11.85, "b": 46.35, "at": "2026-12-28T19:11:47"}
+{"key": "6704ce93b0e5f305d435d49db33436935032b846dac9732aa2f948673248b6e6", "costs": true, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 64.35, "b": 65.15, "at": "2026-12-28T19:12:04"}
+{"key": "3c6f57493df1b26d26d906f8c920723bc7a3328837f6677a1e0975711b95adf7", "costs": true, "doc": "very-long-single-column-table", "a": 5.48, "b": 47.45, "at": "2026-12-28T19:12:16"}
+{"key": "6e0d721fce3be0af2838e78aa1611280ccb139925c18cabe6e2fe4a908dd7106", "costs": false, "doc": "041122-Account_Opening_Form", "a": 99.02, "b": 99.02, "at": "2026-12-28T19:13:01"}
+{"key": "e7e13e01cfb9dd024d30b01ed759c0f10bcc7d1bdfbfca645c4354cb8487339e", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-28T19:13:01"}
