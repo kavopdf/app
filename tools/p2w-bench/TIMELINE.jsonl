@@ -7151,3 +7151,4 @@
 {"t": 1798421637.9564028, "ist": "07:03:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798421674.84915, "ist": "07:04:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798421724.2603004, "ist": "07:05:24", "ev": "beat", "d": "Stage B defect-group-big:field attempt 7/10: the ascent box on the 9-page form with the four autoFlowLines gates kept"}
+{"t": 1798421758.8396595, "ist": "07:05:58", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
