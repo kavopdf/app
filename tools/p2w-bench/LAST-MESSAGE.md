@@ -1,6 +1,9 @@
+# Fixer report - 2026-12-28 17:56
+
+```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 17:22 → running IST · 23 min**
+**28 Dec 2026 · slot 17:22 → running IST · 27 min**
 
 
 ## Clean count
@@ -10,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 752 min |
+| Age of that measurement | 755 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -46,6 +49,8 @@
 
 ### The run before this one said
 
+>
+>
 > Nothing became clean this run because the one arm I built was refused by a gate, not by Google.
 >
 > The arm was the textbox hoist - the 12:58 run's own lead - given the two things that run said it
@@ -94,7 +99,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:22 → running · 23 min |
+| Slot window | 17:22 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 79 |
 | Silences over 2 min | 0 |
@@ -106,8 +111,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `#############` |
-| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -128,3 +132,55 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+```
+
+## What this run did (Stage D - the pipeline; no document attempt)
+
+**Stage C is open**: Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR (68
+frozen, 0 still open). The class the gate named was a class with no document in it.
+
+**1. `3b0d175d0` - the .txt class table was two days stale.** `classpick.py` printed `suggest :
+t12_word_invention ... 2 documents`; `txt/RANKING-TXT.csv` holds ZERO rows failing t12 (the only
+failing check there is t01_word_accuracy, on 2 documents). `txt/DEFECT-CLASSES-TXT.md` was the
+25 Dec build while the CSV last moved 26 Dec. `restamp_txt.py --apply` is the one supported writer
+of that CSV and never refreshed the four records; it now runs `classify_txt.py` after the write.
+Also added four per-run state files to `tools/regressions-known.txt` that `check-regressions.py`
+flagged on unmodified HEAD (REPORT.md, LAST-MESSAGE.md, ROUND.json, RUN.json), so precommit passes.
+
+**2. `46a15d2d1` - `truth.py` called a current Google store stale.** It read only the engine stamp.
+The store is current: 244 of 244 records carry the `word/document.xml` hash this build emits (3 by
+stamp, 241 by byte proof - the rule `gverify.py --report` already applies, OWNERSHIP 4b). truth.py
+now counts that proof and prints `tree matches by word/document.xml byte proof`.
+
+**Patches in hand: 0 new. Landed: those two pipeline commits. Document rows closed: 0.
+Document attempts this run: 0.** The suggested class had zero documents; the next suggestion
+(`51_field_values`, 1 document, worth 0.0 clean) carries today's agent finding that no untried
+lever remains.
+
+## The .txt number, corrected
+
+`242 of 244` is true of the twelve checks `verify_txt.py` scores and NOT of the sixteen the
+project's own tools offer. `STRUCTURE-LAST.json` reads fail 25 (t15_page_width 21, t16_columns 4,
+t18_structure 2); none of t15-t18 is in the scored universe, the gate or the ratchet. Under every
+check offered the .txt clean count is at most 219 and most likely 218. Quote both, never the bare
+242.
+
+## Sub-agents (2 deployed, both answered, both filed in FINDINGS/)
+
+| Agent | Question | What it found |
+|---|---|---|
+| `TXT-STRUCTURE-CLEAN-COUNT` | what is the honest .txt clean count under every check offered? | 242/244 is the 12-check number; 25 documents fail a structure check; the 16-check count is at most 219, most likely 218 |
+| `GOOGLE-STORE-CURRENCY` | is the Google store current for the engine in the tree? | yes - 244 of 244 current by the word/document.xml byte proof (3 by stamp, 241 by byte proof), 30 clean; truth.py's WARNING was a false alarm |
+
+## What remains
+
+- 53 documents fail exactly ONE Google check and it is `18_displacement` in all 53 (clean 30 -> 83
+  if cleared). 51 fail exactly two. No other check is the sole failure.
+- .txt: 2 documents fail t01_word_accuracy (upstream in PdfToWord, not TxtWriter), 25 fail a
+  structure check.
+- Engine unchanged at `2adf93eb9e144e04`; corpus 244/244 at HEAD; `regress.py --check` PASS.
+
+## How long the run took
+
+Claimed 17:22 IST, released 17:56 IST - 34 minutes. Two commits, both pushed; precommit PASS
+(only check-permissions could not run - no pyaxmlparser here); regress.py --check PASS.

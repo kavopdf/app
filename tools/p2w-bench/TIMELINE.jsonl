@@ -8150,3 +8150,7 @@
 {"t": 1798459518.800997, "ist": "17:35:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798459525.5220325, "ist": "17:35:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798459633.1123753, "ist": "17:37:13", "ev": "beat", "d": "committed the txt class-table staleness fix; picking the class for an attempt"}
+{"t": 1798460368.1794524, "ist": "17:49:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798460385.3399987, "ist": "17:49:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798460410.3750443, "ist": "17:50:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798460427.3650873, "ist": "17:50:27", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

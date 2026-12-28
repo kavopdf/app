@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 17:22 → running IST · 23 min**
+**28 Dec 2026 · slot 17:22 → running IST · 27 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 752 min |
+| Age of that measurement | 755 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -49,6 +49,8 @@
 
 ### The run before this one said
 
+>
+>
 > Nothing became clean this run because the one arm I built was refused by a gate, not by Google.
 >
 > The arm was the textbox hoist - the 12:58 run's own lead - given the two things that run said it
@@ -97,7 +99,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:22 → running · 23 min |
+| Slot window | 17:22 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 79 |
 | Silences over 2 min | 0 |
@@ -109,8 +111,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `#############` |
-| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
