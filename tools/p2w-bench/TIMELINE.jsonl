@@ -7887,3 +7887,4 @@
 {"t": 1798450396.0165586, "ist": "15:03:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798450432.472664, "ist": "15:03:52", "ev": "beat", "d": "Stage C open; reading the textbox-hoist arm and planning a page-fit-guarded form"}
 {"t": 1798450563.9871264, "ist": "15:06:03", "ev": "beat", "d": "textbox hoist + page-fit guard built; converting corpus"}
+{"t": 1798450582.5365367, "ist": "15:06:22", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
