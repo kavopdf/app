@@ -8880,3 +8880,26 @@
 {"t": 1798489573.5705452, "ist": "01:56:13", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
 {"t": 1798489574.1994169, "ist": "01:56:14", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
 {"t": 1798489639.3128579, "ist": "01:57:19", "ev": "beat", "d": "claimed; reading OWNERSHIP.md"}
+{"t": 1798489676.5525284, "ist": "01:57:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489685.9709775, "ist": "01:58:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489694.7563226, "ist": "01:58:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489701.5324128, "ist": "01:58:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489710.8299098, "ist": "01:58:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489719.6715407, "ist": "01:58:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489726.3063202, "ist": "01:58:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489735.0542827, "ist": "01:58:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489741.6722467, "ist": "01:59:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489750.009942, "ist": "01:59:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489758.736182, "ist": "01:59:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489765.3315659, "ist": "01:59:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489774.6523645, "ist": "01:59:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489783.4183736, "ist": "01:59:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489790.0399568, "ist": "01:59:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489798.8431485, "ist": "01:59:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489805.4694479, "ist": "02:00:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489818.4103556, "ist": "02:00:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489828.1274366, "ist": "02:00:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489838.5631976, "ist": "02:00:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489859.1022332, "ist": "02:00:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489865.9316432, "ist": "02:01:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798489914.9276736, "ist": "02:01:54", "ev": "beat", "d": "reopened 18_displacement, reading history for a size-keyed auto line box"}
