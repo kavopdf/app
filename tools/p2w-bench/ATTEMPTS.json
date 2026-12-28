@@ -1950,6 +1950,31 @@
   ],
   "state": "open"
  },
+ "INSTRUMENT_proxy_split_depends_on_clone_depth": {
+  "attempts": 1,
+  "first_seen": "2026-12-29 05:19",
+  "history": [
+   {
+    "at": "2026-12-29 05:19",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/pending.py",
+      "benchmarks/PRE-RUNG-GOOGLE.json"
+     ],
+     "last_engine_commit": "2a5f6c1e8"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. COMMIT 2a5f6c1e8. pending._google_before_rung() reads the git history of benchmarks/gverify to split a share5 regression into 'lost a Google check since the 27 Nov rung' (regression) and 'lost nothing' (regression-proxy). A --depth 1 clone has no such history and pending.py's own deepen is a network fetch a killed tool call can leave a stale .git/shallow.lock for. Measured 29 Dec on the SAME tree: shallow clone -> PENDING (183) and snapshot.py 'NOT CLEAR: 3 frozen row(s) carry no attempt record: page-count:60_page_border, regression:332_bom_on_drawing, regression:333_datasheet_spec_tables' - the whole of Stage B; full clone -> PENDING (129), snapshot CLEAR, and all four frozen rows are proxy rows (Google lost no check: 60_page_border 35/42->39/42, itr 43/47->44/47, 332 43/47->44/47, 333 45/47->45/47). The gate that decides whether Stage C may open was decided by clone depth. Fix: benchmarks/PRE-RUNG-GOOGLE.json (213 docs generated from the repo's own git history before RUNG_CUT, immutable because the cut date is fixed) is the fallback for any document the history did not answer; git still wins where it can be read; the 'could not classify' note is lifted when the cache answers; and a shallow.lock older than 300 s is removed before the deepen fetch. Verified: git history disabled in-process -> count 129, proxy_docs 68, none of the four frozen docs in the queue, RUNG_UNAVAILABLE False, identical to the full clone; a sub-agent compared the cache against git for all 213 documents (0 mismatches) and both runs row by row (identical). regress.py --check PASS, txt gate PASS."
+   }
+  ],
+  "last_attempt": "2026-12-28T23:49Z",
+  "outcomes": [
+   "kept"
+  ],
+  "state": "open"
+ },
  "INSTRUMENT_score_starvation": {
   "attempts": 1,
   "first_seen": "2026-12-20 01:10",

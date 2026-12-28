@@ -1,19 +1,19 @@
 {
   "counts": {
-    "compared": 189,
-    "fell": 34,
-    "held": 63,
-    "new": 47,
-    "not_compared": 8,
+    "compared": 190,
+    "fell": 101,
+    "held": 29,
+    "new": 54,
+    "not_compared": 0,
     "records": 244,
-    "rose": 92
+    "rose": 60
   },
   "fell": [
     {
       "checks": [
-        "46_text_crossing_rule"
+        "23_line_pitch"
       ],
-      "doc": "02_stamp_rotated_15deg_upleft"
+      "doc": "03_stamp_vertical_90deg"
     },
     {
       "checks": [
@@ -58,9 +58,27 @@
     {
       "checks": [
         "18_displacement",
-        "46_text_crossing_rule"
+        "23_line_pitch"
+      ],
+      "doc": "20_numbered_list_separate_column_txtpos"
+    },
+    {
+      "checks": [
+        "18_displacement"
       ],
       "doc": "22_invoice_four_columns_txtpos"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "27_two_column_left_short_txtpos"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "28_value_overflows_cell_txtpos"
     },
     {
       "checks": [
@@ -72,19 +90,128 @@
       "checks": [
         "18_displacement"
       ],
+      "doc": "302_radiology_report"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch"
+      ],
+      "doc": "304_package_insert_small_print"
+    },
+    {
+      "checks": [
+        "23_line_pitch"
+      ],
+      "doc": "306_clinical_protocol_synopsis"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "310_court_judgment"
+    },
+    {
+      "checks": [
+        "23_line_pitch"
+      ],
+      "doc": "311_fir_police_form"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "312_affidavit_stamp_paper"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "313_power_of_attorney"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "316_contract_with_schedules"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch"
+      ],
+      "doc": "317_rti_response"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
       "doc": "318_court_summons_form"
     },
     {
       "checks": [
         "18_displacement"
       ],
+      "doc": "321_auditors_report"
+    },
+    {
+      "checks": [
+        "23_line_pitch"
+      ],
+      "doc": "322_mutual_fund_factsheet"
+    },
+    {
+      "checks": [
+        "23_line_pitch",
+        "44_header_footer"
+      ],
+      "doc": "324_loan_amortisation_schedule"
+    },
+    {
+      "checks": [
+        "59_shape_anchor"
+      ],
+      "doc": "330_cad_drawing_sheet"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "331_pid_diagram"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "334_patent_document"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch",
+        "59_shape_anchor"
+      ],
       "doc": "335_msds_safety_data_sheet"
     },
     {
       "checks": [
-        "46_text_crossing_rule"
+        "18_displacement",
+        "59_shape_anchor"
       ],
       "doc": "33_sans_nondefault_body"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch"
+      ],
+      "doc": "34_monospace_document"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "352_certificate_ornate_border"
     },
     {
       "checks": [
@@ -95,7 +222,20 @@
     },
     {
       "checks": [
-        "18_displacement"
+        "23_line_pitch"
+      ],
+      "doc": "360_restaurant_menu"
+    },
+    {
+      "checks": [
+        "59_shape_anchor"
+      ],
+      "doc": "363_warranty_card"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch"
       ],
       "doc": "364_event_ticket"
     },
@@ -109,7 +249,41 @@
       "checks": [
         "59_shape_anchor"
       ],
-      "doc": "374_org_chart"
+      "doc": "36_embedded_subset_font"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "371_experience_certificate"
+    },
+    {
+      "checks": [
+        "23_line_pitch"
+      ],
+      "doc": "372_timesheet_grid"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch",
+        "59_shape_anchor"
+      ],
+      "doc": "380_runbook_terminal_output"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch"
+      ],
+      "doc": "382_architecture_diagram"
+    },
+    {
+      "checks": [
+        "23_line_pitch",
+        "43_within_10pt_x"
+      ],
+      "doc": "383_api_docs_page"
     },
     {
       "checks": [
@@ -120,15 +294,110 @@
     },
     {
       "checks": [
-        "18_displacement"
+        "18_displacement",
+        "45_char_accuracy",
+        "59_shape_anchor"
+      ],
+      "doc": "391_survey_questionnaire_grid"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch"
+      ],
+      "doc": "392_statistical_console_output"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch"
       ],
       "doc": "393_spectrum_peak_table"
     },
     {
       "checks": [
+        "18_displacement",
+        "59_shape_anchor"
+      ],
+      "doc": "394_map_with_legend"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "39_small_caps_letter_spacing"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "400_comic_page_speech_bubbles"
+    },
+    {
+      "checks": [
+        "43_within_10pt_x"
+      ],
+      "doc": "404_sudoku_grid"
+    },
+    {
+      "checks": [
+        "26_text_overlap",
         "59_shape_anchor"
       ],
       "doc": "406_passport_mrz_page"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch",
+        "59_shape_anchor"
+      ],
+      "doc": "407_id_card_front_back"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch"
+      ],
+      "doc": "410_form_xobject_reused"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "411_nested_xobject_transforms"
+    },
+    {
+      "checks": [
+        "23_line_pitch",
+        "44_header_footer"
+      ],
+      "doc": "412_page_labels_roman"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "413_tagged_pdf_actualtext"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "414_transparency_softmask"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "415_inline_images"
+    },
+    {
+      "checks": [
+        "23_line_pitch",
+        "44_header_footer"
+      ],
+      "doc": "416_many_tiny_pages"
     },
     {
       "checks": [
@@ -138,9 +407,36 @@
     },
     {
       "checks": [
+        "17_matched_runs",
+        "18_displacement"
+      ],
+      "doc": "46_chart_coloured_labels_body_text"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "59_shape_anchor"
+      ],
+      "doc": "50_invoice_coloured_total_row"
+    },
+    {
+      "checks": [
         "18_displacement"
       ],
       "doc": "52_one_cm_margin_wide_body"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "53_single_space_body_15_headings"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "59_shape_anchor"
+      ],
+      "doc": "55_sidebar_box_beside_body"
     },
     {
       "checks": [
@@ -151,10 +447,49 @@
     },
     {
       "checks": [
-        "50_annotation_text",
-        "59_shape_anchor"
+        "23_line_pitch",
+        "60_text_column_right_edge"
       ],
       "doc": "600_reviewed_invoice_with_annotations"
+    },
+    {
+      "checks": [
+        "23_line_pitch"
+      ],
+      "doc": "602_bookmarked_annual_report"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "61_two_col_abstract_spanning"
+    },
+    {
+      "checks": [
+        "59_shape_anchor"
+      ],
+      "doc": "64_newspaper_uneven_columns_ad_boxes"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "65_two_col_full_width_figure_caption"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "60_text_column_right_edge"
+      ],
+      "doc": "66_two_col_footnotes_bottom"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "26_text_overlap",
+        "59_shape_anchor"
+      ],
+      "doc": "67_two_col_with_sidebar"
     },
     {
       "checks": [
@@ -164,18 +499,52 @@
     },
     {
       "checks": [
+        "18_displacement",
+        "43_within_10pt_x",
+        "47_margins",
         "60_text_column_right_edge"
       ],
       "doc": "69_two_col_legal_numbered_clauses"
     },
     {
       "checks": [
-        "60_text_column_right_edge"
+        "26_text_overlap"
+      ],
+      "doc": "71_invoice_space_aligned_no_rules"
+    },
+    {
+      "checks": [
+        "23_line_pitch"
+      ],
+      "doc": "72_bank_statement_no_rules_right_amounts"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "73_marksheet_subject_marks_grade"
+    },
+    {
+      "checks": [
+        "43_within_10pt_x"
+      ],
+      "doc": "74_balance_sheet_indented_subitems"
+    },
+    {
+      "checks": [
+        "23_line_pitch"
+      ],
+      "doc": "76_devanagari_table"
+    },
+    {
+      "checks": [
+        "23_line_pitch"
       ],
       "doc": "78_mixed_english_devanagari_line"
     },
     {
       "checks": [
+        "18_displacement",
         "59_shape_anchor"
       ],
       "doc": "79_inr_indian_digit_grouping_table"
@@ -188,15 +557,73 @@
     },
     {
       "checks": [
-        "60_text_column_right_edge"
+        "23_line_pitch",
+        "26_text_overlap"
       ],
-      "doc": "balance-sheet-two-columns-of-figures"
+      "doc": "academic-paper-ieee-2col-abstract"
+    },
+    {
+      "checks": [
+        "18_displacement",
+        "23_line_pitch",
+        "59_shape_anchor"
+      ],
+      "doc": "admission-form-labels-left-boxes-right"
     },
     {
       "checks": [
         "18_displacement"
       ],
+      "doc": "annual-review-2col-uneven-columns"
+    },
+    {
+      "checks": [
+        "26_text_overlap"
+      ],
+      "doc": "brochure-3col-with-sidebar-box"
+    },
+    {
+      "checks": [
+        "44_header_footer",
+        "59_shape_anchor"
+      ],
+      "doc": "form16-part-b"
+    },
+    {
+      "checks": [
+        "13_text_colours",
+        "17_matched_runs",
+        "23_line_pitch",
+        "43_within_10pt_x",
+        "47_margins"
+      ],
+      "doc": "gst-invoice-horizontal-rules-only"
+    },
+    {
+      "checks": [
+        "59_shape_anchor"
+      ],
+      "doc": "gst-invoice-with-qr-code"
+    },
+    {
+      "checks": [
+        "17_matched_runs",
+        "18_displacement",
+        "23_line_pitch"
+      ],
       "doc": "journal-2col-with-footnotes"
+    },
+    {
+      "checks": [
+        "18_displacement"
+      ],
+      "doc": "magazine-2col-pullquote-spanning"
+    },
+    {
+      "checks": [
+        "44_header_footer"
+      ],
+      "doc": "mutual-fund-statement"
     },
     {
       "checks": [
@@ -206,36 +633,49 @@
     },
     {
       "checks": [
-        "46_text_crossing_rule"
+        "18_displacement"
       ],
-      "doc": "payslip-label-left-amount-right"
+      "doc": "policy-2col-spanning-section-heading"
     },
     {
       "checks": [
-        "44_header_footer"
+        "18_displacement",
+        "23_line_pitch",
+        "26_text_overlap",
+        "47_margins"
+      ],
+      "doc": "product-catalogue-code-left-price-right"
+    },
+    {
+      "checks": [
+        "44_header_footer",
+        "59_shape_anchor"
       ],
       "doc": "table-across-page-break-repeated-header"
     },
     {
       "checks": [
-        "60_text_column_right_edge"
+        "23_line_pitch"
+      ],
+      "doc": "table-inside-two-column-page"
+    },
+    {
+      "checks": [
+        "18_displacement"
       ],
       "doc": "table-of-contents-dot-leaders"
+    },
+    {
+      "checks": [
+        "47_margins"
+      ],
+      "doc": "text-held-twice-shadow-text"
     }
   ],
-  "not_compared": {
-    "041122-Account_Opening_Form": "status page_count_refused",
-    "05_round_company_seal_curved_text": "status page_count_refused",
-    "350_question_paper": "status page_count_refused",
-    "401_trifold_brochure": "status page_count_refused",
-    "60_page_border": "status page_count_refused",
-    "Account_Opening_Form_Fillable_filled": "status page_count_refused",
-    "Prakashan_Print_Fidelity_Handbook": "status page_count_refused",
-    "itr-computation-with-slab-table": "status page_count_refused"
-  },
+  "not_compared": {},
   "reason": "",
   "store": "benchmarks/gverify",
   "verdict": "FAIL",
   "waived": false,
-  "written_at": "2026-12-04T23:40:23+05:30"
+  "written_at": "2026-12-29T05:18:40+05:30"
 }
