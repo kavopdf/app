@@ -1955,3 +1955,67 @@ The exact calls that are not available: cron(action="list"); cron(action="runs",
 from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
 name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
 cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 28 Dec 18:1x IST — txt stopped (40.7 h) after the fixer's restamp_txt.py edit at 17:36 IST; the fixer slot is free; trend flat a second day; no cron tool
+
+**Clean count.** `truthnow.py`: TRUTH clean 30 of 244, engine 2adf93eb9e144e04, measured 776 min ago,
+CURRENT - no STALE line on this read.
+
+**Stages** (`health.py`; `health.py --stalled` exits 1, STOPPED: txt): measure-google done 244 of 244,
+12.1 h; matrix done 244 of 244, 12.1 h; classify superseded, 4.5 h; fix moving, 3 attempt(s) in 3 h,
+0.3 h; txt stopped, 242 clean, 2 failing, 40.7 h, inputs_age_h 0.6, current false.
+
+**txt - what is stopped, since when, what was tried.**
+- The .txt table `tools/p2w-bench/txt/RANKING-TXT.csv` was last committed 26 Dec 19:59 UTC.
+- `STATE-TXT.json` was committed 09:05 UTC (14:35 IST) on engine 13ab8be8d0b04bb7, which is the live
+  `regress.engine_fingerprint("txt")` on this tree - so the engine has not moved since the stamp.
+- The fixer commit 3b0d175d0 at 12:06 UTC (17:36 IST) edited `tools/p2w-bench/restamp_txt.py` (it now
+  calls classify_txt.py after --apply). That moved one of the three inputs health.py compares the .txt
+  stamp against (`_txt_stamp()`: engine dir, verify_txt.py, restamp_txt.py), so the stamp is rejected
+  and the age falls back to the CSV's own commit: 40.7 h, `stopped`. The scores themselves were not
+  re-derived.
+- The .txt feeder is the :20 gverify cron's plan path (`txt_gate.py --score 60`, gverify.py:1942), and
+  gverify stands down while stage.py reads fix: its last commit ca048651c at 07:04 UTC (12:34 IST)
+  says "not my stage - fix". The baseline cron's brief (BASELINE-BRIEF.md, "on any run whose phase is
+  not measure") tells a non-measure baseline run to check `stages.txt.current` and refresh the .txt
+  half when it is not True; baseline fires hourly at :00, so its next fire is 13:00 UTC (18:30 IST).
+  The fixer also re-scores the .txt table after a landing (its 09:05 UTC commit did).
+- The stop is 0.6 h old at this pass. No force action taken: the slot is free (status.py verdict IDLE,
+  no fixer claim), `round.py --phase` is fix so `--reopen` does not apply, and the corpus is not built
+  on this pod so the watchdog cannot re-score the .txt table itself (restamp_txt.ensure_inputs
+  refuses without /scratch/work/p2w).
+- **What would overturn it:** the 18:30 IST baseline fire or the next fixer run refreshing the .txt
+  half - STATE-TXT.json or RANKING-TXT.csv committed after 12:06 UTC. If the next watchdog pass still
+  reads txt stopped with current false and no .txt commit after 12:06 UTC, then the .txt table has no
+  working feeder while the phase is fix, and that pass must decide it as a feeder blocker (name the
+  fixer step that re-scores after touching restamp_txt.py, or park the txt work with
+  `classpick.py --exhaust`).
+
+**The slot.** status.py: verdict IDLE, no fixer claim, the slot is free. The last fixer release is
+e4e719c86 at 12:22:18 UTC (17:52 IST). The run before it claimed at 11:52 UTC (17:22 IST), recorded
+1 attempt (t12_word_invention, 0 documents in the class - the class table was stale), committed
+3b0d175d0 at 12:06, 46a15d2d1 at 12:17, 1d28c4f5c at 12:20 and 35e6693ee at 12:21 UTC. Nothing to
+release.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json last two closed records both carry produced_nothing:
+13:57, killed - never released the slot, 0 attempt(s), 0 document(s) improved; 14:54, killed - never
+released the slot, 2 attempt(s), 0 document(s) improved, 80.8 min. The 17:22 IST run is not closed in
+RUN-HISTORY yet.
+
+**Trend (STEP 2).** progress.py: today already has a row, nothing appended. Against 2026-12-27 all
+four columns are unchanged: Google clean 30, Google measured 244, docx open 160, txt failing 2 - a
+second consecutive flat row. Fixer attempts beside it: 3 attempt(s) in 3 h (health.py).
+
+**Phase.** round.py --phase: fix; round 1 of 3, 243 of 244 documents scored, 136 open classes.
+round.py --reopen not applicable.
+
+**Stall decision (STEP 5).** No new decision: the last trend move is the 27 Dec row (Google clean 28
+-> 30), under 24 h old; today's row is flat on all four columns. Overturned by: a document becoming
+clean in Google on the engine in the tree through an attempt.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed.
+The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id=<fixer id
+from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
+cron_id=...) then cron(action="resume", cron_id=...).
