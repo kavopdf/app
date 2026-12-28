@@ -1,57 +1,7 @@
-# Fixer report - 2026-12-29 04:15
-
-```
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 04:15 → running IST · 28 min**
+**29 Dec 2026 · slot 04:58 → running IST · 23 min**
 
-## Which stage, and the two numbers that decide it
-
-**STAGE C — new document fixing.** Google refused **0** of 244 and LibreOffice refused **0** of 244 on the
-page count, so Stage A has nothing to work. `snapshot.py` reads **68 frozen, 0 still open** — CLEAR —
-so Stage B has nothing to work either. `classpick.py` read the ceiling at **38 of 244** while
-`18_displacement` was skipped: the run reopened it (`skip.py --reset 18_displacement`) — ceiling 244
-of 244, 0 documents held back — and attempted it. The class is skipped again after the revert.
-
-## Attempt 53 — the BOX-EXACT construct: 3 CLEAN in Google, 1 check lost in Google, 2 in LO. REVERTED.
-
-`DocxWriter.spacing()`: in the auto branch, where the paragraph's tallest run is a face whose GOOGLE
-line box was measured (DejaVuSerif 1.2002 em) at size >= 9.5 pt, write
-`w:before = pitch - r_g*size`, `w:line = 20*r_g*size`, **`w:lineRule="exact"`** instead of
-`w:line="240" lineRule="auto"`. Under `exact` the two readers separate: Word and LibreOffice honour
-w:line as twips (advance = before + w:line/20 = pitch) and Google ignores w:line and lays its own box
-(advance = before + r_g*size = pitch). `-Dp2w.boxExact=0` reproduces HEAD byte for byte.
-
-Byte arm on the HEAD .docx of `313_power_of_attorney` (release `p2w-boxexact-29dec`): **GOOGLE 42/42
-and LIBREOFFICE 42/42** (41/42 Google at HEAD, failing 18_displacement alone). In the engine
-`90018e28d2cbdf9c`, **26 of 244** `word/document.xml` moved, all 26 measured in Google (release
-`p2w-boxexact-eng-29dec`, suffix `boxexacteng29`) and LO.
-
-| | HEAD `d18f7d0f42813e8d` | attempt 53 |
-|---|---:|---:|
-| Google clean, whole corpus | 30 of 244 | **33 of 244** |
-| documents becoming CLEAN | - | **3** (`310_court_judgment`, `313_power_of_attorney`, `321_auditors_report`) |
-| documents gaining a check | - | 6 (those three + `352_certificate_ornate_border`, `371_experience_certificate` 18_displacement, `405_sheet_music_lyrics` 46_text_crossing_rule) |
-| documents losing a check | - | **1** (`312_affidavit_stamp_paper` +59_shape_anchor) |
-| page-count refused | 0 | **0** (370_offer_letter stays 1 page — attempt 52 refused it) |
-| LibreOffice clean | 77 | **75** (`370_offer_letter`, `405_sheet_music_lyrics` LOSE 18_displacement) |
-
-`regress.py --check`: **REFUSED** — "312_affidavit_stamp_paper newly fails 59_shape_anchor".
-
-**Why it does not land.** LibreOffice puts a `lineRule="exact"` baseline at `0.8 * box`, so the
-construct sits `0.2 * box` = 0.24 em (2.4 pt at 10 pt) higher than the auto construct did: inside the
-0.35*size tolerance for body sizes, over the 4.5 pt cap for 24 pt text (405's three 24 pt "G" runs).
-`before` is pinned by Google's advance and `w:line` by LO's advance, so the term is forced. Tried as a
-rescue: `w:line += 0.25*r_g*size` to put LO's baseline back — LO then fails **23_line_pitch** on all
-three (313 18.5 -> 21.5, 370 18.3 -> 18.7, 405 120.0 -> 127.4). `lineRule="atLeast"` with the same
-numbers measured the same in LO (370 n_out 8 worst 4.22; 405 3 worst 5.20; 313/310/321/312 pass).
-
-**Stage D fix LANDED** (`e093b3641`): the committed build manifest was 7.5 h older than the last
-engine commit — `corpus-changed.py --status` read "changed 16 of 244", `docx-moved.py` read 12 MOVED
-against the tree's own build. Re-recorded for the engine in the tree; both now read 0 and
-`regress.py --check` PASSES. Engine back at `d18f7d0f42813e8d`, corpus 244/244 reconverted,
-`benchmarks/gverify` and `gverify-lo` restored. 1 sub-agent deployed (w:line multiple + paragraph
-mark prior art — both levers closed).
 
 ## Clean count
 
@@ -60,7 +10,7 @@ mark prior art — both levers closed).
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | d18f7d0f42813e8d |
-| Age of that measurement | 540 min |
+| Age of that measurement | 577 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -72,12 +22,12 @@ mark prior art — both levers closed).
 
 | Check-instances passing | **9873** of 10639 (92.8%) on 244 documents |
 | Check-instances still failing | **766** |
-| Kept attempts vs documents clean | **49** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **50** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **30** of those 0 were scored on the check code in the tree (sha1:7f52ee3e2); the other -30 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-09 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (36 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
@@ -88,16 +38,20 @@ mark prior art — both levers closed).
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:41 | **reverted** | 6/244 | ATTEMPT 54 (29 Dec, this run) - THE BOX-EXACT CONSTRUCT: the auto page's w:line becomes the face's own GOOGLE line box under lineRule="exact" (w:line = 1.2002*size twips, before = pitch - that box), so LibreOffice honours it as twips and Google ignores it and lays its own box - both advance the pitc |
+| 05:19 | **kept** | 0/None | INSTRUMENT FIX, not a class attempt - attempt 1. COMMIT 2a5f6c1e8. pending._google_before_rung() reads the git history of benchmarks/gverify to split a share5 regression into 'lost a Google check since the 27 Nov rung' (regression) and 'lost nothing' (regression-proxy). A --depth 1 clone has no such |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 
 ## The txt
 
@@ -112,18 +66,21 @@ mark prior art — both levers closed).
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `stagA-01` | does benchmarks/PRE-RUNG-GOOGLE.json reproduce the g | 05:19 | 05:20 | 1 min |
+| `18_dA-09` | is there an untried Google-safe lever after attempts | 05:20 | 23:49 | cross-day |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:15 → running · 28 min |
+| Slot window | 04:58 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
-| Longest silence | **10.3 min** — from 04:28:29, after `18_displacement attempt 54: box-exact construct measured 42/42 Google ` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **19 min of 27 = 70%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 55 |
+| Longest silence | **8.0 min** — from 05:10:17, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **8 min of 22 = 36%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -131,10 +88,8 @@ mark prior art — both levers closed).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `######` |
-| fix - diagnose and change the engine | **12 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#####` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -156,8 +111,106 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-```
+---
 
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+# STAGE C - what this run did, in its own words
+
+**Stage C, new document fixing.** Google refused **0** of 244 and LibreOffice refused **0** of 244
+(page count), so Stage A has nothing to work. `snapshot.py` reads **68 frozen, 0 still open, CLEAR**
+- once the clone has history - so Stage B has nothing left to work either. The gate that said
+otherwise was a clone-depth artefact, and fixing it is this run's landed patch.
+
+| | |
+|---|---:|
+| Google refused (page count) | **0** of 244 |
+| LibreOffice refused (page count) | **0** of 244 |
+| Stage B frozen rows still open | **0** of 68 (snapshot CLEAR) |
+| Google clean, on the engine in the tree | **30** of 244 |
+| Google clean, across all engines | **30** of 244 |
+| LibreOffice clean, on the engine in the tree | **77** of 244 |
+| LibreOffice clean, across all engines | **77** of 244 |
+| Engine the counts describe | d18f7d0f42813e8d |
+| Pending (live, deferred) | 129 - the gate is the snapshot, and it is clear |
+
+## The patch in hand - LANDED (Stage D), commit `2a5f6c1e8`
+
+**The Stage B gate depended on the clone depth, and on this tree it read the gate SHUT.**
+`pending._google_before_rung()` reads the git history of `benchmarks/gverify` to split a share5
+regression into "lost a Google check since the 27 Nov rung" (a real regression) and "lost nothing"
+(a proxy row). A `--depth 1` clone has no such history, and `pending.py`'s own deepen is a network
+fetch that a killed tool call leaves a stale `.git/shallow.lock` for - which is exactly what happened
+to this run at 04:59, when a 60 s tool timeout killed `round.py --claim-fixer` mid-fetch.
+
+Measured on the SAME tree, before the fix:
+
+| | shallow clone | full clone |
+|---|---:|---:|
+| `pending.py` | PENDING **183** | PENDING **129** |
+| `snapshot.py` | **NOT CLEAR** - 3 frozen rows carry no attempt record, 4 still open | **CLEAR** |
+
+The four frozen rows are all proxy rows - Google lost NO check since the rung:
+
+| frozen row | pre-rung Google | now | lost |
+|---|---|---|---:|
+| 60_page_border | 35/42 | 39/42 | none |
+| itr-computation-with-slab-table | 43/47 | 44/47 | none |
+| 332_bom_on_drawing | 43/47 | 44/47 | none |
+| 333_datasheet_spec_tables | 45/47 | 45/47 | none |
+
+**Fix:** `benchmarks/PRE-RUNG-GOOGLE.json` (213 documents, generated from the repo's own git history
+before RUNG_CUT - immutable, because the cut date is fixed) is the fallback for any document the
+history did not answer; git still wins where it can be read; the "could not classify" note is lifted
+when the cache answers; and a `shallow.lock` older than 300 s is removed before the deepen fetch.
+Verified: with git history disabled in-process (shallow simulation) the list reads count 129,
+proxy_docs 68, none of the four frozen docs in the queue, `_RUNG_UNAVAILABLE` False - identical to
+the full clone. A sub-agent compared the cache against git for all 213 documents (0 mismatches) and
+both runs row by row (identical: 129 items, 68 proxy, 139 pre-rung verdicts). `regress.py --check`
+PASS, txt gate PASS, `selfcheck.py --save` exit 0.
+
+## Rows closed
+
+- **4 frozen Stage B rows** are proxy rows: closed by the Google measurement, not by a revert
+  (snapshot now CLEAR, 0 open, 0 undecided).
+- 0 pending rows closed; 0 document became clean this run.
+
+## Attempts
+
+1 attempt recorded this run, on the pipeline itself: `ATTEMPTS.json` key
+`INSTRUMENT_proxy_split_depends_on_clone_depth` (kept, commit `2a5f6c1e8`).
+No engine attempt was made: the class the gate hands out is `18_displacement` (skipped at 53
+attempts, ceiling 38 of 244), and the second sub-agent found **no untried Google-safe lever** on it
+after attempts 49-54 - both candidates the previous run named (an ascent-box form under
+`lineRule="exact"`, and a >=24 pt scope) are refused: the first by the two advance identities and a
+LibreOffice measurement (LO pitch 14.6 pt against a drawn 15.0), the second inert (no failing run on
+the 53 solo documents is >= 24 pt; the sizes run 5.5-22.0 pt).
+
+## Subagents - 2 deployed, both landed
+
+1. `stagA-01` - does `benchmarks/PRE-RUNG-GOOGLE.json` reproduce the git-history pre-rung verdict,
+   and does pending read the same with and without history? **Yes: 213 compared, 0 mismatches;
+   129 items / 68 proxy / 139 pre-rung identical in both modes.** Caveat it found: the
+   "comparable" guard compares only the COUNT of offered checks, never the composition - a
+   pre-existing property of the git path, not introduced by the cache (6 proxy rows carry a check id
+   that no longer appears in any current record).
+   `FINDINGS/29DEC-AGENT-PRERUNG-CACHE-VERIFY-THE-PROXY-SPLIT-IS-IDENTICAL-WITHOUT-GIT-HISTORY-29DEC-agent.md`
+2. `18_dA-09` - is there an untried Google-safe lever on 18_displacement after attempts 49-54?
+   **No.** The single most testable next step it leaves is a measurement, not a construct: byte-arm
+   attempt 53's box-exact bytes onto `370_offer_letter` and `405_sheet_music_lyrics` and compare
+   HEAD's LibreOffice pitch against the source gaps per line.
+   `FINDINGS/29DEC-AGENT-18-DISPLACEMENT-NO-UNTRIED-GOOGLE-SAFE-LEVER-AFTER-ATT52-53-29DEC-agent.md`
+
+## What remains
+
+- 243 of 244 clean in Google and LibreOffice is the goal; Google is at 30, LibreOffice at 77.
+- `18_displacement` is skipped (53 attempts) and holds the ceiling at 38 of 244: 206 documents fail
+  it, 53 fail it alone. Reopening it needs a genuinely new angle - the record says there is none
+  among the Google-safe constructs tried so far.
+- The live pending list is 129 rows (deferred, not blocking).
+
+## How long the run took
+
+Claimed 04:58 IST, released about 05:40 IST - about 42 minutes.
+
+---
+*Every number read from the tools that own it: gverify.py --report, snapshot.py, pending.py,
+truthnow.py, report.py, regress.py --check, selfcheck.py. Never remembered, never estimated.*

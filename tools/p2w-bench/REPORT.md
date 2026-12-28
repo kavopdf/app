@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-29 04:15
+# Fixer report - 2026-12-29 04:58
 
 ```
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 04:15 → running IST · 28 min**
+**29 Dec 2026 · slot 04:58 → running IST · 23 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | d18f7d0f42813e8d |
-| Age of that measurement | 540 min |
+| Age of that measurement | 578 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -25,12 +25,12 @@
 
 | Check-instances passing | **9873** of 10639 (92.8%) on 244 documents |
 | Check-instances still failing | **766** |
-| Kept attempts vs documents clean | **49** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **50** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **30** of those 0 were scored on the check code in the tree (sha1:7f52ee3e2); the other -30 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-09 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (36 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
@@ -41,16 +41,20 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:41 | **reverted** | 6/244 | ATTEMPT 54 (29 Dec, this run) - THE BOX-EXACT CONSTRUCT: the auto page's w:line becomes the face's own GOOGLE line box under lineRule="exact" (w:line = 1.2002*size twips, before = pitch - that box), so LibreOffice honours it as twips and Google ignores it and lays its own box - both advance the pitc |
+| 05:19 | **kept** | 0/None | INSTRUMENT FIX, not a class attempt - attempt 1. COMMIT 2a5f6c1e8. pending._google_before_rung() reads the git history of benchmarks/gverify to split a share5 regression into 'lost a Google check since the 27 Nov rung' (regression) and 'lost nothing' (regression-proxy). A --depth 1 clone has no such |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 
 ## The txt
 
@@ -65,18 +69,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `stagA-01` | does benchmarks/PRE-RUNG-GOOGLE.json reproduce the g | 05:19 | 05:20 | 1 min |
+| `18_dA-09` | is there an untried Google-safe lever after attempts | 05:20 | 23:49 | cross-day |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:15 → running · 28 min |
+| Slot window | 04:58 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
-| Longest silence | **10.3 min** — from 04:28:29, after `18_displacement attempt 54: box-exact construct measured 42/42 Google ` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **19 min of 27 = 70%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 55 |
+| Longest silence | **8.0 min** — from 05:10:17, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **8 min of 22 = 36%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -84,10 +91,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `######` |
-| fix - diagnose and change the engine | **12 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#####` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
