@@ -65,6 +65,28 @@ def _engine_now():
     return h.hexdigest()[:16]
 
 
+def _is_current(name, rec, now):
+    """Is this Google record a verdict about the document as THIS build emits it?
+
+    THIS USED TO BE `rec["engine"] == now`, AND THAT RULE READ 3 OF 244.
+    Measured 28 Dec 2026 at the top of the Stage C run: `docpick.py` printed
+    `clean: 0 of 3 scored` and `NEXT: close 17_matched_runs ... 0 fail NOTHING ELSE ... the
+    clean count from 0 to 0`, while `gverify.py --report` printed 30 clean of 244, 244 of 244
+    current, and 53 documents one check from clean. docpick is the tool the brief names for
+    "the one thing to do now", so the run that believed it would pick a check worth nothing.
+
+    A record is also current when the `word/document.xml` it was measured on is the hash this
+    build emits - which is the reason 241 of the 244 Google rows are current. That test is
+    gverify's own `_record_current`, and classpick.py already asks it; this tool now asks the
+    same question so the two cannot disagree about what current means.
+    """
+    try:
+        import gverify as _gv
+        return bool(_gv._record_current(name, rec))
+    except Exception:
+        return bool(now and rec.get("engine") == now)
+
+
 def scored(current_only=True):
     """[(name, [failed check ids])] for every document Google scored ON THE CURRENT ENGINE.
 
@@ -85,7 +107,7 @@ def scored(current_only=True):
             continue
         if j.get("status") == "page_count_refused":
             continue
-        if current_only and now and j.get("engine") != now:
+        if current_only and now and not _is_current(os.path.basename(f)[:-5], j, now):
             continue
         out.append((os.path.basename(f)[:-5], list(j.get("failed") or [])))
     return out
