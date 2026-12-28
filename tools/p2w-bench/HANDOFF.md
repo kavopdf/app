@@ -20,19 +20,13 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 04:15 |
-| ended | still running |
-| how it ended | - |
+| ended | 04:44 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
 
-> STAGE C IS OPEN. snapshot.py: 68 frozen, 0 still open - CLEAR. Google refused 0 of 244, LibreOffice refused 0 of 244. Google clean 30 of 244, LibreOffice clean 75 of 244. Engine 2adf93eb9e144e04 unchanged.
->
-> This run re-measured 18_displacement attempt 15 on today's engine (attempt 44, reverted, 0/244): insideH->w:pBdr + spacer w:before 172->55 removes the drift (n_out 196->4, med_dy 11.1->-1.2) but the check still fails on its tail clause (worst_over_tolerance 96.5, the footer at -216 pt); on five more solo-18 ruled-table docs it changes nothing and on 402_calendar_month_grid it LOSES 59_shape_anchor.
->
-> Attempt 45 (reverted, 1/244 moved): the same arm PLUS the footer gap un-shaved (w:before 98 -> 4362) makes table-with-no-header-row 47/47 in GOOGLE and 47/47 in LIBREOFFICE (soffice, same docx). The two edits are byte-level arms on the HEAD .docx; the engine equivalent is not written yet. The shave is DocxWriter.java:2932 FOOTERGAP: cellGrowTw 4264 shaved out of the footer's before=4362, pinned 1086 (25.5%), real Google growth ~434 tw. SHAVECAP at :2904 does not fire (it tests pinned*4 < grow; 4344 >= 4264). Shaving pinned (1086) or the band bound (508) both land the footer outside LO's passing window 4322-4500; only no shave passes both. The four landed FOOTERGAP wins are 320 (52%), 341 (38%), 360 (84%), 390 (57%).
->
-> NEXT: implement insideH->pBdr in DocxWriter.tbl and the FOOTERGAP skip in the engine, measure the moved set in Google and LO; the two must land together (each alone is a regression or a no-op).
+> STAGE C. Google refused 0 of 244, LO refused 0 of 244; snapshot CLEAR; Google clean 30 of 244, LO 77. classpick ceiling 38 of 244 because 18_displacement is skipped at 53 attempts - reopened this run and attempted. ATTEMPT 53 (reverted): the BOX-EXACT construct - lineRule=exact with w:line = the face's own GOOGLE line box (1.2002*size twips) and before = pitch - that box, so LO honours w:line as twips and Google ignores it and lays its own box; BOTH advance the pitch the page drew (313 42/42 GOOGLE and 42/42 LO as a byte arm). In the engine 26 of 244 docxml moved, all measured: Google clean 30->33 (310, 313, 321), 352/371 gain 18_displacement, 405 gains 46_text_crossing_rule, 0 page-count refused, ONE Google check lost (312 +59_shape_anchor), LO loses 18_displacement on 370 and 405 (77->75); regress REFUSED. The cost is systematic: LO puts a lineRule=exact baseline at 0.8*box, so the construct sits 0.2*box (0.24 em) high; adding 0.25*r_g*size to w:line fails 23_line_pitch; lineRule=atLeast measured the same in LO. NEXT: an ascent-box form of the same idea, or a scope that keeps 24 pt text out. Also landed: Stage D - the committed DOCX-HASHES manifest was 7.5 h older than the last engine commit, re-recorded for d18f7d0f42813e8d.
 
 ## What the next run should do first
 
@@ -42,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeA-02 | defect-group-big:field | A | is there a guard-safe page-1 variant and any untried lever for 51_fiel | 08:10 | 08:30 | landed | FINDINGS/28DEC-FIELD-ATTEMPT-8-PAGE-1-SCOPED-ASCENT-BOX-IS-REFUSED-BY-THE-PAGE-1-TOP-GAP-GUARD-28DEC-fixer.md |
 | defeB-02 | defect-group-big:field | B | what run becomes 25_invisible_text and is it a checker artifact | 08:10 | 08:30 | landed | FINDINGS/28DEC-FIELD-ATTEMPT-7-THE-ASCENT-BOX-WITHOUT-THE-FOUR-GATES-LOSES-THE-SAME-25-INVISIBLE-TEXT-28DEC-fixer.md |
 | defeC-01 | stage-c | C | from benchmarks/gverify/*.json, which failing check has the most docum | 10:12 | 10:20 | landed | FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md |
 | defeD-01 | 18_displacement | D | what has been tried on 18_displacement and is there an untried google- | 10:12 | 10:20 | landed | FINDINGS/28DEC-AGENT-18_DISPLACEMENT-NO-UNTRIED-GOOGLE-SAFE-LEVER-ON-THE-53-SOLO-DOCS-28DEC-agent.md |
@@ -66,14 +59,13 @@ unfinished work, not as a result.
 | 18_dA-06 | 18_displacement | A | every Google-measured per-face line-box ratio in the record: DejaVuSer | 01:52 | 01:55 | running |  |
 | 18_dB-06 | 18_displacement | B | per-document face/size/auto-exact and per-line drift for the 53 solo-1 | 01:52 | 02:05 | running |  |
 | 18_dA-07 | 18_displacement | A | has a size-keyed or pixel-rounded auto line box been tried - no, and t | 02:36 | 21:02 | running |  |
+| 18_dA-08 | 18_displacement | A | has w:line != 240 under lineRule=auto been measured, and is a paragrap | 04:45 | 04:30 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:16` attempt 44 on 18_displacement -> reverted (0/244 moved)
-- `20:20` agent deployed: --help /  - 
 - `20:25` attempt 45 on 18_displacement -> reverted (1/244 moved)
 - `20:26` agent deployed: 18_displacement / A - is the FOOTERGAP shave of cellGrowTw wrong on table-with-no-header-row and what 
 - `20:26` agent deployed: 18_displacement / B - what is the LibreOffice displacement of the combined arm and which half breaks L
@@ -97,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:28` attempt 52 on 18_displacement -> reverted
 - `02:36` agent deployed: 18_displacement / A - has a size-keyed or pixel-rounded auto line box been tried - no, and the prior a
 - `02:36` agent landed: 18_displacement / A -> FINDINGS/29DEC-18_DISPLACEMENT-ATT52-SIZE-KEYED-AUTO-BOX-CLEARS-THREE-AND-IS-REFUSED-BY-LO-AND-312-29DEC-fixer.md
+- `04:41` attempt 53 on 18_displacement -> reverted (6/244 moved)
+- `04:45` agent deployed: 18_displacement / A - has w:line != 240 under lineRule=auto been measured, and is a paragraph-mark lin
 
 ## Where the rest of the state lives
 
