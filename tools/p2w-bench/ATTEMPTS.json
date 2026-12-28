@@ -995,33 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 46,
+  "attempts": 47,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-20 11:51",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell value that just fits its cell is broken in half by Google - give it two poi"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "spacer hairline 20tw (1pt) with dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - a floor on an exact line box is REFUTED as the cause",
-    "total": null
-   },
-   {
-    "at": "2026-12-20 11:51",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell value that just fits its cell is broken in half by Google - give it two poi"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "page-top narrowing (a spacer that is the first flow on its page keeps the old 0.70 split) at dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - w:before suppresse",
-    "total": null
-   },
    {
     "at": "2026-12-20 11:51",
     "changed": {
@@ -1242,12 +1218,26 @@
     "at": "2026-12-28 21:57",
     "outcome": "reverted",
     "reason": "attempt 46: arm15 in the ENGINE as insideH->per-cell w:tcBorders (DocxWriter.java:10058 insideHToCells + the existing sepSz tcBorders path, insideH written nil). Built engine 721ed6b09eaa90ac, 244/244 reconverted, 82 of 244 docxml moved (the full drawn-insideH population). All 82 measured in Google (release p2w-arm15cells-28dec, suffix arm15cells, 3 gcheck passes): 0 gained, 0 lost, 82 identical - table-with-no-header-row n_out still 196, med_dy 11.1 (HEAD 196/11.1), exactly the HEAD displacement detail. So Google lays w:tcBorders/w:bottom as NOTHING: the arm's measured effect (n_out 196->4) belongs to the PARAGRAPH-level w:pBdr, not to the cell border. Refuted: the cell-border form is inert on all 82; the pBdr form is the next arm."
+   },
+   {
+    "at": "2026-12-28 23:33",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "28dec fixer: 04_chars_missing attempt 8 KEPT - textbox hoist v6 (v3 patch + anchor width c"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 47: arm15 in the ENGINE as a paragraph-level w:pBdr/w:bottom on each cell's last paragraph, every row but the last, with tblBorders/insideH set to nil - SCOPED by row slack (applied only where a majority of rows hold their measured cell baseline within 20 pt of the row's bottom rule; 402_calendar_month_grid skipped, median slack 32.6 pt). Engine 166db4d8d5a8bc38, 244/244 reconverted, 84 of 244 docxml moved (402 unchanged). 10 of the 25 changed solo-18_displacement documents measured in Google (release p2w-att47b-28dec, suffix att47b-28dec): 0 gained, 3 LOST a check - 320_balance_sheet_statutory gained 25_invisible_text (46/47 -> 45/47), 325_demat_holdings_statement gained 59_shape_anchor (46/47 -> 45/47), 381_incident_report_timeline gained 25_invisible_text (46/47 -> 45/47). n_out barely moved (301 86 -> 79, 303 37 -> 37, 320 72 -> 72, 325 82 -> 80) and no document became clean. The row-slack scope did what it was built to do (402 untouched) and the arm still costs checks on documents the scope keeps, so the cost is not the row geometry. REFUTED: the paragraph-border form is not a free replacement for insideH at this scope.",
+    "total": 244
    }
   ],
-  "last": "28 Dec 20:25",
+  "last": "28 Dec 23:33",
   "last_attempt": "2026-12-28T16:27Z",
-  "last_engine": "71701eaa7",
-  "last_moved": 1,
+  "last_engine": "c2d4be4a1+9625b56542",
+  "last_moved": 0,
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
@@ -1297,13 +1287,14 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "attempt 45: arm 15 (insideH->w:pBdr + spacer before 172->55) PLUS the footer gap un-shaved (w:before 98 -> 4362) on table-with-no-header-row, byte-edited from the HEAD .docx, engine 2adf93eb9e144e04. GOOGLE 47/47 PASS (n_out 0, med_dy -1.2, pages 1, release p2w-att15d-28dec suffix att15d-28dec) and LIBREOFFICE 47/47 PASS (n_out 2 of budget 11, worst_pt 2.47, soffice + verify_google.py). The document is clean on both renderers with this pair; neither half alone does it (arm 15 alone 46/47 both; un-shaved alone 46/47 Google with n_out 196). NOT landed in the engine: arm 15 alone loses 59_shape_anchor on 402_calendar_month_grid and clears no other measured doc, and the FOOTERGAP shave (DocxWriter.java:2932, cellGrowTw 4264, pinned 1086, real Google growth ~434) has no construct-based skip condition that keeps the four landed wins (320/341/360/390) - shaving pinned 1086 or the band bound 508 both put the footer outside LO's 4322-4500 window. FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md",
+  "reason": "attempt 47: arm15 in the ENGINE as a paragraph-level w:pBdr/w:bottom on each cell's last paragraph, every row but the last, with tblBorders/insideH set to nil - SCOPED by row slack (applied only where a majority of rows hold their measured cell baseline within 20 pt of the row's bottom rule; 402_calendar_month_grid skipped, median slack 32.6 pt). Engine 166db4d8d5a8bc38, 244/244 reconverted, 84 of 244 docxml moved (402 unchanged). 10 of the 25 changed solo-18_displacement documents measured in Google (release p2w-att47b-28dec, suffix att47b-28dec): 0 gained, 3 LOST a check - 320_balance_sheet_statutory gained 25_invisible_text (46/47 -> 45/47), 325_demat_holdings_statement gained 59_shape_anchor (46/47 -> 45/47), 381_incident_report_timeline gained 25_invisible_text (46/47 -> 45/47). n_out barely moved (301 86 -> 79, 303 37 -> 37, 320 72 -> 72, 325 82 -> 80) and no document became clean. The row-slack scope did what it was built to do (402 untouched) and the arm still costs checks on documents the scope keeps, so the cost is not the row geometry. REFUTED: the paragraph-border form is not a free replacement for insideH at this scope.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1349,14 +1340,15 @@
    "attempt 42: tier 2 with the top-margin CEILING, then the FULL CORPUS measured, not a sample. 244 documents each rendered twice through soffice and scored by verify_google.py: 29 LibreOffice documents LOSE a check, 7 gain one, net -29. Worst: table-with-rotated-header 47->45 (18_displacement + 46_text_crossing_rule, 121 paragraphs), 23_timetable_grid_txtpos 47->45, 318_court_summons_form 47->45, legal-lineno-table-04 44->42, 08_two_overlapping_stamps 40->38, 60_page_border 41->39, newsletter-3col-header-footer 39->37, 14_stamp_chars_positioned_td 41->39. The ceiling was needed and works - 8 of 118 single-page documents had a debt larger than their w:pgMar top (eq-matrix-05 wants 10451 tw against 1649, 76_devanagari_table 3753 against 1322, three have w:top=0), and with it 0 of 244 carry a debt above their margin; page count changed on 0 of the 118 the pass fires on. REFUTED as landable: it buys one Google document (415_inline_images 41/42->42/42, same-run control 41/42) and costs 29 in the secondary renderer. Landed instead behind a SECOND switch P2W_LINEBOX_TIER2, default off, so P2W_LINEBOX=1 alone is byte-identical to HEAD (verified: 415 tier-1-only changes 1 paragraph, both tiers change 2).",
    "census run on 7 solo documents: rewind=0, rewindWorst=0.00, rewindWho empty on every page, overTw negative on every page - the standing rewind hypothesis names no writer. The spacer-spend=1.00 arm it leads to is already measured on 131 documents (20 Dec): 3 gained, 7 lost. No engine change made; finding committed.",
    "attempt 44 (re-measure of 22 Dec attempt 15 on engine 2adf93eb9e144e04): insideH->w:pBdr/w:bottom on every cell's last paragraph + table-top spacer w:before 172->55, applied as a byte edit to the HEAD .docx and measured in Google through gcheck (release p2w-att15-28dec, suffix att15-28dec). table-with-no-header-row: 46/47 unchanged, 18_displacement still fails, n_out 196->4 of budget 11 and med_dy 11.1->-1.2 - the drift and the table-top offset are both gone, and the residual is one 216 pt run: the page footer written as the last BODY paragraph with w:before=98 (footPart needs before >= 673 tw, 0.04*16838), no word/footer1.xml in the package. Same arm on 5 more solo-18 ruled-table docs (402_calendar_month_grid, 365_recipe_card, 29_dot_leaders_txtpos, 73_marksheet_subject_marks_grade, 16_right_aligned_amounts_txtpos, 22_invoice_four_columns_txtpos; release p2w-att15b-28dec, suffix att15b-28dec): n_out and med_dy IDENTICAL on 5 of 6, and 402_calendar_month_grid LOSES 59_shape_anchor (46/47 -> 45/47). Zero documents closed, one regression. Reverted; corpus and gverify store restored to HEAD.",
-   "attempt 45: arm 15 (insideH->w:pBdr + spacer before 172->55) PLUS the footer gap un-shaved (w:before 98 -> 4362) on table-with-no-header-row, byte-edited from the HEAD .docx, engine 2adf93eb9e144e04. GOOGLE 47/47 PASS (n_out 0, med_dy -1.2, pages 1, release p2w-att15d-28dec suffix att15d-28dec) and LIBREOFFICE 47/47 PASS (n_out 2 of budget 11, worst_pt 2.47, soffice + verify_google.py). The document is clean on both renderers with this pair; neither half alone does it (arm 15 alone 46/47 both; un-shaved alone 46/47 Google with n_out 196). NOT landed in the engine: arm 15 alone loses 59_shape_anchor on 402_calendar_month_grid and clears no other measured doc, and the FOOTERGAP shave (DocxWriter.java:2932, cellGrowTw 4264, pinned 1086, real Google growth ~434) has no construct-based skip condition that keeps the four landed wins (320/341/360/390) - shaving pinned 1086 or the band bound 508 both put the footer outside LO's 4322-4500 window. FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md"
+   "attempt 45: arm 15 (insideH->w:pBdr + spacer before 172->55) PLUS the footer gap un-shaved (w:before 98 -> 4362) on table-with-no-header-row, byte-edited from the HEAD .docx, engine 2adf93eb9e144e04. GOOGLE 47/47 PASS (n_out 0, med_dy -1.2, pages 1, release p2w-att15d-28dec suffix att15d-28dec) and LIBREOFFICE 47/47 PASS (n_out 2 of budget 11, worst_pt 2.47, soffice + verify_google.py). The document is clean on both renderers with this pair; neither half alone does it (arm 15 alone 46/47 both; un-shaved alone 46/47 Google with n_out 196). NOT landed in the engine: arm 15 alone loses 59_shape_anchor on 402_calendar_month_grid and clears no other measured doc, and the FOOTERGAP shave (DocxWriter.java:2932, cellGrowTw 4264, pinned 1086, real Google growth ~434) has no construct-based skip condition that keeps the four landed wins (320/341/360/390) - shaving pinned 1086 or the band bound 508 both put the footer outside LO's 4322-4500 window. FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md",
+   "attempt 47: arm15 in the ENGINE as a paragraph-level w:pBdr/w:bottom on each cell's last paragraph, every row but the last, with tblBorders/insideH set to nil - SCOPED by row slack (applied only where a majority of rows hold their measured cell baseline within 20 pt of the row's bottom rule; 402_calendar_month_grid skipped, median slack 32.6 pt). Engine 166db4d8d5a8bc38, 244/244 reconverted, 84 of 244 docxml moved (402 unchanged). 10 of the 25 changed solo-18_displacement documents measured in Google (release p2w-att47b-28dec, suffix att47b-28dec): 0 gained, 3 LOST a check - 320_balance_sheet_statutory gained 25_invisible_text (46/47 -> 45/47), 325_demat_holdings_statement gained 59_shape_anchor (46/47 -> 45/47), 381_incident_report_timeline gained 25_invisible_text (46/47 -> 45/47). n_out barely moved (301 86 -> 79, 303 37 -> 37, 320 72 -> 72, 325 82 -> 80) and no document became clean. The row-slack scope did what it was built to do (402 untouched) and the arm still costs checks on documents the scope keeps, so the cost is not the row geometry. REFUTED: the paragraph-border form is not a free replacement for insideH at this scope."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-28T16:26Z",
-  "skipped_at": "28 Dec 20:16",
+  "reset_at": "2026-12-28T18:03Z",
+  "skipped_at": "28 Dec 23:33",
   "state": "skipped",
   "status": "PARKED",
-  "why": "re-opened 2026-12-28T16:26Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
+  "why": "reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
