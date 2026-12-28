@@ -7002,3 +7002,4 @@
 {"t": 1798416090.6033592, "ist": "05:31:30", "ev": "beat", "d": "p2w.py: scoring 400_comic_page_speech_bubble (12 in this pass)"}
 {"t": 1798416103.143425, "ist": "05:31:43", "ev": "beat", "d": "p2w.py: scoring 402_calendar_month_grid (2 in this pass)"}
 {"t": 1798416115.8112068, "ist": "05:31:55", "ev": "beat", "d": "p2w.py: scoring 404_sudoku_grid (4 in this pass)"}
+{"t": 1798416127.5244517, "ist": "05:32:07", "ev": "beat", "d": "p2w.py: scoring 406_passport_mrz_page (6 in this pass)"}
