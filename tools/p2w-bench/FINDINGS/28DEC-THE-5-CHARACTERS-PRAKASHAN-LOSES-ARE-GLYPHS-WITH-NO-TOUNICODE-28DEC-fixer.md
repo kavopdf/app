@@ -70,3 +70,16 @@ in the PDFBox model (`PDType0Font`'s descendant encoding / `getPostScript().getN
 No engine change: the mechanism is located but the one candidate fix is refuted by measurement, so
 there is nothing to build. Nothing was reverted, the corpus was not reconverted, engine unchanged
 (`2adf93eb9e144e04`), `regress.py --check` PASS.
+
+## Addendum - the font offers no other name for it either
+
+Measured with the same probe on the same glyph (code 52, gid 52, `QNNKSG+Noto-Sans-Gurmukhi`):
+
+    postFormat=3.0   name=null      (no glyph names at all)
+    cmap(0x34 '4') = 0               (the font's Unicode cmap has no '4')
+    cmap(0x0A3F)   = 52              (its only claim on gid 52 is the vowel sign)
+
+So the character is named by neither the `/ToUnicode`, the post table, nor the Unicode cmap - the
+three places PDFBox can ask. PyMuPDF still reports `4` for that span, and PyMuPDF is the source
+side `verify_txt.py` compares against. The next question is which table PyMuPDF read, and it is a
+read-only probe: not taken this run.
