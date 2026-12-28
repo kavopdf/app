@@ -1,31 +1,32 @@
 # P2W Watchdog - Run Report
 
-**28 Dec 2026 · 03:05 IST**
+**28 Dec 2026 · 06:09 IST**
 
 > **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
 
-Nothing was stopped this pass. The flat trend row moved: a kept fixer attempt made the one-sheet form documents clean in Google, and I amended today's row so it no longer disagrees with the live tables. That overturns the previous day's stall decision. No cron was touched - this run has no cron tool - and that is recorded in BLOCKERS.md.
+This pass found nothing stopped, so no slot was released and no round was reopened. The fixer run holding the slot landed a kept attempt that moved the engine, and the store has not been re-measured on the engine it left behind, so the clean count stays STALE. The documents ranking table was stale and was rebuilt. This watchdog has no cron tool in its tool list, so no cron could be listed, paused, resumed, deleted or recreated; the exact calls it would have made are written in BLOCKERS.md.
+
 
 ## Clean count
 
-truthnow.py: **clean 2 of 244** on engine 04d72245eaacb503, newest measurement 01:24 IST. 28 row(s) pass every check but were measured on another engine and are not counted. **STALE** - 28 row(s) are not a measurement of the bytes this tree emits: do not quote this as the current count; measure, then read it again.
+truthnow.py: **clean 0 of 244** on engine 2adf93eb9e144e04, newest measurement 05:14 IST. 30 row(s) pass every check but were measured on another engine and are not counted. **STALE** - 30 row(s) are not a measurement of the bytes this tree emits: do not quote this as the current count; measure, then read it again.
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 2 of 244 | 0.6 h |
-| matrix | done | 244 of 244 | 0.6 h |
-| classify | waiting |  | 0.2 h |
-| fix | moving | 3 attempt(s) in 3 h | 0.6 h |
-| txt | moving | 242 clean, 2 failing | 0.6 h |
+| measure-google | unreadable | 3 of 244 | 0.1 h |
+| matrix | done | 244 of 244 | 0.1 h |
+| classify | waiting |  | 3.3 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.1 h |
+| txt | moving | 242 clean, 2 failing | 0.1 h |
 
 ## Trend
 
-| | 2026-12-26 | 2026-12-27 | |
+| | 2026-12-27 | 2026-12-28 | |
 |:--|--:|--:|:--|
-| Google clean | 28 | **30** | +2 |
+| Google clean | 30 | **30** | no change |
 | Google measured | 244 | **244** | no change |
 | .docx open | 160 | **160** | no change |
 | .txt failing | 2 | **2** | no change |

@@ -1716,3 +1716,49 @@ paused or resumed. The exact calls that are not available: cron(action="list");
 cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
 cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
 next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 28 Dec 06:10 IST — nothing stopped; the fixer landed a kept attempt at 06:04 that moved the engine; trend row flat on all four columns; truthnow STALE clean 0 of 244 on engine 2adf93eb9e144e04; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 0 of 244, engine 2adf93eb9e144e04, measured 54 min ago,
+STALE — 30 rows pass every check but were measured on another engine and are not counted. The engine
+moved at 06:04 (commit 71701eaa7) after the newest measurement at 05:14, so the store has not been
+re-measured on the engine in the tree. Do not quote 0 as the current count; measure, then read again.
+
+**Stages** (health.py): measure-google unreadable 3 of 244, 0.1 h — 241 of 244 verdicts carry a
+word/document.xml hash whose .docx is not on this pod, so this pod cannot compare the store to the
+engine in the tree; that is a corpus not built here, not a stage that stopped. matrix done 244 of
+244, 0.1 h. classify waiting, 3.3 h. fix moving, 4 attempt(s) in 3 h, 0.1 h. txt moving, 242 clean,
+2 failing, 0.1 h. health.py --stalled exited 0: nothing is stopped. round.py --phase: fix. No reopen
+was needed or run.
+
+**The fixer is alive and moved the engine.** Commit 71701eaa7 at 06:04 IST — defect-group-big:font
+attempt 10/10 KEPT, engine 2adf93eb9e144e04, the fixer's own re-measure Google 29->30 of 47. The run
+holding the slot started 04:53. status.py read SILENT at 06:09 (no beacon 14 min, claim 14 min old,
+inside a scoring step) — that is a live run between beacons, not a dead slot, and no release was made.
+defect-group-big:font has reached 10 attempts and ATTEMPTS.json now marks it state skipped ("reached
+10 attempts without closing"); classpick.py refuses with "PENDING FIRST: 3 frozen row(s) carry no
+attempt record: page-count:60_page_border, regression:332_bom_on_drawing,
+regression:333_datasheet_spec_tables" — that gate is what the next fixer run meets, not this pass.
+
+**Trend (STEP 2).** progress.py appended 2026-12-28: google clean 30, google 244, docx open 160, txt
+failing 2. Against 2026-12-27 all four columns are unchanged (30 / 244 / 160 / 2). A row that does
+not move is the signal: docx open 160 and txt failing 2 are unchanged from the previous row, with
+fix 4 attempt(s) in 3 h beside it (health.py) and 10 attempts on defect-group-big:font (ATTEMPTS.json).
+The engine moved at 06:04 after the store's newest measurement at 05:14, so today's row reads the
+store before the kept attempt; the next pass should read it against the restamped store.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json last two closed records both produced nothing: 23:15
+killed - never released the slot, 5 attempt(s), 0 document(s) improved, 307.5 min; 04:22 released the
+slot itself (forced), 1 attempt(s), 0 document(s) improved, 24.9 min. The run that started 04:53 has
+since landed a kept attempt (71701eaa7), so this is not read as a continuing stall.
+
+**Documents table.** docs-rank.py --check exited 1 (STALE); rebuilt with docs-rank.py: 198 failing,
+28 clean, 0 refused, 18 stale; --check then exited 0.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned only unrelated Hugging Face, Google Drive and
+Google Sheets operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created,
+paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
+cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
+next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
