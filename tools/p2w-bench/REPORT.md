@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 12:58 → running IST · 44 min**
+**28 Dec 2026 · slot 12:58 → 13:43 IST · 45 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 508 min |
+| Age of that measurement | 510 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 04_cA-02, t01_A-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
@@ -54,6 +54,8 @@
 
 ### The run before this one said
 
+>
+>
 > Stage C opened today (refusals 0/0, snapshot CLEAR). This run deployed two sub-agents and
 > measured the two classes the gate points at; it landed no engine change, so no document became
 > clean.
@@ -110,12 +112,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 12:58 → running · 44 min |
+| Slot window | 12:58 → 13:43 · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 82 |
+| Tool beats | 87 |
 | Longest silence | **26.4 min** — from 13:12:38, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **28 min of 44 = 64%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **28 min of 45 = 63%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,9 +125,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `######` |
 | build - compiling the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `#############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 

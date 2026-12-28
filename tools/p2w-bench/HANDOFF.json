@@ -263,7 +263,7 @@
    "expected": "done: 50 of 61 carry wps:txbx (33 fully hoistable), 11 are eq/script loss in the docx; ledger 2 of 3 attempts used",
    "deployed": "13:42",
    "status": "landed",
-   "finding": "",
+   "finding": "FINDINGS/28DEC-04_cA-02-CENSUS-04CHARSMISSING-61-DOCS-50-TEXTBOX-11-IN-DOCX-28DEC-agent.md",
    "deployed_at": "2026-12-28T13:42",
    "landed_at": "2026-12-28T13:42"
   },
@@ -275,7 +275,7 @@
    "expected": "done: the loss is upstream in PdfToWord same-baseline mate claiming (6019/6107/6176), not TxtWriter; t01 skipped at 4 attempts",
    "deployed": "13:42",
    "status": "landed",
-   "finding": "",
+   "finding": "FINDINGS/28DEC-t01_A-01-WHY-EQ-INLINE-01-LOSES-T01-THE-LOSS-IS-UPSTREAM-28DEC-agent.md",
    "deployed_at": "2026-12-28T13:42",
    "landed_at": "2026-12-28T13:42"
   }
