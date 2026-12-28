@@ -8925,3 +8925,4 @@
 {"t": 1798490220.95624, "ist": "02:07:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798490230.3206618, "ist": "02:07:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798490281.710112, "ist": "02:08:01", "ev": "beat", "d": "attempt 52: size-keyed DejaVuSerif auto box (>=9.5pt), building"}
+{"t": 1798490374.4112284, "ist": "02:09:34", "ev": "beat", "d": "attempt 52: engine built, converting corpus"}
