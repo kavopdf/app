@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-28 18:23
+# Fixer report - 2026-12-28 20:12
 
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 18:23 → running IST · 35 min**
+**28 Dec 2026 · slot 20:12 → running IST · 15 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 824 min |
+| Age of that measurement | 914 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (26 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - subagents: 3 deployed vs no FINDINGS filename carries --he-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (27 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -41,15 +41,47 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:24 | **reverted** | None/None | attempt 6: hoist v3 + anchorBox hoist width clamp + hoist flow-preservation + merge-baseline-paragraphs _continues threshold 0.75*natural. Google (release p2w-hoistv5-28dec, suffix hoistv5, 13/13 measured, 0 refused): 323_credit_card 36->42, 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-0 |
+| 20:16 | **reverted** | 0/244 | attempt 44 (re-measure of 22 Dec attempt 15 on engine 2adf93eb9e144e04): insideH->w:pBdr/w:bottom on every cell's last paragraph + table-top spacer w:before 172->55, applied as a byte edit to the HEAD .docx and measured in Google through gcheck (release p2w-att15-28dec, suffix att15-28dec). table-wi |
+| 20:25 | **reverted** | 1/244 | attempt 45: arm 15 (insideH->w:pBdr + spacer before 172->55) PLUS the footer gap un-shaved (w:before 98 -> 4362) on table-with-no-header-row, byte-edited from the HEAD .docx, engine 2adf93eb9e144e04. GOOGLE 47/47 PASS (n_out 0, med_dy -1.2, pages 1, release p2w-att15d-28dec suffix att15d-28dec) and  |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing became clean this run because the arm that does make a document clean on both renderers
+> needs two engine changes and only the byte-level pair was measured.
+>
+> The re-measure the previous run asked for was taken first: 18_displacement attempt 15
+> (`insideH` -> `w:pBdr/w:bottom` on every cell's last paragraph plus the table-top spacer
+> `w:before 172 -> 55`) on today's engine 2adf93eb9e144e04, through a live Google render. It
+> reproduces the 22 Dec numbers exactly on `table-with-no-header-row` - n_out 196 -> 4 of budget
+> 11, med_dy 11.1 -> -1.2 - and the check still fails on its tail clause: the four remaining
+> out-runs are the page footer at -216 pt. On five more solo-18 ruled-table documents the arm
+> changes nothing, and on `402_calendar_month_grid` it LOSES `59_shape_anchor` (46/47 -> 45/47).
+> So arm 15 alone is a regression on one document and a gain on none: attempt 44, reverted.
+>
+> The footer is the whole remainder, and the engine put it there: `DocxWriter.java:2932` FOOTERGAP
+> shaves the footer's `w:before` by `cellGrowTw` 4264 tw (26 rows x 164 tw of Google cell line
+> box), leaving 98. Un-shaved (4362) the footer lands 21.7 pt too low and the page is still one
+> page; shaved it lands 213.2 pt too high - the measured -191.5 -> +21.7. So the correct shave for
+> this document is ~434 tw, not 4264.
+>
+> With both edits on the HEAD .docx the document is clean on BOTH renderers: Google 47/47
+> (n_out 0, med_dy -1.2) and LibreOffice 47/47 (n_out 2 of budget 11, worst 2.47 pt) - attempt 45,
+> recorded reverted because nothing landed in the engine.
+>
+> Why it was not landed in the engine this run: the table half alone loses 59_shape_anchor on 402
+> and clears nothing; and the FOOTERGAP half has no construct-based skip that keeps the four
+> landed wins (320, 341, 360, 390 all declare the cell box Google already lays, so charging only
+> the box difference would take their shave away). Shaving the pinned amount (1086) or the band
+> bound (508) both put the footer outside LibreOffice's passing window (4322-4500 tw); only "no
+> shave" passes both. A second sub-agent measured the LO leg to confirm the pair really is 47/47
+> there, and the first named the exact lines and the arithmetic.
+
+### The run before this one said
 
 > The clean count did not move because this run changed no engine code, and that was the decision the
 > measurement forced.
@@ -79,9 +111,8 @@
 > characters are glyphs with no /ToUnicode, and the obvious fix - resolving the glyph through the
 > font's own cmap - is refuted because that cmap maps gid 52 to U+0A3F, not to the `4` the source
 > says.
-
-### The run before this one said
-
+>
+>
 > Nothing became clean this run because the one arm worth taking - the textbox hoist, which the
 > previous run had narrowed to two LibreOffice regressions - is now measured to the last detail and
 > still refused by the docx gate.
@@ -140,8 +171,10 @@
 > Accounts share 6% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 17% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 13% of their significant words - a different account (the cut is 50%).
 
-Accounts share 13% of their significant words - a different account (the cut is 50%).
+Accounts share 14% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -158,19 +191,20 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-01` | is 18_displacement a false positive on 413/414/415 - | 18:57 | 18:58 | 1 min |
-| `18_dB-01` | were the 14 refuted arms measured on an engine older | 18:57 | 18:58 | 1 min |
+| `--he-01` | --help | 20:20 | - | - |
+| `18_dA-02` | is the FOOTERGAP shave of cellGrowTw wrong on table- | 20:26 | 20:26 | not recorded |
+| `18_dB-02` | what is the LibreOffice displacement of the combined | 20:26 | 20:26 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:23 → running · 35 min |
+| Slot window | 20:12 → running · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 12 |
-| Longest silence | **29.5 min** — from 18:24:49, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **32 min of 33 = 98%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 33 |
+| Longest silence | **5.0 min** — from 20:20:29, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **11 min of 13 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -178,8 +212,9 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
+| fix - diagnose and change the engine | **7 min** | `############` |
+| record - attempt, handoff, class rows | **3 min** | `######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -192,9 +227,9 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 130. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 131. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 130 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 131 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

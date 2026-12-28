@@ -748,7 +748,7 @@
   "suspect": 1
  },
  "04_chars_missing": {
-  "attempts": 2,
+  "attempts": 7,
   "first_seen": null,
   "history": [
    {
@@ -774,24 +774,67 @@
     "outcome": "reverted",
     "reason": "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-linen",
     "total": 243
+   },
+   {
+    "at": "2026-12-28 13:39",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "28dec fixer: Stage B defect-group-big:font attempt 10/10 KEPT - per-piece face in a paragr"
+    },
+    "completed": 0,
+    "moved": 9,
+    "outcome": "reverted",
+    "reason": "attempt 3/3: the textbox hoist (FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch) plus the stamp guard the 07 Dec finding asked for (ctx.inHoist set around stampBox's anchorShape, so a stamp stays a box). Built engine be18fcd95db3a4c5, 244 converted, 32 of 244 docxml moved. GOOGLE measured on all 32 through gcheck (release p2w-txbxhoist-28dec, suffix hoist28dec): 9 documents GAIN checks (20_numbered_list 36->42, 323_credit_card 36->40, 69_two_col 31->35, gst-invoice 32->35, 80_gstin 35->37, 311_fir 42->44, 65_two_col 34->35, 66_two_col 35->36, Prakashan 30->31), 2 LOSE (400_comic_page_speech_bubbles 35->33, legal-lineno-table-04 39->38) and 5 become PAGE-COUNT REFUSED (322_mutual_fund_factsheet, 330_cad_drawing_sheet, 331_pid_diagram, eq-matrix-05, magazine-2col-pullquote-spanning: 2 pages for 1). LibreOffice 23 worse / 1 better. A refusal on Google is not a trade: Stage A forbids it and regress.py refuses a newly refused document. Reverted, engine back to 2adf93eb9e144e04, corpus reconverted, stores restored, gverify google 30 clean of 244 / libreoffice 75 / refused 0 of 244 both gates, snapshot CLEAR.",
+    "total": 244
+   },
+   {
+    "at": "2026-12-28 15:40",
+    "outcome": "reverted",
+    "reason": "attempt 4 (row reset): textbox hoist PLUS a page-level fit rule (hoist only when the page's written+google-extra fits the budget; a page that overruns is rewritten with hoistOff so its boxes stay anchored). Built, 244 converted. Google measured on every moved document: v1 hoist-only 32 moved - 9 gain, 2 lose, 5 page-count refused; v2 page-fit 11 moved - 1 gain (323_credit_card 36->40), 2 lose (400_comic 35->33, legal-lineno-table-04 39->38), 2 refused (331_pid_diagram, eq-matrix-05). The two losses are the hoisted run written with no w:rFonts and no w:color (53_embedded_faces, 34b_span_colour_match); the refusals are pages whose Google overrun the model does not see. Reverted, corpus at HEAD 244/244, regress PASS"
+   },
+   {
+    "at": "2026-12-28 16:18",
+    "outcome": "reverted",
+    "reason": "attempt 5: textbox hoist v3 = hoist + page-level fit rule + run face/colour preserved + googleLineExcessTw charged for hoisted lines. 244 converted, 8 moved, all 8 measured in Google: 323_credit_card 36->42, policy-2col 32->34, 0 lose, 0 page-count refused (v2's 2 losses and 2 refusals both gone). REFUSED by the docx gate: rank.py over the full 243-row rescore reads REGRESSION 2 worse on the LO share5 proxy (eq-inline-01 33.09->47.57, policy-2col 6.38->13.80). Reverted, corpus at HEAD, regress PASS"
+   },
+   {
+    "at": "2026-12-28 17:58",
+    "outcome": "reverted",
+    "reason": "attempt 5 (row reset): hoist v3 (FINDINGS/TXBX-HOIST-V3-28DEC.patch) + anchorBox hoist width clamp + hoist flow-preservation after a zero-gap anchor + merge-baseline-paragraphs indent guard. LO: eq-inline-01 33.09->19.37, policy-2col 6.38 (bytes=HEAD). Google (gcheck release p2w-hoistv4-28dec suffix hoistv4, 15 of 23 moved measured): 323_credit_card 36->42, eq-inline-01 33->34, BUT eq-matrix-05 32/42 ok -> page_count_refused (the merge guard stops its 2 merges, 204->188 paragraphs). A page-count refusal reopens Stage A. REVERTED, engine 2adf93eb9e144e04, corpus 244/244 reconverted, 0 moved, regress PASS. FINDINGS/28DEC-HOIST-V4-ALL-THREE-FIXES-MEASURED-EQ-MATRIX-05-BECOMES-A-REFUSAL-28DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-28 18:24",
+    "outcome": "reverted",
+    "reason": "attempt 6: hoist v3 + anchorBox hoist width clamp + hoist flow-preservation + merge-baseline-paragraphs _continues threshold 0.75*natural. Google (release p2w-hoistv5-28dec, suffix hoistv5, 13/13 measured, 0 refused): 323_credit_card 36->42, 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-01 33->34, policy-2col 32->33, but 65_two_col_full_width_figure_caption 34->33 (lost 23_line_pitch). LO share@5px all equal or better: eq-inline-01 33.09->20.77, policy-2col 6.38->2.36, 66_two_col 78.06->7.28, 69_two_col 17.71->3.38, 65_two_col 12.16->3.44, 322_mutual_fund 7.04->0.00, 323_credit_card 4.55->0.05, gst-invoice 46.21->41.50. REVERTED: a Google check lost is a regression. Threshold 0.96 leaves eq-inline-01 at 48.2. FINDINGS/28DEC-HOIST-V5-RATIO-GATE-5-GOOGLE-GAINS-LO-ALL-BETTER-ONE-GOOGLE-CHECK-LOST-65-TWO-COL-28DEC-fixer.md"
    }
   ],
-  "last": null,
-  "last_engine": "53cf3289",
-  "last_moved": 3,
-  "last_moved_from": "proxy",
-  "last_total": 243,
+  "last": "28 Dec 13:39",
+  "last_attempt": "2026-12-28T12:54Z",
+  "last_engine": "71701eaa7",
+  "last_moved": 9,
+  "last_moved_from": "google",
+  "last_total": 244,
   "outcomes": [
    "lead",
+   "reverted",
+   "reverted",
+   "reverted",
+   "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-lineno-table-04 0.00->15.18, fixed to 0.90 by an inColumn guard; then 5 stamps 2.77->12.70, 3 equations, 311_fir, 69_two_col, 331_pid, 20_numbered). Proxy is structurally the wrong instrument: LibreOffice honours wps:txbx, Google drops it, so the change can only look worse on the gate and better in Google (04 Dec census: 42/42 vs 35/42 on 65_two_col). Patch stashed, not deleted. FINDINGS/TXBX-HOIST-PORTED-MEASURED-AND-BLOCKED-BY-THE-PROXY-07DEC-fixer.md",
+  "reason": "attempt 3/3: the textbox hoist (FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch) plus the stamp guard the 07 Dec finding asked for (ctx.inHoist set around stampBox's anchorShape, so a stamp stays a box). Built engine be18fcd95db3a4c5, 244 converted, 32 of 244 docxml moved. GOOGLE measured on all 32 through gcheck (release p2w-txbxhoist-28dec, suffix hoist28dec): 9 documents GAIN checks (20_numbered_list 36->42, 323_credit_card 36->40, 69_two_col 31->35, gst-invoice 32->35, 80_gstin 35->37, 311_fir 42->44, 65_two_col 34->35, 66_two_col 35->36, Prakashan 30->31), 2 LOSE (400_comic_page_speech_bubbles 35->33, legal-lineno-table-04 39->38) and 5 become PAGE-COUNT REFUSED (322_mutual_fund_factsheet, 330_cad_drawing_sheet, 331_pid_diagram, eq-matrix-05, magazine-2col-pullquote-spanning: 2 pages for 1). LibreOffice 23 worse / 1 better. A refusal on Google is not a trade: Stage A forbids it and regress.py refuses a newly refused document. Reverted, engine back to 2adf93eb9e144e04, corpus reconverted, stores restored, gverify google 30 clean of 244 / libreoffice 75 / refused 0 of 244 both gates, snapshot CLEAR.",
   "reasons": [
    "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md",
-   "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-lineno-table-04 0.00->15.18, fixed to 0.90 by an inColumn guard; then 5 stamps 2.77->12.70, 3 equations, 311_fir, 69_two_col, 331_pid, 20_numbered). Proxy is structurally the wrong instrument: LibreOffice honours wps:txbx, Google drops it, so the change can only look worse on the gate and better in Google (04 Dec census: 42/42 vs 35/42 on 65_two_col). Patch stashed, not deleted. FINDINGS/TXBX-HOIST-PORTED-MEASURED-AND-BLOCKED-BY-THE-PROXY-07DEC-fixer.md"
+   "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-lineno-table-04 0.00->15.18, fixed to 0.90 by an inColumn guard; then 5 stamps 2.77->12.70, 3 equations, 311_fir, 69_two_col, 331_pid, 20_numbered). Proxy is structurally the wrong instrument: LibreOffice honours wps:txbx, Google drops it, so the change can only look worse on the gate and better in Google (04 Dec census: 42/42 vs 35/42 on 65_two_col). Patch stashed, not deleted. FINDINGS/TXBX-HOIST-PORTED-MEASURED-AND-BLOCKED-BY-THE-PROXY-07DEC-fixer.md",
+   "attempt 3/3: the textbox hoist (FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch) plus the stamp guard the 07 Dec finding asked for (ctx.inHoist set around stampBox's anchorShape, so a stamp stays a box). Built engine be18fcd95db3a4c5, 244 converted, 32 of 244 docxml moved. GOOGLE measured on all 32 through gcheck (release p2w-txbxhoist-28dec, suffix hoist28dec): 9 documents GAIN checks (20_numbered_list 36->42, 323_credit_card 36->40, 69_two_col 31->35, gst-invoice 32->35, 80_gstin 35->37, 311_fir 42->44, 65_two_col 34->35, 66_two_col 35->36, Prakashan 30->31), 2 LOSE (400_comic_page_speech_bubbles 35->33, legal-lineno-table-04 39->38) and 5 become PAGE-COUNT REFUSED (322_mutual_fund_factsheet, 330_cad_drawing_sheet, 331_pid_diagram, eq-matrix-05, magazine-2col-pullquote-spanning: 2 pages for 1). LibreOffice 23 worse / 1 better. A refusal on Google is not a trade: Stage A forbids it and regress.py refuses a newly refused document. Reverted, engine back to 2adf93eb9e144e04, corpus reconverted, stores restored, gverify google 30 clean of 244 / libreoffice 75 / refused 0 of 244 both gates, snapshot CLEAR."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "reset_at": "2026-12-28T12:54Z",
+  "skipped_at": "28 Dec 13:39",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "re-opened 2026-12-28T12:54Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T12:28Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T10:48Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T10:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "06_rect_paid_stamp_red_transparent": {
   "attempts": 1,
@@ -932,21 +975,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 43,
+  "attempts": 44,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-20 10:04",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
-    },
-    "completed": 0,
-    "moved": 1,
-    "outcome": "kept",
-    "reason": "cell slack (DocxWriter GOOGLE_CELL_SLACK_TW=40): a cell the page drew on ONE line that fits its declared width by less than 40 tw is broken in half by Google and only by Google - measured dose-respons",
-    "total": 56
-   },
    {
     "at": "2026-12-20 11:27",
     "changed": {
@@ -1174,12 +1205,24 @@
     "outcome": "reverted",
     "reason": "census run on 7 solo documents: rewind=0, rewindWorst=0.00, rewindWho empty on every page, overTw negative on every page - the standing rewind hypothesis names no writer. The spacer-spend=1.00 arm it leads to is already measured on 131 documents (20 Dec): 3 gained, 7 lost. No engine change made; finding committed.",
     "total": null
+   },
+   {
+    "at": "2026-12-28 20:16",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "28dec fixer: Stage B defect-group-big:font attempt 10/10 KEPT - per-piece face in a paragr"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 44 (re-measure of 22 Dec attempt 15 on engine 2adf93eb9e144e04): insideH->w:pBdr/w:bottom on every cell's last paragraph + table-top spacer w:before 172->55, applied as a byte edit to the HEAD .docx and measured in Google through gcheck (release p2w-att15-28dec, suffix att15-28dec). table-with-no-header-row: 46/47 unchanged, 18_displacement still fails, n_out 196->4 of budget 11 and med_dy 11.1->-1.2 - the drift and the table-top offset are both gone, and the residual is one 216 pt run: the page footer written as the last BODY paragraph with w:before=98 (footPart needs before >= 673 tw, 0.04*16838), no word/footer1.xml in the package. Same arm on 5 more solo-18 ruled-table docs (402_calendar_month_grid, 365_recipe_card, 29_dot_leaders_txtpos, 73_marksheet_subject_marks_grade, 16_right_aligned_amounts_txtpos, 22_invoice_four_columns_txtpos; release p2w-att15b-28dec, suffix att15b-28dec): n_out and med_dy IDENTICAL on 5 of 6, and 402_calendar_month_grid LOSES 59_shape_anchor (46/47 -> 45/47). Zero documents closed, one regression. Reverted; corpus and gverify store restored to HEAD.",
+    "total": 244
    }
   ],
-  "last": "23 Dec 07:21",
-  "last_engine": "d891234b6",
-  "last_moved": 1,
-  "last_moved_from": "google",
+  "last": "28 Dec 20:16",
+  "last_engine": "71701eaa7",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
    "lead",
@@ -1225,13 +1268,14 @@
    "lead",
    "kept",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "census run on 7 solo documents: rewind=0, rewindWorst=0.00, rewindWho empty on every page, overTw negative on every page - the standing rewind hypothesis names no writer. The spacer-spend=1.00 arm it leads to is already measured on 131 documents (20 Dec): 3 gained, 7 lost. No engine change made; finding committed.",
+  "reason": "attempt 44 (re-measure of 22 Dec attempt 15 on engine 2adf93eb9e144e04): insideH->w:pBdr/w:bottom on every cell's last paragraph + table-top spacer w:before 172->55, applied as a byte edit to the HEAD .docx and measured in Google through gcheck (release p2w-att15-28dec, suffix att15-28dec). table-with-no-header-row: 46/47 unchanged, 18_displacement still fails, n_out 196->4 of budget 11 and med_dy 11.1->-1.2 - the drift and the table-top offset are both gone, and the residual is one 216 pt run: the page footer written as the last BODY paragraph with w:before=98 (footPart needs before >= 673 tw, 0.04*16838), no word/footer1.xml in the package. Same arm on 5 more solo-18 ruled-table docs (402_calendar_month_grid, 365_recipe_card, 29_dot_leaders_txtpos, 73_marksheet_subject_marks_grade, 16_right_aligned_amounts_txtpos, 22_invoice_four_columns_txtpos; release p2w-att15b-28dec, suffix att15b-28dec): n_out and med_dy IDENTICAL on 5 of 6, and 402_calendar_month_grid LOSES 59_shape_anchor (46/47 -> 45/47). Zero documents closed, one regression. Reverted; corpus and gverify store restored to HEAD.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1275,11 +1319,12 @@
    "body line box: w:line=13 exact -> Google's own 1.18em with the placing gap compensated. 415_inline_images 40/42 -> 41/42 in Google, 18_displacement cleared, LO 41/42 on both arms. NOT landed: 8002 such paragraphs in 164 of 244 docs need a whole-corpus Google pass.",
    "linebox tier 2 was DEAD CODE (debt set to 0 after the loop, never incremented); implemented it: a paragraph whose w:before cannot pay now raises its box and its surplus is added to a debt taken off w:pgMar/@w:top, limited to one-page sources. Corpus census: 7345 paragraphs in 112 of 244 docs carry a box below Google's floor; tier 1 alone reached 1 of 415_inline_images' 2 paragraphs. MEASURED IN GOOGLE, same-run control: 415_inline_images 41/42 FAIL(18_displacement) -> 42/42 PASS. On the 6 biggest solo-18 documents the arm lowers the magnitude but clears none: purchase-order med_dy 32.0->24.4 worst 164.2->156.7; gst-invoice med 31.3->17.4 worst 106.0->92.0 n_out 101->92; insurance-policy-schedule med 24.9->17.4 n_out 105->97; two-tables-stacked med 14.5->9.1 worst 50.5->14.0; eway-bill med 33.1->21.2; electricity-bill worst 71.7->64.1. LibreOffice: no document loses a check (415, 324_loan_amortisation_schedule 1490 paras, bank-statement-5-pages, purchase-order, gst-invoice all identical pass counts). CORRECTION to 22DEC claim 'worth up to 47 documents': only 19 of the 47 solo-18 documents carry the construct at all (28 have zero exact line boxes); the arm reaches 19 and clears 1. Residual displacement on the other 18 is table row placement, not the line box.",
    "attempt 42: tier 2 with the top-margin CEILING, then the FULL CORPUS measured, not a sample. 244 documents each rendered twice through soffice and scored by verify_google.py: 29 LibreOffice documents LOSE a check, 7 gain one, net -29. Worst: table-with-rotated-header 47->45 (18_displacement + 46_text_crossing_rule, 121 paragraphs), 23_timetable_grid_txtpos 47->45, 318_court_summons_form 47->45, legal-lineno-table-04 44->42, 08_two_overlapping_stamps 40->38, 60_page_border 41->39, newsletter-3col-header-footer 39->37, 14_stamp_chars_positioned_td 41->39. The ceiling was needed and works - 8 of 118 single-page documents had a debt larger than their w:pgMar top (eq-matrix-05 wants 10451 tw against 1649, 76_devanagari_table 3753 against 1322, three have w:top=0), and with it 0 of 244 carry a debt above their margin; page count changed on 0 of the 118 the pass fires on. REFUTED as landable: it buys one Google document (415_inline_images 41/42->42/42, same-run control 41/42) and costs 29 in the secondary renderer. Landed instead behind a SECOND switch P2W_LINEBOX_TIER2, default off, so P2W_LINEBOX=1 alone is byte-identical to HEAD (verified: 415 tier-1-only changes 1 paragraph, both tiers change 2).",
-   "census run on 7 solo documents: rewind=0, rewindWorst=0.00, rewindWho empty on every page, overTw negative on every page - the standing rewind hypothesis names no writer. The spacer-spend=1.00 arm it leads to is already measured on 131 documents (20 Dec): 3 gained, 7 lost. No engine change made; finding committed."
+   "census run on 7 solo documents: rewind=0, rewindWorst=0.00, rewindWho empty on every page, overTw negative on every page - the standing rewind hypothesis names no writer. The spacer-spend=1.00 arm it leads to is already measured on 131 documents (20 Dec): 3 gained, 7 lost. No engine change made; finding committed.",
+   "attempt 44 (re-measure of 22 Dec attempt 15 on engine 2adf93eb9e144e04): insideH->w:pBdr/w:bottom on every cell's last paragraph + table-top spacer w:before 172->55, applied as a byte edit to the HEAD .docx and measured in Google through gcheck (release p2w-att15-28dec, suffix att15-28dec). table-with-no-header-row: 46/47 unchanged, 18_displacement still fails, n_out 196->4 of budget 11 and med_dy 11.1->-1.2 - the drift and the table-top offset are both gone, and the residual is one 216 pt run: the page footer written as the last BODY paragraph with w:before=98 (footPart needs before >= 673 tw, 0.04*16838), no word/footer1.xml in the package. Same arm on 5 more solo-18 ruled-table docs (402_calendar_month_grid, 365_recipe_card, 29_dot_leaders_txtpos, 73_marksheet_subject_marks_grade, 16_right_aligned_amounts_txtpos, 22_invoice_four_columns_txtpos; release p2w-att15b-28dec, suffix att15b-28dec): n_out and med_dy IDENTICAL on 5 of 6, and 402_calendar_month_grid LOSES 59_shape_anchor (46/47 -> 45/47). Zero documents closed, one regression. Reverted; corpus and gverify store restored to HEAD."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-22T05:01Z",
-  "skipped_at": "23 Dec 07:21",
+  "reset_at": "2026-12-28T13:20Z",
+  "skipped_at": "28 Dec 20:16",
   "state": "skipped",
   "status": "PARKED",
   "why": "reached 10 attempts without closing (skip.py limit)"
@@ -1799,6 +1844,21 @@
   "attempts": 1,
   "history": [],
   "last_attempt": "2026-12-07T14:25Z",
+  "state": "open"
+ },
+ "INSTRUMENT_classpick_rotation_blind_to_the_skip_ledger": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-28 14:22",
+    "outcome": "kept",
+    "reason": "classpick's dead set was ROTATION.json's two hand-written entries and exhausted() had no caller, so it suggested 04_chars_missing (.docx) and t15_page_width (.txt) - both state=skipped in skip.py's ledger, the .txt row keyed TXT_PAGE_WIDTH. Fixed: attempts_for follows TXT_CHECK_LEDGER, decide() calls exhausted() and unions skipped_classes(), _pick leaves a dead current class, --status shows the same set. Measured: .docx suggestion 04_chars_missing -> 51_field_values, .txt t15_page_width -> t12_word_invention, dead set 2 -> 93. regress.py --check PASS, selfcheck --save exit 0, engine unchanged."
+   }
+  ],
+  "last_attempt": "2026-12-28T08:52Z",
+  "outcomes": [
+   "kept"
+  ],
   "state": "open"
  },
  "INSTRUMENT_docx_gate_blind_to_the_change": {
@@ -8643,7 +8703,7 @@
   "status": "OPEN"
  },
  "t12_word_invention": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -8657,18 +8717,26 @@
     "outcome": "kept",
     "reason": "t12 charged the writer for a character the source census holds as a control code. eq-matrix-05: source U+0015 x1 and U+0014 x1 where the .txt carries the '[' and ']' the page draws (source line '\\x15 \\x14x' vs txt '[      ]'). Forgive non-alphanumeric surplus up to the number of control codes the page drew - the same shape as the existing tick budget. eq-matrix-05 1->0. Full corpus 1 better, 0 worse. txt 239->240 of 244. gate PASS.",
     "total": null
+   },
+   {
+    "at": "2026-12-28 17:51",
+    "outcome": "reverted",
+    "reason": "measured the suggested class's document set from txt/RANKING-TXT.csv: 0 rows fail t12_word_invention - the only failing rows are 2 on t01_word_accuracy. The class existed only in the 25 Dec txt/DEFECT-CLASSES-TXT.md (stale since 26 Dec). Root cause: restamp_txt.py --apply writes RANKING-TXT.csv and never runs classify_txt.py. Fixed in 3b0d175d0: records regenerated (244 scored, 2 failing) and restamp_txt.py now refreshes them after the write. 0 documents in the class, 0 moved."
    }
   ],
   "last": "23 Dec 05:57",
+  "last_attempt": "2026-12-28T12:21Z",
   "last_engine": "5960a6ecad",
   "outcomes": [
-   "kept"
+   "kept",
+   "reverted"
   ],
   "reason": "t12 charged the writer for a character the source census holds as a control code. eq-matrix-05: source U+0015 x1 and U+0014 x1 where the .txt carries the '[' and ']' the page draws (source line '\\x15 \\x14x' vs txt '[      ]'). Forgive non-alphanumeric surplus up to the number of control codes the page drew - the same shape as the existing tick budget. eq-matrix-05 1->0. Full corpus 1 better, 0 worse. txt 239->240 of 244. gate PASS.",
   "reasons": [
    "t12 charged the writer for a character the source census holds as a control code. eq-matrix-05: source U+0015 x1 and U+0014 x1 where the .txt carries the '[' and ']' the page draws (source line '\\x15 \\x14x' vs txt '[      ]'). Forgive non-alphanumeric surplus up to the number of control codes the page drew - the same shape as the existing tick budget. eq-matrix-05 1->0. Full corpus 1 better, 0 worse. txt 239->240 of 244. gate PASS."
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "t16_columns": {

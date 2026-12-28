@@ -1,6 +1,8 @@
 {
  "agents": [
-  "--he-01"
+  "--he-01",
+  "18_dA-02",
+  "18_dB-02"
  ],
  "attempts": 2,
  "class": "18_displacement",

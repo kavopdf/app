@@ -19,26 +19,29 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 17:23 |
+| started | 20:13 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
 
-> STAGE C IS OPEN. snapshot.py: 68 frozen, 0 still open, 132 deferred - CLEAR. Google refused 0 of 244, LibreOffice refused 0 of 244. Google clean 30 of 244, LibreOffice clean 75 of 244, .txt 242 of 244. This slot closed the last frozen row: defect-group-big:field attempt 9 (page-1 ascent box with the first body paragraph excluded, forced exact) and attempt 10 (same box, first paragraph left on HEAD's auto path) were both refused by the page-1 top-gap guard (w:before-first-para 1 vs mark 0) and reverted - the row is 10/10 SKIPPED. Engine 2adf93eb9e144e04 unchanged, corpus 244/244 reconverted, 244 docxml hashes equal to the store, regress PASS, selfcheck 0 broken.
+> STAGE C IS OPEN. snapshot.py: 68 frozen, 0 still open - CLEAR. Google refused 0 of 244, LibreOffice refused 0 of 244. Google clean 30 of 244, LibreOffice clean 75 of 244. Engine 2adf93eb9e144e04 unchanged.
+>
+> This run re-measured 18_displacement attempt 15 on today's engine (attempt 44, reverted, 0/244): insideH->w:pBdr + spacer w:before 172->55 removes the drift (n_out 196->4, med_dy 11.1->-1.2) but the check still fails on its tail clause (worst_over_tolerance 96.5, the footer at -216 pt); on five more solo-18 ruled-table docs it changes nothing and on 402_calendar_month_grid it LOSES 59_shape_anchor.
+>
+> Attempt 45 (reverted, 1/244 moved): the same arm PLUS the footer gap un-shaved (w:before 98 -> 4362) makes table-with-no-header-row 47/47 in GOOGLE and 47/47 in LIBREOFFICE (soffice, same docx). The two edits are byte-level arms on the HEAD .docx; the engine equivalent is not written yet. The shave is DocxWriter.java:2932 FOOTERGAP: cellGrowTw 4264 shaved out of the footer's before=4362, pinned 1086 (25.5%), real Google growth ~434 tw. SHAVECAP at :2904 does not fire (it tests pinned*4 < grow; 4344 >= 4264). Shaving pinned (1086) or the band bound (508) both land the footer outside LO's passing window 4322-4500; only no shave passes both. The four landed FOOTERGAP wins are 320 (52%), 341 (38%), 360 (84%), 390 (57%).
+>
+> NEXT: implement insideH->pBdr in DocxWriter.tbl and the FOOTERGAP skip in the engine, measure the moved set in Google and LO; the two must land together (each alone is a regression or a no-op).
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 130 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 131 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| fontA-01 | font | A | is the near-half-point glyph size truncated by halfPointsDown and what | 15:51 | Prakashan only: engine holds 15.999756 for a page that drew 16.0 (Tf 21.333008 under 0.75 cm); 1 of 244 docx moves; 10_font_sizes would go common 10 -> 13 of need 12 | running |  |
-| coluB-02 | column | B | is the 22-document over leg of 60_text_column_right_edge a true overru | 15:51 | false positive on eq-display-02 (source column edge is a heading, not the column) and 600 (page draws an annotation the text layer lacks); eq-inline-01 is a TRUE overrun; arm: source-side gutter split at max(2.0, 0.5*span size) clears 60 on 2 docs, 0 lost | running |  |
-| coluB-03 | column | B | falsify the check-60 source-side gutter split: can it excuse a genuine | 17:53 | read-only audit | landed | FINDINGS/27DEC-coluB-03-CHECK60-GUTTER-SPLIT-FALSIFIED-SOURCE-SELF-PAIR-11-OF-24-27DEC-agent.md |
 | fielB-01 | field | B | is there any untried lever left in defect-group-big:field or is the ro | 17:54 | read-only audit | landed | FINDINGS/27DEC-fielB-01-DEFECT-GROUP-BIG-FIELD-HAS-NO-LEVER-ATTEMPT-LIMIT-WORK-27DEC-agent.md |
 | gateA-01 | gate | A | what separates the 8 autoflow winners from the 6 losers | 22:03 | 22:0x | running |  |
 | gateB-01 | gate | B | what moved on 76_devanagari_table and is there a mechanism gate | 22:03 | 22:0x | running |  |
@@ -60,19 +63,15 @@ unfinished work, not as a result.
 | 04_cB-01 | 04_chars_missing | B | what charge does the hoist page-fit rule not see, and is there a gener | 16:19 | 16:15 | running |  |
 | 18_dA-01 | 18_displacement | A | is 18_displacement a false positive on 413/414/415 - the every_run_out | 18:57 | 18:40 | landed | FINDINGS/28DEC-AGENT-18_DISPLACEMENT-413-414-415-VERDICT-THE-CHECK-IS-RIGHT-28DEC-agent.md |
 | 18_dB-01 | 18_displacement | B | were the 14 refuted arms measured on an engine older than the one in t | 18:57 | 18:40 | landed | FINDINGS/28DEC-AGENT-18_DISPLACEMENT-EVERY-REFUTED-ARM-PREDATES-TODAYS-ENGINE-28DEC-agent.md |
+| --he-01 | --help |  |  | 20:20 |  | running |  |
+| 18_dA-02 | 18_displacement | A | is the FOOTERGAP shave of cellGrowTw wrong on table-with-no-header-row | 20:26 | 20:05 | landed | FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md |
+| 18_dB-02 | 18_displacement | B | what is the LibreOffice displacement of the combined arm and which hal | 20:26 | 20:20 | landed | /scratch/input/lo-displacement-table-with-no-header-row.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:45` agent landed: field / fielC-01 -> FINDINGS/28DEC-fielC-01-FIELD-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-6-28DEC-agent.md
-- `03:45` agent landed: font / fontC-01 -> FINDINGS/28DEC-fontC-01-FONT-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-8-28DEC-agent.md
-- `04:42` agent deployed: field / C2 - is the widened floor-guard widget scope a defensible next arm
-- `04:42` agent deployed: font / C2 - is any defensible arm left for attempts 9 and 10
-- `04:42` agent landed: field / C2 -> FINDINGS/28DEC-fielC-02-WIDENED-FLOOR-GUARD-WIDGET-SCOPE-IS-NOT-A-DEFENSIBLE-ARM-28DEC-agent.md
-- `04:42` agent landed: font / C2 -> FINDINGS/28DEC-fontC-02-ONE-ARM-LEFT-THE-TBLPR-NARROWING-SCOPED-TO-THREE-DOCS-28DEC-agent.md
-- `08:10` agent deployed: defect-group-big:field / A - is there a guard-safe page-1 variant and any untried lever for 51_field_values a
 - `08:10` agent deployed: defect-group-big:field / B - what run becomes 25_invisible_text and is it a checker artifact
 - `08:10` 28dec fixer: defect-group-big:field 8/10. Attempt 7 (ascent box on the 9-page form, gates at HEAD) reverted: Google 24/47 -> 23/47, lost 25_invisible_text, med_dy -38.7 -> -10.3. Attempt 8 (box scoped to page 1 only) reverted: Google 24/47 unchanged, med_dy -19.5, but regress.py --check refuses 'w:before-first-para 1 now' (google_safe page-1 top gap). Sub-agent A: the guard-safe variant is to gate the auto argument at DocxWriter.java:6514 and :7555 with !(widgetBox() && ctx.newPage) so the first body paragraph of page 1 keeps HEAD's exact box; it is a strict subset of attempt 8 (0 checks gained) and no other untried lever for 51_field_values exists. Sub-agent B: the 25_invisible_text loss is navy #2A2076 text over the navy #2A2076 logo blocks on page 1 - a real occlusion, not a checker artifact. Engine 2adf93eb9e144e04 unchanged.
 - `10:05` 28dec fixer: STAGE B CLOSED - defect-group-big:field attempt 9/10 and 10/10 both REVERTED by the page-1 top-gap guard (w:before-first-para 1); row 10/10 SKIPPED; snapshot CLEAR (68 frozen, 0 open); classpick open -> Stage C. Two sub-agents: Stage C target ranking (18_displacement sole failure on 53 docs, clean 30 -> 83) and 18_displacement lever audit (no untried google-safe lever). Google clean 30, LO 75, txt 242, refused 0/0, engine 2adf93eb9e144e04.
@@ -91,6 +90,13 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:57` agent deployed: 18_displacement / B - were the 14 refuted arms measured on an engine older than the one in the tree
 - `18:58` agent landed: 18_displacement / A -> FINDINGS/28DEC-AGENT-18_DISPLACEMENT-413-414-415-VERDICT-THE-CHECK-IS-RIGHT-28DEC-agent.md
 - `18:58` agent landed: 18_displacement / B -> FINDINGS/28DEC-AGENT-18_DISPLACEMENT-EVERY-REFUTED-ARM-PREDATES-TODAYS-ENGINE-28DEC-agent.md
+- `20:16` attempt 44 on 18_displacement -> reverted (0/244 moved)
+- `20:20` agent deployed: --help /  - 
+- `20:25` attempt 45 on 18_displacement -> reverted (1/244 moved)
+- `20:26` agent deployed: 18_displacement / A - is the FOOTERGAP shave of cellGrowTw wrong on table-with-no-header-row and what 
+- `20:26` agent deployed: 18_displacement / B - what is the LibreOffice displacement of the combined arm and which half breaks L
+- `20:26` agent landed: 18_displacement / A -> FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md
+- `20:26` agent landed: 18_displacement / B -> /scratch/input/lo-displacement-table-with-no-header-row.md
 
 ## Where the rest of the state lives
 
