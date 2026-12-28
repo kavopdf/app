@@ -1,16 +1,11 @@
 {
- "agents": [
-  "TXT-STRUCTURE-CLEAN-COUNT",
-  "GOOGLE-STORE-CURRENCY"
- ],
- "attempts": 1,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1798462421.5903995,
+ "started": "18:23",
+ "window_for_claim": 1798462421.5903995,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 1,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "17:22",
- "started_ts": 1798458767.0461495
+ "agents": [],
+ "docs_improved": 0
 }
