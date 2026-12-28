@@ -2210,3 +2210,4 @@
 {"_list": "agents", "_entry": {"id": "defeB-06", "class": "defect-group-big:font", "angle": "B", "question": "blast radius of the per-span w:sz lever in cellParaXml - 10 docs / 106 lines, clears 10_font_sizes on script-devanagari-heavy-08 only", "expected": "08:58", "deployed": "08:05", "status": "running", "finding": "", "deployed_at": "2026-12-27T08:05"}}
 {"_list": "notes", "_entry": {"at": "22:29", "text": "agent deployed: defect-group-big:table / B - rank the 7 remaining frozen rows by untried engine lever"}}
 {"_list": "notes", "_entry": {"at": "22:30", "text": "agent landed: defeA-02 /  -> FINDINGS/26DEC-agent-HOIST-REFUSER-DISCRIMINATOR-26DEC-agent.md"}}
+{"_list": "notes", "_entry": {"at": "22:30", "text": "agent landed: defeB-03 /  -> FINDINGS/26DEC-agent-ROW-RANK-7-FROZEN-ROWS-26DEC-agent.md"}}

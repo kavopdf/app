@@ -916,3 +916,4 @@
 {"at": "2026-12-27 07:56", "attempt": 8, "class": "defect-group-big:table", "outcome": "kept", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-27 08:49", "attempt": 4, "class": "defect-group-big:font", "outcome": "kept", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-27 17:49", "attempt": 9, "class": "defect-group-big:column", "outcome": "kept", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-28 13:39", "attempt": 3, "class": "04_chars_missing", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
