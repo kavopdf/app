@@ -397,10 +397,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "08:05",
-   "text": "agent deployed: defect-group-big:font / B - blast radius of the per-span w:sz lever in cellParaXml - 10 docs / 106 lines, cl"
-  },
-  {
    "at": "08:49",
    "text": "attempt 4 on defect-group-big:font -> kept (4/244 moved)"
   },
@@ -635,6 +631,10 @@
   {
    "at": "20:26",
    "text": "agent landed: 18_displacement / B -> /scratch/input/lo-displacement-table-with-no-header-row.md"
+  },
+  {
+   "at": "20:34",
+   "text": "attempt 9 on 04_chars_missing -> kept (5/243 moved)"
   }
  ],
  "plan": "",

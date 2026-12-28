@@ -2237,3 +2237,4 @@
 {"_list": "agents", "_entry": {"id": "coluB-03", "class": "column", "angle": "B", "question": "falsify the check-60 source-side gutter split: can it excuse a genuine column overrun, and can it turn a pass into a fail", "expected": "read-only audit", "deployed": "17:53", "status": "landed", "finding": "FINDINGS/27DEC-coluB-03-CHECK60-GUTTER-SPLIT-FALSIFIED-SOURCE-SELF-PAIR-11-OF-24-27DEC-agent.md", "deployed_at": "2026-12-27T17:53"}}
 {"_list": "notes", "_entry": {"at": "07:56", "text": "attempt 8 on defect-group-big:table -> kept (1/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "08:05", "text": "agent deployed: defect-group-big:table / A - is there a landable variant of the page-reader correction (band test scoped to 6"}}
+{"_list": "notes", "_entry": {"at": "08:05", "text": "agent deployed: defect-group-big:font / B - blast radius of the per-span w:sz lever in cellParaXml - 10 docs / 106 lines, cl"}}

@@ -72,7 +72,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:10` agent deployed: defect-group-big:field / B - what run becomes 25_invisible_text and is it a checker artifact
 - `08:10` 28dec fixer: defect-group-big:field 8/10. Attempt 7 (ascent box on the 9-page form, gates at HEAD) reverted: Google 24/47 -> 23/47, lost 25_invisible_text, med_dy -38.7 -> -10.3. Attempt 8 (box scoped to page 1 only) reverted: Google 24/47 unchanged, med_dy -19.5, but regress.py --check refuses 'w:before-first-para 1 now' (google_safe page-1 top gap). Sub-agent A: the guard-safe variant is to gate the auto argument at DocxWriter.java:6514 and :7555 with !(widgetBox() && ctx.newPage) so the first body paragraph of page 1 keeps HEAD's exact box; it is a strict subset of attempt 8 (0 checks gained) and no other untried lever for 51_field_values exists. Sub-agent B: the 25_invisible_text loss is navy #2A2076 text over the navy #2A2076 logo blocks on page 1 - a real occlusion, not a checker artifact. Engine 2adf93eb9e144e04 unchanged.
 - `10:05` 28dec fixer: STAGE B CLOSED - defect-group-big:field attempt 9/10 and 10/10 both REVERTED by the page-1 top-gap guard (w:before-first-para 1); row 10/10 SKIPPED; snapshot CLEAR (68 frozen, 0 open); classpick open -> Stage C. Two sub-agents: Stage C target ranking (18_displacement sole failure on 53 docs, clean 30 -> 83) and 18_displacement lever audit (no untried google-safe lever). Google clean 30, LO 75, txt 242, refused 0/0, engine 2adf93eb9e144e04.
 - `12:24` agent deployed: 04_chars_missing / A - characterise the 61 04_chars_missing failures: overprint vs writer loss, and whe
@@ -97,6 +96,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:26` agent deployed: 18_displacement / B - what is the LibreOffice displacement of the combined arm and which half breaks L
 - `20:26` agent landed: 18_displacement / A -> FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md
 - `20:26` agent landed: 18_displacement / B -> /scratch/input/lo-displacement-table-with-no-header-row.md
+- `20:34` attempt 9 on 04_chars_missing -> kept (5/243 moved)
 
 ## Where the rest of the state lives
 

@@ -6,17 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 09:13 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 09:13 | fixer | build-engine | started |
-| 28 Dec 09:13 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 09:13 | fixer | build-engine | started |
-| 28 Dec 09:15 | fixer | build-engine | started |
-| 28 Dec 09:15 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 09:17 | fixer | build-engine | started |
-| 28 Dec 09:17 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 09:17 | fixer | build-engine | started |
-| 28 Dec 09:17 | fixer | build-engine | started |
-| 28 Dec 09:17 | fixer | build-engine | engine unchanged, compile skipped |
 | 28 Dec 09:17 | fixer | build-engine | engine unchanged, compile skipped |
 | 28 Dec 09:20 | fixer | build-engine | started |
 | 28 Dec 09:20 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +395,14 @@
 | 28 Dec 20:31 | ? | build-engine | engine unchanged, compile skipped |
 | 28 Dec 20:31 | ? | build-engine | started |
 | 28 Dec 20:31 | ? | build-engine | engine unchanged, compile skipped |
+| 28 Dec 20:34 | ? | build-engine | started |
+| 28 Dec 20:34 | ? | build-engine | engine unchanged, compile skipped |
+| 28 Dec 20:34 | ? | build-engine | started |
+| 28 Dec 20:34 | ? | build-engine | engine unchanged, compile skipped |
+| 28 Dec 20:34 | ? | build-engine | started |
+| 28 Dec 20:34 | ? | build-engine | engine unchanged, compile skipped |
+| 28 Dec 20:34 | ? | build-engine | started |
+| 28 Dec 20:34 | ? | build-engine | engine unchanged, compile skipped |
+| 28 Dec 20:34 | ? | build-engine | started |
+| 28 Dec 20:34 | ? | build-engine | engine unchanged, compile skipped |
+| 28 Dec 20:34 | ? | attempt | 04_chars_missing -> kept (5/243 moved) |
