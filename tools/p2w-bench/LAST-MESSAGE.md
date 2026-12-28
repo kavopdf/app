@@ -1,9 +1,6 @@
-# Fixer report - 2026-12-28 18:05
-
-```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 17:22 → running IST · 28 min**
+**28 Dec 2026 · slot 17:22 → running IST · 1h 04m**
 
 
 ## Clean count
@@ -13,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 756 min |
+| Age of that measurement | 792 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +29,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (25 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,13 +45,39 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 17:51 | **reverted** | None/None | measured the suggested class's document set from txt/RANKING-TXT.csv: 0 rows fail t12_word_invention - the only failing rows are 2 on t01_word_accuracy. The class existed only in the 25 Dec txt/DEFECT-CLASSES-TXT.md (stale since 26 Dec). Root cause: restamp_txt.py --apply writes RANKING-TXT.csv and  |
+| 17:58 | **reverted** | None/None | attempt 5 (row reset): hoist v3 (FINDINGS/TXBX-HOIST-V3-28DEC.patch) + anchorBox hoist width clamp + hoist flow-preservation after a zero-gap anchor + merge-baseline-paragraphs indent guard. LO: eq-inline-01 33.09->19.37, policy-2col 6.38 (bytes=HEAD). Google (gcheck release p2w-hoistv4-28dec suffix |
+| 18:24 | **reverted** | None/None | attempt 6: hoist v3 + anchorBox hoist width clamp + hoist flow-preservation + merge-baseline-paragraphs _continues threshold 0.75*natural. Google (release p2w-hoistv5-28dec, suffix hoistv5, 13/13 measured, 0 refused): 323_credit_card 36->42, 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-0 |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing became clean this run because the one arm worth taking - the textbox hoist, which the
+> previous run had narrowed to two LibreOffice regressions - is now measured to the last detail and
+> still refused by the docx gate.
+>
+> Both regressions were diagnosed by sub-agents and fixed, and the fixes were built and measured:
+> a hoisted line's anchored box is clamped to the page (policy-2col 13.80 -> 6.38) and a hoisted
+> line anchored at its own y no longer moves the writer's flow (eq-inline-01's flow drift). The
+> third fix - the merge-baseline-paragraphs gate at 0.75 x natural - stops the merge that wraps
+> eq-inline-01's paragraph and drifts the flow 56.8 pt, and leaves eq-matrix-05 byte-identical
+> (its largest continuation is 0.683).
+>
+> With all three the Google measurement came back with five gains (323_credit_card 36->42,
+> 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-01 33->34, policy-2col 32->33), zero
+> refusals and every moved document's LibreOffice share@5px equal or better. It is still refused
+> for one document and one check: 65_two_col_full_width_figure_caption 34->33, 23_line_pitch,
+> because its 0.944 continuation is dropped by the same gate. The threshold cannot be raised to
+> keep it - at 0.96 eq-inline-01 is back at 48.2 share@5px.
+>
+> The earlier form of the same arm (indent-equality guard instead of the ratio gate) turned
+> eq-matrix-05 into a page_count_refused, which reopens Stage A.
+>
+> Both attempts were reverted, the findings are filed, and the next run has the exact numbers:
+> the usable threshold window is (0.683, 0.778) and 65_two_col's 0.944 continuation sits above it.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -85,6 +108,8 @@
 >
 > Accounts share 6% of their significant words - a different account (the cut is 50%).
 
+Accounts share 17% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -100,19 +125,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `TXT-STRUCTURE-CLEAN-COUNT` | Explore | 17:45 | - | not recorded |
-| `GOOGLE-STORE-CURRENCY` | Explore | 17:45 | - | not recorded |
+| `TXT-STRUCTURE-CLEAN-COUNT` |  | - | - | not recorded |
+| `GOOGLE-STORE-CURRENCY` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:22 → running · 28 min |
+| Slot window | 17:22 → running · 1h 04m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 80 |
-| Longest silence | **13.7 min** — from 17:37:13, after `committed the txt class-table staleness fix; picking the class for an ` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **13 min of 28 = 49%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 112 |
+| Longest silence | **14.8 min** — from 17:58:24, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **38 min of 62 = 62%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -120,7 +145,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **17 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `###############` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 81 min, last heartbeat`
+- `committed the txt class-table staleness fix; picking the class for an attempt`
+- `score-slice: slice 1 starting, 243 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -141,55 +174,41 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-```
 
-## What this run did (Stage D - the pipeline; one attempt, on a class with no document in it)
+## Stage, and what this run did
 
-**Stage C is open**: Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR (68
-frozen, 0 still open). The class the gate named was a class with no document in it.
+**STAGE C - new document fixing.** Google refused **0 of 244**, LibreOffice refused **0 of 244**;
+`snapshot.py`: 68 frozen, **0 still open**, 130 deferred - the gate is CLEAR.
 
-**Attempt 1 (recorded on `t12_word_invention`, the class classpick.py suggested).** Measured its
-document set from `txt/RANKING-TXT.csv`: ZERO rows fail t12_word_invention - the only failing rows
-are 2 on t01_word_accuracy. The class existed only in the 25 Dec `txt/DEFECT-CLASSES-TXT.md`, stale
-since the CSV moved on 26 Dec (Prakashan t12 FAIL->PASS). Root cause: `restamp_txt.py --apply` is
-the one supported writer of that CSV and never ran `classify_txt.py`. **Fixed in `3b0d175d0`**:
-the four .txt records regenerated (244 scored, 2 failing) and restamp_txt.py now refreshes them
-after the write. 0 documents in the class, 0 moved.
+| | |
+|---|---:|
+| Google clean | **30 of 244** |
+| LibreOffice clean | **75 of 244** |
+| Google refused (page count) | **0 of 244** |
+| LibreOffice refused (page count) | **0 of 244** |
+| .txt clean | 242 of 244 (Prakashan and eq-inline-01 fail t01_word_accuracy) |
 
-**Second fix, `46a15d2d1` - `truth.py` called a current Google store stale.** It read only the
-engine stamp and printed WARNING "this store is from an older engine". The store is current: 244
-of 244 records carry the `word/document.xml` hash this build emits (3 by stamp, 241 by byte proof -
-the rule `gverify.py --report` already applies, OWNERSHIP 4b). truth.py now counts that proof.
+**Nothing landed this run.** Two attempts on `04_chars_missing` (the textbox-hoist arm), both
+measured in Google and in LibreOffice, both reverted because the docx gate refuses them:
 
-Also added four per-run state files to `tools/regressions-known.txt` (REPORT.md, LAST-MESSAGE.md,
-ROUND.json, RUN.json) that `check-regressions.py` flagged on unmodified HEAD, so precommit passes.
+| attempt | change | measured | why reverted |
+|---|---|---|---|
+| 6 | hoist v3 + anchorBox hoist width clamp + hoist flow-preservation + merge-baseline-paragraphs indent-equality guard | LO: eq-inline-01 33.09 -> 19.37, policy-2col 6.38 -> 6.38; Google: 323_credit_card 36->42, eq-inline-01 33->34, **eq-matrix-05 32/42 ok -> page_count_refused** | a page-count refusal reopens Stage A |
+| 7 | hoist v3 + the same two DocxWriter fixes + `_continues` threshold `before+line < 0.75 x natural` | Google (gcheck release `p2w-hoistv5-28dec`, suffix `hoistv5`, 13 of 13 measured, 0 refused): 323_credit_card 36->42, 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-01 33->34, policy-2col 32->33, **65_two_col_full_width_figure_caption 34->33 (lost 23_line_pitch)**; LO share@5px all equal or better: eq-inline-01 33.09->20.77, policy-2col 6.38->2.36, 66_two_col 78.06->7.28, 69_two_col 17.71->3.38, 65_two_col 12.16->3.44, 322_mutual_fund 7.04->0.00, 323_credit_card 4.55->0.05, gst-invoice 46.21->41.50 | one Google check lost is a regression; Google is the authority |
 
-**Patches in hand: 0 new. Landed: those two pipeline commits. Document rows closed: 0.**
+Rows closed: **0**. `04_chars_missing` attempt 6 and attempt 7 recorded, row now SKIPPED at its
+limit. Engine `2adf93eb9e144e04` unchanged, corpus reconverted 244/244, 0 documents moved,
+`regress.py --check` PASS, selfcheck 0 tools broken.
 
-## The .txt number, corrected
+## Sub-agents: 2 deployed, both answered
 
-`242 of 244` is true of the twelve checks `verify_txt.py` scores and NOT of the sixteen the
-project's own tools offer. `STRUCTURE-LAST.json` reads fail 25 (t15_page_width 21, t16_columns 4,
-t18_structure 2); none of t15-t18 is in the scored universe, the gate or the ratchet. Under every
-check offered the .txt clean count is at most 219 and most likely 218. Quote both, never the bare
-242.
+1. **Hoist LO regression mechanism** - rebuilt the engine with and without the patch, rendered
+   both documents: `policy-2col` fails on `anchorBox`'s page clamp of an over-wide hoisted box
+   (18 of 59 lines 7.9-58.3 pt left); `eq-inline-01` fails on `merge-baseline-paragraphs.py`
+   discarding the fragments' `w:ind` (the merged paragraph wraps, the flow drifts 56.8 pt).
+2. **A merge gate that keeps eq-matrix-05** - measured that a "would-wrap" test does NOT separate
+   the two documents; found the ratio gate (eq-matrix-05 max continuation 0.683, eq-inline-01
+   offending 0.977 and 0.778), and that 9 of 244 documents change merge count at 0.75.
 
-## Sub-agents (2 deployed, both answered, both filed in FINDINGS/)
-
-| Agent | Question | What it found |
-|---|---|---|
-| `TXT-STRUCTURE-CLEAN-COUNT` | what is the honest .txt clean count under every check offered? | 242/244 is the 12-check number; 25 documents fail a structure check; the 16-check count is at most 219, most likely 218 |
-| `GOOGLE-STORE-CURRENCY` | is the Google store current for the engine in the tree? | yes - 244 of 244 current by the word/document.xml byte proof (3 by stamp, 241 by byte proof), 30 clean; truth.py's WARNING was a false alarm |
-
-## What remains
-
-- 53 documents fail exactly ONE Google check and it is `18_displacement` in all 53 (clean 30 -> 83
-  if cleared). 51 fail exactly two. No other check is the sole failure.
-- .txt: 2 documents fail t01_word_accuracy (upstream in PdfToWord, not TxtWriter), 25 fail a
-  structure check.
-- Engine unchanged at `2adf93eb9e144e04`; corpus 244/244 at HEAD; `regress.py --check` PASS.
-
-## How long the run took
-
-Claimed 17:22 IST, released 18:05 IST - 43 minutes. Two commits, both pushed; precommit PASS
-(only check-permissions could not run - no pyaxmlparser here); regress.py --check PASS.
+Findings: `FINDINGS/28DEC-HOIST-V4-ALL-THREE-FIXES-MEASURED-EQ-MATRIX-05-BECOMES-A-REFUSAL-28DEC-fixer.md`
+and `FINDINGS/28DEC-HOIST-V5-RATIO-GATE-5-GOOGLE-GAINS-LO-ALL-BETTER-ONE-GOOGLE-CHECK-LOST-65-TWO-COL-28DEC-fixer.md`.

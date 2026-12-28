@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 17:22 → running IST · 28 min**
+**28 Dec 2026 · slot 17:22 → running IST · 1h 04m**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 757 min |
+| Age of that measurement | 793 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (25 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,13 +48,39 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 17:51 | **reverted** | None/None | measured the suggested class's document set from txt/RANKING-TXT.csv: 0 rows fail t12_word_invention - the only failing rows are 2 on t01_word_accuracy. The class existed only in the 25 Dec txt/DEFECT-CLASSES-TXT.md (stale since 26 Dec). Root cause: restamp_txt.py --apply writes RANKING-TXT.csv and  |
+| 17:58 | **reverted** | None/None | attempt 5 (row reset): hoist v3 (FINDINGS/TXBX-HOIST-V3-28DEC.patch) + anchorBox hoist width clamp + hoist flow-preservation after a zero-gap anchor + merge-baseline-paragraphs indent guard. LO: eq-inline-01 33.09->19.37, policy-2col 6.38 (bytes=HEAD). Google (gcheck release p2w-hoistv4-28dec suffix |
+| 18:24 | **reverted** | None/None | attempt 6: hoist v3 + anchorBox hoist width clamp + hoist flow-preservation + merge-baseline-paragraphs _continues threshold 0.75*natural. Google (release p2w-hoistv5-28dec, suffix hoistv5, 13/13 measured, 0 refused): 323_credit_card 36->42, 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-0 |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing became clean this run because the one arm worth taking - the textbox hoist, which the
+> previous run had narrowed to two LibreOffice regressions - is now measured to the last detail and
+> still refused by the docx gate.
+>
+> Both regressions were diagnosed by sub-agents and fixed, and the fixes were built and measured:
+> a hoisted line's anchored box is clamped to the page (policy-2col 13.80 -> 6.38) and a hoisted
+> line anchored at its own y no longer moves the writer's flow (eq-inline-01's flow drift). The
+> third fix - the merge-baseline-paragraphs gate at 0.75 x natural - stops the merge that wraps
+> eq-inline-01's paragraph and drifts the flow 56.8 pt, and leaves eq-matrix-05 byte-identical
+> (its largest continuation is 0.683).
+>
+> With all three the Google measurement came back with five gains (323_credit_card 36->42,
+> 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-01 33->34, policy-2col 32->33), zero
+> refusals and every moved document's LibreOffice share@5px equal or better. It is still refused
+> for one document and one check: 65_two_col_full_width_figure_caption 34->33, 23_line_pitch,
+> because its 0.944 continuation is dropped by the same gate. The threshold cannot be raised to
+> keep it - at 0.96 eq-inline-01 is back at 48.2 share@5px.
+>
+> The earlier form of the same arm (indent-equality guard instead of the ratio gate) turned
+> eq-matrix-05 into a page_count_refused, which reopens Stage A.
+>
+> Both attempts were reverted, the findings are filed, and the next run has the exact numbers:
+> the usable threshold window is (0.683, 0.778) and 65_two_col's 0.944 continuation sits above it.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -85,6 +111,8 @@
 >
 > Accounts share 6% of their significant words - a different account (the cut is 50%).
 
+Accounts share 17% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -100,19 +128,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `TXT-STRUCTURE-CLEAN-COUNT` | Explore | 17:45 | - | not recorded |
-| `GOOGLE-STORE-CURRENCY` | Explore | 17:45 | - | not recorded |
+| `TXT-STRUCTURE-CLEAN-COUNT` |  | - | - | not recorded |
+| `GOOGLE-STORE-CURRENCY` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:22 → running · 28 min |
+| Slot window | 17:22 → running · 1h 04m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 80 |
-| Longest silence | **13.7 min** — from 17:37:13, after `committed the txt class-table staleness fix; picking the class for an ` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **13 min of 28 = 49%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 112 |
+| Longest silence | **14.8 min** — from 17:58:24, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **38 min of 62 = 62%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -120,7 +148,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **17 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `###############` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 81 min, last heartbeat`
+- `committed the txt class-table staleness fix; picking the class for an attempt`
+- `score-slice: slice 1 starting, 243 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
