@@ -1,25 +1,23 @@
 # P2W Watchdog - Run Report
 
-**28 Dec 2026 · 12:07 IST**
+**28 Dec 2026 · 15:09 IST**
 
-> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
-
-This pass found the fix stage stopped on a dead fixer claim (no beacon past the stale window) and released it with round.py --release-dead-fixer. A new fixer claim had taken the slot seconds earlier; that claim was kept, and after the release status.py reads WORKING and health.py reads fix moving. The trend row is flat on all four columns and the clean count is STALE on the engine in the tree. This watchdog has no cron tool in its tool list, so no cron could be listed, paused, resumed, deleted or recreated; the exact calls it would have made are written in BLOCKERS.md.
+> Nothing is stopped.
 
 ## Clean count
 
-truthnow.py: **clean 0 of 244** on engine 2adf93eb9e144e04, newest measurement 05:14 IST. 30 row(s) pass every check but were measured on another engine and are not counted. **STALE** - 30 row(s) are not a measurement of the bytes this tree emits: do not quote this as the current count; measure, then read it again.
+truthnow.py: **clean 30 of 244** on engine 2adf93eb9e144e04, newest measurement 05:14 IST.
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 3 of 244 | 6.0 h |
-| matrix | done | 244 of 244 | 6.0 h |
-| classify | waiting |  | 5.4 h |
-| fix | moving | 2 attempt(s) in 3 h | 2.4 h |
-| txt | moving | 242 clean, 2 failing | 4.0 h |
+| measure-google | done | 244 of 244 | 9.1 h |
+| matrix | done | 244 of 244 | 9.1 h |
+| classify | superseded |  | 1.5 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.6 h |
+| txt | moving | 242 clean, 2 failing | 0.6 h |
 
 ## Trend
 
@@ -32,6 +30,19 @@ truthnow.py: **clean 0 of 244** on engine 2adf93eb9e144e04, newest measurement 0
 
 ## What this pass did
 
-* Released a dead fixer claim with round.py --release-dead-fixer; the release collided with a new claim the fixer cron had taken moments earlier, and the new claim was kept in ROUND.json. After the release status.py reads WORKING and health.py reads fix moving.
-* Read health.py, progress.py and round.py --phase. Phase is fix, round 1 of 3.
-* **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod that has one.
+* Read health.py, health.py --stalled, progress.py, snapshot.py and round.py --phase. health.py --stalled exits clean: nothing is stopped. round.py --phase: fix.
+* The slot is held by a claim taken minutes before this pass (ROUND.json fixer_started 09:24 UTC). status.py verdict SILENT, claim and last beacon the same age - the run has not beaconed yet, which is under the stale window, so nothing was released.
+* snapshot.py --status: the snapshot is CLEAR, the gate is open - the three frozen rows that made classpick refuse are closed. classpick.py now suggests 51_field_values, 1 document.
+* Nothing needed moving.
+
+## Wasted slots (STEP 2b)
+
+RUN-HISTORY.json: the last two closed fixer records both carry produced_nothing. The 12:58 one released the slot itself after 1 attempt and 0 documents improved; the 13:57 one was killed - never released the slot, with 0 attempts and 0 documents improved. That is the stall signal, written into BLOCKERS.md.
+
+## Stall decision (STEP 5)
+
+The last trend move is the 27 Dec row (Google clean 28 -> 30, from a kept attempt recorded at the 03:10 pass). Today's row is flat on all four columns and that move is under a day old, so the 25 Dec stall decision is not re-opened. Overturned by: a document becoming clean in Google on the engine in the tree through an attempt.
+
+## No cron tool
+
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. STEP 3 and STEP 4 A/B did not run and could not: no cron was created, paused or resumed.

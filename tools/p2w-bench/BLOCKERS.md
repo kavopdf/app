@@ -1905,3 +1905,53 @@ by a gate:
 
 Released with `--force`: 0 attempts recorded because no change was made (skip.py: "if nothing was
 changed, it is not an attempt").
+
+---
+
+## Watchdog pass, 28 Dec 15:09 IST — nothing stopped; the fixer slot is held by a claim 11 min old (SILENT, under the stale window); snapshot CLEAR and classpick no longer refuses; trend row flat a second day (30/244/160/2); truthnow CURRENT clean 30 of 244 on engine 2adf93eb9e144e04; no cron tool
+
+**What is stopped.** Nothing. health.py: measure-google done 244 of 244, 9.1 h; matrix done 244 of
+244, 9.1 h; classify superseded, 1.5 h; fix moving, 2 attempt(s) in 3 h, 0.6 h; txt moving, 242
+clean, 2 failing, 0.6 h. health.py --stalled exited 0: nothing is stopped. round.py --phase: fix,
+round 1 of 3. No reopen was needed or run.
+
+**The slot.** ROUND.json on origin: fixer_started 09:24 UTC (14:54 IST), claim 11 min old at this
+pass; fixer_last_beat 14:34 IST, which is the beacon before the claim. status.py verdict SILENT, no
+beacon for 11 min - a run that has only just claimed and not yet said what it is doing. The stale
+window is 45 min, so nothing was released: round.py --release-fixer was not run. The run before it
+(RUN.json, started 13:57) was recorded killed - never released the slot, 0 attempts, 0 documents
+improved, 17.3 min; the slot was freed by a later release at 14:34 IST (commit 43caba704) and the
+14:54 claim took a free slot.
+
+**Snapshot and classpick.** snapshot.py --status: the snapshot is CLEAR - the gate is open, new
+document work may start. The three frozen rows the 12:06 pass recorded as blocking classpick
+(page-count:60_page_border, regression:332_bom_on_drawing, regression:333_datasheet_spec_tables) are
+closed; classpick.py no longer refuses with PENDING FIRST and suggests 51_field_values (1 document).
+The 18_displacement row stays exhausted (206 docs, 20 attempt(s), moved 18).
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json last two closed records both produced_nothing: 12:58
+released the slot itself, 1 attempt(s), 0 document(s) improved, 45.4 min; 13:57 killed - never
+released the slot, 0 attempt(s), 0 document(s) improved, 17.3 min. That is a stall signal and it is
+recorded here with the attempts and the minutes.
+
+**Trend (STEP 2).** progress.py: today's row is already present (appended at the 03:10 pass), nothing
+appended. Against 2026-12-27 all four columns are unchanged: Google clean 30, Google measured 244,
+docx open 160, txt failing 2. A row that does not move is the signal: docx open 160 and txt failing 2
+unchanged from the previous row, with fix 2 attempt(s) in 3 h beside it (health.py). No past row was
+edited.
+
+**Clean count.** truthnow.py: TRUTH clean 30 of 244, engine 2adf93eb9e144e04, measured 590 min ago,
+CURRENT - the newest measurement is 05:14 IST and every row is current against the engine in the
+tree.
+
+**Stall decision (STEP 5).** No new decision: the last trend move is the 27 Dec row (Google clean 28
+-> 30, from a kept attempt recorded at the 03:10 pass), which is under 24 h old; today's row is flat
+on all four columns. What would overturn: a document becoming clean in Google on the engine in the
+tree through an attempt.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed.
+The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id=<fixer id
+from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
+cron_id=...) then cron(action="resume", cron_id=...).
