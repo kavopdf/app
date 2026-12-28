@@ -4,28 +4,13 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "14:31",
-        "claim": 1798446440.271089,
-        "result": "classpick was the only reader of ROTATION.json exhausted; skip.py attempts_for has no TXT alias (t15_page_width reads 0 attempts), attempt.py:684/:731 skip check name-exact, preflight.py:133 filters by the 2-entry exhausted set and misses 04_chars_missing, round.py open_classes counts 138 open of which 5 are skip-closed, classify_txt.py/classify_google.py write OPEN from failing counts alone",
-        "role": "Explore",
-        "title": "skip-blindness audit of the other bench tools"
-      },
-      {
-        "at": "14:31",
-        "claim": 1798446440.271089,
-        "result": "2 fail at HEAD and both are stale fixtures, not product defects: test_txt_checks.py:64 _glued_rows returns the same string as _render; test_claim_needs_a_beat.py:86 stubs sh as '' but sh() returns a tuple (IndexError, swallowed as rc=0). test_bodysha.py exits 0 at line 8 before any assertion - a green it never earned. Changing :86 alone gives 3/7; the harness also needs _remote_json to echo the pushed state",
-        "role": "Explore",
-        "title": "audit the 13 bench self-tests for blind stubs"
-      }
-    ],
-    "agents_for_claim": 1798446440.271089
+    "agents": [],
+    "agents_for_claim": 1798449871.986975
   },
   "fixer_engine_at_claim": "71701eaa7",
   "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
   "fixer_last_beat": 1798448656.619672,
-  "fixer_started": 0,
+  "fixer_started": 1798449871.986975,
   "history": [
     {
       "at": "2026-12-04 22:08",
