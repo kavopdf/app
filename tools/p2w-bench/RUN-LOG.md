@@ -1,12 +1,3 @@
-| 25 Dec 04:00 | fixer | slot claimed - fixer running |
-| 25 Dec 04:25 | fixer | attempt defect-group:colour -> reverted (0/? moved) |
-| 25 Dec 04:30 | fixer | attempt defect-group:colour -> reverted (0/? moved) |
-| 25 Dec 04:33 | fixer | slot claimed - fixer running |
-| 25 Dec 04:33 | fixer | slot claimed - fixer running |
-| 25 Dec 04:33 | fixer | slot claimed - fixer running |
-| 25 Dec 04:33 | fixer | slot claimed - fixer running |
-| 25 Dec 04:33 | fixer | slot claimed - fixer running |
-| 25 Dec 04:33 | fixer | slot claimed - fixer running |
 | 25 Dec 04:33 | fixer | slot claimed - fixer running |
 | 25 Dec 04:33 | fixer | slot claimed - fixer running |
 | 25 Dec 04:33 | fixer | slot claimed - fixer running |
@@ -198,3 +189,12 @@
 | 28 Dec 12:30 | fixer | slot FORCED released - no reason given |
 | 28 Dec 12:59 | fixer | slot claimed - fixer running |
 | 28 Dec 13:39 | fixer | attempt 04_chars_missing -> reverted (9/244 moved) |
+| 28 Dec 13:57 | fixer | slot claimed - fixer running |
+| 28 Dec 14:14 | fixer | slot claimed - fixer running |
+| 28 Dec 14:14 | fixer | slot claimed - fixer running |
+| 28 Dec 14:14 | fixer | slot claimed - fixer running |
+| 28 Dec 14:14 | fixer | slot claimed - fixer running |
+| 28 Dec 14:14 | fixer | slot claimed - fixer running |
+| 28 Dec 14:14 | fixer | slot claimed - fixer running |
+| 28 Dec 14:14 | fixer | slot claimed - fixer running |
+| 28 Dec 14:14 | fixer | slot claimed - fixer running |

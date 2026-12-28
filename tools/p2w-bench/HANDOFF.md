@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 12:59 |
-| ended | 13:43 |
-| how it ended | released |
+| started | 13:57 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -58,8 +58,8 @@ unfinished work, not as a result.
 | defeD-01 | 18_displacement | D | what has been tried on 18_displacement and is there an untried google- | 10:12 | 10:20 | landed | FINDINGS/28DEC-AGENT-18_DISPLACEMENT-NO-UNTRIED-GOOGLE-SAFE-LEVER-ON-THE-53-SOLO-DOCS-28DEC-agent.md |
 | 04_cA-01 | 04_chars_missing | A | characterise the 61 04_chars_missing failures: overprint vs writer los | 12:24 | 13:10 | landed | FINDINGS/28DEC-04chars-AGENT-CENSUS-61-THE-DEFICIT-IS-OVERPRINT-5-AND-TEXTBOX-49-28DEC-agent.md |
 | txtA-01 | txt | A | the two remaining .txt t01_word_accuracy failures: mechanism and wheth | 12:25 | 13:05 | landed | FINDINGS/28DEC-TXT-AGENT-THE-TWO-REMAINING-FAILURES-ARE-MODEL-AND-CAP-28DEC-agent.md |
-| 04_cA-02 | 04_chars_missing | A | what mechanism causes 04_chars_missing on the 61 documents failing it, | 13:42 | done: 50 of 61 carry wps:txbx (33 fully hoistable), 11 are eq/script loss in the docx; ledger 2 of 3 attempts used | landed |  |
-| t01_A-01 | t01_word_accuracy | A | why eq-inline-01 loses t01_word_accuracy in the .txt and is there one  | 13:42 | done: the loss is upstream in PdfToWord same-baseline mate claiming (6019/6107/6176), not TxtWriter; t01 skipped at 4 attempts | landed |  |
+| 04_cA-02 | 04_chars_missing | A | what mechanism causes 04_chars_missing on the 61 documents failing it, | 13:42 | done: 50 of 61 carry wps:txbx (33 fully hoistable), 11 are eq/script loss in the docx; ledger 2 of 3 attempts used | landed | FINDINGS/28DEC-04_cA-02-CENSUS-04CHARSMISSING-61-DOCS-50-TEXTBOX-11-IN-DOCX-28DEC-agent.md |
+| t01_A-01 | t01_word_accuracy | A | why eq-inline-01 loses t01_word_accuracy in the .txt and is there one  | 13:42 | done: the loss is upstream in PdfToWord same-baseline mate claiming (6019/6107/6176), not TxtWriter; t01 skipped at 4 attempts | landed | FINDINGS/28DEC-t01_A-01-WHY-EQ-INLINE-01-LOSES-T01-THE-LOSS-IS-UPSTREAM-28DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
