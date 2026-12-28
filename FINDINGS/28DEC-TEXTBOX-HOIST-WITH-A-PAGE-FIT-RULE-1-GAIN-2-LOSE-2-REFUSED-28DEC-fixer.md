@@ -68,3 +68,49 @@ With the page-fit rule, the 11 moved documents against HEAD (`benchmarks/gverify
 engine `2adf93eb9e144e04` (HEAD), corpus reconverted 244/244, `docx-moved.py` 0 moved,
 `regress.py --check` PASS, stores restored from HEAD. The full patch is kept at
 `FINDINGS/TXBX-HOIST-PAGEFIT-28DEC.patch`.
+
+---
+
+## v3, measured after two sub-agents answered - and refused by the gate
+
+Two sub-agents (this run) named the two defects the v2 arm still had:
+
+* **`hoistFace` / `hoistColor`** - the hoisted `Run` was built with no font and no colour; reading
+  the box's own `<w:rFonts w:ascii>` and `<w:color w:val>` restores them (sub-agent 1).
+* **the Google line excess was never charged for a hoisted line** - `flowRow` (:6507) and the field
+  row (:7553) both do `ctx.googleExtraTw += googleLineExcessTw(size)`; `flowFromBox` never did, so
+  a hoisted line added 0 to `googleExtraTw` where one line at 10 pt is ~223 twips - three times
+  331_pid_diagram's 72 twips of slack (sub-agent 2).
+
+Both were built (`FINDINGS/TXBX-HOIST-V3-28DEC.patch`), 244 converted, **8 of 244 moved**, all 8
+measured in Google (release `p2w-txbxhoist-fit3-28dec`, suffix `hoistfit3`):
+
+| document | HEAD | v3 | |
+|---|---:|---:|---|
+| 323_credit_card_statement | 36/47 | **42/47** | +6 checks, no loss |
+| policy-2col-spanning-section-heading | 32/42 | **34/42** | +2 checks, no loss |
+| 400_comic_page_speech_bubbles | 35/42 | 35/42 | the two losses of v2 are GONE |
+| legal-lineno-table-04 | 39/47 | 39/47 | the loss of v2 is GONE |
+| 331_pid_diagram, eq-matrix-05 | - | not moved | both refusals GONE (the charge turned the hoist off) |
+| 041122, Account_Opening_Form_Fillable_filled, Prakashan, eq-inline-01 | - | unchanged | - |
+
+Google: **2 documents gain 8 checks, 0 lose, 0 page-count refused.** Both sub-agent diagnoses were
+right.
+
+**And it is refused by the docx gate anyway.** `rank.py` over the full re-scored table (243 scored
+on the new engine, 3 score-slices + `corpus-changed.py --record`) reports
+`REGRESSION: 2 document(s) worse than baseline` on the LibreOffice share5 proxy:
+
+    eq-inline-01                            33.09 -> 47.57
+    policy-2col-spanning-section-heading     6.38 -> 13.80
+
+So the hoist, in every form built today, makes two documents worse on the LO leg while gaining on
+Google. OWNERSHIP 4d forbids it and the gate refuses the stamp. Engine reverted, corpus at HEAD
+(244/244), `regress.py --check` PASS, stores and table restored from HEAD.
+
+**What the next run should know:** the hoist now gains Google checks with no Google loss and no
+refusal - the blocker has moved from Google to the LibreOffice share5 of two documents
+(eq-inline-01 and policy-2col-spanning-section-heading). The next arm has to explain why a hoisted
+line scores worse on the LO pixel proxy there (a hoisted line is placed by `flowFromBox`'s own
+`w:before`, which for a box in the middle of the page is the pitch to the previous flow line, not
+the box's own top).

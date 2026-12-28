@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "defeA-07",
-   "class": "defect-group-big:column",
-   "angle": "A",
-   "question": "next untried arm after attempt 7 and whether any engine lever is left",
-   "expected": "12:10",
-   "deployed": "12:45",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/27DEC-COLUMN-NEXT-ARM-AFTER-ATTEMPT-7-27DEC-agent.md",
-   "deployed_at": "2026-12-27T12:45",
-   "landed_at": "2026-12-27T12:45"
-  },
-  {
-   "id": "defeB-07",
-   "class": "defect-group-big:table",
-   "angle": "B",
-   "question": "is any remaining table-check failure a provable checker false positive, and what is the next arm",
-   "expected": "12:10",
-   "deployed": "12:45",
-   "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md",
-   "deployed_at": "2026-12-27T12:45",
-   "landed_at": "2026-12-27T12:45"
-  },
-  {
    "id": "clas60page-01-01",
    "class": "class",
    "angle": "60page-01",
@@ -278,6 +254,28 @@
    "finding": "FINDINGS/28DEC-t01_A-01-WHY-EQ-INLINE-01-LOSES-T01-THE-LOSS-IS-UPSTREAM-28DEC-agent.md",
    "deployed_at": "2026-12-28T13:42",
    "landed_at": "2026-12-28T13:42"
+  },
+  {
+   "id": "04_cA-03",
+   "class": "04_chars_missing",
+   "angle": "A",
+   "question": "does the hoisted Run lose its w:rFonts and w:color, and does that explain 53_embedded_faces and 34b_span_colour_match",
+   "expected": "16:15",
+   "deployed": "16:19",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-28T16:19"
+  },
+  {
+   "id": "04_cB-01",
+   "class": "04_chars_missing",
+   "angle": "B",
+   "question": "what charge does the hoist page-fit rule not see, and is there a general criterion for the two refusals",
+   "expected": "16:15",
+   "deployed": "16:19",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-28T16:19"
   }
  ],
  "context": "STAGE C IS OPEN. snapshot.py: 68 frozen, 0 still open, 132 deferred - CLEAR. Google refused 0 of 244, LibreOffice refused 0 of 244. Google clean 30 of 244, LibreOffice clean 75 of 244, .txt 242 of 244. This slot closed the last frozen row: defect-group-big:field attempt 9 (page-1 ascent box with the first body paragraph excluded, forced exact) and attempt 10 (same box, first paragraph left on HEAD's auto path) were both refused by the page-1 top-gap guard (w:before-first-para 1 vs mark 0) and reverted - the row is 10/10 SKIPPED. Engine 2adf93eb9e144e04 unchanged, corpus 244/244 reconverted, 244 docxml hashes equal to the store, regress PASS, selfcheck 0 broken.",
@@ -394,14 +392,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 130 item(s) you can close - run pending.py and take them in its order before the class below. STAGE C: new document fixing, target 243 of 244 clean on Google and LibreOffice and .txt. Google clean 30 of 244. The sub-agent census of benchmarks/gverify/*.json (FINDINGS/28DEC-AGENT-STAGE-C-TARGETS-18_DISPLACEMENT-SOLE-FAILURE-ON-53-OF-244-28DEC-agent.md): 18_displacement fails 206 of 244 and is the ONLY failing check on 53 documents (Google clean 30 -> 83 if cleared); no other check is the sole failure on even one document. 51 documents fail exactly two checks. 18_displacement is PARKED at 43 attempts (state skipped) and the second sub-agent found NO untried google-safe lever on the 53 (all construct families measured and refused; w:position is on google_safe IGNORED). classpick.py suggests 04_chars_missing (open lead). PENDING FIRST is still the live list: 133 rows, deferred, not blocking. Also open: the ratchet row for 51_field_values (kept, 2/243 moved, never ratcheted at corpus scale).",
  "next_class": "",
  "notes": [
-  {
-   "at": "02:15",
-   "text": "agent deployed: defect-group-big:table / A - is the 64/65 failure on 75_merged_header_cell_three_columns a false positive of "
-  },
-  {
-   "at": "02:15",
-   "text": "agent deployed: defect-group-big:stamp / B - is the share@5 refusal of the rot-only stamp arm a true visual regression and is"
-  },
   {
    "at": "02:15",
    "text": "agent landed: defeA-04 /  -> FINDINGS/27DEC-tableA-IS-THE-64-65-TABLE-FAILURE-A-FALSE-POSITIVE-65-YES-64-NO-AND-NO-MEASURER-ONLY-FIX-27DEC-agent.md"
@@ -633,6 +623,14 @@
   {
    "at": "13:42",
    "text": "agent landed: t01_word_accuracy / A -> (no file)"
+  },
+  {
+   "at": "16:19",
+   "text": "agent deployed: 04_chars_missing / A - does the hoisted Run lose its w:rFonts and w:color, and does that explain 53_emb"
+  },
+  {
+   "at": "16:19",
+   "text": "agent deployed: 04_chars_missing / B - what charge does the hoist page-fit rule not see, and is there a general criteri"
   }
  ],
  "plan": "",

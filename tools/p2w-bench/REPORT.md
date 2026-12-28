@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-28 13:57
+# Fixer report - 2026-12-28 14:54
 
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 13:57 → 14:14 IST · 17 min**
+**28 Dec 2026 · slot 14:54 → running IST · 1h 26m**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 559 min |
+| Age of that measurement | 666 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,8 +30,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries skip-blindness a, audit the 13 ben - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -46,51 +46,37 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 14:22 | **kept** | None/None | classpick's dead set was ROTATION.json's two hand-written entries and exhausted() had no caller, so it suggested 04_chars_missing (.docx) and t15_page_width (.txt) - both state=skipped in skip.py's ledger, the .txt row keyed TXT_PAGE_WIDTH. Fixed: attempts_for follows TXT_CHECK_LEDGER, decide() call |
+| 15:40 | **reverted** | None/None | attempt 4 (row reset): textbox hoist PLUS a page-level fit rule (hoist only when the page's written+google-extra fits the budget; a page that overruns is rewritten with hoistOff so its boxes stay anchored). Built, 244 converted. Google measured on every moved document: v1 hoist-only 32 moved - 9 gai |
+| 16:18 | **reverted** | None/None | attempt 5: textbox hoist v3 = hoist + page-level fit rule + run face/colour preserved + googleLineExcessTw charged for hoisted lines. 244 converted, 8 moved, all 8 measured in Google: 323_credit_card 36->42, policy-2col 32->34, 0 lose, 0 page-count refused (v2's 2 losses and 2 refusals both gone). R |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing became clean this run because the one arm I built was refused by a gate, not by Google.
+>
+> The arm was the textbox hoist - the 12:58 run's own lead - given the two things that run said it
+> needed: a page-level fit rule (a page that does not fit with its hoists is rewritten with every box
+> left anchored) and, after two sub-agents read the code, the run's own face and colour preserved and
+> Google's line excess charged for a hoisted line. With those in, the measurement came back clean on
+> the primary renderer: two documents gained Google checks, none lost one, no page went to a second
+> sheet, and both losses and both refusals of the earlier form disappeared. What stopped it was the
+> LibreOffice pixel proxy: two of the moved documents scored worse there, and the docx gate refuses a
+> table that got worse, whatever Google did. That is the gate doing its job and I reverted.
+>
+> The next run should take the same arm and ask the one question this run could not answer: why does
+> a hoisted line score worse on the LibreOffice proxy on those two documents. The hoisted line is
+> placed by the flow's own pitch to the previous line rather than by the box's own top, which is the
+> most likely reason and is checkable on the two documents alone.
 
 ### The run before this one said
 
->
->
->
->
-> Stage C opened today (refusals 0/0, snapshot CLEAR). This run deployed two sub-agents and
-> measured the two classes the gate points at; it landed no engine change, so no document became
-> clean.
->
-> 1. 18_displacement (206 docs failing, 53 solo). Already at the skip limit (43 attempts, PARKED
-> 06 Dec, skipped 23 Dec). A re-classification of the 53 solo documents this run reads 4 ramps
-> (310, 313, 321 at +0.45..0.50 pt/line; legal-pleading-us-01 at -0.17) and 49 constant/scatter.
-> The 3 positive ramps are exactly the documents the per-face autoEm arm cleared on 25 Dec
-> (attempt 9/10, defect-group-big:text-position, skipped at 10/10): 3 gained, 1 lost
-> (315_gazette_notification), refused. The remaining 49 have no untried Google-safe lever in the
-> record.
->
-> 2. 04_chars_missing (61 docs failing, the classpick suggestion). Measured by sub-agent 04_cA-01:
-> 49 of 61 carry every source character in the .docx, so the loss is in Google's export — 48 of
-> those 49 carry <w:txbxContent> (Google does not export text-box text; the textbox hoist was
-> blocked by the LO proxy on 07 Dec). 5 are source-side overprint (dup_chars: script-kannada-05,
-> script-devanagari-heavy-08, script-telugu-03, script-gujarati-04, script-tamil-01) — verify_txt's
-> t01 subtracts dup_chars, verify_google's 04 does not, but 0 of the 61 fail 04 alone, so clearing
-> it would make no document clean. 1 is a real writer loss (eq-inline-01, the PdfToWord row-mate
-> claim, whose fix already fails t04_structure and the docx ratchet).
->
-> 3. .txt (242 of 244; 2 failing on t01_word_accuracy). Sub-agent txtA-01: eq-inline-01 loses 3 whole
-> lines in PdfToWord (row-mate claim) — not a TxtWriter fault, and the fix is gated; Prakashan's 57
-> lost tokens are 56 boundary disagreements (cap blocked by a 5-char deficit) — the best
-> TxtWriter-only outcome is 98.8 against a 99.0 bar.
->
-> So: no patch in hand that can land this run. Both sub-agent findings are recorded in FINDINGS/
-> with their agent ids so the next run can read them.
->
->
->
->
-> Accounts share 1% of their significant words - a different account (the cut is 50%).
+> Nothing moved in the clean count because this run's patch is a pipeline one (the gate was
+> pointing at a class skip.py had closed) and it touched no engine code. The run that follows
+> now gets an honest suggestion: `51_field_values` on the .docx half and `t12_word_invention` on
+> the .txt half, instead of two rows the ledger had already closed. The blocker on the clean
+> count is unchanged and is named above: 18_displacement, skipped, holds all 53 one-check-away
+> documents.
+
+Accounts share 6% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -107,18 +93,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `skip-blindness audit of the other bench tools` | Explore | 14:31 | - | not recorded |
-| `audit the 13 bench self-tests for blind stubs` | Explore | 14:31 | - | not recorded |
+| `04_cA-03` | does the hoisted Run lose its w:rFonts and w:color,  | 16:19 | - | - |
+| `04_cB-01` | what charge does the hoist page-fit rule not see, an | 16:19 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:57 → 14:14 · 17 min |
+| Slot window | 14:54 → running · 1h 26m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 101 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 16 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 238 |
+| Longest silence | **17.1 min** — from 15:27:54, after `corpus-slice: 20 of 157 converted` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **51 min of 85 = 60%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -126,7 +113,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **17 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **16 min** | `####` |
+| build - compiling the engine | **6 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 01m** | `################` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 132 to go`
+- `score-slice: slice 1 starting, 12 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
