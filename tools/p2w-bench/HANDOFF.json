@@ -396,10 +396,6 @@
  "notes": [
   {
    "at": "12:45",
-   "text": "agent deployed: defect-group-big:column / A - next untried arm after attempt 7 and whether any engine lever is left"
-  },
-  {
-   "at": "12:45",
    "text": "agent deployed: defect-group-big:table / B - is any remaining table-check failure a provable checker false positive, and what"
   },
   {
@@ -633,6 +629,10 @@
   {
    "at": "23:39",
    "text": "agent deployed: 18_displacement / B - what the 18_displacement failure consists of across the 26 solo documents - tabl"
+  },
+  {
+   "at": "23:46",
+   "text": "attempt 48 on 18_displacement -> reverted (4/244 moved)"
   }
  ],
  "plan": "",

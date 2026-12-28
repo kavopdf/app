@@ -72,7 +72,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:25` agent landed: txt / A -> FINDINGS/28DEC-TXT-AGENT-THE-TWO-REMAINING-FAILURES-ARE-MODEL-AND-CAP-28DEC-agent.md
 - `13:39` attempt 3 on 04_chars_missing -> reverted (9/244 moved)
 - `13:42` agent deployed: 04_chars_missing / A - what mechanism causes 04_chars_missing on the 61 documents failing it, and is on
 - `13:42` agent deployed: t01_word_accuracy / A - why eq-inline-01 loses t01_word_accuracy in the .txt and is there one general ru
@@ -97,6 +96,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:34` attempt 47 on 18_displacement -> reverted (0/244 moved)
 - `23:39` agent deployed: 18_displacement / A - why the paragraph-level w:pBdr arm loses 59_shape_anchor on 402_calendar_month_g
 - `23:39` agent deployed: 18_displacement / B - what the 18_displacement failure consists of across the 26 solo documents - tabl
+- `23:46` attempt 48 on 18_displacement -> reverted (4/244 moved)
 
 ## Where the rest of the state lives
 
