@@ -1821,3 +1821,55 @@ paused or resumed. The exact calls that are not available: cron(action="list");
 cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
 cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
 next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+
+## Watchdog pass, 28 Dec 12:06 IST — dead fixer claim released; a new claim took the slot 25 s before the release; trend row flat (30/244/160/2); truthnow STALE clean 0 of 244 on engine 2adf93eb9e144e04; no cron tool
+
+**What was stopped.** health.py at the start of this pass: fix stopped, 2 attempt(s) in 3 h, age 2.3 h
+— "a run is still marked running but has not beaconed for 65 min". ROUND.json fixer_started 05:29 UTC
+(10:59 IST), fixer_last_beat 02:26 UTC (07:56 IST); status.py verdict LIKELY DEAD, claim 65 min old,
+last beacon 65 min ago — past the 45-min stale window.
+
+**What was done (STEP 4 D).** python3 tools/p2w-bench/round.py --release-dead-fixer --reason
+"watchdog: fixer claim 10:59 IST, no beacon 65 min, status LIKELY DEAD" → "fixer: releasing a DEAD
+claim this sandbox does not hold ... fixer released". The release closed the 07:02 IST run into
+RUN-HISTORY.json (attempts 4, docs improved 0, produced_nothing true, duration 54.4 min) and wrote
+the two TIMELINE entries (release, killed).
+
+**The push collided with a new claim.** While the release ran (12:04:33 IST) the fixer cron had
+already taken the slot at 12:04:08 IST (commit 3beb431e6 "claim: fixer takes the slot",
+fixer_started 1798439648.279336). The release's ROUND.json (fixer_started 0) conflicted with that new
+claim. Resolved by keeping the new claim in ROUND.json and keeping the release's run record; the
+result is commit 842467922, pushed. After the release: status.py WORKING (beacon 1 min ago, claim
+2 min old), health.py fix moving 2 attempt(s) in 3 h, age 2.4 h. The slot is held by a live claim.
+
+**Attempts.** ATTEMPTS.json: defect-group-big:field 10 attempts, state skipped, last 2026-12-28 09:33
+reverted; defect-group-big:font 10 attempts, state skipped, last 2026-12-28 06:04 kept. classpick.py
+refuses: "PENDING FIRST: 3 frozen row(s) carry no attempt record: page-count:60_page_border,
+regression:332_bom_on_drawing, regression:333_datasheet_spec_tables". snapshot.py --status: snapshot
+NOT clear, 3 frozen rows carry no attempt record at all.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json last two closed records both produced_nothing: 04:53
+killed - never released the slot, 0 attempt(s), 0 document(s) improved, 61.9 min; 07:02 killed -
+released by a later run, 4 attempt(s), 0 document(s) improved, 54.4 min.
+
+**Trend (STEP 2).** progress.py: today's row already present, nothing appended. Against 2026-12-27 all
+four columns unchanged: Google clean 30, Google measured 244, docx open 160, txt failing 2. A row that
+does not move is the signal: docx open 160 and txt failing 2 unchanged from the previous row, with fix
+2 attempt(s) in 3 h beside it (health.py). No past row edited.
+
+**Clean count.** truthnow.py: TRUTH clean 0 of 244, engine 2adf93eb9e144e04, measured 411 min ago,
+STALE — 30 rows pass every check but were measured on another engine and are not counted. Do not
+quote 0 as the current count.
+
+**Stall decision (STEP 5).** No new decision: the last trend move was 2026-12-27 (google clean 28 ->
+30); today's row is flat, less than 24 h since a move. What would overturn: a document becoming clean
+in Google on the engine in the tree through an attempt.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned only unrelated Hugging Face, Google Drive and
+Google Sheets operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created,
+paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
+cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
+next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).

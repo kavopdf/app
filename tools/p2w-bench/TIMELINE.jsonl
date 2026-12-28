@@ -7410,3 +7410,18 @@
 {"t": 1798431428.4873292, "ist": "09:47:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1798439673.9996593, "ist": "12:04:33", "ev": "release", "d": "fixer released (dead claim, not this run's)"}
 {"t": 1798439674.005044, "ist": "12:04:34", "ev": "killed", "d": "fixer: dead claim released by a later run - ran 54 min"}
+{"t": 1798439744.8444984, "ist": "12:05:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798439754.54177, "ist": "12:05:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798439763.739458, "ist": "12:06:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798439814.6104589, "ist": "12:06:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798439819.8452232, "ist": "12:06:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798439819.8813798, "ist": "12:06:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798439819.9657328, "ist": "12:06:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798439825.1459577, "ist": "12:07:05", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798439825.202198, "ist": "12:07:05", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798439851.4457223, "ist": "12:07:31", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798439856.5994453, "ist": "12:07:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798439856.6352074, "ist": "12:07:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798439856.7207904, "ist": "12:07:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798439861.9065175, "ist": "12:07:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798439861.9464958, "ist": "12:07:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
