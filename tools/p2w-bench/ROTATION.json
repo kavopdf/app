@@ -5,13 +5,13 @@
  },
  "next": "docx",
  "docx": {
-  "class": "04_chars_missing",
-  "since": "2026-12-28 13:10"
+  "class": "51_field_values",
+  "since": "2026-12-28 15:09"
  },
  "txt": {
   "class": "t15_page_width",
   "since": "2026-12-28 13:08"
  },
  "class": null,
- "docx_since_txt": 1
+ "docx_since_txt": 2
 }
