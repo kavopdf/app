@@ -4,28 +4,13 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "17:45",
-        "claim": 1798458767.0461495,
-        "result": "the .txt 242 of 244 is the 12-check number only; under every check offered (12 + 4 structure) it is at most 219 and most likely 218 - 25 docs fail a structure check (t15 21, t16 4, t18 2) and none of t15-t18 is in the scored universe or the gate",
-        "role": "Explore",
-        "title": "TXT-STRUCTURE-CLEAN-COUNT"
-      },
-      {
-        "at": "17:45",
-        "claim": 1798458767.0461495,
-        "result": "the Google store is current for 2adf93eb9e144e04 by the word/document.xml byte proof: 244 of 244 records (3 by stamp, 241 by byte proof), 30 clean; truth.py's WARNING was a false alarm because it read only the engine stamp",
-        "role": "Explore",
-        "title": "GOOGLE-STORE-CURRENCY"
-      }
-    ],
-    "agents_for_claim": 1798458767.0461495
+    "agents": [],
+    "agents_for_claim": 1798462421.5903995
   },
   "fixer_engine_at_claim": "71701eaa7",
   "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
   "fixer_last_beat": 1798459633.1124847,
-  "fixer_started": 0,
+  "fixer_started": 1798462421.5903995,
   "history": [
     {
       "at": "2026-12-04 22:08",
