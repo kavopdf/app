@@ -2019,3 +2019,77 @@ The exact calls that are not available: cron(action="list"); cron(action="runs",
 from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
 name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
 cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 28 Dec 21:08 IST — txt stopped (43.6 h): the .txt table was re-scored at 20:18 IST, then the fixer's kept attempt changed DocxWriter.java at 20:34 IST and the stamp is refused after it; the fixer slot is live; classpick refuses again on 3 frozen rows; trend row moved on .docx open 160 -> 158; truthnow STALE clean 0 of 244 on engine d18f7d0f42813e8d; no cron tool
+
+**Clean count.** `truthnow.py`: TRUTH clean 0 of 244, engine d18f7d0f42813e8d, measured 84 min ago,
+STALE - 30 row(s) pass every check but were measured on another engine, and are not a measurement
+of the bytes this tree emits. The 13 rows in the Google store that carry the tree's engine all
+carry failing checks. The fixer's LAST-MESSAGE.md (20:35 run) prints "clean 30 of 244 ... engine
+d18f7d0f42813e8d"; that is the across-all-engines count - truthnow derives 0 of 244 on that engine.
+
+**Stages** (`health.py`; `health.py --stalled` exits 1, STOPPED: txt): measure-google unreadable,
+13 of 244, 0.6 h (231 verdicts carry a word/document.xml hash whose .docx is not on this pod - the
+corpus is not built here); matrix done, 244 of 244, 0.6 h; classify waiting, 0.3 h; fix moving,
+5 attempt(s) in 3 h, 0.6 h; txt stopped, 242 clean, 2 failing, 43.6 h.
+
+**txt - what is stopped, since when, what was tried.**
+- The baseline refreshed the .txt half at 14:48 UTC (20:18 IST): commit dbf31a9c7 re-scored 244
+  rows (242 clean) and wrote STATE-TXT.json on engine 13ab8be8d0b04bb7, which is the live
+  `regress.engine_fingerprint("txt")` on this tree. The feeder the 18:1x pass named worked.
+- At 15:04 UTC (20:34 IST) the fixer's kept attempt c2d4be4a1 (04_chars_missing attempt 8, hoist
+  v6) changed DocxWriter.java. `regress.TXT_EXCLUDES` leaves DocxWriter.java out of the .txt
+  fingerprint, so the live txt fingerprint is still 13ab8be8d0b04bb7; but `health.py`'s
+  `_txt_stamp()` also requires the stamp's commit to be at or after ENGINE_DIR's last commit
+  (15:04 > 14:48), so the stamp is rejected and the age falls back to RANKING-TXT.csv's 26 Dec
+  19:59 commit: 43.6 h, current false.
+- That is not only a stamp artifact. `regress.py`'s own comment above DOCX_EXCLUDES says
+  DocxWriter.orderStamps() reorders page.blocks and TxtWriter walks them, so a docx-side change
+  can move the .txt; the 8 Dec TXT_EXCLUDES note removed DocxWriter.java from the .txt
+  fingerprint anyway. The .txt scores were taken before the DocxWriter change and cannot be
+  assumed to describe the tree. A re-score is owed and the row is right to say so.
+- What has been tried: t01_word_accuracy has 4 attempts and is skipped (3 attempts without
+  closing); txt:Prakashan_Print_Fidelity_Handbook and txt:eq-inline-01 are each at 3 attempts,
+  skipped by skip.py. Those two documents are the 2 failing on t01_word_accuracy.
+- Decision: no force action. The slot is live (status.py verdict WORKING, claim and beacon 7 min
+  old, run started 20:35), the corpus is not built on this pod so the watchdog cannot re-score,
+  and the feeder is the baseline cron's refresh when stages.txt.current is false (last refresh
+  14:48 UTC). What would overturn it: STATE-TXT.json or RANKING-TXT.csv committed after 15:04
+  UTC. If the next watchdog pass still reads txt stopped with no such commit, the baseline feeder
+  has not fired and that pass must say so.
+
+**classpick / snapshot.** snapshot.status(): NOT CLEAR - 3 undecided, 4 open. classpick.py exits 3
+with "refused: PENDING FIRST: 3 frozen row(s) carry no attempt record: page-count:60_page_border,
+regression:332_bom_on_drawing, regression:333_datasheet_spec_tables". The 15:09 pass read the
+snapshot CLEAR; snapshot.status() does not say that now, and ATTEMPTS.json carries no record for
+the two regression rows at any commit today (checked 04:14, 09:05, 10:51, 12:21, 14:46, 15:04 UTC).
+The fixer's pick step is blocked until those rows are worked or skipped.
+
+**The slot.** status.py: verdict WORKING, claim 7 min old, beacon 7 min ago, run started 20:35,
+0 attempt(s) so far. Nothing to release: the slot is held by a live run.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json last two closed records both carry produced_nothing:
+18:23, killed - never released the slot, 1 attempt(s), 0 document(s) improved; 20:12, released the
+slot itself, 2 attempt(s), 0 document(s) improved.
+
+**Trend (STEP 2).** progress.py --amend rewrote today's row from the live tables (the stored row
+had docx open 160 against a live 158): 2026-12-28 docx open 158 of 243, txt failing 2 of 244,
+google 244 (clean 30). Against 2026-12-27: docx open 160 -> 158, txt failing 2 -> 2 no change,
+google 244 -> 244 no change, google clean 30 -> 30 no change. A row that does not move is the
+signal: txt failing 2 is unchanged from the previous row, with fix 5 attempt(s) in 3 h beside it
+(health.py). No past row was edited.
+
+**Phase.** round.py --phase: fix; round 1 of 3, 243 of 244 documents scored, 136 open classes.
+round.py --reopen not applicable (the phase is fix, not done).
+
+**Stall decision (STEP 5).** The .txt failing count has been 2 since 26 Dec. The class is parked by
+skip.py (3 attempts per document, both documents skipped) and the .txt table needs a re-score
+after the DocxWriter change; the baseline feeder is the one that does it. Overturned by: a re-score
+that changes the count, or a document becoming clean through an attempt.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed.
+The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id=<fixer id
+from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
+cron_id=...) then cron(action="resume", cron_id=...).
