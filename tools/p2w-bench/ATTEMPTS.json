@@ -1321,11 +1321,11 @@
    "census run on 7 solo documents: rewind=0, rewindWorst=0.00, rewindWho empty on every page, overTw negative on every page - the standing rewind hypothesis names no writer. The spacer-spend=1.00 arm it leads to is already measured on 131 documents (20 Dec): 3 gained, 7 lost. No engine change made; finding committed."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-22T05:01Z",
+  "reset_at": "2026-12-28T13:20Z",
   "skipped_at": "23 Dec 07:21",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-28T13:20Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

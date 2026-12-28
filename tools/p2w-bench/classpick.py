@@ -317,6 +317,79 @@ def exhausted():
     return hand
 
 
+def clean_if_fixed_alone():
+    """{check: how many documents would be CLEAN if this check alone were cleared}.
+
+    The honest partner of clean_leverage()'s fractional share. A document counts here only when
+    this check is the sole entry in its `failed` list.
+    """
+    out = {}
+    if not os.path.isdir(GV):
+        return out
+    for f in os.listdir(GV):
+        if not f.endswith(".json"):
+            continue
+        try:
+            j = json.load(open(os.path.join(GV, f), encoding="utf-8"))
+        except Exception:
+            continue
+        failed = j.get("failed") or []
+        if len(failed) == 1:
+            out[failed[0]] = out.get(failed[0], 0) + 1
+    return out
+
+
+def _ceiling():
+    """Print the ceiling: how many documents can EVER become clean while a class is skipped.
+
+    THE GATE SAYS "OPEN" AND THE CEILING SAYS 32 OF 244. Measured 28 Dec 2026 on the store in the
+    tree: 30 documents clean; 206 fail `18_displacement`, which skip.py has skipped since 23 Dec;
+    61 fail `04_chars_missing`, also skipped. A document that fails a skipped check cannot become
+    clean by any class classpick will hand out, so the clean count is bounded above by the
+    documents whose failed set holds no skipped check - 32 of 244, against a goal of 243. No tool
+    printed that number: snapshot.py was CLEAR, classpick.py suggested a class worth 1 document,
+    and nothing said the goal was out of reach until the skipped class was reopened.
+    """
+    try:
+        dead = set(skipped_classes())
+    except Exception:
+        return
+    clean = 0
+    reach = 0
+    blocked = 0
+    held = {}
+    for f in os.listdir(GV):
+        if not f.endswith(".json"):
+            continue
+        try:
+            j = json.load(open(os.path.join(GV, f), encoding="utf-8"))
+        except Exception:
+            continue
+        failed = set(j.get("failed") or [])
+        if not failed:
+            clean += 1
+            reach += 1
+        elif failed & dead:
+            blocked += 1
+            for c in (failed & dead):
+                held[c] = held.get(c, 0) + 1
+        else:
+            reach += 1
+    print("  THE CEILING WHILE A CLASS IS SKIPPED")
+    print("  " + "-" * 54)
+    print("  clean now                            : %d of 244" % clean)
+    print("  ceiling, skipped classes stay skipped: %d of 244   (goal 243)" % reach)
+    print("  documents held back by a skipped class: %d" % blocked)
+    for c, n in sorted(held.items(), key=lambda x: -x[1])[:5]:
+        print("      %-28s %d document(s)" % (c, n))
+    if reach < 243:
+        print()
+        print("  NO CLASS classpick CAN HAND OUT REACHES 243. %d of 244 documents fail a check that a" % blocked)
+        print("  skipped class owns; the only work that raises the clean count past %d is reopening one" % reach)
+        print("  of those classes (skip.py --reset <class>) and attempting it again.")
+    return
+
+
 def clean_leverage():
     """{check: how much of a CLEAN document it is worth}, biggest first.
 
@@ -1077,10 +1150,27 @@ def main(argv):
         if not lv:
             print("no gverify results - cannot compute leverage", file=sys.stderr)
             return 3
-        print("  %-30s %s" % ("check", "worth, in CLEAN documents"))
-        print("  " + "-" * 52)
+        # THE COLUMN IS A SHARE, NOT A COUNT, AND ITS HEADER SAID THE OPPOSITE.
+        #
+        # clean_leverage() sums 1/len(failed) per document: a check that is the ONLY failure is
+        # worth 1.0 of that document, one of five worth 0.2. The table printed that sum under the
+        # header "worth, in CLEAN documents", so 18_displacement read as "worth 100.2 clean
+        # documents" while clearing it ALONE makes exactly the documents clean where it is the only
+        # failure (53 of 244 on 28 Dec). Measured 28 Dec: the header is what a run quotes, and the
+        # run that quoted it took 18_displacement for the eleventh time. Both numbers are printed
+        # now, each under its own name: the share, and the count that clearing it alone produces.
+        solo = clean_if_fixed_alone()
+        print("  %-30s %8s %14s" % ("check", "share", "alone -> clean"))
+        print("  " + "-" * 54)
         for c, v in sorted(lv.items(), key=lambda x: -x[1]):
-            print("  %-30s %.1f" % (c, v))
+            print("  %-30s %8.1f %14d" % (c, v, solo.get(c, 0)))
+        print()
+        print("  share = the sum of 1/len(failed) over the documents that fail this check: how much of")
+        print("          a clean document the check is holding back, NOT a count of documents.")
+        print("  alone -> clean = the documents where this check is the ONLY failure. That is the whole")
+        print("          of what clearing it on its own can produce, and it is the number to quote.")
+        print()
+        _ceiling()
         # the shapes: which sets of checks a document fails, most common first
         from collections import Counter
         sets = Counter()
@@ -1203,6 +1293,11 @@ def main(argv):
     merged["exhausted"] = (load(ROTATION, {}).get("exhausted")
                            or state.get("exhausted") or {})
     save(ROTATION, merged)
+    # THE CEILING BELONGS ON THIS PATH TOO - IT IS THE PATH A RUN ACTUALLY READS. Measured
+    # 28 Dec: this printed a suggestion worth 1 document while 212 of 244 were held by skipped
+    # classes, and nothing on the page said the goal could not be reached from here.
+    _ceiling()
+    print("")
     print("suggest : %s" % cls)
     print("because : %s" % why)
     print("")
