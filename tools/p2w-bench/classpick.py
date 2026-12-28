@@ -194,11 +194,47 @@ def ranking_txt():
 def attempts_for(cls, since=None):
     """The attempts recorded on a class, optionally only those at or after `since`."""
     d = load(ATTEMPTS, {})
-    rec = d.get(cls) or {}
+    rec = d.get(cls) or d.get(TXT_CHECK_LEDGER.get(cls, ""), {}) or {}
     h = rec.get("history") or []
     if since:
         h = [x for x in h if (x.get("at") or "") >= since]
     return h
+
+
+# TWO NAMES FOR ONE ROW, AND THE ROTATION ONLY EVER LOOKED UP ONE OF THEM.
+#
+# Measured 28 Dec 2026 on this tree: `classpick.py` suggested `t15_page_width` as the next .txt
+# class, and its reason said "nothing recorded on it since 2026-12-28 13:08 yet". skip.py had closed
+# that row 22 days earlier - three attempts, three refutations, state skipped - but the record sits
+# in ATTEMPTS.json under TXT_PAGE_WIDTH, so attempts_for('t15_page_width') read a zero-length
+# history and the rotation believed the class had never been tried. The same call returned
+# `04_chars_missing` for the .docx half the run after skip.py marked it SKIPPED at 3 of 3.
+#
+# classpick's `dead` set was ROTATION.json's `exhausted` dict, which holds two entries; skip.py's
+# ledger holds 92 skipped rows. A class skip.py has skipped is not work, so it is dead here too.
+#
+# The map is only for a check whose ledger key is a different string. It is a rename, not a guess:
+# the TXT_PAGE_WIDTH record's own history is the t15_page_width work (its reasons name t15).
+TXT_CHECK_LEDGER = {
+    "t15_page_width": "TXT_PAGE_WIDTH",
+}
+
+
+def skipped_classes():
+    """{class: why} for every row skip.py has marked skipped, keyed as the ranking names it.
+
+    Read live from ATTEMPTS.json, which is where skip.py keeps its state (skip.py: PATH).
+    """
+    d = load(ATTEMPTS, {})
+    out = {}
+    if isinstance(d, dict):
+        for k, v in d.items():
+            if isinstance(v, dict) and v.get("state") == "skipped":
+                out[k] = "skip.py skipped this class: %s" % (v.get("why") or "no reason recorded")
+    for check, key in TXT_CHECK_LEDGER.items():
+        if key in out:
+            out[check] = out[key]
+    return out
 
 
 def moved_of(history):
@@ -503,6 +539,21 @@ def _pick(fmt, rot, dead):
     docs = dict(rank)
     cur = rot.get("class")
     since = rot.get("since")
+
+    # A DEAD CLASS IS NOT A CLASS TO STAY ON.
+    #
+    # Measured 28 Dec: the rotation sat on t15_page_width and answered "nothing recorded on it since
+    # 2026-12-28 13:08 yet" for ever, because skip.py's three attempts on that row are keyed
+    # TXT_PAGE_WIDTH and attempts_for() read a zero-length history. The `n == 0` branch below then
+    # returned the class unchanged on every call, so the .txt turn was spent on a row the ledger had
+    # closed. A class in the dead set is left whatever the attempt count says.
+    if cur in dead and cur in names:
+        _nxt = next((n for n in names if n not in dead), None)
+        if _nxt:
+            return _nxt, ("%s is dead and the rotation may not stay on it: %s | moving to the next "
+                          "open class in the .%s half: %s, %d documents"
+                          % (cur, dead[cur], fmt, _nxt, docs.get(_nxt, 0))), \
+                   {"class": _nxt, "since": now_str()}
 
     # ANY OPEN LEAD, ON ANY CLASS, OUTRANKS THE ROTATION. See open_leads() for why.
     _leads = open_leads()
@@ -839,7 +890,24 @@ def decide():
     fixes the format with more failures never finishes the other one.
     """
     rot = load(ROTATION, {})
-    dead = rot.get("exhausted") or {}
+    _rot_dead = dict(rot.get("exhausted") or {})
+    # THE DERIVED DEAD SET EXISTED AND NOTHING CALLED IT.
+    #
+    # `exhausted()` above derives, from ATTEMPTS.json itself, every class whose attempts are spent -
+    # it was written for exactly this and then never called: the only caller-shaped line in this file
+    # was `dead = rot.get("exhausted")`, which is the two hand-written entries. So the rotation
+    # proposed classes the ledger had already given up on.
+    #
+    # AND SKIP.PY'S OWN VERDICT IS NOT IN EITHER OF THEM. skip.py records state="skipped" in
+    # ATTEMPTS.json when a row reaches its limit; measured 28 Dec that is 92 rows, including
+    # 04_chars_missing (the .docx class this file had just suggested) and t15_page_width (the .txt
+    # class it suggested next, recorded under TXT_PAGE_WIDTH). A skipped class is not work.
+    dead = dict(exhausted())
+    for _k, _v in skipped_classes().items():
+        dead.setdefault(_k, _v)
+    # THE ROTATION'S OWN FILE KEEPS ONLY WHAT THE ROTATION WROTE. The derived set is recomputed on
+    # every call from the ledger it is derived from; writing 92 derived rows back into ROTATION.json
+    # would make a stale copy the record.
 
     # PENDING OUTRANKS EVERYTHING. The brief has said "nothing new starts while anything is unfinished"
     # since the beginning and runs kept taking classes anyway: the 23 Nov ledger shows 81 items
@@ -968,7 +1036,7 @@ def decide():
     else:
         state["docx_since_txt"] = _since_txt + 1
         state["next"] = "docx"
-    state["exhausted"] = dead
+    state["exhausted"] = _rot_dead
     if cls:
         state[fmt] = {"class": cls, "since": (newsub or {}).get("since") or now_str()}
         why = why + " | next run: the .%s half" % other
