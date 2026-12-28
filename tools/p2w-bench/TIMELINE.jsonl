@@ -8927,3 +8927,4 @@
 {"t": 1798490281.710112, "ist": "02:08:01", "ev": "beat", "d": "attempt 52: size-keyed DejaVuSerif auto box (>=9.5pt), building"}
 {"t": 1798490374.4112284, "ist": "02:09:34", "ev": "beat", "d": "attempt 52: engine built, converting corpus"}
 {"t": 1798490392.2864268, "ist": "02:09:52", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1798490409.904908, "ist": "02:10:09", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
