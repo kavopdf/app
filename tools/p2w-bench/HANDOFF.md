@@ -42,8 +42,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeB-01 | defect-group-big:field | B | does any document fail 51_field_values for a field-specific reason | 22:57 | 17:40 | landed | FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md |
-| fielfielC-01-01 | field | fielC-01 | which levers remain for 51_field_values on Account_Opening_Form_Fillab | 03:45 | 28DEC 03:50 | landed | FINDINGS/28DEC-fielC-01-FIELD-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-6-28DEC-agent.md |
 | fontfontC-01-01 | font | fontC-01 | which levers remain for 10_font_sizes after attempt 8 | 03:45 | 28DEC 03:50 | landed | FINDINGS/28DEC-fontC-01-FONT-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-8-28DEC-agent.md |
 | fielC2-01 | field | C2 | is the widened floor-guard widget scope a defensible next arm | 04:42 | no - guard is a no-op on both one-sheet forms, finding self-contradictory | landed | FINDINGS/28DEC-fielC-02-WIDENED-FLOOR-GUARD-WIDGET-SCOPE-IS-NOT-A-DEFENSIBLE-ARM-28DEC-agent.md |
 | fontC2-01 | font | C2 | is any defensible arm left for attempts 9 and 10 | 04:42 | yes - the tblpPr narrowing scoped to three upright docs | landed | FINDINGS/28DEC-fontC-02-ONE-ARM-LEFT-THE-TBLPR-NARROWING-SCOPED-TO-THREE-DOCS-28DEC-agent.md |
@@ -63,19 +61,17 @@ unfinished work, not as a result.
 | 18_dA-02 | 18_displacement | A | is the FOOTERGAP shave of cellGrowTw wrong on table-with-no-header-row | 20:26 | 20:05 | landed | FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md |
 | 18_dB-02 | 18_displacement | B | what is the LibreOffice displacement of the combined arm and which hal | 20:26 | 20:20 | landed | /scratch/input/lo-displacement-table-with-no-header-row.md |
 | 18_dA-03 | 18_displacement | A | is 'no word/footer1.xml part' a valid construct gate for arm15 (inside | 22:14 | 16:05 | running |  |
-| 18_dB-03 | 18_displacement | B | arm15 corpus blast radius: how many of the 82 drawn-insideH docs fail  | 22:14 | 16:15 | running |  |
+| 18_dB-03 | 18_displacement | B | arm15 corpus blast radius: how many of the 82 drawn-insideH docs fail  | 22:14 | 16:15 | landed | FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md |
 | 18_dA-04 | 18_displacement | A | why the paragraph-level w:pBdr arm loses 59_shape_anchor on 402_calend | 23:39 | 17:40 | running |  |
 | 18_dB-04 | 18_displacement | B | what the 18_displacement failure consists of across the 26 solo docume | 23:39 | 17:44 | running |  |
+| 18_dA-05 | 18_displacement | A | is there an engine-visible quantity separating the 4 pBdr gains from t | 00:29 | 01:05 | landed | FINDINGS/29DEC-AGENT-NO-ENGINE-VISIBLE-PREDICATE-SEPARATES-PBDR-GAINS-FROM-LOSSES-29DEC-agent.md |
+| 18_dB-05 | 18_displacement | B | what are the 27 solo-18 documents that carry no drawn insideH table | 00:35 | 01:15 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:39` attempt 3 on 04_chars_missing -> reverted (9/244 moved)
-- `13:42` agent deployed: 04_chars_missing / A - what mechanism causes 04_chars_missing on the 61 documents failing it, and is on
-- `13:42` agent deployed: t01_word_accuracy / A - why eq-inline-01 loses t01_word_accuracy in the .txt and is there one general ru
-- `13:42` agent landed: 04_chars_missing / A -> (no file)
 - `13:42` agent landed: t01_word_accuracy / A -> (no file)
 - `16:19` agent deployed: 04_chars_missing / A - does the hoisted Run lose its w:rFonts and w:color, and does that explain 53_emb
 - `16:19` agent deployed: 04_chars_missing / B - what charge does the hoist page-fit rule not see, and is there a general criteri
@@ -97,6 +93,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:39` agent deployed: 18_displacement / A - why the paragraph-level w:pBdr arm loses 59_shape_anchor on 402_calendar_month_g
 - `23:39` agent deployed: 18_displacement / B - what the 18_displacement failure consists of across the 26 solo documents - tabl
 - `23:46` attempt 48 on 18_displacement -> reverted (4/244 moved)
+- `00:29` agent deployed: 18_displacement / A - is there an engine-visible quantity separating the 4 pBdr gains from the 5 losse
+- `00:29` agent landed: 18_dA-05 /  -> FINDINGS/29DEC-AGENT-NO-ENGINE-VISIBLE-PREDICATE-SEPARATES-PBDR-GAINS-FROM-LOSSES-29DEC-agent.md
+- `00:35` agent deployed: 18_displacement / B - what are the 27 solo-18 documents that carry no drawn insideH table
+- `00:35` agent landed: 18_displacement / B -> FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md
 
 ## Where the rest of the state lives
 

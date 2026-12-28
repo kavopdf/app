@@ -1346,11 +1346,11 @@
    "attempt 48 (same run as the unscoped arm; the ledger's attempt 47 was the row-slack-scoped arm from the 23:00 slot): arm15 as paragraph-level w:pBdr/w:bottom (sz 4, 9B9B9B, space 0) on every cell's last paragraph, every row but the last, wherever tblBorders/insideH is drawn, insideH LEFT DRAWN (attempt 46 measured the tcBorders form inert). Engine db44bafbbeaece29, 88 of 244 docxml moved, ALL 88 measured in Google (gcheck release p2w-att47-28dec, suffix att47p, 8 chunks, 0 refused): 4 gained, 5 lost, 3 became CLEAN (324_loan_amortisation_schedule, 76_devanagari_table, script-devanagari-heavy-08) so Google clean 30 -> 33; LOST 59_shape_anchor on 402_calendar_month_grid and purchase-order, 23_line_pitch on 40_devanagari_shaping_font, boq-tender-bill-of-quantities, table-with-merged-cells. LO same 88: 2 gains, 10 losses (59_shape_anchor x6, 46_text_crossing_rule x4). regress.py --check REFUSED. No construct separates the 4 gains from the 5 losses in the docx bytes. FINDINGS/28DEC-18-DISPLACEMENT-ATT47-PBDR-IN-THE-ENGINE-3-CLEAN-GAINED-5-GOOGLE-10-LO-CHECKS-LOST-REVERTED-28DEC-fixer.md"
   ],
   "requeues": 0,
-  "reset_at": "2026-12-28T18:15Z",
+  "reset_at": "2026-12-28T18:44Z",
   "skipped_at": "28 Dec 23:46",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-28T18:44Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
