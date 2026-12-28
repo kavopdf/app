@@ -748,7 +748,7 @@
   "suspect": 1
  },
  "04_chars_missing": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -774,24 +774,41 @@
     "outcome": "reverted",
     "reason": "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-linen",
     "total": 243
+   },
+   {
+    "at": "2026-12-28 13:39",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "28dec fixer: Stage B defect-group-big:font attempt 10/10 KEPT - per-piece face in a paragr"
+    },
+    "completed": 0,
+    "moved": 9,
+    "outcome": "reverted",
+    "reason": "attempt 3/3: the textbox hoist (FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch) plus the stamp guard the 07 Dec finding asked for (ctx.inHoist set around stampBox's anchorShape, so a stamp stays a box). Built engine be18fcd95db3a4c5, 244 converted, 32 of 244 docxml moved. GOOGLE measured on all 32 through gcheck (release p2w-txbxhoist-28dec, suffix hoist28dec): 9 documents GAIN checks (20_numbered_list 36->42, 323_credit_card 36->40, 69_two_col 31->35, gst-invoice 32->35, 80_gstin 35->37, 311_fir 42->44, 65_two_col 34->35, 66_two_col 35->36, Prakashan 30->31), 2 LOSE (400_comic_page_speech_bubbles 35->33, legal-lineno-table-04 39->38) and 5 become PAGE-COUNT REFUSED (322_mutual_fund_factsheet, 330_cad_drawing_sheet, 331_pid_diagram, eq-matrix-05, magazine-2col-pullquote-spanning: 2 pages for 1). LibreOffice 23 worse / 1 better. A refusal on Google is not a trade: Stage A forbids it and regress.py refuses a newly refused document. Reverted, engine back to 2adf93eb9e144e04, corpus reconverted, stores restored, gverify google 30 clean of 244 / libreoffice 75 / refused 0 of 244 both gates, snapshot CLEAR.",
+    "total": 244
    }
   ],
-  "last": null,
-  "last_engine": "53cf3289",
-  "last_moved": 3,
-  "last_moved_from": "proxy",
-  "last_total": 243,
+  "last": "28 Dec 13:39",
+  "last_engine": "71701eaa7",
+  "last_moved": 9,
+  "last_moved_from": "google",
+  "last_total": 244,
   "outcomes": [
    "lead",
+   "reverted",
    "reverted"
   ],
-  "reason": "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-lineno-table-04 0.00->15.18, fixed to 0.90 by an inColumn guard; then 5 stamps 2.77->12.70, 3 equations, 311_fir, 69_two_col, 331_pid, 20_numbered). Proxy is structurally the wrong instrument: LibreOffice honours wps:txbx, Google drops it, so the change can only look worse on the gate and better in Google (04 Dec census: 42/42 vs 35/42 on 65_two_col). Patch stashed, not deleted. FINDINGS/TXBX-HOIST-PORTED-MEASURED-AND-BLOCKED-BY-THE-PROXY-07DEC-fixer.md",
+  "reason": "attempt 3/3: the textbox hoist (FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch) plus the stamp guard the 07 Dec finding asked for (ctx.inHoist set around stampBox's anchorShape, so a stamp stays a box). Built engine be18fcd95db3a4c5, 244 converted, 32 of 244 docxml moved. GOOGLE measured on all 32 through gcheck (release p2w-txbxhoist-28dec, suffix hoist28dec): 9 documents GAIN checks (20_numbered_list 36->42, 323_credit_card 36->40, 69_two_col 31->35, gst-invoice 32->35, 80_gstin 35->37, 311_fir 42->44, 65_two_col 34->35, 66_two_col 35->36, Prakashan 30->31), 2 LOSE (400_comic_page_speech_bubbles 35->33, legal-lineno-table-04 39->38) and 5 become PAGE-COUNT REFUSED (322_mutual_fund_factsheet, 330_cad_drawing_sheet, 331_pid_diagram, eq-matrix-05, magazine-2col-pullquote-spanning: 2 pages for 1). LibreOffice 23 worse / 1 better. A refusal on Google is not a trade: Stage A forbids it and regress.py refuses a newly refused document. Reverted, engine back to 2adf93eb9e144e04, corpus reconverted, stores restored, gverify google 30 clean of 244 / libreoffice 75 / refused 0 of 244 both gates, snapshot CLEAR.",
   "reasons": [
    "U+FFFD census: exactly 2 documents (041122-Account_Opening_Form and its fillable twin) carry U+FFFD - 254 chars in the .txt, 282 in the .docx. PyMuPDF reads the same glyph as U+0124 while the engine writes U+FFFD, so the repair needs the embedded font's glyph name as independent evidence, and it lands in the shared glyph->character path (docx scope) which needs a full re-measure the slot no longer held. FINDINGS/FFFD-CENSUS-IS-TWO-DOCUMENTS-AND-BOTH-READERS-DISAGREE-06DEC-relay.md",
-   "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-lineno-table-04 0.00->15.18, fixed to 0.90 by an inColumn guard; then 5 stamps 2.77->12.70, 3 equations, 311_fir, 69_two_col, 331_pid, 20_numbered). Proxy is structurally the wrong instrument: LibreOffice honours wps:txbx, Google drops it, so the change can only look worse on the gate and better in Google (04 Dec census: 42/42 vs 35/42 on 65_two_col). Patch stashed, not deleted. FINDINGS/TXBX-HOIST-PORTED-MEASURED-AND-BLOCKED-BY-THE-PROXY-07DEC-fixer.md"
+   "textbox hoist ported from the 04 Dec census: boxes go, every source character stays (6 docs / 98 chars missing, identical to HEAD), but 12 documents regress on the LibreOffice proxy (worst legal-lineno-table-04 0.00->15.18, fixed to 0.90 by an inColumn guard; then 5 stamps 2.77->12.70, 3 equations, 311_fir, 69_two_col, 331_pid, 20_numbered). Proxy is structurally the wrong instrument: LibreOffice honours wps:txbx, Google drops it, so the change can only look worse on the gate and better in Google (04 Dec census: 42/42 vs 35/42 on 65_two_col). Patch stashed, not deleted. FINDINGS/TXBX-HOIST-PORTED-MEASURED-AND-BLOCKED-BY-THE-PROXY-07DEC-fixer.md",
+   "attempt 3/3: the textbox hoist (FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch) plus the stamp guard the 07 Dec finding asked for (ctx.inHoist set around stampBox's anchorShape, so a stamp stays a box). Built engine be18fcd95db3a4c5, 244 converted, 32 of 244 docxml moved. GOOGLE measured on all 32 through gcheck (release p2w-txbxhoist-28dec, suffix hoist28dec): 9 documents GAIN checks (20_numbered_list 36->42, 323_credit_card 36->40, 69_two_col 31->35, gst-invoice 32->35, 80_gstin 35->37, 311_fir 42->44, 65_two_col 34->35, 66_two_col 35->36, Prakashan 30->31), 2 LOSE (400_comic_page_speech_bubbles 35->33, legal-lineno-table-04 39->38) and 5 become PAGE-COUNT REFUSED (322_mutual_fund_factsheet, 330_cad_drawing_sheet, 331_pid_diagram, eq-matrix-05, magazine-2col-pullquote-spanning: 2 pages for 1). LibreOffice 23 worse / 1 better. A refusal on Google is not a trade: Stage A forbids it and regress.py refuses a newly refused document. Reverted, engine back to 2adf93eb9e144e04, corpus reconverted, stores restored, gverify google 30 clean of 244 / libreoffice 75 / refused 0 of 244 both gates, snapshot CLEAR."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "skipped_at": "28 Dec 13:39",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "06_rect_paid_stamp_red_transparent": {
   "attempts": 1,
