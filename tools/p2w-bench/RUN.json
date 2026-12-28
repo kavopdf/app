@@ -1,23 +1,16 @@
 {
+ "started_ts": 1798470328.2696576,
+ "started": "20:35",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
  "agents": [
-  "--he-01",
-  "18_dA-02",
-  "18_dB-02"
+  "04_chars_missing after hoist v6: which docs still fail, whic",
+  "txt t01: is there a narrower mate-attach change that clears "
  ],
- "attempts": 3,
- "class": "04_chars_missing",
- "docs_improved": 5,
- "ended": "20:31",
- "ended_ts": 1798470063.4266996,
- "kept": 1,
- "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "20:12",
- "started_ts": 1798468975.876826,
- "counted": [
-  [
-   "04_chars_missing",
-   5
-  ]
- ]
+ "needs_human": 0
 }

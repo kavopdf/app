@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 20:12 → running IST · 15 min**
+**28 Dec 2026 · slot 20:35 → running IST · 8 min**
 
 
 ## Clean count
@@ -9,10 +9,10 @@
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
-| Engine the count describes | 2adf93eb9e144e04 |
-| Age of that measurement | 914 min |
+| Engine the count describes | d18f7d0f42813e8d |
+| Age of that measurement | 60 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
-| **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
+| **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **53** documents - one class fix finishes each outright |
 | 2 checks from clean | 51 documents |
@@ -20,33 +20,38 @@
 
 ## Progress
 
-| Check-instances passing | **9862** of 10639 (92.7%) on 244 documents |
-| Check-instances still failing | **777** |
-| Kept attempts vs documents clean | **48** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **9873** of 10639 (92.8%) on 244 documents |
+| Check-instances still failing | **766** |
+| Kept attempts vs documents clean | **49** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **30** of those 0 were scored on the check code in the tree (sha1:7f52ee3e2); the other -30 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 3 deployed vs no FINDINGS filename carries --he-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (27 h ago) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **33** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
-| Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries txt t01: is ther - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (28 h ago) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **34** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-118.44%** — mean 6.71 → 14.67 |
+| Regressions | **142** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
 | **Fixed - Google, every applicable check** | **30** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
-| Moved but still open | **22** — improved, not fixed |
+| Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:16 | **reverted** | 0/244 | attempt 44 (re-measure of 22 Dec attempt 15 on engine 2adf93eb9e144e04): insideH->w:pBdr/w:bottom on every cell's last paragraph + table-top spacer w:before 172->55, applied as a byte edit to the HEAD .docx and measured in Google through gcheck (release p2w-att15-28dec, suffix att15-28dec). table-wi |
-| 20:25 | **reverted** | 1/244 | attempt 45: arm 15 (insideH->w:pBdr + spacer before 172->55) PLUS the footer gap un-shaved (w:before 98 -> 4362) on table-with-no-header-row, byte-edited from the HEAD .docx, engine 2adf93eb9e144e04. GOOGLE 47/47 PASS (n_out 0, med_dy -1.2, pages 1, release p2w-att15d-28dec suffix att15d-28dec) and  |
+| 20:34 | **kept** | None/None | attempt 8: textbox hoist v3+v4/v5 + merge gate 0.75 + same-before clause (before==head.before, ratio<1.0). Google on all 13 moved docs (release p2w-hoistv6-28dec, suffix hoistv6/hoistv6b): 323_credit_card 36->42, 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-01 33->34, policy-2col 32->33, |
+| 20:34 | **kept** | 5/243 | attempt 8: textbox hoist v3+v4/v5 + merge gate 0.75 + same-before clause (before==head.before, ratio<1.0). Google on all 13 moved docs: 323_credit_card 36->42, 322_mutual_fund 35->37, academic-paper 38->39, eq-inline-01 33->34, policy-2col 32->33, 65_two_col 34->34, 0 lost, 0 refused. Full corpus re |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing became clean this run because the arm that does make a document clean on both renderers
 > needs two engine changes and only the byte-level pair was measured.
@@ -77,9 +82,8 @@
 > bound (508) both put the footer outside LibreOffice's passing window (4322-4500 tw); only "no
 > shave" passes both. A second sub-agent measured the LO leg to confirm the pair really is 47/47
 > there, and the first named the exact lines and the arithmetic.
-
-### The run before this one said
-
+>
+>
 > The clean count did not move because this run changed no engine code, and that was the decision the
 > measurement forced.
 >
@@ -170,14 +174,14 @@
 > Accounts share 17% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
-
-Accounts share 14% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 14% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-28 18:54** |
+| Measured | **2026-12-28 20:17** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **242** (99.2%) |
 | Failing at least one check | **2** |
@@ -188,30 +192,19 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `--he-01` | --help | 20:20 | - | - |
-| `18_dA-02` | is the FOOTERGAP shave of cellGrowTw wrong on table- | 20:26 | 20:26 | not recorded |
-| `18_dB-02` | what is the LibreOffice displacement of the combined | 20:26 | 20:26 | not recorded |
+| `04_chars_missing after hoist v6: which docs still fail, whic` |  | - | - | not recorded |
+| `txt t01: is there a narrower mate-attach change that clears ` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:12 → running · 15 min |
+| Slot window | 20:35 → running · 8 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
-| Longest silence | **5.0 min** — from 20:20:29, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **11 min of 13 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 3 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
-| fix - diagnose and change the engine | **7 min** | `############` |
-| record - attempt, handoff, class rows | **3 min** | `######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -233,30 +226,39 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-## Stage, patches in hand, attempts (this run's own words)
+## This run — what landed
 
-**Stage C.** snapshot.py CLEAR (68 frozen, 0 still open). Refused (page count): **Google 0 of 244,
-LibreOffice 0 of 244**. Google clean **30 of 244**, LibreOffice clean **75 of 244**. Engine
-2adf93eb9e144e04 unchanged; no engine file differs from HEAD.
+**Stage C.** Google refused 0 of 244, LibreOffice refused 0 of 244; snapshot 68 frozen, 0 still open - CLEAR.
+Google clean **30 of 244**, LibreOffice clean **77 of 244**, .txt **242 of 244**.
 
-**Patches in hand: none landed.** Two byte-level arms measured and recorded with their exact edits.
+**Patch in hand: LANDED** - commit `c2d4be4a1`, `04_chars_missing` attempt 8 KEPT. Textbox hoist v6 =
+the v3 patch + the v4/v5 fixes (anchorBox width clamp under `ctx.inHoist`, flowFromBox zero-gap anchor
+restoring flowY/lastBaseline/lastLinePt under `ctx.inHoist`, merge gate `0.75 * natural`) + a
+same-before clause in `merge-baseline-paragraphs.py` `_continues` (merge when `before + line < natural`
+and the fragment's `w:before` equals the group head's). Engine `d18f7d0f42813e8d`, 13 of 244 docxml moved.
 
-- **Attempt 44 - 18_displacement, reverted, 0 of 244 moved.** Re-measure of 22 Dec attempt 15 on
-  today's engine (release `p2w-att15-28dec`): `table-with-no-header-row` n_out 196 -> 4 of budget
-  11, med_dy 11.1 -> -1.2, still fails on the tail clause (worst_over_tolerance 96.5, the footer at
-  -216 pt); five more solo-18 ruled-table documents unchanged; `402_calendar_month_grid` loses
-  `59_shape_anchor` (46/47 -> 45/47).
-- **Attempt 45 - 18_displacement, reverted, 1 of 244 moved.** Same arm plus the footer gap
-  un-shaved (`w:before 98 -> 4362`, release `p2w-att15d-28dec`, suffix `att15d-28dec`): Google
-  47/47 PASS (n_out 0, med_dy -1.2) and LibreOffice 47/47 PASS (n_out 2 of budget 11, worst 2.47).
-- **Rows closed 0.** Frozen snapshot rows open: 0.
+Google, release `p2w-hoistv6-28dec`, suffix `hoistv6`/`hoistv6b`, all 13 moved documents measured:
+323_credit_card 36/47 -> 42/47, 322_mutual_fund 35/47 -> 37/47, academic-paper 38/47 -> 39/47,
+eq-inline-01 33/42 -> 34/42, policy-2col 32/42 -> 33/42, 65_two_col 34/42 -> 34/42 (restored - v5 lost
+23_line_pitch), the other 7 unchanged. **0 lost, 0 page-count refused.** No document became clean.
 
-**Sub-agents: 2 deployed (the cap).** A: the FOOTERGAP shave is sized to `cellGrowTw` (4264) and
-not to the growth the renderer applies (`cellGrowPinnedTw` 1086); SHAVECAP at :2904 does not fire
-because it tests the strict complement (4344 >= 4264). B: LibreOffice leg measured with soffice +
-verify_google.py - HEAD 46/47, arm 1 only 46/47, arm 1+2 47/47; LO's passing window for the footer
-`w:before` is 4322-4500 tw.
+Gates: corpus 244/244 reconverted; full p2w table re-measured (243/243 scored, OK: no regressions
+against baseline); 244 LibreOffice verdicts re-measured on the tree engine; `regress.py --stamp` then
+`regress.py --check` PASS; `txt-gate/regress-txt-gate.sh` GATE PASSED; selfcheck 0 broken tools.
 
-**What remains:** Stage C to 243 of 244 on Google and LibreOffice; `18_displacement` fails 206 of
-244 and is the sole failure on 53. Next run: implement both engine halves together and measure the
-moved set in both renderers.
+**Rows closed**: 1 (`04_chars_missing` attempt 8 kept). **Attempts**: 1, on `04_chars_missing`.
+
+**Subagents (2)**:
+- `04_chars_missing after hoist v6` - 61 docs still fail it; clusters: 33 hoistable-but-page-fit-undo
+  (writePage rewrites the page with ctx.hoistOff when written+googleExtra > budget, DocxWriter.java:2770-2782),
+  17 refused by the `rotDeg==0 && vert==null` gate (:9172), 11 no text box. Next lever: per-line page-fit undo.
+- `txt t01 narrowing` - a narrower mate-attach clears eq-inline-01: attach `line.rowMates` in the
+  sameParagraph branch (PdfToWord.java:6120-6121) or relax `group.size()!=1` (:6177). Measured on the
+  34-doc corpus-extra: t01 92.3 -> 100.0, t04 32 -> 33 PASS, drawing/anchor delta 0, 0 regressions.
+  Full 244-doc gate NOT run.
+
+**What remains**: Google clean 30 of 244 (the hoist gained 11 check-instances on 5 documents, closed none);
+04_chars_missing still 61; .txt 242 of 244 with the eq-inline-01 narrowing unmeasured at corpus scale.
+
+**How long**: slot 19:16 IST start, claimed 19:20, re-claimed 20:35 after the claim was archived as dead
+during a long measurement with no beacon; run ended 20:52 IST - 96 minutes.
