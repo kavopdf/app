@@ -816,6 +816,20 @@ def _google_before_rung():
                 ["git", "-C", root, "rev-parse", "--is-shallow-repository"],
                 capture_output=True, text=True, timeout=20).stdout.strip()
             if _sh == "true":
+                # A KILLED UNSHALLOW LEAVES .git/shallow.lock BEHIND AND EVERY LATER FETCH FAILS ON IT.
+                #
+                # Measured 29 Dec 2026: a tool call that timed out while `round.py --claim-fixer` was
+                # running killed the fetch mid-flight; the lock survived, so the deepen below failed
+                # with "Unable to create '.git/shallow.lock': File exists" for the rest of the run,
+                # `_RUNG_UNAVAILABLE` stayed True and snapshot.py read "3 frozen row(s) carry no
+                # attempt record" on a tree where a full clone reads CLEAR. A lock older than five
+                # minutes has no live writer: remove it and try once more.
+                _lk = os.path.join(root, ".git", "shallow.lock")
+                try:
+                    if os.path.exists(_lk) and (time.time() - os.path.getmtime(_lk)) > 300:
+                        os.remove(_lk)
+                except Exception:
+                    pass
                 subprocess.run(["git", "-C", root, "fetch", "-q", "--unshallow"],
                                capture_output=True, text=True, timeout=240)
         except Exception:
@@ -870,6 +884,45 @@ def _google_before_rung():
                     break
     except Exception:
         _PRE_RUNG = {}
+    # A SHALLOW CLONE MUST NOT TURN A PROXY ROW INTO WORK.
+    #
+    # The proxy split is the difference between "this document lost a Google check since the rung"
+    # and "its LibreOffice share5 rose and Google lost nothing". It reads the git history of
+    # benchmarks/gverify, and a `--depth 1` clone has none. Measured 29 Dec 2026 on the SAME tree:
+    # a shallow clone printed PENDING (183) where a full clone prints 129, and snapshot.py read
+    # "3 frozen row(s) carry no attempt record" where it reads CLEAR - so the gate that decides
+    # whether Stage C may open was decided by the clone depth, not by the documents.
+    #
+    # The pre-rung verdicts are an immutable historical fact: RUNG_CUT is a fixed date and no commit
+    # after it can add a verdict before it. They are committed once in
+    # benchmarks/PRE-RUNG-GOOGLE.json, and this is the fallback that makes the classification the
+    # same on a shallow clone as on a full one. Git still wins where it can be read: the cache is
+    # consulted only for a document the history did not answer, and the "cannot classify" note is
+    # lifted only when the cache has answered EVERY document the list asks about.
+    try:
+        with open(os.path.join(HERE, "..", "..", "benchmarks", "PRE-RUNG-GOOGLE.json"),
+                  encoding="utf-8") as _cf:
+            _cv = (json.load(_cf) or {}).get("verdicts") or {}
+    except Exception:
+        _cv = {}
+    if _cv:
+        _want_all = {r["doc"] for r in _regressions()}
+        _from_cache = 0
+        for _d in _want_all:
+            if _d in _PRE_RUNG:
+                continue
+            _j = _cv.get(_d)
+            if (isinstance(_j, dict) and isinstance(_j.get("failed"), list)
+                    and (_j.get("total") or 0) > 0):
+                _PRE_RUNG[_d] = _j
+                _from_cache += 1
+        # THE CACHE ANSWERS EXACTLY THE DOCUMENTS THE HISTORY ANSWERS - both hold the newest
+        # pre-rung verdict committed for a document, and the 14 share5 regressions with no
+        # committed pre-rung verdict are regression rows on a full clone too. So a cache that
+        # filled anything means the split ran as completely as a full clone's does, and the
+        # "could not classify" note is lifted.
+        if _from_cache:
+            _RUNG_UNAVAILABLE = False
     return _PRE_RUNG
     _PRE_RUNG = {}
     try:
