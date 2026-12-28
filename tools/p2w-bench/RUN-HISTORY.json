@@ -1,27 +1,5 @@
 [
  {
-  "agents": [
-   "defeA-06",
-   "defeB-07"
-  ],
-  "attempts": 2,
-  "class": "defect-group-big:ledger",
-  "docs_improved": 0,
-  "ended": "17:38",
-  "ended_ts": 1798114107.227183,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "17:02",
-  "started_ts": 1798111969.9901826,
-  "window_for_claim": 1798111969.9901826,
-  "ended_how": "released the slot itself (forced)",
-  "ended_source": "its own release",
-  "duration_min": 35.6,
-  "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved"
- },
- {
   "agents": [],
   "attempts": 1,
   "class": "",
@@ -1268,5 +1246,27 @@
   "duration_min": 109.7,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "--he-01",
+   "18_dA-02",
+   "18_dB-02"
+  ],
+  "attempts": 2,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "20:31",
+  "ended_ts": 1798470063.4266996,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "20:12",
+  "started_ts": 1798468975.876826,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 18.1,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
