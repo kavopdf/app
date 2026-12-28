@@ -1,30 +1,6 @@
 [
  {
   "agents": [
-   "deferead-01",
-   "closread-01",
-   "autoEm per-face refusal mechanism",
-   "13_text_colours Google-only mechanism"
-  ],
-  "attempts": 3,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798083502.230214,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "06:54",
-  "started_ts": 1798075491.9796734,
-  "window_for_claim": 1798075491.9796734,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 133.5,
-  "produced_nothing": true,
-  "why_nothing": "3 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "defeB-05",
    "deferead-02"
   ],
@@ -1260,5 +1236,28 @@
   "duration_min": 61.9,
   "produced_nothing": true,
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+ },
+ {
+  "agents": [
+   "defeA-02",
+   "defeB-02",
+   "defeC-01",
+   "defeD-01"
+  ],
+  "attempts": 4,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798424804.599952,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "07:02",
+  "started_ts": 1798421542.6695335,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 54.4,
+  "produced_nothing": true,
+  "why_nothing": "4 attempt(s), 0 document(s) improved"
  }
 ]
