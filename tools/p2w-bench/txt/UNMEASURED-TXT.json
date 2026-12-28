@@ -1,8 +1,8 @@
 {
  "counts": {
   "baseline_not_scored": [],
-  "clean": 240,
-  "failing": 4,
+  "clean": 242,
+  "failing": 2,
   "in_baseline": 244,
   "in_marks": 244,
   "scored": 244,
@@ -12,7 +12,7 @@
  "instrument": {
   "checks": 12,
   "error": "",
-  "sha": "f0a8ee791c9a",
+  "sha": "18d2c574309a",
   "tool": "verify_txt.py"
  }
 }

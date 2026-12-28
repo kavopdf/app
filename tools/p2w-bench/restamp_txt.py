@@ -378,6 +378,24 @@ def apply():
             w.writerows(rows)
         os.replace(tmp, path)
         print("  wrote %s (%d rows)" % (tag, len(rows)))
+    # THE CLASS TABLE IS BUILT FROM THIS CSV AND NOTHING ELSE, SO IT IS REFRESHED HERE.
+    # Measured 28 Dec: RANKING-TXT.csv last moved on 26 Dec (Prakashan t12 FAIL->PASS) and
+    # txt/DEFECT-CLASSES-TXT.md was still the 25 Dec build - 4 failing, t12 and t08 OPEN - so
+    # classpick.py suggested `t12_word_invention, 2 documents` for a class whose CSV rows all
+    # read failed=0. A run that took the suggestion would have worked a class with no document
+    # in it. classify_txt.py writes the four records from RANKING-TXT.csv alone, so --apply is
+    # the one place that can keep them from going stale again.
+    try:
+        import subprocess as _sp
+        _r = _sp.run([sys.executable, os.path.join(HERE, "classify_txt.py")],
+                     capture_output=True, text=True, timeout=180)
+        if _r.returncode == 0:
+            print("  refreshed the .txt class records (classify_txt.py)")
+        else:
+            print("  classify_txt.py exited %d - the class table is STALE: %s"
+                  % (_r.returncode, (_r.stderr or _r.stdout).strip()[:200]))
+    except Exception as e:
+        print("  classify_txt.py not run: %s" % e)
     # ONE DEFINITION OF CLEAN, AND IT IS THE ONE THAT IS PRINTED. Computed here, before the state
     # write, so a failure inside that write cannot leave the print below without its numbers.
     _clean = sum(1 for r in rows if r["failed"] == 0 and r["applicable"] > 0)

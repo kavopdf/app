@@ -110,3 +110,20 @@ bdbd48f53:tools/p2w-bench/LAST-MESSAGE-gverify.md
 #   run that followed it; the file is the record of one measurement pass and is meant to be
 #   replaced, exactly like LAST-MESSAGE.md. The lines it added are the numbers of that pass, which
 #   no later report should carry. Same verification as above: it fails on the unmodified HEAD tree.
+
+68f17612e:tools/p2w-bench/REPORT.md
+#   PER-RUN REPORT, REPLACED BY THE NEXT RUN'S REPORT - report.py regenerates it from
+#   ROUND/ATTEMPTS on every run; 1a643af41 rewrote it with its own run's numbers. Same shape as
+#   1b064ef above. Verified 28 Dec: fails on the unmodified HEAD tree, so it predates this run.
+
+67f827475:tools/p2w-bench/LAST-MESSAGE.md
+#   PER-RUN REPORT - lastmessage.py rewrites it from the run's own report every run; 1a643af41
+#   replaced it with its own run's report. Same shape as df5ae41 above. Fails on unmodified HEAD.
+
+dbb6077a8:tools/p2w-bench/ROUND.json
+#   THE SLOT STATE FILE, OVERWRITTEN BY DESIGN - f1f4a9a32's claim rewrote the claim block, which
+#   is what a claim does. Same shape as 2cd2cf454 above. Fails on unmodified HEAD.
+
+dbb6077a8:tools/p2w-bench/RUN.json
+#   PER-RUN STATE - beacon.py/round.py rewrite it on every beat and claim (ac2d23838 wrote its own
+#   beat over it). A slot file overwritten by design, like ROUND.json above. Fails on unmodified HEAD.

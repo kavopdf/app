@@ -1122,11 +1122,10 @@
  "Prakashan_Print_Fidelity_Handbook": {
   "applicable": 11,
   "baseline_failed": 4,
-  "cause": "t01_word_accuracy + t12_word_invention",
-  "failed": 2,
+  "cause": "t01_word_accuracy",
+  "failed": 1,
   "failed_ids": [
-   "t01_word_accuracy",
-   "t12_word_invention"
+   "t01_word_accuracy"
   ]
  },
  "academic-paper-ieee-2col-abstract": {
@@ -1428,11 +1427,9 @@
  "legal-pleading-us-02": {
   "applicable": 8,
   "baseline_failed": 1,
-  "cause": "t08_line_order",
-  "failed": 1,
-  "failed_ids": [
-   "t08_line_order"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "magazine-2col-pullquote-spanning": {
   "applicable": 9,
@@ -1647,11 +1644,9 @@
  "script-telugu-03": {
   "applicable": 9,
   "baseline_failed": 4,
-  "cause": "t12_word_invention",
-  "failed": 1,
-  "failed_ids": [
-   "t12_word_invention"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "table-across-page-break-repeated-header": {
   "applicable": 11,

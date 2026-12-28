@@ -1,6 +1,6 @@
 # .txt defect classes
 
-Documents measured: **244 of 244** - 240 clean, 4 failing at least one check.
+Documents measured: **244 of 244** - 242 clean, 2 failing at least one check.
 
 Grouped from `tools/p2w-bench/txt/RANKING-TXT.csv` only. A document's class is the check
 that fails it; a document failing several is counted under each and its own row names all
@@ -12,8 +12,6 @@ serves every document under it.
 | check | what it means | documents | status | share |
 |---|---|---:|---|---:|
 | `t01_word_accuracy` | the source's words survive, 99 % of them | 2 | OPEN | 1% |
-| `t12_word_invention` | the .txt carries no character the source never drew | 2 | OPEN | 1% |
-| `t08_line_order` | lines arrive in the order the page drew them | 1 | OPEN | 0% |
 
 ## Structure checks
 
@@ -30,7 +28,5 @@ structure checks, and they hold the largest block of .txt failures.
 
 | document | class | failed | failing checks | vs baseline |
 |---|---|---:|---|---|
-| `Prakashan_Print_Fidelity_Handbook` | `t01_word_accuracy + t12_word_invention` | 2/11 | `t01_word_accuracy`, `t12_word_invention` | was 4 |
+| `Prakashan_Print_Fidelity_Handbook` | `t01_word_accuracy` | 1/11 | `t01_word_accuracy` | was 4 |
 | `eq-inline-01` | `t01_word_accuracy` | 1/9 | `t01_word_accuracy` | was 5 |
-| `legal-pleading-us-02` | `t08_line_order` | 1/8 | `t08_line_order` | was 1 |
-| `script-telugu-03` | `t12_word_invention` | 1/9 | `t12_word_invention` | was 4 |
