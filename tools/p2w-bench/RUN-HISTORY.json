@@ -1,32 +1,5 @@
 [
  {
-  "agents": [
-   "txt-A-01",
-   "fielA-01"
-  ],
-  "attempts": 3,
-  "class": "t16_columns",
-  "counted": [
-   [
-    "t16_columns",
-    2
-   ]
-  ],
-  "docs_improved": 2,
-  "ended": "(never)",
-  "ended_ts": 1798123252.3677218,
-  "kept": 1,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "18:56",
-  "started_ts": 1798118795.9122343,
-  "window_for_claim": 1798118795.9122343,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 74.3,
-  "produced_nothing": false
- },
- {
   "agents": [],
   "attempts": 1,
   "docs_improved": 0,
@@ -1270,5 +1243,26 @@
   "duration_min": 26.9,
   "produced_nothing": true,
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+ },
+ {
+  "agents": [
+   "18_dA-03",
+   "18_dB-03"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "22:17",
+  "ended_ts": 1798476430.8811407,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "21:02",
+  "started_ts": 1798471930.1166284,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 75.0,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
