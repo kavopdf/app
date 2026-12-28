@@ -285,11 +285,6 @@
  "context": "STAGE C IS OPEN. snapshot.py: 68 frozen, 0 still open - CLEAR. Google refused 0 of 244, LibreOffice refused 0 of 244. Google clean 30 of 244, LibreOffice clean 75 of 244. Engine 2adf93eb9e144e04 unchanged.\n\nThis run re-measured 18_displacement attempt 15 on today's engine (attempt 44, reverted, 0/244): insideH->w:pBdr + spacer w:before 172->55 removes the drift (n_out 196->4, med_dy 11.1->-1.2) but the check still fails on its tail clause (worst_over_tolerance 96.5, the footer at -216 pt); on five more solo-18 ruled-table docs it changes nothing and on 402_calendar_month_grid it LOSES 59_shape_anchor.\n\nAttempt 45 (reverted, 1/244 moved): the same arm PLUS the footer gap un-shaved (w:before 98 -> 4362) makes table-with-no-header-row 47/47 in GOOGLE and 47/47 in LIBREOFFICE (soffice, same docx). The two edits are byte-level arms on the HEAD .docx; the engine equivalent is not written yet. The shave is DocxWriter.java:2932 FOOTERGAP: cellGrowTw 4264 shaved out of the footer's before=4362, pinned 1086 (25.5%), real Google growth ~434 tw. SHAVECAP at :2904 does not fire (it tests pinned*4 < grow; 4344 >= 4264). Shaving pinned (1086) or the band bound (508) both land the footer outside LO's passing window 4322-4500; only no shave passes both. The four landed FOOTERGAP wins are 320 (52%), 341 (38%), 360 (84%), 390 (57%).\n\nNEXT: implement insideH->pBdr in DocxWriter.tbl and the FOOTERGAP skip in the engine, measure the moved set in Google and LO; the two must land together (each alone is a regression or a no-op).",
  "history": [
   {
-   "at": "01:51",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "02:17",
    "how": "forced",
    "plan": ""
@@ -382,6 +377,11 @@
   {
    "at": "14:35",
    "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "20:30",
+   "how": "released",
    "plan": ""
   }
  ],
@@ -640,7 +640,7 @@
  "plan": "",
  "run": {
   "started": "20:13",
-  "ended": null,
-  "ended_how": null
+  "ended": "20:30",
+  "ended_how": "released"
  }
 }
