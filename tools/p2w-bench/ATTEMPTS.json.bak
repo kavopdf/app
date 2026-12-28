@@ -995,21 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 48,
+  "attempts": 51,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-21 07:39",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "CLASS SPLIT, measured read-only from benchmarks/gverify/*.json, no engine change: 47 documents fail exactly one Google check and it is 18_displacement, which alone is the whole of the gap between 21 clean documents and the next 47. Of the 47, 35 carry a table and w:trHeight, 0 carry wps:txbx, med_dy min -11.10 / median +10.10 / max +33.10 pt (40 positive, 6 negative), worst_dy median 23.60, only 2 of 47 within 1.5 pt across their out-runs. So 74 percent of the class is a row height and the wps:txbx construct is not in this set at all. FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md + tools/p2w-bench/18DEC-18dis-one-check-47.csv.",
-    "total": 47
-   },
    {
     "at": "2026-12-21 10:36",
     "changed": {
@@ -1232,14 +1220,36 @@
     "outcome": "reverted",
     "reason": "attempt 48 (same run as the unscoped arm; the ledger's attempt 47 was the row-slack-scoped arm from the 23:00 slot): arm15 as paragraph-level w:pBdr/w:bottom (sz 4, 9B9B9B, space 0) on every cell's last paragraph, every row but the last, wherever tblBorders/insideH is drawn, insideH LEFT DRAWN (attempt 46 measured the tcBorders form inert). Engine db44bafbbeaece29, 88 of 244 docxml moved, ALL 88 measured in Google (gcheck release p2w-att47-28dec, suffix att47p, 8 chunks, 0 refused): 4 gained, 5 lost, 3 became CLEAN (324_loan_amortisation_schedule, 76_devanagari_table, script-devanagari-heavy-08) so Google clean 30 -> 33; LOST 59_shape_anchor on 402_calendar_month_grid and purchase-order, 23_line_pitch on 40_devanagari_shaping_font, boq-tender-bill-of-quantities, table-with-merged-cells. LO same 88: 2 gains, 10 losses (59_shape_anchor x6, 46_text_crossing_rule x4). regress.py --check REFUSED. No construct separates the 4 gains from the 5 losses in the docx bytes. FINDINGS/28DEC-18-DISPLACEMENT-ATT47-PBDR-IN-THE-ENGINE-3-CLEAN-GAINED-5-GOOGLE-10-LO-CHECKS-LOST-REVERTED-28DEC-fixer.md",
     "total": 244
+   },
+   {
+    "at": "2026-12-29 01:06",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "28dec fixer: 04_chars_missing attempt 8 KEPT - textbox hoist v6 (v3 patch + anchor width c"
+    },
+    "completed": 4,
+    "moved": 15,
+    "outcome": "reverted",
+    "reason": "AUTO_LINE_EM 1.15 -> 1.20 (DocxWriter.java:323) on the measured 1.20 em Google line box for 10 pt DejaVuSerif (313_power_of_attorney: dy 0.50 pt per line). 193 of 244 docxml moved; all 193 measured in Google (gcheck --tag p2w-autoem-29dec --suffix autoem29). 15 documents gained a check and 4 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report, 334_patent_document) but 38 documents LOST a check and 2 became page-count REFUSED (370_offer_letter, Prakashan_Print_Fidelity_Handbook); Google clean 30 -> 14; LO lost 60 check-instances. One constant cannot be the per-face box: Arial is 1.15 em, the Indic faces 1.24-1.55. REVERTED, engine back at d18f7d0f42813e8d, corpus reconverted 244/244, stores restored.",
+    "total": 193
+   },
+   {
+    "at": "2026-12-29 01:50",
+    "outcome": "reverted",
+    "reason": "attempt 50: the reader's auto line box is a PER-FACE quantity, measured in Google (DejaVuSerif 1.2002, DejaVuSans 1.215, NotoSans 1.362, NotoSansDevanagari 1.304, NotoSerifDevanagari 1.555, NotoSerifTamil 1.561, NotoSansTelugu 1.352, NotoSansTamil 1.240, Liberation Serif/Sans 1.200, Courier New 1.1328, CMR10 1.236) - AUTO_LINE_EM replaced by autoLineEm(face) at all four spacing() sites, face read from the paragraph's largest run (boxFace -> faceName). Engine 04d809184c649a5f, 60 of 244 docxml moved, all 60 measured in Google (release p2w-faceem-29dec, suffix faceem29). GOOGLE: 13 documents gained a check, 4 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report, legal-pleading-us-01) so clean 30 -> 33; 9 documents LOST a check; 1 page-count REFUSED (370_offer_letter renders 2, source 1); LO clean 77 -> 69. REFUSED: not landed."
+   },
+   {
+    "at": "2026-12-29 01:50",
+    "outcome": "reverted",
+    "reason": "attempt 51: NARROWED - the same per-face table with DejaVuSerif 1.2002 as its ONLY entry (every other face back to AUTO_LINE_EM 1.15), because DejaVuSans 1.215 and the Noto faces carried the losses. Engine fbfbcf72c2d278ca, 31 of 244 docxml moved, 30 measured in Google + 1 refused (release p2w-faceem2-29dec, suffix faceem2-29). GOOGLE: 7 documents gained a check, 4 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report, 370_offer_letter - the last then went page-count REFUSED 1 -> 2) so clean 30 -> 33; 3 documents LOST a check (303_discharge_summary +25_invisible_text, 312_affidavit_stamp_paper +59_shape_anchor, 315_gazette_notification +18_displacement, n_out 0 -> 11); LO clean 77 -> 70. REFUSED: not landed."
    }
   ],
-  "last": "28 Dec 23:46",
-  "last_attempt": "2026-12-28T16:27Z",
+  "last": "29 Dec 01:06",
+  "last_attempt": "2026-12-28T20:20Z",
   "last_engine": "c2d4be4a1",
-  "last_moved": 4,
-  "last_moved_from": "proxy",
-  "last_total": 244,
+  "last_moved": 15,
+  "last_moved_from": "google",
+  "last_total": 193,
   "outcomes": [
    "lead",
    "error",
@@ -1289,13 +1299,16 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
+   "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "attempt 48 (same run as the unscoped arm; the ledger's attempt 47 was the row-slack-scoped arm from the 23:00 slot): arm15 as paragraph-level w:pBdr/w:bottom (sz 4, 9B9B9B, space 0) on every cell's last paragraph, every row but the last, wherever tblBorders/insideH is drawn, insideH LEFT DRAWN (attempt 46 measured the tcBorders form inert). Engine db44bafbbeaece29, 88 of 244 docxml moved, ALL 88 measured in Google (gcheck release p2w-att47-28dec, suffix att47p, 8 chunks, 0 refused): 4 gained, 5 lost, 3 became CLEAN (324_loan_amortisation_schedule, 76_devanagari_table, script-devanagari-heavy-08) so Google clean 30 -> 33; LOST 59_shape_anchor on 402_calendar_month_grid and purchase-order, 23_line_pitch on 40_devanagari_shaping_font, boq-tender-bill-of-quantities, table-with-merged-cells. LO same 88: 2 gains, 10 losses (59_shape_anchor x6, 46_text_crossing_rule x4). regress.py --check REFUSED. No construct separates the 4 gains from the 5 losses in the docx bytes. FINDINGS/28DEC-18-DISPLACEMENT-ATT47-PBDR-IN-THE-ENGINE-3-CLEAN-GAINED-5-GOOGLE-10-LO-CHECKS-LOST-REVERTED-28DEC-fixer.md",
+  "reason": "AUTO_LINE_EM 1.15 -> 1.20 (DocxWriter.java:323) on the measured 1.20 em Google line box for 10 pt DejaVuSerif (313_power_of_attorney: dy 0.50 pt per line). 193 of 244 docxml moved; all 193 measured in Google (gcheck --tag p2w-autoem-29dec --suffix autoem29). 15 documents gained a check and 4 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report, 334_patent_document) but 38 documents LOST a check and 2 became page-count REFUSED (370_offer_letter, Prakashan_Print_Fidelity_Handbook); Google clean 30 -> 14; LO lost 60 check-instances. One constant cannot be the per-face box: Arial is 1.15 em, the Indic faces 1.24-1.55. REVERTED, engine back at d18f7d0f42813e8d, corpus reconverted 244/244, stores restored.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1343,14 +1356,15 @@
    "attempt 44 (re-measure of 22 Dec attempt 15 on engine 2adf93eb9e144e04): insideH->w:pBdr/w:bottom on every cell's last paragraph + table-top spacer w:before 172->55, applied as a byte edit to the HEAD .docx and measured in Google through gcheck (release p2w-att15-28dec, suffix att15-28dec). table-with-no-header-row: 46/47 unchanged, 18_displacement still fails, n_out 196->4 of budget 11 and med_dy 11.1->-1.2 - the drift and the table-top offset are both gone, and the residual is one 216 pt run: the page footer written as the last BODY paragraph with w:before=98 (footPart needs before >= 673 tw, 0.04*16838), no word/footer1.xml in the package. Same arm on 5 more solo-18 ruled-table docs (402_calendar_month_grid, 365_recipe_card, 29_dot_leaders_txtpos, 73_marksheet_subject_marks_grade, 16_right_aligned_amounts_txtpos, 22_invoice_four_columns_txtpos; release p2w-att15b-28dec, suffix att15b-28dec): n_out and med_dy IDENTICAL on 5 of 6, and 402_calendar_month_grid LOSES 59_shape_anchor (46/47 -> 45/47). Zero documents closed, one regression. Reverted; corpus and gverify store restored to HEAD.",
    "attempt 45: arm 15 (insideH->w:pBdr + spacer before 172->55) PLUS the footer gap un-shaved (w:before 98 -> 4362) on table-with-no-header-row, byte-edited from the HEAD .docx, engine 2adf93eb9e144e04. GOOGLE 47/47 PASS (n_out 0, med_dy -1.2, pages 1, release p2w-att15d-28dec suffix att15d-28dec) and LIBREOFFICE 47/47 PASS (n_out 2 of budget 11, worst_pt 2.47, soffice + verify_google.py). The document is clean on both renderers with this pair; neither half alone does it (arm 15 alone 46/47 both; un-shaved alone 46/47 Google with n_out 196). NOT landed in the engine: arm 15 alone loses 59_shape_anchor on 402_calendar_month_grid and clears no other measured doc, and the FOOTERGAP shave (DocxWriter.java:2932, cellGrowTw 4264, pinned 1086, real Google growth ~434) has no construct-based skip condition that keeps the four landed wins (320/341/360/390) - shaving pinned 1086 or the band bound 508 both put the footer outside LO's 4322-4500 window. FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md",
    "attempt 47: arm15 in the ENGINE as a paragraph-level w:pBdr/w:bottom on each cell's last paragraph, every row but the last, with tblBorders/insideH set to nil - SCOPED by row slack (applied only where a majority of rows hold their measured cell baseline within 20 pt of the row's bottom rule; 402_calendar_month_grid skipped, median slack 32.6 pt). Engine 166db4d8d5a8bc38, 244/244 reconverted, 84 of 244 docxml moved (402 unchanged). 10 of the 25 changed solo-18_displacement documents measured in Google (release p2w-att47b-28dec, suffix att47b-28dec): 0 gained, 3 LOST a check - 320_balance_sheet_statutory gained 25_invisible_text (46/47 -> 45/47), 325_demat_holdings_statement gained 59_shape_anchor (46/47 -> 45/47), 381_incident_report_timeline gained 25_invisible_text (46/47 -> 45/47). n_out barely moved (301 86 -> 79, 303 37 -> 37, 320 72 -> 72, 325 82 -> 80) and no document became clean. The row-slack scope did what it was built to do (402 untouched) and the arm still costs checks on documents the scope keeps, so the cost is not the row geometry. REFUTED: the paragraph-border form is not a free replacement for insideH at this scope.",
-   "attempt 48 (same run as the unscoped arm; the ledger's attempt 47 was the row-slack-scoped arm from the 23:00 slot): arm15 as paragraph-level w:pBdr/w:bottom (sz 4, 9B9B9B, space 0) on every cell's last paragraph, every row but the last, wherever tblBorders/insideH is drawn, insideH LEFT DRAWN (attempt 46 measured the tcBorders form inert). Engine db44bafbbeaece29, 88 of 244 docxml moved, ALL 88 measured in Google (gcheck release p2w-att47-28dec, suffix att47p, 8 chunks, 0 refused): 4 gained, 5 lost, 3 became CLEAN (324_loan_amortisation_schedule, 76_devanagari_table, script-devanagari-heavy-08) so Google clean 30 -> 33; LOST 59_shape_anchor on 402_calendar_month_grid and purchase-order, 23_line_pitch on 40_devanagari_shaping_font, boq-tender-bill-of-quantities, table-with-merged-cells. LO same 88: 2 gains, 10 losses (59_shape_anchor x6, 46_text_crossing_rule x4). regress.py --check REFUSED. No construct separates the 4 gains from the 5 losses in the docx bytes. FINDINGS/28DEC-18-DISPLACEMENT-ATT47-PBDR-IN-THE-ENGINE-3-CLEAN-GAINED-5-GOOGLE-10-LO-CHECKS-LOST-REVERTED-28DEC-fixer.md"
+   "attempt 48 (same run as the unscoped arm; the ledger's attempt 47 was the row-slack-scoped arm from the 23:00 slot): arm15 as paragraph-level w:pBdr/w:bottom (sz 4, 9B9B9B, space 0) on every cell's last paragraph, every row but the last, wherever tblBorders/insideH is drawn, insideH LEFT DRAWN (attempt 46 measured the tcBorders form inert). Engine db44bafbbeaece29, 88 of 244 docxml moved, ALL 88 measured in Google (gcheck release p2w-att47-28dec, suffix att47p, 8 chunks, 0 refused): 4 gained, 5 lost, 3 became CLEAN (324_loan_amortisation_schedule, 76_devanagari_table, script-devanagari-heavy-08) so Google clean 30 -> 33; LOST 59_shape_anchor on 402_calendar_month_grid and purchase-order, 23_line_pitch on 40_devanagari_shaping_font, boq-tender-bill-of-quantities, table-with-merged-cells. LO same 88: 2 gains, 10 losses (59_shape_anchor x6, 46_text_crossing_rule x4). regress.py --check REFUSED. No construct separates the 4 gains from the 5 losses in the docx bytes. FINDINGS/28DEC-18-DISPLACEMENT-ATT47-PBDR-IN-THE-ENGINE-3-CLEAN-GAINED-5-GOOGLE-10-LO-CHECKS-LOST-REVERTED-28DEC-fixer.md",
+   "AUTO_LINE_EM 1.15 -> 1.20 (DocxWriter.java:323) on the measured 1.20 em Google line box for 10 pt DejaVuSerif (313_power_of_attorney: dy 0.50 pt per line). 193 of 244 docxml moved; all 193 measured in Google (gcheck --tag p2w-autoem-29dec --suffix autoem29). 15 documents gained a check and 4 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report, 334_patent_document) but 38 documents LOST a check and 2 became page-count REFUSED (370_offer_letter, Prakashan_Print_Fidelity_Handbook); Google clean 30 -> 14; LO lost 60 check-instances. One constant cannot be the per-face box: Arial is 1.15 em, the Indic faces 1.24-1.55. REVERTED, engine back at d18f7d0f42813e8d, corpus reconverted 244/244, stores restored."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-28T18:44Z",
-  "skipped_at": "28 Dec 23:46",
+  "reset_at": "2026-12-28T20:31Z",
+  "skipped_at": "29 Dec 01:06",
   "state": "open",
   "status": "PARKED",
-  "why": "re-opened 2026-12-28T18:44Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-28T20:31Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T20:20Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-28T19:52Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

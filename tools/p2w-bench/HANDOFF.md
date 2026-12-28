@@ -72,7 +72,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:57` agent deployed: 18_displacement / B - were the 14 refuted arms measured on an engine older than the one in the tree
 - `18:58` agent landed: 18_displacement / A -> FINDINGS/28DEC-AGENT-18_DISPLACEMENT-413-414-415-VERDICT-THE-CHECK-IS-RIGHT-28DEC-agent.md
 - `18:58` agent landed: 18_displacement / B -> FINDINGS/28DEC-AGENT-18_DISPLACEMENT-EVERY-REFUTED-ARM-PREDATES-TODAYS-ENGINE-28DEC-agent.md
 - `20:16` attempt 44 on 18_displacement -> reverted (0/244 moved)
@@ -97,6 +96,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:10` agent landed: 18_dB-05 /  -> FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md
 - `01:52` agent deployed: 18_displacement / A - every Google-measured per-face line-box ratio in the record: DejaVuSerif 1.2002,
 - `01:52` agent deployed: 18_displacement / B - per-document face/size/auto-exact and per-line drift for the 53 solo-18 docs: 35
+- `02:28` attempt 52 on 18_displacement -> reverted
 
 ## Where the rest of the state lives
 
