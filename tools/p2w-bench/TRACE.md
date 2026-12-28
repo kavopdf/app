@@ -10,8 +10,6 @@
 | 28 Dec 20:13 | fixer | build-engine | engine unchanged, compile skipped |
 | 28 Dec 20:13 | fixer | build-engine | started |
 | 28 Dec 20:13 | fixer | build-engine | engine unchanged, compile skipped |
-| 28 Dec 20:13 | fixer | build-engine | started |
-| 28 Dec 20:13 | fixer | build-engine | engine unchanged, compile skipped |
 | 28 Dec 20:13 | fixer | claim | fixer claimed the slot |
 | 28 Dec 20:13 | fixer | build-engine | started |
 | 28 Dec 20:13 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +404,5 @@
 | 29 Dec 01:57 | fixer | build-engine | engine unchanged, compile skipped |
 | 29 Dec 01:57 | fixer | build-engine | started |
 | 29 Dec 01:57 | fixer | build-engine | engine unchanged, compile skipped |
+| 29 Dec 02:01 | fixer | build-engine | started |
+| 29 Dec 02:01 | fixer | build-engine | engine unchanged, compile skipped |

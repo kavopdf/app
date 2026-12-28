@@ -8903,3 +8903,25 @@
 {"t": 1798489859.1022332, "ist": "02:00:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798489865.9316432, "ist": "02:01:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798489914.9276736, "ist": "02:01:54", "ev": "beat", "d": "reopened 18_displacement, reading history for a size-keyed auto line box"}
+{"t": 1798490016.4729533, "ist": "02:03:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490034.0344665, "ist": "02:03:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490042.8401854, "ist": "02:04:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490049.5072584, "ist": "02:04:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490058.580368, "ist": "02:04:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490067.3758056, "ist": "02:04:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490073.9828277, "ist": "02:04:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490083.049826, "ist": "02:04:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490091.794098, "ist": "02:04:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490098.4034822, "ist": "02:04:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490107.0896745, "ist": "02:05:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490113.7086024, "ist": "02:05:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490165.608851, "ist": "02:06:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490174.4192204, "ist": "02:06:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490181.0662148, "ist": "02:06:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490190.2044291, "ist": "02:06:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490199.028738, "ist": "02:06:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490205.6333764, "ist": "02:06:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490214.3597176, "ist": "02:06:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490220.95624, "ist": "02:07:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798490230.3206618, "ist": "02:07:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798490281.710112, "ist": "02:08:01", "ev": "beat", "d": "attempt 52: size-keyed DejaVuSerif auto box (>=9.5pt), building"}
