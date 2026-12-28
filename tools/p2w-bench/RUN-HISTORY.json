@@ -1,24 +1,5 @@
 [
  {
-  "started_ts": 1798144428.088724,
-  "started": "02:03",
-  "window_for_claim": 1798144428.088724,
-  "ended_ts": 1798144527.3444524,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "class": "",
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - released by a later run",
-  "duration_min": 1.7,
-  "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
- },
- {
   "started_ts": 1798151104.9679692,
   "started": "03:55",
   "window_for_claim": 1798151104.9679692,
@@ -1268,6 +1249,27 @@
   "ended_how": "released the slot itself",
   "ended_source": "its own release",
   "duration_min": 29.9,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "stagA-01",
+   "18_dA-09"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "05:22",
+  "ended_ts": 1798501958.687659,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "04:58",
+  "started_ts": 1798500480.1054504,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 24.6,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
