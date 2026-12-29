@@ -10127,3 +10127,4 @@
 {"t": 1798538688.6335588, "ist": "15:34:48", "ev": "beat", "d": "p2w.py: scoring 410_form_xobject_reused (8 in this pass)"}
 {"t": 1798538700.327043, "ist": "15:35:00", "ev": "beat", "d": "p2w.py: scoring 413_tagged_pdf_actualtext (10 in this pass)"}
 {"t": 1798538712.0230813, "ist": "15:35:12", "ev": "beat", "d": "p2w.py: scoring 415_inline_images (12 in this pass)"}
+{"t": 1798538723.7670493, "ist": "15:35:23", "ev": "beat", "d": "p2w.py: scoring 42_table_coloured_header_alt (2 in this pass)"}
