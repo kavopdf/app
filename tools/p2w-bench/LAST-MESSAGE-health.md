@@ -1,10 +1,8 @@
 # P2W Watchdog - Run Report
 
-**29 Dec 2026 · 12:04 IST**
+**29 Dec 2026 · 15:06 IST**
 
-> **1 stage(s) stopped: fix**
-
-This pass: the fix slot was held by a claim that never beaconed and never committed, so the dead claim was released with the force release and the stale documents table was rebuilt. The trend row did not move on .docx open or .txt failing. This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation - the exact calls it would have made are written in BLOCKERS.md.
+> Nothing is stopped.
 
 ## Clean count
 
@@ -15,11 +13,11 @@ truthnow.py: **clean 33 of 244** on engine 315bbe2480f682a8, newest measurement 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 2.4 h |
-| matrix | done | 244 of 244 | 2.4 h |
-| classify | superseded |  | 3.3 h |
-| fix | **stopped** | 0 attempt(s) in 3 h | 4.2 h |
-| txt | moving | 242 clean, 2 failing | 3.6 h |
+| measure-google | done | 244 of 244 | 5.5 h |
+| matrix | done | 244 of 244 | 5.5 h |
+| classify | superseded |  | 6.3 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.5 h |
+| txt | moving | 242 clean, 2 failing | 0.4 h |
 
 ## Trend
 
@@ -32,6 +30,8 @@ truthnow.py: **clean 33 of 244** on engine 315bbe2480f682a8, newest measurement 
 
 ## What this pass did
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **A stage is stopped** - see BLOCKERS.md.
-
+* Read truthnow.py, health.py, health.py --stalled, progress.py and round.py --phase. health.py --stalled says nothing is stopped. Today's progress row already existed and matches the live tables, so nothing was appended.
+* Wasted slots: the last two closed fixer runs both carry produced_nothing — the 13:09 run (attempts 2, docs improved zero, 30.7 min) and the 13:58 run (attempts one, docs improved zero, 40.4 min). The run before them (12:11) also produced nothing. Recorded in BLOCKERS.md with the attempts and the minutes.
+* Trend: the row has not moved on docx open (158 -> 158) or txt failing (2 -> 2) for a second day, with the fixer's attempt count 4 in 3 h beside it. Recorded in BLOCKERS.md.
+* Slot: a fixer run is live — claim 14:58 IST, beacon minutes ago, status.py reads WORKING — so the slot was not force-released. round.py --phase is fix and 2 documents still fail, so round.py --reopen does not apply.
+* No cron tool: STEP 3 and STEP 4 A/B could not run. No cron was created, paused or resumed. The exact calls not available (cron list, cron runs, cron delete/create, cron pause/resume) are written into BLOCKERS.md.
