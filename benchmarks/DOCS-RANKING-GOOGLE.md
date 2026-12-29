@@ -6,11 +6,11 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       28
-    failing at least one     172
+    failing at least one     167
     not scored (page count)  0
-    on another engine        44   <- their verdict is not this engine's
-    of which clean           8   <- no failing check on their own engine
-        310_court_judgment, 313_power_of_attorney, 321_auditors_report, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask, 601_fillable_admission_form, checkbox-acroform-08
+    on another engine        49   <- their verdict is not this engine's
+    of which clean           10   <- no failing check on their own engine
+        304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 317_rti_response, 321_auditors_report, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask, 601_fillable_admission_form, checkbox-acroform-08
     engine                   dc5072e4a11656a6
 
 ## Distance to clean
@@ -21,13 +21,13 @@ A document with one check left is finished outright by one class fix. This is th
 |---:|---:|
 | 1 | 45 |
 | 2 | 46 |
-| 3 | 29 |
+| 3 | 27 |
 | 4 | 17 |
-| 5 | 14 |
+| 5 | 13 |
 | 6 | 9 |
-| 7 | 6 |
+| 7 | 5 |
 | 8 | 4 |
-| 9 | 2 |
+| 9 | 1 |
 
 ## Every failing document, cheapest first
 
@@ -128,11 +128,9 @@ A document with one check left is finished outright by one class fix. This is th
 | `314_tender_rfp_boq` | **3** | `18_displacement`, `42_justification_edges`, `63_table_rows` |
 | `332_bom_on_drawing` | **3** | `18_displacement`, `47_margins`, `60_text_column_right_edge` |
 | `350_question_paper` | **3** | `18_displacement`, `23_line_pitch`, `60_text_column_right_edge` |
-| `372_timesheet_grid` | **3** | `18_displacement`, `23_line_pitch`, `25_invisible_text` |
 | `375_attendance_register` | **3** | `18_displacement`, `43_within_10pt_x`, `47_margins` |
 | `390_wide_data_appendix` | **3** | `18_displacement`, `47_margins`, `66_table_cell_width` |
 | `391_survey_questionnaire_grid` | **3** | `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
-| `407_id_card_front_back` | **3** | `18_displacement`, `23_line_pitch`, `59_shape_anchor` |
 | `411_nested_xobject_transforms` | **3** | `04_chars_missing`, `17_matched_runs`, `18_displacement` |
 | `412_page_labels_roman` | **3** | `18_displacement`, `23_line_pitch`, `44_header_footer` |
 | `416_many_tiny_pages` | **3** | `18_displacement`, `23_line_pitch`, `44_header_footer` |
@@ -174,7 +172,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `05_round_company_seal_curved_text` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `45_char_accuracy`, `59_shape_anchor` |
 | `352_certificate_ornate_border` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy` |
 | `353_admit_card` | **5** | `04_chars_missing`, `18_displacement`, `26_text_overlap`, `44_header_footer`, `59_shape_anchor` |
-| `380_runbook_terminal_output` | **5** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `47_margins`, `59_shape_anchor` |
 | `39_small_caps_letter_spacing` | **5** | `18_displacement`, `25_invisible_text`, `26_text_overlap`, `43_within_10pt_x`, `47_margins` |
 | `405_sheet_music_lyrics` | **5** | `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `46_text_crossing_rule`, `60_text_column_right_edge` |
 | `600_reviewed_invoice_with_annotations` | **5** | `18_displacement`, `23_line_pitch`, `47_margins`, `60_text_column_right_edge`, `62_table_columns` |
@@ -195,7 +192,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `script-telugu-03` | **6** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `47_margins` |
 | `03_stamp_vertical_90deg` | **7** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `23_line_pitch`, `59_shape_anchor`, `62_table_columns`, `63_table_rows` |
 | `318_court_summons_form` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `383_api_docs_page` | **7** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge`, `66_table_cell_width` |
 | `77_arabic_rtl_document` | **7** | `17_matched_runs`, `18_displacement`, `26_text_overlap`, `43_within_10pt_x`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `80_gstin_pan_cin_ifsc_table` | **7** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor` |
 | `script-tamil-01` | **7** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `38_list_markers`, `53_embedded_faces`, `60_text_column_right_edge` |
@@ -203,7 +199,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `305_vaccination_certificate` | **8** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `34b_span_colour_match`, `34c_span_weight_match`, `43_within_10pt_x`, `45_char_accuracy` |
 | `legal-lineno-table-04` | **8** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `script-kannada-05` | **8** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
-| `331_pid_diagram` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
 | `magazine-2col-pullquote-spanning` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `60_text_column_right_edge` |
 
 ## Clean
@@ -244,23 +239,28 @@ A document with one check left is finished outright by one class fix. This is th
 | document | engine |
 |---|---|
 | `041122-Account_Opening_Form` | `d18f7d0f42813e8d` |
-| `304_package_insert_small_print` | `b473a827dfc723e7` |
-| `306_clinical_protocol_synopsis` | `b473a827dfc723e7` |
+| `304_package_insert_small_print` | `f3f2ab4802b352ad` |
+| `306_clinical_protocol_synopsis` | `f3f2ab4802b352ad` |
 | `310_court_judgment` | `315bbe2480f682a8` |
-| `311_fir_police_form` | `b473a827dfc723e7` |
+| `311_fir_police_form` | `f3f2ab4802b352ad` |
 | `313_power_of_attorney` | `315bbe2480f682a8` |
-| `317_rti_response` | `b473a827dfc723e7` |
+| `317_rti_response` | `f3f2ab4802b352ad` |
 | `321_auditors_report` | `315bbe2480f682a8` |
-| `322_mutual_fund_factsheet` | `b473a827dfc723e7` |
+| `322_mutual_fund_factsheet` | `f3f2ab4802b352ad` |
 | `323_credit_card_statement` | `d18f7d0f42813e8d` |
-| `324_loan_amortisation_schedule` | `b473a827dfc723e7` |
-| `335_msds_safety_data_sheet` | `b473a827dfc723e7` |
-| `364_event_ticket` | `b473a827dfc723e7` |
-| `392_statistical_console_output` | `b473a827dfc723e7` |
-| `393_spectrum_peak_table` | `b473a827dfc723e7` |
-| `400_comic_page_speech_bubbles` | `d18f7d0f42813e8d` |
-| `401_trifold_brochure` | `b473a827dfc723e7` |
-| `404_sudoku_grid` | `b473a827dfc723e7` |
+| `324_loan_amortisation_schedule` | `f3f2ab4802b352ad` |
+| `331_pid_diagram` | `f3f2ab4802b352ad` |
+| `335_msds_safety_data_sheet` | `f3f2ab4802b352ad` |
+| `364_event_ticket` | `f3f2ab4802b352ad` |
+| `372_timesheet_grid` | `f3f2ab4802b352ad` |
+| `380_runbook_terminal_output` | `f3f2ab4802b352ad` |
+| `383_api_docs_page` | `f3f2ab4802b352ad` |
+| `392_statistical_console_output` | `f3f2ab4802b352ad` |
+| `393_spectrum_peak_table` | `f3f2ab4802b352ad` |
+| `400_comic_page_speech_bubbles` | `f3f2ab4802b352ad` |
+| `401_trifold_brochure` | `f3f2ab4802b352ad` |
+| `404_sudoku_grid` | `f3f2ab4802b352ad` |
+| `407_id_card_front_back` | `f3f2ab4802b352ad` |
 | `410_form_xobject_reused` | `3fd8de454c1d069e` |
 | `413_tagged_pdf_actualtext` | `3fd8de454c1d069e` |
 | `414_transparency_softmask` | `3fd8de454c1d069e` |
