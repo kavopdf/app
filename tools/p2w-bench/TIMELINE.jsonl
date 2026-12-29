@@ -9463,3 +9463,4 @@
 {"t": 1798516547.1751769, "ist": "09:25:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798516553.7459686, "ist": "09:25:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798516843.481307, "ist": "09:30:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516928.0133164, "ist": "09:32:08", "ev": "beat", "d": "Stage D: manifest re-recorded + OCR sidecar/cache fixes committed; moving to Stage C"}
