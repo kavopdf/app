@@ -2320,3 +2320,63 @@ created, paused or resumed. The exact calls that are not available: cron(action=
 cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
 cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
 next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 29 Dec 12:04 IST — fix stopped on a dead fixer claim and the dead claim was released (round.py --release-dead-fixer --force); the trend row is flat against 28 Dec except google clean 33; truthnow CURRENT clean 33 of 244 on engine 315bbe2480f682a8; docs-rank table rebuilt; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 33 of 244, engine 315bbe2480f682a8, measured 147 min
+ago, CURRENT — every row is current against the engine in the tree by gverify._record_current().
+This is the only clean count quoted this pass.
+
+**Stages** (health.py, before the action): measure-google done, 244 of 244, 2.4 h. matrix done,
+244 of 244, 2.4 h. classify superseded, 3.3 h. fix stopped, 0 attempt(s) in 3 h, 4.1 h, with the
+note "a run is still marked running but has not beaconed for 62 min". txt moving, 242 clean, 2
+failing, 3.5 h. health.py --stalled exited 1, STOPPED: fix. After the action health.py --stalled
+still exits 1, STOPPED: fix — the claim is now free, but 0 attempt(s) in 3 h keeps the row stopped
+until the next fire claims and records an attempt. round.py --phase: fix (round 1 of 3), so
+round.py --reopen does not apply.
+
+**What was stopped, and what I did (STEP 4 D).** ROUND.json fixer_started 1798522245 = 11:00:45 IST
+(commit b2546acbd "claim: fixer takes the slot"), fixer_last_beat 1798516928 = 09:32:08 IST
+(1798516928, the beacon commit 63942f409, BEFORE the claim), fixer_doing_since 09:32:08 IST. The
+claim was 63 min old at status.py (LIKELY DEAD: "the run has not refreshed its claim for 63 min,
+past the 45-min stale window"), past the 45-min stale window (CLAIM_STALE_MIN) and the 25-minute
+beacon contract. No commit came from that claim: the last commit before this pass was b2546acbd
+itself, and TIMELINE.jsonl has no beat after 09:57:09 IST. The 11:10 relay stood down inside the
+window, and the 11:50 fixer fire passed with no claim commit (missed fire). I ran: python3
+tools/p2w-bench/round.py --release-dead-fixer --force --reason "watchdog 12:01 IST pass: fixer
+claim 11:00:45 IST (ROUND.json fixer_started 1798522245, commit b2546acbd), fixer_last_beat
+09:32:08 IST (1798516928, before the claim), no commit and no timeline beat from that run since the
+claim, status.py LIKELY DEAD (claim 63 min old, past the 45-min stale window), health.py fix
+stopped; the 11:50 fixer fire passed with no claim commit (missed fire), the 11:10 relay stood down
+inside the window; releasing the dead claim so the next fire is not blocked". It released the dead
+claim (claimed 11:00, last activity 62 min ago), set fixer_started to 0, and closed the open 09:19
+run record as "killed - released by a later run" at its last heartbeat: 0 attempts, 0 documents
+improved, produced_nothing true, 12.5 min. The 11:00:45 claim never wrote its own run record.
+
+**Trend (STEP 2).** progress.py: today's row already exists and matches the live tables, nothing
+appended. 2026-12-29 row: docx open 158/243, txt failing 2/244, google 244 (clean 33). Against
+2026-12-28: docx open 158 -> 158 no change, txt failing 2 -> 2 no change, google 244 -> 244 no
+change, google clean 30 -> 33 (+3, the kept attempt 55 at 07:30 IST). The row has not moved on
+docx open or txt failing for a second day.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json: the last closed record is the 09:19 run, closed by
+this release, 0 attempts, 0 documents improved, produced_nothing true, 12.5 min, why_nothing
+"killed with 0 attempts - the release gate at release() cannot fire for a run that never releases".
+The record before it is the 06:55 run, produced_nothing false, 1 attempt, 3 documents improved. The
+last two do not both carry produced_nothing, so the two-in-a-row stall condition is not met.
+
+**Documents table.** health.py read "documents table: STALE". docs-rank.py rebuilt it: 186
+failing, 28 clean, 0 refused, 30 stale; docs-rank.py --check now reads up to date.
+
+**STEP 5 stall decision.** Not triggered: a document moved inside the last 24 h (attempt 55 KEPT at
+07:30 IST, 3 documents, Google clean 30 -> 33). What would overturn this: a day-long window with
+no kept attempt that moves a document.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned only unrelated Netlify, Hugging Face, Google
+Drive and Google Sheets operations, and describe_tools for "cron" returned TOOL_NOT_FOUND, so STEP
+3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The exact
+calls that are not available: cron(action="list"); cron(action="runs", cron_id=<fixer id from
+HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
+cron_id=...) then cron(action="resume", cron_id=...).
