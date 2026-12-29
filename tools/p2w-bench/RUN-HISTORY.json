@@ -1,28 +1,6 @@
 [
  {
   "agents": [
-   "18_displacement lever audit",
-   "txt failing docs audit"
-  ],
-  "attempts": 5,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798187977.2389061,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "13:27",
-  "started_ts": 1798185455.270022,
-  "window_for_claim": 1798185455.270022,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 42.0,
-  "produced_nothing": true,
-  "why_nothing": "5 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "defeA-10",
    "headB-01"
   ],
@@ -1275,5 +1253,26 @@
   "duration_min": 84.9,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798541645.9621613,
+  "started": "16:24",
+  "ended_ts": 1798543553.2560992,
+  "ended": "(never)",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [
+   "regress.py HEAD_STALE kept-row adversarial review",
+   "18_displacement next lever on the 48 solo docs"
+  ],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 31.8,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
 ]
