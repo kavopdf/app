@@ -10100,3 +10100,4 @@
 {"t": 1798538174.4008904, "ist": "15:26:14", "ev": "beat", "d": "p2w.py: scoring 332_bom_on_drawing (8 in this pass)"}
 {"t": 1798538245.0880835, "ist": "15:27:25", "ev": "beat", "d": "score-slice: slice 1 starting, 187 to go"}
 {"t": 1798538278.241408, "ist": "15:27:58", "ev": "beat", "d": "p2w.py: scoring 334_patent_document (2 in this pass)"}
+{"t": 1798538291.7098968, "ist": "15:28:11", "ev": "beat", "d": "p2w.py: scoring 33_sans_nondefault_body (4 in this pass)"}
