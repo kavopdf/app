@@ -2,7 +2,6 @@
 | 25 Dec 05:06 | fixer | slot claimed - fixer running |
 | 25 Dec 05:06 | fixer | slot claimed - fixer running |
 | 25 Dec 05:06 | fixer | slot claimed - fixer running |
-| 25 Dec 05:06 | fixer | slot claimed - fixer running |
 | 25 Dec 05:21 | fixer | slot claimed - fixer running |
 | 25 Dec 05:21 | fixer | slot claimed - fixer running |
 | 25 Dec 05:21 | fixer | slot claimed - fixer running |
@@ -199,3 +198,4 @@
 | 29 Dec 09:12 | fixer | slot FORCED released - watchdog 09:10 IST pass: fixer claim 08:03:15 IST (ROUND.json fixer_started 1798511595), last beat 07:30:58 IST (100 min), no commit from that run, claim 67 min old past the 45-min stale window, the 0 |
 | 29 Dec 09:19 | fixer | slot claimed - fixer running |
 | 29 Dec 12:03 | fixer | slot FORCED released - watchdog 12:01 IST pass: fixer claim 11:00:45 IST (ROUND.json fixer_started 1798522245, commit b2546acbd), fixer_last_beat 09:32:08 IST (1798516928, before the claim), no commit and no timeline beat f |
+| 29 Dec 12:11 | fixer | slot claimed - fixer running |

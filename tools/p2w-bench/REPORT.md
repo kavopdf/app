@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-29 11:00
+# Fixer report - 2026-12-29 12:11
 
 ```
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 11:00 → running IST · 3 min**
+**29 Dec 2026 · slot 12:11 → running IST · 5 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **33** |
 | **Clean - every check offered, derived by truthnow.py** | **33** of 244 |
 | Engine the count describes | 315bbe2480f682a8 |
-| Age of that measurement | 87 min |
+| Age of that measurement | 160 min |
 | Clean across **all** engines | **33** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -31,7 +31,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (42 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (43 h ago) |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.44%** — mean 6.71 → 14.67 |
@@ -47,11 +47,14 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-29 08:30** |
+| Measured | **2026-12-29 11:04** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **242** (99.2%) |
 | Failing at least one check | **2** |
@@ -66,11 +69,10 @@
 
 | | |
 |:--|:--|
-| Slot window | 11:00 → running · 3 min |
+| Slot window | 12:11 → running · 5 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
+| Tool beats | 3 |
 | Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 2 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -78,7 +80,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
