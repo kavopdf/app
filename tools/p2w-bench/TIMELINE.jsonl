@@ -9480,3 +9480,5 @@
 {"t": 1798517278.8118067, "ist": "09:37:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798517294.5594006, "ist": "09:38:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798517301.3316298, "ist": "09:38:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798518012.6232069, "ist": "09:50:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798518019.3676028, "ist": "09:50:19", "ev": "beat", "d": "pending.py: reading the pending gate"}

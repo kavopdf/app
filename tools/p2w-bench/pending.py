@@ -1865,7 +1865,19 @@ def collect():
         # every one of 214 documents as "from an older engine" when the true count was 8 - the gate
         # was reporting a number it had manufactured. Normalise both sides to the same prefix.
         _e8 = str(_eng or "")[:8]
-        _old = [d for d, _j in _gv.items() if str(_j.get("engine") or "")[:8] != _e8]
+        # THE ENGINE STRING IS THE WEAKEST EVIDENCE IN THE ROOM, AND THIS ASKED FOR 240 GOOGLE
+        # RE-MEASUREMENTS ON ITS WORD ALONE.
+        #
+        # Measured 29 Dec 2026 on the tree engine 315bbe2480f682a8: 240 of 244 verdicts carry the
+        # engine string dc5072e4a11656a6, so this row read "240 document(s) still carry a verdict from
+        # an older engine ... gverify.py --plan 240" - about a thousand Drive calls - while
+        # gverify._record_current called 244 of 244 CURRENT, because each record's docxml is the
+        # word/document.xml hash this tree's build emits. OWNERSHIP 4b names this waste in as many
+        # words ("a run that believes the whole store is stale re-renders 244 documents through
+        # Google"). pending.py already has one currency rule - _verdict_current, the same one the
+        # regression branch and the ratchet branch ask - and this row was the last place that did
+        # not. A verdict on another engine whose bytes did not move is not a stale verdict.
+        _old = [d for d, _j in _gv.items() if not _verdict_current(d, _j)]
         if _old:
             items.append({"kind": "measure", "who": "the docx table",
                           "what": "%d document(s) still carry a verdict from an older engine: %s"
