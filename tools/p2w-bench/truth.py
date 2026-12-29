@@ -327,7 +327,26 @@ def answer(rows):
                        "why": "without an engine stamp the verdict cannot be tied to a build",
                        "what_to_do": "re-measure with gverify.py, which stamps every record"}
     engine = max(stamps, key=lambda k: stamps[k])
-    current = [r for r in scored if (r.get("engine") or "").strip() == engine]
+    # A RECORD IS CURRENT BY THE BYTE PROOF TOO, NOT ONLY BY ITS ENGINE STAMP.
+    #
+    # Measured 29 Dec 2026: this headline printed "TRUTH: 28 clean of 200 scored ... 44 set aside
+    # on another engine ... this store is from an older engine" while truthnow.py and gverify.py
+    # read the SAME store as "clean 36 of 244, CURRENT". truthnow asks gverify._record_current();
+    # this line asked the engine string alone. OWNERSHIP 4b: a verdict measured on a byte-identical
+    # document is true of this engine - the .docx the tree emits hashes to the value the record
+    # was measured on, whatever engine stamp the record carries.
+    #
+    # One currency rule, asked of the tool that owns it. Returns the engine-stamp answer when
+    # gverify cannot be asked, which is the weaker evidence and never a louder answer.
+    def _cur_row(_r):
+        if (_r.get("engine") or "").strip() == engine:
+            return True
+        try:
+            import gverify as _gv
+            return bool(_gv._record_current(_r.get("name") or "", _r))
+        except Exception:
+            return False
+    current = [r for r in scored if _cur_row(r)]
     other = len(scored) - len(current)
 
     clean = [r for r in current if not (r.get("failed") or [])]
