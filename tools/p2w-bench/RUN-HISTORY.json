@@ -1,21 +1,5 @@
 [
  {
-  "started_ts": 1798242527.5506313,
-  "started": "05:18",
-  "window_for_claim": 1798242527.5506313,
-  "ended_ts": 1798247676.6956253,
-  "ended": "(never)",
-  "attempts": 2,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 85.8,
-  "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved"
- },
- {
   "agents": [
    "hoist page-budget: does the page fit budget see the hoisted ",
    "hoist discriminator: which stored number separates the 5 ref"
@@ -1242,5 +1226,31 @@
   "duration_min": 15.9,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-04",
+   "18_dB-04"
+  ],
+  "attempts": 2,
+  "class": "18_displacement",
+  "counted": [
+   [
+    "18_displacement",
+    18
+   ]
+  ],
+  "docs_improved": 18,
+  "ended": "(never)",
+  "ended_ts": 1798567443.1006064,
+  "kept": 1,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "22:59",
+  "started_ts": 1798565349.9314504,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 34.9,
+  "produced_nothing": false
  }
 ]
