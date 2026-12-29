@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-30 03:22
+# Fixer report - 2026-12-30 03:55
 
 ```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 03:22 → running IST · 22 min**
+**30 Dec 2026 · slot 03:55 → running IST · 1 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **38** |
 | **Clean - every check offered, derived by truthnow.py** | **38** of 244 |
 | Engine the count describes | 748d29186d4dd1ee |
-| Age of that measurement | 92 min |
+| Age of that measurement | 103 min |
 | Clean across **all** engines | **38** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -33,7 +33,7 @@
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 8 restamped row(s): 8 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (59 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.69%** — mean 6.71 → 14.68 |
 | Regressions | **149** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -44,13 +44,11 @@
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 03:41 | **reverted** | None/None | attempt 66 (30 Dec, this run): THE BOX-EXACT EXACT CONSTRUCT IN THE AUTO BRANCH, scoped to a document with no anchored TEXT BOX (w:txbxContent), no form widget and >=1 auto paragraph - the structural predicate that excludes 312_affidavit_stamp_paper (28 text boxes, the one document attempt 55 broke  |
-
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **Stage C is open and the class that was holding it shut is open again — but the one attempt this
 > run made did not clear a document.**
@@ -72,9 +70,8 @@
 > So nothing moved because the AUTO-branch box-exact arm lowers the displacement without removing it
 > (the residual is the table cells the exact branch writes), and the same arm grows one document by a
 > page — a refusal, which Stage A forbids.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -84,8 +81,8 @@
 >
 >
 > See `tools/p2w-bench/REPORT.md` for the previous run's own words.
-
-Accounts share 5% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 5% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -106,12 +103,11 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 03:22 → running · 22 min |
+| Slot window | 03:55 → running · 1 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 62 |
-| Longest silence | **7.7 min** — from 03:33:46, after `Stage C: 18_displacement reset (ceiling 48->244); building attempt 66 ` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **7 min of 20 = 37%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 16 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -119,8 +115,7 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `##############` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

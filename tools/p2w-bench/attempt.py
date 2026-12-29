@@ -913,12 +913,34 @@ def add(args):
         _kind_name2 = name.split(":", 1)[0] if ":" in name else name
         _mandatory_mark = (_kind_name2 in ("page-count", "page-count-lo", "00_page_count")
                            and _count_refusals() > 0)
-        if row["attempts"] >= _lim and row.get("state") != "skipped" and not _mandatory_mark:
+        # THE LIMIT COUNTS A STREAK OF FAILED ATTEMPTS, NOT A LIFETIME TALLY - the same rule
+        # skip.py's cmd_attempt applies (30 Dec 2026, 04:40 IST). Measured 30 Dec 04:12 IST:
+        # 18_displacement LANDED two clean documents at attempt 65 (23:33), and this line parked
+        # it again two attempts later (66 and 67 reverted) on the lifetime tally of 66 >= 10 -
+        # classpick.py then printed "ceiling, skipped classes stay skipped: 48 of 244" and
+        # "documents held back by a skipped class: 196". A budget is about whether the row is
+        # churning NOW: count the run of non-kept history entries since the last kept one (or
+        # since the row was reset - a reset lifts the skip and keeps the history), and add the
+        # attempt being recorded now. A row that has never landed has no kept entry, so its
+        # streak is its tally and the old arithmetic is unchanged for it.
+        _hist = row.get("history") or []
+        _streak = 0
+        for _h in reversed(_hist):
+            if isinstance(_h, dict) and _h.get("outcome") == "kept":
+                break
+            _streak += 1
+        if _hist:
+            _streak += 1 if outcome != "kept" else 0
+        else:
+            _streak = row["attempts"] if outcome != "kept" else 0
+        if (_streak >= _lim and row.get("state") != "skipped" and not _mandatory_mark
+                and outcome != "kept"):
             row["state"] = "skipped"
             row["skipped_at"] = ist()
             row["why"] = "reached %d attempts without closing (skip.py limit)" % _lim
-            print("SKIPPED: %s after %d attempts of %d - pending.py will not list it again until"
-                  " it is reset with skip.py --reset" % (name, row["attempts"], _lim))
+            print("SKIPPED: %s after %d attempts of %d (streak %d since last landing) - pending.py"
+                  " will not list it again until it is reset with skip.py --reset"
+                  % (name, row["attempts"], _lim, _streak))
 
     # A CLASS THAT NEVER CONVERGES MUST BE PARKED, AND NOTHING IN THIS PIPELINE DID IT.
     #
