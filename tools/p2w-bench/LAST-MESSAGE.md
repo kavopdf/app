@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 14:58 → running IST · 1h 22m**
+**29 Dec 2026 · slot 14:58 → 16:22 IST · 1h 24m**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **36** |
 | **Clean - every check offered, derived by truthnow.py** | **36** of 244 |
 | Engine the count describes | 3fd8de454c1d069e |
-| Age of that measurement | 11 min |
+| Age of that measurement | 14 min |
 | Clean across **all** engines | **36** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -71,24 +71,6 @@
 > numbers that are not the branch's. That is a real defect in the gate and it is the next run's
 > Stage D work, not something to patch in the same commit as an engine change.
 
-### The run before this one said
-
-> Attempt 59 tested the one premise attempt 57 rested on - that LibreOffice's auto line height for the
-> Arial-substitute face is 1.1641 em and its advance drifts. It is not: measured on this pod, LO's
-> pitch at w:line=240 auto is 12.65 pt at 11 pt = 1.1500 em, the same as Google's; 1.1641 em is the
-> DejaVu ratio. So solving w:line against it (237) introduced a -0.025 em per line drift and LO
-> share@5 rose on all six documents (410 0.00 -> 20.13, 417 5.50 -> 21.61). Reverted.
->
-> What that leaves: the LO rise of attempt 56 is a CONSTANT baseline offset (LO puts the first
-> baseline of a 240-auto box at 0.936 em below the box top, Google at 0.905 em; measured lift 2.2 pt
-> at 11 pt, no accumulation), and that same lift is what clears Google's 18_displacement (Google is
-> ~2.5 pt low at HEAD). Google ignores w:line under lineRule=auto, so no w:line separates the two
-> readers, and a flow-level carry on the next paragraph's w:before moves both baselines together.
-> The Arial auto-box family therefore has no w:spacing-only construct that clears Google without
-> rising share@5 in LO.
-
-Accounts share 14% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -111,12 +93,12 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 14:58 → running · 1h 22m |
+| Slot window | 14:58 → 16:22 · 1h 24m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 186 |
+| Tool beats | 192 |
 | Longest silence | **11.7 min** — from 15:59:47, after `score-slice: scoring, 158 s in` |
 | Silences over 2 min | 6 |
-| Time with no tool call | **32 min of 82 = 39%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **32 min of 84 = 38%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -124,13 +106,13 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `###` |
 | build - compiling the engine | **7 min** | `##` |
 | fix - diagnose and change the engine | **11 min** | `####` |
 | measure or build - a conversion, screen or compile writes no beacon | **36 min** | `###########` |
 | other - not attributed to a tool | **6 min** | `##` |
 
-The unattributed row is 9 distinct beat(s) that matched no phase. They said:
+The unattributed row is 11 distinct beat(s) that matched no phase. They said:
 
 - `score-slice: slice 1 starting, 243 to go`
 - `score-slice: slice 1 starting, 219 to go`
@@ -149,7 +131,7 @@ The unattributed row is 9 distinct beat(s) that matched no phase. They said:
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 120 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 120 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md. Stage C is open (Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR, pending 123 deferred). Google clean 33 of 244, LibreOffice 77 of 244. 18_displacement is at the tally skip after attempt 59 (attempts 56-59 all reverted). MEASURED 29 Dec by two sub-agents: LibreOffice's auto line height at w:line=240 for the Arial-substitute face is EXACTLY 1.1500 em (12.65 pt at 11 pt), the same as Google's - the 1.1641 em in ATT57 is the DejaVu ratio. w:line=237 (attempt 59) is WORSE on all six (410 0.00->20.13, 417 5.50->21.61). DO NOT tune w:line on the Arial auto box again. The LO rise of attempt 56 is a CONSTANT baseline offset, not a drift: LO puts the first baseline of a 240-auto box at 0.936 em below the box top, Google at 0.905 em, so the arm lifts every rewritten line 2.2 pt at 11 pt (over the 5 px = 2.40 pt ratchet at 150 dpi) - and that same lift is what clears Google's 18_displacement (Google is ~2.5 pt low at HEAD). Google ignores w:line under lineRule=auto, so no w:line and no flow-level w:before carry can separate the two readers. The Arial auto-box family has no w:spacing-only construct that clears Google without rising share@5 in LO - the next attempt must change Google's baseline without moving LO's, which no w:spacing attribute does. See FINDINGS/29DEC-18_DISPLACEMENT-ATT59-WLINE-237-WORSE-AND-THE-LO-AUTO-LINE-HEIGHT-IS-1-15-EM-29DEC-fixer.md. The .txt half is 242 of 244 (2 t01_word_accuracy: Prakashan_Print_Fidelity_Handbook, eq-inline-01).
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 120 item(s) you can close - run pending.py and take them in its order before the class below. Stage C open: Google clean 36 of 244, LibreOffice 77, refused 0/0 both, snapshot CLEAR. 29 Dec attempt 60 LANDED the ARIAL AUTO-BOX arm scoped to a ONE-SHEET anchor-free document (docSourcePages==1 in DocxWriter.arialAutoFace): 3 of 244 word/document.xml moved (410, 413, 414), all three 42/42 CLEAN in Google, Google clean 33 -> 36. LO share@5 rose on 413 0.38->0.78 and 414 0.00->0.06, justified in DEBT-JUSTIFIED.json and frozen; LO clean 77 unchanged. Engine 3fd8de454c1d069e. DO NOT re-run the Arial auto-box family unscoped: the multi-page anchor-free docs 412/416/417/602 pay LO pixels for no Google gain (417 and 602 gain no check at all). NEXT STAGE D DEFECT, proven by two sub-agents: regress.py's 'a LibreOffice regression is ALLOWED when Google improved on the same document' branch is DEAD for any document whose word/document.xml moved - HEAD_STALE (regress.py:1018) pops the row out of g_before at :1618 so the allowance test at :1758 never reaches the comparison at :1760; it has never fired since 20 Dec, and OWNERSHIP 4t cites the wrong line numbers. Fixing that is the highest-value pipeline work in this slot. The .txt half is 242 of 244 (2 t01_word_accuracy).
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
