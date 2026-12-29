@@ -198,3 +198,4 @@
 | 29 Dec 05:58 | fixer | slot claimed - fixer running |
 | 29 Dec 06:56 | fixer | slot claimed - fixer running |
 | 29 Dec 07:30 | fixer | attempt 18_displacement -> kept (3/244 moved) |
+| 29 Dec 09:12 | fixer | slot FORCED released - watchdog 09:10 IST pass: fixer claim 08:03:15 IST (ROUND.json fixer_started 1798511595), last beat 07:30:58 IST (100 min), no commit from that run, claim 67 min old past the 45-min stale window, the 0 |

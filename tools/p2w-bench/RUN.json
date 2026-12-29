@@ -12,11 +12,15 @@
   ]
  ],
  "docs_improved": 3,
- "ended": null,
- "ended_ts": null,
+ "ended": "(never)",
+ "ended_ts": 1798509658.1523395,
  "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "06:55",
- "started_ts": 1798507545.1181076
+ "started_ts": 1798507545.1181076,
+ "ended_source": "last heartbeat",
+ "ended_how": "killed - released by a later run",
+ "duration_min": 35.2,
+ "produced_nothing": false
 }

@@ -6,11 +6,11 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       28
-    failing at least one     189
+    failing at least one     186
     not scored (page count)  0
-    on another engine        27   <- their verdict is not this engine's
-    of which clean           2   <- no failing check on their own engine
-        601_fillable_admission_form, checkbox-acroform-08
+    on another engine        30   <- their verdict is not this engine's
+    of which clean           5   <- no failing check on their own engine
+        310_court_judgment, 313_power_of_attorney, 321_auditors_report, 601_fillable_admission_form, checkbox-acroform-08
     engine                   dc5072e4a11656a6
 
 ## Distance to clean
@@ -19,7 +19,7 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 50 |
+| 1 | 47 |
 | 2 | 50 |
 | 3 | 31 |
 | 4 | 20 |
@@ -41,11 +41,8 @@ A document with one check left is finished outright by one class fix. This is th
 | `301_lab_report_panel` | **1** | `18_displacement` |
 | `302_radiology_report` | **1** | `18_displacement` |
 | `303_discharge_summary` | **1** | `18_displacement` |
-| `310_court_judgment` | **1** | `18_displacement` |
-| `313_power_of_attorney` | **1** | `18_displacement` |
 | `316_contract_with_schedules` | **1** | `18_displacement` |
 | `320_balance_sheet_statutory` | **1** | `18_displacement` |
-| `321_auditors_report` | **1** | `18_displacement` |
 | `325_demat_holdings_statement` | **1** | `18_displacement` |
 | `334_patent_document` | **1** | `18_displacement` |
 | `341_shipping_manifest` | **1** | `18_displacement` |
@@ -261,6 +258,9 @@ A document with one check left is finished outright by one class fix. This is th
 | document | engine |
 |---|---|
 | `041122-Account_Opening_Form` | `d18f7d0f42813e8d` |
+| `310_court_judgment` | `315bbe2480f682a8` |
+| `313_power_of_attorney` | `315bbe2480f682a8` |
+| `321_auditors_report` | `315bbe2480f682a8` |
 | `322_mutual_fund_factsheet` | `d18f7d0f42813e8d` |
 | `323_credit_card_statement` | `d18f7d0f42813e8d` |
 | `400_comic_page_speech_bubbles` | `d18f7d0f42813e8d` |

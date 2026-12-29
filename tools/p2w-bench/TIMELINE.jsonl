@@ -9422,3 +9422,24 @@
 {"t": 1798513277.9032748, "ist": "08:31:17", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798513278.0612411, "ist": "08:31:18", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798513278.4924703, "ist": "08:31:18", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515731.1234143, "ist": "09:12:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798515740.3622983, "ist": "09:12:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798515748.9932497, "ist": "09:12:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798515760.2682252, "ist": "09:12:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798515777.8302307, "ist": "09:12:57", "ev": "release", "d": "fixer released (forced) (dead claim, not this run's)"}
+{"t": 1798515777.83252, "ist": "09:12:57", "ev": "killed", "d": "fixer: dead claim released by a later run - ran 35 min"}
+{"t": 1798515816.1676803, "ist": "09:13:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515822.632085, "ist": "09:13:42", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515822.6754706, "ist": "09:13:42", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515869.879204, "ist": "09:14:29", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515876.4477556, "ist": "09:14:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515876.4851096, "ist": "09:14:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515876.5820408, "ist": "09:14:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515882.9420698, "ist": "09:14:42", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515882.9772666, "ist": "09:14:42", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515884.8172417, "ist": "09:14:44", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515891.2161336, "ist": "09:14:51", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515891.2547808, "ist": "09:14:51", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515891.3484368, "ist": "09:14:51", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515897.7136793, "ist": "09:14:57", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798515897.750686, "ist": "09:14:57", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}

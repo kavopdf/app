@@ -2251,3 +2251,72 @@ The exact calls that are not available: cron(action="list"); cron(action="runs",
 from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
 name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
 cron_id=...) then cron(action="resume", cron_id=...).
+
+
+## Watchdog pass, 29 Dec 09:10 IST — fix stopped on a dead fixer claim and the dead claim was released (round.py --release-dead-fixer --force); the trend moved for the first time in three days (google clean 30 -> 33, today's row amended); truthnow STALE clean 3 of 244 on engine 315bbe2480f682a8; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 3 of 244, engine 315bbe2480f682a8, measured 122 min ago,
+STALE — 30 row(s) pass every check but were measured on another engine and are not a measurement of
+the bytes this tree emits. Do not quote it as the current count. The engine moved under the dead
+claim (c2d4be4a1 -> 6ca9c6056) when attempt 55 was kept at 07:30 IST.
+
+**Stages** (health.py, before the action): measure-google unreadable, 3 of 244, 1.7 h — 241 of 244
+verdict(s) carry a word/document.xml hash whose .docx is not on this pod, so the corpus is not
+built here, not a stage that stopped. matrix done, 244 of 244, 1.7 h. classify waiting, 0.4 h.
+fix stopped, 3 attempt(s) in 3 h, 1.3 h. txt moving, 242 clean, 2 failing, 0.7 h. health.py
+--stalled exited 1, STOPPED: fix, before the action; after it, exit 0, nothing is stopped, fix reads
+moving, 3 attempt(s) in 3 h. round.py --phase: fix, so round.py --reopen does not apply.
+
+**What was stopped, and what I did (STEP 4 D).** ROUND.json fixer_started 1798511595 = 08:03:15 IST
+(commit 4b9c922f8), fixer_last_beat 1798509658 = 07:30:58 IST (before the claim),
+origin/beacon-fixer last pushed 04:28 IST (85c7445f8). The claim was 67 min old, past the 45-min
+stale window (CLAIM_STALE_MIN) and the 25-minute beacon contract; status.py read LIKELY DEAD ("the
+run has not refreshed its claim for 67 min, past the 45-min stale window"), health.py read fix
+stopped. No commit came from that claim: the last commit before this pass was the classifier release
+at 08:47 IST, so the 08:50 fixer fire passed without taking the stale claim, and the 08:10 relay
+stood down inside the window. The only activity in between was 08:28-08:31 IST timeline beats
+"heartbeat from a run that does not hold unclaimed: corpus-slice" and lastmessage.py, from a sandbox
+that holds no slot, so not evidence the claim holder was alive. I ran: python3 tools/p2w-bench/round.py
+--release-dead-fixer --force --reason "watchdog 09:10 IST pass: fixer claim 08:03:15 IST (ROUND.json
+fixer_started 1798511595), last beat 07:30:58 IST (100 min), no commit from that run, claim 67 min
+old past the 45-min stale window, the 08:50 fixer fire passed with no claim commit; status.py
+LIKELY DEAD, health.py fix stopped; releasing the dead claim so the next claim is not blocked". It
+released the dead claim (claimed 08:03, last activity 69 min ago), set fixer_started to 0, warned
+the engine moved under the dead run (c2d4be4a1 -> 6ca9c6056) and does not revert it, and closed the
+open 06:55 run record as "killed - released by a later run" at its last heartbeat: 1 attempt, 3
+documents improved, produced_nothing false, 35.2 min. That 06:55 run had released the slot itself
+at 07:54 IST (commit efe45a838) but left RUN.json ended null, so its record was the one still open.
+
+**Trend (STEP 2): first movement in three days.** progress.py found today's row present but
+disagreeing with the live tables (stored google_clean 30 vs live 33), so I ran progress.py --amend
+(today's row only; the note reads "amended: was google 2/30, docx 158, txt 244"). Against 2026-12-28:
+docx open 158 -> 158 no change, txt failing 2 -> 2 no change, google 244 -> 244 no change, google
+clean 30 -> 33 (+3). The +3 is attempt 55 KEPT at 07:30 IST (310_court_judgment,
+313_power_of_attorney, 321_auditors_report), the first document movement since 28 Dec 20:34 IST.
+
+**Wasted slots (STEP 2b).** The streak is broken. RUN-HISTORY.json: the 06:55 run (closed by this
+release) carries produced_nothing false, 1 attempt, 3 documents improved. Before it, 22 closed fixer
+runs in a row carried produced_nothing; the last of them was 05:57-06:25, released the slot itself,
+1 attempt, 0 documents improved. So the stall signal is gone for this pass.
+
+**Snapshot / classpick.** After the engine change snapshot.py --status reads NOT clear: 68 frozen,
+4 still open, 154 deferred — regression:60_page_border, regression:itr-computation-with-slab-table,
+regression:332_bom_on_drawing, regression:333_datasheet_spec_tables — and 3 frozen rows carry no
+attempt record at all: page-count:60_page_border, regression:332_bom_on_drawing,
+regression:333_datasheet_spec_tables. classpick.py refuses: PENDING FIRST on those 3. At the 06:10
+pass the snapshot was CLEAR; the engine change at 07:30 reopened the rows measured on the old
+engine. docs-rank.py rebuilt the documents table (health.py said STALE): 186 failing, 28 clean,
+0 refused, 30 stale; docs-rank.py --check now reads up to date.
+
+**STEP 5 stall decision.** Not triggered: a document moved inside the last 24 h (attempt 55 KEPT,
+07:30 IST, 3 documents, Google clean 30 -> 33). The 06:10 pass's overturn condition (no document
+movement before 20:34 IST today) is answered by that movement, so no park and no reopen this pass.
+What would overturn this: a day-long window with no kept attempt that moves a document.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned only unrelated Netlify, Hugging Face, Google
+Drive and Google Slides operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was
+created, paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
+cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
+next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
