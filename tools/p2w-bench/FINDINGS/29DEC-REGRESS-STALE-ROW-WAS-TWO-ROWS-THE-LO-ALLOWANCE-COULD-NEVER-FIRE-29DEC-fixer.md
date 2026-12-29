@@ -54,8 +54,26 @@ entry is a (1) row.
 
 Not a loosening: keeping a (1) row turns ON clauses that were blind to it - `_gbad_all` now sees a
 moved document that fails MORE Google checks, `_net` now counts its gain - and the allowance fires
-only when the same document's Google failing count FELL. `HEAD_DISP` is untouched (the 22 Dec
-displacement clause is unchanged).
+only when the same document's Google failing count FELL.
+
+Three consequences an adversarial review (sub-agent, 29 Dec) named and this write-up now carries:
+
+* `HEAD_DISP.pop` sits INSIDE the NO BASELINE branch, so a (1) row is now also seen by
+  `displacement_worse()`. That is the clause's own stated rule ("a document whose bytes this change
+  altered is the one case a before/after comparison is FOR"), and its exemption (`P2W_ACCEPT_WORSE`,
+  and `g_after < g_before` = bought a check) is reachable too - but it is a NEW refusal path and it
+  was not declared in the first version of this file.
+* `_net` (the corpus net that decides whether `P2W_ACCEPT_WORSE` survives) now counts a moved
+  document's gain. Disclosed, not hidden.
+* `_gbad_all` compares failing COUNTS with no `checks_stamp` guard, unlike the name clause. A moved
+  document re-scored under a different check code is now compared across two instruments. Left as
+  is - the count clause never had that guard for any row - and recorded here as the next thing to
+  look at if a cross-stamp false refusal is ever seen.
+
+`_head_manifest_docxml()` reads the manifest only when it is HEAD's own build, using the same two
+proofs `gverify._manifest_docxml` uses (`at` >= newest engine commit, or the newest engine commit
+rewrote DOCX-HASHES.json). An untrusted manifest answers {} and the loop falls back to today's
+NO BASELINE behaviour. Measured on this repo: 244 manifest entries, trusted.
 
 ## Measured
 

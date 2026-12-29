@@ -892,14 +892,45 @@ def _head_manifest_docxml():
     question the NO BASELINE loop could not ask before: was this stored verdict taken on the
     bytes HEAD's engine emitted, or on bytes no engine in the repository ever emitted? The first
     is a `before` for the before/after comparison this gate exists to make; the second is not.
+
+    THE MANIFEST IS READ ONLY WHEN IT IS HEAD'S OWN BUILD, THE SAME TWO PROOFS gverify.py USES
+    (`gverify._manifest_docxml`, `_engine_commit_recorded_manifest`). A manifest recorded before
+    the last engine commit describes an older build; a stored verdict that agrees with it is not
+    a `before` for HEAD's bytes, and keeping it would refuse an honest correction as a regression
+    - the 20 Dec defect this whole loop exists to prevent, in the other direction. Untrusted
+    answers {} and the loop falls back to today's NO BASELINE behaviour.
     """
     try:
         r = subprocess.run(["git", "-C", ROOT, "show", "HEAD:benchmarks/DOCX-HASHES.json"],
                            capture_output=True, text=True, timeout=60)
         if r.returncode != 0:
             return {}
-        v = json.loads(r.stdout).get("docx") or {}
-        return v if isinstance(v, dict) else {}
+        j = json.loads(r.stdout)
+        v = j.get("docx") or {}
+        if not isinstance(v, dict) or not v:
+            return {}
+        _trusted = False
+        try:
+            import datetime as _dt
+            _at = (j.get("at") or "").strip()
+            _t = _dt.datetime.strptime(_at, "%Y-%m-%dT%H:%M:%S").replace(
+                tzinfo=_dt.timezone.utc).timestamp() if _at else None
+            e = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%ct", "--", "app/src"],
+                               capture_output=True, text=True, timeout=60)
+            _eng = float((e.stdout or "").strip()) if e.returncode == 0 and e.stdout.strip() else None
+            _trusted = _t is not None and _eng is not None and _t >= _eng
+            if not _trusted and _eng is not None:
+                h = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%H", "--", "app/src"],
+                                   capture_output=True, text=True, timeout=60)
+                _sha = (h.stdout or "").strip()
+                if _sha:
+                    n = subprocess.run(["git", "-C", ROOT, "diff-tree", "--no-commit-id",
+                                        "--name-only", "-r", _sha],
+                                       capture_output=True, text=True, timeout=60)
+                    _trusted = "benchmarks/DOCX-HASHES.json" in (n.stdout or "").split()
+        except Exception:
+            _trusted = False
+        return v if _trusted else {}
     except Exception:
         return {}
 
