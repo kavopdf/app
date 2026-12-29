@@ -6,11 +6,11 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       28
-    failing at least one     186
+    failing at least one     183
     not scored (page count)  0
-    on another engine        30   <- their verdict is not this engine's
-    of which clean           5   <- no failing check on their own engine
-        310_court_judgment, 313_power_of_attorney, 321_auditors_report, 601_fillable_admission_form, checkbox-acroform-08
+    on another engine        33   <- their verdict is not this engine's
+    of which clean           8   <- no failing check on their own engine
+        310_court_judgment, 313_power_of_attorney, 321_auditors_report, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask, 601_fillable_admission_form, checkbox-acroform-08
     engine                   dc5072e4a11656a6
 
 ## Distance to clean
@@ -19,8 +19,8 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 47 |
-| 2 | 50 |
+| 1 | 45 |
+| 2 | 49 |
 | 3 | 31 |
 | 4 | 20 |
 | 5 | 16 |
@@ -53,8 +53,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `374_org_chart` | **1** | `18_displacement` |
 | `381_incident_report_timeline` | **1** | `18_displacement` |
 | `402_calendar_month_grid` | **1** | `18_displacement` |
-| `413_tagged_pdf_actualtext` | **1** | `18_displacement` |
-| `414_transparency_softmask` | **1** | `18_displacement` |
 | `415_inline_images` | **1** | `18_displacement` |
 | `417_rotate180_and_mirrored` | **1** | `18_displacement` |
 | `41_coloured_headings_white_bg` | **1** | `18_displacement` |
@@ -105,7 +103,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `394_map_with_legend` | **2** | `18_displacement`, `59_shape_anchor` |
 | `403_crossword_puzzle` | **2** | `18_displacement`, `59_shape_anchor` |
 | `40_devanagari_shaping_font` | **2** | `18_displacement`, `47_margins` |
-| `410_form_xobject_reused` | **2** | `18_displacement`, `23_line_pitch` |
 | `42_table_coloured_header_alternating_rows` | **2** | `18_displacement`, `59_shape_anchor` |
 | `46_chart_coloured_labels_body_text` | **2** | `17_matched_runs`, `18_displacement` |
 | `50_invoice_coloured_total_row` | **2** | `18_displacement`, `59_shape_anchor` |
@@ -264,6 +261,9 @@ A document with one check left is finished outright by one class fix. This is th
 | `322_mutual_fund_factsheet` | `d18f7d0f42813e8d` |
 | `323_credit_card_statement` | `d18f7d0f42813e8d` |
 | `400_comic_page_speech_bubbles` | `d18f7d0f42813e8d` |
+| `410_form_xobject_reused` | `3fd8de454c1d069e` |
+| `413_tagged_pdf_actualtext` | `3fd8de454c1d069e` |
+| `414_transparency_softmask` | `3fd8de454c1d069e` |
 | `601_fillable_admission_form` | `04d72245eaacb503` |
 | `65_two_col_full_width_figure_caption` | `d18f7d0f42813e8d` |
 | `66_two_col_footnotes_bottom` | `d18f7d0f42813e8d` |
