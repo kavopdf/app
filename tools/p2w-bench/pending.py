@@ -1669,8 +1669,19 @@ def collect():
             # 981ff1fa35e2cf67. If every document failing this class carries a current gverify
             # verdict, the corpus HAS been measured on this engine for this class - the same evidence
             # the commit gate already trusts.
-            _fresh = [d for d in _docs
-                      if d in _gv and str(_gv[d].get("engine") or "")[:8] == _engine]
+            # THE CURRENCY RULE LIVES IN ONE PLACE, AND THIS WAS THE SECOND COPY OF IT.
+            #
+            # This compared the verdict's ENGINE STRING with the MODAL engine among the verdicts.
+            # The modal engine is not the tree's engine: measured 29 Dec 2026 the store held 214
+            # verdicts on dc5072e4a11656a6 against 3 on the tree's 315bbe2480f682a8, so `_fresh`
+            # was empty for every class and three ratchet rows (04_chars_missing, 47_margins,
+            # 51_field_values) sat in the queue although every document each class fails already
+            # carried a verdict on the bytes this tree emits - 61 of 61, 40 of 40, 1 of 1 by
+            # gverify._record_current. This is the same defect the regression branch fixed on
+            # 20 Dec ("two tools, one store, opposite answers"): the answer is `_verdict_current`,
+            # which asks the tool that owns the rule - engine stamp OR the word/document.xml hash
+            # this build emits (and the committed manifest when the pod has no build).
+            _fresh = [d for d in _docs if d in _gv and _verdict_current(d, _gv[d])]
             if len(_fresh) == len(_docs):
                 continue                # the store already covers every document this class fails
         items.append({"kind": "ratchet", "who": cls,

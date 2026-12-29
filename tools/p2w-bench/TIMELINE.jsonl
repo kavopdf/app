@@ -9464,3 +9464,19 @@
 {"t": 1798516553.7459686, "ist": "09:25:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798516843.481307, "ist": "09:30:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798516928.0133164, "ist": "09:32:08", "ev": "beat", "d": "Stage D: manifest re-recorded + OCR sidecar/cache fixes committed; moving to Stage C"}
+{"t": 1798516930.433813, "ist": "09:32:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516939.2144084, "ist": "09:32:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516945.8908134, "ist": "09:32:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516954.945479, "ist": "09:32:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516963.6947215, "ist": "09:32:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516970.2944772, "ist": "09:32:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516979.4003525, "ist": "09:32:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516988.0764055, "ist": "09:33:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516994.6599312, "ist": "09:33:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798517003.3067038, "ist": "09:33:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798517009.8487954, "ist": "09:33:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798517020.7222564, "ist": "09:33:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798517034.026001, "ist": "09:33:54", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798517278.8118067, "ist": "09:37:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798517294.5594006, "ist": "09:38:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798517301.3316298, "ist": "09:38:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
