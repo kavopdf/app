@@ -880,6 +880,29 @@ def refused_fails():
 # this build emits. A row in here is not a baseline - see the note where g_before is consumed.
 HEAD_STALE = {}
 
+# FILLED BY google_failed_committed(): the `word/document.xml` hash each HEAD_STALE row was measured
+# on. Read by the NO BASELINE loop, which needs it to tell two different rows apart - see there.
+HEAD_STALE_DOCXML = {}
+
+
+def _head_manifest_docxml():
+    """{document: sha256 of word/document.xml} from HEAD's benchmarks/DOCX-HASHES.json.
+
+    The manifest is the last landed build's own output, committed with it. It answers the one
+    question the NO BASELINE loop could not ask before: was this stored verdict taken on the
+    bytes HEAD's engine emitted, or on bytes no engine in the repository ever emitted? The first
+    is a `before` for the before/after comparison this gate exists to make; the second is not.
+    """
+    try:
+        r = subprocess.run(["git", "-C", ROOT, "show", "HEAD:benchmarks/DOCX-HASHES.json"],
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode != 0:
+            return {}
+        v = json.loads(r.stdout).get("docx") or {}
+        return v if isinstance(v, dict) else {}
+    except Exception:
+        return {}
+
 # FILLED BY google_failed_committed() / google_failed_now(): {document: (runs out of tolerance,
 # worst displacement in pt)}. Two numbers no check count can carry - see displacement_worse().
 HEAD_DISP = {}
@@ -1018,6 +1041,7 @@ def google_failed_committed():
         if not _verdict_on_this_build(os.path.basename(rel)[:-5], d):
             HEAD_STALE[os.path.basename(rel)[:-5]] = (d.get("engine") or "?",
                                                       (d.get("docxml") or "")[:8])
+            HEAD_STALE_DOCXML[os.path.basename(rel)[:-5]] = d.get("docxml") or ""
     return out
 
 
@@ -1610,8 +1634,40 @@ def docx_regressions(gbase=None):
     # THIS IS NOT A LOOSENING. A row measured on THESE bytes is still vetoed per document, and the
     # stale row's new number is still written, still reported and still counts towards the pending
     # list - it simply has no "before" to be worse than.
+    # TWO ROWS WERE CALLED THE SAME THING BY THIS LOOP AND THEY ARE NOT THE SAME ROW.
+    #
+    # A row is in HEAD_STALE because its stored verdict names a `word/document.xml` this build does
+    # not emit. That happens in two ways, and only one of them leaves the row with no `before`:
+    #
+    #   (1) the stored verdict was taken on the bytes HEAD's engine emitted, and THIS change moved
+    #       them. HEAD's record IS the before, and this is the before/after comparison the gate
+    #       exists to make. The row was being dropped anyway, and with it the clause below -
+    #       "a LibreOffice regression is ALLOWED when Google improved on the same document"
+    #       (OWNERSHIP 4t) - which needs `d in g_before` to fire at all. So for exactly the
+    #       documents a change alters, the rule the gate states could never be applied: measured
+    #       29 Dec, attempt 60 cleared 410/413/414 in Google and their LibreOffice share@5 rose,
+    #       and the gate could not read the Google gain it had itself measured.
+    #   (2) the stored verdict was taken on bytes no engine emitted (the 20 Dec
+    #       table-across-page-break-repeated-header row: docxml 20c50434 in HEAD, emitted by
+    #       nothing). That row has no `before` and still leaves `g_before`.
+    #
+    # HEAD's own manifest, benchmarks/DOCX-HASHES.json, is what separates them: it is the
+    # last landed build's output. A stored row whose docxml equals the manifest entry was measured
+    # on HEAD's bytes; one that does not was not.
+    #
+    # NOT A LOOSENING. Keeping a (1) row in `g_before` turns ON clauses that were blind to it:
+    # `_gbad_all` now sees a moved document that fails MORE Google checks (previously invisible),
+    # and `_net` now counts its gain. The LibreOffice allowance that follows only fires when the
+    # same document's Google failing count FELL. Every row in (2) behaves exactly as before.
+    _manifest = _head_manifest_docxml()
     for _d in sorted(HEAD_STALE):
         _e, _h = HEAD_STALE[_d]
+        if _manifest.get(_d) and _manifest.get(_d) == HEAD_STALE_DOCXML.get(_d):
+            print('  docx: BASELINE    %-34s HEAD verdict is on document.xml %s, the bytes HEAD\'s own'
+                  % (_d[:34], _h or "?"))
+            print('        build emitted - this change moved them, so HEAD is the before, and the'
+                  ' LibreOffice allowance below can be evaluated for it')
+            continue
         print('  docx: NO BASELINE %-34s HEAD verdict is on engine %s / document.xml %s, which this'
               % (_d[:34], _e, _h or "?"))
         print('        build does not emit - the new number is the first true one, not a regression')
