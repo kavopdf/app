@@ -2193,8 +2193,10 @@ Every cron already writes its report into this repo and commits it:
 
     LAST-MESSAGE.md              you, last run
     LAST-MESSAGE-gverify.md      the :20 Google measurement
-    LAST-MESSAGE-watchdog.md     the every-3-hours platform check
-    LAST-MESSAGE-health.md       stage state and ages
+    LAST-MESSAGE-health.md       the every-3-hours platform check (stage state and ages)
+    LAST-MESSAGE-watchdog.md     LEGACY - not written since 24 Dec; the watchdog now writes
+                                 LAST-MESSAGE-health.md (lastmessage.py --for health). Do not
+                                 read this one for state.
     LAST-MESSAGE-baseline.md     the corpus pass
     LAST-MESSAGE-classifier.md   the class table
     LAST-MESSAGE-truth.md        the :30 clean count (new 19 Dec - it had no .md report at all)
