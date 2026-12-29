@@ -9443,3 +9443,11 @@
 {"t": 1798515891.3484368, "ist": "09:14:51", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798515897.7136793, "ist": "09:14:57", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798515897.750686, "ist": "09:14:57", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798516179.7670987, "ist": "09:19:39", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798516179.7995458, "ist": "09:19:39", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798516179.8216631, "ist": "09:19:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516189.103963, "ist": "09:19:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516197.8490078, "ist": "09:19:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516207.1570053, "ist": "09:20:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516226.639837, "ist": "09:20:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516241.28939, "ist": "09:20:41", "ev": "beat", "d": "stage B: 3 frozen rows with no attempt record"}
