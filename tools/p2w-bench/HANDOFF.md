@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 13:10 |
+| started | 13:58 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 04_cB-01 | 04_chars_missing | B | what charge does the hoist page-fit rule not see, and is there a gener | 16:19 | 16:15 | running |  |
-| 18_dA-01 | 18_displacement | A | is 18_displacement a false positive on 413/414/415 - the every_run_out | 18:57 | 18:40 | landed | FINDINGS/28DEC-AGENT-18_DISPLACEMENT-413-414-415-VERDICT-THE-CHECK-IS-RIGHT-28DEC-agent.md |
 | 18_dB-01 | 18_displacement | B | were the 14 refuted arms measured on an engine older than the one in t | 18:57 | 18:40 | landed | FINDINGS/28DEC-AGENT-18_DISPLACEMENT-EVERY-REFUTED-ARM-PREDATES-TODAYS-ENGINE-28DEC-agent.md |
 | --he-01 | --help |  |  | 20:20 |  | running |  |
 | 18_dA-02 | 18_displacement | A | is the FOOTERGAP shave of cellGrowTw wrong on table-with-no-header-row | 20:26 | 20:05 | landed | FINDINGS/28DEC-18_DISPLACEMENT-ATT15-REMESURED-ARM15-ALONE-FAILS-ARM15-PLUS-UNSHED-FOOTER-CLEARS-BOTH-RENDERERS-28DEC-fixer.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dB-07 | 18_displacement | B | blast radius of extending the auto line box to Arial flow paragraphs:  | 07:49 | 07:45 | landed | FINDINGS/29DEC-18_dB-07-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md |
 | pendratchet-currency-audit-01 | pending | ratchet-currency-audit | does the ratchet _verdict_current fix clear a row that is real work? | 09:52 | SAFE: 61/61, 40/40, 1/1 failing docs carry a current verdict; no kept class left without coverage | landed | FINDINGS/29DEC-THE-RATCHET-CURRENCY-FIX-CLEARS-NOTHING-REAL-29DEC-agent.md |
 | gatecold-pod-manifest-check-01 | gate | cold-pod-manifest-check | is the gate pod-independent after the manifest re-record? | 09:52 | POD-INDEPENDENT: fresh clone reads 0 open 0 undecided; counterfactual reproduces 4 open 3 undecided | landed | FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md |
+| 18_dA-12 | 18_displacement | A | what in 410 vs 412 decides the sign of the baseline term under the Ari | 14:33 | 14:02 | running |  |
+| 18_dB-08 | 18_displacement | B | what LibreOffice's auto line height is for the substituted Arial face  | 14:33 | 14:10 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:36` agent landed: 18_displacement / A -> FINDINGS/29DEC-18_DISPLACEMENT-ATT52-SIZE-KEYED-AUTO-BOX-CLEARS-THREE-AND-IS-REFUSED-BY-LO-AND-312-29DEC-fixer.md
-- `04:41` attempt 53 on 18_displacement -> reverted (6/244 moved)
 - `04:45` agent deployed: 18_displacement / A - has w:line != 240 under lineRule=auto been measured, and is a paragraph-mark lin
 - `05:19` agent deployed: stage-b / A - does benchmarks/PRE-RUNG-GOOGLE.json reproduce the git-history pre-rung verdict 
 - `05:20` agent deployed: 18_displacement / A - is there an untried Google-safe lever after attempts 49-54 (ascent-box form, >=2
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `09:52` agent landed: gatecold-pod-manifest-check-01 /  -> FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md
 - `13:31` attempt 56 on 18_displacement -> reverted (3/244 moved)
 - `13:40` attempt 57 on 18_displacement -> reverted (3/244 moved)
+- `14:33` agent deployed: 18_displacement / A - what in 410 vs 412 decides the sign of the baseline term under the Arial ascent 
+- `14:33` agent deployed: 18_displacement / B - what LibreOffice's auto line height is for the substituted Arial face at w:line=
 
 ## Where the rest of the state lives
 

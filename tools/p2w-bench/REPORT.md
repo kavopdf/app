@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-29 13:09
+# Fixer report - 2026-12-29 13:58
 
 ```
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 13:09 → running IST · 32 min**
+**29 Dec 2026 · slot 13:58 → running IST · 37 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **33** |
 | **Clean - every check offered, derived by truthnow.py** | **33** of 244 |
 | Engine the count describes | 315bbe2480f682a8 |
-| Age of that measurement | 246 min |
+| Age of that measurement | 298 min |
 | Clean across **all** engines | **33** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-12, 18_dB-08 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (45 h ago) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.44%** — mean 6.71 → 14.67 |
 | Regressions | **142** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -41,23 +41,39 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:31 | **reverted** | 3/244 | attempt 57: the ARIAL ASCENT BOX - attempt 56's Arial auto box with the first baseline put back by solving w:line as a multiple of the reader's line height (w:line = 240*(ascent*size + take)/(1.15*size), before' = before + line - (w:line/240)*1.15*size), anchor-free document scope, Arial-family flow |
-| 13:40 | **reverted** | 3/244 | attempt 58: the ARIAL EXACT FORM - attempt 57's Arial construct written under lineRule=exact instead of auto (w:line = 1.15*size*20, w:before = pitch - 1.15*size), so both readers advance the page's own pitch exactly (Google ignores w:line under exact and lays r_g*size = 1.15*size; LibreOffice honou |
+| 14:28 | **reverted** | None/None | attempt 59: the PLAIN Arial auto box (attempt 56) with w:line solved against LO_BOX_EM (237 instead of 240) to match LibreOffice's line height to Google's - built engine 2a70a9b0ed5c7b54, 7 of 244 docxml moved (410 412 413 414 416 417 602), LO share@5 on the six: 410 0.00->20.13, 412 0.00->14.57, 41 |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Attempt 59 tested the one premise attempt 57 rested on - that LibreOffice's auto line height for the
+> Arial-substitute face is 1.1641 em and its advance drifts. It is not: measured on this pod, LO's
+> pitch at w:line=240 auto is 12.65 pt at 11 pt = 1.1500 em, the same as Google's; 1.1641 em is the
+> DejaVu ratio. So solving w:line against it (237) introduced a -0.025 em per line drift and LO
+> share@5 rose on all six documents (410 0.00 -> 20.13, 417 5.50 -> 21.61). Reverted.
+>
+> What that leaves: the LO rise of attempt 56 is a CONSTANT baseline offset (LO puts the first
+> baseline of a 240-auto box at 0.936 em below the box top, Google at 0.905 em; measured lift 2.2 pt
+> at 11 pt, no accumulation), and that same lift is what clears Google's 18_displacement (Google is
+> ~2.5 pt low at HEAD). Google ignores w:line under lineRule=auto, so no w:line separates the two
+> readers, and a flow-level carry on the next paragraph's w:before moves both baselines together.
+> The Arial auto-box family therefore has no w:spacing-only construct that clears Google without
+> rising share@5 in LO.
 
 ### The run before this one said
 
 >
 >
 >
+>
+>
+
+Accounts share 2% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -72,18 +88,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-12` | what in 410 vs 412 decides the sign of the baseline  | 14:33 | - | - |
+| `18_dB-08` | what LibreOffice's auto line height is for the subst | 14:33 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:09 → running · 32 min |
+| Slot window | 13:58 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 69 |
-| Longest silence | **14.5 min** — from 13:16:29, after `handoff.py: reading or writing the handoff` |
+| Tool beats | 50 |
+| Longest silence | **24.3 min** — from 14:04:28, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **20 min of 30 = 66%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **28 min of 34 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -91,8 +110,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `########` |
-| fix - diagnose and change the engine | **20 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

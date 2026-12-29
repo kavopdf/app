@@ -1,29 +1,6 @@
 {
  "agents": [
   {
-   "id": "04_cB-01",
-   "class": "04_chars_missing",
-   "angle": "B",
-   "question": "what charge does the hoist page-fit rule not see, and is there a general criterion for the two refusals",
-   "expected": "16:15",
-   "deployed": "16:19",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-28T16:19"
-  },
-  {
-   "id": "18_dA-01",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "is 18_displacement a false positive on 413/414/415 - the every_run_out clause on a 2-run page",
-   "expected": "18:40",
-   "deployed": "18:57",
-   "status": "landed",
-   "finding": "FINDINGS/28DEC-AGENT-18_DISPLACEMENT-413-414-415-VERDICT-THE-CHECK-IS-RIGHT-28DEC-agent.md",
-   "deployed_at": "2026-12-28T18:57",
-   "landed_at": "2026-12-28T18:58"
-  },
-  {
    "id": "18_dB-01",
    "class": "18_displacement",
    "angle": "B",
@@ -280,6 +257,28 @@
    "finding": "FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md",
    "deployed_at": "2026-12-29T09:52",
    "landed_at": "2026-12-29T09:52"
+  },
+  {
+   "id": "18_dA-12",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "what in 410 vs 412 decides the sign of the baseline term under the Arial ascent box",
+   "expected": "14:02",
+   "deployed": "14:33",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-29T14:33"
+  },
+  {
+   "id": "18_dB-08",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "what LibreOffice's auto line height is for the substituted Arial face at w:line=240 vs 237",
+   "expected": "14:10",
+   "deployed": "14:33",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-29T14:33"
   }
  ],
  "context": "Stage C open (Google refused 0/244, LO refused 0/244, snapshot CLEAR). Google clean 33 of 244, LO 77 of 244. Attempt 57 on 18_displacement: the ARIAL ASCENT BOX (attempt 56's Arial auto box + baseline compensation by solving w:line as a multiple of the reader's line height). 7 docxml moved; LO share@5 measured on 6: k=0.2 gives 410 1.20, 413 0.46, 417 8.91, 602 1.04; k=1 gives 410 0.01 but 412 2.00, 413 0.78, 417 9.18. No single constant clears all six -> refused by the pixel ratchet, reverted. Patch on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
@@ -396,14 +395,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 123 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is open (reset, 57 attempts kept) and the ceiling is 244. THREE Arial auto-box forms were measured today and all three are refused by the pixel ratchet: att 56 plain box (417 10.69, 412 1.74, 602 1.72), att 57 auto ascent box k=0.2 (410 1.20, 417 8.91, 602 1.04) and k=1 (412 2.00, 417 9.18), att 58 exact box (410 3.49, 417 13.06). All clear 410/413/414 in Google (33 -> 36). DO NOT tune w:line again: advance and baseline cannot both be held from one w:line while Google's Arial box is 1.15 em and LibreOffice's is 1.1641 em. THE REMAINING LEVER is flow-level: put the baseline back by spending the difference on the NEXT paragraph's w:before (flowRow/flowFromBox), not on this paragraph's w:spacing - see FINDINGS/29DEC-18_DISPLACEMENT-ATT57-ARIAL-ASCENT-BOX-THE-BASELINE-IS-NOT-ONE-CONSTANT-29DEC-fixer.md.",
  "next_class": "",
  "notes": [
-  {
-   "at": "13:39",
-   "text": "attempt 3 on 04_chars_missing -> reverted (9/244 moved)"
-  },
-  {
-   "at": "13:42",
-   "text": "agent deployed: 04_chars_missing / A - what mechanism causes 04_chars_missing on the 61 documents failing it, and is on"
-  },
   {
    "at": "13:42",
    "text": "agent deployed: t01_word_accuracy / A - why eq-inline-01 loses t01_word_accuracy in the .txt and is there one general ru"
@@ -635,11 +626,19 @@
   {
    "at": "13:40",
    "text": "attempt 57 on 18_displacement -> reverted (3/244 moved)"
+  },
+  {
+   "at": "14:33",
+   "text": "agent deployed: 18_displacement / A - what in 410 vs 412 decides the sign of the baseline term under the Arial ascent "
+  },
+  {
+   "at": "14:33",
+   "text": "agent deployed: 18_displacement / B - what LibreOffice's auto line height is for the substituted Arial face at w:line="
   }
  ],
  "plan": "",
  "run": {
-  "started": "13:10",
+  "started": "13:58",
   "ended": null,
   "ended_how": null
  }
