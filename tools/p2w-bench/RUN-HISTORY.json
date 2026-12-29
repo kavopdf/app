@@ -1,28 +1,6 @@
 [
  {
   "agents": [
-   "verify variant-convert equals the product on 244 of 244",
-   "audit the gate accounting of the 17 open frozen rows"
-  ],
-  "attempts": 5,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "10:46",
-  "ended_ts": 1798175817.454544,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "09:57",
-  "started_ts": 1798172863.9945884,
-  "window_for_claim": 1798172863.9945884,
-  "ended_how": "released the slot itself (forced)",
-  "ended_source": "its own release",
-  "duration_min": 49.2,
-  "produced_nothing": true,
-  "why_nothing": "5 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "frozen-row evidence audit",
    "measurement determinism"
   ],
@@ -1274,5 +1252,23 @@
   "duration_min": 7.5,
   "produced_nothing": true,
   "why_nothing": "released with 0 attempts"
+ },
+ {
+  "agents": [],
+  "attempts": 2,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798531834.0162098,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "13:09",
+  "started_ts": 1798529991.807108,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 30.7,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
