@@ -2487,6 +2487,25 @@ def check(allow_engine_change, only=None):
                     print("     ... and %d more" % (len(_unc) - 6))
             else:
                 print("  PASS - nothing got worse in %s, and the table matches this engine." % _cov)
+        # A STALE MANIFEST SHUTS THE GATE ON EVERY COLD POD, AND THIS CHECK SAID NOTHING ABOUT IT.
+        #
+        # Measured 29 Dec 2026: the 02:00 run landed attempt 55 (engine 315bbe2480f682a8) and did
+        # not re-record benchmarks/DOCX-HASHES.json (still 2026-12-28T23:11:02).
+        # gverify._manifest_docxml trusts the manifest only when its `at` >= the newest app/src
+        # commit, so it answered None, _record_current fell back to an engine-string compare and
+        # snapshot.py read 4 frozen rows open + 3 undecided on a cold pod (classpick: PENDING
+        # FIRST) while the SAME commit on a built pod read CLEAR. This gate printed PASS through
+        # all of it. A warning, not a refusal: a run that cannot build must not be blocked, but a
+        # run that reads PASS must be told the gate it is about to read is pod-dependent.
+        try:
+            import gverify as _gvm
+            if _gvm._manifest_docxml("60_page_border") is None:
+                print("  WARNING: benchmarks/DOCX-HASHES.json is older than the newest engine commit")
+                print("  (or its timestamp is unreadable), so gverify._manifest_docxml refuses it and")
+                print("  the gate reads pod-dependent: 4 frozen rows open + 3 undecided on a cold pod.")
+                print("  Fix: python3 tools/p2w-bench/corpus-changed.py --record after a full build.")
+        except Exception:
+            pass
     return fail
 
 
