@@ -30,7 +30,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 123 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is skipped at the tally - skip.py --reset 18_displacement first. NEXT CONSTRUCT (finding 29DEC-...ATT57): the attempt-55 trick on ARIAL - lineRule="exact" with w:line=(1.15+(1.1641-1.15))*size and w:before = pitch - 1.15*size, anchor-free doc scope, Arial-family flow paragraphs >= 9.5 pt. It removes the LibreOffice advance drift (+0.12 pt a line) that the residual share@5 rise scales with (417: 8.91 at k=0.2, 9.18 at k=1). One-line extension of boxExactFace()'s face test.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 123 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is open (reset, 57 attempts kept) and the ceiling is 244. THREE Arial auto-box forms were measured today and all three are refused by the pixel ratchet: att 56 plain box (417 10.69, 412 1.74, 602 1.72), att 57 auto ascent box k=0.2 (410 1.20, 417 8.91, 602 1.04) and k=1 (412 2.00, 417 9.18), att 58 exact box (410 3.49, 417 13.06). All clear 410/413/414 in Google (33 -> 36). DO NOT tune w:line again: advance and baseline cannot both be held from one w:line while Google's Arial box is 1.15 em and LibreOffice's is 1.1641 em. THE REMAINING LEVER is flow-level: put the baseline back by spending the difference on the NEXT paragraph's w:before (flowRow/flowFromBox), not on this paragraph's w:spacing - see FINDINGS/29DEC-18_DISPLACEMENT-ATT57-ARIAL-ASCENT-BOX-THE-BASELINE-IS-NOT-ONE-CONSTANT-29DEC-fixer.md.
 
 ## Agents deployed and not yet accounted for
 
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:36` agent deployed: 18_displacement / A - has a size-keyed or pixel-rounded auto line box been tried - no, and the prior a
 - `02:36` agent landed: 18_displacement / A -> FINDINGS/29DEC-18_DISPLACEMENT-ATT52-SIZE-KEYED-AUTO-BOX-CLEARS-THREE-AND-IS-REFUSED-BY-LO-AND-312-29DEC-fixer.md
 - `04:41` attempt 53 on 18_displacement -> reverted (6/244 moved)
 - `04:45` agent deployed: 18_displacement / A - has w:line != 240 under lineRule=auto been measured, and is a paragraph-mark lin
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `09:52` agent landed: pendratchet-currency-audit-01 /  -> FINDINGS/29DEC-THE-RATCHET-CURRENCY-FIX-CLEARS-NOTHING-REAL-29DEC-agent.md
 - `09:52` agent landed: gatecold-pod-manifest-check-01 /  -> FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md
 - `13:31` attempt 56 on 18_displacement -> reverted (3/244 moved)
+- `13:40` attempt 57 on 18_displacement -> reverted (3/244 moved)
 
 ## Where the rest of the state lives
 

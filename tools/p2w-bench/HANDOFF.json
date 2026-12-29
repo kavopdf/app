@@ -393,13 +393,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 123 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is skipped at the tally - skip.py --reset 18_displacement first. NEXT CONSTRUCT (finding 29DEC-...ATT57): the attempt-55 trick on ARIAL - lineRule=\"exact\" with w:line=(1.15+(1.1641-1.15))*size and w:before = pitch - 1.15*size, anchor-free doc scope, Arial-family flow paragraphs >= 9.5 pt. It removes the LibreOffice advance drift (+0.12 pt a line) that the residual share@5 rise scales with (417: 8.91 at k=0.2, 9.18 at k=1). One-line extension of boxExactFace()'s face test.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 123 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is open (reset, 57 attempts kept) and the ceiling is 244. THREE Arial auto-box forms were measured today and all three are refused by the pixel ratchet: att 56 plain box (417 10.69, 412 1.74, 602 1.72), att 57 auto ascent box k=0.2 (410 1.20, 417 8.91, 602 1.04) and k=1 (412 2.00, 417 9.18), att 58 exact box (410 3.49, 417 13.06). All clear 410/413/414 in Google (33 -> 36). DO NOT tune w:line again: advance and baseline cannot both be held from one w:line while Google's Arial box is 1.15 em and LibreOffice's is 1.1641 em. THE REMAINING LEVER is flow-level: put the baseline back by spending the difference on the NEXT paragraph's w:before (flowRow/flowFromBox), not on this paragraph's w:spacing - see FINDINGS/29DEC-18_DISPLACEMENT-ATT57-ARIAL-ASCENT-BOX-THE-BASELINE-IS-NOT-ONE-CONSTANT-29DEC-fixer.md.",
  "next_class": "",
  "notes": [
-  {
-   "at": "12:25",
-   "text": "agent landed: txt / A -> FINDINGS/28DEC-TXT-AGENT-THE-TWO-REMAINING-FAILURES-ARE-MODEL-AND-CAP-28DEC-agent.md"
-  },
   {
    "at": "13:39",
    "text": "attempt 3 on 04_chars_missing -> reverted (9/244 moved)"
@@ -635,6 +631,10 @@
   {
    "at": "13:31",
    "text": "attempt 56 on 18_displacement -> reverted (3/244 moved)"
+  },
+  {
+   "at": "13:40",
+   "text": "attempt 57 on 18_displacement -> reverted (3/244 moved)"
   }
  ],
  "plan": "",

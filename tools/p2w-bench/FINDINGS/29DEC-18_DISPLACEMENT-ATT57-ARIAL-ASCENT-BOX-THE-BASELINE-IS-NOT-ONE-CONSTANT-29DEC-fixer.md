@@ -90,3 +90,36 @@ None deployed this run. The two questions worth a sub-agent — (a) what in 412 
 sign of the baseline term, (b) whether the `lineRule="exact"` Arial construct of §4 clears 413/414/417
 in Google — were not delegated because the measurement they need is the one this run was already
 running; the next run should take (b) first.
+
+---
+
+## Attempt 58 (same run, 14:15 IST) — the EXACT form of the same construct: measured, WORSE on all six
+
+§4 named the attempt-55 trick as the next construct; it was measured in this run before the slot was
+released, so the next run does not spend a slot on it. `lineRule="exact"`, `w:line = 1.15*size*20`,
+`w:before = pitch - 1.15*size` (Google ignores `w:line` under exact and lays `r_g*size` = 1.15 em for
+Arial; LibreOffice honours `w:line` as twips) makes BOTH readers advance the page's own pitch exactly
+— the drift §3 measured is gone. The baseline is not: LibreOffice places the baseline from the box
+bottom under exact, so a 1.15 em exact box lifts it ~0.9 em above the hairline box's.
+
+| document | HEAD | att 57 k=0.2 (auto) | att 57 k=1 (auto) | **att 58 (exact)** |
+|---|---:|---:|---:|---:|
+| 410_form_xobject_reused | 0.00 | 1.20 | 0.01 | **3.49** |
+| 412_page_labels_roman | 0.00 | 0.00 | 2.00 | **2.10** |
+| 413_tagged_pdf_actualtext | 0.38 | 0.46 | 0.78 | **0.78** |
+| 414_transparency_softmask | 0.00 | 0.00 | 0.06 | **0.12** |
+| 417_rotate180_and_mirrored | 5.50 | 8.91 | 9.18 | **13.06** |
+| 602_bookmarked_annual_report | 0.00 | 1.04 | 1.04 | **2.55** |
+
+7 of 244 `word/document.xml` moved (same seven), engine `81eb4c7fd638cb29`, reverted to
+`315bbe2480f682a8`, corpus reconverted, `docx-moved.py` 0 moved. Recorded `reverted`, moved 3.
+
+**So the Arial auto-box class now has three measured forms — plain (att 56), auto ascent box
+(att 57, two doses), exact box (att 58) — and every one of them is refused by the same pixel
+ratchet, for the same reason: advance and baseline cannot both be held from one `w:line` when
+Google's Arial box (1.15 em) and LibreOffice's (1.1641 em) differ. The remaining lever is the
+flow-level one attempt 56's finding named: put the baseline back by spending the difference on the
+NEXT paragraph's `w:before` (`flowRow` / `flowFromBox`), not on this paragraph's `w:spacing`.**
+
+Patch (both forms) on branch `fixer/arial-ascent-box-29dec` (d5e1f6538) and `/tmp/arial-exact.patch`
+in this run only.
