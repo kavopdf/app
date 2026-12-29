@@ -10156,3 +10156,4 @@
 {"t": 1798539210.8085418, "ist": "15:43:30", "ev": "beat", "d": "p2w.py: scoring checkbox-blank-05 (10 in this pass)"}
 {"t": 1798539223.9685545, "ist": "15:43:43", "ev": "beat", "d": "p2w.py: scoring checkbox-ticked-06 (12 in this pass)"}
 {"t": 1798539235.805945, "ist": "15:43:55", "ev": "beat", "d": "p2w.py: scoring electricity-bill (2 in this pass)"}
+{"t": 1798539249.1895084, "ist": "15:44:09", "ev": "beat", "d": "p2w.py: scoring eq-fraction-03 (4 in this pass)"}
