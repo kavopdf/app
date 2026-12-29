@@ -1,26 +1,5 @@
 [
  {
-  "agents": [
-   "hoist in-place flush: is it the right next change and where",
-   "the eleven open frozen rows: next untried arm and cheapest c"
-  ],
-  "attempts": 2,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798259269.4481914,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "07:58",
-  "started_ts": 1798252104.2304718,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 119.4,
-  "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved"
- },
- {
   "agents": [],
   "attempts": 1,
   "docs_improved": 0,
@@ -1252,6 +1231,27 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 18.7,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "59_sA-01",
+   "364_B-01"
+  ],
+  "attempts": 2,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "03:08",
+  "ended_ts": 1798580303.324753,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "02:01",
+  "started_ts": 1798576319.4244015,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 66.4,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
