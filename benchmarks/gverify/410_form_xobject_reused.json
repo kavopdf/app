@@ -1,82 +1,24 @@
 {
  "name": "410_form_xobject_reused",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-27T12:16:42",
- "docxml": "e14b44504d11e4fd75efe4dd9721b5a07cfffb57e40ae6df1017f1b28882411f",
- "passed": 40,
+ "rc": 0,
+ "at": "2026-12-29T10:39:47",
+ "docxml": "2dc4916a20217a19984cbafb5d800ee3f9c8fafc821e81c293d82516580ccaf4",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "18_displacement",
-  "23_line_pitch"
- ],
+ "failed": [],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 50.2,
-  "worst_dy": 88.7,
+  "med_dy": -2.4,
+  "worst_dy": 2.4,
   "med_dx": -0.2,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 7,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 7,
-    "n_out": 7,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 88.71,
-    "worst_over_tolerance": 23.04
-   }
-  ],
-  "n_out": 7,
-  "out_runs": [
-   {
-    "abs_pt": 88.71,
-    "dy": 88.71,
-    "size": 11.0,
-    "text": "The three blocks above are one Form XObj"
-   },
-   {
-    "abs_pt": 76.5,
-    "dy": 76.5,
-    "size": 12.0,
-    "text": "Quantity 1,000   Rate 78.00   Amount 78,"
-   },
-   {
-    "abs_pt": 63.35,
-    "dy": 63.35,
-    "size": 12.0,
-    "text": "Invoice line item - corrugated carton 5-"
-   },
-   {
-    "abs_pt": 50.2,
-    "dy": 50.2,
-    "size": 12.0,
-    "text": "Quantity 1,000   Rate 78.00   Amount 78,"
-   },
-   {
-    "abs_pt": 37.05,
-    "dy": 37.05,
-    "size": 12.0,
-    "text": "Invoice line item - corrugated carton 5-"
-   },
-   {
-    "abs_pt": 23.9,
-    "dy": 23.9,
-    "size": 12.0,
-    "text": "Quantity 1,000   Rate 78.00   Amount 78,"
-   },
-   {
-    "abs_pt": 10.76,
-    "dy": 10.76,
-    "size": 12.0,
-    "text": "Invoice line item - corrugated carton 5-"
-   }
-  ]
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "3fd8de454c1d069e",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

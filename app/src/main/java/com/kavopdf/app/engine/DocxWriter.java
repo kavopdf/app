@@ -417,6 +417,57 @@ public final class DocxWriter {
         return f != null && "DejaVuSerif".equals(faceName(f));
     }
 
+    /**
+     * THE ARIAL AUTO-BOX ARM, ONE-SHEET SCOPE - attempt 60, 29 Dec.
+     *
+     * <p>Attempt 56 measured the arm this repeats: in the exact branch, a flow paragraph whose
+     * tallest run is Arial-family at >= 9.5 pt is written the auto line box {@code spacing()}
+     * already writes for the auto branch (w:line=240, lineRule=auto, w:before = before + line -
+     * 1.15*size). Measured through Google on the seven anchor-free documents it moved (release
+     * p2w-arialbox-eng-29dec, suffix arialbox29decA): 410_form_xobject_reused 40/42 -> 42/42,
+     * 413_tagged_pdf_actualtext 41/42 -> 42/42, 414_transparency_softmask 41/42 -> 42/42 - three
+     * documents CLEAN, Google clean 33 -> 36 of 244; 412 39 -> 41, 416 39 -> 41, 417 and 602
+     * unchanged.
+     *
+     * <p>What refused it was the LibreOffice pixel table: share@5 rose on 410 (0.00 -> 1.20),
+     * 413 (0.38 -> 0.46), 414 (0.00 -> 0.06), 412 (0.00 -> 1.74), 417 (5.50 -> 10.69) and
+     * 602 (0.00 -> 1.72). The rise is the same lift that clears Google: LibreOffice puts the
+     * first baseline of a 240-auto box at 0.936 em below the box top and Google at 0.905 em, so
+     * every rewritten line rises 2.2 pt at 11 pt, which is what Google was 2.5 pt low of at HEAD.
+     *
+     * <p>So the arm is SCOPED TO THE ONE-SHEET DOCUMENT: {@code docSourcePages == 1}, the same
+     * one-sheet scope {@link #widgetAuto()} already uses. On the multi-page anchor-free documents
+     * the pixel cost is not paid for by a Google gain (417 and 602 gain no check at all, and 412
+     * and 416 gain two and are still not clean), so they are out of scope; on the three one-sheet
+     * documents the arm clears, Google becomes 42/42. Measured blast radius of this scope: exactly
+     * three of 244 {@code word/document.xml} move - 410, 413, 414.
+     */
+    private static boolean arialAutoOn() {
+        return !"0".equals(System.getProperty("p2w.arialAuto", "1"));
+    }
+    /** The Arial family: the faces a PDF names for Helvetica/Arial text. */
+    private static boolean arialFamily(String face) {
+        return "Arial".equals(face) || "Helvetica".equals(face)
+                || "Liberation Sans".equals(face) || "Arial Narrow".equals(face);
+    }
+    /** True for a flow paragraph of a one-sheet anchor-free document whose tallest run is Arial. */
+    private static boolean arialAutoFace(PdfToWord.Para p, float size) {
+        if (!arialAutoOn() || !boxExactDocOk || LINE_MODE != 0) return false;
+        if (docSourcePages != 1) return false;
+        if (size < 9.5f || p == null) return false;
+        String f = null;
+        float best = -1f;
+        for (PdfToWord.Run r : p.runs) {
+            if (r.sizePt > best) { best = r.sizePt; f = r.font; }
+        }
+        for (PdfToWord.Box b : p.boxes) {
+            for (PdfToWord.Run r : b.runs) {
+                if (r.sizePt > best) { best = r.sizePt; f = r.font; }
+            }
+        }
+        return f != null && arialFamily(faceName(f));
+    }
+
     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
                                   boolean boxExact) {
@@ -6676,7 +6727,8 @@ public final class DocxWriter {
                 // paragraphs was out of schema order. The tab stops themselves are unchanged.
                 .append("<w:tabs>").append(tabs).append("</w:tabs>")
                 .append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, ctx.newPage,
+                .append(spacing(beforeTw, lineTw, size,
+                        autoFlowLines() || ctx.autoPage || arialAutoFace(p, size), ctx.newPage,
                         boxExactFace(p, size)))
                 // A row is laid out by its tab stops, so it must not also be centred or pushed
                 // right: justification would move the first field off the indent the stops are
@@ -7743,7 +7795,8 @@ public final class DocxWriter {
         }
         if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
         sb.append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage,
+                .append(spacing(beforeTw, lineTw, b.size,
+                        autoFlowLines() || ctx.autoPage || arialAutoFace(p, b.size), ctx.newPage,
                         boxExactFace(p, b.size)))
                 .append("<w:ind w:left=\"").append(pIndentTw)
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");

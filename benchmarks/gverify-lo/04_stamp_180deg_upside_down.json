@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render": "/scratch/tmp/lo-one-6nati5y4/04_stamp_180deg_upside_down.pdf",
+  "render": "/scratch/tmp/lo-one-pujoabyj/04_stamp_180deg_upside_down.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "315bbe2480f682a8",
+  "engine": "3fd8de454c1d069e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -397,5 +397,5 @@
   "document": "04_stamp_180deg_upside_down",
   "name": "04_stamp_180deg_upside_down",
   "source_file": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render_file": "/scratch/tmp/lo-one-6nati5y4/04_stamp_180deg_upside_down.pdf"
+  "render_file": "/scratch/tmp/lo-one-pujoabyj/04_stamp_180deg_upside_down.pdf"
 }

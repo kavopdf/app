@@ -1,51 +1,24 @@
 {
  "name": "413_tagged_pdf_actualtext",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-27T12:11:24",
- "docxml": "a6bb26c527e5623f0f378a4d78c85d23deeed19480cb20b24e97229ed70160fa",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-12-29T10:39:46",
+ "docxml": "1aeb4c2fa7c9373a703b89581e285e41db20346472aed02380321e7f9b14bcf4",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "18_displacement"
- ],
+ "failed": [],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 15.8,
-  "worst_dy": 21.8,
+  "med_dy": -2.2,
+  "worst_dy": 2.2,
   "med_dx": -0.2,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 2,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 2,
-    "n_out": 2,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 21.82,
-    "worst_over_tolerance": 5.67
-   }
-  ],
-  "n_out": 2,
-  "out_runs": [
-   {
-    "abs_pt": 21.82,
-    "dy": 21.82,
-    "size": 11.0,
-    "text": "This second line has no ActualText and a"
-   },
-   {
-    "abs_pt": 9.82,
-    "dy": 9.82,
-    "size": 11.0,
-    "text": "Replacement text supplied by the ActualT"
-   }
-  ]
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "3fd8de454c1d069e",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

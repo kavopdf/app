@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render": "/scratch/tmp/lo-one-46s2_4lk/eq-fraction-03.pdf",
+  "render": "/scratch/tmp/lo-one-0dnnu8vo/eq-fraction-03.pdf",
   "passed": 33,
   "total": 42,
   "failed": [
@@ -14,7 +14,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "315bbe2480f682a8",
+  "engine": "3fd8de454c1d069e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -524,5 +524,5 @@
   "document": "eq-fraction-03",
   "name": "eq-fraction-03",
   "source_file": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render_file": "/scratch/tmp/lo-one-46s2_4lk/eq-fraction-03.pdf"
+  "render_file": "/scratch/tmp/lo-one-0dnnu8vo/eq-fraction-03.pdf"
 }

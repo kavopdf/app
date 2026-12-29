@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-integral-04.pdf",
-  "render": "/scratch/tmp/lo-one-v6xf6q12/eq-integral-04.pdf",
+  "render": "/scratch/tmp/lo-one-n9zd91eb/eq-integral-04.pdf",
   "passed": 31,
   "total": 42,
   "failed": [
@@ -16,7 +16,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "315bbe2480f682a8",
+  "engine": "3fd8de454c1d069e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -526,5 +526,5 @@
   "document": "eq-integral-04",
   "name": "eq-integral-04",
   "source_file": "/scratch/work/p2w/corpus/eq-integral-04.pdf",
-  "render_file": "/scratch/tmp/lo-one-v6xf6q12/eq-integral-04.pdf"
+  "render_file": "/scratch/tmp/lo-one-n9zd91eb/eq-integral-04.pdf"
 }

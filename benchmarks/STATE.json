@@ -1,13 +1,10 @@
 {
- "ran_at": "2026-12-28T14:52:19",
- "engine": "71701eaa7+738335ae9e",
+ "ran_at": "2026-12-29T10:30:35",
+ "engine": "6ca9c6056+65f96bfa5d",
  "layers": {
   "ground_truth": {
-   "status": "pass",
-   "exit": 0,
-   "tail": [
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
   },
   "measurement": {
    "status": "ok",
@@ -16,82 +13,26 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "available",
-   "exit": 0,
-   "note": "named semantic checks; advisory, not a size"
-  },
-  "census": {
-   "status": "ok",
-   "summary": [
-    "  images-mostly-missing    1",
-    "  rules-not-tables         10",
-    "  text-missing             19",
-    "  annotations-present      1",
-    "  none-identified          127",
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "not a .txt measurement; see regress.py txt_regressions"
   }
  },
- "signatures": [
-  "[14:53:26]   content-loss    23 docs  median share@1px  67.1%",
-  "[14:53:26]   displacement   103 docs  median share@1px  39.2%",
-  "[14:53:26]   clean           85 docs  median share@1px  10.0%"
- ],
  "round": 1,
  "ratchet": {
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [
-   {
-    "document": "69_two_col_legal_numbered_clauses",
-    "was": 17.71,
-    "now": 3.38,
-    "delta": -14.33
-   },
-   {
-    "document": "66_two_col_footnotes_bottom",
-    "was": 78.06,
-    "now": 65.57,
-    "delta": -12.49
-   },
-   {
-    "document": "eq-inline-01",
-    "was": 33.09,
-    "now": 20.77,
-    "delta": -12.32
-   },
-   {
-    "document": "322_mutual_fund_factsheet",
-    "was": 7.04,
-    "now": 0.0,
-    "delta": -7.04
-   }
-  ],
-  "within_noise": [
-   {
-    "document": "gst-invoice-horizontal-rules-only",
-    "was": 46.21,
-    "now": 41.5,
-    "delta": -4.71
-   },
-   {
-    "document": "323_credit_card_statement",
-    "was": 4.55,
-    "now": 0.05,
-    "delta": -4.5
-   },
-   {
-    "document": "policy-2col-spanning-section-heading",
-    "was": 6.38,
-    "now": 2.36,
-    "delta": -4.02
-   }
-  ],
+  "improvements": [],
+  "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline"
+ "verdict": "OK: no regressions against baseline",
+ "published_by": "tools/p2w-bench/rank.py",
+ "publish_notes": [
+  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
+  "corpus stamp engine 3fd8de454c1d069e == tree 3fd8de454c1d069e"
+ ]
 }

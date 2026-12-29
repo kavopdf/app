@@ -10200,3 +10200,6 @@
 {"t": 1798540105.3591702, "ist": "15:58:25", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (6 in this pass)"}
 {"t": 1798540134.1249661, "ist": "15:58:54", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (8 in this pass)"}
 {"t": 1798540187.8875835, "ist": "15:59:47", "ev": "beat", "d": "score-slice: scoring, 158 s in"}
+{"t": 1798540887.6955185, "ist": "16:11:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798540890.7225578, "ist": "16:11:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798540904.1074831, "ist": "16:11:44", "ev": "beat", "d": "pending.py: reading the pending gate"}

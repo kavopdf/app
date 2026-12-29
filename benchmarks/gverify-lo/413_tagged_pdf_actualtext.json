@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/413_tagged_pdf_actualtext.pdf",
-  "render": "/scratch/tmp/lo-one-m91cb8mg/413_tagged_pdf_actualtext.pdf",
+  "render": "/scratch/tmp/lo-one-ppgqiz1v/413_tagged_pdf_actualtext.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "315bbe2480f682a8",
+  "engine": "3fd8de454c1d069e",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.1,
-        "worst_dy": 0.1,
+        "med_dy": -2.1,
+        "worst_dy": 2.1,
         "med_dx": -0.1,
         "bad_pages": [],
         "runs_matched": 2,
@@ -255,5 +255,5 @@
   "document": "413_tagged_pdf_actualtext",
   "name": "413_tagged_pdf_actualtext",
   "source_file": "/scratch/work/p2w/corpus/413_tagged_pdf_actualtext.pdf",
-  "render_file": "/scratch/tmp/lo-one-m91cb8mg/413_tagged_pdf_actualtext.pdf"
+  "render_file": "/scratch/tmp/lo-one-ppgqiz1v/413_tagged_pdf_actualtext.pdf"
 }
