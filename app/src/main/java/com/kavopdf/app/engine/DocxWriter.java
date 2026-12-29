@@ -417,9 +417,67 @@ public final class DocxWriter {
         return f != null && "DejaVuSerif".equals(faceName(f));
     }
 
+    /**
+     * THE ARIAL ASCENT BOX - attempt 57, 29 Dec. Attempt 56's arm with the first baseline put back.
+     *
+     * <p>Attempt 56 wrote the plain auto box for an Arial-family flow paragraph: it cleared
+     * 410_form_xobject_reused, 413_tagged_pdf_actualtext and 414_transparency_softmask in Google
+     * (clean 33 -> 36 of 244) and was refused by the pixel ratchet: share@5 rose on 417, 412, 602,
+     * 413, 414. Its own finding names the cause - under {@code lineRule="exact"} the reader puts
+     * the first baseline at {@code LINE_BASE * line} (0.8 x the 0.65 pt hairline) and under a
+     * 1.15 em auto box it sits one ASCENT (0.905 em) below the box top, so keeping the advance
+     * lifts the first baseline by {@code (1.15 - 0.905) * size - 0.2 * line} = 2.57 pt at 11 pt.
+     *
+     * <p>Both can be held from one box, because {@code w:line} under {@code lineRule="auto"} is a
+     * MULTIPLE of the reader's line height and not a constant: solve the multiple so the box is
+     * {@code ascent * size + (1 - LINE_BASE) * line} (the widget's own ascent box, see
+     * {@link #WIDGET_BOX_EM}) and take that box out of {@code w:before}:
+     * <pre>
+     *   w:line  = 240 * (0.905 * size + 0.2 * line) / (1.15 * size)
+     *   before' = before + line - (w:line / 240) * 1.15 * size
+     * </pre>
+     * Then Google advances {@code before' + 1.15 * size = before + line} (the pitch the page drew)
+     * and puts the baseline at {@code before' + 0.905 * size = before + 0.8 * line} (where exact put
+     * it). LibreOffice honours {@code w:line} and advances
+     * {@code pitch + (w:line/240) * (1.1641 - 1.15) * size} - 0.12 pt a line at 11 pt, half of
+     * attempt 56's 0.155 and, as attempt 56 measured, not enough to lose a LibreOffice verdict.
+     *
+     * <p>Scope: the same anchor-free document predicate as attempt 55/56 ({@link #boxExactDocOk}),
+     * the same Arial-family faces and the same 9.5 pt floor as attempt 56, so the seven documents
+     * whose {@code word/document.xml} attempt 56 moved are the seven this arm moves.
+     */
+    private static boolean arialAscentOn() {
+        return !"0".equals(System.getProperty("p2w.arialAscent", "1"));
+    }
+    private static boolean arialFamily(String face) {
+        return "Arial".equals(face) || "Helvetica".equals(face)
+                || "Liberation Sans".equals(face) || "Arial Narrow".equals(face);
+    }
+    private static boolean arialAscentFace(PdfToWord.Para p, float size) {
+        if (!arialAscentOn() || !boxExactDocOk || LINE_MODE != 0) return false;
+        if (size < 9.5f || p == null) return false;
+        String f = null;
+        float best = -1f;
+        for (PdfToWord.Run r : p.runs) {
+            if (r.sizePt > best) { best = r.sizePt; f = r.font; }
+        }
+        for (PdfToWord.Box b : p.boxes) {
+            for (PdfToWord.Run r : b.runs) {
+                if (r.sizePt > best) { best = r.sizePt; f = r.font; }
+            }
+        }
+        return f != null && arialFamily(faceName(f));
+    }
+
     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
                                   boolean boxExact) {
+        return spacing(beforeTw, lineTw, size, auto, pageFirst, boxExact, false);
+    }
+
+    /** One paragraph's {@code w:spacing}, with the Arial ascent box (attempt 57) selectable. */
+    private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
+                                  boolean boxExact, boolean arialAsc) {
         if (!auto) {
             // THE PITCH BELONGS IN w:line, NOT IN w:before - GOOGLE CHARGES BOTH.
             //
@@ -480,6 +538,31 @@ public final class DocxWriter {
         //   before' = before + LINE_BASE*line - ascent*size
         //   w:line  = 240 * ((1-LINE_BASE)*line + ascent*size) / (LINE_EM*size)
         // Both are exact per paragraph, so the pitch and the baseline are the page's own.
+        if (arialAsc) {
+            // see arialAscentFace: the ascent box, solved against the reader's own line height.
+            // THE REFERENCE BASELINE IS THE HAIRLINE BOX'S OWN TOP, NOT LINE_BASE OF IT.
+            //
+            // Measured on the first form of this construct (take = ascent + (1 - LINE_BASE) * line,
+            // the widget's own): 410_form_xobject_reused went share@5 0.00 -> 1.20 and its
+            // median_pt 0.96 -> 1.44 - a CONSTANT 0.48 pt at every size, which is 0.8 x the 0.65 pt
+            // hairline. So in the exact branch the reader puts the baseline at the TOP of the
+            // hairline box (before + 0), not LINE_BASE of the way down it. Taking the full line
+            // instead of 0.2 of it puts the baseline back at `before` and leaves the advance
+            // `before + line` - the pitch the page drew - untouched in Google.
+            double takeTw = AUTO_ASCENT_EM * Math.max(1f, size) * TWIPS_PER_PT
+                    + ("base".equals(System.getProperty("p2w.arialTake"))
+                       ? (1f - LINE_BASE) * lineTw : lineTw);
+            double lhTw = AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT;
+            int wline = (int) Math.round(240.0 * takeTw / Math.max(1.0, lhTw));
+            long wb = (long) beforeTw + lineTw - Math.round(wline * lhTw / 240.0);
+            if (wb < 0) {
+                wline = (int) Math.max(1L, (long) beforeTw + lineTw);
+                wb = 0;
+                autoFloorHits++;
+            }
+            return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
+                    + wb + "\" w:after=\"0\" w:line=\"" + wline + "\" w:lineRule=\"auto\"/>";
+        }
         if (widgetAuto()) {
             int ascTw = (int) Math.round(AUTO_ASCENT_EM * Math.max(1f, size) * TWIPS_PER_PT);
             // THE ROUNDING OF w:line IS PAID OUT OF w:before, NOT LEFT IN THE PITCH.
@@ -6676,8 +6759,9 @@ public final class DocxWriter {
                 // paragraphs was out of schema order. The tab stops themselves are unchanged.
                 .append("<w:tabs>").append(tabs).append("</w:tabs>")
                 .append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, ctx.newPage,
-                        boxExactFace(p, size)))
+                .append(spacing(beforeTw, lineTw, size,
+                        autoFlowLines() || ctx.autoPage || arialAscentFace(p, size), ctx.newPage,
+                        boxExactFace(p, size), arialAscentFace(p, size)))
                 // A row is laid out by its tab stops, so it must not also be centred or pushed
                 // right: justification would move the first field off the indent the stops are
                 // measured from.
@@ -7743,8 +7827,9 @@ public final class DocxWriter {
         }
         if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
         sb.append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage,
-                        boxExactFace(p, b.size)))
+                .append(spacing(beforeTw, lineTw, b.size,
+                        autoFlowLines() || ctx.autoPage || arialAscentFace(p, b.size), ctx.newPage,
+                        boxExactFace(p, b.size), arialAscentFace(p, b.size)))
                 .append("<w:ind w:left=\"").append(pIndentTw)
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
         if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
