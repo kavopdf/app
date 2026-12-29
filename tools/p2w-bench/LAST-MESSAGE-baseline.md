@@ -46,3 +46,4 @@ Regressions are a defect, not a result:
 ## 28 Dec 17:10 IST - stood down: phase is fix. .txt table is current (health.py current=True); no .txt refresh owed. Nothing measured or classified this run.
 ## 29 Dec 01:05 IST - stood down: phase is fix. .txt table is current (health.py current=True); no .txt refresh owed. Nothing measured or classified this run.
 ## 29 Dec 10:06 IST - stood down: phase is fix. .txt table is current (health.py current=True); no .txt refresh owed. Nothing measured or classified this run.
+## 29 Dec 19:21 IST - stood down: phase is fix. .txt table was stale (health current=False); refreshed: corpus rebuilt and all .txt re-scored on the engine in the tree (0 changed), committed, current=True. Nothing classified this run.
