@@ -995,21 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 53,
+  "attempts": 54,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-21 19:57",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
-    },
-    "completed": 0,
-    "moved": 8,
-    "outcome": "reverted",
-    "reason": "rowgap arm flipped on by default (rowgap.py enabled() 0->1): 61 of 244 documents' document.xml move. Measured on the LibreOffice leg, same build, flag off vs on, one measure1 run per document per arm: 8 BETTER, 28 identical, 25 WORSE - 41_coloured_headings_white_bg share5 19.72->48.33, 50_invoice_coloured_total_row max 3.36->119.52, 79_inr_indian_digit_grouping_table 2.12->13.31, 383_api_docs_page 0.30->5.96. The arm's docstring claimed 'LibreOffice is neutral at trim 0 on every panel document' from a 14-document panel; at 61 it is not. Reverted under OWNERSHIP 4d. regress.py --check PASSED the same tree and named none of the 25 - separate gate finding.",
-    "total": 61
-   },
    {
     "at": "2026-12-21 20:02",
     "changed": {
@@ -1218,12 +1206,24 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 54 (29 Dec, this run) - THE BOX-EXACT CONSTRUCT: the auto page's w:line becomes the face's own GOOGLE line box under lineRule=\"exact\" (w:line = 1.2002*size twips, before = pitch - that box), so LibreOffice honours it as twips and Google ignores it and lays its own box - both advance the pitch the page drew. Engine 90018e28d2cbdf9c, 26 of 244 docxml moved, all 26 measured in GOOGLE (release p2w-boxexact-eng-29dec, suffix boxexacteng29) and LO. GOOGLE vs HEAD: 3 CLEAN GAINED (310_court_judgment, 313_power_of_attorney, 321_auditors_report), 352 and 371 gained 18_displacement, 405 gained 46_text_crossing_rule, 0 page-count refused (370_offer_letter stays 1 page), ONE CHECK LOST: 312_affidavit_stamp_paper +59_shape_anchor. LO: 2 LOST 18_displacement (370_offer_letter n_out 0->8, worst 4.92; 405_sheet_music_lyrics 0->3, worst 5.40). regress.py --check REFUSED on 312. The cost is systematic: LO puts a lineRule=exact baseline at 0.8*box, so the box-exact construct sits 0.2*box (0.24 em = 2.4 pt at 10 pt) higher than the auto construct - under 0.35*size tolerance for body sizes, over the 4.5 pt cap at 24 pt (405). REVERTED, engine back at d18f7d0f42813e8d, corpus 244/244 reconverted, stores restored, Google 30 of 244 LO 77 of 244 refused 0/0.",
     "total": 244
+   },
+   {
+    "at": "2026-12-29 07:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "29dec fixer: 18_displacement attempt 55 KEPT - the BOX-EXACT line box with LIBREOFFICE'S O"
+    },
+    "completed": 3,
+    "moved": 3,
+    "outcome": "kept",
+    "reason": "attempt 55: the BOX-EXACT line box with LIBREOFFICE'S OWN BOX RESTORED (w:line = (1.2002 + (1.1641-1.15))*size twips, lineRule=exact, w:before = pitch - 1.2002*size) scoped to a document that carries no anchored shape (set in write() from the first pass's own bytes; 16 of 244 documents). Byte arm (release p2w-boxlo-29dec, suffix boxlo29decA) on the HEAD .docx: 310 42/42 Google + 42/42 LO, 321 42/42 + 42/42, 370 47/47 LO (attempt 53 lost 18_displacement there), 405 42/42 LO (attempt 53 lost it there), 312 37/42 Google (59_shape_anchor lost - the reason for the scope). Engine 315bbe2480f682a8, 244/244 reconverted, 3 of 244 docxml moved (310, 313, 321); gcheck (release p2w-boxlo-eng-29dec, suffix boxloeng29dec): all three 42/42 GOOGLE and 42/42 LIBREOFFICE. Google clean 30 -> 33 of 244, LO 77 unchanged, refused 0/0 both. regress.py --check PASS on the full corpus (LO leg re-measured 244/244 with gverify --lo-stale, table stamped 91f6a3c5c9a62ac7).",
+    "total": 244
    }
   ],
-  "last": "29 Dec 04:41",
+  "last": "29 Dec 07:30",
   "last_attempt": "2026-12-28T20:20Z",
-  "last_engine": "c2d4be4a1",
-  "last_moved": 6,
+  "last_engine": "6ca9c6056",
+  "last_moved": 3,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
@@ -1280,13 +1280,14 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "ATTEMPT 54 (29 Dec, this run) - THE BOX-EXACT CONSTRUCT: the auto page's w:line becomes the face's own GOOGLE line box under lineRule=\"exact\" (w:line = 1.2002*size twips, before = pitch - that box), so LibreOffice honours it as twips and Google ignores it and lays its own box - both advance the pitch the page drew. Engine 90018e28d2cbdf9c, 26 of 244 docxml moved, all 26 measured in GOOGLE (release p2w-boxexact-eng-29dec, suffix boxexacteng29) and LO. GOOGLE vs HEAD: 3 CLEAN GAINED (310_court_judgment, 313_power_of_attorney, 321_auditors_report), 352 and 371 gained 18_displacement, 405 gained 46_text_crossing_rule, 0 page-count refused (370_offer_letter stays 1 page), ONE CHECK LOST: 312_affidavit_stamp_paper +59_shape_anchor. LO: 2 LOST 18_displacement (370_offer_letter n_out 0->8, worst 4.92; 405_sheet_music_lyrics 0->3, worst 5.40). regress.py --check REFUSED on 312. The cost is systematic: LO puts a lineRule=exact baseline at 0.8*box, so the box-exact construct sits 0.2*box (0.24 em = 2.4 pt at 10 pt) higher than the auto construct - under 0.35*size tolerance for body sizes, over the 4.5 pt cap at 24 pt (405). REVERTED, engine back at d18f7d0f42813e8d, corpus 244/244 reconverted, stores restored, Google 30 of 244 LO 77 of 244 refused 0/0.",
+  "reason": "attempt 55: the BOX-EXACT line box with LIBREOFFICE'S OWN BOX RESTORED (w:line = (1.2002 + (1.1641-1.15))*size twips, lineRule=exact, w:before = pitch - 1.2002*size) scoped to a document that carries no anchored shape (set in write() from the first pass's own bytes; 16 of 244 documents). Byte arm (release p2w-boxlo-29dec, suffix boxlo29decA) on the HEAD .docx: 310 42/42 Google + 42/42 LO, 321 42/42 + 42/42, 370 47/47 LO (attempt 53 lost 18_displacement there), 405 42/42 LO (attempt 53 lost it there), 312 37/42 Google (59_shape_anchor lost - the reason for the scope). Engine 315bbe2480f682a8, 244/244 reconverted, 3 of 244 docxml moved (310, 313, 321); gcheck (release p2w-boxlo-eng-29dec, suffix boxloeng29dec): all three 42/42 GOOGLE and 42/42 LIBREOFFICE. Google clean 30 -> 33 of 244, LO 77 unchanged, refused 0/0 both. regress.py --check PASS on the full corpus (LO leg re-measured 244/244 with gverify --lo-stale, table stamped 91f6a3c5c9a62ac7).",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1337,7 +1338,8 @@
    "attempt 48 (same run as the unscoped arm; the ledger's attempt 47 was the row-slack-scoped arm from the 23:00 slot): arm15 as paragraph-level w:pBdr/w:bottom (sz 4, 9B9B9B, space 0) on every cell's last paragraph, every row but the last, wherever tblBorders/insideH is drawn, insideH LEFT DRAWN (attempt 46 measured the tcBorders form inert). Engine db44bafbbeaece29, 88 of 244 docxml moved, ALL 88 measured in Google (gcheck release p2w-att47-28dec, suffix att47p, 8 chunks, 0 refused): 4 gained, 5 lost, 3 became CLEAN (324_loan_amortisation_schedule, 76_devanagari_table, script-devanagari-heavy-08) so Google clean 30 -> 33; LOST 59_shape_anchor on 402_calendar_month_grid and purchase-order, 23_line_pitch on 40_devanagari_shaping_font, boq-tender-bill-of-quantities, table-with-merged-cells. LO same 88: 2 gains, 10 losses (59_shape_anchor x6, 46_text_crossing_rule x4). regress.py --check REFUSED. No construct separates the 4 gains from the 5 losses in the docx bytes. FINDINGS/28DEC-18-DISPLACEMENT-ATT47-PBDR-IN-THE-ENGINE-3-CLEAN-GAINED-5-GOOGLE-10-LO-CHECKS-LOST-REVERTED-28DEC-fixer.md",
    "AUTO_LINE_EM 1.15 -> 1.20 (DocxWriter.java:323) on the measured 1.20 em Google line box for 10 pt DejaVuSerif (313_power_of_attorney: dy 0.50 pt per line). 193 of 244 docxml moved; all 193 measured in Google (gcheck --tag p2w-autoem-29dec --suffix autoem29). 15 documents gained a check and 4 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report, 334_patent_document) but 38 documents LOST a check and 2 became page-count REFUSED (370_offer_letter, Prakashan_Print_Fidelity_Handbook); Google clean 30 -> 14; LO lost 60 check-instances. One constant cannot be the per-face box: Arial is 1.15 em, the Indic faces 1.24-1.55. REVERTED, engine back at d18f7d0f42813e8d, corpus reconverted 244/244, stores restored.",
    "attempt 52: SIZE-KEYED DejaVuSerif auto line box - autoLineEm(face,size) = 1.2002 only for DejaVuSerif at size >= 9.5 pt (below it Google's pixel rounding returns the 1.15 floor: 315_gazette_notification is 6.5 pt and was clean at 1.15), AUTO_LINE_EM 1.15 elsewhere. The face is the paragraph's largest run (boxFace/boxFaceOf/face/cp.face) at all four spacing() sites. Engine 813aa3fe7ab24340, 25 of 244 docxml moved (vs 31 at attempt 51 - 303's 8.5 pt and 315's 6.5 pt are below the threshold and no longer move), all 25 measured in Google (release p2w-sizeem-29dec, suffix sizeem29dec). GOOGLE vs HEAD: 7 documents gained a check, 3 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report) and 370_offer_letter gained 18_displacement but became page-count REFUSED 1 -> 2; 1 document LOST a check (312_affidavit_stamp_paper +59_shape_anchor); NO clean document lost (303 and 315 no longer move and stay as HEAD: 303 still fails 18_displacement, 315 stays clean). LO leg re-measured: 310, 313, 321 LOST 18_displacement in LibreOffice (they were clean at HEAD) - the face's box is 1.2002 in Google and 1.1641 in LibreOffice and w:before is shared 1:1, so the arm cannot hold on both renderers. REFUSED (regression + page-count refusal): reverted, engine back at d18f7d0f42813e8d, corpus reconverted, stores restored, Google 30 of 244, LO 77 of 244, refused 0/0.",
-   "ATTEMPT 54 (29 Dec, this run) - THE BOX-EXACT CONSTRUCT: the auto page's w:line becomes the face's own GOOGLE line box under lineRule=\"exact\" (w:line = 1.2002*size twips, before = pitch - that box), so LibreOffice honours it as twips and Google ignores it and lays its own box - both advance the pitch the page drew. Engine 90018e28d2cbdf9c, 26 of 244 docxml moved, all 26 measured in GOOGLE (release p2w-boxexact-eng-29dec, suffix boxexacteng29) and LO. GOOGLE vs HEAD: 3 CLEAN GAINED (310_court_judgment, 313_power_of_attorney, 321_auditors_report), 352 and 371 gained 18_displacement, 405 gained 46_text_crossing_rule, 0 page-count refused (370_offer_letter stays 1 page), ONE CHECK LOST: 312_affidavit_stamp_paper +59_shape_anchor. LO: 2 LOST 18_displacement (370_offer_letter n_out 0->8, worst 4.92; 405_sheet_music_lyrics 0->3, worst 5.40). regress.py --check REFUSED on 312. The cost is systematic: LO puts a lineRule=exact baseline at 0.8*box, so the box-exact construct sits 0.2*box (0.24 em = 2.4 pt at 10 pt) higher than the auto construct - under 0.35*size tolerance for body sizes, over the 4.5 pt cap at 24 pt (405). REVERTED, engine back at d18f7d0f42813e8d, corpus 244/244 reconverted, stores restored, Google 30 of 244 LO 77 of 244 refused 0/0."
+   "ATTEMPT 54 (29 Dec, this run) - THE BOX-EXACT CONSTRUCT: the auto page's w:line becomes the face's own GOOGLE line box under lineRule=\"exact\" (w:line = 1.2002*size twips, before = pitch - that box), so LibreOffice honours it as twips and Google ignores it and lays its own box - both advance the pitch the page drew. Engine 90018e28d2cbdf9c, 26 of 244 docxml moved, all 26 measured in GOOGLE (release p2w-boxexact-eng-29dec, suffix boxexacteng29) and LO. GOOGLE vs HEAD: 3 CLEAN GAINED (310_court_judgment, 313_power_of_attorney, 321_auditors_report), 352 and 371 gained 18_displacement, 405 gained 46_text_crossing_rule, 0 page-count refused (370_offer_letter stays 1 page), ONE CHECK LOST: 312_affidavit_stamp_paper +59_shape_anchor. LO: 2 LOST 18_displacement (370_offer_letter n_out 0->8, worst 4.92; 405_sheet_music_lyrics 0->3, worst 5.40). regress.py --check REFUSED on 312. The cost is systematic: LO puts a lineRule=exact baseline at 0.8*box, so the box-exact construct sits 0.2*box (0.24 em = 2.4 pt at 10 pt) higher than the auto construct - under 0.35*size tolerance for body sizes, over the 4.5 pt cap at 24 pt (405). REVERTED, engine back at d18f7d0f42813e8d, corpus 244/244 reconverted, stores restored, Google 30 of 244 LO 77 of 244 refused 0/0.",
+   "attempt 55: the BOX-EXACT line box with LIBREOFFICE'S OWN BOX RESTORED (w:line = (1.2002 + (1.1641-1.15))*size twips, lineRule=exact, w:before = pitch - 1.2002*size) scoped to a document that carries no anchored shape (set in write() from the first pass's own bytes; 16 of 244 documents). Byte arm (release p2w-boxlo-29dec, suffix boxlo29decA) on the HEAD .docx: 310 42/42 Google + 42/42 LO, 321 42/42 + 42/42, 370 47/47 LO (attempt 53 lost 18_displacement there), 405 42/42 LO (attempt 53 lost it there), 312 37/42 Google (59_shape_anchor lost - the reason for the scope). Engine 315bbe2480f682a8, 244/244 reconverted, 3 of 244 docxml moved (310, 313, 321); gcheck (release p2w-boxlo-eng-29dec, suffix boxloeng29dec): all three 42/42 GOOGLE and 42/42 LIBREOFFICE. Google clean 30 -> 33 of 244, LO 77 unchanged, refused 0/0 both. regress.py --check PASS on the full corpus (LO leg re-measured 244/244 with gverify --lo-stale, table stamped 91f6a3c5c9a62ac7)."
   ],
   "requeues": 0,
   "reset_at": "2026-12-28T20:31Z",
@@ -1970,6 +1972,54 @@
    }
   ],
   "last_attempt": "2026-12-28T23:49Z",
+  "outcomes": [
+   "kept"
+  ],
+  "state": "open"
+ },
+ "INSTRUMENT_report_clean_count_engine_scope": {
+  "attempts": 1,
+  "first_seen": "2026-12-29 06:15",
+  "history": [
+   {
+    "at": "2026-12-29 06:15",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/report.py"
+     ],
+     "last_engine_commit": "f25691a1e"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. report.py printed two different clean counts on one page: the headline 'Documents clean in Google' counted 30 through _record_current (a record is current when its engine is the tree's OR when the word/document.xml it measured is this build's hash), while the row 'Kept attempts vs documents clean' counted 0 through _same_engine (the engine STRING only), and the line below printed 'the other -30' because it subtracted _cl - _cl_full across two different populations. Measured before on the tree's store: clean_all 30, _same_engine 0, _record_current 30, cl_full 30. Fix: the row uses _record_current, and the stale count is counted directly in the same population. After: headline 30, row 30, '30 of those 30 ... the other 0'. No verdict moved (report-only change); regress.py --check PASS."
+   }
+  ],
+  "last_attempt": "2026-12-29T06:15Z",
+  "outcomes": [
+   "kept"
+  ],
+  "state": "open"
+ },
+ "INSTRUMENT_report_stage_sentence_read_the_live_list": {
+  "attempts": 1,
+  "first_seen": "2026-12-29 06:32",
+  "history": [
+   {
+    "at": "2026-12-29 06:32",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/report.py"
+     ],
+     "last_engine_commit": "36f805300"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. report.py's 'Live stage now' sentence chose Stage B whenever pending.py printed a number, so on a snapshot-CLEAR tree it printed 'Live stage now: B - the pending list. Google refused 0, LibreOffice refused 0 of 244, pending 129' - the exact deadlock OWNERSHIP 4p describes (the gate is GATE-SNAPSHOT.json, and pending.py's rows are deferred, not blocking). Measured 29 Dec: snapshot.py CLEAR (68 frozen, 0 open, 0 undecided), pending 129, report said B. Fix: the verdict is read from snapshot.status() (not re-derived), Stage C when the snapshot is CLEAR, and the pending count is printed beside it labelled deferred. After: 'Live stage now: C - new document fixing. Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 129 (deferred, not blocking).' report-only; no verdict moved."
+   }
+  ],
+  "last_attempt": "2026-12-29T06:32Z",
   "outcomes": [
    "kept"
   ],
@@ -9080,53 +9130,5 @@
   ],
   "requeues": 0,
   "status": "OPEN"
- },
- "INSTRUMENT_report_clean_count_engine_scope": {
-  "attempts": 1,
-  "first_seen": "2026-12-29 06:15",
-  "history": [
-   {
-    "at": "2026-12-29 06:15",
-    "changed": {
-     "files": [
-      "tools/p2w-bench/report.py"
-     ],
-     "last_engine_commit": "f25691a1e"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "kept",
-    "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. report.py printed two different clean counts on one page: the headline 'Documents clean in Google' counted 30 through _record_current (a record is current when its engine is the tree's OR when the word/document.xml it measured is this build's hash), while the row 'Kept attempts vs documents clean' counted 0 through _same_engine (the engine STRING only), and the line below printed 'the other -30' because it subtracted _cl - _cl_full across two different populations. Measured before on the tree's store: clean_all 30, _same_engine 0, _record_current 30, cl_full 30. Fix: the row uses _record_current, and the stale count is counted directly in the same population. After: headline 30, row 30, '30 of those 30 ... the other 0'. No verdict moved (report-only change); regress.py --check PASS."
-   }
-  ],
-  "last_attempt": "2026-12-29T06:15Z",
-  "outcomes": [
-   "kept"
-  ],
-  "state": "open"
- },
- "INSTRUMENT_report_stage_sentence_read_the_live_list": {
-  "attempts": 1,
-  "first_seen": "2026-12-29 06:32",
-  "history": [
-   {
-    "at": "2026-12-29 06:32",
-    "changed": {
-     "files": [
-      "tools/p2w-bench/report.py"
-     ],
-     "last_engine_commit": "36f805300"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "kept",
-    "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. report.py's 'Live stage now' sentence chose Stage B whenever pending.py printed a number, so on a snapshot-CLEAR tree it printed 'Live stage now: B - the pending list. Google refused 0, LibreOffice refused 0 of 244, pending 129' - the exact deadlock OWNERSHIP 4p describes (the gate is GATE-SNAPSHOT.json, and pending.py's rows are deferred, not blocking). Measured 29 Dec: snapshot.py CLEAR (68 frozen, 0 open, 0 undecided), pending 129, report said B. Fix: the verdict is read from snapshot.status() (not re-derived), Stage C when the snapshot is CLEAR, and the pending count is printed beside it labelled deferred. After: 'Live stage now: C - new document fixing. Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 129 (deferred, not blocking).' report-only; no verdict moved."
-   }
-  ],
-  "last_attempt": "2026-12-29T06:32Z",
-  "outcomes": [
-   "kept"
-  ],
-  "state": "open"
  }
 }
