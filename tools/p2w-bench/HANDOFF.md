@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| stagA-01 | stage-b | A | does benchmarks/PRE-RUNG-GOOGLE.json reproduce the git-history pre-run | 05:19 | 05:40 | landed | FINDINGS/29DEC-AGENT-PRERUNG-CACHE-VERIFY-THE-PROXY-SPLIT-IS-IDENTICAL-WITHOUT-GIT-HISTORY-29DEC-agent.md |
-| 18_dA-09 | 18_displacement | A | is there an untried Google-safe lever after attempts 49-54 (ascent-box | 05:20 | 05:40 | landed | FINDINGS/29DEC-AGENT-18-DISPLACEMENT-NO-UNTRIED-GOOGLE-SAFE-LEVER-AFTER-ATT52-53-29DEC-agent.md |
 | 18_dA-10 | 18_displacement | A | why 413/414/415 fail only 18_displacement at +15.8 pt and whether a ge | 06:19 | 06:40 | running |  |
 | txtA-02 | txt | A | whether the two remaining .txt t01 failures can be cleared by a TxtWri | 06:19 | 06:40 | landed | FINDINGS/29DEC-18_dA-10-txtA-02-18DIS-413-415-HAIRLINE-BOX-AND-TWO-TXT-FAILURES-MODEL-SIDE-29DEC-fixer.md |
 | 18_dA-11 | 18_displacement | A | why the box-exact construct did not move 362/413/414/417 - they never  | 07:49 | 07:45 | landed | FINDINGS/29DEC-18_dA-11-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | 364B-01 | 364 | B | does a docx-level feature separate the LO-better from LO-worse moved d | 01:21 | scope predicate | running |  |
 | 59_sA-01 | 59_shape_anchor | A | is there a computable structural predicate separating the 59 losers (4 | 03:05 | 03:20 | running |  |
 | 364_B-01 | 364_event_ticket | B | what would bring 364's LO share@5 back to the 0.25 baseline | 03:06 | 03:25 | running |  |
+| 18_dA-05 | 18_displacement | A | what is the still-untested mechanism behind the residual displacement  | 04:31 | A: box-exact arm fires only on 3 DejaVu faces; 28 solo docs carry no DejaVu run (21 Arial/TNR cell paragraphs 6.5-9.0 pt) -> became attempt 67 | running |  |
+| txtA-01 | txt | A | why do Prakashan_Print_Fidelity_Handbook and eq-inline-01 fail t01_wor | 04:31 | B: eq-inline-01 loses 19 tokens incl 3 drawn lines also missing from the docx; Prakashan 57 boundary disagreements; dropping '.' from BARE_DELIMS takes 57->50 lost, still FAIL - no TxtWriter-only change clears either | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:33` agent deployed: 18_displacement / A - what in 410 vs 412 decides the sign of the baseline term under the Arial ascent 
-- `14:33` agent deployed: 18_displacement / B - what LibreOffice's auto line height is for the substituted Arial face at w:line=
-- `16:20` agent deployed: 18_displacement / A - does regress.py ALLOW a LibreOffice share@5 rise when Google improved on the sam
 - `16:20` agent deployed: 18_displacement / B - is the gate's LO-regression-allowed-when-Google-improved branch reachable for a 
 - `17:27` agent deployed: 18_displacement / A - has a trHeight-lowering arm (0.75 pt per ruled row) ever been built and measured
 - `17:27` agent deployed: txt / B - where does Prakashan_Print_Fidelity_Handbook lose its t01 words - model or write
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:05` agent deployed: 59_shape_anchor / A - is there a computable structural predicate separating the 59 losers (402, 404) f
 - `03:06` agent deployed: 364_event_ticket / B - what would bring 364's LO share@5 back to the 0.25 baseline
 - `04:12` attempt 66 on 18_displacement -> reverted (0/244 moved)
+- `04:28` attempt 67 on 18_displacement -> reverted (0/244 moved)
+- `04:31` agent deployed: 18_displacement / A - what is the still-untested mechanism behind the residual displacement and does a
+- `04:31` agent deployed: txt / A - why do Prakashan_Print_Fidelity_Handbook and eq-inline-01 fail t01_word_accuracy
 
 ## Where the rest of the state lives
 
