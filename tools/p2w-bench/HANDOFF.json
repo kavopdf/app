@@ -1,29 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dB-01",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "were the 14 refuted arms measured on an engine older than the one in the tree",
-   "expected": "18:40",
-   "deployed": "18:57",
-   "status": "landed",
-   "finding": "FINDINGS/28DEC-AGENT-18_DISPLACEMENT-EVERY-REFUTED-ARM-PREDATES-TODAYS-ENGINE-28DEC-agent.md",
-   "deployed_at": "2026-12-28T18:57",
-   "landed_at": "2026-12-28T18:58"
-  },
-  {
-   "id": "--he-01",
-   "class": "--help",
-   "angle": "",
-   "question": "",
-   "expected": "",
-   "deployed": "20:20",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-28T20:20"
-  },
-  {
    "id": "18_dA-02",
    "class": "18_displacement",
    "angle": "A",
@@ -279,6 +256,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-29T14:33"
+  },
+  {
+   "id": "18_dA-01",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "does regress.py ALLOW a LibreOffice share@5 rise when Google improved on the same document, and what must the working tree hold for g_after to see it",
+   "expected": "17:20",
+   "deployed": "16:20",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-29T16:20"
+  },
+  {
+   "id": "18_dB-01",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "is the gate's LO-regression-allowed-when-Google-improved branch reachable for a document whose word/document.xml moved",
+   "expected": "17:20",
+   "deployed": "16:20",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-29T16:20"
   }
  ],
  "context": "Stage C open (Google refused 0/244, LO refused 0/244, snapshot CLEAR). Google clean 33 of 244, LO 77 of 244. Attempt 57 on 18_displacement: the ARIAL ASCENT BOX (attempt 56's Arial auto box + baseline compensation by solving w:line as a multiple of the reader's line height). 7 docxml moved; LO share@5 measured on 6: k=0.2 gives 410 1.20, 413 0.46, 417 8.91, 602 1.04; k=1 gives 410 0.01 but 412 2.00, 413 0.78, 417 9.18. No single constant clears all six -> refused by the pixel ratchet, reverted. Patch on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
@@ -392,17 +391,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 123 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md. Stage C is open (Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR, pending 123 deferred). Google clean 33 of 244, LibreOffice 77 of 244. 18_displacement is at the tally skip after attempt 59 (attempts 56-59 all reverted). MEASURED 29 Dec by two sub-agents: LibreOffice's auto line height at w:line=240 for the Arial-substitute face is EXACTLY 1.1500 em (12.65 pt at 11 pt), the same as Google's - the 1.1641 em in ATT57 is the DejaVu ratio. w:line=237 (attempt 59) is WORSE on all six (410 0.00->20.13, 417 5.50->21.61). DO NOT tune w:line on the Arial auto box again. The LO rise of attempt 56 is a CONSTANT baseline offset, not a drift: LO puts the first baseline of a 240-auto box at 0.936 em below the box top, Google at 0.905 em, so the arm lifts every rewritten line 2.2 pt at 11 pt (over the 5 px = 2.40 pt ratchet at 150 dpi) - and that same lift is what clears Google's 18_displacement (Google is ~2.5 pt low at HEAD). Google ignores w:line under lineRule=auto, so no w:line and no flow-level w:before carry can separate the two readers. The Arial auto-box family has no w:spacing-only construct that clears Google without rising share@5 in LO - the next attempt must change Google's baseline without moving LO's, which no w:spacing attribute does. See FINDINGS/29DEC-18_DISPLACEMENT-ATT59-WLINE-237-WORSE-AND-THE-LO-AUTO-LINE-HEIGHT-IS-1-15-EM-29DEC-fixer.md. The .txt half is 242 of 244 (2 t01_word_accuracy: Prakashan_Print_Fidelity_Handbook, eq-inline-01).",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 120 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md. Stage C is open (Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR, pending 123 deferred). Google clean 33 of 244, LibreOffice 77 of 244. 18_displacement is at the tally skip after attempt 59 (attempts 56-59 all reverted). MEASURED 29 Dec by two sub-agents: LibreOffice's auto line height at w:line=240 for the Arial-substitute face is EXACTLY 1.1500 em (12.65 pt at 11 pt), the same as Google's - the 1.1641 em in ATT57 is the DejaVu ratio. w:line=237 (attempt 59) is WORSE on all six (410 0.00->20.13, 417 5.50->21.61). DO NOT tune w:line on the Arial auto box again. The LO rise of attempt 56 is a CONSTANT baseline offset, not a drift: LO puts the first baseline of a 240-auto box at 0.936 em below the box top, Google at 0.905 em, so the arm lifts every rewritten line 2.2 pt at 11 pt (over the 5 px = 2.40 pt ratchet at 150 dpi) - and that same lift is what clears Google's 18_displacement (Google is ~2.5 pt low at HEAD). Google ignores w:line under lineRule=auto, so no w:line and no flow-level w:before carry can separate the two readers. The Arial auto-box family has no w:spacing-only construct that clears Google without rising share@5 in LO - the next attempt must change Google's baseline without moving LO's, which no w:spacing attribute does. See FINDINGS/29DEC-18_DISPLACEMENT-ATT59-WLINE-237-WORSE-AND-THE-LO-AUTO-LINE-HEIGHT-IS-1-15-EM-29DEC-fixer.md. The .txt half is 242 of 244 (2 t01_word_accuracy: Prakashan_Print_Fidelity_Handbook, eq-inline-01).",
  "next_class": "",
  "notes": [
-  {
-   "at": "13:42",
-   "text": "agent deployed: t01_word_accuracy / A - why eq-inline-01 loses t01_word_accuracy in the .txt and is there one general ru"
-  },
-  {
-   "at": "13:42",
-   "text": "agent landed: 04_chars_missing / A -> (no file)"
-  },
   {
    "at": "13:42",
    "text": "agent landed: t01_word_accuracy / A -> (no file)"
@@ -634,6 +625,14 @@
   {
    "at": "14:33",
    "text": "agent deployed: 18_displacement / B - what LibreOffice's auto line height is for the substituted Arial face at w:line="
+  },
+  {
+   "at": "16:20",
+   "text": "agent deployed: 18_displacement / A - does regress.py ALLOW a LibreOffice share@5 rise when Google improved on the sam"
+  },
+  {
+   "at": "16:20",
+   "text": "agent deployed: 18_displacement / B - is the gate's LO-regression-allowed-when-Google-improved branch reachable for a "
   }
  ],
  "plan": "",
