@@ -1,16 +1,16 @@
 {
- "agents": [
-  "18_dA-01",
-  "18_dB-01"
- ],
- "attempts": 1,
+ "started_ts": 1798541645.9621613,
+ "started": "16:24",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "16:22",
- "ended_ts": 1798541578.660714,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [
+  "regress.py HEAD_STALE kept-row adversarial review",
+  "18_displacement next lever on the 48 solo docs"
+ ],
  "obstacles_cleared": 0,
- "started": "14:58",
- "started_ts": 1798536486.0737758
+ "needs_human": 0
 }

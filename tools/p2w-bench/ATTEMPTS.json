@@ -6944,6 +6944,21 @@
   "state": "open",
   "why": "re-opened 2026-12-16T03:09Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
+ "pipeline:regress-head-stale-allowance": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-29 16:48",
+    "outcome": "kept",
+    "reason": "regress.py: a HEAD_STALE row whose stored docxml equals HEAD's benchmarks/DOCX-HASHES.json entry is a before, not a no-baseline; the OWNERSHIP 4t LibreOffice allowance could now fire for a document a change moved. Probe: unpatched NO BASELINE row dropped from g_before, patched BASELINE row kept, wrong-sha manifest NO BASELINE. regress.py --check PASS, txt gate PASSED, selfcheck --save clean. Commits d40c7eb62, c5474c1ad."
+   }
+  ],
+  "last_attempt": "2026-12-29T11:18Z",
+  "outcomes": [
+   "kept"
+  ],
+  "state": "open"
+ },
  "regression-repair:form16-part-b": {
   "attempts": 1,
   "history": [
