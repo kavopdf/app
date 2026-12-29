@@ -10981,3 +10981,5 @@
 {"t": 1798581782.750341, "ist": "03:33:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798581789.3721766, "ist": "03:33:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798581826.6052165, "ist": "03:33:46", "ev": "beat", "d": "Stage C: 18_displacement reset (ceiling 48->244); building attempt 66 = box-exact exact construct in the AUTO branch for anchor-carrying docs without text boxes"}
+{"t": 1798582287.0637424, "ist": "03:41:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798582296.0545595, "ist": "03:41:36", "ev": "beat", "d": "pending.py: reading the pending gate"}

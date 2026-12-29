@@ -342,6 +342,26 @@ def cmd_status(d):
     return 0
 
 
+def attempts_since_kept(d, key):
+    """How many attempts this row has had since it last landed (or since it was reset).
+
+    Read from the row's own `history` (the list every recorder writes: skip.py and attempt.py
+    both append {at, outcome, reason}). No history at all means the lifetime tally is the only
+    evidence there is, so that is what it returns. A reset lifts the skip and keeps the history,
+    so the streak still starts from the last kept attempt - the reset is not a fresh budget.
+    """
+    e = d.get(key) or {}
+    hist = e.get('history') or []
+    if not hist:
+        return attempts_for(d, key)
+    n = 0
+    for h in reversed(hist):
+        if isinstance(h, dict) and h.get('outcome') == 'kept':
+            break
+        n += 1
+    return n
+
+
 def cmd_attempt(d, key, reason='', outcome='reverted'):
     # THE GATE IS ENFORCED HERE TOO, BECAUSE THIS IS THE RECORDER THE RUNS ACTUALLY USE.
     #
@@ -511,13 +531,38 @@ def cmd_attempt(d, key, reason='', outcome='reverted'):
     _mandatory = (_kind in ('page-count', 'page-count-lo', '00_page_count')
                   and count_refusals())
     _total = attempts_for(d, key)
-    if _total >= _lim and not _mandatory and not _kept_now:
+    # THE LIMIT COUNTS A STREAK OF FAILED ATTEMPTS, NOT A LIFETIME TALLY.
+    #
+    # Measured 30 Dec 2026, 04:40 IST: `18_displacement` was SKIPPED at its 10-attempt limit on
+    # 29 Dec 23:33 - two minutes after attempt 65 LANDED two clean documents (Google clean 36 ->
+    # 38) - because `attempts` is the lifetime tally, 64, and `_total >= _lim` reads it as "this
+    # row has had ten tries and closed nothing". It had had 64 tries over five weeks and had
+    # closed a document in each of its last two. classpick.py then printed
+    #
+    #     ceiling, skipped classes stay skipped: 48 of 244   (goal 243)
+    #     documents held back by a skipped class: 196
+    #     NO CLASS classpick CAN HAND OUT REACHES 243
+    #
+    # i.e. the skip rule parked the one class that was still landing and told every later run the
+    # only work left was to reopen a skipped class - which was this one. This is the same defect
+    # the kept-attempt branch above fixed on 28 Dec (a landed attempt must not park its own row);
+    # that fix holds the row open for exactly one attempt, and the next non-kept attempt at the
+    # lifetime limit parks it again.
+    #
+    # A budget is about "is this row churning NOW", so the number that decides it is the run of
+    # attempts since the row last landed (or since it was last reset), not the tally that reaches
+    # back over every angle already spent. A row that has never landed keeps the old arithmetic:
+    # its streak IS its tally. A row that just landed starts its streak at zero and is parked
+    # again after `limit` consecutive failed attempts, exactly as before.
+    _streak = attempts_since_kept(d, key)
+    if _streak >= _lim and not _mandatory and not _kept_now:
         e['state'] = 'skipped'
         e.setdefault('why', 'reached %d attempts without closing' % _lim)
-        print("  %s: attempt %d/%d - NOW SKIPPED. Move to the next row." % (key, _total, _lim))
+        print("  %s: attempt %d/%d (streak %d since last landing) - NOW SKIPPED. Move to the next row."
+              % (key, _total, _lim, _streak))
     else:
         e['state'] = 'open'
-        print("  %s: attempt %d/%d%s" % (key, _total, _lim,
+        print("  %s: attempt %d/%d (streak %d)%s" % (key, _total, _lim, _streak,
               " - held open: a page-count row is the only work while a refusal stands" if _mandatory else
               (" - held open: this attempt LANDED (kept); the tally is unchanged, and the next "
                "non-kept attempt at the limit parks the row" if _kept_now else "")))
