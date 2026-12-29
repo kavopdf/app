@@ -1,21 +1,5 @@
 [
  {
-  "started_ts": 1798180033.5726368,
-  "started": "11:57",
-  "window_for_claim": 1798180033.5726368,
-  "ended_ts": 1798180084.9533303,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 0.9,
-  "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
- },
- {
   "agents": [
    "18_displacement lever audit",
    "txt failing docs audit"
@@ -1268,6 +1252,27 @@
   "ended_how": "released the slot itself",
   "ended_source": "its own release",
   "duration_min": 40.4,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-01",
+   "18_dB-01"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "16:22",
+  "ended_ts": 1798541578.660714,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "14:58",
+  "started_ts": 1798536486.0737758,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 84.9,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
