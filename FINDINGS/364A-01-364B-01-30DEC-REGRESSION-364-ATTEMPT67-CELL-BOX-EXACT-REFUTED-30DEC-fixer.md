@@ -76,3 +76,21 @@ The row stays open (attempt 2 of 5). It is now measured that 364's residual disp
 the table cell's hairline line box, that the box-exact construct closes `23_line_pitch` there, and
 that closing `18_displacement` needs something that does not move the LibreOffice baseline — the
 remaining 14.2 pt median is the table's own row pitch (`w:trHeight atLeast`), not the paragraph box.
+
+## The two sub-agents (364A-01, 364B-01)
+
+**364A-01 — is any `w:spacing` form LO-neutral?** NO for a single paragraph. With LO advance =
+`before + line` and Google advance = `before + r_g*size`, fixing both forces `line = r_g*size`, so
+LO's baseline moves by `0.2*(r_g*size − line)` = 1.6 pt on 364's 7 pt cells. `w:after` is charged
+identically by both readers and cancels; `contextualSpacing`, `beforeAutospacing` and
+`lineRule=auto/atLeast` change nothing. The only form that keeps both is an empty spacer paragraph
+before the text paragraph, and it is infeasible at 8.5 pt (needs a 0.97 pt mark, under the 1 pt
+`w:sz` minimum) and unproven in Google.
+
+**364B-01 — does a docx-level feature separate the LO-better from the LO-worse moved documents?**
+Not separable on the pairs available (364, 311, 322, 374, 341): 364 (BETTER) carries a 1.946 pt
+per-paragraph shift against 311 (1.723 pt) and 322 (1.834 pt) WORSE; changed-paragraph counts
+(341 300 vs 322 53), font sizes (7.0/7.5/8.0/8.5 interleaved), prior share5 (322 was 0.00 and got
+worse) and row heights (200/280 vs 290 vs 220) all interleave. The one cut that works on the five
+pairs (total shift ≤ 17.4 pt) cannot be tested because the five other WORSE documents had no
+`.docx` pair supplied.
