@@ -1,26 +1,5 @@
 [
  {
-  "agents": [
-   "frozen-row evidence audit",
-   "measurement determinism"
-  ],
-  "attempts": 2,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "11:33",
-  "ended_ts": 1798178596.0092692,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "10:56",
-  "started_ts": 1798176415.9273653,
-  "ended_how": "released the slot itself (forced)",
-  "ended_source": "its own release",
-  "duration_min": 36.3,
-  "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved"
- },
- {
   "started_ts": 1798180033.5726368,
   "started": "11:57",
   "window_for_claim": 1798180033.5726368,
@@ -1270,5 +1249,26 @@
   "duration_min": 30.7,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-12",
+   "18_dB-08"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "14:38",
+  "ended_ts": 1798535330.4008791,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "13:58",
+  "started_ts": 1798532907.3498983,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 40.4,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
