@@ -10166,3 +10166,4 @@
 {"t": 1798539345.6725695, "ist": "15:45:45", "ev": "beat", "d": "p2w.py: scoring invoice-line-items-qty-rate- (6 in this pass)"}
 {"t": 1798539412.7700896, "ist": "15:46:52", "ev": "beat", "d": "score-slice: slice 1 starting, 63 to go"}
 {"t": 1798539454.1552355, "ist": "15:47:34", "ev": "beat", "d": "p2w.py: scoring journal-2col-with-footnotes (2 in this pass)"}
+{"t": 1798539465.980953, "ist": "15:47:45", "ev": "beat", "d": "p2w.py: scoring magazine-2col-pullquote-span (4 in this pass)"}
