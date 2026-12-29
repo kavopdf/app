@@ -1,34 +1,16 @@
 {
 "changed": [
-"041122-Account_Opening_Form",
-"322_mutual_fund_factsheet",
-"323_credit_card_statement",
-"400_comic_page_speech_bubbles",
-"66_two_col_footnotes_bottom",
-"69_two_col_legal_numbered_clauses",
-"Account_Opening_Form_Fillable_filled",
-"Prakashan_Print_Fidelity_Handbook",
-"academic-paper-ieee-2col-abstract",
-"eq-inline-01",
-"gst-invoice-horizontal-rules-only",
-"policy-2col-spanning-section-heading"
+"310_court_judgment",
+"313_power_of_attorney",
+"321_auditors_report"
 ],
 "unmeasured": [],
 "todo": [
-"041122-Account_Opening_Form",
-"322_mutual_fund_factsheet",
-"323_credit_card_statement",
-"400_comic_page_speech_bubbles",
-"66_two_col_footnotes_bottom",
-"69_two_col_legal_numbered_clauses",
-"Account_Opening_Form_Fillable_filled",
-"Prakashan_Print_Fidelity_Handbook",
-"academic-paper-ieee-2col-abstract",
-"eq-inline-01",
-"gst-invoice-horizontal-rules-only",
-"policy-2col-spanning-section-heading"
+"310_court_judgment",
+"313_power_of_attorney",
+"321_auditors_report"
 ],
 "of": 244,
-"at": "2026-12-28T23:11:02",
-"engine": "d18f7d0f42813e8d"
+"at": "2026-12-29T04:00:41",
+"engine": "315bbe2480f682a8"
 }

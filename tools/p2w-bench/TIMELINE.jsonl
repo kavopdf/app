@@ -9451,3 +9451,15 @@
 {"t": 1798516207.1570053, "ist": "09:20:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798516226.639837, "ist": "09:20:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798516241.28939, "ist": "09:20:41", "ev": "beat", "d": "stage B: 3 frozen rows with no attempt record"}
+{"t": 1798516250.6979685, "ist": "09:20:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516318.4187257, "ist": "09:21:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516485.4426079, "ist": "09:24:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516498.4787412, "ist": "09:24:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516507.281187, "ist": "09:25:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516513.9305875, "ist": "09:25:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516523.0985746, "ist": "09:25:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516531.8308349, "ist": "09:25:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516538.4270203, "ist": "09:25:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516547.1751769, "ist": "09:25:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516553.7459686, "ist": "09:25:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798516843.481307, "ist": "09:30:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
