@@ -1,69 +1,46 @@
 # P2W Fixer - 29 Dec 2026
 
-slot 16:55 → running IST · 34 min
+slot 17:57 -> running IST
 
-**Stage: C (new document fixing).** Google refused **0 of 244**, LibreOffice refused **0 of 244**.
-The Stage B gate snapshot is **CLEAR** (68 frozen, 0 still open), so Stage C is open.
+**Stage: C (new document fixing).** Google refused **0 of 244**, LibreOffice refused **0 of 244**,
+Stage B snapshot **CLEAR** (68 frozen, 0 still open).
 
 **Google clean 36 of 244. LibreOffice clean 77 of 244.** Google is the number that counts.
 `.txt` 242 of 244 (2 documents fail `t01_word_accuracy`).
 
-## What this run did - two attempts, both built and measured, both REVERTED
+**No patch landed this run.** Two attempts, both built, converted and measured on both renderers,
+both reverted. Engine `3fd8de454c1d069e` unchanged; corpus 244/244 warm on it; `regress.py --check`
+PASS; txt gate PASS.
 
-No change was committed to the engine. Engine `3fd8de454c1d069e` is unchanged, the corpus is
-244/244 warm on it and `docx-moved.py` reads **0 moved**; `regress.py --check` **PASS**.
-
-**Attempt 1 - the startcluster gutter bound (`txt:eq-inline-01`, attempt 4).**
-The 19 words eq-inline-01 loses are cut off by a FALSE COLUMN GUTTER: the fallback detector that
-exists for "a page where the columns are already separate lines, so no line spans anything" had
-never enforced that premise. On this one-column page it clustered equation fragments into two
-"columns" and put a gutter at 378.17 that 11 of the page's 36 lines cross; the line was cut there,
-the tail became a row-mate of a line that is not the first of its paragraph, and
-`if (line.mate) continue;` dropped it. Guard: a bound more than a quarter of the page's lines
-cross is refused. Engine `38b116aec49e3c35`, 14 of 244 `word/document.xml` moved.
-`.txt`: eq-inline-01 `verify_txt.py` **9 passed / 3 abstained PASS** (t01 92.3 -> 100.0); txt gate
-"no document worse". **Google** (`gcheck.py`, tag `p2w-guttercross-29dec`, suffix `guttercross29decA`,
-13 of 14 measured): eq-inline-01 34->33, 70_magazine_drop_cap_photo_caption 42->41 (CLEAN -> failing),
-checkbox-mixed-07 42->41 (CLEAN -> failing), 78_mixed_english_devanagari_line 36->35,
-table-of-contents-dot-leaders 40->37; gains 28_value_overflows_cell_txtpos 38->39 and
-checkbox-blank-05 39->42 CLEAN. **Reverted - five Google regressions, two of them a clean document
-made unclean.** No threshold separates them: the crossing fractions overlap (30.6 % against
-30-62 %) and the endNear==0 && startNear==0 signature is shared with checkbox-mixed-07, which
-regressed.
-
-**Attempt 2 - the empty ToUnicode entry (`txt:Prakashan_Print_Fidelity_Handbook`, attempt 4).**
-Its 5 lost characters are glyphs whose `/ToUnicode` bfchar maps the code to an EMPTY string
-(`<0034> <>`); PyMuPDF prints the code point. Fallback: use the character code when the mapping is
-empty. It exposed a latent non-transitive comparator at `PdfToWord.parasOfGlyphs` (threw
-"Comparison method violates its general contract" and failed the conversion) which was banded; with
-both in, Prakashan converts but the `.txt` **fails `t07_symbol_counts` (1117 vs 1171) and
-`t12_word_invention` (23189 vs 60)** where at HEAD it failed only t01. **Reverted** - the fallback
-invents ~60 words. Single-document probe only; the corpus was not converted with it.
-
-Both attempts are recorded in ATTEMPTS.json (attempt 4/3, row skipped again) and written up in
-FINDINGS/29DEC-THE-GUTTER-IS-THE-MECHANISM-THAT-LOSES-THE-19-WORDS-AND-THE-CROSSING-THRESHOLD-DOES-NOT-ISOLATE-IT-29DEC-fixer.md.
+1. **Attempt 61 - the Arial auto line box in TABLE CELLS.** The arm attempt 60 landed reaches flow
+   paragraphs only: both cell call sites of `DocxWriter.spacing()` pass `autoCellBoxes()`
+   (LINE_MODE 2, off) and never `arialAutoFace()`. New gate `arialAutoCell(face,size)` (one-sheet,
+   Arial family, any size - the cell population is 6-8 pt, below the flow arm's 9.5 pt floor).
+   Engine `0c308fdf91228329`, 41 of 244 `word/document.xml` moved. **Google: 0 gained, 0 clean,
+   1 LOST** (`600_reviewed_invoice_with_annotations` gained `59_shape_anchor`); LibreOffice 1 lost,
+   2 gained. Displacement magnitude DID fall (purchase-order med_dy 9.6 -> 3.1, worst 105.4 -> 14.3,
+   n_out 99 -> 75) but nothing passed. **Reverted.**
+2. **Attempt 62 - the w:sz border-width probe** (byte arm on `341_shipping_manifest`, `w:sz` 3 -> 6
+   and 3 -> 1). sz=1, sz=3 and sz=6 lay IDENTICALLY: med_dy 20.8, worst 328.3, n_out 274, 46/47.
+   **Refuted** - Google's 0.75 pt per-ruled-row charge does not depend on the rule width. Record
+   restored to HEAD after the probe.
 
 ## Sub-agents: 2 of 2 deployed
 
-1. **Record question on the trHeight arm.** A trHeight-lowering arm WAS tried: 18 Dec arm B
-   (`rowbucket.py`, atLeast trHeight -15 tw) - LO 9/9/10 unchanged, refused because blanket
-   application moves LibreOffice ink 0.75 pt a row; 19 Dec row-lattice took Google refusals 3->6
-   (refuted); 20 Dec and 21 Dec probes showed lowering the declared height does not pull the row
-   down. Also returned the solo-18 set: 48 documents, 26 carry a drawn insideH, 11 are LO-clean.
-2. **Prakashan t01 diagnosis.** 57 lost tokens are mostly word-boundary artifacts; the character
-   deficit is 5 (3x '4', 1 'H', 1 '.') and those characters are absent from the docx too - a
-   model-side glyph with an empty /ToUnicode, dropped at PdfToWord.processTextPosition:2346.
+1. `18_dA-02` - census of the 48 solo-18 documents: 46 of 48 carry cell paragraphs with an exact
+   hairline line box (the attempt-61 mechanism); 46 carry page-anchored shapes. Its own sandbox had
+   no corpus, so the census was re-run here and the numbers are in the finding.
+2. `18_dB-02` - what the record has already tried on the ruled-row sub-class, and what is untried.
+   Returned the attempt table (attempts 44-48 and the Nov-Dec arms) and named `w:sz` as the one
+   untried variable - which attempt 62 then refuted - and the 29 Nov net-of-rule-and-fill construct
+   as the only ruled-row arm with measured Google wins still unlanded.
 
 ## What remains
 
-Google clean 36 of 244 against a target of 243; `18_displacement` still holds 200 of 244. `.txt`
-242 of 244, both remaining failures engine-side. Both `txt:eq-inline-01` and
-`txt:Prakashan_Print_Fidelity_Handbook` are back at the 3-attempt skip limit.
-
-# P2W Fixer - Run Report
-
-**29 Dec 2026 · slot 16:55 → running IST · 34 min**
-
+Google clean 36 of 244 against 243; 48 documents are one check from clean and 45 of them fail only
+`18_displacement`. Next lever from the record: widen the 29 Nov net-of-rule-and-fill gate
+(`pitchBinds && rowParts == 1 && !t.hasParas()` left 4 of 9 probed documents unengaged; the other 20
+need a fill per paragraph, not per cell).
 
 ## Clean count
 
@@ -72,7 +49,7 @@ Google clean 36 of 244 against a target of 243; `18_displacement` still holds 20
 | **Documents clean in Google (every applicable check)** | **36** |
 | **Clean - every check offered, derived by truthnow.py** | **36** of 244 |
 | Engine the count describes | 3fd8de454c1d069e |
-| Age of that measurement | 81 min |
+| Age of that measurement | 152 min |
 | Clean across **all** engines | **36** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -89,8 +66,8 @@ Google clean 36 of 244 against a target of 243; `18_displacement` still holds 20
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-13 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (48 h ago) |
+| Self-check | **every field agrees with its second source** |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (50 h ago) |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.48%** — mean 6.71 → 14.67 |
@@ -100,14 +77,13 @@ Google clean 36 of 244 against a target of 243; `18_displacement` still holds 20
 | Fixed - LibreOffice proxy | 12 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 17:25 | **reverted** | None/None | ATTEMPT (29 Dec fixer, this run) - THE EMPTY ToUnicode ENTRY. Prakashan's t01 character deficit is 5 (3x '4', 1 'H', 1 '.'), all glyphs whose /ToUnicode bfchar maps the code to an EMPTY string (<0034> <> in the Gurmukhi CMap, xref 165) - PDFBox getUnicode() returns empty and PdfToWord.processTextPos |
-| 17:25 | **reverted** | None/None | ATTEMPT 4 (29 Dec fixer, this run) - THE STARTCLUSTER GUTTER BOUND: the fallback column detector that exists for 'a page where the columns are already separate lines, so no line spans anything' had never enforced that premise. eq-inline-01's single column of prose has wide-gap equation fragments sta |
+| 18:31 | **reverted** | 0/48 | attempt 61 (29 Dec, this run): THE ARIAL AUTO-BOX ARM IN TABLE CELLS - the two cell call sites of DocxWriter.spacing() pass autoCellBoxes() (LINE_MODE==2, off) and never arialAutoFace, so the arm attempt 60 landed for flow paragraphs never reached a table cell. New gate arialAutoCell(face,size): doc |
+| 18:38 | **reverted** | 0/48 | attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tb |
 
 ## Why nothing moved, in this run's own words
 
@@ -115,6 +91,8 @@ Google clean 36 of 244 against a target of 243; `18_displacement` still holds 20
 
 ### The run before this one said
 
+>
+>
 >
 >
 > A document DID move this run: Google clean 33 -> 36 of 244.
@@ -144,7 +122,7 @@ Google clean 36 of 244 against a target of 243; `18_displacement` still holds 20
 
 | | |
 |:--|:--|
-| Measured | **2026-12-29 16:31** |
+| Measured | **2026-12-29 18:01** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **242** (99.2%) |
 | Failing at least one check | **2** |
@@ -155,19 +133,19 @@ Google clean 36 of 244 against a target of 243; `18_displacement` still holds 20
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-13` | has a trHeight-lowering arm (0.75 pt per ruled row)  | 17:27 | 17:28 | 1 min |
-| `txtB-01` | where does Prakashan_Print_Fidelity_Handbook lose it | 17:27 | 17:28 | 1 min |
+| `18_dA-02` | census of the 48 solo-18 docs: is the cell line box  | 18:39 | - | - |
+| `18_dB-02` | what has been tried on the ruled-row sub-class and w | 18:39 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:55 → running · 34 min |
+| Slot window | 17:57 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 72 |
-| Longest silence | **17.7 min** — from 17:05:10, after `Stage C: taking the .txt t01 model-side drop (eq-inline-01) - deployin` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **20 min of 32 = 61%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 76 |
+| Longest silence | **24.5 min** — from 18:06:56, after `Stage C open; inspecting 18_displacement scope and the 48 solo docs` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **32 min of 43 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -175,9 +153,9 @@ Google clean 36 of 244 against a target of 243; `18_displacement` still holds 20
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `######` |
+| fix - diagnose and change the engine | **30 min** | `###############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-03",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "is 'no word/footer1.xml part' a valid construct gate for arm15 (insideH->pBdr + spacer)? no - 6 of 7 have a footer part, the one without is the doc arm15 helps; the five 'unchanged' docs are not in the 82 at all",
-   "expected": "16:05",
-   "deployed": "22:14",
-   "status": "landed",
-   "finding": "FINDINGS/29DEC-18_DISPLACEMENT-ATT52-SIZE-KEYED-AUTO-BOX-CLEARS-THREE-AND-IS-REFUSED-BY-LO-AND-312-29DEC-fixer.md",
-   "deployed_at": "2026-12-28T22:14",
-   "landed_at": "2026-12-29T02:36"
-  },
-  {
-   "id": "18_dB-03",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "arm15 corpus blast radius: how many of the 82 drawn-insideH docs fail 18 alone? 82 carry drawn insideH, all 82 fail 18, 26 fail it ALONE (30 -> 56 clean), no construct separates the one doc it hurt (402, 59_shape_anchor)",
-   "expected": "16:15",
-   "deployed": "22:14",
-   "status": "landed",
-   "finding": "FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md",
-   "deployed_at": "2026-12-28T22:14",
-   "landed_at": "2026-12-29T00:35"
-  },
-  {
    "id": "18_dA-04",
    "class": "18_displacement",
    "angle": "A",
@@ -91,9 +67,10 @@
    "question": "per-document face/size/auto-exact and per-line drift for the 53 solo-18 docs: 35 of 53 are Times New Roman or Arial (em 1.150, so a no-op); predicted 5 clears (310, 313, 321, 342, 370) and 1 worse (320); the drift is mostly table-row growth, not a line box",
    "expected": "02:05",
    "deployed": "01:52",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-29T01:52"
+   "status": "landed",
+   "finding": "FINDINGS/29DEC-CELL-AUTO-BOX-MOVES-DISPLACEMENT-BUT-CLEARS-NOTHING-AND-THE-SZ-PROBE-REFUTES-RULE-WIDTH-29DEC-fixer.md",
+   "deployed_at": "2026-12-29T01:52",
+   "landed_at": "2026-12-29T18:40"
   },
   {
    "id": "18_dA-07",
@@ -102,9 +79,10 @@
    "question": "has a size-keyed or pixel-rounded auto line box been tried - no, and the prior autoEm arms listed",
    "expected": "21:02",
    "deployed": "02:36",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-29T02:36"
+   "status": "landed",
+   "finding": "FINDINGS/29DEC-CELL-AUTO-BOX-MOVES-DISPLACEMENT-BUT-CLEARS-NOTHING-AND-THE-SZ-PROBE-REFUTES-RULE-WIDTH-29DEC-fixer.md",
+   "deployed_at": "2026-12-29T02:36",
+   "landed_at": "2026-12-29T18:39"
   },
   {
    "id": "18_dA-08",
@@ -278,6 +256,28 @@
    "finding": "FINDINGS/29DEC-THE-GUTTER-IS-THE-MECHANISM-THAT-LOSES-THE-19-WORDS-AND-THE-CROSSING-THRESHOLD-DOES-NOT-ISOLATE-IT-29DEC-fixer.md",
    "deployed_at": "2026-12-29T17:27",
    "landed_at": "2026-12-29T17:28"
+  },
+  {
+   "id": "18_dA-02",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "census of the 48 solo-18 docs: is the cell line box the mechanism",
+   "expected": "18:20",
+   "deployed": "18:39",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-29T18:39"
+  },
+  {
+   "id": "18_dB-02",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "what has been tried on the ruled-row sub-class and what is untried",
+   "expected": "18:25",
+   "deployed": "18:39",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-29T18:39"
   }
  ],
  "context": "29 Dec fixer: landed 18_displacement attempt 60 (Arial auto-box, one-sheet scope) - Google clean 36 of 244, LO 77, refused 0/0. Engine 3fd8de454c1d069e; corpus 244/244 converted, 243/243 LO-scored, 244/244 LO verdicts re-measured, Google 3 docs measured via release p2w-arialbox-1page-29dec. Gate PASS, txt gate PASS, selfcheck --save clean. Dead gate branch (ALLOWED-when-Google-improved) documented in FINDINGS/29DEC-18_DISPLACEMENT-ATT60-ARIAL-AUTOBOX-ONE-SHEET-LANDED-29DEC-fixer.md.",
@@ -394,26 +394,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 120 item(s) you can close - run pending.py and take them in its order before the class below. Stage C open: Google clean 36 of 244, LibreOffice 77, refused 0/0 both, snapshot CLEAR. 29 Dec attempt 60 LANDED the ARIAL AUTO-BOX arm scoped to a ONE-SHEET anchor-free document (docSourcePages==1 in DocxWriter.arialAutoFace): 3 of 244 word/document.xml moved (410, 413, 414), all three 42/42 CLEAN in Google, Google clean 33 -> 36. LO share@5 rose on 413 0.38->0.78 and 414 0.00->0.06, justified in DEBT-JUSTIFIED.json and frozen; LO clean 77 unchanged. Engine 3fd8de454c1d069e. DO NOT re-run the Arial auto-box family unscoped: the multi-page anchor-free docs 412/416/417/602 pay LO pixels for no Google gain (417 and 602 gain no check at all). NEXT STAGE D DEFECT, proven by two sub-agents: regress.py's 'a LibreOffice regression is ALLOWED when Google improved on the same document' branch is DEAD for any document whose word/document.xml moved - HEAD_STALE (regress.py:1018) pops the row out of g_before at :1618 so the allowance test at :1758 never reaches the comparison at :1760; it has never fired since 20 Dec, and OWNERSHIP 4t cites the wrong line numbers. Fixing that is the highest-value pipeline work in this slot. The .txt half is 242 of 244 (2 t01_word_accuracy).",
  "next_class": "",
  "notes": [
-  {
-   "at": "18:58",
-   "text": "agent landed: 18_displacement / B -> FINDINGS/28DEC-AGENT-18_DISPLACEMENT-EVERY-REFUTED-ARM-PREDATES-TODAYS-ENGINE-28DEC-agent.md"
-  },
-  {
-   "at": "20:16",
-   "text": "attempt 44 on 18_displacement -> reverted (0/244 moved)"
-  },
-  {
-   "at": "20:20",
-   "text": "agent deployed: --help /  - "
-  },
-  {
-   "at": "20:25",
-   "text": "attempt 45 on 18_displacement -> reverted (1/244 moved)"
-  },
-  {
-   "at": "20:26",
-   "text": "agent deployed: 18_displacement / A - is the FOOTERGAP shave of cellGrowTw wrong on table-with-no-header-row and what "
-  },
   {
    "at": "20:26",
    "text": "agent deployed: 18_displacement / B - what is the LibreOffice displacement of the combined arm and which half breaks L"
@@ -633,6 +613,26 @@
   {
    "at": "18:31",
    "text": "attempt 60 on 18_displacement -> reverted (0/48 moved)"
+  },
+  {
+   "at": "18:38",
+   "text": "attempt 61 on 18_displacement -> reverted (0/48 moved)"
+  },
+  {
+   "at": "18:39",
+   "text": "agent deployed: 18_displacement / A - census of the 48 solo-18 docs: is the cell line box the mechanism"
+  },
+  {
+   "at": "18:39",
+   "text": "agent deployed: 18_displacement / B - what has been tried on the ruled-row sub-class and what is untried"
+  },
+  {
+   "at": "18:39",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/29DEC-CELL-AUTO-BOX-MOVES-DISPLACEMENT-BUT-CLEARS-NOTHING-AND-THE-SZ-PROBE-REFUTES-RULE-WIDTH-29DEC-fixer.md"
+  },
+  {
+   "at": "18:40",
+   "text": "agent landed: 18_displacement / B -> FINDINGS/29DEC-CELL-AUTO-BOX-MOVES-DISPLACEMENT-BUT-CLEARS-NOTHING-AND-THE-SZ-PROBE-REFUTES-RULE-WIDTH-29DEC-fixer.md"
   }
  ],
  "plan": "",

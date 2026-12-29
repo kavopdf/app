@@ -995,57 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 56,
+  "attempts": 60,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-22 01:14",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "insideH -> w:pBdr removes the 0.75pt/row charge (pitch 19.15->18.40 = source, 26 rules still drawn) but clears no document: the table top is a separate pre-existing +5.91pt (HEAD and arm both first baseline 103.03 vs source 97.12), so n_out 196->212",
-    "total": null
-   },
-   {
-    "at": "2026-12-22 01:19",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
-    },
-    "completed": 0,
-    "moved": 1,
-    "outcome": "reverted",
-    "reason": "two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which neither table fix can move",
-    "total": null
-   },
-   {
-    "at": "2026-12-22 04:10",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "spacer w:line charge measured on 73_marksheet_subject_marks_grade, 3 arms through Drive, LO byte-identical in all 3 (sum 334tw preserved): HEAD before=233 line=101 -> Google table dy +7.89; 100% spend before=333 line=1 -> +4.08; wrong direction before=74 line=260 -> +17.88. Google charges the spacer paragraph a FIXED ~4.1pt plus ~0.088pt/twip, 2.4x LO's charge, not the 21.6% DocxWriter.java:9164 states (slope 0.0108). Best arm still +4.08 vs 3.15 tolerance, 56/64 runs out -> no document closed, nothing landed. See FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md",
-    "total": 243
-   },
-   {
-    "at": "2026-12-22 08:14",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
-    },
-    "completed": 0,
-    "moved": 1,
-    "outcome": "lead",
-    "reason": "body line box: w:line=13 exact -> Google's own 1.18em with the placing gap compensated. 415_inline_images 40/42 -> 41/42 in Google, 18_displacement cleared, LO 41/42 on both arms. NOT landed: 8002 such paragraphs in 164 of 244 docs need a whole-corpus Google pass.",
-    "total": 244
-   },
    {
     "at": "2026-12-22 10:13",
     "changed": {
@@ -1211,14 +1163,48 @@
     "outcome": "reverted",
     "reason": "attempt 57: the ARIAL ASCENT BOX - attempt 56's Arial auto box with the first baseline put back by solving w:line as a multiple of the reader's line height (w:line = 240*(ascent*size + take)/(1.15*size), before' = before + line - (w:line/240)*1.15*size), anchor-free document scope, Arial-family flow paragraphs >= 9.5 pt. 7 of 244 docxml moved (410,412,413,414,416,417,602). LibreOffice share@5 (measured, 6 docs): 410 0.00->1.20, 413 0.38->0.46, 417 5.50->8.91, 602 0.00->1.04, 412 0.00->0.00, 414 0.00->0.00 with take=0.2*line; with take=line (baseline at the hairline box top) 410 0.00->0.01 but 412 0.00->2.00, 413 0.38->0.78, 414 0.00->0.06, 417 5.50->9.18. No single constant clears all six: the rise is per-document. Refused by the pixel ratchet; Google gain (410/413/414 clean, 33->36) unchanged by the dose. Engine reverted to 315bbe2480f682a8, corpus reconverted 244/244, docx-moved 0, regress PASS. Patch kept on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
     "total": 244
+   },
+   {
+    "at": "2026-12-29 13:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "29dec fixer: 18_displacement attempt 55 KEPT - the BOX-EXACT line box with LIBREOFFICE'S O"
+    },
+    "completed": null,
+    "moved": 3,
+    "outcome": "reverted",
+    "reason": "attempt 58: the ARIAL EXACT FORM - attempt 57's Arial construct written under lineRule=exact instead of auto (w:line = 1.15*size*20, w:before = pitch - 1.15*size), so both readers advance the page's own pitch exactly (Google ignores w:line under exact and lays r_g*size = 1.15*size; LibreOffice honours w:line = 1.15*size). 7 of 244 docxml moved (same seven). LO share@5 measured: 410 0.00->3.49, 412 0.00->2.10, 413 0.38->0.78, 414 0.00->0.12, 417 5.50->13.06, 602 0.00->2.55 - WORSE than attempt 57's auto ascent box on every one of the six. Cause: under exact LibreOffice places the baseline from the box bottom, so a 1.15 em exact box lifts the baseline ~0.9 em above where the hairline box had it; the advance is exact and the baseline is not, which is the same tension attempt 57 hit from the other side. Reverted; engine 315bbe2480f682a8 restored, docx-moved 0.",
+    "total": 244
+   },
+   {
+    "at": "2026-12-29 14:28",
+    "outcome": "reverted",
+    "reason": "attempt 59: the PLAIN Arial auto box (attempt 56) with w:line solved against LO_BOX_EM (237 instead of 240) to match LibreOffice's line height to Google's - built engine 2a70a9b0ed5c7b54, 7 of 244 docxml moved (410 412 413 414 416 417 602), LO share@5 on the six: 410 0.00->20.13, 412 0.00->14.57, 413 0.38->9.23, 414 0.00->10.42, 417 5.50->21.61, 602 0.00->4.26 - WORSE everywhere. Conclusion: LO's auto line height at w:line=240 is ALREADY 1.15 em (Google's), so 237 introduces a -0.0144*size/line drift; the LO rise of attempt 56 is a pure baseline offset (the 2.565 pt lift), not a line-height drift. Reverted, corpus reconverted 244/244, docx-moved 0."
+   },
+   {
+    "at": "2026-12-29 16:11",
+    "outcome": "kept",
+    "reason": "29 Dec attempt 60: THE ARIAL AUTO-BOX ARM SCOPED TO A ONE-SHEET ANCHOR-FREE DOCUMENT (attempt 56's construct, docSourcePages==1 added to the boxExactDocOk scope). Engine 3fd8de454c1d069e; 3 of 244 word/document.xml moved (410, 413, 414). GOOGLE: 410 40/42->42/42, 413 41/42->42/42, 414 41/42->42/42 -> Google clean 33->36 of 244, 0 lost, 0 refused. LIBREOFFICE: 244/244 verdicts re-measured on this engine, clean 77 unchanged, no LO verdict lost; pixel share@5 413 0.38->0.78, 414 0.00->0.06, 410 0.00->0.00 (the multi-page anchor-free docs 412/416/417/602 are out of scope: 417 and 602 gain no Google check and cost 10.69/1.72). Both LO rises justified in DEBT-JUSTIFIED.json and frozen (Google gained on the same document, OWNERSHIP 4t). Full corpus re-scored 243/243, LO verdicts 244/244, regress.py --check PASS, txt gate PASS."
+   },
+   {
+    "at": "2026-12-29 18:31",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "29dec fixer: 18_displacement attempt 60 KEPT - the ARIAL AUTO-BOX arm scoped to a ONE-SHEE"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 61 (29 Dec, this run): THE ARIAL AUTO-BOX ARM IN TABLE CELLS - the two cell call sites of DocxWriter.spacing() pass autoCellBoxes() (LINE_MODE==2, off) and never arialAutoFace, so the arm attempt 60 landed for flow paragraphs never reached a table cell. New gate arialAutoCell(face,size): docSourcePages==1, face Arial-family, any size (the cell population is 6-8 pt, below the flow arm's 9.5 pt floor), no anchor-free restriction. Engine 0c308fdf91228329, 41 of 244 word/document.xml moved (all one-sheet Arial table docs; 28 of them solo-18). GOOGLE: 0 of 41 gained a check, 0 became clean, 1 LOST - 600_reviewed_invoice_with_annotations 39->39 gained 59_shape_anchor. Displacement magnitude DID fall (purchase-order med_dy 9.6->3.1 worst 105.4->14.3 n_out 99->75; eway-bill med 27.1->14.1; table-with-merged-cells med 15.5->10.9) but not to a pass. LIBREOFFICE: 1 lost (23_timetable_grid_txtpos 47->46), 2 gained (80_gstin_pan_cin_ifsc_table 41->42, gst-invoice-with-qr-code 43->44). REVERTED: no document became clean and one got worse. What it proves: the cell line box IS part of the mechanism, and after it the residual is the ruled-row 0.75 pt sub-class (purchase-order worst 14.3 pt = ~19 ruled rows x 0.75).",
+    "total": 48
    }
   ],
-  "last": "29 Dec 13:31",
-  "last_attempt": "2026-12-29T06:37Z",
-  "last_engine": "6ca9c6056",
-  "last_moved": 3,
-  "last_moved_from": "google",
-  "last_total": 244,
+  "last": "29 Dec 18:31",
+  "last_attempt": "2026-12-29T10:41Z",
+  "last_engine": "1a24dc993",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 48,
   "outcomes": [
    "lead",
    "error",
@@ -1276,13 +1262,17 @@
    "reverted",
    "kept",
    "reverted",
+   "reverted",
+   "reverted",
+   "reverted",
+   "kept",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "attempt 57: the ARIAL ASCENT BOX - attempt 56's Arial auto box with the first baseline put back by solving w:line as a multiple of the reader's line height (w:line = 240*(ascent*size + take)/(1.15*size), before' = before + line - (w:line/240)*1.15*size), anchor-free document scope, Arial-family flow paragraphs >= 9.5 pt. 7 of 244 docxml moved (410,412,413,414,416,417,602). LibreOffice share@5 (measured, 6 docs): 410 0.00->1.20, 413 0.38->0.46, 417 5.50->8.91, 602 0.00->1.04, 412 0.00->0.00, 414 0.00->0.00 with take=0.2*line; with take=line (baseline at the hairline box top) 410 0.00->0.01 but 412 0.00->2.00, 413 0.38->0.78, 414 0.00->0.06, 417 5.50->9.18. No single constant clears all six: the rise is per-document. Refused by the pixel ratchet; Google gain (410/413/414 clean, 33->36) unchanged by the dose. Engine reverted to 315bbe2480f682a8, corpus reconverted 244/244, docx-moved 0, regress PASS. Patch kept on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
+  "reason": "attempt 61 (29 Dec, this run): THE ARIAL AUTO-BOX ARM IN TABLE CELLS - the two cell call sites of DocxWriter.spacing() pass autoCellBoxes() (LINE_MODE==2, off) and never arialAutoFace, so the arm attempt 60 landed for flow paragraphs never reached a table cell. New gate arialAutoCell(face,size): docSourcePages==1, face Arial-family, any size (the cell population is 6-8 pt, below the flow arm's 9.5 pt floor), no anchor-free restriction. Engine 0c308fdf91228329, 41 of 244 word/document.xml moved (all one-sheet Arial table docs; 28 of them solo-18). GOOGLE: 0 of 41 gained a check, 0 became clean, 1 LOST - 600_reviewed_invoice_with_annotations 39->39 gained 59_shape_anchor. Displacement magnitude DID fall (purchase-order med_dy 9.6->3.1 worst 105.4->14.3 n_out 99->75; eway-bill med 27.1->14.1; table-with-merged-cells med 15.5->10.9) but not to a pass. LIBREOFFICE: 1 lost (23_timetable_grid_txtpos 47->46), 2 gained (80_gstin_pan_cin_ifsc_table 41->42, gst-invoice-with-qr-code 43->44). REVERTED: no document became clean and one got worse. What it proves: the cell line box IS part of the mechanism, and after it the residual is the ruled-row 0.75 pt sub-class (purchase-order worst 14.3 pt = ~19 ruled rows x 0.75).",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1335,14 +1325,16 @@
    "attempt 52: SIZE-KEYED DejaVuSerif auto line box - autoLineEm(face,size) = 1.2002 only for DejaVuSerif at size >= 9.5 pt (below it Google's pixel rounding returns the 1.15 floor: 315_gazette_notification is 6.5 pt and was clean at 1.15), AUTO_LINE_EM 1.15 elsewhere. The face is the paragraph's largest run (boxFace/boxFaceOf/face/cp.face) at all four spacing() sites. Engine 813aa3fe7ab24340, 25 of 244 docxml moved (vs 31 at attempt 51 - 303's 8.5 pt and 315's 6.5 pt are below the threshold and no longer move), all 25 measured in Google (release p2w-sizeem-29dec, suffix sizeem29dec). GOOGLE vs HEAD: 7 documents gained a check, 3 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report) and 370_offer_letter gained 18_displacement but became page-count REFUSED 1 -> 2; 1 document LOST a check (312_affidavit_stamp_paper +59_shape_anchor); NO clean document lost (303 and 315 no longer move and stay as HEAD: 303 still fails 18_displacement, 315 stays clean). LO leg re-measured: 310, 313, 321 LOST 18_displacement in LibreOffice (they were clean at HEAD) - the face's box is 1.2002 in Google and 1.1641 in LibreOffice and w:before is shared 1:1, so the arm cannot hold on both renderers. REFUSED (regression + page-count refusal): reverted, engine back at d18f7d0f42813e8d, corpus reconverted, stores restored, Google 30 of 244, LO 77 of 244, refused 0/0.",
    "ATTEMPT 54 (29 Dec, this run) - THE BOX-EXACT CONSTRUCT: the auto page's w:line becomes the face's own GOOGLE line box under lineRule=\"exact\" (w:line = 1.2002*size twips, before = pitch - that box), so LibreOffice honours it as twips and Google ignores it and lays its own box - both advance the pitch the page drew. Engine 90018e28d2cbdf9c, 26 of 244 docxml moved, all 26 measured in GOOGLE (release p2w-boxexact-eng-29dec, suffix boxexacteng29) and LO. GOOGLE vs HEAD: 3 CLEAN GAINED (310_court_judgment, 313_power_of_attorney, 321_auditors_report), 352 and 371 gained 18_displacement, 405 gained 46_text_crossing_rule, 0 page-count refused (370_offer_letter stays 1 page), ONE CHECK LOST: 312_affidavit_stamp_paper +59_shape_anchor. LO: 2 LOST 18_displacement (370_offer_letter n_out 0->8, worst 4.92; 405_sheet_music_lyrics 0->3, worst 5.40). regress.py --check REFUSED on 312. The cost is systematic: LO puts a lineRule=exact baseline at 0.8*box, so the box-exact construct sits 0.2*box (0.24 em = 2.4 pt at 10 pt) higher than the auto construct - under 0.35*size tolerance for body sizes, over the 4.5 pt cap at 24 pt (405). REVERTED, engine back at d18f7d0f42813e8d, corpus 244/244 reconverted, stores restored, Google 30 of 244 LO 77 of 244 refused 0/0.",
    "attempt 55: the BOX-EXACT line box with LIBREOFFICE'S OWN BOX RESTORED (w:line = (1.2002 + (1.1641-1.15))*size twips, lineRule=exact, w:before = pitch - 1.2002*size) scoped to a document that carries no anchored shape (set in write() from the first pass's own bytes; 16 of 244 documents). Byte arm (release p2w-boxlo-29dec, suffix boxlo29decA) on the HEAD .docx: 310 42/42 Google + 42/42 LO, 321 42/42 + 42/42, 370 47/47 LO (attempt 53 lost 18_displacement there), 405 42/42 LO (attempt 53 lost it there), 312 37/42 Google (59_shape_anchor lost - the reason for the scope). Engine 315bbe2480f682a8, 244/244 reconverted, 3 of 244 docxml moved (310, 313, 321); gcheck (release p2w-boxlo-eng-29dec, suffix boxloeng29dec): all three 42/42 GOOGLE and 42/42 LIBREOFFICE. Google clean 30 -> 33 of 244, LO 77 unchanged, refused 0/0 both. regress.py --check PASS on the full corpus (LO leg re-measured 244/244 with gverify --lo-stale, table stamped 91f6a3c5c9a62ac7).",
-   "attempt 57: the ARIAL ASCENT BOX - attempt 56's Arial auto box with the first baseline put back by solving w:line as a multiple of the reader's line height (w:line = 240*(ascent*size + take)/(1.15*size), before' = before + line - (w:line/240)*1.15*size), anchor-free document scope, Arial-family flow paragraphs >= 9.5 pt. 7 of 244 docxml moved (410,412,413,414,416,417,602). LibreOffice share@5 (measured, 6 docs): 410 0.00->1.20, 413 0.38->0.46, 417 5.50->8.91, 602 0.00->1.04, 412 0.00->0.00, 414 0.00->0.00 with take=0.2*line; with take=line (baseline at the hairline box top) 410 0.00->0.01 but 412 0.00->2.00, 413 0.38->0.78, 414 0.00->0.06, 417 5.50->9.18. No single constant clears all six: the rise is per-document. Refused by the pixel ratchet; Google gain (410/413/414 clean, 33->36) unchanged by the dose. Engine reverted to 315bbe2480f682a8, corpus reconverted 244/244, docx-moved 0, regress PASS. Patch kept on branch fixer/arial-ascent-box-29dec (d5e1f6538)."
+   "attempt 57: the ARIAL ASCENT BOX - attempt 56's Arial auto box with the first baseline put back by solving w:line as a multiple of the reader's line height (w:line = 240*(ascent*size + take)/(1.15*size), before' = before + line - (w:line/240)*1.15*size), anchor-free document scope, Arial-family flow paragraphs >= 9.5 pt. 7 of 244 docxml moved (410,412,413,414,416,417,602). LibreOffice share@5 (measured, 6 docs): 410 0.00->1.20, 413 0.38->0.46, 417 5.50->8.91, 602 0.00->1.04, 412 0.00->0.00, 414 0.00->0.00 with take=0.2*line; with take=line (baseline at the hairline box top) 410 0.00->0.01 but 412 0.00->2.00, 413 0.38->0.78, 414 0.00->0.06, 417 5.50->9.18. No single constant clears all six: the rise is per-document. Refused by the pixel ratchet; Google gain (410/413/414 clean, 33->36) unchanged by the dose. Engine reverted to 315bbe2480f682a8, corpus reconverted 244/244, docx-moved 0, regress PASS. Patch kept on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
+   "attempt 58: the ARIAL EXACT FORM - attempt 57's Arial construct written under lineRule=exact instead of auto (w:line = 1.15*size*20, w:before = pitch - 1.15*size), so both readers advance the page's own pitch exactly (Google ignores w:line under exact and lays r_g*size = 1.15*size; LibreOffice honours w:line = 1.15*size). 7 of 244 docxml moved (same seven). LO share@5 measured: 410 0.00->3.49, 412 0.00->2.10, 413 0.38->0.78, 414 0.00->0.12, 417 5.50->13.06, 602 0.00->2.55 - WORSE than attempt 57's auto ascent box on every one of the six. Cause: under exact LibreOffice places the baseline from the box bottom, so a 1.15 em exact box lifts the baseline ~0.9 em above where the hairline box had it; the advance is exact and the baseline is not, which is the same tension attempt 57 hit from the other side. Reverted; engine 315bbe2480f682a8 restored, docx-moved 0.",
+   "attempt 61 (29 Dec, this run): THE ARIAL AUTO-BOX ARM IN TABLE CELLS - the two cell call sites of DocxWriter.spacing() pass autoCellBoxes() (LINE_MODE==2, off) and never arialAutoFace, so the arm attempt 60 landed for flow paragraphs never reached a table cell. New gate arialAutoCell(face,size): docSourcePages==1, face Arial-family, any size (the cell population is 6-8 pt, below the flow arm's 9.5 pt floor), no anchor-free restriction. Engine 0c308fdf91228329, 41 of 244 word/document.xml moved (all one-sheet Arial table docs; 28 of them solo-18). GOOGLE: 0 of 41 gained a check, 0 became clean, 1 LOST - 600_reviewed_invoice_with_annotations 39->39 gained 59_shape_anchor. Displacement magnitude DID fall (purchase-order med_dy 9.6->3.1 worst 105.4->14.3 n_out 99->75; eway-bill med 27.1->14.1; table-with-merged-cells med 15.5->10.9) but not to a pass. LIBREOFFICE: 1 lost (23_timetable_grid_txtpos 47->46), 2 gained (80_gstin_pan_cin_ifsc_table 41->42, gst-invoice-with-qr-code 43->44). REVERTED: no document became clean and one got worse. What it proves: the cell line box IS part of the mechanism, and after it the residual is the ruled-row 0.75 pt sub-class (purchase-order worst 14.3 pt = ~19 ruled rows x 0.75)."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-29T08:10Z",
-  "skipped_at": "29 Dec 13:31",
-  "state": "open",
+  "reset_at": "2026-12-29T10:41Z",
+  "skipped_at": "29 Dec 18:31",
+  "state": "skipped",
   "status": "PARKED",
-  "why": "re-opened 2026-12-29T08:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
+  "why": "reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
@@ -6930,6 +6922,21 @@
   "state": "open",
   "why": "re-opened 2026-12-16T03:09Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
+ "pipeline:regress-head-stale-allowance": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-29 16:48",
+    "outcome": "kept",
+    "reason": "regress.py: a HEAD_STALE row whose stored docxml equals HEAD's benchmarks/DOCX-HASHES.json entry is a before, not a no-baseline; the OWNERSHIP 4t LibreOffice allowance could now fire for a document a change moved. Probe: unpatched NO BASELINE row dropped from g_before, patched BASELINE row kept, wrong-sha manifest NO BASELINE. regress.py --check PASS, txt gate PASSED, selfcheck --save clean. Commits d40c7eb62, c5474c1ad."
+   }
+  ],
+  "last_attempt": "2026-12-29T11:18Z",
+  "outcomes": [
+   "kept"
+  ],
+  "state": "open"
+ },
  "regression-repair:form16-part-b": {
   "attempts": 1,
   "history": [
@@ -8925,7 +8932,7 @@
   "state": "open"
  },
  "txt:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-23 01:36",
@@ -8954,12 +8961,18 @@
     },
     "outcome": "reverted",
     "reason": "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines."
+   },
+   {
+    "at": "2026-12-29 17:25",
+    "outcome": "reverted",
+    "reason": "ATTEMPT (29 Dec fixer, this run) - THE EMPTY ToUnicode ENTRY. Prakashan's t01 character deficit is 5 (3x '4', 1 'H', 1 '.'), all glyphs whose /ToUnicode bfchar maps the code to an EMPTY string (<0034> <> in the Gurmukhi CMap, xref 165) - PDFBox getUnicode() returns empty and PdfToWord.processTextPosition returns at ':2346'. The reference reader (PyMuPDF) prints the code point ('4' at 0x34). CHANGE: PdfToWord.processTextPosition - when u is empty after decodeThroughFont, build the string from tp.getCharacterCodes() as chars (0x20..0xFFFF, skipping 0x7f..0x9f). Two side effects measured on the way: (a) it exposed a latent non-transitive comparator at PdfToWord.parasOfGlyphs (if |a.y-b.y|>2 compare y else compare x) which threw 'Comparison method violates its general contract' on Prakashan and failed the conversion - replaced by a banded y (round(y/2)) then x comparator; (b) with both in, Prakashan converts but the .txt now FAILS t07_symbol_counts (1117 vs 1171) and t12_word_invention (23189 vs 60) where at HEAD it failed only t01_word_accuracy. The fallback writes the glyph code as a character for every empty-ToUnicode glyph in the document, which invents ~60 words. REVERTED: worse .txt. Not measured further (the single-document probe already refutes it)."
    }
   ],
   "last": "23 Dec 01:36",
-  "last_attempt": "2026-12-22T22:43Z",
+  "last_attempt": "2026-12-29T11:55Z",
   "last_engine": "d891234b6",
   "outcomes": [
+   "reverted",
    "reverted"
   ],
   "reason": "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines.",
@@ -8967,11 +8980,12 @@
    "attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 98.3->97.5 t12 88->158. Both improve t03/t07 and make t01/t12 worse; reverted, no .txt changed.",
    "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines."
   ],
+  "reset_at": "2026-12-29T11:55Z",
   "state": "skipped",
-  "why": "reached 3 attempts without closing"
+  "why": "re-opened 2026-12-29T11:55Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing"
  },
  "txt:eq-inline-01": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -9026,14 +9040,20 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 3 of 3 (24 Dec, this run) - THE CLAIMED FLAG. Change: PdfToWord.toParagraphs claim loop set b.mate=true (a CLAIM treated as an attachment) -> new Line.claimed; mate is set only in addRowMates where a row-mate is really attached, so a claimed line whose owner never started a one-line paragraph is no longer skipped by the grouping loop. Built 8 s (engine 352e71db1a80d162), corpus converted 244/244 in 4.2 min: 6 .docx changed (041122-Account_Opening_Form, 67_two_col_with_sidebar, 69_two_col_legal_numbered_clauses, Account_Opening_Form_Fillable_filled, eq-inline-01, eq-integral-04). TXT GATE: 240 -> 238 clean of 244 (WORSE). eq-inline-01 t01_word_accuracy is FIXED but t04_structure now FAILS (36 lines vs 33 at HEAD, ceiling 34.5), and two new failures appear: 69_two_col_legal_numbered_clauses and eq-integral-04 both t12_word_invention. Reverted.",
     "total": null
+   },
+   {
+    "at": "2026-12-29 17:25",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4 (29 Dec fixer, this run) - THE STARTCLUSTER GUTTER BOUND: the fallback column detector that exists for 'a page where the columns are already separate lines, so no line spans anything' had never enforced that premise. eq-inline-01's single column of prose has wide-gap equation fragments starting at 319-347 and 409-487, the clusters read as two columns, a gutter lands at 378.17, the line 's = ut + 1at2. Eliminating ... gives v2 = u2 + 2as, which is' is cut there into three segments, the tail becomes a row-mate of a line that is not the first of its paragraph and 'if (line.mate) continue;' drops it (19 source words lost). CHANGE: PdfToWord.java startcluster block - a bound more than a quarter of the page's lines cross (l.x < b-2 && l.right > b+2) is refused. BUILT engine 38b116aec49e3c35, corpus 244/244 converted 2.4 min, 14 of 244 word/document.xml moved. .txt: eq-inline-01 verify_txt 9 passed 3 abstained PASS (t01 92.3 -> 100.0), txt gate 'no document worse'. GOOGLE (gcheck tag p2w-guttercross-29dec suffix guttercross29decA, 13 of 14 measured, 1 not measured): eq-inline-01 34->33, 70_magazine_drop_cap_photo_caption 42->41 (clean -> 18_displacement), checkbox-mixed-07 42->41 (clean -> 18_displacement), 78_mixed_english_devanagari_line 36->35, table-of-contents-dot-leaders 40->37; gains 28_value_overflows_cell_txtpos 38->39 and checkbox-blank-05 39->42 CLEAN. REVERTED: five Google regressions, two of them a clean document made unclean - Google decides (OWNERSHIP 4t). A narrower threshold cannot separate them: the crossing fractions overlap (eq-inline 11/36 = 30.6 %, the five regressions 30-62 %, the two gains 35.6 % and 41 %) and the endNear==0 && startNear==0 signature is shared by eq-inline-01 and checkbox-mixed-07 (which regressed). What this proves: the gutter IS the mechanism that loses the 19 words, and no threshold on the crossing fraction isolates it."
    }
   ],
   "last": "24 Dec 11:08",
-  "last_attempt": "2026-12-24T01:30Z",
+  "last_attempt": "2026-12-29T11:55Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
    "lead",
    "lead",
+   "reverted",
    "reverted"
   ],
   "pending_moved": 1,
@@ -9044,11 +9064,12 @@
    "ATTEMPT 3 of 3 (24 Dec, this run) - THE CLAIMED FLAG. Change: PdfToWord.toParagraphs claim loop set b.mate=true (a CLAIM treated as an attachment) -> new Line.claimed; mate is set only in addRowMates where a row-mate is really attached, so a claimed line whose owner never started a one-line paragraph is no longer skipped by the grouping loop. Built 8 s (engine 352e71db1a80d162), corpus converted 244/244 in 4.2 min: 6 .docx changed (041122-Account_Opening_Form, 67_two_col_with_sidebar, 69_two_col_legal_numbered_clauses, Account_Opening_Form_Fillable_filled, eq-inline-01, eq-integral-04). TXT GATE: 240 -> 238 clean of 244 (WORSE). eq-inline-01 t01_word_accuracy is FIXED but t04_structure now FAILS (36 lines vs 33 at HEAD, ceiling 34.5), and two new failures appear: 69_two_col_legal_numbered_clauses and eq-integral-04 both t12_word_invention. Reverted."
   ],
   "requeues": 0,
+  "reset_at": "2026-12-29T11:55Z",
   "skipped_at": "24 Dec 11:08",
   "state": "skipped",
   "status": "OPEN",
   "suspect": 1,
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-29T11:55Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "txt:eq-matrix-05": {
   "attempts": 2,
