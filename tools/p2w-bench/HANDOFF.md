@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-06 | 18_displacement | A | every Google-measured per-face line-box ratio in the record: DejaVuSer | 01:52 | 01:55 | landed | FINDINGS/29DEC-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md |
-| 18_dB-06 | 18_displacement | B | per-document face/size/auto-exact and per-line drift for the 53 solo-1 | 01:52 | 02:05 | landed | FINDINGS/29DEC-CELL-AUTO-BOX-MOVES-DISPLACEMENT-BUT-CLEARS-NOTHING-AND-THE-SZ-PROBE-REFUTES-RULE-WIDTH-29DEC-fixer.md |
 | 18_dA-07 | 18_displacement | A | has a size-keyed or pixel-rounded auto line box been tried - no, and t | 02:36 | 21:02 | landed | FINDINGS/29DEC-CELL-AUTO-BOX-MOVES-DISPLACEMENT-BUT-CLEARS-NOTHING-AND-THE-SZ-PROBE-REFUTES-RULE-WIDTH-29DEC-fixer.md |
 | 18_dA-08 | 18_displacement | A | has w:line != 240 under lineRule=auto been measured, and is a paragrap | 04:45 | 04:30 | running |  |
 | stagA-01 | stage-b | A | does benchmarks/PRE-RUNG-GOOGLE.json reproduce the git-history pre-run | 05:19 | 05:40 | landed | FINDINGS/29DEC-AGENT-PRERUNG-CACHE-VERIFY-THE-PROXY-SPLIT-IS-IDENTICAL-WITHOUT-GIT-HISTORY-29DEC-agent.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dB-03 | 18_displacement | B | is the residual on the 48 solo-18 documents a table-top offset, and wh | 19:32 | 20:05 | running |  |
 | 18_dA-04 | 18_displacement | A | constant-vs-ramp census of the 49 solo-18 documents | 23:37 | 23:20 | running |  |
 | 18_dB-04 | 18_displacement | B | shape census of the 49 solo-18 displacement records (constant vs ramp, | 23:42 | 23:55 | running |  |
+| 364A-01 | 364 | A | is any w:spacing form LO-neutral for a table-cell paragraph | 01:21 | construct proof | running |  |
+| 364B-01 | 364 | B | does a docx-level feature separate the LO-better from LO-worse moved d | 01:21 | scope predicate | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:52` agent deployed: gate / cold-pod-manifest-check - is the gate pod-independent after the manifest re-record?
-- `09:52` agent landed: pendratchet-currency-audit-01 /  -> FINDINGS/29DEC-THE-RATCHET-CURRENCY-FIX-CLEARS-NOTHING-REAL-29DEC-agent.md
 - `09:52` agent landed: gatecold-pod-manifest-check-01 /  -> FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md
 - `13:31` attempt 56 on 18_displacement -> reverted (3/244 moved)
 - `13:40` attempt 57 on 18_displacement -> reverted (3/244 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:34` attempt 64 on 18_displacement -> kept (18/244 moved)
 - `23:37` agent deployed: 18_displacement / A - constant-vs-ramp census of the 49 solo-18 documents
 - `23:42` agent deployed: 18_displacement / B - shape census of the 49 solo-18 displacement records (constant vs ramp, step in p
+- `01:21` agent deployed: 364 / A - is any w:spacing form LO-neutral for a table-cell paragraph
+- `01:21` agent deployed: 364 / B - does a docx-level feature separate the LO-better from LO-worse moved docs
 
 ## Where the rest of the state lives
 

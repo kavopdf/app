@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-06",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "every Google-measured per-face line-box ratio in the record: DejaVuSerif 1.2002, DejaVuSans 1.215, NotoSans 1.362, NotoSansDevanagari 1.304, NotoSerifDevanagari 1.555, NotoSerifTamil 1.561, Liberation Serif/Sans 1.200, Courier New 1.1328, CMR10 1.236, Arial/Times New Roman 1.150",
-   "expected": "01:55",
-   "deployed": "01:52",
-   "status": "landed",
-   "finding": "FINDINGS/29DEC-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md",
-   "deployed_at": "2026-12-29T01:52",
-   "landed_at": "2026-12-29T07:49"
-  },
-  {
-   "id": "18_dB-06",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "per-document face/size/auto-exact and per-line drift for the 53 solo-18 docs: 35 of 53 are Times New Roman or Arial (em 1.150, so a no-op); predicted 5 clears (310, 313, 321, 342, 370) and 1 worse (320); the drift is mostly table-row growth, not a line box",
-   "expected": "02:05",
-   "deployed": "01:52",
-   "status": "landed",
-   "finding": "FINDINGS/29DEC-CELL-AUTO-BOX-MOVES-DISPLACEMENT-BUT-CLEARS-NOTHING-AND-THE-SZ-PROBE-REFUTES-RULE-WIDTH-29DEC-fixer.md",
-   "deployed_at": "2026-12-29T01:52",
-   "landed_at": "2026-12-29T18:40"
-  },
-  {
    "id": "18_dA-07",
    "class": "18_displacement",
    "angle": "A",
@@ -274,6 +250,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-29T23:42"
+  },
+  {
+   "id": "364A-01",
+   "class": "364",
+   "angle": "A",
+   "question": "is any w:spacing form LO-neutral for a table-cell paragraph",
+   "expected": "construct proof",
+   "deployed": "01:21",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-30T01:21"
+  },
+  {
+   "id": "364B-01",
+   "class": "364",
+   "angle": "B",
+   "question": "does a docx-level feature separate the LO-better from LO-worse moved docs",
+   "expected": "scope predicate",
+   "deployed": "01:21",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-30T01:21"
   }
  ],
  "context": "29 Dec fixer: landed 18_displacement attempt 60 (Arial auto-box, one-sheet scope) - Google clean 36 of 244, LO 77, refused 0/0. Engine 3fd8de454c1d069e; corpus 244/244 converted, 243/243 LO-scored, 244/244 LO verdicts re-measured, Google 3 docs measured via release p2w-arialbox-1page-29dec. Gate PASS, txt gate PASS, selfcheck --save clean. Dead gate branch (ALLOWED-when-Google-improved) documented in FINDINGS/29DEC-18_DISPLACEMENT-ATT60-ARIAL-AUTOBOX-ONE-SHEET-LANDED-29DEC-fixer.md.",
@@ -390,14 +388,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 116 item(s) you can close - run pending.py and take them in its order before the class below. Stage C open: Google clean 36 of 244, LibreOffice 77, refused 0/0 both, snapshot CLEAR. 29 Dec attempt 60 LANDED the ARIAL AUTO-BOX arm scoped to a ONE-SHEET anchor-free document (docSourcePages==1 in DocxWriter.arialAutoFace): 3 of 244 word/document.xml moved (410, 413, 414), all three 42/42 CLEAN in Google, Google clean 33 -> 36. LO share@5 rose on 413 0.38->0.78 and 414 0.00->0.06, justified in DEBT-JUSTIFIED.json and frozen; LO clean 77 unchanged. Engine 3fd8de454c1d069e. DO NOT re-run the Arial auto-box family unscoped: the multi-page anchor-free docs 412/416/417/602 pay LO pixels for no Google gain (417 and 602 gain no check at all). NEXT STAGE D DEFECT, proven by two sub-agents: regress.py's 'a LibreOffice regression is ALLOWED when Google improved on the same document' branch is DEAD for any document whose word/document.xml moved - HEAD_STALE (regress.py:1018) pops the row out of g_before at :1618 so the allowance test at :1758 never reaches the comparison at :1760; it has never fired since 20 Dec, and OWNERSHIP 4t cites the wrong line numbers. Fixing that is the highest-value pipeline work in this slot. The .txt half is 242 of 244 (2 t01_word_accuracy).",
  "next_class": "",
  "notes": [
-  {
-   "at": "22:14",
-   "text": "agent deployed: 18_displacement / B - arm15 corpus blast radius: how many of the 82 drawn-insideH docs fail 18 alone? "
-  },
-  {
-   "at": "23:34",
-   "text": "attempt 47 on 18_displacement -> reverted (0/244 moved)"
-  },
   {
    "at": "23:39",
    "text": "agent deployed: 18_displacement / A - why the paragraph-level w:pBdr arm loses 59_shape_anchor on 402_calendar_month_g"
@@ -629,6 +619,14 @@
   {
    "at": "23:42",
    "text": "agent deployed: 18_displacement / B - shape census of the 49 solo-18 displacement records (constant vs ramp, step in p"
+  },
+  {
+   "at": "01:21",
+   "text": "agent deployed: 364 / A - is any w:spacing form LO-neutral for a table-cell paragraph"
+  },
+  {
+   "at": "01:21",
+   "text": "agent deployed: 364 / B - does a docx-level feature separate the LO-better from LO-worse moved docs"
   }
  ],
  "plan": "",
