@@ -1,28 +1,6 @@
 [
  {
   "agents": [
-   "headA-01",
-   "gateB-01"
-  ],
-  "attempts": 6,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798206723.5683029,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "19:02",
-  "started_ts": 1798205529.8031905,
-  "window_for_claim": 1798205529.8031905,
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - cleared by a force release",
-  "duration_min": 19.9,
-  "produced_nothing": true,
-  "why_nothing": "6 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    {
     "deployed": "2026-12-25 22:0x IST",
     "found": "the w:sz rule-width probe (tblBorders sz 1/6 vs 341 sz 3); flags the DocxWriter.java:9510 comment that says a trHeight-driven row is 13.0 pt either way, which laidTw(260)=270 contradicts; szOf clamps to TABLE_RULE_SZ_MIN=2",
@@ -1274,6 +1252,27 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 9.5,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-02",
+   "18_dB-02"
+  ],
+  "attempts": 2,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798549693.0855885,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "17:57",
+  "started_ts": 1798547277.7773325,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 40.3,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
