@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-29 09:19
+# Fixer report - 2026-12-29 11:00
 
 ```
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 09:19 → running IST · 37 min**
+**29 Dec 2026 · slot 11:00 → running IST · 3 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **33** |
 | **Clean - every check offered, derived by truthnow.py** | **33** of 244 |
 | Engine the count describes | 315bbe2480f682a8 |
-| Age of that measurement | 20 min |
+| Age of that measurement | 87 min |
 | Clean across **all** engines | **33** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,8 +30,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries pendratchet-curr, gatecold-pod-man - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (41 h ago) |
+| Self-check | **every field agrees with its second source** |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (42 h ago) |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.44%** — mean 6.71 → 14.67 |
@@ -60,21 +60,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pendratchet-currency-audit-01` | does the ratchet _verdict_current fix clear a row th | 09:52 | 09:52 | not recorded |
-| `gatecold-pod-manifest-check-01` | is the gate pod-independent after the manifest re-re | 09:52 | 09:52 | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:19 → running · 37 min |
+| Slot window | 11:00 → running · 3 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 49 |
-| Longest silence | **11.9 min** — from 09:38:21, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **23 min of 33 = 71%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 24 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 2 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -82,9 +78,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **17 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `########` |
-| record - attempt, handoff, class rows | **4 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
