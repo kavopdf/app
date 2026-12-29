@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 09:19 → running IST · 35 min**
+**29 Dec 2026 · slot 09:19 → running IST · 36 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **33** |
 | **Clean - every check offered, derived by truthnow.py** | **33** of 244 |
 | Engine the count describes | 315bbe2480f682a8 |
-| Age of that measurement | 16 min |
+| Age of that measurement | 19 min |
 | Clean across **all** engines | **33** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -56,7 +56,7 @@ same commit read **4 frozen rows open and 3 undecided** and `classpick.py` refus
 `PENDING FIRST: 3 frozen row(s) carry no attempt record: page-count:60_page_border,
 regression:332_bom_on_drawing, regression:333_datasheet_spec_tables`. That was the day's defect.
 
-### Four commits, all Stage D, none of them a document change
+### Five commits, all Stage D, none of them a document change
 
 **1. `973524688` — the committed build manifest was 7 h older than the newest engine commit.**
 The 02:00 run landed attempt 55 (engine `315bbe2480f682a8`) and never re-recorded
@@ -93,6 +93,12 @@ Also re-measured `Account_Opening_Form_Fillable_filled` in Google on the tree en
 about a thousand Drive calls) because 240 of 244 verdicts carry engine `dc5072e4a11656a6`, while
 `_record_current` calls **244 of 244 current**. Now uses `_verdict_current`; the row is gone.
 pending **124 → 123**.
+
+**5. `regress.py --check` now WARNS when the manifest is older than the newest engine commit.**
+That gate printed PASS through the whole defect: with the manifest at `2026-12-28T23:11:02`
+`gverify._manifest_docxml` answers None and the gate reads 4 open / 3 undecided on a cold pod.
+Warning, not refusal — a run that cannot build must not be blocked. Verified both ways: the
+warning prints with the stale stamp and is silent with the re-recorded manifest.
 
 ### Rows closed
 
@@ -154,7 +160,7 @@ the gate itself (4 open / 3 undecided -> 0 / 0) and the pending queue (127 -> 12
 
 | | |
 |:--|:--|
-| Slot window | 09:19 → running · 33 min |
+| Slot window | 09:19 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 49 |
 | Longest silence | **11.9 min** — from 09:38:21, after `pending.py: reading the pending gate` |

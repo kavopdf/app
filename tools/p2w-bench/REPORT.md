@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 09:19 → running IST · 35 min**
+**29 Dec 2026 · slot 09:19 → running IST · 37 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **33** |
 | **Clean - every check offered, derived by truthnow.py** | **33** of 244 |
 | Engine the count describes | 315bbe2480f682a8 |
-| Age of that measurement | 18 min |
+| Age of that measurement | 20 min |
 | Clean across **all** engines | **33** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -47,47 +47,6 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
->
->
-> Stage C is open (refusals 0/0 on both renderers, snapshot CLEAR), Google clean 30 of 244,
-> LibreOffice 77 of 244, .txt 242 of 244. No document became clean this run.
->
-> What was done and why no clean count moved:
->
-> 1. LANDED (Stage D): report.py printed two different clean counts on one page - the headline
-> counted 30 through _record_current (a record is current when its engine is the tree's OR when
-> the word/document.xml it measured is this build's hash), while the "Kept attempts vs documents
-> clean" row counted 0 through _same_engine (the engine STRING only), and the line below printed
-> "the other -30" because it subtracted _cl - _cl_full across two different populations.
-> Measured before: clean_all 30, _same_engine 0, _record_current 30, cl_full 30.
-> Fix: both rows use _record_current; the stale count is counted directly in the same population.
-> After: headline 30, row 30, "30 of those 30 ... the other 0". report-only change, regress.py
-> --check PASS. This changes no verdict, so the clean count cannot move from it.
->
-> 2. NO ENGINE ATTEMPT LANDED. Two sub-agents answered the two open questions with numbers:
-> - 413/414/415 (the only three documents that fail ONLY 18_displacement and nothing else):
-> the +9.82 / +21.82 pt offset is reproduced to 0.01 pt from the declared hairline box
-> (w:line=13 exact = 0.6485 pt) against Google's 1.15 em floor (12.649 pt at 11 pt). The
-> general fix is known and has been measured three times (attempts 7, 8/9, 54) and each time
-> lost checks on other documents - attempt 9 lost a check on 29 LO documents, attempt 54 lost
-> 1 Google + 2 LO - so it is not re-attempted. The census of its blast radius: 44 documents
-> share the shape, 99 of 244 carry the wider hairline-exact construct (8244 paragraphs).
-> - The two remaining .txt failures (eq-inline-01, Prakashan) are model-side: eq-inline-01 loses
-> three whole drawn lines to PdfToWord's row-mate claim (the 24 Dec mate-attach arm reached
-> t01 100 but failed t04 at 36 lines against a ceiling of 34 and the docx ratchet); Prakashan's
-> 12-character deficit is a source-side CID decode artefact (recovering the true characters
-> from the font cmap makes t07 and t12 fail). No TxtWriter change clears either.
->
-> So the pipeline sits at a research impasse on 18_displacement: the class owns 206 of 244 documents
-> and the ceiling while it is skipped is 38 of 244 against a goal of 243. The lever that would open
-> it is refuted in its general form by measurement, not by opinion. What would overturn that: a
-> narrow gate whose Google AND LibreOffice pass over the 44 shape-A documents is regression-free
-> (not measured - it needs one render pass).
-
 ## The txt
 
 | | |
@@ -110,7 +69,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:19 → running · 35 min |
+| Slot window | 09:19 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 49 |
 | Longest silence | **11.9 min** — from 09:38:21, after `pending.py: reading the pending gate` |
