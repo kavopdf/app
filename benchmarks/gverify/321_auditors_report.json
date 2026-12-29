@@ -1,177 +1,24 @@
 {
  "name": "321_auditors_report",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-27T12:11:17",
- "docxml": "8b73ccbcff2c9c67681aaa5c53a7148d7d9af614fb543aee55748fb6fd1767e0",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-12-29T01:41:25",
+ "docxml": "378365b1c41150379a5b1330985f9ecf0041d65b652b52c6fdd2f0d78dbfe10a",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "18_displacement"
- ],
+ "failed": [],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 5.9,
-  "worst_dy": 13.3,
+  "med_dy": 0.4,
+  "worst_dy": 2.9,
   "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 34,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 34,
-    "n_out": 23,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 13.34,
-    "worst_over_tolerance": 4.01
-   }
-  ],
-  "n_out": 23,
-  "out_runs": [
-   {
-    "abs_pt": 13.34,
-    "dy": 13.34,
-    "size": 9.5,
-    "text": "Bengaluru, 18 March 2024"
-   },
-   {
-    "abs_pt": 12.89,
-    "dy": 12.89,
-    "size": 9.5,
-    "text": "Membership No. 214471"
-   },
-   {
-    "abs_pt": 12.44,
-    "dy": 12.44,
-    "size": 9.5,
-    "text": "Partner"
-   },
-   {
-    "abs_pt": 11.99,
-    "dy": 11.99,
-    "size": 9.5,
-    "text": "CA R. Iyer"
-   },
-   {
-    "abs_pt": 11.54,
-    "dy": 11.54,
-    "size": 9.5,
-    "text": "Sd/-"
-   },
-   {
-    "abs_pt": 11.09,
-    "dy": 11.09,
-    "size": 9.5,
-    "text": "Firm Registration No. 004471N"
-   },
-   {
-    "abs_pt": 10.64,
-    "dy": 10.64,
-    "size": 9.5,
-    "text": "Chartered Accountants"
-   },
-   {
-    "abs_pt": 10.19,
-    "dy": 10.19,
-    "size": 9.5,
-    "text": "For R. Iyer & Associates"
-   },
-   {
-    "abs_pt": 9.74,
-    "dy": 9.74,
-    "size": 9.5,
-    "text": "financial statements does not cover the "
-   },
-   {
-    "abs_pt": 9.29,
-    "dy": 9.29,
-    "size": 9.5,
-    "text": "6. The Company's Board of Directors is r"
-   },
-   {
-    "abs_pt": 8.82,
-    "dy": 8.82,
-    "size": 9.5,
-    "text": "Other Information"
-   },
-   {
-    "abs_pt": 8.37,
-    "dy": 8.37,
-    "size": 9.5,
-    "text": "system."
-   },
-   {
-    "abs_pt": 7.92,
-    "dy": 7.92,
-    "size": 9.5,
-    "text": "testing a sample of 60 contracts and rec"
-   },
-   {
-    "abs_pt": 7.47,
-    "dy": 7.47,
-    "size": 9.5,
-    "text": "the year end involves estimation, was id"
-   },
-   {
-    "abs_pt": 7.02,
-    "dy": 7.02,
-    "size": 9.5,
-    "text": "5. Revenue recognition for warehousing s"
-   },
-   {
-    "abs_pt": 6.54,
-    "dy": 6.54,
-    "size": 9.5,
-    "text": "Key Audit Matters"
-   },
-   {
-    "abs_pt": 6.09,
-    "dy": 6.09,
-    "size": 9.5,
-    "text": "of this matter."
-   },
-   {
-    "abs_pt": 5.64,
-    "dy": 5.64,
-    "size": 9.5,
-    "text": "arising from a pending assessment order "
-   },
-   {
-    "abs_pt": 5.19,
-    "dy": 5.19,
-    "size": 9.5,
-    "text": "4. We draw attention to Note 27 to the f"
-   },
-   {
-    "abs_pt": 4.72,
-    "dy": 4.72,
-    "size": 9.5,
-    "text": "Emphasis of Matter"
-   },
-   {
-    "abs_pt": 4.27,
-    "dy": 4.27,
-    "size": 9.5,
-    "text": "of Ethics issued by the ICAI."
-   },
-   {
-    "abs_pt": 3.82,
-    "dy": 3.82,
-    "size": 9.5,
-    "text": "Chartered Accountants of India. We are i"
-   },
-   {
-    "abs_pt": 3.37,
-    "dy": 3.37,
-    "size": 9.5,
-    "text": "3. We conducted our audit in accordance "
-   }
-  ]
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "315bbe2480f682a8",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

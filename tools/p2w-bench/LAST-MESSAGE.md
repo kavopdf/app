@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 05:57 → 06:25 IST · 27 min**
+**29 Dec 2026 · slot 06:55 → running IST · 5 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | d18f7d0f42813e8d |
-| Age of that measurement | 642 min |
+| Age of that measurement | 677 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -28,8 +28,8 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (37 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (38 h ago) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.44%** — mean 6.71 → 14.67 |
 | Regressions | **142** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -40,14 +40,11 @@
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 06:15 | **kept** | 0/None | INSTRUMENT FIX, not a class attempt - attempt 1. report.py printed two different clean counts on one page: the headline 'Documents clean in Google' counted 30 through _record_current (a record is current when its engine is the tree's OR when the word/document.xml it measured is this build's hash), w |
-| 06:32 | **kept** | 0/None | INSTRUMENT FIX, not a class attempt - attempt 1. report.py's 'Live stage now' sentence chose Stage B whenever pending.py printed a number, so on a snapshot-CLEAR tree it printed 'Live stage now: B - the pending list. Google refused 0, LibreOffice refused 0 of 244, pending 129' - the exact deadlock O |
-
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Stage C is open (refusals 0/0 on both renderers, snapshot CLEAR), Google clean 30 of 244,
 > LibreOffice 77 of 244, .txt 242 of 244. No document became clean this run.
@@ -55,28 +52,28 @@
 > What was done and why no clean count moved:
 >
 > 1. LANDED (Stage D): report.py printed two different clean counts on one page - the headline
->    counted 30 through _record_current (a record is current when its engine is the tree's OR when
->    the word/document.xml it measured is this build's hash), while the "Kept attempts vs documents
->    clean" row counted 0 through _same_engine (the engine STRING only), and the line below printed
->    "the other -30" because it subtracted _cl - _cl_full across two different populations.
->    Measured before: clean_all 30, _same_engine 0, _record_current 30, cl_full 30.
->    Fix: both rows use _record_current; the stale count is counted directly in the same population.
->    After: headline 30, row 30, "30 of those 30 ... the other 0". report-only change, regress.py
->    --check PASS. This changes no verdict, so the clean count cannot move from it.
+> counted 30 through _record_current (a record is current when its engine is the tree's OR when
+> the word/document.xml it measured is this build's hash), while the "Kept attempts vs documents
+> clean" row counted 0 through _same_engine (the engine STRING only), and the line below printed
+> "the other -30" because it subtracted _cl - _cl_full across two different populations.
+> Measured before: clean_all 30, _same_engine 0, _record_current 30, cl_full 30.
+> Fix: both rows use _record_current; the stale count is counted directly in the same population.
+> After: headline 30, row 30, "30 of those 30 ... the other 0". report-only change, regress.py
+> --check PASS. This changes no verdict, so the clean count cannot move from it.
 >
 > 2. NO ENGINE ATTEMPT LANDED. Two sub-agents answered the two open questions with numbers:
->    - 413/414/415 (the only three documents that fail ONLY 18_displacement and nothing else):
->      the +9.82 / +21.82 pt offset is reproduced to 0.01 pt from the declared hairline box
->      (w:line=13 exact = 0.6485 pt) against Google's 1.15 em floor (12.649 pt at 11 pt). The
->      general fix is known and has been measured three times (attempts 7, 8/9, 54) and each time
->      lost checks on other documents - attempt 9 lost a check on 29 LO documents, attempt 54 lost
->      1 Google + 2 LO - so it is not re-attempted. The census of its blast radius: 44 documents
->      share the shape, 99 of 244 carry the wider hairline-exact construct (8244 paragraphs).
->    - The two remaining .txt failures (eq-inline-01, Prakashan) are model-side: eq-inline-01 loses
->      three whole drawn lines to PdfToWord's row-mate claim (the 24 Dec mate-attach arm reached
->      t01 100 but failed t04 at 36 lines against a ceiling of 34 and the docx ratchet); Prakashan's
->      12-character deficit is a source-side CID decode artefact (recovering the true characters
->      from the font cmap makes t07 and t12 fail). No TxtWriter change clears either.
+> - 413/414/415 (the only three documents that fail ONLY 18_displacement and nothing else):
+> the +9.82 / +21.82 pt offset is reproduced to 0.01 pt from the declared hairline box
+> (w:line=13 exact = 0.6485 pt) against Google's 1.15 em floor (12.649 pt at 11 pt). The
+> general fix is known and has been measured three times (attempts 7, 8/9, 54) and each time
+> lost checks on other documents - attempt 9 lost a check on 29 LO documents, attempt 54 lost
+> 1 Google + 2 LO - so it is not re-attempted. The census of its blast radius: 44 documents
+> share the shape, 99 of 244 carry the wider hairline-exact construct (8244 paragraphs).
+> - The two remaining .txt failures (eq-inline-01, Prakashan) are model-side: eq-inline-01 loses
+> three whole drawn lines to PdfToWord's row-mate claim (the 24 Dec mate-attach arm reached
+> t01 100 but failed t04 at 36 lines against a ceiling of 34 and the docx ratchet); Prakashan's
+> 12-character deficit is a source-side CID decode artefact (recovering the true characters
+> from the font cmap makes t07 and t12 fail). No TxtWriter change clears either.
 >
 > So the pipeline sits at a research impasse on 18_displacement: the class owns 206 of 244 documents
 > and the ceiling while it is skipped is 38 of 244 against a goal of 243. The lever that would open
@@ -97,21 +94,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-10` | why 413/414/415 fail only 18_displacement at +15.8 p | 06:19 | - | - |
-| `txtA-02` | whether the two remaining .txt t01 failures can be c | 06:19 | 06:19 | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:57 → 06:25 · 27 min |
+| Slot window | 06:55 → running · 5 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 66 |
-| Longest silence | **6.8 min** — from 06:12:22, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **18 min of 27 = 68%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 33 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 4 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -119,9 +112,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `########` |
-| fix - diagnose and change the engine | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -142,4 +133,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-

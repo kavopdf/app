@@ -362,8 +362,64 @@ public final class DocxWriter {
     }
     private static boolean autoCellBoxes() { return LINE_MODE == 2 && autoScopeOk(); }
 
+    /**
+     * THE BOX-EXACT LINE BOX, WITH LIBREOFFICE'S OWN BOX PUT BACK (attempt 55, 29 Dec).
+     *
+     * <p>Attempts 49-52 raised {@code AUTO_LINE_EM} to the face's measured GOOGLE box (DejaVuSerif
+     * 1.2002 em at 10 pt) and cleared 310_court_judgment, 313_power_of_attorney and
+     * 321_auditors_report in Google - but LibreOffice then laid ITS box and lost the same three.
+     * Attempt 53/54 wrote the box under {@code lineRule="exact"}: Google ignores {@code w:line}
+     * there and lays its own {@code r_g*size} (measured: 313 42/42 in Google), LibreOffice honours
+     * it as twips and advances exactly {@code before + w:line/20} = the engine's pitch. That made
+     * LibreOffice advance the pitch, where HEAD's auto construct made it advance
+     * {@code pitch + (LO_BOX - 1.15)*size} - and HEAD PASSES 18_displacement on 370/405 with that
+     * advance. Measured: 370_offer_letter n_out 0->8 worst 4.92, 405 0->3 worst 5.40, both
+     * = (LO_BOX - 1.15) em a line over ~32 and ~14 lines.
+     *
+     * <p>So the construct writes {@code w:line = (r_g + (LO_BOX - AUTO_LINE_EM))*size}, which is
+     * the number that leaves LibreOffice's advance exactly where HEAD had it, and
+     * {@code w:before = pitch - r_g*size}, which makes GOOGLE advance exactly the pitch the page
+     * drew instead of the pitch plus 0.0502 em a line. Measured as a byte arm on the HEAD .docx
+     * (release p2w-boxlo-29dec, suffix boxlo29decA): 310 42/42 Google and 42/42 LibreOffice,
+     * 321 42/42 and 42/42, 370 47/47 LibreOffice (was 18_displacement at attempt 53), 405 42/42
+     * LibreOffice (was 18_displacement at attempt 53).
+     *
+     * <p>Its one cost is 312_affidavit_stamp_paper, which LOST 59_shape_anchor: the construct
+     * moves every paragraph top by 0.0502 em a line and an anchored shape is positioned against
+     * its paragraph. That is a property of the document's structure, not of the document, so the
+     * arm is SCOPED TO A DOCUMENT THAT CARRIES NO ANCHORED SHAPE ({@link #boxExactDocOk}, set in
+     * {@link #write} from the bytes the first pass produced). 16 of 244 documents carry none.
+     */
+    private static final float BOXEXACT_EM = 1.2002f;
+    /** LibreOffice's own single line box for the same face, measured on this pod (29 Dec). */
+    private static final float LO_BOX_EM = 1.1641f;
+    /** True while the document being written carries no anchored shape; see {@link #write}. */
+    private static boolean boxExactDocOk = false;
+    private static boolean boxExactOn() {
+        return !"0".equals(System.getProperty("p2w.boxExact", "1"));
+    }
+    private static boolean boxExactArm() {
+        return boxExactOn() && boxExactDocOk && LINE_MODE == 0;
+    }
+    /** The face of the paragraph's tallest run - the face whose line box the construct writes. */
+    private static boolean boxExactFace(PdfToWord.Para p, float size) {
+        if (!boxExactArm() || size < 9.5f || p == null) return false;
+        String f = null;
+        float best = -1f;
+        for (PdfToWord.Run r : p.runs) {
+            if (r.sizePt > best) { best = r.sizePt; f = r.font; }
+        }
+        for (PdfToWord.Box b : p.boxes) {
+            for (PdfToWord.Run r : b.runs) {
+                if (r.sizePt > best) { best = r.sizePt; f = r.font; }
+            }
+        }
+        return f != null && "DejaVuSerif".equals(faceName(f));
+    }
+
     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
-    private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
+    private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
+                                  boolean boxExact) {
         if (!auto) {
             // THE PITCH BELONGS IN w:line, NOT IN w:before - GOOGLE CHARGES BOTH.
             //
@@ -388,6 +444,17 @@ public final class DocxWriter {
                     + "\" w:lineRule=\"exact\"/>";
         }
         int boxTw = (int) Math.round(AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT);
+        if (boxExact && !widgetAuto()) {
+            // see BOXEXACT_EM: Google lays its own r_g*size box, LibreOffice honours w:line
+            int nb = (int) Math.round((beforeTw + lineTw)
+                    - BOXEXACT_EM * Math.max(1f, size) * TWIPS_PER_PT);
+            int nl = (int) Math.round((BOXEXACT_EM + (LO_BOX_EM - AUTO_LINE_EM))
+                    * Math.max(1f, size) * TWIPS_PER_PT);
+            if (nb >= 0) {
+                return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
+                        + nb + "\" w:after=\"0\" w:line=\"" + nl + "\" w:lineRule=\"exact\"/>";
+            }
+        }
         // THE BOX TAKEN OUT OF w:before MUST BE THE ADVANCE THE READER PUTS BACK.
         //
         // The auto construct moves one line box out of w:before and writes w:line="240" with
@@ -2065,7 +2132,23 @@ public final class DocxWriter {
         docSourcePages = result.report == null ? -1 : result.report.pages;
         docWidgets = result.report == null ? 0 : result.report.widgets;
         censusOut();   // open the diagnostic streams before the first page, not at its end
+        boxExactDocOk = false;
         String documentXml = documentXml(result, ctx);
+        // THE BOX-EXACT ARM'S SCOPE: A DOCUMENT THAT CARRIES NO ANCHORED SHAPE.
+        //
+        // The first pass is HEAD byte for byte (the arm is off). Its own bytes then say whether
+        // the document carries a w:anchor; if it does not, the document is written again with
+        // the arm on. 16 of 244 documents take the second pass, so the cost is 16 documents and
+        // not 244. Measured 29 Dec: the arm gains 310/313/321 and costs 312_affidavit_stamp_paper
+        // 59_shape_anchor, the only document of the 26 it moved that carries anchors among the
+        // documents it makes clean.
+        if (boxExactOn() && LINE_MODE == 0 && !documentXml.contains("wp:anchor")) {
+            boxExactDocOk = true;
+            Ctx ctx2 = new Ctx();
+            ctx2.docName = ctx.docName;
+            documentXml = documentXml(result, ctx2);
+            ctx = ctx2;
+        }
         // What the flow could not express, carried out where the pipeline can see it. A gap
         // that could not be written is not a rendering detail: the line lands somewhere the
         // page never put it, and nothing in the .docx says so.
@@ -6593,7 +6676,8 @@ public final class DocxWriter {
                 // paragraphs was out of schema order. The tab stops themselves are unchanged.
                 .append("<w:tabs>").append(tabs).append("</w:tabs>")
                 .append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, ctx.newPage))
+                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, ctx.newPage,
+                        boxExactFace(p, size)))
                 // A row is laid out by its tab stops, so it must not also be centred or pushed
                 // right: justification would move the first field off the indent the stops are
                 // measured from.
@@ -7659,7 +7743,8 @@ public final class DocxWriter {
         }
         if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
         sb.append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage))
+                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage,
+                        boxExactFace(p, b.size)))
                 .append("<w:ind w:left=\"").append(pIndentTw)
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
         if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
@@ -11320,7 +11405,7 @@ public final class DocxWriter {
                 inner.append("</w:tcPr>")
                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
                         .append("<w:snapToGrid w:val=\"0\"/>")
-                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false));
+                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false, false));
                 // THE CELL'S OWN MEASURE IS A POINT AND A HALF WIDER THAN THE READER GIVES IT.
                 // See GOOGLE_CELL_SLACK_TW: a value the page drew on ONE line that fits its cell
                 // with less than that to spare is broken in half by Google and by nothing else,
@@ -11690,7 +11775,7 @@ public final class DocxWriter {
         float sz = cp.size > 0f ? cp.size : cellSz;
         inner.append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
                 .append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false));
+                .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false, false));
         if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
         inner.append("</w:pPr>");
         if (cp.spans != null && cp.spans.size() > 1 && cp.text.indexOf('\n') < 0) {

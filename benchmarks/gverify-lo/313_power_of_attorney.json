@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/313_power_of_attorney.pdf",
-  "render": "/scratch/tmp/lo-one-974s09jr/313_power_of_attorney.pdf",
+  "render": "/scratch/tmp/lo-one-3wcwhpe0/313_power_of_attorney.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "d18f7d0f42813e8d",
+  "engine": "315bbe2480f682a8",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.5,
-        "worst_dy": 2.7,
+        "med_dy": 0.1,
+        "worst_dy": 2.8,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 30,
@@ -64,7 +64,7 @@
     },
     "23_line_pitch": {
       "source": 18.5,
-      "render": 18.6,
+      "render": 18.7,
       "ok": true
     },
     "25_invisible_text": {
@@ -255,5 +255,5 @@
   "document": "313_power_of_attorney",
   "name": "313_power_of_attorney",
   "source_file": "/scratch/work/p2w/corpus/313_power_of_attorney.pdf",
-  "render_file": "/scratch/tmp/lo-one-974s09jr/313_power_of_attorney.pdf"
+  "render_file": "/scratch/tmp/lo-one-3wcwhpe0/313_power_of_attorney.pdf"
 }
