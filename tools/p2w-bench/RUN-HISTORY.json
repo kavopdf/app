@@ -1,27 +1,5 @@
 [
  {
-  "started_ts": 1798151104.9679692,
-  "started": "03:55",
-  "window_for_claim": 1798151104.9679692,
-  "ended_ts": 1798155391.001154,
-  "ended": "(never)",
-  "attempts": 2,
-  "kept": 0,
-  "agents": [
-   "defeA-01",
-   "defeA-02"
-  ],
-  "docs_improved": 0,
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "class": "",
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 71.4,
-  "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved"
- },
- {
   "agents": [
    "defeA-09",
    "defeB-02"
@@ -1270,6 +1248,27 @@
   "ended_how": "released the slot itself",
   "ended_source": "its own release",
   "duration_min": 24.6,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-10",
+   "txtA-02"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "06:25",
+  "ended_ts": 1798505726.2514052,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "05:57",
+  "started_ts": 1798504064.2671916,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 27.7,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
