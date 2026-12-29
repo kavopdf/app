@@ -2429,10 +2429,17 @@ def main(argv):
             if isinstance(_t, int):
                 _totals[_t] = _totals.get(_t, 0) + 1
             if not (_r.get("failed") or []):
-                # THE SAME ENGINE SCOPE AS THE HEADLINE, for the same reason: a document clean on an
-                # engine that is not in the tree is not this engine's document. Measured 10 Dec: this
-                # row said "10 documents clean" one line under a headline that now says 0.
-                if _same_engine(_r.get("engine"), _tree_h):
+                # THE SAME SCOPE AS THE HEADLINE: `_record_current`, NOT `_same_engine`.
+                #
+                # Measured 29 Dec 2026 on the tree's own store: the headline counted 30 clean
+                # documents through `_record_current` (a record is current when its engine is the
+                # tree's OR when the word/document.xml it measured is the hash this build emits),
+                # while this row counted 0 through `_same_engine` (the engine STRING only) - two
+                # numbers, 30 and 0, on one page, about the same 244 documents. The row was aligned
+                # to the headline on 10 Dec when the headline still used the engine stamp; the
+                # headline moved to the document's own bytes and this row did not follow. Same
+                # predicate as the headline now, so the two cannot disagree again.
+                if _record_current(_n[:-5], _r):
                     _cl += 1
         if _totals:
             _full_total = max(_totals)
@@ -2451,6 +2458,12 @@ def main(argv):
             _chk_now = _gv_ck._checks_now() or ""
         except Exception:
             _chk_now = ""
+        # HOW MANY CLEAN DOCUMENTS CARRY AN OLDER CHECK CODE, COUNTED IN THE SAME POPULATION AS `_cl`.
+        # This was `_cl - _cl_full`, a subtraction between two different populations: `_cl` is scoped
+        # by `_record_current` and `_cl_full` by the check stamp alone. Measured 29 Dec 2026 it
+        # printed "the other -30 carry a verdict from an older check code" - a negative count, and a
+        # number that described neither set. Counted directly instead.
+        _cl_stale = 0
         for _n in os.listdir(_gd):
             if not _n.endswith(".json"):
                 continue
@@ -2463,13 +2476,15 @@ def main(argv):
                     _leg = _r.get("checks")
                     _got = _leg if isinstance(_leg, str) else None
                 if _got != _chk_now:
+                    if not (_r.get("failed") or []) and _record_current(_n[:-5], _r):
+                        _cl_stale += 1
                     continue
             elif _r.get("total") != _full_total:
                 continue
             if not (_r.get("failed") or []):
                 _cl_full += 1
         L.append("| Kept attempts vs documents clean | **%d** classes with a kept attempt, **%d** documents clean - a kept attempt is progress inside a class, not a finished document |" % (_ka, _cl))
-        L.append("| **Clean against the full current set** | **%d** of those %d were scored on the check code in the tree (%s); the other %d carry a verdict from an older check code |" % (_cl_full, _cl, (_chk_now or "unknown")[:14], _cl - _cl_full))
+        L.append("| **Clean against the full current set** | **%d** of those %d were scored on the check code in the tree (%s); the other %d carry a verdict from an older check code |" % (_cl_full, _cl, (_chk_now or "unknown")[:14], _cl_stale))
         # THE PIXEL SCORE ANSWERS "DOES IT LOOK LIKE THE ORIGINAL", which no boolean check does.
         try:
             import csv as _csvmod

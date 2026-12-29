@@ -9080,5 +9080,29 @@
   ],
   "requeues": 0,
   "status": "OPEN"
+ },
+ "INSTRUMENT_report_clean_count_engine_scope": {
+  "attempts": 1,
+  "first_seen": "2026-12-29 00:42",
+  "history": [
+   {
+    "at": "2026-12-29 00:42",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/report.py"
+     ],
+     "last_engine_commit": "f25691a1e"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. report.py printed two different clean counts on one page: the headline 'Documents clean in Google' counted 30 through _record_current (a record is current when its engine is the tree's OR when the word/document.xml it measured is this build's hash), while the row 'Kept attempts vs documents clean' counted 0 through _same_engine (the engine STRING only), and the line below printed 'the other -30' because it subtracted _cl - _cl_full across two different populations. Measured before on the tree's store: clean_all 30, _same_engine 0, _record_current 30, cl_full 30. Fix: the row uses _record_current, and the stale count is counted directly in the same population. After: headline 30, row 30, '30 of those 30 ... the other 0'. No verdict moved (report-only change); regress.py --check PASS."
+   }
+  ],
+  "last_attempt": "2026-12-29T00:42Z",
+  "outcomes": [
+   "kept"
+  ],
+  "state": "open"
  }
 }
