@@ -7717,16 +7717,22 @@
   "state": "open"
  },
  "regression:364_event_ticket": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-29 23:57",
     "outcome": "reverted",
     "reason": "attempt 66 (29 Dec, Stage B): the row reopened when attempt 65 (18_displacement, box-exact exact branch with the 9.5 pt floor dropped) moved this document's 6.5-8.5 pt hairline paragraphs - LibreOffice share@5 1.64 -> 2.23, Google failed set unchanged at 5 (med_dy 50.7 -> 46.9, worst_dy 210.2 -> 60.7). Attempt 66 put the floor back at 9.0 pt: engine 0165878d51ac3e79, 244/244 converted, 18 of 244 word/document.xml moved, all 18 measured in Google (release p2w-att66-floor9-29dec, suffix att66floor9_29decA): 0 documents clean (304 back to 2 failed, 317 back to 1, 392 back to 3), i.e. the state equals attempt 64 - the 9.0-9.5 pt band adds nothing because 317's 9 pt paragraphs are what the floor drop fixed and they are at exactly 9.0 pt. REVERTED to the attempt 65 engine f3f2ab4802b352ad: Google clean 38 of 244, LO 77, refused 0/0, regress PASS. The row stays open: the cost of restoring it is the 2 documents attempt 65 made clean."
+   },
+   {
+    "at": "2026-12-30 01:14",
+    "outcome": "reverted",
+    "reason": "attempt 67 (30 Dec, Stage B): box-exact exact construct extended to TABLE-CELL paragraphs (both cell spacing() call sites passed 0f; boxExactExactEmForFace(face,size) now writes before'=before+box-r_g*size, line'=r_g*size, exact, same eb>=0 guard as the flow arm 64/65). Engine c64c0c9ecdc3db98, 244/244 converted, 46 of 244 word/document.xml moved. Google (gcheck release p2w-att67b-cellbox-30dec, suffix att67b30dec, 10 of the 46 probed: 364 + the 7 LO-worst + the 3 LO-best): 0 lost, 4 gained 23_line_pitch (364 37/42->38/42, 311 42->43, 322 38->39, 360 38->39), displacement falls hard (364 med_dy 46.9->14.2, worst_dy 60.7->23.1; 311 44.5->15.6; 322 90.3->35.2); 18_displacement still fails on all of them. LibreOffice (measure-moved, all 46): 7 WORSE (311 0.88->1.30, 322 0.00->1.48, 326 4.37->4.61, 340 27.67->27.97, 360 52.24->52.82, 365 14.61->14.67, 370 6.14->6.26), 3 BETTER (341 5.80->5.73, 364 2.23->1.99, 374 5.47->4.08), 36 SAME. REVERTED: regress.py --check refuses 7 documents worse, no document becomes clean in Google (no document fails 23_line_pitch alone), so the trade is refused as at attempt 61. Proves the cell hairline line box IS the mechanism of 364's remaining displacement (23_line_pitch is exactly that check) and that the LO baseline shift 0.2*(r_g*size-lineTw) is structural for the construct (2 Dec CELLBOX finding) - no cell-box arm can pass the gate."
    }
   ],
-  "last_attempt": "2026-12-29T18:27Z",
+  "last_attempt": "2026-12-29T19:44Z",
   "outcomes": [
+   "reverted",
    "reverted"
   ],
   "state": "open"
