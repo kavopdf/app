@@ -1,25 +1,6 @@
 [
  {
   "agents": [
-   "hoist page-budget: does the page fit budget see the hoisted ",
-   "hoist discriminator: which stored number separates the 5 ref"
-  ],
-  "attempts": 1,
-  "docs_improved": 0,
-  "ended": "07:57",
-  "ended_ts": 1798252020.8797855,
-  "kept": 0,
-  "started": "07:20",
-  "started_ts": 1798249843.2554464,
-  "window_for_claim": 1798249843.2554464,
-  "ended_how": "released the slot itself (forced)",
-  "ended_source": "its own release",
-  "duration_min": 36.3,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "hoist in-place flush: is it the right next change and where",
    "the eleven open frozen rows: next untried arm and cheapest c"
   ],
@@ -1252,5 +1233,26 @@
   "ended_source": "last heartbeat",
   "duration_min": 34.9,
   "produced_nothing": false
+ },
+ {
+  "agents": [
+   "364A-01",
+   "364B-01"
+  ],
+  "attempts": 2,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798573491.629898,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "00:56",
+  "started_ts": 1798572371.7795935,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 18.7,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
