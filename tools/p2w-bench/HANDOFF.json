@@ -285,11 +285,6 @@
  "context": "Stage D landed this run: report.py's 'documents clean' row and the 'other -30' line now agree with the headline (both use _record_current). No engine change; regress.py --check PASS.",
  "history": [
   {
-   "at": "21:42",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "22:33",
    "how": "forced",
    "plan": ""
@@ -381,6 +376,11 @@
   },
   {
    "at": "06:25",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "12:18",
    "how": "released",
    "plan": ""
   }
@@ -640,7 +640,7 @@
  "plan": "",
  "run": {
   "started": "12:11",
-  "ended": null,
-  "ended_how": null
+  "ended": "12:18",
+  "ended_how": "released"
  }
 }
