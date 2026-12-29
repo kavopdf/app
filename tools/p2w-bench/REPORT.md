@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 05:57 → running IST · 24 min**
+**29 Dec 2026 · slot 05:57 → running IST · 26 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | d18f7d0f42813e8d |
-| Age of that measurement | 639 min |
+| Age of that measurement | 640 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | **Self-check** | **2 disagreement(s)** - next-run evidence: the Next-run block names FINDINGS/29DEC-...-fixer.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-10, txtA-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (37 h ago) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.44%** — mean 6.71 → 14.67 |
 | Regressions | **142** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,6 +42,13 @@
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 06:15 | **kept** | 0/None | INSTRUMENT FIX, not a class attempt - attempt 1. report.py printed two different clean counts on one page: the headline 'Documents clean in Google' counted 30 through _record_current (a record is current when its engine is the tree's OR when the word/document.xml it measured is this build's hash), w |
+| 06:32 | **kept** | 0/None | INSTRUMENT FIX, not a class attempt - attempt 1. report.py's 'Live stage now' sentence chose Stage B whenever pending.py printed a number, so on a snapshot-CLEAR tree it printed 'Live stage now: B - the pending list. Google refused 0, LibreOffice refused 0 of 244, pending 129' - the exact deadlock O |
 
 ## Why nothing moved, in this run's own words
 
@@ -80,12 +87,6 @@
 > narrow gate whose Google AND LibreOffice pass over the 44 shape-A documents is regression-free
 > (not measured - it needs one render pass).
 
-### The run before this one said
-
->
-
-Accounts share 3% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -108,7 +109,7 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 05:57 → running · 24 min |
+| Slot window | 05:57 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 61 |
 | Longest silence | **6.8 min** — from 06:12:22, after `pending.py: reading the pending gate` |

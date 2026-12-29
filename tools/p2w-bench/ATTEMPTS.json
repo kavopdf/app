@@ -9083,10 +9083,10 @@
  },
  "INSTRUMENT_report_clean_count_engine_scope": {
   "attempts": 1,
-  "first_seen": "2026-12-29 00:42",
+  "first_seen": "2026-12-29 06:15",
   "history": [
    {
-    "at": "2026-12-29 00:42",
+    "at": "2026-12-29 06:15",
     "changed": {
      "files": [
       "tools/p2w-bench/report.py"
@@ -9099,7 +9099,7 @@
     "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. report.py printed two different clean counts on one page: the headline 'Documents clean in Google' counted 30 through _record_current (a record is current when its engine is the tree's OR when the word/document.xml it measured is this build's hash), while the row 'Kept attempts vs documents clean' counted 0 through _same_engine (the engine STRING only), and the line below printed 'the other -30' because it subtracted _cl - _cl_full across two different populations. Measured before on the tree's store: clean_all 30, _same_engine 0, _record_current 30, cl_full 30. Fix: the row uses _record_current, and the stale count is counted directly in the same population. After: headline 30, row 30, '30 of those 30 ... the other 0'. No verdict moved (report-only change); regress.py --check PASS."
    }
   ],
-  "last_attempt": "2026-12-29T00:42Z",
+  "last_attempt": "2026-12-29T06:15Z",
   "outcomes": [
    "kept"
   ],
@@ -9107,10 +9107,10 @@
  },
  "INSTRUMENT_report_stage_sentence_read_the_live_list": {
   "attempts": 1,
-  "first_seen": "2026-12-29 00:51",
+  "first_seen": "2026-12-29 06:32",
   "history": [
    {
-    "at": "2026-12-29 00:51",
+    "at": "2026-12-29 06:32",
     "changed": {
      "files": [
       "tools/p2w-bench/report.py"
@@ -9123,7 +9123,7 @@
     "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. report.py's 'Live stage now' sentence chose Stage B whenever pending.py printed a number, so on a snapshot-CLEAR tree it printed 'Live stage now: B - the pending list. Google refused 0, LibreOffice refused 0 of 244, pending 129' - the exact deadlock OWNERSHIP 4p describes (the gate is GATE-SNAPSHOT.json, and pending.py's rows are deferred, not blocking). Measured 29 Dec: snapshot.py CLEAR (68 frozen, 0 open, 0 undecided), pending 129, report said B. Fix: the verdict is read from snapshot.status() (not re-derived), Stage C when the snapshot is CLEAR, and the pending count is printed beside it labelled deferred. After: 'Live stage now: C - new document fixing. Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 129 (deferred, not blocking).' report-only; no verdict moved."
    }
   ],
-  "last_attempt": "2026-12-29T00:51Z",
+  "last_attempt": "2026-12-29T06:32Z",
   "outcomes": [
    "kept"
   ],
