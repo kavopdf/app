@@ -10088,3 +10088,4 @@
 {"t": 1798538024.229076, "ist": "15:23:44", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (8 in this pass)"}
 {"t": 1798538036.0479245, "ist": "15:23:56", "ev": "beat", "d": "p2w.py: scoring 305_vaccination_certificate (10 in this pass)"}
 {"t": 1798538049.0857613, "ist": "15:24:09", "ev": "beat", "d": "p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)"}
+{"t": 1798538060.8940575, "ist": "15:24:20", "ev": "beat", "d": "p2w.py: scoring 311_fir_police_form (2 in this pass)"}
