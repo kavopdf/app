@@ -8954,7 +8954,7 @@
   "state": "open"
  },
  "txt:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-23 01:36",
@@ -8983,12 +8983,18 @@
     },
     "outcome": "reverted",
     "reason": "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines."
+   },
+   {
+    "at": "2026-12-29 17:25",
+    "outcome": "reverted",
+    "reason": "ATTEMPT (29 Dec fixer, this run) - THE EMPTY ToUnicode ENTRY. Prakashan's t01 character deficit is 5 (3x '4', 1 'H', 1 '.'), all glyphs whose /ToUnicode bfchar maps the code to an EMPTY string (<0034> <> in the Gurmukhi CMap, xref 165) - PDFBox getUnicode() returns empty and PdfToWord.processTextPosition returns at ':2346'. The reference reader (PyMuPDF) prints the code point ('4' at 0x34). CHANGE: PdfToWord.processTextPosition - when u is empty after decodeThroughFont, build the string from tp.getCharacterCodes() as chars (0x20..0xFFFF, skipping 0x7f..0x9f). Two side effects measured on the way: (a) it exposed a latent non-transitive comparator at PdfToWord.parasOfGlyphs (if |a.y-b.y|>2 compare y else compare x) which threw 'Comparison method violates its general contract' on Prakashan and failed the conversion - replaced by a banded y (round(y/2)) then x comparator; (b) with both in, Prakashan converts but the .txt now FAILS t07_symbol_counts (1117 vs 1171) and t12_word_invention (23189 vs 60) where at HEAD it failed only t01_word_accuracy. The fallback writes the glyph code as a character for every empty-ToUnicode glyph in the document, which invents ~60 words. REVERTED: worse .txt. Not measured further (the single-document probe already refutes it)."
    }
   ],
   "last": "23 Dec 01:36",
-  "last_attempt": "2026-12-22T22:43Z",
+  "last_attempt": "2026-12-29T11:55Z",
   "last_engine": "d891234b6",
   "outcomes": [
+   "reverted",
    "reverted"
   ],
   "reason": "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines.",
@@ -8996,11 +9002,12 @@
    "attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 98.3->97.5 t12 88->158. Both improve t03/t07 and make t01/t12 worse; reverted, no .txt changed.",
    "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines."
   ],
+  "reset_at": "2026-12-29T11:55Z",
   "state": "skipped",
-  "why": "reached 3 attempts without closing"
+  "why": "re-opened 2026-12-29T11:55Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing"
  },
  "txt:eq-inline-01": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -9055,14 +9062,20 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 3 of 3 (24 Dec, this run) - THE CLAIMED FLAG. Change: PdfToWord.toParagraphs claim loop set b.mate=true (a CLAIM treated as an attachment) -> new Line.claimed; mate is set only in addRowMates where a row-mate is really attached, so a claimed line whose owner never started a one-line paragraph is no longer skipped by the grouping loop. Built 8 s (engine 352e71db1a80d162), corpus converted 244/244 in 4.2 min: 6 .docx changed (041122-Account_Opening_Form, 67_two_col_with_sidebar, 69_two_col_legal_numbered_clauses, Account_Opening_Form_Fillable_filled, eq-inline-01, eq-integral-04). TXT GATE: 240 -> 238 clean of 244 (WORSE). eq-inline-01 t01_word_accuracy is FIXED but t04_structure now FAILS (36 lines vs 33 at HEAD, ceiling 34.5), and two new failures appear: 69_two_col_legal_numbered_clauses and eq-integral-04 both t12_word_invention. Reverted.",
     "total": null
+   },
+   {
+    "at": "2026-12-29 17:25",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4 (29 Dec fixer, this run) - THE STARTCLUSTER GUTTER BOUND: the fallback column detector that exists for 'a page where the columns are already separate lines, so no line spans anything' had never enforced that premise. eq-inline-01's single column of prose has wide-gap equation fragments starting at 319-347 and 409-487, the clusters read as two columns, a gutter lands at 378.17, the line 's = ut + 1at2. Eliminating ... gives v2 = u2 + 2as, which is' is cut there into three segments, the tail becomes a row-mate of a line that is not the first of its paragraph and 'if (line.mate) continue;' drops it (19 source words lost). CHANGE: PdfToWord.java startcluster block - a bound more than a quarter of the page's lines cross (l.x < b-2 && l.right > b+2) is refused. BUILT engine 38b116aec49e3c35, corpus 244/244 converted 2.4 min, 14 of 244 word/document.xml moved. .txt: eq-inline-01 verify_txt 9 passed 3 abstained PASS (t01 92.3 -> 100.0), txt gate 'no document worse'. GOOGLE (gcheck tag p2w-guttercross-29dec suffix guttercross29decA, 13 of 14 measured, 1 not measured): eq-inline-01 34->33, 70_magazine_drop_cap_photo_caption 42->41 (clean -> 18_displacement), checkbox-mixed-07 42->41 (clean -> 18_displacement), 78_mixed_english_devanagari_line 36->35, table-of-contents-dot-leaders 40->37; gains 28_value_overflows_cell_txtpos 38->39 and checkbox-blank-05 39->42 CLEAN. REVERTED: five Google regressions, two of them a clean document made unclean - Google decides (OWNERSHIP 4t). A narrower threshold cannot separate them: the crossing fractions overlap (eq-inline 11/36 = 30.6 %, the five regressions 30-62 %, the two gains 35.6 % and 41 %) and the endNear==0 && startNear==0 signature is shared by eq-inline-01 and checkbox-mixed-07 (which regressed). What this proves: the gutter IS the mechanism that loses the 19 words, and no threshold on the crossing fraction isolates it."
    }
   ],
   "last": "24 Dec 11:08",
-  "last_attempt": "2026-12-24T01:30Z",
+  "last_attempt": "2026-12-29T11:55Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
    "lead",
    "lead",
+   "reverted",
    "reverted"
   ],
   "pending_moved": 1,
@@ -9073,11 +9086,12 @@
    "ATTEMPT 3 of 3 (24 Dec, this run) - THE CLAIMED FLAG. Change: PdfToWord.toParagraphs claim loop set b.mate=true (a CLAIM treated as an attachment) -> new Line.claimed; mate is set only in addRowMates where a row-mate is really attached, so a claimed line whose owner never started a one-line paragraph is no longer skipped by the grouping loop. Built 8 s (engine 352e71db1a80d162), corpus converted 244/244 in 4.2 min: 6 .docx changed (041122-Account_Opening_Form, 67_two_col_with_sidebar, 69_two_col_legal_numbered_clauses, Account_Opening_Form_Fillable_filled, eq-inline-01, eq-integral-04). TXT GATE: 240 -> 238 clean of 244 (WORSE). eq-inline-01 t01_word_accuracy is FIXED but t04_structure now FAILS (36 lines vs 33 at HEAD, ceiling 34.5), and two new failures appear: 69_two_col_legal_numbered_clauses and eq-integral-04 both t12_word_invention. Reverted."
   ],
   "requeues": 0,
+  "reset_at": "2026-12-29T11:55Z",
   "skipped_at": "24 Dec 11:08",
   "state": "skipped",
   "status": "OPEN",
   "suspect": 1,
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-29T11:55Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "txt:eq-matrix-05": {
   "attempts": 2,

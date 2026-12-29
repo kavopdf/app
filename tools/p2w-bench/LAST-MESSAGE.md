@@ -1,62 +1,68 @@
 # P2W Fixer - 29 Dec 2026
 
-slot 16:24 -> running IST (this run, claimed 16:24)
+slot 16:55 → running IST · 34 min
 
 **Stage: C (new document fixing).** Google refused **0 of 244**, LibreOffice refused **0 of 244**.
 The Stage B gate snapshot is **CLEAR** (68 frozen, 0 still open), so Stage C is open.
 
 **Google clean 36 of 244. LibreOffice clean 77 of 244.** Google is the number that counts.
+`.txt` 242 of 244 (2 documents fail `t01_word_accuracy`).
 
-## What this run did
+## What this run did - two attempts, both built and measured, both REVERTED
 
-Stage C had no cheap move, so the work was **Stage D, the pipeline itself**: the commit gate could
-not apply its own rule.
+No change was committed to the engine. Engine `3fd8de454c1d069e` is unchanged, the corpus is
+244/244 warm on it and `docx-moved.py` reads **0 moved**; `regress.py --check` **PASS**.
 
-`regress.py` pops every `HEAD_STALE` row out of `g_before`, and the LibreOffice allowance -
-OWNERSHIP 4t, "a LibreOffice regression is ALLOWED when Google improved on the same document" -
-needs `d in g_before`. A row lands in `HEAD_STALE` exactly when the document's `word/document.xml`
-moved, i.e. for exactly the documents an engine change alters. So the rule could never fire for
-them. Attempt 60 cleared 410/413/414 in Google and the gate could not read its own measurement.
+**Attempt 1 - the startcluster gutter bound (`txt:eq-inline-01`, attempt 4).**
+The 19 words eq-inline-01 loses are cut off by a FALSE COLUMN GUTTER: the fallback detector that
+exists for "a page where the columns are already separate lines, so no line spans anything" had
+never enforced that premise. On this one-column page it clustered equation fragments into two
+"columns" and put a gutter at 378.17 that 11 of the page's 36 lines cross; the line was cut there,
+the tail became a row-mate of a line that is not the first of its paragraph, and
+`if (line.mate) continue;` dropped it. Guard: a bound more than a quarter of the page's lines
+cross is refused. Engine `38b116aec49e3c35`, 14 of 244 `word/document.xml` moved.
+`.txt`: eq-inline-01 `verify_txt.py` **9 passed / 3 abstained PASS** (t01 92.3 -> 100.0); txt gate
+"no document worse". **Google** (`gcheck.py`, tag `p2w-guttercross-29dec`, suffix `guttercross29decA`,
+13 of 14 measured): eq-inline-01 34->33, 70_magazine_drop_cap_photo_caption 42->41 (CLEAN -> failing),
+checkbox-mixed-07 42->41 (CLEAN -> failing), 78_mixed_english_devanagari_line 36->35,
+table-of-contents-dot-leaders 40->37; gains 28_value_overflows_cell_txtpos 38->39 and
+checkbox-blank-05 39->42 CLEAN. **Reverted - five Google regressions, two of them a clean document
+made unclean.** No threshold separates them: the crossing fractions overlap (30.6 % against
+30-62 %) and the endNear==0 && startNear==0 signature is shared with checkbox-mixed-07, which
+regressed.
 
-`HEAD_STALE` held two different rows under one name: one measured on HEAD's own bytes (a real
-`before`) and one measured on bytes no engine emitted (the 20 Dec row, no `before`). HEAD's
-`benchmarks/DOCX-HASHES.json` separates them.
+**Attempt 2 - the empty ToUnicode entry (`txt:Prakashan_Print_Fidelity_Handbook`, attempt 4).**
+Its 5 lost characters are glyphs whose `/ToUnicode` bfchar maps the code to an EMPTY string
+(`<0034> <>`); PyMuPDF prints the code point. Fallback: use the character code when the mapping is
+empty. It exposed a latent non-transitive comparator at `PdfToWord.parasOfGlyphs` (threw
+"Comparison method violates its general contract" and failed the conversion) which was banded; with
+both in, Prakashan converts but the `.txt` **fails `t07_symbol_counts` (1117 vs 1171) and
+`t12_word_invention` (23189 vs 60)** where at HEAD it failed only t01. **Reverted** - the fallback
+invents ~60 words. Single-document probe only; the corpus was not converted with it.
 
-**Landed, 2 commits, both pushed:**
-- `d40c7eb62` - the NO BASELINE loop keeps a `HEAD_STALE` row in `g_before` when the stored
-  verdict's `docxml` equals HEAD's manifest entry, and prints `docx: BASELINE ...`; otherwise it
-  still pops and still prints `docx: NO BASELINE ...`.
-- `c5474c1ad` - `_head_manifest_docxml()` reads the manifest only when it is HEAD's own build
-  (gverify's two proofs); the finding corrected.
+Both attempts are recorded in ATTEMPTS.json (attempt 4/3, row skipped again) and written up in
+FINDINGS/29DEC-THE-GUTTER-IS-THE-MECHANISM-THAT-LOSES-THE-19-WORDS-AND-THE-CROSSING-THRESHOLD-DOES-NOT-ISOLATE-IT-29DEC-fixer.md.
 
-**Measured** (probe: one corpus document copied with a byte-modified `word/document.xml`):
-unpatched -> `docx: NO BASELINE 410_form_xobject_reused`, row dropped from `g_before`; patched ->
-`docx: BASELINE 410_form_xobject_reused`, row kept; manifest stubbed to a wrong sha -> NO BASELINE
-again. `regress.py --check`: **PASS**. txt gate: **GATE PASSED**. `selfcheck.py --save`: clean - 221 tools parsed, 0 broken.
+## Sub-agents: 2 of 2 deployed
 
-**Sub-agents: 2 of 2 deployed.**
-1. Adversarial review of the patch: no loosening for a Google regression. It named two side
-   effects the first write-up had not declared (`HEAD_DISP` is now inside the branch, so
-   `displacement_worse` sees moved rows; `_net` counts a moved document's gain) and the missing
-   manifest freshness guard. All three are now in the finding and the guard is in the code.
-2. Is there an untried lever for `18_displacement` on the 48 documents that fail only it: **no**.
-   26 of the 48 carry a drawn `w:tblBorders/insideH`; the HYPOTHESES.md `next:` line was already
-   attempted ten times as arm15; no engine-visible predicate separates its 4 gains from its 5
-   losses; expected value negative.
+1. **Record question on the trHeight arm.** A trHeight-lowering arm WAS tried: 18 Dec arm B
+   (`rowbucket.py`, atLeast trHeight -15 tw) - LO 9/9/10 unchanged, refused because blanket
+   application moves LibreOffice ink 0.75 pt a row; 19 Dec row-lattice took Google refusals 3->6
+   (refuted); 20 Dec and 21 Dec probes showed lowering the declared height does not pull the row
+   down. Also returned the solo-18 set: 48 documents, 26 carry a drawn insideH, 11 are LO-clean.
+2. **Prakashan t01 diagnosis.** 57 lost tokens are mostly word-boundary artifacts; the character
+   deficit is 5 (3x '4', 1 'H', 1 '.') and those characters are absent from the docx too - a
+   model-side glyph with an empty /ToUnicode, dropped at PdfToWord.processTextPosition:2346.
 
 ## What remains
 
-Google clean is 36 of 244; the target is 243. `18_displacement` is the class - 94.8 share, and
-the only check on 48 documents - and two sub-agent passes now say there is no untried
-Google-safe lever in the record. The .txt half is 242 of 244, both remaining failures engine-side.
-
-Files: FINDINGS/29DEC-REGRESS-STALE-ROW-WAS-TWO-ROWS-THE-LO-ALLOWANCE-COULD-NEVER-FIRE-29DEC-fixer.md,
-FINDINGS/29DEC-regress.py HEAD_STALE kept-row adversarial review-AGENT-29DEC-agent.md,
-FINDINGS/29DEC-18_displacement next lever on the 48 solo docs-AGENT-29DEC-agent.md.
+Google clean 36 of 244 against a target of 243; `18_displacement` still holds 200 of 244. `.txt`
+242 of 244, both remaining failures engine-side. Both `txt:eq-inline-01` and
+`txt:Prakashan_Print_Fidelity_Handbook` are back at the 3-attempt skip limit.
 
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 16:24 → running IST · 22 min**
+**29 Dec 2026 · slot 16:55 → running IST · 34 min**
 
 
 ## Clean count
@@ -66,7 +72,7 @@ FINDINGS/29DEC-18_displacement next lever on the 48 solo docs-AGENT-29DEC-agent.
 | **Documents clean in Google (every applicable check)** | **36** |
 | **Clean - every check offered, derived by truthnow.py** | **36** of 244 |
 | Engine the count describes | 3fd8de454c1d069e |
-| Age of that measurement | 37 min |
+| Age of that measurement | 81 min |
 | Clean across **all** engines | **36** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -78,14 +84,14 @@ FINDINGS/29DEC-18_displacement next lever on the 48 solo docs-AGENT-29DEC-agent.
 
 | Check-instances passing | **9880** of 10639 (92.9%) on 244 documents |
 | Check-instances still failing | **759** |
-| Kept attempts vs documents clean | **52** classes with a kept attempt, **36** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **53** classes with a kept attempt, **36** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **36** of those 36 were scored on the check code in the tree (sha1:7f52ee3e2); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-13 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (48 h ago) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.48%** — mean 6.71 → 14.67 |
 | Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -96,12 +102,21 @@ FINDINGS/29DEC-18_displacement next lever on the 48 solo docs-AGENT-29DEC-agent.
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 17:25 | **reverted** | None/None | ATTEMPT (29 Dec fixer, this run) - THE EMPTY ToUnicode ENTRY. Prakashan's t01 character deficit is 5 (3x '4', 1 'H', 1 '.'), all glyphs whose /ToUnicode bfchar maps the code to an EMPTY string (<0034> <> in the Gurmukhi CMap, xref 165) - PDFBox getUnicode() returns empty and PdfToWord.processTextPos |
+| 17:25 | **reverted** | None/None | ATTEMPT 4 (29 Dec fixer, this run) - THE STARTCLUSTER GUTTER BOUND: the fallback column detector that exists for 'a page where the columns are already separate lines, so no line spans anything' had never enforced that premise. eq-inline-01's single column of prose has wide-gap equation fragments sta |
+
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+>
+>
 > A document DID move this run: Google clean 33 -> 36 of 244.
 >
 > Attempt 60 took attempt 56's Arial auto-box construct unchanged and changed only its SCOPE.
@@ -140,18 +155,19 @@ FINDINGS/29DEC-18_displacement next lever on the 48 solo docs-AGENT-29DEC-agent.
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `regress.py HEAD_STALE kept-row adversarial review` | Explore | 16:44 | - | not recorded |
-| `18_displacement next lever on the 48 solo docs` | Explore | 16:44 | - | not recorded |
+| `18_dA-13` | has a trHeight-lowering arm (0.75 pt per ruled row)  | 17:27 | 17:28 | 1 min |
+| `txtB-01` | where does Prakashan_Print_Fidelity_Handbook lose it | 17:27 | 17:28 | 1 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:24 → running · 22 min |
+| Slot window | 16:55 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 4 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 72 |
+| Longest silence | **17.7 min** — from 17:05:10, after `Stage C: taking the .txt t01 model-side drop (eq-inline-01) - deployin` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **20 min of 32 = 61%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -159,7 +175,9 @@ FINDINGS/29DEC-18_displacement next lever on the 48 solo docs-AGENT-29DEC-agent.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -180,8 +198,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
-
-This run took about 1 h 40 m - claimed 16:24 IST.

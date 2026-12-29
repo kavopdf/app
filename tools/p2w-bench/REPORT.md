@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-29 16:24
+# Fixer report - 2026-12-29 16:55
 
 ```
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 16:24 → running IST · 23 min**
+**29 Dec 2026 · slot 16:55 → running IST · 35 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **36** |
 | **Clean - every check offered, derived by truthnow.py** | **36** of 244 |
 | Engine the count describes | 3fd8de454c1d069e |
-| Age of that measurement | 38 min |
+| Age of that measurement | 81 min |
 | Clean across **all** engines | **36** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -25,14 +25,14 @@
 
 | Check-instances passing | **9880** of 10639 (92.9%) on 244 documents |
 | Check-instances still failing | **759** |
-| Kept attempts vs documents clean | **52** classes with a kept attempt, **36** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **53** classes with a kept attempt, **36** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **36** of those 36 were scored on the check code in the tree (sha1:7f52ee3e2); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-13 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (48 h ago) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.48%** — mean 6.71 → 14.67 |
 | Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,12 +43,21 @@
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 17:25 | **reverted** | None/None | ATTEMPT (29 Dec fixer, this run) - THE EMPTY ToUnicode ENTRY. Prakashan's t01 character deficit is 5 (3x '4', 1 'H', 1 '.'), all glyphs whose /ToUnicode bfchar maps the code to an EMPTY string (<0034> <> in the Gurmukhi CMap, xref 165) - PDFBox getUnicode() returns empty and PdfToWord.processTextPos |
+| 17:25 | **reverted** | None/None | ATTEMPT 4 (29 Dec fixer, this run) - THE STARTCLUSTER GUTTER BOUND: the fallback column detector that exists for 'a page where the columns are already separate lines, so no line spans anything' had never enforced that premise. eq-inline-01's single column of prose has wide-gap equation fragments sta |
+
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+>
+>
 > A document DID move this run: Google clean 33 -> 36 of 244.
 >
 > Attempt 60 took attempt 56's Arial auto-box construct unchanged and changed only its SCOPE.
@@ -87,18 +96,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `regress.py HEAD_STALE kept-row adversarial review` | Explore | 16:44 | - | not recorded |
-| `18_displacement next lever on the 48 solo docs` | Explore | 16:44 | - | not recorded |
+| `18_dA-13` | has a trHeight-lowering arm (0.75 pt per ruled row)  | 17:27 | 17:28 | 1 min |
+| `txtB-01` | where does Prakashan_Print_Fidelity_Handbook lose it | 17:27 | 17:28 | 1 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:24 → running · 23 min |
+| Slot window | 16:55 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 4 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 72 |
+| Longest silence | **17.7 min** — from 17:05:10, after `Stage C: taking the .txt t01 model-side drop (eq-inline-01) - deployin` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **20 min of 32 = 61%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -106,7 +116,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
