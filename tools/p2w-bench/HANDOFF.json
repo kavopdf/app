@@ -276,11 +276,6 @@
  "context": "29 Dec fixer: landed 18_displacement attempt 60 (Arial auto-box, one-sheet scope) - Google clean 36 of 244, LO 77, refused 0/0. Engine 3fd8de454c1d069e; corpus 244/244 converted, 243/243 LO-scored, 244/244 LO verdicts re-measured, Google 3 docs measured via release p2w-arialbox-1page-29dec. Gate PASS, txt gate PASS, selfcheck --save clean. Dead gate branch (ALLOWED-when-Google-improved) documented in FINDINGS/29DEC-18_DISPLACEMENT-ATT60-ARIAL-AUTOBOX-ONE-SHEET-LANDED-29DEC-fixer.md.",
  "history": [
   {
-   "at": "08:09",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "17:58",
    "how": "forced",
    "plan": ""
@@ -372,6 +367,11 @@
   },
   {
    "at": "19:36",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "03:08",
    "how": "released",
    "plan": ""
   }
@@ -631,7 +631,7 @@
  "plan": "",
  "run": {
   "started": "02:02",
-  "ended": null,
-  "ended_how": null
+  "ended": "03:08",
+  "ended_how": "released"
  }
 }
