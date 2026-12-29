@@ -10155,3 +10155,4 @@
 {"t": 1798539198.9746404, "ist": "15:43:18", "ev": "beat", "d": "p2w.py: scoring bus-timetable-station-left-t (8 in this pass)"}
 {"t": 1798539210.8085418, "ist": "15:43:30", "ev": "beat", "d": "p2w.py: scoring checkbox-blank-05 (10 in this pass)"}
 {"t": 1798539223.9685545, "ist": "15:43:43", "ev": "beat", "d": "p2w.py: scoring checkbox-ticked-06 (12 in this pass)"}
+{"t": 1798539235.805945, "ist": "15:43:55", "ev": "beat", "d": "p2w.py: scoring electricity-bill (2 in this pass)"}
