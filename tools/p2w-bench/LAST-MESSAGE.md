@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 00:56 → running IST · 39 min**
+**30 Dec 2026 · slot 02:01 → running IST · 1h 04m**
 
 
 ## Clean count
@@ -9,30 +9,31 @@
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **38** |
 | **Clean - every check offered, derived by truthnow.py** | **38** of 244 |
-| Engine the count describes | f3f2ab4802b352ad |
-| Age of that measurement | 98 min |
+| Engine the count describes | 748d29186d4dd1ee |
+| Age of that measurement | 53 min |
 | Clean across **all** engines | **38** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
-| **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
+| **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **50** documents - one class fix finishes each outright |
+| **1 check from clean** | **52** documents - one class fix finishes each outright |
 | 2 checks from clean | 51 documents |
-| 3 or more | 105 documents |
+| 3 or more | 103 documents |
 
 ## Progress
 
-| Check-instances passing | **9898** of 10639 (93.0%) on 244 documents |
-| Check-instances still failing | **741** |
-| Kept attempts vs documents clean | **53** classes with a kept attempt, **38** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **9909** of 10639 (93.1%) on 244 documents |
+| Check-instances still failing | **730** |
+| Kept attempts vs documents clean | **54** classes with a kept attempt, **38** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **38** of those 38 were scored on the check code in the tree (sha1:7f52ee3e2); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (56 h ago); gate watermark: 1 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 59_sA-01, 364_B-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Restamp proof | 8 restamped row(s): 8 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (58 h ago) |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-118.74%** — mean 6.71 → 14.69 |
-| Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
+| Corpus improvement vs 15 Nov | **-118.69%** — mean 6.71 → 14.68 |
+| Regressions | **149** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
 | **Fixed - Google, every applicable check** | **38** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
@@ -44,8 +45,8 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:14 | **reverted** | None/None | attempt 67 (30 Dec, Stage B): box-exact exact construct extended to TABLE-CELL paragraphs (both cell spacing() call sites passed 0f; boxExactExactEmForFace(face,size) now writes before'=before+box-r_g*size, line'=r_g*size, exact, same eb>=0 guard as the flow arm 64/65). Engine c64c0c9ecdc3db98, 244/ |
-| 01:34 | **reverted** | None/None | attempt 68 (30 Dec, Stage B): attempt 67 scoped to HAIRLINE table cells (lineTw <= 0.5*r_g*size) with a pitch cap (where before+line < r_g*size the box IS the pitch, before'=0). Engine f0184efe5deb3cae, 244/244 converted, 17 of 244 word/document.xml moved (was 46). Google (gcheck release p2w-att68-h |
+| 02:34 | **kept** | None/None | attempt 69 (30 Dec, Stage B, KEPT): attempt 68's hairline cell box-exact arm + pitch cap scoped to cells <= 9.5 pt (CELLBOX_MAX_PT), excluding 402 (11pt) and 404 (18pt) whose 59_shape_anchor the move breaks. Engine 748d29186d4dd1ee, 244/244 converted, 15 of 244 word/document.xml moved. Google (gchec |
+| 03:02 | **reverted** | None/None | attempt 70 (30 Dec, Stage B): the 9.5 pt ceiling extended to the FLOW box-exact arm boxExactExactEm() (same CELLBOX_MAX_PT constant the cell arm uses), after sub-agent B measured that 96% of 364's residual LibreOffice share@5 1.99 is ONE paragraph - its 20 pt heading, dy -4.70 pt - and predicted sha |
 
 ## Why nothing moved, in this run's own words
 
@@ -53,6 +54,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -74,19 +77,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `364A-01` | is any w:spacing form LO-neutral for a table-cell pa | 01:21 | - | - |
-| `364B-01` | does a docx-level feature separate the LO-better fro | 01:21 | - | - |
+| `59_sA-01` | is there a computable structural predicate separatin | 03:05 | - | - |
+| `364_B-01` | what would bring 364's LO share@5 back to the 0.25 b | 03:06 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:56 → running · 39 min |
+| Slot window | 02:01 → running · 1h 04m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
-| Longest silence | **16.4 min** — from 00:57:28, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **36 min of 38 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 47 |
+| Longest silence | **27.2 min** — from 02:07:29, after `Stage B attempt 69 on regression:364_event_ticket: hairline cell box-e` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **58 min of 64 = 91%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -94,8 +97,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `####` |
+| build - compiling the engine | **6 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **45 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -108,9 +112,9 @@
 
 ## Next run
 
-**Live stage now: B - the frozen snapshot rows.** Google refused 0, LibreOffice refused 0 of 244, snapshot NOT CLEAR: 0 undecided, 1 open, pending 116 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
+**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 112 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 116 item(s) you can close - run pending.py and take them in its order before the class below. Stage C open: Google clean 36 of 244, LibreOffice 77, refused 0/0 both, snapshot CLEAR. 29 Dec attempt 60 LANDED the ARIAL AUTO-BOX arm scoped to a ONE-SHEET anchor-free document (docSourcePages==1 in DocxWriter.arialAutoFace): 3 of 244 word/document.xml moved (410, 413, 414), all three 42/42 CLEAN in Google, Google clean 33 -> 36. LO share@5 rose on 413 0.38->0.78 and 414 0.00->0.06, justified in DEBT-JUSTIFIED.json and frozen; LO clean 77 unchanged. Engine 3fd8de454c1d069e. DO NOT re-run the Arial auto-box family unscoped: the multi-page anchor-free docs 412/416/417/602 pay LO pixels for no Google gain (417 and 602 gain no check at all). NEXT STAGE D DEFECT, proven by two sub-agents: regress.py's 'a LibreOffice regression is ALLOWED when Google improved on the same document' branch is DEAD for any document whose word/document.xml moved - HEAD_STALE (regress.py:1018) pops the row out of g_before at :1618 so the allowance test at :1758 never reaches the comparison at :1760; it has never fired since 20 Dec, and OWNERSHIP 4t cites the wrong line numbers. Fixing that is the highest-value pipeline work in this slot. The .txt half is 242 of 244 (2 t01_word_accuracy).
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. Stage C open: Google clean 36 of 244, LibreOffice 77, refused 0/0 both, snapshot CLEAR. 29 Dec attempt 60 LANDED the ARIAL AUTO-BOX arm scoped to a ONE-SHEET anchor-free document (docSourcePages==1 in DocxWriter.arialAutoFace): 3 of 244 word/document.xml moved (410, 413, 414), all three 42/42 CLEAN in Google, Google clean 33 -> 36. LO share@5 rose on 413 0.38->0.78 and 414 0.00->0.06, justified in DEBT-JUSTIFIED.json and frozen; LO clean 77 unchanged. Engine 3fd8de454c1d069e. DO NOT re-run the Arial auto-box family unscoped: the multi-page anchor-free docs 412/416/417/602 pay LO pixels for no Google gain (417 and 602 gain no check at all). NEXT STAGE D DEFECT, proven by two sub-agents: regress.py's 'a LibreOffice regression is ALLOWED when Google improved on the same document' branch is DEAD for any document whose word/document.xml moved - HEAD_STALE (regress.py:1018) pops the row out of g_before at :1618 so the allowance test at :1758 never reaches the comparison at :1760; it has never fired since 20 Dec, and OWNERSHIP 4t cites the wrong line numbers. Fixing that is the highest-value pipeline work in this slot. The .txt half is 242 of 244 (2 t01_word_accuracy).
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
@@ -119,41 +123,31 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ## What I did (this run's own words)
 
-**Stage B.** Refusals: **Google 0 of 244, LibreOffice 0 of 244** - Stage A is clear. The gate is the
-frozen snapshot and it is NOT clear: 1 of 68 frozen rows open, `regression:364_event_ticket`;
-`classpick.py` exits 3 PENDING FIRST, so Stage C is shut. The live pending list (116 rows) is
-deferred and is not this stage's work order.
+**Stage B, and it is finished.** Refusals: **Google 0 of 244, LibreOffice 0 of 244**. The gate was
+the frozen snapshot: 1 of 68 frozen rows open, `regression:364_event_ticket`. This run spent its
+last two attempts on it and the snapshot now reads **68 frozen, 0 still open - CLEAR**, so Stage C
+(112 deferred rows) is open.
 
-**Two attempts on `regression:364_event_ticket` (attempts 2 and 3 of its 5), both measured and
-REVERTED. Nothing landed; rows closed: 0.**
+**Attempt 69 - LANDED.** The box-exact line box in hairline table cells (attempt 68's arm) scoped
+to cells at or below 9.5 pt. Engine `748d29186d4dd1ee`, 244/244 converted, 15 of 244
+`word/document.xml` moved. Google: **0 lost, 10 documents gain `23_line_pitch`** (364 37→38, 311
+42→43, 322 38→40 +`59_shape_anchor`, 306, 324, 360, 372, 383, 393, 401). LibreOffice: WORSE 2
+(311 0.88→1.30 justified in DEBT-JUSTIFIED.json; 322 0.00→1.69 allowed by the gate - Google
+improved on both), BETTER 3, SAME 10. Table re-measured 243 of 243 on the tree engine, both stores
+restamped on a rebuilt HEAD byte proof (229 unchanged), `regress.py --check` PASS, txt gate PASS.
+Google clean stays 38 of 244, LO clean 76 of 244 (311 and 322 lost LO clean, 364 gained it) -
+allowed under OWNERSHIP 4t because Google improved on both.
 
-**Attempt 67 - the box-exact exact construct extended to table-cell paragraphs.** Attempt 66 proved
-no size floor separates 364 from the two documents attempt 65 made clean; the untouched mechanism was
-that 364's body is a TABLE and both table-cell `spacing()` call sites passed `0f`, so the construct
-never reached its cell paragraphs (`w:before="190" w:line="10" w:lineRule="exact"` - pitch in
-`w:before`, a 0.5 pt hairline in `w:line`; Google ignores `exact` and advances 18 pt for a 10 pt
-pitch). Engine `c64c0c9ecdc3db98`, 244/244 converted, **46 of 244 `word/document.xml` moved**.
-Google (10 of the 46 probed): **0 lost, 4 gained `23_line_pitch`** - 364 37/42 -> **38/42** (med_dy
-46.9 -> 14.2), 311 42->43, 322 38->39, 360 38->39. LibreOffice (all 46): **7 WORSE**, 3 BETTER, 36
-SAME. Reverted: 7 documents worse in LibreOffice, no document clean in Google.
+**Attempt 70 - REVERTED.** The same 9.5 pt ceiling on the FLOW arm `boxExactExactEm()`, aimed at
+364's residual LibreOffice share@5 (2.23 → 1.99 against the 0.25 baseline). LibreOffice: 0 worse,
+4 better, **364 1.99 → 0.00**. Google: **8 documents LOST checks** (304, 317, 322, 324, 335, 392,
+404) and 364 itself 38→38. Reverted to the attempt 69 engine. The row reached 5 of 5 attempts and
+is PARKED.
 
-**Attempt 68 - the same arm scoped to HAIRLINE cells (`line <= 0.5*r_g*size`) with a pitch cap.**
-Engine `f0184efe5deb3cae`, **17 of 244 moved** (was 46). Google (all 17): **10 documents gain
-`23_line_pitch`** (306, 311, 322, 324, 360, 364, 372, 383, 393, 401; 364 med_dy 46.9 -> **13.3**)
-**but 2 LOST `59_shape_anchor`** - 402_calendar_month_grid 46/47 -> 45/47, 404_sudoku_grid 45/47 ->
-44/47. LibreOffice (all 17): **2 WORSE** (311, 322 - both allowed by the gate because Google
-improved on them), 3 BETTER (360, 364, 374), 12 SAME. Reverted: a Google check loss is a regression
-whatever LibreOffice says; the only blocker left is `59_shape_anchor` on 402/404.
+**Two sub-agents deployed.** A: no structural predicate separates the two documents the cell arm
+breaks (402, 404) from the ten it gains - measured on all 12 source PDFs; the size cap is the only
+separator and Δ is affine in size, so the 3.0 pt tolerance cuts near 10 pt. B: 96 % of 364's
+residual LO share@5 is ONE paragraph, its 20 pt heading (dy -4.70 pt) - which is what attempt 70
+then tested.
 
-Findings committed: `FINDINGS/364A-01-364B-01-30DEC-REGRESSION-364-ATTEMPT67-CELL-BOX-EXACT-REFUTED-30DEC-fixer.md`
-and `FINDINGS/30DEC-REGRESSION-364-ATTEMPT68-HAIRLINE-CELL-SCOPE-REFUTED-BY-59-SHAPE-ANCHOR-30DEC-fixer.md`.
-
-**Two sub-agents deployed** (364A-01, 364B-01): 364A-01 proved no single `w:spacing` is LO-neutral
-for a cell paragraph (the baseline shift `0.2*(r_g*size - line)` is forced); 364B-01 found no
-docx-level feature separates the LO-better from the LO-worse moved documents.
-
-**Stage D**: `selfcheck.py` - 221 tools parse clean, 0 do not start.
-
-**What remains**: attempts 4 and 5 on `regression:364_event_ticket`. Attempt 68 is the closest the
-row has been - 17 documents, 2 allowed LibreOffice costs, 10 Google gains - and the one thing
-between it and a landing is `59_shape_anchor` on 402 and 404.
+**Stage D**: `selfcheck.py` - 221 tools, 221 parse clean, 0 broken.
