@@ -10447,3 +10447,6 @@
 {"t": 1798547680.271602, "ist": "18:04:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798547687.1311111, "ist": "18:04:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798547816.0022726, "ist": "18:06:56", "ev": "beat", "d": "Stage C open; inspecting 18_displacement scope and the 48 solo docs"}
+{"t": 1798549283.021905, "ist": "18:31:23", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798549283.0511243, "ist": "18:31:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798549289.9239783, "ist": "18:31:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
