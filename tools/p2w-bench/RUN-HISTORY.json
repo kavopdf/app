@@ -1,21 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 1,
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798263573.171823,
-  "kept": 0,
-  "started": "09:57",
-  "started_ts": 1798259259.2783983,
-  "window_for_claim": 1798259259.2783983,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 71.9,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
   "agents": [
    "charA-01",
    "encoB-01"
@@ -1254,5 +1238,23 @@
   "duration_min": 66.4,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798581826.6054704,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "03:22",
+  "started_ts": 1798581165.726129,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 11.0,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
