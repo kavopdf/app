@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/09_stamp_font_not_embedded.pdf",
-  "render": "/scratch/tmp/lo-one-t38c0s87/09_stamp_font_not_embedded.pdf",
+  "render": "/scratch/tmp/lo-one-3ji_kxg0/09_stamp_font_not_embedded.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "3fd8de454c1d069e",
+  "engine": "b473a827dfc723e7",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -255,5 +255,5 @@
   "document": "09_stamp_font_not_embedded",
   "name": "09_stamp_font_not_embedded",
   "source_file": "/scratch/work/p2w/corpus/09_stamp_font_not_embedded.pdf",
-  "render_file": "/scratch/tmp/lo-one-t38c0s87/09_stamp_font_not_embedded.pdf"
+  "render_file": "/scratch/tmp/lo-one-3ji_kxg0/09_stamp_font_not_embedded.pdf"
 }

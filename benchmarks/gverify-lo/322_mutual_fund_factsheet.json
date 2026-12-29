@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/322_mutual_fund_factsheet.pdf",
-  "render": "/scratch/tmp/lo-one-0ukc8cp1/322_mutual_fund_factsheet.pdf",
+  "render": "/scratch/tmp/lo-one-05pwd4_l/322_mutual_fund_factsheet.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "3fd8de454c1d069e",
+  "engine": "b473a827dfc723e7",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -53,7 +53,7 @@
       "ok": true,
       "detail": {
         "med_dy": -1.2,
-        "worst_dy": 1.7,
+        "worst_dy": 3.0,
         "med_dx": 0.5,
         "bad_pages": [],
         "runs_matched": 87,
@@ -230,7 +230,7 @@
     },
     "59_shape_anchor": {
       "source": 71,
-      "render": 71,
+      "render": 70,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -280,5 +280,5 @@
   "document": "322_mutual_fund_factsheet",
   "name": "322_mutual_fund_factsheet",
   "source_file": "/scratch/work/p2w/corpus/322_mutual_fund_factsheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-0ukc8cp1/322_mutual_fund_factsheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-05pwd4_l/322_mutual_fund_factsheet.pdf"
 }

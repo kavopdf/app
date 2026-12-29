@@ -402,8 +402,7 @@ public final class DocxWriter {
         return boxExactOn() && boxExactDocOk && LINE_MODE == 0;
     }
     /** The face of the paragraph's tallest run - the face whose line box the construct writes. */
-    private static boolean boxExactFace(PdfToWord.Para p, float size) {
-        if (!boxExactArm() || size < 9.5f || p == null) return false;
+    private static String tallestFace(PdfToWord.Para p) {
         String f = null;
         float best = -1f;
         for (PdfToWord.Run r : p.runs) {
@@ -414,7 +413,47 @@ public final class DocxWriter {
                 if (r.sizePt > best) { best = r.sizePt; f = r.font; }
             }
         }
+        return f;
+    }
+    /** The face of the paragraph's tallest run - the face whose line box the construct writes. */
+    private static boolean boxExactFace(PdfToWord.Para p, float size) {
+        if (!boxExactArm() || size < 9.5f || p == null) return false;
+        String f = tallestFace(p);
         return f != null && "DejaVuSerif".equals(faceName(f));
+    }
+
+    /**
+     * THE BOX-EXACT LINE BOX IN THE EXACT BRANCH - attempt 64, 29 Dec.
+     *
+     * <p>The construct landed at attempt 55 lives in the AUTO branch of {@link #spacing}: it is
+     * written only where {@code auto} is true (a widget document, or a page the writer already
+     * re-lays because its Google height overflows). The branch that writes MOST of the corpus is
+     * the {@code !auto} one, and it has never had the construct: it writes
+     * {@code w:before = beforeTw, w:line = lineTw, lineRule="exact"}, so Google - which ignores
+     * {@code lineRule="exact"} and lays its own {@code r_g*size} box on top of {@code w:before} -
+     * advances {@code beforeTw + r_g*size} instead of the {@code beforeTw + lineTw} the engine
+     * solved, i.e. {@code (r_g*size - lineTw)} a line, one sign, accumulating down the page.
+     *
+     * <p>So: {@code w:before = (beforeTw + lineTw) - r_g*size}, {@code w:line = r_g*size},
+     * {@code lineRule="exact"}. Google then advances exactly the pitch the page drew; LibreOffice
+     * honours {@code w:line} and still advances {@code before'+w:line' == beforeTw+lineTw} - its
+     * ADVANCE is unchanged from HEAD. The one term that moves in LibreOffice is the baseline,
+     * by {@code 0.2*(lineTw - r_g*size)}; in Google the baseline moves by {@code (lineTw - r_g*size)},
+     * which is exactly the error HEAD already had on line 1 - so the construct turns a growing
+     * error into the constant one HEAD had at the first line.
+     *
+     * <p>{@code r_g} is the face's measured Google line box in em: DejaVuSerif 1.2002 and
+     * DejaVuSans 1.215, both measured on the Google render (attempt 50, 29 Dec). A face with no
+     * measured box returns 0 and the paragraph is written exactly as HEAD writes it.
+     */
+    private static float boxExactExactEm(PdfToWord.Para p, float size) {
+        if (!boxExactOn() || LINE_MODE != 0 || p == null || size < 9.5f) return 0f;
+        String f = tallestFace(p);
+        if (f == null) return 0f;
+        String fn = faceName(f);
+        if ("DejaVuSerif".equals(fn)) return BOXEXACT_EM;
+        if ("DejaVuSans".equals(fn)) return 1.215f;
+        return 0f;
     }
 
     /**
@@ -470,8 +509,18 @@ public final class DocxWriter {
 
     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
-                                  boolean boxExact) {
+                                  float boxExactEm) {
         if (!auto) {
+            // THE BOX-EXACT LINE BOX IN THE EXACT BRANCH (attempt 64). See boxExactExactEm().
+            if (boxExactEm > 0f) {
+                int eb = (int) Math.round((beforeTw + lineTw)
+                        - boxExactEm * Math.max(1f, size) * TWIPS_PER_PT);
+                int el = (int) Math.round(boxExactEm * Math.max(1f, size) * TWIPS_PER_PT);
+                if (eb >= 0) {
+                    return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
+                            + eb + "\" w:after=\"0\" w:line=\"" + el + "\" w:lineRule=\"exact\"/>";
+                }
+            }
             // THE PITCH BELONGS IN w:line, NOT IN w:before - GOOGLE CHARGES BOTH.
             //
             // The engine writes the pitch as `before` plus a hairline `line`, and LibreOffice
@@ -495,11 +544,11 @@ public final class DocxWriter {
                     + "\" w:lineRule=\"exact\"/>";
         }
         int boxTw = (int) Math.round(AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT);
-        if (boxExact && !widgetAuto()) {
+        if (boxExactEm > 0f && !widgetAuto()) {
             // see BOXEXACT_EM: Google lays its own r_g*size box, LibreOffice honours w:line
             int nb = (int) Math.round((beforeTw + lineTw)
-                    - BOXEXACT_EM * Math.max(1f, size) * TWIPS_PER_PT);
-            int nl = (int) Math.round((BOXEXACT_EM + (LO_BOX_EM - AUTO_LINE_EM))
+                    - boxExactEm * Math.max(1f, size) * TWIPS_PER_PT);
+            int nl = (int) Math.round((boxExactEm + (LO_BOX_EM - AUTO_LINE_EM))
                     * Math.max(1f, size) * TWIPS_PER_PT);
             if (nb >= 0) {
                 return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
@@ -6729,7 +6778,9 @@ public final class DocxWriter {
                 .append("<w:snapToGrid w:val=\"0\"/>")
                 .append(spacing(beforeTw, lineTw, size,
                         autoFlowLines() || ctx.autoPage || arialAutoFace(p, size), ctx.newPage,
-                        boxExactFace(p, size)))
+                        (autoFlowLines() || ctx.autoPage || arialAutoFace(p, size))
+                                ? (boxExactFace(p, size) ? BOXEXACT_EM : 0f)
+                                : boxExactExactEm(p, size)))
                 // A row is laid out by its tab stops, so it must not also be centred or pushed
                 // right: justification would move the first field off the indent the stops are
                 // measured from.
@@ -7797,7 +7848,9 @@ public final class DocxWriter {
         sb.append("<w:snapToGrid w:val=\"0\"/>")
                 .append(spacing(beforeTw, lineTw, b.size,
                         autoFlowLines() || ctx.autoPage || arialAutoFace(p, b.size), ctx.newPage,
-                        boxExactFace(p, b.size)))
+                        (autoFlowLines() || ctx.autoPage || arialAutoFace(p, b.size))
+                                ? (boxExactFace(p, b.size) ? BOXEXACT_EM : 0f)
+                                : boxExactExactEm(p, b.size)))
                 .append("<w:ind w:left=\"").append(pIndentTw)
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
         if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
@@ -11458,7 +11511,7 @@ public final class DocxWriter {
                 inner.append("</w:tcPr>")
                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
                         .append("<w:snapToGrid w:val=\"0\"/>")
-                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false, false));
+                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false, 0f));
                 // THE CELL'S OWN MEASURE IS A POINT AND A HALF WIDER THAN THE READER GIVES IT.
                 // See GOOGLE_CELL_SLACK_TW: a value the page drew on ONE line that fits its cell
                 // with less than that to spare is broken in half by Google and by nothing else,
@@ -11828,7 +11881,7 @@ public final class DocxWriter {
         float sz = cp.size > 0f ? cp.size : cellSz;
         inner.append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
                 .append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false, false));
+                .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false, 0f));
         if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
         inner.append("</w:pPr>");
         if (cp.spans != null && cp.spans.size() > 1 && cp.text.indexOf('\n') < 0) {

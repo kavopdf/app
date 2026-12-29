@@ -1338,11 +1338,11 @@
    "attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tblBorders sz=3): every tblBorders w:sz 3 -> 6 and 3 -> 1, one Google render each through gcheck (releases p2w-sz6-29dec / p2w-sz1-29dec, suffixes sz6probe / sz1probe). RESULT: sz=1, sz=3 and sz=6 lay IDENTICALLY - med_dy 20.8, worst_dy 328.3, n_out 274 of the same 305 runs, 46/47, failed 18_displacement on all three. REFUTED: Google's 0.75 pt per-ruled-row charge does not depend on the rule's width. The record is restored to HEAD (git checkout of benchmarks/gverify/341_shipping_manifest.json); no engine change was made and the tree is at 3fd8de454c1d069e, 36 clean Google / 77 clean LO, 0 refused."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-29T13:37Z",
+  "reset_at": "2026-12-29T14:48Z",
   "skipped_at": "29 Dec 18:31",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "re-opened 2026-12-29T13:37Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-29T14:48Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-29T13:37Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

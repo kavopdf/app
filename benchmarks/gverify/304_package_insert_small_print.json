@@ -2,8 +2,8 @@
  "name": "304_package_insert_small_print",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:07:14",
- "docxml": "fbb9d26ca4c3c642ec9f404c4ae03a13839b17f839203888df7bb73f4f44eedf",
+ "at": "2026-12-29T14:52:50",
+ "docxml": "5bdbee1fae878d8b88c85857e2a10d6e6f74df8e509db6adf68e7943258d9ed2",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -13,8 +13,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 128.8,
-  "worst_dy": 243.2,
+  "med_dy": 117.3,
+  "worst_dy": 231.7,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -24,221 +24,215 @@
    {
     "page": 1,
     "runs": 34,
-    "n_out": 34,
+    "n_out": 33,
     "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 243.2,
-    "worst_over_tolerance": 112.07
+    "every_run_out": false,
+    "worst_pt": 231.7,
+    "worst_over_tolerance": 106.77
    }
   ],
-  "n_out": 34,
+  "n_out": 33,
   "out_runs": [
    {
-    "abs_pt": 243.2,
-    "dy": 243.2,
+    "abs_pt": 231.7,
+    "dy": 231.7,
     "size": 6.2,
     "text": "Formulations, Hyderabad. Leaflet revised"
    },
    {
-    "abs_pt": 236.36,
-    "dy": 236.36,
+    "abs_pt": 224.86,
+    "dy": 224.86,
     "size": 6.2,
     "text": "Marketing authorisation holder: Shreeji "
    },
    {
-    "abs_pt": 229.52,
-    "dy": 229.52,
+    "abs_pt": 218.02,
+    "dy": 218.02,
     "size": 6.2,
     "text": "containing hypromellose, titanium dioxid"
    },
    {
-    "abs_pt": 222.68,
-    "dy": 222.68,
+    "abs_pt": 211.18,
+    "dy": 211.18,
     "size": 6.2,
     "text": "starch glycolate, colloidal anhydrous si"
    },
    {
-    "abs_pt": 215.83,
-    "dy": 215.83,
+    "abs_pt": 204.33,
+    "dy": 204.33,
     "size": 6.2,
     "text": "potassium clavulanate). The other ingred"
    },
    {
-    "abs_pt": 208.99,
-    "dy": 208.99,
+    "abs_pt": 197.49,
+    "dy": 197.49,
     "size": 6.2,
     "text": "Each tablet contains 500 mg amoxicillin "
    },
    {
-    "abs_pt": 202.05,
-    "dy": 202.05,
+    "abs_pt": 190.55,
+    "dy": 190.55,
     "size": 6.8,
     "text": "6. Contents of the pack"
    },
    {
-    "abs_pt": 194.71,
-    "dy": 194.71,
+    "abs_pt": 183.21,
+    "dy": 183.21,
     "size": 6.2,
     "text": "pharmacist."
    },
    {
-    "abs_pt": 187.87,
-    "dy": 187.87,
+    "abs_pt": 176.37,
+    "dy": 176.37,
     "size": 6.2,
     "text": "after the expiry date on the carton and "
    },
    {
-    "abs_pt": 181.03,
-    "dy": 181.03,
+    "abs_pt": 169.53,
+    "dy": 169.53,
     "size": 6.2,
     "text": "Keep out of the sight and reach of child"
    },
    {
-    "abs_pt": 174.09,
-    "dy": 174.09,
+    "abs_pt": 162.59,
+    "dy": 162.59,
     "size": 6.8,
     "text": "5. How to store Amoxil"
    },
    {
-    "abs_pt": 166.74,
-    "dy": 166.74,
+    "abs_pt": 155.24,
+    "dy": 155.24,
     "size": 6.2,
     "text": "10,000): serious allergic reactions, con"
    },
    {
-    "abs_pt": 159.9,
-    "dy": 159.9,
+    "abs_pt": 148.4,
+    "dy": 148.4,
     "size": 6.2,
     "text": "1 in 1,000): reversible increase in live"
    },
    {
-    "abs_pt": 153.06,
-    "dy": 153.06,
+    "abs_pt": 141.56,
+    "dy": 141.56,
     "size": 6.2,
     "text": "thrush. Uncommon (up to 1 in 100): dizzi"
    },
    {
-    "abs_pt": 146.22,
-    "dy": 146.22,
+    "abs_pt": 134.72,
+    "dy": 134.72,
     "size": 6.2,
     "text": "them. Common (may affect up to 1 in 10 p"
    },
    {
-    "abs_pt": 139.38,
-    "dy": 139.38,
+    "abs_pt": 127.88,
+    "dy": 127.88,
     "size": 6.2,
     "text": "Like all medicines, this medicine can ca"
    },
    {
-    "abs_pt": 132.44,
-    "dy": 132.44,
+    "abs_pt": 120.94,
+    "dy": 120.94,
     "size": 6.8,
     "text": "4. Possible side effects"
    },
    {
-    "abs_pt": 125.09,
-    "dy": 125.09,
+    "abs_pt": 113.59,
+    "dy": 113.59,
     "size": 6.2,
     "text": "Do not crush or chew. Complete the full "
    },
    {
-    "abs_pt": 118.25,
-    "dy": 118.25,
+    "abs_pt": 106.75,
+    "dy": 106.75,
     "size": 6.2,
     "text": "tablet twice a day. Swallow the tablet w"
    },
    {
-    "abs_pt": 111.41,
-    "dy": 111.41,
+    "abs_pt": 99.91,
+    "dy": 99.91,
     "size": 6.2,
     "text": "Always take this medicine exactly as you"
    },
    {
-    "abs_pt": 104.47,
-    "dy": 104.47,
+    "abs_pt": 92.97,
+    "dy": 92.97,
     "size": 6.8,
     "text": "3. How to take Amoxil"
    },
    {
-    "abs_pt": 97.13,
-    "dy": 97.13,
+    "abs_pt": 85.63,
+    "dy": 85.63,
     "size": 6.2,
     "text": "antibiotic with a yellowing of the skin "
    },
    {
-    "abs_pt": 90.29,
-    "dy": 90.29,
+    "abs_pt": 78.79,
+    "dy": 78.79,
     "size": 6.2,
     "text": "any of the other ingredients; or if you "
    },
    {
-    "abs_pt": 83.44,
-    "dy": 83.44,
+    "abs_pt": 71.94,
+    "dy": 71.94,
     "size": 6.2,
     "text": "Do not take Amoxil if you are allergic t"
    },
    {
-    "abs_pt": 76.51,
-    "dy": 76.51,
+    "abs_pt": 65.01,
+    "dy": 65.01,
     "size": 6.8,
     "text": "2. What you need to know before you take"
    },
    {
-    "abs_pt": 69.16,
-    "dy": 69.16,
+    "abs_pt": 57.66,
+    "dy": 57.66,
     "size": 6.2,
     "text": "urinary tract, the skin and soft tissue,"
    },
    {
-    "abs_pt": 62.32,
-    "dy": 62.32,
+    "abs_pt": 50.82,
+    "dy": 50.82,
     "size": 6.2,
     "text": "in adults and children to treat infectio"
    },
    {
-    "abs_pt": 55.48,
-    "dy": 55.48,
+    "abs_pt": 43.98,
+    "dy": 43.98,
     "size": 6.2,
     "text": "Amoxil is an antibiotic that works by ki"
    },
    {
-    "abs_pt": 48.54,
-    "dy": 48.54,
+    "abs_pt": 37.04,
+    "dy": 37.04,
     "size": 6.8,
     "text": "1. What Amoxil is and what it is used fo"
    },
    {
-    "abs_pt": 41.2,
-    "dy": 41.2,
+    "abs_pt": 29.7,
+    "dy": 29.7,
     "size": 6.2,
     "text": "important information for you."
    },
    {
-    "abs_pt": 34.36,
-    "dy": 34.36,
+    "abs_pt": 22.86,
+    "dy": 22.86,
     "size": 6.2,
     "text": "Read all of this leaflet carefully befor"
    },
    {
-    "abs_pt": 27.18,
-    "dy": 27.18,
+    "abs_pt": 15.68,
+    "dy": 15.68,
     "size": 7.5,
     "text": "film-coated tablets"
    },
    {
-    "abs_pt": 18.58,
-    "dy": 18.58,
+    "abs_pt": 7.08,
+    "dy": 7.08,
     "size": 7.5,
     "text": "Amoxil 625 \u2014 amoxicillin 500 mg and clav"
-   },
-   {
-    "abs_pt": 9.49,
-    "dy": 9.49,
-    "size": 10.0,
-    "text": "PACKAGE LEAFLET: INFORMATION FOR THE USE"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "b473a827dfc723e7",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

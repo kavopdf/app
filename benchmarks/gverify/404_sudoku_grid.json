@@ -2,21 +2,19 @@
  "name": "404_sudoku_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:15:04",
- "docxml": "075fe31858b41a58fffa3a341dadd5ddf3fc48cabd6a22cf942e4cc4e33fb3f9",
- "passed": 43,
+ "at": "2026-12-29T14:53:56",
+ "docxml": "e22922f3f38eac6527737833bd33779ec92521194c258e72f0e286ffb491e553",
+ "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
-  "23_line_pitch",
-  "43_within_10pt_x",
-  "47_margins"
+  "23_line_pitch"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 96.9,
-  "worst_dy": 394.3,
+  "med_dy": 80.5,
+  "worst_dy": 113.9,
   "med_dx": 0.2,
   "bad_pages": [
    0
@@ -26,215 +24,209 @@
    {
     "page": 1,
     "runs": 33,
-    "n_out": 33,
+    "n_out": 32,
     "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 394.28,
-    "worst_over_tolerance": 87.62
+    "every_run_out": false,
+    "worst_pt": 113.93,
+    "worst_over_tolerance": 45.77
    }
   ],
-  "n_out": 33,
+  "n_out": 32,
   "out_runs": [
    {
-    "abs_pt": 394.28,
-    "dy": 394.28,
+    "abs_pt": 113.93,
+    "dy": 113.93,
     "size": 18.0,
     "text": "8"
    },
    {
-    "abs_pt": 130.28,
-    "dy": 130.28,
+    "abs_pt": 113.93,
+    "dy": 113.93,
     "size": 18.0,
     "text": "7"
    },
    {
-    "abs_pt": 130.28,
-    "dy": 130.28,
+    "abs_pt": 113.93,
+    "dy": 113.93,
     "size": 18.0,
     "text": "9"
    },
    {
-    "abs_pt": 128.49,
-    "dy": 128.49,
+    "abs_pt": 112.14,
+    "dy": 112.14,
     "size": 7.0,
     "text": "Difficulty: medium | Puzzle no. 4471 | A"
    },
    {
-    "abs_pt": 121.93,
-    "dy": 121.93,
+    "abs_pt": 105.58,
+    "dy": 105.58,
     "size": 18.0,
     "text": "4"
    },
    {
-    "abs_pt": 121.93,
-    "dy": 121.93,
+    "abs_pt": 105.58,
+    "dy": 105.58,
     "size": 18.0,
     "text": "1"
    },
    {
-    "abs_pt": 121.93,
-    "dy": 121.93,
+    "abs_pt": 105.58,
+    "dy": 105.58,
     "size": 18.0,
     "text": "9"
    },
    {
-    "abs_pt": 121.93,
-    "dy": 121.93,
+    "abs_pt": 105.58,
+    "dy": 105.58,
     "size": 18.0,
     "text": "5"
    },
    {
-    "abs_pt": 113.58,
-    "dy": 113.58,
+    "abs_pt": 97.23,
+    "dy": 97.23,
     "size": 18.0,
     "text": "6"
    },
    {
-    "abs_pt": 113.58,
-    "dy": 113.58,
+    "abs_pt": 97.23,
+    "dy": 97.23,
     "size": 18.0,
     "text": "2"
    },
    {
-    "abs_pt": 113.58,
-    "dy": 113.58,
+    "abs_pt": 97.23,
+    "dy": 97.23,
     "size": 18.0,
     "text": "8"
    },
    {
-    "abs_pt": 105.23,
-    "dy": 105.23,
+    "abs_pt": 88.88,
+    "dy": 88.88,
     "size": 18.0,
     "text": "7"
    },
    {
-    "abs_pt": 105.23,
-    "dy": 105.23,
+    "abs_pt": 88.88,
+    "dy": 88.88,
     "size": 18.0,
     "text": "2"
    },
    {
-    "abs_pt": 105.23,
-    "dy": 105.23,
+    "abs_pt": 88.88,
+    "dy": 88.88,
     "size": 18.0,
     "text": "6"
    },
    {
-    "abs_pt": 96.88,
-    "dy": 96.88,
+    "abs_pt": 80.53,
+    "dy": 80.53,
     "size": 18.0,
     "text": "4"
    },
    {
-    "abs_pt": 96.88,
-    "dy": 96.88,
-    "size": 18.0,
-    "text": "3"
-   },
-   {
-    "abs_pt": 96.88,
-    "dy": 96.88,
-    "size": 18.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 88.53,
-    "dy": 88.53,
+    "abs_pt": 80.53,
+    "dy": 80.53,
     "size": 18.0,
     "text": "8"
    },
    {
-    "abs_pt": 88.53,
-    "dy": 88.53,
-    "size": 18.0,
-    "text": "6"
-   },
-   {
-    "abs_pt": 88.53,
-    "dy": 88.53,
+    "abs_pt": 80.53,
+    "dy": 80.53,
     "size": 18.0,
     "text": "3"
    },
    {
-    "abs_pt": 80.18,
-    "dy": 80.18,
-    "size": 18.0,
-    "text": "9"
-   },
-   {
-    "abs_pt": 80.18,
-    "dy": 80.18,
-    "size": 18.0,
-    "text": "6"
-   },
-   {
-    "abs_pt": 79.12,
-    "dy": -79.12,
-    "size": 18.0,
-    "text": "8"
-   },
-   {
-    "abs_pt": 71.83,
-    "dy": 71.83,
-    "size": 18.0,
-    "text": "6"
-   },
-   {
-    "abs_pt": 71.83,
-    "dy": 71.83,
+    "abs_pt": 80.53,
+    "dy": 80.53,
     "size": 18.0,
     "text": "1"
    },
    {
-    "abs_pt": 71.83,
-    "dy": 71.83,
+    "abs_pt": 72.18,
+    "dy": 72.18,
     "size": 18.0,
-    "text": "9"
+    "text": "8"
    },
    {
-    "abs_pt": 71.83,
-    "dy": 71.83,
+    "abs_pt": 72.18,
+    "dy": 72.18,
     "size": 18.0,
-    "text": "5"
+    "text": "6"
    },
    {
-    "abs_pt": 63.48,
-    "dy": 63.48,
-    "size": 18.0,
-    "text": "5"
-   },
-   {
-    "abs_pt": 63.48,
-    "dy": 63.48,
+    "abs_pt": 72.18,
+    "dy": 72.18,
     "size": 18.0,
     "text": "3"
    },
    {
-    "abs_pt": 63.48,
-    "dy": 63.48,
+    "abs_pt": 63.83,
+    "dy": 63.83,
+    "size": 18.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 63.83,
+    "dy": 63.83,
+    "size": 18.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 63.83,
+    "dy": 63.83,
+    "size": 18.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 55.48,
+    "dy": 55.48,
+    "size": 18.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 55.48,
+    "dy": 55.48,
+    "size": 18.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 55.48,
+    "dy": 55.48,
+    "size": 18.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 55.48,
+    "dy": 55.48,
+    "size": 18.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 47.13,
+    "dy": 47.13,
+    "size": 18.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 47.13,
+    "dy": 47.13,
+    "size": 18.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 47.13,
+    "dy": 47.13,
     "size": 18.0,
     "text": "7"
    },
    {
-    "abs_pt": 25.96,
-    "dy": 25.96,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 7.5,
     "text": "Fill every row, column and 3x3 box with "
-   },
-   {
-    "abs_pt": 14.97,
-    "dy": 14.97,
-    "size": 14.0,
-    "text": "SUDOKU - MEDIUM"
-   },
-   {
-    "abs_pt": 7.82,
-    "dy": -7.82,
-    "size": 18.0,
-    "text": "8"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "b473a827dfc723e7",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

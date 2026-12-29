@@ -2,8 +2,8 @@
  "name": "306_clinical_protocol_synopsis",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:14:58",
- "docxml": "7b3bbdfe0e24ce4cc247680a7c41d0cf55783580636f1d94bc7bcae47d35900f",
+ "at": "2026-12-29T14:52:55",
+ "docxml": "f8d42761a1f80adcd27977cb6fed912f2c49c7635d9876f543ab0311095ded2a",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -14,8 +14,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 96.2,
-  "worst_dy": 202.8,
+  "med_dy": 81.1,
+  "worst_dy": 187.6,
   "med_dx": 0.2,
   "bad_pages": [
    0
@@ -25,257 +25,257 @@
    {
     "page": 1,
     "runs": 75,
-    "n_out": 75,
+    "n_out": 74,
     "budget": 4,
-    "every_run_out": true,
-    "worst_pt": 202.76,
-    "worst_over_tolerance": 77.24
+    "every_run_out": false,
+    "worst_pt": 187.61,
+    "worst_over_tolerance": 71.47
    }
   ],
-  "n_out": 75,
+  "n_out": 74,
   "out_runs": [
    {
-    "abs_pt": 202.76,
-    "dy": 202.76,
+    "abs_pt": 187.61,
+    "dy": 187.61,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 193.97,
-    "dy": 193.97,
+    "abs_pt": 178.82,
+    "dy": 178.82,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 179.97,
-    "dy": 179.97,
+    "abs_pt": 164.82,
+    "dy": 164.82,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 179.97,
-    "dy": 179.97,
+    "abs_pt": 164.82,
+    "dy": 164.82,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 179.97,
-    "dy": 179.97,
+    "abs_pt": 164.82,
+    "dy": 164.82,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 179.97,
-    "dy": 179.97,
+    "abs_pt": 164.82,
+    "dy": 164.82,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 179.97,
-    "dy": 179.97,
+    "abs_pt": 164.82,
+    "dy": 164.82,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 169.54,
-    "dy": 169.54,
+    "abs_pt": 154.39,
+    "dy": 154.39,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 146.76,
-    "dy": 146.76,
+    "abs_pt": 131.61,
+    "dy": 131.61,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 146.76,
-    "dy": 146.76,
+    "abs_pt": 131.61,
+    "dy": 131.61,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 146.76,
-    "dy": 146.76,
+    "abs_pt": 131.61,
+    "dy": 131.61,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 141.54,
-    "dy": 141.54,
+    "abs_pt": 126.39,
+    "dy": 126.39,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 137.97,
-    "dy": 137.97,
+    "abs_pt": 122.82,
+    "dy": 122.82,
     "size": 7.5,
     "text": "Adverse events"
    },
    {
-    "abs_pt": 132.76,
-    "dy": 132.76,
+    "abs_pt": 117.61,
+    "dy": 117.61,
     "size": 7.5,
     "text": "Haematology"
    },
    {
-    "abs_pt": 127.54,
-    "dy": 127.54,
+    "abs_pt": 112.39,
+    "dy": 112.39,
     "size": 7.5,
     "text": "ACQ-5"
    },
    {
-    "abs_pt": 127.54,
-    "dy": 127.54,
+    "abs_pt": 112.39,
+    "dy": 112.39,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 127.54,
-    "dy": 127.54,
+    "abs_pt": 112.39,
+    "dy": 112.39,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 122.33,
-    "dy": 122.33,
+    "abs_pt": 107.18,
+    "dy": 107.18,
     "size": 7.5,
     "text": "FEV1"
    },
    {
-    "abs_pt": 122.33,
-    "dy": 122.33,
+    "abs_pt": 107.18,
+    "dy": 107.18,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 117.11,
-    "dy": 117.11,
+    "abs_pt": 101.96,
+    "dy": 101.96,
     "size": 7.5,
     "text": "Randomisation"
    },
    {
-    "abs_pt": 113.54,
-    "dy": 113.54,
+    "abs_pt": 98.39,
+    "dy": 98.39,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 113.54,
-    "dy": 113.54,
+    "abs_pt": 98.39,
+    "dy": 98.39,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 113.54,
-    "dy": 113.54,
+    "abs_pt": 98.39,
+    "dy": 98.39,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 111.9,
-    "dy": 111.9,
+    "abs_pt": 96.75,
+    "dy": 96.75,
     "size": 7.5,
     "text": "Medical history"
    },
    {
-    "abs_pt": 108.33,
-    "dy": 108.33,
+    "abs_pt": 93.18,
+    "dy": 93.18,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 106.68,
-    "dy": 106.68,
+    "abs_pt": 91.53,
+    "dy": 91.53,
     "size": 7.5,
     "text": "Informed consent"
    },
    {
-    "abs_pt": 101.47,
-    "dy": 101.47,
+    "abs_pt": 86.32,
+    "dy": 86.32,
     "size": 7.5,
     "text": "Week"
    },
    {
-    "abs_pt": 101.47,
-    "dy": 101.47,
+    "abs_pt": 86.32,
+    "dy": 86.32,
     "size": 7.5,
     "text": "-2"
    },
    {
-    "abs_pt": 101.47,
-    "dy": 101.47,
+    "abs_pt": 86.32,
+    "dy": 86.32,
     "size": 7.5,
     "text": "0"
    },
    {
-    "abs_pt": 101.47,
-    "dy": 101.47,
+    "abs_pt": 86.32,
+    "dy": 86.32,
     "size": 7.5,
     "text": "2"
    },
    {
-    "abs_pt": 101.47,
-    "dy": 101.47,
+    "abs_pt": 86.32,
+    "dy": 86.32,
     "size": 7.5,
     "text": "4"
    },
    {
-    "abs_pt": 101.47,
-    "dy": 101.47,
+    "abs_pt": 86.32,
+    "dy": 86.32,
     "size": 7.5,
     "text": "8"
    },
    {
-    "abs_pt": 101.47,
-    "dy": 101.47,
+    "abs_pt": 86.32,
+    "dy": 86.32,
     "size": 7.5,
     "text": "12"
    },
    {
-    "abs_pt": 101.47,
-    "dy": 101.47,
+    "abs_pt": 86.32,
+    "dy": 86.32,
     "size": 7.5,
     "text": "16"
    },
    {
-    "abs_pt": 96.25,
-    "dy": 96.25,
+    "abs_pt": 81.1,
+    "dy": 81.1,
     "size": 7.5,
     "text": "Visit"
    },
    {
-    "abs_pt": 96.25,
-    "dy": 96.25,
+    "abs_pt": 81.1,
+    "dy": 81.1,
     "size": 7.5,
     "text": "V1"
    },
    {
-    "abs_pt": 96.25,
-    "dy": 96.25,
+    "abs_pt": 81.1,
+    "dy": 81.1,
     "size": 7.5,
     "text": "V2"
    },
    {
-    "abs_pt": 96.25,
-    "dy": 96.25,
+    "abs_pt": 81.1,
+    "dy": 81.1,
     "size": 7.5,
     "text": "V3"
    },
    {
-    "abs_pt": 96.25,
-    "dy": 96.25,
+    "abs_pt": 81.1,
+    "dy": 81.1,
     "size": 7.5,
     "text": "V4"
    },
    {
-    "abs_pt": 96.25,
-    "dy": 96.25,
+    "abs_pt": 81.1,
+    "dy": 81.1,
     "size": 7.5,
     "text": "V5"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "b473a827dfc723e7",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
-  "render": "/scratch/tmp/lo-one-7x821us1/311_fir_police_form.pdf",
+  "render": "/scratch/tmp/lo-one-4akuyt66/311_fir_police_form.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "3fd8de454c1d069e",
+  "engine": "b473a827dfc723e7",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -53,7 +53,7 @@
       "ok": true,
       "detail": {
         "med_dy": -0.5,
-        "worst_dy": 1.2,
+        "worst_dy": 2.8,
         "med_dx": 0.5,
         "bad_pages": [],
         "runs_matched": 72,
@@ -280,5 +280,5 @@
   "document": "311_fir_police_form",
   "name": "311_fir_police_form",
   "source_file": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
-  "render_file": "/scratch/tmp/lo-one-7x821us1/311_fir_police_form.pdf"
+  "render_file": "/scratch/tmp/lo-one-4akuyt66/311_fir_police_form.pdf"
 }
