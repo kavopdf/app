@@ -1,27 +1,5 @@
 [
  {
-  "started_ts": 1798165116.907444,
-  "started": "07:48",
-  "window_for_claim": 1798165116.907444,
-  "ended_ts": 1798165902.5169218,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [
-   "defeA-03",
-   "defeB-03"
-  ],
-  "docs_improved": 0,
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "class": "",
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - cleared by a force release",
-  "duration_min": 13.1,
-  "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
- },
- {
   "agents": [],
   "attempts": 1,
   "class": "",
@@ -1275,5 +1253,26 @@
   "ended_how": "killed - released by a later run",
   "duration_min": 35.2,
   "produced_nothing": false
+ },
+ {
+  "started_ts": 1798516177.181606,
+  "started": "09:19",
+  "ended_ts": 1798516928.0134118,
+  "ended": "(never)",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [
+   "pendratchet-currency-audit-01",
+   "gatecold-pod-manifest-check-01"
+  ],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "ended_source": "last heartbeat",
+  "ended_how": "killed - released by a later run",
+  "duration_min": 12.5,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
 ]
