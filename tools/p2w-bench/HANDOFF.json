@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "txtA-01",
-   "class": "txt",
-   "angle": "A",
-   "question": "the two remaining .txt t01_word_accuracy failures: mechanism and whether a narrow TxtWriter change clears them",
-   "expected": "13:05",
-   "deployed": "12:25",
-   "status": "landed",
-   "finding": "FINDINGS/28DEC-TXT-AGENT-THE-TWO-REMAINING-FAILURES-ARE-MODEL-AND-CAP-28DEC-agent.md",
-   "deployed_at": "2026-12-28T12:25",
-   "landed_at": "2026-12-28T12:25"
-  },
-  {
-   "id": "04_cA-02",
-   "class": "04_chars_missing",
-   "angle": "A",
-   "question": "what mechanism causes 04_chars_missing on the 61 documents failing it, and is one general untried engine lever left",
-   "expected": "done: 50 of 61 carry wps:txbx (33 fully hoistable), 11 are eq/script loss in the docx; ledger 2 of 3 attempts used",
-   "deployed": "13:42",
-   "status": "landed",
-   "finding": "FINDINGS/28DEC-04_cA-02-CENSUS-04CHARSMISSING-61-DOCS-50-TEXTBOX-11-IN-DOCX-28DEC-agent.md",
-   "deployed_at": "2026-12-28T13:42",
-   "landed_at": "2026-12-28T13:42"
-  },
-  {
    "id": "t01_A-01",
    "class": "t01_word_accuracy",
    "angle": "A",
@@ -160,9 +136,10 @@
    "question": "what the 18_displacement failure consists of across the 26 solo documents - table-body drift vs a page-footer tail",
    "expected": "17:44",
    "deployed": "23:39",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-28T23:39"
+   "status": "landed",
+   "finding": "FINDINGS/29DEC-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md",
+   "deployed_at": "2026-12-28T23:39",
+   "landed_at": "2026-12-29T07:50"
   },
   {
    "id": "18_dA-05",
@@ -195,9 +172,10 @@
    "question": "every Google-measured per-face line-box ratio in the record: DejaVuSerif 1.2002, DejaVuSans 1.215, NotoSans 1.362, NotoSansDevanagari 1.304, NotoSerifDevanagari 1.555, NotoSerifTamil 1.561, Liberation Serif/Sans 1.200, Courier New 1.1328, CMR10 1.236, Arial/Times New Roman 1.150",
    "expected": "01:55",
    "deployed": "01:52",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-29T01:52"
+   "status": "landed",
+   "finding": "FINDINGS/29DEC-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md",
+   "deployed_at": "2026-12-29T01:52",
+   "landed_at": "2026-12-29T07:49"
   },
   {
    "id": "18_dB-06",
@@ -277,6 +255,30 @@
    "finding": "FINDINGS/29DEC-18_dA-10-txtA-02-18DIS-413-415-HAIRLINE-BOX-AND-TWO-TXT-FAILURES-MODEL-SIDE-29DEC-fixer.md",
    "deployed_at": "2026-12-29T06:19",
    "landed_at": "2026-12-29T06:19"
+  },
+  {
+   "id": "18_dA-11",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "why the box-exact construct did not move 362/413/414/417 - they never enter the auto branch (Arial, hairline-exact branch)",
+   "expected": "07:45",
+   "deployed": "07:49",
+   "status": "landed",
+   "finding": "FINDINGS/29DEC-18_dA-11-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md",
+   "deployed_at": "2026-12-29T07:49",
+   "landed_at": "2026-12-29T07:50"
+  },
+  {
+   "id": "18_dB-07",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "blast radius of extending the auto line box to Arial flow paragraphs: 14 docs / 661 paragraphs, 0 clean docs touched",
+   "expected": "07:45",
+   "deployed": "07:49",
+   "status": "landed",
+   "finding": "FINDINGS/29DEC-18_dB-07-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md",
+   "deployed_at": "2026-12-29T07:49",
+   "landed_at": "2026-12-29T07:50"
   }
  ],
  "context": "Stage D landed this run: report.py's 'documents clean' row and the 'other -30' line now agree with the headline (both use _record_current). No engine change; regress.py --check PASS.",
@@ -390,41 +392,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 129 item(s) you can close - run pending.py and take them in its order before the class below. Stage C is open (refusals 0/0, snapshot CLEAR). Google clean 30/244, LO 77/244, .txt 242/244. 18_displacement is skipped (53 attempts, ceiling 38 of 244 while skipped); its general lever is refuted by measurement (attempts 7, 8/9, 54) - the only opening is a narrow gate over the 44 shape-A docs (FINDINGS/29DEC-18DIS-SHAPE-A-CENSUS-44-DOCS-29DEC-agent.md) measured in Google AND LibreOffice, unmeasured today. The two .txt failures are model-side (FINDINGS/29DEC-18_dA-10-txtA-02-18DIS-413-415-HAIRLINE-BOX-AND-TWO-TXT-FAILURES-MODEL-SIDE-29DEC-fixer.md).",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 126 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is OPEN (skip reset, 54 attempts kept) and attempt 55 LANDED: the box-exact line box with LibreOffice's own box restored, scoped to a document that carries no anchored shape (DocxWriter BOXEXACT_EM/LO_BOX_EM, write() second pass). Google clean 30 -> 33 (310/313/321), LO 77, refused 0/0, engine 315bbe2480f682a8, regress PASS. NEXT ARM (measured by two agents, FINDINGS 18_dA-11 and 18_dB-07): 413/414/417 fail 18_displacement ALONE and are Arial in the HAIRLINE-EXACT branch - the auto line box (w:line=240 auto, before' = before+line-1.15*size*20) would give them n_out 0; corpus-wide that predicate is 14 documents / 661 paragraphs (601 of them 416_many_tiny_pages), ZERO clean documents touched. Test it as a byte arm on 413/414/417 first.",
  "next_class": "",
  "notes": [
-  {
-   "at": "03:45",
-   "text": "agent landed: field / fielC-01 -> FINDINGS/28DEC-fielC-01-FIELD-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-6-28DEC-agent.md"
-  },
-  {
-   "at": "03:45",
-   "text": "agent landed: font / fontC-01 -> FINDINGS/28DEC-fontC-01-FONT-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-8-28DEC-agent.md"
-  },
-  {
-   "at": "04:42",
-   "text": "agent deployed: field / C2 - is the widened floor-guard widget scope a defensible next arm"
-  },
-  {
-   "at": "04:42",
-   "text": "agent deployed: font / C2 - is any defensible arm left for attempts 9 and 10"
-  },
-  {
-   "at": "04:42",
-   "text": "agent landed: field / C2 -> FINDINGS/28DEC-fielC-02-WIDENED-FLOOR-GUARD-WIDGET-SCOPE-IS-NOT-A-DEFENSIBLE-ARM-28DEC-agent.md"
-  },
-  {
-   "at": "04:42",
-   "text": "agent landed: font / C2 -> FINDINGS/28DEC-fontC-02-ONE-ARM-LEFT-THE-TBLPR-NARROWING-SCOPED-TO-THREE-DOCS-28DEC-agent.md"
-  },
-  {
-   "at": "08:10",
-   "text": "agent deployed: defect-group-big:field / A - is there a guard-safe page-1 variant and any untried lever for 51_field_values a"
-  },
-  {
-   "at": "08:10",
-   "text": "agent deployed: defect-group-big:field / B - what run becomes 25_invisible_text and is it a checker artifact"
-  },
   {
    "at": "08:10",
    "text": "28dec fixer: defect-group-big:field 8/10. Attempt 7 (ascent box on the 9-page form, gates at HEAD) reverted: Google 24/47 -> 23/47, lost 25_invisible_text, med_dy -38.7 -> -10.3. Attempt 8 (box scoped to page 1 only) reverted: Google 24/47 unchanged, med_dy -19.5, but regress.py --check refuses 'w:before-first-para 1 now' (google_safe page-1 top gap). Sub-agent A: the guard-safe variant is to gate the auto argument at DocxWriter.java:6514 and :7555 with !(widgetBox() && ctx.newPage) so the first body paragraph of page 1 keeps HEAD's exact box; it is a strict subset of attempt 8 (0 checks gained) and no other untried lever for 51_field_values exists. Sub-agent B: the 25_invisible_text loss is navy #2A2076 text over the navy #2A2076 logo blocks on page 1 - a real occlusion, not a checker artifact. Engine 2adf93eb9e144e04 unchanged."
@@ -632,6 +602,38 @@
   {
    "at": "06:19",
    "text": "agent landed: txt / A -> FINDINGS/29DEC-18DIS-THE-413-415-OFFSET-IS-THE-HAIRLINE-BOX-AND-THE-TWO-TXT-FAILURES-ARE-MODEL-SIDE-29DEC-fixer.md"
+  },
+  {
+   "at": "07:30",
+   "text": "attempt 54 on 18_displacement -> kept (3/244 moved)"
+  },
+  {
+   "at": "07:31",
+   "text": "attempt 55 KEPT: Google 30->33, LO 77, refused 0/0; 3 of 244 docxml moved; regress PASS; LO leg re-measured 244/244 with gverify --lo-stale, table stamped 91f6a3c5c9a62ac7"
+  },
+  {
+   "at": "07:49",
+   "text": "agent deployed: 18_displacement / A - why the box-exact construct did not move 362/413/414/417 - they never enter the "
+  },
+  {
+   "at": "07:49",
+   "text": "agent deployed: 18_displacement / B - blast radius of extending the auto line box to Arial flow paragraphs: 14 docs / "
+  },
+  {
+   "at": "07:49",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/29DEC-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md"
+  },
+  {
+   "at": "07:50",
+   "text": "agent landed: 18_displacement / B -> FINDINGS/29DEC-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md"
+  },
+  {
+   "at": "07:50",
+   "text": "agent landed: 18_dA-11 /  -> FINDINGS/29DEC-18_dA-11-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md"
+  },
+  {
+   "at": "07:50",
+   "text": "agent landed: 18_dB-07 /  -> FINDINGS/29DEC-18_dB-07-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md"
   }
  ],
  "plan": "",

@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 129 item(s) you can close - run pending.py and take them in its order before the class below. Stage C is open (refusals 0/0, snapshot CLEAR). Google clean 30/244, LO 77/244, .txt 242/244. 18_displacement is skipped (53 attempts, ceiling 38 of 244 while skipped); its general lever is refuted by measurement (attempts 7, 8/9, 54) - the only opening is a narrow gate over the 44 shape-A docs (FINDINGS/29DEC-18DIS-SHAPE-A-CENSUS-44-DOCS-29DEC-agent.md) measured in Google AND LibreOffice, unmeasured today. The two .txt failures are model-side (FINDINGS/29DEC-18_dA-10-txtA-02-18DIS-413-415-HAIRLINE-BOX-AND-TWO-TXT-FAILURES-MODEL-SIDE-29DEC-fixer.md).
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 126 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is OPEN (skip reset, 54 attempts kept) and attempt 55 LANDED: the box-exact line box with LibreOffice's own box restored, scoped to a document that carries no anchored shape (DocxWriter BOXEXACT_EM/LO_BOX_EM, write() second pass). Google clean 30 -> 33 (310/313/321), LO 77, refused 0/0, engine 315bbe2480f682a8, regress PASS. NEXT ARM (measured by two agents, FINDINGS 18_dA-11 and 18_dB-07): 413/414/417 fail 18_displacement ALONE and are Arial in the HAIRLINE-EXACT branch - the auto line box (w:line=240 auto, before' = before+line-1.15*size*20) would give them n_out 0; corpus-wide that predicate is 14 documents / 661 paragraphs (601 of them 416_many_tiny_pages), ZERO clean documents touched. Test it as a byte arm on 413/414/417 first.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| txtA-01 | txt | A | the two remaining .txt t01_word_accuracy failures: mechanism and wheth | 12:25 | 13:05 | landed | FINDINGS/28DEC-TXT-AGENT-THE-TWO-REMAINING-FAILURES-ARE-MODEL-AND-CAP-28DEC-agent.md |
-| 04_cA-02 | 04_chars_missing | A | what mechanism causes 04_chars_missing on the 61 documents failing it, | 13:42 | done: 50 of 61 carry wps:txbx (33 fully hoistable), 11 are eq/script loss in the docx; ledger 2 of 3 attempts used | landed | FINDINGS/28DEC-04_cA-02-CENSUS-04CHARSMISSING-61-DOCS-50-TEXTBOX-11-IN-DOCX-28DEC-agent.md |
 | t01_A-01 | t01_word_accuracy | A | why eq-inline-01 loses t01_word_accuracy in the .txt and is there one  | 13:42 | done: the loss is upstream in PdfToWord same-baseline mate claiming (6019/6107/6176), not TxtWriter; t01 skipped at 4 attempts | landed | FINDINGS/28DEC-t01_A-01-WHY-EQ-INLINE-01-LOSES-T01-THE-LOSS-IS-UPSTREAM-28DEC-agent.md |
 | 04_cA-03 | 04_chars_missing | A | does the hoisted Run lose its w:rFonts and w:color, and does that expl | 16:19 | 16:15 | running |  |
 | 04_cB-01 | 04_chars_missing | B | what charge does the hoist page-fit rule not see, and is there a gener | 16:19 | 16:15 | running |  |
@@ -49,10 +47,10 @@ unfinished work, not as a result.
 | 18_dA-03 | 18_displacement | A | is 'no word/footer1.xml part' a valid construct gate for arm15 (inside | 22:14 | 16:05 | landed | FINDINGS/29DEC-18_DISPLACEMENT-ATT52-SIZE-KEYED-AUTO-BOX-CLEARS-THREE-AND-IS-REFUSED-BY-LO-AND-312-29DEC-fixer.md |
 | 18_dB-03 | 18_displacement | B | arm15 corpus blast radius: how many of the 82 drawn-insideH docs fail  | 22:14 | 16:15 | landed | FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md |
 | 18_dA-04 | 18_displacement | A | why the paragraph-level w:pBdr arm loses 59_shape_anchor on 402_calend | 23:39 | 17:40 | landed | FINDINGS/29DEC-18_dA-10-txtA-02-18DIS-413-415-HAIRLINE-BOX-AND-TWO-TXT-FAILURES-MODEL-SIDE-29DEC-fixer.md |
-| 18_dB-04 | 18_displacement | B | what the 18_displacement failure consists of across the 26 solo docume | 23:39 | 17:44 | running |  |
+| 18_dB-04 | 18_displacement | B | what the 18_displacement failure consists of across the 26 solo docume | 23:39 | 17:44 | landed | FINDINGS/29DEC-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md |
 | 18_dA-05 | 18_displacement | A | is there an engine-visible quantity separating the 4 pBdr gains from t | 00:29 | 01:05 | landed | FINDINGS/29DEC-AGENT-NO-ENGINE-VISIBLE-PREDICATE-SEPARATES-PBDR-GAINS-FROM-LOSSES-29DEC-agent.md |
 | 18_dB-05 | 18_displacement | B | what are the 27 solo-18 documents that carry no drawn insideH table | 00:35 | 01:15 | landed | FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md |
-| 18_dA-06 | 18_displacement | A | every Google-measured per-face line-box ratio in the record: DejaVuSer | 01:52 | 01:55 | running |  |
+| 18_dA-06 | 18_displacement | A | every Google-measured per-face line-box ratio in the record: DejaVuSer | 01:52 | 01:55 | landed | FINDINGS/29DEC-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md |
 | 18_dB-06 | 18_displacement | B | per-document face/size/auto-exact and per-line drift for the 53 solo-1 | 01:52 | 02:05 | running |  |
 | 18_dA-07 | 18_displacement | A | has a size-keyed or pixel-rounded auto line box been tried - no, and t | 02:36 | 21:02 | running |  |
 | 18_dA-08 | 18_displacement | A | has w:line != 240 under lineRule=auto been measured, and is a paragrap | 04:45 | 04:30 | running |  |
@@ -60,20 +58,14 @@ unfinished work, not as a result.
 | 18_dA-09 | 18_displacement | A | is there an untried Google-safe lever after attempts 49-54 (ascent-box | 05:20 | 05:40 | landed | FINDINGS/29DEC-AGENT-18-DISPLACEMENT-NO-UNTRIED-GOOGLE-SAFE-LEVER-AFTER-ATT52-53-29DEC-agent.md |
 | 18_dA-10 | 18_displacement | A | why 413/414/415 fail only 18_displacement at +15.8 pt and whether a ge | 06:19 | 06:40 | running |  |
 | txtA-02 | txt | A | whether the two remaining .txt t01 failures can be cleared by a TxtWri | 06:19 | 06:40 | landed | FINDINGS/29DEC-18_dA-10-txtA-02-18DIS-413-415-HAIRLINE-BOX-AND-TWO-TXT-FAILURES-MODEL-SIDE-29DEC-fixer.md |
+| 18_dA-11 | 18_displacement | A | why the box-exact construct did not move 362/413/414/417 - they never  | 07:49 | 07:45 | landed | FINDINGS/29DEC-18_dA-11-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md |
+| 18_dB-07 | 18_displacement | B | blast radius of extending the auto line box to Arial flow paragraphs:  | 07:49 | 07:45 | landed | FINDINGS/29DEC-18_dB-07-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:34` attempt 47 on 18_displacement -> reverted (0/244 moved)
-- `23:39` agent deployed: 18_displacement / A - why the paragraph-level w:pBdr arm loses 59_shape_anchor on 402_calendar_month_g
-- `23:39` agent deployed: 18_displacement / B - what the 18_displacement failure consists of across the 26 solo documents - tabl
-- `23:46` attempt 48 on 18_displacement -> reverted (4/244 moved)
-- `00:29` agent deployed: 18_displacement / A - is there an engine-visible quantity separating the 4 pBdr gains from the 5 losse
-- `00:29` agent landed: 18_dA-05 /  -> FINDINGS/29DEC-AGENT-NO-ENGINE-VISIBLE-PREDICATE-SEPARATES-PBDR-GAINS-FROM-LOSSES-29DEC-agent.md
-- `00:35` agent deployed: 18_displacement / B - what are the 27 solo-18 documents that carry no drawn insideH table
-- `00:35` agent landed: 18_displacement / B -> FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md
 - `01:06` attempt 49 on 18_displacement -> reverted (15/193 moved)
 - `01:10` agent landed: 18_dB-05 /  -> FINDINGS/29DEC-AGENT-THE-27-SOLO-18-DOCS-WITH-NO-DRAWN-INSIDEH-18-WHITESPACE-TABLES-9-BODY-ONLY-29DEC-agent.md
 - `01:52` agent deployed: 18_displacement / A - every Google-measured per-face line-box ratio in the record: DejaVuSerif 1.2002,
@@ -91,6 +83,14 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:19` agent landed: 18_displacement / A -> FINDINGS/29DEC-18DIS-THE-413-415-OFFSET-IS-THE-HAIRLINE-BOX-AND-THE-TWO-TXT-FAILURES-ARE-MODEL-SIDE-29DEC-fixer.md
 - `06:19` agent deployed: txt / A - whether the two remaining .txt t01 failures can be cleared by a TxtWriter change
 - `06:19` agent landed: txt / A -> FINDINGS/29DEC-18DIS-THE-413-415-OFFSET-IS-THE-HAIRLINE-BOX-AND-THE-TWO-TXT-FAILURES-ARE-MODEL-SIDE-29DEC-fixer.md
+- `07:30` attempt 54 on 18_displacement -> kept (3/244 moved)
+- `07:31` attempt 55 KEPT: Google 30->33, LO 77, refused 0/0; 3 of 244 docxml moved; regress PASS; LO leg re-measured 244/244 with gverify --lo-stale, table stamped 91f6a3c5c9a62ac7
+- `07:49` agent deployed: 18_displacement / A - why the box-exact construct did not move 362/413/414/417 - they never enter the 
+- `07:49` agent deployed: 18_displacement / B - blast radius of extending the auto line box to Arial flow paragraphs: 14 docs / 
+- `07:49` agent landed: 18_displacement / A -> FINDINGS/29DEC-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md
+- `07:50` agent landed: 18_displacement / B -> FINDINGS/29DEC-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md
+- `07:50` agent landed: 18_dA-11 /  -> FINDINGS/29DEC-18_dA-11-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md
+- `07:50` agent landed: 18_dB-07 /  -> FINDINGS/29DEC-18_dB-07-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md
 
 ## Where the rest of the state lives
 

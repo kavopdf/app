@@ -1342,11 +1342,11 @@
    "attempt 55: the BOX-EXACT line box with LIBREOFFICE'S OWN BOX RESTORED (w:line = (1.2002 + (1.1641-1.15))*size twips, lineRule=exact, w:before = pitch - 1.2002*size) scoped to a document that carries no anchored shape (set in write() from the first pass's own bytes; 16 of 244 documents). Byte arm (release p2w-boxlo-29dec, suffix boxlo29decA) on the HEAD .docx: 310 42/42 Google + 42/42 LO, 321 42/42 + 42/42, 370 47/47 LO (attempt 53 lost 18_displacement there), 405 42/42 LO (attempt 53 lost it there), 312 37/42 Google (59_shape_anchor lost - the reason for the scope). Engine 315bbe2480f682a8, 244/244 reconverted, 3 of 244 docxml moved (310, 313, 321); gcheck (release p2w-boxlo-eng-29dec, suffix boxloeng29dec): all three 42/42 GOOGLE and 42/42 LIBREOFFICE. Google clean 30 -> 33 of 244, LO 77 unchanged, refused 0/0 both. regress.py --check PASS on the full corpus (LO leg re-measured 244/244 with gverify --lo-stale, table stamped 91f6a3c5c9a62ac7)."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-28T20:31Z",
+  "reset_at": "2026-12-29T02:01Z",
   "skipped_at": "29 Dec 02:27",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-29T02:01Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
