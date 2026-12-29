@@ -7717,7 +7717,7 @@
   "state": "open"
  },
  "regression:364_event_ticket": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-29 23:57",
@@ -7738,16 +7738,23 @@
     "at": "2026-12-30 02:34",
     "outcome": "kept",
     "reason": "attempt 69 (30 Dec, Stage B, KEPT): attempt 68's hairline cell box-exact arm + pitch cap scoped to cells <= 9.5 pt (CELLBOX_MAX_PT), excluding 402 (11pt) and 404 (18pt) whose 59_shape_anchor the move breaks. Engine 748d29186d4dd1ee, 244/244 converted, 15 of 244 word/document.xml moved. Google (gcheck release p2w-att69-size9-30dec, suffix att69size9_30dec, all 15): 0 lost, 10 documents gain 23_line_pitch (306 45->46, 311 42->43, 322 38->40 +59_shape_anchor, 324 44->45, 360 38->39, 364 37->38, 372 44->45, 383 41->42, 393 45->46, 401 36->37). LibreOffice (measure-moved, all 15): WORSE 2 (311 0.88->1.30 justified in DEBT-JUSTIFIED.json, 322 0.00->1.69 already frozen at 7.04 - allowed by the gate because Google improved on both), BETTER 3 (360 52.24->50.94, 364 2.23->1.99, 374 5.47->4.08), SAME 10. Table re-measured 243/243 on the tree engine, restamped both stores on a rebuilt HEAD byte proof (229 unchanged), regress.py --check PASS, txt gate PASS."
+   },
+   {
+    "at": "2026-12-30 03:02",
+    "outcome": "reverted",
+    "reason": "attempt 70 (30 Dec, Stage B): the 9.5 pt ceiling extended to the FLOW box-exact arm boxExactExactEm() (same CELLBOX_MAX_PT constant the cell arm uses), after sub-agent B measured that 96% of 364's residual LibreOffice share@5 1.99 is ONE paragraph - its 20 pt heading, dy -4.70 pt - and predicted share@5 1.99 -> 0.00. Engine a5d9ed91d2a573e6, 244/244 converted, 13 of 244 word/document.xml moved. LibreOffice (measure-moved, all 13): WORSE 0, BETTER 4 (364 1.99->0.00 - back under the 15 Nov 0.25 baseline, 404 0.74->0.00, 311 1.30->0.91, 317 1.21->0.65), SAME 9. Google (gcheck release p2w-att70-flowcap-30dec, suffix att70flowcap_30dec, all 13): 8 documents LOST checks - 304 42->41 (18_displacement), 317 42->40 (18_displacement, 23_line_pitch), 322 40->38 (25_invisible_text, 59_shape_anchor), 324 45->44 (25_invisible_text), 335 46->44 (25_invisible_text, 59_shape_anchor), 392 41->40 (18_displacement), 404 45->44 (47_margins); 364 itself 38->38 (no gain). REVERTED to the attempt 69 engine 748d29186d4dd1ee: the cap is right for LibreOffice and wrong for Google - the large-type flow paragraphs are where the box-exact arm buys Google its advance. Row at 5/5 attempts: PARKED."
    }
   ],
-  "last_attempt": "2026-12-29T21:04Z",
+  "last_attempt": "2026-12-29T21:32Z",
   "outcomes": [
    "reverted",
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "reverted"
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "regression:365_recipe_card": {
   "attempts": 5,
