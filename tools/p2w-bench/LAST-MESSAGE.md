@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 05:57 → running IST · 25 min**
+**29 Dec 2026 · slot 05:57 → 06:25 IST · 27 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | d18f7d0f42813e8d |
-| Age of that measurement | 640 min |
+| Age of that measurement | 642 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,7 +27,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - next-run evidence: the Next-run block names FINDINGS/29DEC-...-fixer.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-10, txtA-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (37 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
@@ -106,12 +106,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:57 → running · 25 min |
+| Slot window | 05:57 → 06:25 · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 61 |
+| Tool beats | 66 |
 | Longest silence | **6.8 min** — from 06:12:22, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **15 min of 23 = 65%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **18 min of 27 = 68%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -119,7 +119,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `########` |
 | fix - diagnose and change the engine | **2 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **13 min** | `############` |
 ## Best results this round
@@ -136,7 +136,7 @@
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 129 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 129 item(s) you can close - run pending.py and take them in its order before the class below. Stage C is open (refusals 0/0, snapshot CLEAR). Google clean 30/244, LO 77/244, .txt 242/244. 18_displacement is skipped (53 attempts, ceiling 38 of 244 while skipped); its general lever is refuted by measurement (attempts 7, 8/9, 54) - the only opening is a narrow gate over the 44 shape-A docs (FINDINGS/29DEC-18DIS-SHAPE-A-CENSUS-44-DOCS-29DEC-agent.md) measured in Google AND LibreOffice, unmeasured today. The two .txt failures are model-side (FINDINGS/29DEC-...-fixer.md).
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 129 item(s) you can close - run pending.py and take them in its order before the class below. Stage C is open (refusals 0/0, snapshot CLEAR). Google clean 30/244, LO 77/244, .txt 242/244. 18_displacement is skipped (53 attempts, ceiling 38 of 244 while skipped); its general lever is refuted by measurement (attempts 7, 8/9, 54) - the only opening is a narrow gate over the 44 shape-A docs (FINDINGS/29DEC-18DIS-SHAPE-A-CENSUS-44-DOCS-29DEC-agent.md) measured in Google AND LibreOffice, unmeasured today. The two .txt failures are model-side (FINDINGS/29DEC-18_dA-10-txtA-02-18DIS-413-415-HAIRLINE-BOX-AND-TWO-TXT-FAILURES-MODEL-SIDE-29DEC-fixer.md).
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

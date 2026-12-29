@@ -149,7 +149,7 @@
    "expected": "17:40",
    "deployed": "23:39",
    "status": "landed",
-   "finding": "FINDINGS/29DEC-18DIS-THE-413-415-OFFSET-IS-THE-HAIRLINE-BOX-AND-THE-TWO-TXT-FAILURES-ARE-MODEL-SIDE-29DEC-fixer.md",
+   "finding": "FINDINGS/29DEC-18_dA-10-txtA-02-18DIS-413-415-HAIRLINE-BOX-AND-TWO-TXT-FAILURES-MODEL-SIDE-29DEC-fixer.md",
    "deployed_at": "2026-12-28T23:39",
    "landed_at": "2026-12-29T06:19"
   },
@@ -274,7 +274,7 @@
    "expected": "06:40",
    "deployed": "06:19",
    "status": "landed",
-   "finding": "FINDINGS/29DEC-18DIS-THE-413-415-OFFSET-IS-THE-HAIRLINE-BOX-AND-THE-TWO-TXT-FAILURES-ARE-MODEL-SIDE-29DEC-fixer.md",
+   "finding": "FINDINGS/29DEC-18_dA-10-txtA-02-18DIS-413-415-HAIRLINE-BOX-AND-TWO-TXT-FAILURES-MODEL-SIDE-29DEC-fixer.md",
    "deployed_at": "2026-12-29T06:19",
    "landed_at": "2026-12-29T06:19"
   }
@@ -390,7 +390,7 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 129 item(s) you can close - run pending.py and take them in its order before the class below. Stage C is open (refusals 0/0, snapshot CLEAR). Google clean 30/244, LO 77/244, .txt 242/244. 18_displacement is skipped (53 attempts, ceiling 38 of 244 while skipped); its general lever is refuted by measurement (attempts 7, 8/9, 54) - the only opening is a narrow gate over the 44 shape-A docs (FINDINGS/29DEC-18DIS-SHAPE-A-CENSUS-44-DOCS-29DEC-agent.md) measured in Google AND LibreOffice, unmeasured today. The two .txt failures are model-side (FINDINGS/29DEC-...-fixer.md).",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 129 item(s) you can close - run pending.py and take them in its order before the class below. Stage C is open (refusals 0/0, snapshot CLEAR). Google clean 30/244, LO 77/244, .txt 242/244. 18_displacement is skipped (53 attempts, ceiling 38 of 244 while skipped); its general lever is refuted by measurement (attempts 7, 8/9, 54) - the only opening is a narrow gate over the 44 shape-A docs (FINDINGS/29DEC-18DIS-SHAPE-A-CENSUS-44-DOCS-29DEC-agent.md) measured in Google AND LibreOffice, unmeasured today. The two .txt failures are model-side (FINDINGS/29DEC-18_dA-10-txtA-02-18DIS-413-415-HAIRLINE-BOX-AND-TWO-TXT-FAILURES-MODEL-SIDE-29DEC-fixer.md).",
  "next_class": "",
  "notes": [
   {
