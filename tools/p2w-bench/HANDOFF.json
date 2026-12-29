@@ -1,29 +1,6 @@
 {
  "agents": [
   {
-   "id": "t01_A-01",
-   "class": "t01_word_accuracy",
-   "angle": "A",
-   "question": "why eq-inline-01 loses t01_word_accuracy in the .txt and is there one general rule in the txt writer",
-   "expected": "done: the loss is upstream in PdfToWord same-baseline mate claiming (6019/6107/6176), not TxtWriter; t01 skipped at 4 attempts",
-   "deployed": "13:42",
-   "status": "landed",
-   "finding": "FINDINGS/28DEC-t01_A-01-WHY-EQ-INLINE-01-LOSES-T01-THE-LOSS-IS-UPSTREAM-28DEC-agent.md",
-   "deployed_at": "2026-12-28T13:42",
-   "landed_at": "2026-12-28T13:42"
-  },
-  {
-   "id": "04_cA-03",
-   "class": "04_chars_missing",
-   "angle": "A",
-   "question": "does the hoisted Run lose its w:rFonts and w:color, and does that explain 53_embedded_faces and 34b_span_colour_match",
-   "expected": "16:15",
-   "deployed": "16:19",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-28T16:19"
-  },
-  {
    "id": "04_cB-01",
    "class": "04_chars_missing",
    "angle": "B",
@@ -279,6 +256,30 @@
    "finding": "FINDINGS/29DEC-18_dB-07-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md",
    "deployed_at": "2026-12-29T07:49",
    "landed_at": "2026-12-29T07:50"
+  },
+  {
+   "id": "pendratchet-currency-audit-01",
+   "class": "pending",
+   "angle": "ratchet-currency-audit",
+   "question": "does the ratchet _verdict_current fix clear a row that is real work?",
+   "expected": "SAFE: 61/61, 40/40, 1/1 failing docs carry a current verdict; no kept class left without coverage",
+   "deployed": "09:52",
+   "status": "landed",
+   "finding": "FINDINGS/29DEC-THE-RATCHET-CURRENCY-FIX-CLEARS-NOTHING-REAL-29DEC-agent.md",
+   "deployed_at": "2026-12-29T09:52",
+   "landed_at": "2026-12-29T09:52"
+  },
+  {
+   "id": "gatecold-pod-manifest-check-01",
+   "class": "gate",
+   "angle": "cold-pod-manifest-check",
+   "question": "is the gate pod-independent after the manifest re-record?",
+   "expected": "POD-INDEPENDENT: fresh clone reads 0 open 0 undecided; counterfactual reproduces 4 open 3 undecided",
+   "deployed": "09:52",
+   "status": "landed",
+   "finding": "FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md",
+   "deployed_at": "2026-12-29T09:52",
+   "landed_at": "2026-12-29T09:52"
   }
  ],
  "context": "Stage D landed this run: report.py's 'documents clean' row and the 'other -30' line now agree with the headline (both use _record_current). No engine change; regress.py --check PASS.",
@@ -392,25 +393,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 158 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is OPEN (skip reset, 54 attempts kept) and attempt 55 LANDED: the box-exact line box with LibreOffice's own box restored, scoped to a document that carries no anchored shape (DocxWriter BOXEXACT_EM/LO_BOX_EM, write() second pass). Google clean 30 -> 33 (310/313/321), LO 77, refused 0/0, engine 315bbe2480f682a8, regress PASS. NEXT ARM (measured by two agents, FINDINGS 18_dA-11 and 18_dB-07): 413/414/417 fail 18_displacement ALONE and are Arial in the HAIRLINE-EXACT branch - the auto line box (w:line=240 auto, before' = before+line-1.15*size*20) would give them n_out 0; corpus-wide that predicate is 14 documents / 661 paragraphs (601 of them 416_many_tiny_pages), ZERO clean documents touched. Test it as a byte arm on 413/414/417 first.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 123 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is OPEN (skip reset, 54 attempts kept) and attempt 55 LANDED: the box-exact line box with LibreOffice's own box restored, scoped to a document that carries no anchored shape (DocxWriter BOXEXACT_EM/LO_BOX_EM, write() second pass). Google clean 30 -> 33 (310/313/321), LO 77, refused 0/0, engine 315bbe2480f682a8, regress PASS. NEXT ARM (measured by two agents, FINDINGS 18_dA-11 and 18_dB-07): 413/414/417 fail 18_displacement ALONE and are Arial in the HAIRLINE-EXACT branch - the auto line box (w:line=240 auto, before' = before+line-1.15*size*20) would give them n_out 0; corpus-wide that predicate is 14 documents / 661 paragraphs (601 of them 416_many_tiny_pages), ZERO clean documents touched. Test it as a byte arm on 413/414/417 first.",
  "next_class": "",
  "notes": [
-  {
-   "at": "08:10",
-   "text": "28dec fixer: defect-group-big:field 8/10. Attempt 7 (ascent box on the 9-page form, gates at HEAD) reverted: Google 24/47 -> 23/47, lost 25_invisible_text, med_dy -38.7 -> -10.3. Attempt 8 (box scoped to page 1 only) reverted: Google 24/47 unchanged, med_dy -19.5, but regress.py --check refuses 'w:before-first-para 1 now' (google_safe page-1 top gap). Sub-agent A: the guard-safe variant is to gate the auto argument at DocxWriter.java:6514 and :7555 with !(widgetBox() && ctx.newPage) so the first body paragraph of page 1 keeps HEAD's exact box; it is a strict subset of attempt 8 (0 checks gained) and no other untried lever for 51_field_values exists. Sub-agent B: the 25_invisible_text loss is navy #2A2076 text over the navy #2A2076 logo blocks on page 1 - a real occlusion, not a checker artifact. Engine 2adf93eb9e144e04 unchanged."
-  },
-  {
-   "at": "10:05",
-   "text": "28dec fixer: STAGE B CLOSED - defect-group-big:field attempt 9/10 and 10/10 both REVERTED by the page-1 top-gap guard (w:before-first-para 1); row 10/10 SKIPPED; snapshot CLEAR (68 frozen, 0 open); classpick open -> Stage C. Two sub-agents: Stage C target ranking (18_displacement sole failure on 53 docs, clean 30 -> 83) and 18_displacement lever audit (no untried google-safe lever). Google clean 30, LO 75, txt 242, refused 0/0, engine 2adf93eb9e144e04."
-  },
-  {
-   "at": "12:24",
-   "text": "agent deployed: 04_chars_missing / A - characterise the 61 04_chars_missing failures: overprint vs writer loss, and whe"
-  },
-  {
-   "at": "12:25",
-   "text": "agent deployed: txt / A - the two remaining .txt t01_word_accuracy failures: mechanism and whether a narro"
-  },
   {
    "at": "12:25",
    "text": "agent landed: 04_chars_missing / A -> FINDINGS/28DEC-04chars-AGENT-CENSUS-61-THE-DEFICIT-IS-OVERPRINT-5-AND-TEXTBOX-49-28DEC-agent.md"
@@ -634,6 +619,22 @@
   {
    "at": "07:50",
    "text": "agent landed: 18_dB-07 /  -> FINDINGS/29DEC-18_dB-07-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md"
+  },
+  {
+   "at": "09:52",
+   "text": "agent deployed: pending / ratchet-currency-audit - does the ratchet _verdict_current fix clear a row that is real work?"
+  },
+  {
+   "at": "09:52",
+   "text": "agent deployed: gate / cold-pod-manifest-check - is the gate pod-independent after the manifest re-record?"
+  },
+  {
+   "at": "09:52",
+   "text": "agent landed: pendratchet-currency-audit-01 /  -> FINDINGS/29DEC-THE-RATCHET-CURRENCY-FIX-CLEARS-NOTHING-REAL-29DEC-agent.md"
+  },
+  {
+   "at": "09:52",
+   "text": "agent landed: gatecold-pod-manifest-check-01 /  -> FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md"
   }
  ],
  "plan": "",
