@@ -396,10 +396,6 @@
  "notes": [
   {
    "at": "18:58",
-   "text": "agent landed: 18_displacement / A -> FINDINGS/28DEC-AGENT-18_DISPLACEMENT-413-414-415-VERDICT-THE-CHECK-IS-RIGHT-28DEC-agent.md"
-  },
-  {
-   "at": "18:58",
    "text": "agent landed: 18_displacement / B -> FINDINGS/28DEC-AGENT-18_DISPLACEMENT-EVERY-REFUTED-ARM-PREDATES-TODAYS-ENGINE-28DEC-agent.md"
   },
   {
@@ -633,6 +629,10 @@
   {
    "at": "17:28",
    "text": "agent landed: 18_dA-13 /  -> ATTEMPTS.json 18_displacement - trHeight arm record: 18 Dec arm B, 19 Dec row-lattice"
+  },
+  {
+   "at": "18:31",
+   "text": "attempt 60 on 18_displacement -> reverted (0/48 moved)"
   }
  ],
  "plan": "",

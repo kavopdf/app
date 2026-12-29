@@ -995,21 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 60,
+  "attempts": 61,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-22 10:13",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
-    },
-    "completed": 1,
-    "moved": 7,
-    "outcome": "kept",
-    "reason": "linebox tier 2 was DEAD CODE (debt set to 0 after the loop, never incremented); implemented it: a paragraph whose w:before cannot pay now raises its box and its surplus is added to a debt taken off w:pgMar/@w:top, limited to one-page sources. Corpus census: 7345 paragraphs in 112 of 244 docs carry a box below Google's floor; tier 1 alone reached 1 of 415_inline_images' 2 paragraphs. MEASURED IN GOOGLE, same-run control: 415_inline_images 41/42 FAIL(18_displacement) -> 42/42 PASS. On the 6 biggest solo-18 documents the arm lowers the magnitude but clears none: purchase-order med_dy 32.0->24.4 worst 164.2->156.7; gst-invoice med 31.3->17.4 worst 106.0->92.0 n_out 101->92; insurance-policy-schedule med 24.9->17.4 n_out 105->97; two-tables-stacked med 14.5->9.1 worst 50.5->14.0; eway-bill med 33.1->21.2; electricity-bill worst 71.7->64.1. LibreOffice: no document loses a check (415, 324_loan_amortisation_schedule 1490 paras, bank-statement-5-pages, purchase-order, gst-invoice all identical pass counts). CORRECTION to 22DEC claim 'worth up to 47 documents': only 19 of the 47 solo-18 documents carry the construct at all (28 have zero exact line boxes); the arm reaches 19 and clears 1. Residual displacement on the other 18 is table row placement, not the line box.",
-    "total": null
-   },
    {
     "at": "2026-12-22 10:31",
     "changed": {
@@ -1197,9 +1185,21 @@
     "outcome": "reverted",
     "reason": "attempt 61 (29 Dec, this run): THE ARIAL AUTO-BOX ARM IN TABLE CELLS - the two cell call sites of DocxWriter.spacing() pass autoCellBoxes() (LINE_MODE==2, off) and never arialAutoFace, so the arm attempt 60 landed for flow paragraphs never reached a table cell. New gate arialAutoCell(face,size): docSourcePages==1, face Arial-family, any size (the cell population is 6-8 pt, below the flow arm's 9.5 pt floor), no anchor-free restriction. Engine 0c308fdf91228329, 41 of 244 word/document.xml moved (all one-sheet Arial table docs; 28 of them solo-18). GOOGLE: 0 of 41 gained a check, 0 became clean, 1 LOST - 600_reviewed_invoice_with_annotations 39->39 gained 59_shape_anchor. Displacement magnitude DID fall (purchase-order med_dy 9.6->3.1 worst 105.4->14.3 n_out 99->75; eway-bill med 27.1->14.1; table-with-merged-cells med 15.5->10.9) but not to a pass. LIBREOFFICE: 1 lost (23_timetable_grid_txtpos 47->46), 2 gained (80_gstin_pan_cin_ifsc_table 41->42, gst-invoice-with-qr-code 43->44). REVERTED: no document became clean and one got worse. What it proves: the cell line box IS part of the mechanism, and after it the residual is the ruled-row 0.75 pt sub-class (purchase-order worst 14.3 pt = ~19 ruled rows x 0.75).",
     "total": 48
+   },
+   {
+    "at": "2026-12-29 18:38",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "29dec fixer: 18_displacement attempt 60 KEPT - the ARIAL AUTO-BOX arm scoped to a ONE-SHEE"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tblBorders sz=3): every tblBorders w:sz 3 -> 6 and 3 -> 1, one Google render each through gcheck (releases p2w-sz6-29dec / p2w-sz1-29dec, suffixes sz6probe / sz1probe). RESULT: sz=1, sz=3 and sz=6 lay IDENTICALLY - med_dy 20.8, worst_dy 328.3, n_out 274 of the same 305 runs, 46/47, failed 18_displacement on all three. REFUTED: Google's 0.75 pt per-ruled-row charge does not depend on the rule's width. The record is restored to HEAD (git checkout of benchmarks/gverify/341_shipping_manifest.json); no engine change was made and the tree is at 3fd8de454c1d069e, 36 clean Google / 77 clean LO, 0 refused.",
+    "total": 48
    }
   ],
-  "last": "29 Dec 18:31",
+  "last": "29 Dec 18:38",
   "last_attempt": "2026-12-29T10:41Z",
   "last_engine": "1a24dc993",
   "last_moved": 0,
@@ -1266,13 +1266,14 @@
    "reverted",
    "reverted",
    "kept",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "attempt 61 (29 Dec, this run): THE ARIAL AUTO-BOX ARM IN TABLE CELLS - the two cell call sites of DocxWriter.spacing() pass autoCellBoxes() (LINE_MODE==2, off) and never arialAutoFace, so the arm attempt 60 landed for flow paragraphs never reached a table cell. New gate arialAutoCell(face,size): docSourcePages==1, face Arial-family, any size (the cell population is 6-8 pt, below the flow arm's 9.5 pt floor), no anchor-free restriction. Engine 0c308fdf91228329, 41 of 244 word/document.xml moved (all one-sheet Arial table docs; 28 of them solo-18). GOOGLE: 0 of 41 gained a check, 0 became clean, 1 LOST - 600_reviewed_invoice_with_annotations 39->39 gained 59_shape_anchor. Displacement magnitude DID fall (purchase-order med_dy 9.6->3.1 worst 105.4->14.3 n_out 99->75; eway-bill med 27.1->14.1; table-with-merged-cells med 15.5->10.9) but not to a pass. LIBREOFFICE: 1 lost (23_timetable_grid_txtpos 47->46), 2 gained (80_gstin_pan_cin_ifsc_table 41->42, gst-invoice-with-qr-code 43->44). REVERTED: no document became clean and one got worse. What it proves: the cell line box IS part of the mechanism, and after it the residual is the ruled-row 0.75 pt sub-class (purchase-order worst 14.3 pt = ~19 ruled rows x 0.75).",
+  "reason": "attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tblBorders sz=3): every tblBorders w:sz 3 -> 6 and 3 -> 1, one Google render each through gcheck (releases p2w-sz6-29dec / p2w-sz1-29dec, suffixes sz6probe / sz1probe). RESULT: sz=1, sz=3 and sz=6 lay IDENTICALLY - med_dy 20.8, worst_dy 328.3, n_out 274 of the same 305 runs, 46/47, failed 18_displacement on all three. REFUTED: Google's 0.75 pt per-ruled-row charge does not depend on the rule's width. The record is restored to HEAD (git checkout of benchmarks/gverify/341_shipping_manifest.json); no engine change was made and the tree is at 3fd8de454c1d069e, 36 clean Google / 77 clean LO, 0 refused.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1327,7 +1328,8 @@
    "attempt 55: the BOX-EXACT line box with LIBREOFFICE'S OWN BOX RESTORED (w:line = (1.2002 + (1.1641-1.15))*size twips, lineRule=exact, w:before = pitch - 1.2002*size) scoped to a document that carries no anchored shape (set in write() from the first pass's own bytes; 16 of 244 documents). Byte arm (release p2w-boxlo-29dec, suffix boxlo29decA) on the HEAD .docx: 310 42/42 Google + 42/42 LO, 321 42/42 + 42/42, 370 47/47 LO (attempt 53 lost 18_displacement there), 405 42/42 LO (attempt 53 lost it there), 312 37/42 Google (59_shape_anchor lost - the reason for the scope). Engine 315bbe2480f682a8, 244/244 reconverted, 3 of 244 docxml moved (310, 313, 321); gcheck (release p2w-boxlo-eng-29dec, suffix boxloeng29dec): all three 42/42 GOOGLE and 42/42 LIBREOFFICE. Google clean 30 -> 33 of 244, LO 77 unchanged, refused 0/0 both. regress.py --check PASS on the full corpus (LO leg re-measured 244/244 with gverify --lo-stale, table stamped 91f6a3c5c9a62ac7).",
    "attempt 57: the ARIAL ASCENT BOX - attempt 56's Arial auto box with the first baseline put back by solving w:line as a multiple of the reader's line height (w:line = 240*(ascent*size + take)/(1.15*size), before' = before + line - (w:line/240)*1.15*size), anchor-free document scope, Arial-family flow paragraphs >= 9.5 pt. 7 of 244 docxml moved (410,412,413,414,416,417,602). LibreOffice share@5 (measured, 6 docs): 410 0.00->1.20, 413 0.38->0.46, 417 5.50->8.91, 602 0.00->1.04, 412 0.00->0.00, 414 0.00->0.00 with take=0.2*line; with take=line (baseline at the hairline box top) 410 0.00->0.01 but 412 0.00->2.00, 413 0.38->0.78, 414 0.00->0.06, 417 5.50->9.18. No single constant clears all six: the rise is per-document. Refused by the pixel ratchet; Google gain (410/413/414 clean, 33->36) unchanged by the dose. Engine reverted to 315bbe2480f682a8, corpus reconverted 244/244, docx-moved 0, regress PASS. Patch kept on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
    "attempt 58: the ARIAL EXACT FORM - attempt 57's Arial construct written under lineRule=exact instead of auto (w:line = 1.15*size*20, w:before = pitch - 1.15*size), so both readers advance the page's own pitch exactly (Google ignores w:line under exact and lays r_g*size = 1.15*size; LibreOffice honours w:line = 1.15*size). 7 of 244 docxml moved (same seven). LO share@5 measured: 410 0.00->3.49, 412 0.00->2.10, 413 0.38->0.78, 414 0.00->0.12, 417 5.50->13.06, 602 0.00->2.55 - WORSE than attempt 57's auto ascent box on every one of the six. Cause: under exact LibreOffice places the baseline from the box bottom, so a 1.15 em exact box lifts the baseline ~0.9 em above where the hairline box had it; the advance is exact and the baseline is not, which is the same tension attempt 57 hit from the other side. Reverted; engine 315bbe2480f682a8 restored, docx-moved 0.",
-   "attempt 61 (29 Dec, this run): THE ARIAL AUTO-BOX ARM IN TABLE CELLS - the two cell call sites of DocxWriter.spacing() pass autoCellBoxes() (LINE_MODE==2, off) and never arialAutoFace, so the arm attempt 60 landed for flow paragraphs never reached a table cell. New gate arialAutoCell(face,size): docSourcePages==1, face Arial-family, any size (the cell population is 6-8 pt, below the flow arm's 9.5 pt floor), no anchor-free restriction. Engine 0c308fdf91228329, 41 of 244 word/document.xml moved (all one-sheet Arial table docs; 28 of them solo-18). GOOGLE: 0 of 41 gained a check, 0 became clean, 1 LOST - 600_reviewed_invoice_with_annotations 39->39 gained 59_shape_anchor. Displacement magnitude DID fall (purchase-order med_dy 9.6->3.1 worst 105.4->14.3 n_out 99->75; eway-bill med 27.1->14.1; table-with-merged-cells med 15.5->10.9) but not to a pass. LIBREOFFICE: 1 lost (23_timetable_grid_txtpos 47->46), 2 gained (80_gstin_pan_cin_ifsc_table 41->42, gst-invoice-with-qr-code 43->44). REVERTED: no document became clean and one got worse. What it proves: the cell line box IS part of the mechanism, and after it the residual is the ruled-row 0.75 pt sub-class (purchase-order worst 14.3 pt = ~19 ruled rows x 0.75)."
+   "attempt 61 (29 Dec, this run): THE ARIAL AUTO-BOX ARM IN TABLE CELLS - the two cell call sites of DocxWriter.spacing() pass autoCellBoxes() (LINE_MODE==2, off) and never arialAutoFace, so the arm attempt 60 landed for flow paragraphs never reached a table cell. New gate arialAutoCell(face,size): docSourcePages==1, face Arial-family, any size (the cell population is 6-8 pt, below the flow arm's 9.5 pt floor), no anchor-free restriction. Engine 0c308fdf91228329, 41 of 244 word/document.xml moved (all one-sheet Arial table docs; 28 of them solo-18). GOOGLE: 0 of 41 gained a check, 0 became clean, 1 LOST - 600_reviewed_invoice_with_annotations 39->39 gained 59_shape_anchor. Displacement magnitude DID fall (purchase-order med_dy 9.6->3.1 worst 105.4->14.3 n_out 99->75; eway-bill med 27.1->14.1; table-with-merged-cells med 15.5->10.9) but not to a pass. LIBREOFFICE: 1 lost (23_timetable_grid_txtpos 47->46), 2 gained (80_gstin_pan_cin_ifsc_table 41->42, gst-invoice-with-qr-code 43->44). REVERTED: no document became clean and one got worse. What it proves: the cell line box IS part of the mechanism, and after it the residual is the ruled-row 0.75 pt sub-class (purchase-order worst 14.3 pt = ~19 ruled rows x 0.75).",
+   "attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tblBorders sz=3): every tblBorders w:sz 3 -> 6 and 3 -> 1, one Google render each through gcheck (releases p2w-sz6-29dec / p2w-sz1-29dec, suffixes sz6probe / sz1probe). RESULT: sz=1, sz=3 and sz=6 lay IDENTICALLY - med_dy 20.8, worst_dy 328.3, n_out 274 of the same 305 runs, 46/47, failed 18_displacement on all three. REFUTED: Google's 0.75 pt per-ruled-row charge does not depend on the rule's width. The record is restored to HEAD (git checkout of benchmarks/gverify/341_shipping_manifest.json); no engine change was made and the tree is at 3fd8de454c1d069e, 36 clean Google / 77 clean LO, 0 refused."
   ],
   "requeues": 0,
   "reset_at": "2026-12-29T10:41Z",
