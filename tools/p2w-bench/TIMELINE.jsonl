@@ -10642,3 +10642,5 @@
 {"t": 1798555057.3353505, "ist": "20:07:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798555180.5974066, "ist": "20:09:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798555710.705473, "ist": "20:18:30", "ev": "beat", "d": "attempt 64: exact-branch box-exact, reopened 18_displacement"}
+{"t": 1798556670.892357, "ist": "20:34:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798556674.8596315, "ist": "20:34:34", "ev": "beat", "d": "attempt.py: recording an attempt"}

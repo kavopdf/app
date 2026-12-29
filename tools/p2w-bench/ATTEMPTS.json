@@ -995,33 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 62,
+  "attempts": 63,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-22 10:31",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "attempt 42: tier 2 with the top-margin CEILING, then the FULL CORPUS measured, not a sample. 244 documents each rendered twice through soffice and scored by verify_google.py: 29 LibreOffice documents LOSE a check, 7 gain one, net -29. Worst: table-with-rotated-header 47->45 (18_displacement + 46_text_crossing_rule, 121 paragraphs), 23_timetable_grid_txtpos 47->45, 318_court_summons_form 47->45, legal-lineno-table-04 44->42, 08_two_overlapping_stamps 40->38, 60_page_border 41->39, newsletter-3col-header-footer 39->37, 14_stamp_chars_positioned_td 41->39. The ceiling was needed and works - 8 of 118 single-page documents had a debt larger than their w:pgMar top (eq-matrix-05 wants 10451 tw against 1649, 76_devanagari_table 3753 against 1322, three have w:top=0), and with it 0 of 244 carry a debt above their margin; page count changed on 0 of the 118 the pass fires on. REFUTED as landable: it buys one Google document (415_inline_images 41/42->42/42, same-run control 41/42) and costs 29 in the secondary renderer. Landed instead behind a SECOND switch P2W_LINEBOX_TIER2, default off, so P2W_LINEBOX=1 alone is byte-identical to HEAD (verified: 415 tier-1-only changes 1 paragraph, both tiers change 2).",
-    "total": null
-   },
-   {
-    "at": "2026-12-23 07:21",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "census run on 7 solo documents: rewind=0, rewindWorst=0.00, rewindWho empty on every page, overTw negative on every page - the standing rewind hypothesis names no writer. The spacer-spend=1.00 arm it leads to is already measured on 131 documents (20 Dec): 3 gained, 7 lost. No engine change made; finding committed.",
-    "total": null
-   },
    {
     "at": "2026-12-28 20:16",
     "changed": {
@@ -1202,11 +1178,23 @@
     "at": "2026-12-29 19:29",
     "outcome": "reverted",
     "reason": "attempt 63 (29 Dec, this run): the 29 Nov NET-OF-RULE-AND-FILL per-row border construct, re-derived on HEAD (ROW_RUNG_TW=15, spacing() afterTw overload, rungPageTw/rungLaidTw carry, cellAfterTw fill, writtenRowsTw += rowLaidTw, lastRowHeightTw = rowLaidTw). Engine ba3a3aa318c69b76, 244/244 converted (4.2 min), 127 of 244 word/document.xml moved. First 40 of the 127 measured in Google (gcheck release p2w-perrowfill-29dec, suffix perrowfill29decA): 5 PAGE-COUNT REFUSALS - 041122 9->11 pp, 301 1->2, 306 1->2, 324_loan_amortisation_schedule 7->13, 330_cad_drawing_sheet 1->2; 3 Google checks LOST (16_right_aligned_amounts_txtpos, 23_timetable_grid_txtpos, 320_balance_sheet_statutory each +23_line_pitch); 1 gained (335_msds_safety_data_sheet -59_shape_anchor); 31 unchanged. LO pixel table: 3 docs costs:true (balance-sheet-and-profit-loss 1.75->33.32, one-page-rotated-180-degrees 43.32->67.85, table-across-page-break-repeated-header 0.54->31.64). REVERTED: engine 3fd8de454c1d069e restored, corpus reconverted 244/244, docx-moved 0, regress PASS, gverify+gverify-lo stores restored. Refuted: the fill compounds with the engine's ROW_RUNG_UNDER_TW / rungToPitch / row-excess budget. FINDINGS/29DEC-18_DISPLACEMENT-ATT63-NET-OF-RULE-AND-FILL-REFUTED-BY-PAGE-COUNT-29DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-29 20:34",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "29dec fixer: attempt 64 (18_displacement) - the box-exact line box in the EXACT branch: Go"
+    },
+    "completed": 0,
+    "moved": 5,
+    "outcome": "kept",
+    "reason": "attempt 64 (29 Dec, this run): THE BOX-EXACT LINE BOX IN THE EXACT BRANCH. The arm landed at attempt 55 lives in the AUTO branch of DocxWriter.spacing() and never reaches the branch that writes most of the corpus (!auto: w:before=beforeTw, w:line=lineTw, lineRule=exact). Google ignores lineRule=exact and lays its own r_g*size box on top of w:before, so it advances beforeTw+r_g*size instead of the pitch the engine solved - (r_g*size - lineTw) a line, one sign, accumulating. New boxExactExactEm(p,size): r_g = 1.2002 (DejaVuSerif) / 1.215 (DejaVuSans) for size >= 9.5 pt in LINE_MODE==0; spacing() then writes w:before = (beforeTw+lineTw) - r_g*size, w:line = r_g*size, lineRule=exact. Google advances the pitch exactly; LibreOffice honours w:line and its ADVANCE is unchanged from HEAD (before'+w:line' == beforeTw+lineTw), only its baseline moves by 0.2*(lineTw-r_g*size). Engine b473a827dfc723e7, 244/244 converted, 12 of 244 word/document.xml moved (304, 306, 311, 317, 322, 324, 335, 364, 392, 393, 401, 404). ALL 12 measured in Google (gcheck release p2w-exactbranch-29dec, suffix exactbranch29decA): displacement falls on all 12 (317 med 148.6->18.1 worst 289.1->28.0, 404 worst 394.3->113.9, 364 med 85.9->50.7), 5 gain a check (317 40->41, 322 37->38, 324 43->44, 335 43->45, 404 43->45), 0 lose a check, 0 page-count refused. Google clean 36 of 244 (unchanged), LibreOffice 77 of 244 (unchanged, 244/244 re-measured on this engine). regress.py --check PASS, txt gate PASS. KEPT.",
+    "total": null
    }
   ],
-  "last": "29 Dec 18:38",
+  "last": "29 Dec 20:34",
   "last_attempt": "2026-12-29T13:59Z",
-  "last_engine": "1a24dc993",
+  "last_engine": "50519d20f",
   "last_moved": 0,
   "last_moved_from": "proxy",
   "last_total": 48,
@@ -1273,13 +1261,14 @@
    "kept",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
-  "ratchet_at": "09 Dec 04:30",
-  "ratchet_docs": 3,
-  "reason": "attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tblBorders sz=3): every tblBorders w:sz 3 -> 6 and 3 -> 1, one Google render each through gcheck (releases p2w-sz6-29dec / p2w-sz1-29dec, suffixes sz6probe / sz1probe). RESULT: sz=1, sz=3 and sz=6 lay IDENTICALLY - med_dy 20.8, worst_dy 328.3, n_out 274 of the same 305 runs, 46/47, failed 18_displacement on all three. REFUTED: Google's 0.75 pt per-ruled-row charge does not depend on the rule's width. The record is restored to HEAD (git checkout of benchmarks/gverify/341_shipping_manifest.json); no engine change was made and the tree is at 3fd8de454c1d069e, 36 clean Google / 77 clean LO, 0 refused.",
+  "ratchet_at": "29 Dec 20:34",
+  "ratchet_docs": 0,
+  "reason": "attempt 64 (29 Dec, this run): THE BOX-EXACT LINE BOX IN THE EXACT BRANCH. The arm landed at attempt 55 lives in the AUTO branch of DocxWriter.spacing() and never reaches the branch that writes most of the corpus (!auto: w:before=beforeTw, w:line=lineTw, lineRule=exact). Google ignores lineRule=exact and lays its own r_g*size box on top of w:before, so it advances beforeTw+r_g*size instead of the pitch the engine solved - (r_g*size - lineTw) a line, one sign, accumulating. New boxExactExactEm(p,size): r_g = 1.2002 (DejaVuSerif) / 1.215 (DejaVuSans) for size >= 9.5 pt in LINE_MODE==0; spacing() then writes w:before = (beforeTw+lineTw) - r_g*size, w:line = r_g*size, lineRule=exact. Google advances the pitch exactly; LibreOffice honours w:line and its ADVANCE is unchanged from HEAD (before'+w:line' == beforeTw+lineTw), only its baseline moves by 0.2*(lineTw-r_g*size). Engine b473a827dfc723e7, 244/244 converted, 12 of 244 word/document.xml moved (304, 306, 311, 317, 322, 324, 335, 364, 392, 393, 401, 404). ALL 12 measured in Google (gcheck release p2w-exactbranch-29dec, suffix exactbranch29decA): displacement falls on all 12 (317 med 148.6->18.1 worst 289.1->28.0, 404 worst 394.3->113.9, 364 med 85.9->50.7), 5 gain a check (317 40->41, 322 37->38, 324 43->44, 335 43->45, 404 43->45), 0 lose a check, 0 page-count refused. Google clean 36 of 244 (unchanged), LibreOffice 77 of 244 (unchanged, 244/244 re-measured on this engine). regress.py --check PASS, txt gate PASS. KEPT.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1335,14 +1324,15 @@
    "attempt 57: the ARIAL ASCENT BOX - attempt 56's Arial auto box with the first baseline put back by solving w:line as a multiple of the reader's line height (w:line = 240*(ascent*size + take)/(1.15*size), before' = before + line - (w:line/240)*1.15*size), anchor-free document scope, Arial-family flow paragraphs >= 9.5 pt. 7 of 244 docxml moved (410,412,413,414,416,417,602). LibreOffice share@5 (measured, 6 docs): 410 0.00->1.20, 413 0.38->0.46, 417 5.50->8.91, 602 0.00->1.04, 412 0.00->0.00, 414 0.00->0.00 with take=0.2*line; with take=line (baseline at the hairline box top) 410 0.00->0.01 but 412 0.00->2.00, 413 0.38->0.78, 414 0.00->0.06, 417 5.50->9.18. No single constant clears all six: the rise is per-document. Refused by the pixel ratchet; Google gain (410/413/414 clean, 33->36) unchanged by the dose. Engine reverted to 315bbe2480f682a8, corpus reconverted 244/244, docx-moved 0, regress PASS. Patch kept on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
    "attempt 58: the ARIAL EXACT FORM - attempt 57's Arial construct written under lineRule=exact instead of auto (w:line = 1.15*size*20, w:before = pitch - 1.15*size), so both readers advance the page's own pitch exactly (Google ignores w:line under exact and lays r_g*size = 1.15*size; LibreOffice honours w:line = 1.15*size). 7 of 244 docxml moved (same seven). LO share@5 measured: 410 0.00->3.49, 412 0.00->2.10, 413 0.38->0.78, 414 0.00->0.12, 417 5.50->13.06, 602 0.00->2.55 - WORSE than attempt 57's auto ascent box on every one of the six. Cause: under exact LibreOffice places the baseline from the box bottom, so a 1.15 em exact box lifts the baseline ~0.9 em above where the hairline box had it; the advance is exact and the baseline is not, which is the same tension attempt 57 hit from the other side. Reverted; engine 315bbe2480f682a8 restored, docx-moved 0.",
    "attempt 61 (29 Dec, this run): THE ARIAL AUTO-BOX ARM IN TABLE CELLS - the two cell call sites of DocxWriter.spacing() pass autoCellBoxes() (LINE_MODE==2, off) and never arialAutoFace, so the arm attempt 60 landed for flow paragraphs never reached a table cell. New gate arialAutoCell(face,size): docSourcePages==1, face Arial-family, any size (the cell population is 6-8 pt, below the flow arm's 9.5 pt floor), no anchor-free restriction. Engine 0c308fdf91228329, 41 of 244 word/document.xml moved (all one-sheet Arial table docs; 28 of them solo-18). GOOGLE: 0 of 41 gained a check, 0 became clean, 1 LOST - 600_reviewed_invoice_with_annotations 39->39 gained 59_shape_anchor. Displacement magnitude DID fall (purchase-order med_dy 9.6->3.1 worst 105.4->14.3 n_out 99->75; eway-bill med 27.1->14.1; table-with-merged-cells med 15.5->10.9) but not to a pass. LIBREOFFICE: 1 lost (23_timetable_grid_txtpos 47->46), 2 gained (80_gstin_pan_cin_ifsc_table 41->42, gst-invoice-with-qr-code 43->44). REVERTED: no document became clean and one got worse. What it proves: the cell line box IS part of the mechanism, and after it the residual is the ruled-row 0.75 pt sub-class (purchase-order worst 14.3 pt = ~19 ruled rows x 0.75).",
-   "attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tblBorders sz=3): every tblBorders w:sz 3 -> 6 and 3 -> 1, one Google render each through gcheck (releases p2w-sz6-29dec / p2w-sz1-29dec, suffixes sz6probe / sz1probe). RESULT: sz=1, sz=3 and sz=6 lay IDENTICALLY - med_dy 20.8, worst_dy 328.3, n_out 274 of the same 305 runs, 46/47, failed 18_displacement on all three. REFUTED: Google's 0.75 pt per-ruled-row charge does not depend on the rule's width. The record is restored to HEAD (git checkout of benchmarks/gverify/341_shipping_manifest.json); no engine change was made and the tree is at 3fd8de454c1d069e, 36 clean Google / 77 clean LO, 0 refused."
+   "attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tblBorders sz=3): every tblBorders w:sz 3 -> 6 and 3 -> 1, one Google render each through gcheck (releases p2w-sz6-29dec / p2w-sz1-29dec, suffixes sz6probe / sz1probe). RESULT: sz=1, sz=3 and sz=6 lay IDENTICALLY - med_dy 20.8, worst_dy 328.3, n_out 274 of the same 305 runs, 46/47, failed 18_displacement on all three. REFUTED: Google's 0.75 pt per-ruled-row charge does not depend on the rule's width. The record is restored to HEAD (git checkout of benchmarks/gverify/341_shipping_manifest.json); no engine change was made and the tree is at 3fd8de454c1d069e, 36 clean Google / 77 clean LO, 0 refused.",
+   "attempt 64 (29 Dec, this run): THE BOX-EXACT LINE BOX IN THE EXACT BRANCH. The arm landed at attempt 55 lives in the AUTO branch of DocxWriter.spacing() and never reaches the branch that writes most of the corpus (!auto: w:before=beforeTw, w:line=lineTw, lineRule=exact). Google ignores lineRule=exact and lays its own r_g*size box on top of w:before, so it advances beforeTw+r_g*size instead of the pitch the engine solved - (r_g*size - lineTw) a line, one sign, accumulating. New boxExactExactEm(p,size): r_g = 1.2002 (DejaVuSerif) / 1.215 (DejaVuSans) for size >= 9.5 pt in LINE_MODE==0; spacing() then writes w:before = (beforeTw+lineTw) - r_g*size, w:line = r_g*size, lineRule=exact. Google advances the pitch exactly; LibreOffice honours w:line and its ADVANCE is unchanged from HEAD (before'+w:line' == beforeTw+lineTw), only its baseline moves by 0.2*(lineTw-r_g*size). Engine b473a827dfc723e7, 244/244 converted, 12 of 244 word/document.xml moved (304, 306, 311, 317, 322, 324, 335, 364, 392, 393, 401, 404). ALL 12 measured in Google (gcheck release p2w-exactbranch-29dec, suffix exactbranch29decA): displacement falls on all 12 (317 med 148.6->18.1 worst 289.1->28.0, 404 worst 394.3->113.9, 364 med 85.9->50.7), 5 gain a check (317 40->41, 322 37->38, 324 43->44, 335 43->45, 404 43->45), 0 lose a check, 0 page-count refused. Google clean 36 of 244 (unchanged), LibreOffice 77 of 244 (unchanged, 244/244 re-measured on this engine). regress.py --check PASS, txt gate PASS. KEPT."
   ],
   "requeues": 0,
   "reset_at": "2026-12-29T14:48Z",
-  "skipped_at": "29 Dec 18:31",
-  "state": "open",
+  "skipped_at": "29 Dec 20:34",
+  "state": "skipped",
   "status": "PARKED",
-  "why": "re-opened 2026-12-29T14:48Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-29T13:37Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
+  "why": "reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
