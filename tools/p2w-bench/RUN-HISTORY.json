@@ -1,28 +1,6 @@
 [
  {
   "agents": [
-   "charA-01",
-   "encoB-01"
-  ],
-  "attempts": 3,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "12:28",
-  "ended_ts": 1798268287.7714741,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "11:59",
-  "started_ts": 1798266584.9018648,
-  "window_for_claim": 1798266584.9018648,
-  "ended_how": "released the slot itself (forced)",
-  "ended_source": "its own release",
-  "duration_min": 28.4,
-  "produced_nothing": true,
-  "why_nothing": "3 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "frozA-01",
    "tallB-01"
   ],
@@ -1256,5 +1234,26 @@
   "duration_min": 11.0,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-05",
+   "txtA-01"
+  ],
+  "attempts": 2,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "04:33",
+  "ended_ts": 1798585394.617021,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "03:55",
+  "started_ts": 1798583118.7406108,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 37.9,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
