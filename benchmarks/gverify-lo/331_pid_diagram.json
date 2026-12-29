@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/331_pid_diagram.pdf",
-  "render": "/scratch/tmp/lo-one-1aye6ntm/331_pid_diagram.pdf",
+  "render": "/scratch/tmp/lo-one-zgdr6lq5/331_pid_diagram.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "331_pid_diagram",
   "name": "331_pid_diagram",
   "source_file": "/scratch/work/p2w/corpus/331_pid_diagram.pdf",
-  "render_file": "/scratch/tmp/lo-one-1aye6ntm/331_pid_diagram.pdf"
+  "render_file": "/scratch/tmp/lo-one-zgdr6lq5/331_pid_diagram.pdf"
 }

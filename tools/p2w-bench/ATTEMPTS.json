@@ -7716,6 +7716,21 @@
   "last_attempt": "2026-12-07T18:39Z",
   "state": "open"
  },
+ "regression:364_event_ticket": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-29 23:57",
+    "outcome": "reverted",
+    "reason": "attempt 66 (29 Dec, Stage B): the row reopened when attempt 65 (18_displacement, box-exact exact branch with the 9.5 pt floor dropped) moved this document's 6.5-8.5 pt hairline paragraphs - LibreOffice share@5 1.64 -> 2.23, Google failed set unchanged at 5 (med_dy 50.7 -> 46.9, worst_dy 210.2 -> 60.7). Attempt 66 put the floor back at 9.0 pt: engine 0165878d51ac3e79, 244/244 converted, 18 of 244 word/document.xml moved, all 18 measured in Google (release p2w-att66-floor9-29dec, suffix att66floor9_29decA): 0 documents clean (304 back to 2 failed, 317 back to 1, 392 back to 3), i.e. the state equals attempt 64 - the 9.0-9.5 pt band adds nothing because 317's 9 pt paragraphs are what the floor drop fixed and they are at exactly 9.0 pt. REVERTED to the attempt 65 engine f3f2ab4802b352ad: Google clean 38 of 244, LO 77, refused 0/0, regress PASS. The row stays open: the cost of restoring it is the 2 documents attempt 65 made clean."
+   }
+  ],
+  "last_attempt": "2026-12-29T18:27Z",
+  "outcomes": [
+   "reverted"
+  ],
+  "state": "open"
+ },
  "regression:365_recipe_card": {
   "attempts": 5,
   "history": [
