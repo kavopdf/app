@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/393_spectrum_peak_table.pdf",
-  "render": "/scratch/tmp/lo-one-6wpkp4_1/393_spectrum_peak_table.pdf",
+  "render": "/scratch/tmp/lo-one-1nod_he5/393_spectrum_peak_table.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "f3f2ab4802b352ad",
+  "engine": "748d29186d4dd1ee",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,7 +52,7 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.3,
+        "med_dy": -1.4,
         "worst_dy": 2.3,
         "med_dx": 0.5,
         "bad_pages": [],
@@ -280,5 +280,5 @@
   "document": "393_spectrum_peak_table",
   "name": "393_spectrum_peak_table",
   "source_file": "/scratch/work/p2w/corpus/393_spectrum_peak_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-6wpkp4_1/393_spectrum_peak_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-1nod_he5/393_spectrum_peak_table.pdf"
 }

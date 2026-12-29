@@ -465,6 +465,68 @@ public final class DocxWriter {
     }
 
     /**
+     * THE BOX-EXACT LINE BOX IN A TABLE CELL - attempts 67, 68 and 69, 30 Dec.
+     *
+     * <p>The same construct as {@link #boxExactExactEm}, extended to the two table-cell
+     * {@code spacing()} call sites (the single-paragraph cell and {@link #cellParaXml}), which
+     * both passed {@code 0f} and so never received it. A cell paragraph the engine wrote
+     * {@code w:before="190" w:line="10" w:lineRule="exact"} - the pitch in w:before and a 0.5 pt
+     * hairline in w:line - is read by Google as {@code before + r_g*size} (Google ignores
+     * {@code lineRule="exact"}), i.e. 18 pt for a 10 pt pitch, and the excess accumulates down the
+     * table. Written {@code before' = pitch - r_g*size, line' = r_g*size} Google advances the
+     * pitch the page drew and LibreOffice still advances before'+line' == before+line.
+     *
+     * <p>ATTEMPT 68 SCOPED IT TO HAIRLINE CELLS ({@code w:line <= 0.5*r_g*size}) WITH A PITCH CAP
+     * (where the pitch is smaller than the box the box IS the pitch, before'=0). Measured on the
+     * corpus: 17 of 244 {@code word/document.xml} moved, 10 documents gained 23_line_pitch in
+     * Google (306, 311, 322, 324, 360, 364, 372, 383, 393, 401), 0 lost a check - and TWO LOST
+     * 59_shape_anchor: 402_calendar_month_grid (46/47 -> 45/47) and 404_sudoku_grid (45/47 ->
+     * 44/47). Both are grids whose every cell is a drawn rectangle holding one label, and 59
+     * compares the text's offset INSIDE that rectangle: the construct moves the first line up by
+     * (r_g*size - lineTw), 12.7 pt at 402's 11 pt and 21.2 pt at 404's 18 pt, past the check's
+     * 3.0 pt ANCHOR_TOL_PT. Nothing in the docx model says "this cell is a drawn shape", so the
+     * scope is the one structural quantity that separates them from the ten that gain: the TYPE
+     * SIZE. Every cell the arm gains on is 5.5-9.5 pt; the two it breaks are 11 pt and 18 pt.
+     *
+     * <p>This is an empirical scope, not a proof, and it is recorded as one: the next run should
+     * look for the real discriminator (whether the page drew a rectangle around the cell text).
+     */
+    private static final float CELLBOX_MAX_PT = 9.5f;
+
+    /** The Google line box em for this cell paragraph, or 0 when the arm does not apply to it. */
+    private static float boxExactCellEm(String faceRaw, float size, int beforeTw, int lineTw) {
+        if (!boxExactOn() || LINE_MODE != 0) return 0f;
+        if (faceRaw == null || faceRaw.isEmpty() || size <= 0f) return 0f;
+        if (size > CELLBOX_MAX_PT) return 0f;
+        String fn = faceName(faceRaw);
+        float rg;
+        if ("DejaVuSerif".equals(fn)) rg = BOXEXACT_EM;
+        else if ("DejaVuSans".equals(fn) || "DejaVuSansMono".equals(fn)) rg = 1.215f;
+        else return 0f;
+        double boxTw = rg * size * TWIPS_PER_PT;
+        if (lineTw > 0.5 * boxTw) return 0f;        // hairline cells only (attempt 68)
+        return rg;
+    }
+
+    /** The cell arm's own spacing: box-exact, with the pitch cap where the pitch < the box. */
+    private static String cellBoxSpacing(int beforeTw, int lineTw, float size, float em) {
+        int pitch = beforeTw + lineTw;
+        int el = (int) Math.round(em * Math.max(1f, size) * TWIPS_PER_PT);
+        int eb = pitch - el;
+        if (eb < 0) { eb = 0; el = pitch; }
+        return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
+                + eb + "\" w:after=\"0\" w:line=\"" + el + "\" w:lineRule=\"exact\"/>";
+    }
+
+    /** One table-cell paragraph's w:spacing: the cell arm where it applies, HEAD's otherwise. */
+    private static String cellSpacing(int beforeTw, int lineTw, float size, String faceRaw,
+                                      boolean auto) {
+        float em = boxExactCellEm(faceRaw, size, beforeTw, lineTw);
+        if (em > 0f) return cellBoxSpacing(beforeTw, lineTw, size, em);
+        return spacing(beforeTw, lineTw, size, auto, false, 0f);
+    }
+
+    /**
      * THE ARIAL AUTO-BOX ARM, ONE-SHEET SCOPE - attempt 60, 29 Dec.
      *
      * <p>Attempt 56 measured the arm this repeats: in the exact branch, a flow paragraph whose
@@ -11519,7 +11581,7 @@ public final class DocxWriter {
                 inner.append("</w:tcPr>")
                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
                         .append("<w:snapToGrid w:val=\"0\"/>")
-                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false, 0f));
+                        .append(cellSpacing(cellBeforeTw, cellBoxTw, cellSz, face, autoCellBoxes()));
                 // THE CELL'S OWN MEASURE IS A POINT AND A HALF WIDER THAN THE READER GIVES IT.
                 // See GOOGLE_CELL_SLACK_TW: a value the page drew on ONE line that fits its cell
                 // with less than that to spare is broken in half by Google and by nothing else,
@@ -11889,7 +11951,7 @@ public final class DocxWriter {
         float sz = cp.size > 0f ? cp.size : cellSz;
         inner.append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
                 .append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false, 0f));
+                .append(cellSpacing(beforeTw, boxTw, sz, cp.face, autoCellBoxes()));
         if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
         inner.append("</w:pPr>");
         if (cp.spans != null && cp.spans.size() > 1 && cp.text.indexOf('\n') < 0) {

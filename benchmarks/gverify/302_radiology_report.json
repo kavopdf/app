@@ -2,8 +2,8 @@
  "name": "302_radiology_report",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:14:57",
- "docxml": "48b51562332806fcfae78f953267bfac806207be576bca4b1f37f54430224bb9",
+ "at": "2026-12-29T20:42:14",
+ "docxml": "e8a77fd3dbce90b3bc5deafae77e4061badf1498d114a693e31f0716824cf75b",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -12,8 +12,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 20.9,
-  "worst_dy": 28.5,
+  "med_dy": 12.6,
+  "worst_dy": 21.0,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -26,131 +26,131 @@
     "n_out": 30,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 28.49,
-    "worst_over_tolerance": 12.52
+    "worst_pt": 20.97,
+    "worst_over_tolerance": 9.22
    }
   ],
   "n_out": 30,
   "out_runs": [
    {
-    "abs_pt": 28.49,
-    "dy": 28.49,
+    "abs_pt": 20.97,
+    "dy": 20.97,
     "size": 6.5,
     "text": "This report is based on the images provi"
    },
    {
-    "abs_pt": 28.04,
-    "dy": 28.04,
+    "abs_pt": 20.52,
+    "dy": 20.52,
     "size": 6.5,
     "text": "Consultant Radiologist - Reg. KMC/28411/"
    },
    {
-    "abs_pt": 27.28,
-    "dy": 27.28,
+    "abs_pt": 19.75,
+    "dy": 19.75,
     "size": 8.0,
     "text": "Dr. A. Bhat, MD, DNB (Radiodiagnosis)"
    },
    {
-    "abs_pt": 26.47,
-    "dy": 26.47,
+    "abs_pt": 18.95,
+    "dy": 18.95,
     "size": 7.0,
     "text": "RECOMMENDATION"
    },
    {
-    "abs_pt": 26.4,
-    "dy": 26.4,
+    "abs_pt": 18.88,
+    "dy": 18.88,
     "size": 8.5,
     "text": "Clinical correlation with ENT opinion fo"
    },
    {
-    "abs_pt": 25.7,
-    "dy": 25.7,
+    "abs_pt": 18.18,
+    "dy": 18.18,
     "size": 8.5,
     "text": "3. Partially empty sella - incidental."
    },
    {
-    "abs_pt": 25.12,
-    "dy": 25.12,
+    "abs_pt": 17.6,
+    "dy": 17.6,
     "size": 8.5,
     "text": "2. Left maxillary sinusitis."
    },
    {
-    "abs_pt": 24.54,
-    "dy": 24.54,
+    "abs_pt": 17.02,
+    "dy": 17.02,
     "size": 8.5,
     "text": "1. No acute intracranial abnormality."
    },
    {
-    "abs_pt": 24.22,
-    "dy": 24.22,
+    "abs_pt": 16.7,
+    "dy": 16.7,
     "size": 7.0,
     "text": "IMPRESSION"
    },
    {
-    "abs_pt": 23.22,
-    "dy": 23.22,
+    "abs_pt": 15.69,
+    "dy": 15.69,
     "size": 8.5,
     "text": "in the left maxillary sinus."
    },
    {
-    "abs_pt": 22.75,
-    "dy": 22.75,
+    "abs_pt": 15.22,
+    "dy": 15.22,
     "size": 8.5,
     "text": "cerebellum and brainstem are unremarkabl"
    },
    {
-    "abs_pt": 22.27,
-    "dy": 22.27,
+    "abs_pt": 14.74,
+    "dy": 14.74,
     "size": 8.5,
     "text": "system is normal in size and configurati"
    },
    {
-    "abs_pt": 21.87,
-    "dy": 21.87,
+    "abs_pt": 14.34,
+    "dy": 14.34,
     "size": 7.0,
     "text": "FINDINGS"
    },
    {
-    "abs_pt": 21.8,
-    "dy": 21.8,
+    "abs_pt": 14.27,
+    "dy": 14.27,
     "size": 8.5,
     "text": "The cerebral parenchyma shows normal gre"
    },
    {
-    "abs_pt": 20.97,
-    "dy": 20.97,
-    "size": 8.5,
-    "text": "Dr. Meera Krishnan"
-   },
-   {
-    "abs_pt": 20.97,
-    "dy": 20.97,
-    "size": 8.5,
-    "text": "T1, T2, FLAIR, DWI"
-   },
-   {
-    "abs_pt": 20.93,
-    "dy": 20.93,
+    "abs_pt": 13.41,
+    "dy": 13.41,
     "size": 7.0,
     "text": "TECHNIQUE"
    },
    {
-    "abs_pt": 20.86,
-    "dy": 20.86,
+    "abs_pt": 13.34,
+    "dy": 13.34,
     "size": 8.5,
     "text": "Multiplanar multisequential imaging of t"
    },
    {
-    "abs_pt": 20.16,
-    "dy": 20.16,
+    "abs_pt": 12.63,
+    "dy": 12.63,
     "size": 8.5,
     "text": "Recurrent headache for three months, no "
    },
    {
-    "abs_pt": 19.84,
-    "dy": 19.84,
+    "abs_pt": 12.32,
+    "dy": 12.32,
     "size": 7.0,
     "text": "CLINICAL INDICATION"
+   },
+   {
+    "abs_pt": 11.57,
+    "dy": 11.57,
+    "size": 8.5,
+    "text": "Dr. Meera Krishnan"
+   },
+   {
+    "abs_pt": 11.57,
+    "dy": 11.57,
+    "size": 8.5,
+    "text": "T1, T2, FLAIR, DWI"
    },
    {
     "abs_pt": 11.03,
@@ -214,6 +214,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "748d29186d4dd1ee",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

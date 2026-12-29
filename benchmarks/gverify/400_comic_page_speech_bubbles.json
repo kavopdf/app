@@ -1,11 +1,18 @@
 {
- "name": "400_comic_page_speech_bubbles",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-29T18:26:39",
+ "checks_stamp": "sha1:7f52ee3e28ef4e46",
+ "displacement": {
+  "bad_pages": [],
+  "med_dx": -0.5,
+  "med_dy": 0.7,
+  "n_out": 0,
+  "out_runs": [],
+  "pages": [],
+  "runs_matched": 2,
+  "worst_dy": 2.2
+ },
  "docxml": "febbd5b9eaa85dc492117f2fdc163fd504e9ecc575f858e8000ed61dc71c6996",
- "passed": 36,
- "total": 42,
+ "engine": "748d29186d4dd1ee",
  "failed": [
   "04_chars_missing",
   "10_font_sizes",
@@ -14,18 +21,14 @@
   "45_char_accuracy",
   "59_shape_anchor"
  ],
- "want": 1,
+ "name": "400_comic_page_speech_bubbles",
  "pages": 1,
- "displacement": {
-  "med_dy": 0.7,
-  "worst_dy": 2.2,
-  "med_dx": -0.5,
-  "bad_pages": [],
-  "runs_matched": 2,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "engine": "f3f2ab4802b352ad",
- "checks_stamp": "sha1:7f52ee3e28ef4e46"
+ "passed": 36,
+ "rc": 1,
+ "restamp_at": "2026-12-29T21:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f3f2ab4802b352ad and 748d29186d4dd1ee, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f3f2ab4802b352ad",
+ "status": "ok",
+ "total": 42,
+ "want": 1
 }

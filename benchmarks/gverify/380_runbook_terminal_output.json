@@ -1,52 +1,26 @@
 {
- "name": "380_runbook_terminal_output",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-29T18:26:00",
- "docxml": "39b5aa5667c4eebf2cba22bb2729ed5b3fbf6ad108dca3da8d0fc85e220eb3c6",
- "passed": 38,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "25_invisible_text",
-  "47_margins",
-  "59_shape_anchor"
- ],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:7f52ee3e28ef4e46",
  "detail": {
   "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 3,
-   "margin_bad": [],
    "indent_bad": [
     {
      "page": 1,
      "unregistered": 3,
      "worst_pt": 3.8
     }
-   ]
+   ],
+   "margin_bad": [],
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 3
   }
  },
  "displacement": {
-  "med_dy": 17.5,
-  "worst_dy": 17.7,
-  "med_dx": -0.6,
   "bad_pages": [
    0
   ],
-  "runs_matched": 20,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 20,
-    "n_out": 20,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 17.69,
-    "worst_over_tolerance": 8.08
-   }
-  ],
+  "med_dx": -0.6,
+  "med_dy": 17.5,
   "n_out": 20,
   "out_runs": [
    {
@@ -169,8 +143,37 @@
     "size": 13.0,
     "text": "RUNBOOK: WMS BATCH RECOVERY"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": true,
+    "n_out": 20,
+    "page": 1,
+    "runs": 20,
+    "worst_over_tolerance": 8.08,
+    "worst_pt": 17.69
+   }
+  ],
+  "runs_matched": 20,
+  "worst_dy": 17.7
  },
- "engine": "f3f2ab4802b352ad",
- "checks_stamp": "sha1:7f52ee3e28ef4e46"
+ "docxml": "39b5aa5667c4eebf2cba22bb2729ed5b3fbf6ad108dca3da8d0fc85e220eb3c6",
+ "engine": "748d29186d4dd1ee",
+ "failed": [
+  "18_displacement",
+  "25_invisible_text",
+  "47_margins",
+  "59_shape_anchor"
+ ],
+ "name": "380_runbook_terminal_output",
+ "pages": 1,
+ "passed": 38,
+ "rc": 1,
+ "restamp_at": "2026-12-29T21:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f3f2ab4802b352ad and 748d29186d4dd1ee, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f3f2ab4802b352ad",
+ "status": "ok",
+ "total": 42,
+ "want": 1
 }

@@ -1,36 +1,12 @@
 {
- "name": "404_sudoku_grid",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-29T18:27:04",
- "docxml": "905ebf7a5886cfc8ee3f8fbd6a841880109f4558590b22b7d6336e0056c813c4",
- "passed": 45,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "23_line_pitch"
- ],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:7f52ee3e28ef4e46",
  "displacement": {
-  "med_dy": 71.9,
-  "worst_dy": 105.3,
-  "med_dx": 0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 33,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 33,
-    "n_out": 31,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 105.33,
-    "worst_over_tolerance": 39.0
-   }
-  ],
+  "med_dx": 0.2,
+  "med_dy": 71.9,
   "n_out": 31,
   "out_runs": [
    {
@@ -219,8 +195,35 @@
     "size": 18.0,
     "text": "7"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 31,
+    "page": 1,
+    "runs": 33,
+    "worst_over_tolerance": 39.0,
+    "worst_pt": 105.33
+   }
+  ],
+  "runs_matched": 33,
+  "worst_dy": 105.3
  },
- "engine": "f3f2ab4802b352ad",
- "checks_stamp": "sha1:7f52ee3e28ef4e46"
+ "docxml": "905ebf7a5886cfc8ee3f8fbd6a841880109f4558590b22b7d6336e0056c813c4",
+ "engine": "748d29186d4dd1ee",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
+ ],
+ "name": "404_sudoku_grid",
+ "pages": 1,
+ "passed": 45,
+ "rc": 1,
+ "restamp_at": "2026-12-29T21:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f3f2ab4802b352ad and 748d29186d4dd1ee, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f3f2ab4802b352ad",
+ "status": "ok",
+ "total": 47,
+ "want": 1
 }

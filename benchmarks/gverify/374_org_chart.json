@@ -2,8 +2,8 @@
  "name": "374_org_chart",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:05:10",
- "docxml": "320b4c1218788d32ef6c8efeb37056904c6376c1882fcd2cef1e3f62b0bf9ab8",
+ "at": "2026-12-29T20:43:20",
+ "docxml": "812eea4894e552f2af800aec82765dbe6b83f1ae8c4783300d3b7144261db85c",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -13,7 +13,7 @@
  "pages": 1,
  "displacement": {
   "med_dy": 4.5,
-  "worst_dy": 61.6,
+  "worst_dy": 52.2,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -26,69 +26,69 @@
     "n_out": 20,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 61.62,
-    "worst_over_tolerance": 31.72
+    "worst_pt": 52.22,
+    "worst_over_tolerance": 24.45
    }
   ],
   "n_out": 20,
   "out_runs": [
    {
-    "abs_pt": 61.62,
-    "dy": 61.62,
+    "abs_pt": 52.22,
+    "dy": 52.22,
     "size": 7.5,
     "text": "Vacancies: 2 (Inbound supervisor, Transp"
    },
    {
-    "abs_pt": 61.15,
-    "dy": 61.15,
+    "abs_pt": 51.75,
+    "dy": 51.75,
     "size": 7.5,
     "text": "Total headcount: 68 permanent, 112 contr"
    },
    {
-    "abs_pt": 61.06,
-    "dy": 61.06,
+    "abs_pt": 47.06,
+    "dy": 47.06,
     "size": 5.5,
     "text": "24 staff"
    },
    {
-    "abs_pt": 61.06,
-    "dy": 61.06,
+    "abs_pt": 47.06,
+    "dy": 47.06,
     "size": 5.5,
     "text": "31 staff"
    },
    {
-    "abs_pt": 61.06,
-    "dy": 61.06,
+    "abs_pt": 47.06,
+    "dy": 47.06,
     "size": 5.5,
     "text": "8 staff"
    },
    {
-    "abs_pt": 54.57,
-    "dy": 54.57,
+    "abs_pt": 45.17,
+    "dy": 45.17,
     "size": 6.5,
     "text": "P. NAIR"
    },
    {
-    "abs_pt": 54.57,
-    "dy": 54.57,
+    "abs_pt": 45.17,
+    "dy": 45.17,
     "size": 6.5,
     "text": "S. BOSE"
    },
    {
-    "abs_pt": 54.57,
-    "dy": 54.57,
+    "abs_pt": 45.17,
+    "dy": 45.17,
     "size": 6.5,
     "text": "T. RAO"
    },
    {
-    "abs_pt": 43.76,
-    "dy": 43.76,
+    "abs_pt": 38.91,
+    "dy": 38.91,
     "size": 7.0,
     "text": "INBOUND"
    },
    {
-    "abs_pt": 43.76,
-    "dy": 43.76,
+    "abs_pt": 38.91,
+    "dy": 38.91,
     "size": 7.0,
     "text": "OUTBOUND"
    },
@@ -154,6 +154,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "748d29186d4dd1ee",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

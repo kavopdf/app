@@ -2,13 +2,12 @@
  "name": "383_api_docs_page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-29T18:26:02",
- "docxml": "014967e420f27248752a200a3d82ab8cffd5cdcfc29d45505002ac0aa31f9b16",
- "passed": 41,
+ "at": "2026-12-29T20:43:22",
+ "docxml": "36018ecee524e487cde203fc0c973b92952c5d30de9106a8eaf0219d6b00d9e9",
+ "passed": 42,
  "total": 47,
  "failed": [
   "18_displacement",
-  "23_line_pitch",
   "25_invisible_text",
   "47_margins",
   "60_text_column_right_edge",
@@ -19,20 +18,20 @@
  "detail": {
   "47_margins": {
    "worst_median_pt": 0.3,
-   "worst_unregistered": 9,
+   "worst_unregistered": 7,
    "margin_bad": [],
    "indent_bad": [
     {
      "page": 1,
-     "unregistered": 9,
-     "worst_pt": 20.0
+     "unregistered": 7,
+     "worst_pt": 6.8
     }
    ]
   }
  },
  "displacement": {
-  "med_dy": 73.4,
-  "worst_dy": 141.4,
+  "med_dy": 36.7,
+  "worst_dy": 46.4,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -45,254 +44,254 @@
     "n_out": 57,
     "budget": 3,
     "every_run_out": true,
-    "worst_pt": 141.41,
-    "worst_over_tolerance": 53.87
+    "worst_pt": 46.44,
+    "worst_over_tolerance": 17.69
    }
   ],
   "n_out": 57,
   "out_runs": [
    {
-    "abs_pt": 141.41,
-    "dy": 141.41,
-    "size": 7.5,
-    "text": "integer"
-   },
-   {
-    "abs_pt": 109.14,
-    "dy": 109.14,
-    "size": 7.5,
-    "text": "429"
-   },
-   {
-    "abs_pt": 109.14,
-    "dy": 109.14,
-    "size": 7.5,
-    "text": "Rate limit exceeded: 600 requests per mi"
-   },
-   {
-    "abs_pt": 103.42,
-    "dy": 103.42,
-    "size": 7.5,
-    "text": "404"
-   },
-   {
-    "abs_pt": 103.42,
-    "dy": 103.42,
-    "size": 7.5,
-    "text": "Warehouse not found"
-   },
-   {
-    "abs_pt": 97.71,
-    "dy": 97.71,
-    "size": 7.5,
-    "text": "401"
-   },
-   {
-    "abs_pt": 97.71,
-    "dy": 97.71,
-    "size": 7.5,
-    "text": "Missing or invalid bearer token"
-   },
-   {
-    "abs_pt": 91.99,
-    "dy": 91.99,
-    "size": 7.5,
-    "text": "Code"
-   },
-   {
-    "abs_pt": 91.99,
-    "dy": 91.99,
-    "size": 7.5,
-    "text": "Meaning"
-   },
-   {
-    "abs_pt": 81.44,
-    "dy": 81.44,
-    "size": 7.5,
-    "text": "occupied"
-   },
-   {
-    "abs_pt": 81.44,
-    "dy": 81.44,
-    "size": 7.5,
-    "text": "boolean"
-   },
-   {
-    "abs_pt": 81.44,
-    "dy": 81.44,
-    "size": 7.5,
-    "text": "Whether the position is currently in use"
-   },
-   {
-    "abs_pt": 79.33,
-    "dy": 79.33,
-    "size": 7.5,
-    "text": "temperature"
-   },
-   {
-    "abs_pt": 79.33,
-    "dy": 79.33,
-    "size": 7.5,
-    "text": "number"
-   },
-   {
-    "abs_pt": 79.33,
-    "dy": 79.33,
-    "size": 7.5,
-    "text": "Target temperature in degrees C"
-   },
-   {
-    "abs_pt": 78.96,
-    "dy": 78.96,
-    "size": 6.5,
-    "text": "    {\"pallet_id\": \"PUN-044711\", \"capacit"
-   },
-   {
-    "abs_pt": 78.96,
-    "dy": 78.96,
-    "size": 6.5,
-    "text": "    {\"pallet_id\": \"PUN-044712\", \"capacit"
-   },
-   {
-    "abs_pt": 78.96,
-    "dy": 78.96,
-    "size": 6.5,
-    "text": "  ],"
-   },
-   {
-    "abs_pt": 78.96,
-    "dy": 78.96,
-    "size": 6.5,
-    "text": "{"
-   },
-   {
-    "abs_pt": 78.96,
-    "dy": 78.96,
-    "size": 6.5,
-    "text": "  \"data\": ["
-   },
-   {
-    "abs_pt": 78.96,
-    "dy": 78.96,
-    "size": 6.5,
-    "text": "  \"next_cursor\": null"
-   },
-   {
-    "abs_pt": 78.96,
-    "dy": 78.96,
-    "size": 6.5,
-    "text": "}"
-   },
-   {
-    "abs_pt": 78.87,
-    "dy": 78.87,
-    "size": 7.0,
-    "text": "ERRORS"
-   },
-   {
-    "abs_pt": 78.86,
-    "dy": 78.86,
-    "size": 7.0,
-    "text": "EXAMPLE RESPONSE (200 OK)"
-   },
-   {
-    "abs_pt": 78.85,
-    "dy": 78.85,
-    "size": 7.0,
-    "text": "EXAMPLE REQUEST"
-   },
-   {
-    "abs_pt": 78.61,
-    "dy": 78.61,
-    "size": 6.8,
-    "text": "curl -X GET \"https://api.shreeji.example"
-   },
-   {
-    "abs_pt": 78.61,
-    "dy": 78.61,
-    "size": 6.8,
-    "text": "  -H \"Authorization: Bearer $TOKEN\""
-   },
-   {
-    "abs_pt": 78.61,
-    "dy": 78.61,
-    "size": 6.8,
-    "text": "  -H \"Accept: application/json\""
-   },
-   {
-    "abs_pt": 73.41,
-    "dy": 73.41,
-    "size": 7.5,
-    "text": "capacity"
-   },
-   {
-    "abs_pt": 73.41,
-    "dy": 73.41,
-    "size": 7.5,
-    "text": "Maximum units storable"
-   },
-   {
-    "abs_pt": 67.5,
-    "dy": 67.5,
-    "size": 7.5,
-    "text": "pallet_id"
-   },
-   {
-    "abs_pt": 67.5,
-    "dy": 67.5,
-    "size": 7.5,
-    "text": "string"
-   },
-   {
-    "abs_pt": 67.5,
-    "dy": 67.5,
-    "size": 7.5,
-    "text": "Unique pallet identifier, 10 characters"
-   },
-   {
-    "abs_pt": 66.37,
-    "dy": 66.37,
+    "abs_pt": 46.44,
+    "dy": 46.44,
     "size": 7.5,
     "text": "no"
    },
    {
-    "abs_pt": 61.58,
-    "dy": 61.58,
+    "abs_pt": 45.24,
+    "dy": 45.24,
+    "size": 7.5,
+    "text": "429"
+   },
+   {
+    "abs_pt": 45.24,
+    "dy": 45.24,
+    "size": 7.5,
+    "text": "Rate limit exceeded: 600 requests per mi"
+   },
+   {
+    "abs_pt": 44.74,
+    "dy": 44.74,
+    "size": 7.5,
+    "text": "404"
+   },
+   {
+    "abs_pt": 44.74,
+    "dy": 44.74,
+    "size": 7.5,
+    "text": "Warehouse not found"
+   },
+   {
+    "abs_pt": 44.24,
+    "dy": 44.24,
+    "size": 7.5,
+    "text": "401"
+   },
+   {
+    "abs_pt": 44.24,
+    "dy": 44.24,
+    "size": 7.5,
+    "text": "Missing or invalid bearer token"
+   },
+   {
+    "abs_pt": 43.74,
+    "dy": 43.74,
+    "size": 7.5,
+    "text": "Code"
+   },
+   {
+    "abs_pt": 43.74,
+    "dy": 43.74,
+    "size": 7.5,
+    "text": "Meaning"
+   },
+   {
+    "abs_pt": 41.79,
+    "dy": 41.79,
+    "size": 7.5,
+    "text": "occupied"
+   },
+   {
+    "abs_pt": 41.79,
+    "dy": 41.79,
+    "size": 7.5,
+    "text": "boolean"
+   },
+   {
+    "abs_pt": 41.79,
+    "dy": 41.79,
+    "size": 7.5,
+    "text": "Whether the position is currently in use"
+   },
+   {
+    "abs_pt": 40.01,
+    "dy": 40.01,
+    "size": 7.5,
+    "text": "string"
+   },
+   {
+    "abs_pt": 39.31,
+    "dy": 39.31,
+    "size": 6.5,
+    "text": "{"
+   },
+   {
+    "abs_pt": 39.31,
+    "dy": 39.31,
+    "size": 6.5,
+    "text": "    {\"pallet_id\": \"PUN-044712\", \"capacit"
+   },
+   {
+    "abs_pt": 39.31,
+    "dy": 39.31,
+    "size": 6.5,
+    "text": "  ],"
+   },
+   {
+    "abs_pt": 39.31,
+    "dy": 39.31,
+    "size": 6.5,
+    "text": "  \"next_cursor\": null"
+   },
+   {
+    "abs_pt": 39.31,
+    "dy": 39.31,
+    "size": 6.5,
+    "text": "  \"data\": ["
+   },
+   {
+    "abs_pt": 39.31,
+    "dy": 39.31,
+    "size": 6.5,
+    "text": "    {\"pallet_id\": \"PUN-044711\", \"capacit"
+   },
+   {
+    "abs_pt": 39.31,
+    "dy": 39.31,
+    "size": 6.5,
+    "text": "}"
+   },
+   {
+    "abs_pt": 39.21,
+    "dy": 39.21,
+    "size": 7.0,
+    "text": "EXAMPLE RESPONSE (200 OK)"
+   },
+   {
+    "abs_pt": 39.21,
+    "dy": 39.21,
+    "size": 7.0,
+    "text": "ERRORS"
+   },
+   {
+    "abs_pt": 39.2,
+    "dy": 39.2,
+    "size": 7.0,
+    "text": "EXAMPLE REQUEST"
+   },
+   {
+    "abs_pt": 38.95,
+    "dy": 38.95,
+    "size": 6.8,
+    "text": "curl -X GET \"https://api.shreeji.example"
+   },
+   {
+    "abs_pt": 38.95,
+    "dy": 38.95,
+    "size": 6.8,
+    "text": "  -H \"Authorization: Bearer $TOKEN\""
+   },
+   {
+    "abs_pt": 38.95,
+    "dy": 38.95,
+    "size": 6.8,
+    "text": "  -H \"Accept: application/json\""
+   },
+   {
+    "abs_pt": 36.74,
+    "dy": 36.74,
+    "size": 7.5,
+    "text": "temperature"
+   },
+   {
+    "abs_pt": 36.74,
+    "dy": 36.74,
+    "size": 7.5,
+    "text": "number"
+   },
+   {
+    "abs_pt": 36.74,
+    "dy": 36.74,
+    "size": 7.5,
+    "text": "Target temperature in degrees C"
+   },
+   {
+    "abs_pt": 36.49,
+    "dy": 36.49,
+    "size": 7.5,
+    "text": "capacity"
+   },
+   {
+    "abs_pt": 36.49,
+    "dy": 36.49,
+    "size": 7.5,
+    "text": "integer"
+   },
+   {
+    "abs_pt": 36.49,
+    "dy": 36.49,
+    "size": 7.5,
+    "text": "Maximum units storable"
+   },
+   {
+    "abs_pt": 36.24,
+    "dy": 36.24,
+    "size": 7.5,
+    "text": "pallet_id"
+   },
+   {
+    "abs_pt": 36.24,
+    "dy": 36.24,
+    "size": 7.5,
+    "text": "string"
+   },
+   {
+    "abs_pt": 36.24,
+    "dy": 36.24,
+    "size": 7.5,
+    "text": "Unique pallet identifier, 10 characters"
+   },
+   {
+    "abs_pt": 35.99,
+    "dy": 35.99,
     "size": 7.5,
     "text": "Field"
    },
    {
-    "abs_pt": 61.58,
-    "dy": 61.58,
+    "abs_pt": 35.99,
+    "dy": 35.99,
     "size": 7.5,
     "text": "Type"
    },
    {
-    "abs_pt": 61.58,
-    "dy": 61.58,
+    "abs_pt": 35.99,
+    "dy": 35.99,
     "size": 7.5,
     "text": "Description"
    },
    {
-    "abs_pt": 52.37,
-    "dy": 52.37,
+    "abs_pt": 32.79,
+    "dy": 32.79,
+    "size": 7.0,
+    "text": "RESPONSE FIELDS"
+   },
+   {
+    "abs_pt": 32.44,
+    "dy": 32.44,
     "size": 7.5,
     "text": "limit"
-   },
-   {
-    "abs_pt": 52.37,
-    "dy": 52.37,
-    "size": 7.5,
-    "text": "Page size, 1-500, default 100"
-   },
-   {
-    "abs_pt": 51.34,
-    "dy": 51.34,
-    "size": 7.5,
-    "text": "string"
    }
   ]
  },
- "engine": "f3f2ab4802b352ad",
+ "engine": "748d29186d4dd1ee",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

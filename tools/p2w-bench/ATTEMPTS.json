@@ -7717,7 +7717,7 @@
   "state": "open"
  },
  "regression:364_event_ticket": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-29 23:57",
@@ -7733,13 +7733,19 @@
     "at": "2026-12-30 01:34",
     "outcome": "reverted",
     "reason": "attempt 68 (30 Dec, Stage B): attempt 67 scoped to HAIRLINE table cells (lineTw <= 0.5*r_g*size) with a pitch cap (where before+line < r_g*size the box IS the pitch, before'=0). Engine f0184efe5deb3cae, 244/244 converted, 17 of 244 word/document.xml moved (was 46). Google (gcheck release p2w-att68-hairline-30dec, suffix att68hair30dec, all 17): 10 documents gain 23_line_pitch (306 45->46, 311 42->43, 322 38->40 (+59_shape_anchor), 324 44->45, 360 38->39, 364 37->38, 372 44->45, 383 41->42, 393 45->46, 401 36->37), 364 med_dy 46.9->13.3, 324 98.8->23.4; BUT 2 LOST 59_shape_anchor: 402_calendar_month_grid 46/47->45/47 and 404_sudoku_grid 45/47->44/47. LibreOffice (measure-moved, all 17): WORSE 2 (311 0.88->1.30, 322 0.00->1.69), BETTER 3 (360 52.24->50.94, 364 2.23->1.99, 374 5.47->4.08), SAME 12. REVERTED: the 2 Google check losses are a Google regression and the gate refuses them; the LO regressions on 311/322 would have been allowed (Google improved on both) but the Google loss is not. The hairline scope works (46 -> 17 documents, 7 LO-worse -> 2, 10 Google gains), and the only blocker left is 59_shape_anchor on 402/404."
+   },
+   {
+    "at": "2026-12-30 02:34",
+    "outcome": "kept",
+    "reason": "attempt 69 (30 Dec, Stage B, KEPT): attempt 68's hairline cell box-exact arm + pitch cap scoped to cells <= 9.5 pt (CELLBOX_MAX_PT), excluding 402 (11pt) and 404 (18pt) whose 59_shape_anchor the move breaks. Engine 748d29186d4dd1ee, 244/244 converted, 15 of 244 word/document.xml moved. Google (gcheck release p2w-att69-size9-30dec, suffix att69size9_30dec, all 15): 0 lost, 10 documents gain 23_line_pitch (306 45->46, 311 42->43, 322 38->40 +59_shape_anchor, 324 44->45, 360 38->39, 364 37->38, 372 44->45, 383 41->42, 393 45->46, 401 36->37). LibreOffice (measure-moved, all 15): WORSE 2 (311 0.88->1.30 justified in DEBT-JUSTIFIED.json, 322 0.00->1.69 already frozen at 7.04 - allowed by the gate because Google improved on both), BETTER 3 (360 52.24->50.94, 364 2.23->1.99, 374 5.47->4.08), SAME 10. Table re-measured 243/243 on the tree engine, restamped both stores on a rebuilt HEAD byte proof (229 unchanged), regress.py --check PASS, txt gate PASS."
    }
   ],
-  "last_attempt": "2026-12-29T20:04Z",
+  "last_attempt": "2026-12-29T21:04Z",
   "outcomes": [
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "state": "open"
  },

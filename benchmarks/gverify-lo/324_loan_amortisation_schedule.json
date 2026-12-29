@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/324_loan_amortisation_schedule.pdf",
-  "render": "/scratch/tmp/lo-one-f2_6kl5o/324_loan_amortisation_schedule.pdf",
+  "render": "/scratch/tmp/lo-one-gahwt14k/324_loan_amortisation_schedule.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "f3f2ab4802b352ad",
+  "engine": "748d29186d4dd1ee",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,7 +52,7 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.4,
+        "med_dy": -1.2,
         "worst_dy": 3.0,
         "med_dx": 0.5,
         "bad_pages": [],
@@ -280,5 +280,5 @@
   "document": "324_loan_amortisation_schedule",
   "name": "324_loan_amortisation_schedule",
   "source_file": "/scratch/work/p2w/corpus/324_loan_amortisation_schedule.pdf",
-  "render_file": "/scratch/tmp/lo-one-f2_6kl5o/324_loan_amortisation_schedule.pdf"
+  "render_file": "/scratch/tmp/lo-one-gahwt14k/324_loan_amortisation_schedule.pdf"
 }

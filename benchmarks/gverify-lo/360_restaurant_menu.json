@@ -1,15 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/360_restaurant_menu.pdf",
-  "render": "/scratch/tmp/lo-one-keqhg_o7/360_restaurant_menu.pdf",
-  "passed": 38,
+  "render": "/scratch/tmp/lo-one-3qtcuxzx/360_restaurant_menu.pdf",
+  "passed": 39,
   "total": 42,
   "failed": [
     "17_matched_runs",
     "18_displacement",
-    "26_text_overlap",
     "47_margins"
   ],
-  "engine": "f3f2ab4802b352ad",
+  "engine": "748d29186d4dd1ee",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,8 +56,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 26.7,
-        "worst_dy": 91.5,
+        "med_dy": 25.1,
+        "worst_dy": 78.3,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -71,27 +70,27 @@
             "n_out": 48,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 91.48,
-            "worst_over_tolerance": 40.04
+            "worst_pt": 78.28,
+            "worst_over_tolerance": 34.23
           }
         ],
         "n_out": 48,
         "out_runs": [
           {
-            "abs_pt": 91.48,
-            "dy": -91.48,
+            "abs_pt": 78.28,
+            "dy": -78.28,
             "size": 7.0,
             "text": "All prices in INR, exclusive of applicab"
           },
           {
-            "abs_pt": 91.38,
-            "dy": -91.38,
+            "abs_pt": 78.18,
+            "dy": -78.18,
             "size": 7.0,
             "text": "Green mark = vegetarian, red mark = non-"
           },
           {
-            "abs_pt": 91.08,
-            "dy": -91.08,
+            "abs_pt": 77.88,
+            "dy": -77.88,
             "size": 6.5,
             "text": "Spice Route Hospitality Pvt Ltd | FSSAI "
           },
@@ -162,6 +161,66 @@
             "text": "........................................"
           },
           {
+            "abs_pt": 31.7,
+            "dy": 31.7,
+            "size": 8.5,
+            "text": "Jeera Rice"
+          },
+          {
+            "abs_pt": 31.7,
+            "dy": 31.7,
+            "size": 8.5,
+            "text": "180"
+          },
+          {
+            "abs_pt": 31.7,
+            "dy": 31.7,
+            "size": 8.5,
+            "text": "........................................"
+          },
+          {
+            "abs_pt": 31.7,
+            "dy": 31.7,
+            "size": 8.5,
+            "text": "140"
+          },
+          {
+            "abs_pt": 31.7,
+            "dy": 31.7,
+            "size": 8.5,
+            "text": "........................................"
+          },
+          {
+            "abs_pt": 31.7,
+            "dy": 31.7,
+            "size": 8.5,
+            "text": "Masala Chai"
+          },
+          {
+            "abs_pt": 31.7,
+            "dy": 31.7,
+            "size": 8.5,
+            "text": "60"
+          },
+          {
+            "abs_pt": 31.7,
+            "dy": 31.7,
+            "size": 8.5,
+            "text": "........................................"
+          },
+          {
+            "abs_pt": 31.7,
+            "dy": 31.7,
+            "size": 8.5,
+            "text": "Fresh Lime Soda"
+          },
+          {
+            "abs_pt": 31.7,
+            "dy": 31.7,
+            "size": 8.5,
+            "text": "90"
+          },
+          {
             "abs_pt": 30.6,
             "dy": 30.6,
             "size": 10.0,
@@ -174,128 +233,68 @@
             "text": "DESSERTS & DRINKS"
           },
           {
-            "abs_pt": 26.8,
-            "dy": 26.8,
-            "size": 8.5,
-            "text": "Butter Naan"
-          },
-          {
-            "abs_pt": 26.8,
-            "dy": 26.8,
-            "size": 8.5,
-            "text": "60"
-          },
-          {
-            "abs_pt": 26.8,
-            "dy": 26.8,
-            "size": 8.5,
-            "text": "........................................"
-          },
-          {
-            "abs_pt": 26.8,
-            "dy": 26.8,
-            "size": 8.5,
-            "text": "Gulab Jamun (2 pc)"
-          },
-          {
-            "abs_pt": 26.8,
-            "dy": 26.8,
-            "size": 8.5,
-            "text": "140"
-          },
-          {
-            "abs_pt": 26.8,
-            "dy": 26.8,
-            "size": 8.5,
-            "text": "........................................"
-          },
-          {
-            "abs_pt": 26.8,
-            "dy": 26.8,
+            "abs_pt": 25.2,
+            "dy": 25.2,
             "size": 8.5,
             "text": "Laccha Paratha"
           },
           {
-            "abs_pt": 26.8,
-            "dy": 26.8,
+            "abs_pt": 25.2,
+            "dy": 25.2,
             "size": 8.5,
             "text": "70"
           },
           {
-            "abs_pt": 26.8,
-            "dy": 26.8,
-            "size": 8.5,
-            "text": "140"
-          },
-          {
-            "abs_pt": 26.8,
-            "dy": 26.8,
-            "size": 8.5,
-            "text": "........................................"
-          },
-          {
-            "abs_pt": 26.8,
-            "dy": 26.8,
+            "abs_pt": 25.2,
+            "dy": 25.2,
             "size": 8.5,
             "text": "Rasmalai"
           },
           {
-            "abs_pt": 26.8,
-            "dy": 26.8,
+            "abs_pt": 25.2,
+            "dy": 25.2,
             "size": 8.5,
             "text": "160"
           },
           {
-            "abs_pt": 26.8,
-            "dy": 26.8,
+            "abs_pt": 25.2,
+            "dy": 25.2,
             "size": 8.5,
             "text": "........................................"
           },
           {
-            "abs_pt": 26.8,
-            "dy": 26.8,
+            "abs_pt": 25.1,
+            "dy": 25.1,
             "size": 8.5,
-            "text": "Fresh Lime Soda"
+            "text": "Butter Naan"
           },
           {
-            "abs_pt": 26.8,
-            "dy": 26.8,
-            "size": 8.5,
-            "text": "90"
-          },
-          {
-            "abs_pt": 26.7,
-            "dy": 26.7,
-            "size": 8.5,
-            "text": "Jeera Rice"
-          },
-          {
-            "abs_pt": 26.7,
-            "dy": 26.7,
-            "size": 8.5,
-            "text": "180"
-          },
-          {
-            "abs_pt": 26.7,
-            "dy": 26.7,
-            "size": 8.5,
-            "text": "........................................"
-          },
-          {
-            "abs_pt": 26.7,
-            "dy": 26.7,
-            "size": 8.5,
-            "text": "Masala Chai"
-          },
-          {
-            "abs_pt": 26.7,
-            "dy": 26.7,
+            "abs_pt": 25.1,
+            "dy": 25.1,
             "size": 8.5,
             "text": "60"
           },
           {
-            "abs_pt": 26.7,
-            "dy": 26.7,
+            "abs_pt": 25.1,
+            "dy": 25.1,
+            "size": 8.5,
+            "text": "........................................"
+          },
+          {
+            "abs_pt": 25.1,
+            "dy": 25.1,
+            "size": 8.5,
+            "text": "Gulab Jamun (2 pc)"
+          },
+          {
+            "abs_pt": 25.1,
+            "dy": 25.1,
+            "size": 8.5,
+            "text": "140"
+          },
+          {
+            "abs_pt": 25.1,
+            "dy": 25.1,
             "size": 8.5,
             "text": "........................................"
           },
@@ -332,13 +331,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 6,
-      "ok": false,
-      "detail": {
-        "wrap": 6,
-        "line_on_line": 0,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -530,5 +524,5 @@
   "document": "360_restaurant_menu",
   "name": "360_restaurant_menu",
   "source_file": "/scratch/work/p2w/corpus/360_restaurant_menu.pdf",
-  "render_file": "/scratch/tmp/lo-one-keqhg_o7/360_restaurant_menu.pdf"
+  "render_file": "/scratch/tmp/lo-one-3qtcuxzx/360_restaurant_menu.pdf"
 }

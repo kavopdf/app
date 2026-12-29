@@ -2,22 +2,21 @@
  "name": "311_fir_police_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-29T18:24:56",
- "docxml": "90be49c4a5b2bbe117150ff990ed213ca74219a25a308c19cad62f2a623297c8",
- "passed": 42,
+ "at": "2026-12-29T20:42:16",
+ "docxml": "0f772961be48c146deb3f1a3a13c01583ea0fd2af29285fb2c778d25fa594bee",
+ "passed": 43,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "18_displacement",
-  "23_line_pitch",
   "45_char_accuracy",
   "60_text_column_right_edge"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 44.5,
-  "worst_dy": 83.5,
+  "med_dy": 15.6,
+  "worst_dy": 28.2,
   "med_dx": 0.1,
   "bad_pages": [
    0
@@ -30,254 +29,254 @@
     "n_out": 65,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 83.53,
-    "worst_over_tolerance": 34.88
+    "worst_pt": 28.18,
+    "worst_over_tolerance": 12.39
    }
   ],
   "n_out": 65,
   "out_runs": [
    {
-    "abs_pt": 83.53,
-    "dy": 83.53,
-    "size": 7.5,
-    "text": "3"
-   },
-   {
-    "abs_pt": 83.53,
-    "dy": 83.53,
-    "size": 7.5,
-    "text": "Cash"
-   },
-   {
-    "abs_pt": 83.53,
-    "dy": 83.53,
-    "size": 7.5,
-    "text": "-"
-   },
-   {
-    "abs_pt": 83.53,
-    "dy": 83.53,
-    "size": 7.5,
-    "text": "-"
-   },
-   {
-    "abs_pt": 83.53,
-    "dy": 83.53,
-    "size": 7.5,
-    "text": "12,500"
-   },
-   {
-    "abs_pt": 79.36,
-    "dy": 79.36,
+    "abs_pt": 28.18,
+    "dy": 28.18,
     "size": 6.5,
     "text": "Signature / thumb impression of informan"
    },
    {
-    "abs_pt": 79.31,
-    "dy": 79.31,
-    "size": 7.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 79.31,
-    "dy": 79.31,
-    "size": 7.5,
-    "text": "Mobile phone"
-   },
-   {
-    "abs_pt": 79.31,
-    "dy": 79.31,
-    "size": 7.5,
-    "text": "Samsung S23"
-   },
-   {
-    "abs_pt": 79.31,
-    "dy": 79.31,
-    "size": 7.5,
-    "text": "IMEI 351234567890123"
-   },
-   {
-    "abs_pt": 79.31,
-    "dy": 79.31,
-    "size": 7.5,
-    "text": "62,000"
-   },
-   {
-    "abs_pt": 79.04,
-    "dy": 79.04,
+    "abs_pt": 27.86,
+    "dy": 27.86,
     "size": 8.0,
     "text": "7. Brief facts of the case"
    },
    {
-    "abs_pt": 78.8,
-    "dy": 78.8,
+    "abs_pt": 27.62,
+    "dy": 27.62,
     "size": 8.0,
     "text": "available for the period."
    },
    {
-    "abs_pt": 78.8,
-    "dy": 78.8,
-    "size": 8.0,
-    "text": "The complainant states that on 17/03/202"
-   },
-   {
-    "abs_pt": 78.8,
-    "dy": 78.8,
+    "abs_pt": 27.62,
+    "dy": 27.62,
     "size": 8.0,
     "text": "morning he found the shutter lock broken"
    },
    {
-    "abs_pt": 75.1,
-    "dy": 75.1,
-    "size": 7.5,
-    "text": "1"
+    "abs_pt": 27.62,
+    "dy": 27.62,
+    "size": 8.0,
+    "text": "The complainant states that on 17/03/202"
    },
    {
-    "abs_pt": 75.1,
-    "dy": 75.1,
+    "abs_pt": 27.46,
+    "dy": 27.46,
     "size": 7.5,
-    "text": "Laptop"
+    "text": "3"
    },
    {
-    "abs_pt": 75.1,
-    "dy": 75.1,
+    "abs_pt": 27.46,
+    "dy": 27.46,
     "size": 7.5,
-    "text": "Dell Latitude 5440"
+    "text": "Cash"
    },
    {
-    "abs_pt": 75.1,
-    "dy": 75.1,
-    "size": 7.5,
-    "text": "SN-4471A91B"
-   },
-   {
-    "abs_pt": 75.1,
-    "dy": 75.1,
-    "size": 7.5,
-    "text": "78,000"
-   },
-   {
-    "abs_pt": 70.88,
-    "dy": 70.88,
-    "size": 7.5,
-    "text": "Sr."
-   },
-   {
-    "abs_pt": 70.88,
-    "dy": 70.88,
-    "size": 7.5,
-    "text": "Description"
-   },
-   {
-    "abs_pt": 70.88,
-    "dy": 70.88,
-    "size": 7.5,
-    "text": "Make / Model"
-   },
-   {
-    "abs_pt": 70.88,
-    "dy": 70.88,
-    "size": 7.5,
-    "text": "Serial / IMEI"
-   },
-   {
-    "abs_pt": 70.88,
-    "dy": 70.88,
-    "size": 7.5,
-    "text": "Value (INR)"
-   },
-   {
-    "abs_pt": 62.03,
-    "dy": 62.03,
-    "size": 7.5,
-    "text": "ID document"
-   },
-   {
-    "abs_pt": 62.03,
-    "dy": 62.03,
-    "size": 7.5,
-    "text": "Aadhaar ending 4471"
-   },
-   {
-    "abs_pt": 62.03,
-    "dy": 62.03,
-    "size": 7.5,
-    "text": "Passport No."
-   },
-   {
-    "abs_pt": 62.03,
-    "dy": 62.03,
+    "abs_pt": 27.46,
+    "dy": 27.46,
     "size": 7.5,
     "text": "-"
    },
    {
-    "abs_pt": 57.54,
-    "dy": 57.54,
+    "abs_pt": 27.46,
+    "dy": 27.46,
+    "size": 7.5,
+    "text": "-"
+   },
+   {
+    "abs_pt": 27.46,
+    "dy": 27.46,
+    "size": 7.5,
+    "text": "12,500"
+   },
+   {
+    "abs_pt": 26.96,
+    "dy": 26.96,
+    "size": 7.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 26.96,
+    "dy": 26.96,
+    "size": 7.5,
+    "text": "Mobile phone"
+   },
+   {
+    "abs_pt": 26.96,
+    "dy": 26.96,
+    "size": 7.5,
+    "text": "Samsung S23"
+   },
+   {
+    "abs_pt": 26.96,
+    "dy": 26.96,
+    "size": 7.5,
+    "text": "IMEI 351234567890123"
+   },
+   {
+    "abs_pt": 26.96,
+    "dy": 26.96,
+    "size": 7.5,
+    "text": "62,000"
+   },
+   {
+    "abs_pt": 26.46,
+    "dy": 26.46,
+    "size": 7.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 26.46,
+    "dy": 26.46,
+    "size": 7.5,
+    "text": "Laptop"
+   },
+   {
+    "abs_pt": 26.46,
+    "dy": 26.46,
+    "size": 7.5,
+    "text": "Dell Latitude 5440"
+   },
+   {
+    "abs_pt": 26.46,
+    "dy": 26.46,
+    "size": 7.5,
+    "text": "SN-4471A91B"
+   },
+   {
+    "abs_pt": 26.46,
+    "dy": 26.46,
+    "size": 7.5,
+    "text": "78,000"
+   },
+   {
+    "abs_pt": 25.96,
+    "dy": 25.96,
+    "size": 7.5,
+    "text": "Sr."
+   },
+   {
+    "abs_pt": 25.96,
+    "dy": 25.96,
+    "size": 7.5,
+    "text": "Description"
+   },
+   {
+    "abs_pt": 25.96,
+    "dy": 25.96,
+    "size": 7.5,
+    "text": "Make / Model"
+   },
+   {
+    "abs_pt": 25.96,
+    "dy": 25.96,
+    "size": 7.5,
+    "text": "Serial / IMEI"
+   },
+   {
+    "abs_pt": 25.96,
+    "dy": 25.96,
+    "size": 7.5,
+    "text": "Value (INR)"
+   },
+   {
+    "abs_pt": 21.22,
+    "dy": 21.22,
     "size": 8.0,
     "text": "6. Details of property stolen"
    },
    {
-    "abs_pt": 48.7,
-    "dy": 48.7,
+    "abs_pt": 20.82,
+    "dy": 20.82,
+    "size": 7.5,
+    "text": "ID document"
+   },
+   {
+    "abs_pt": 20.82,
+    "dy": 20.82,
+    "size": 7.5,
+    "text": "Aadhaar ending 4471"
+   },
+   {
+    "abs_pt": 20.82,
+    "dy": 20.82,
+    "size": 7.5,
+    "text": "Passport No."
+   },
+   {
+    "abs_pt": 20.82,
+    "dy": 20.82,
+    "size": 7.5,
+    "text": "-"
+   },
+   {
+    "abs_pt": 16.09,
+    "dy": 16.09,
     "size": 7.5,
     "text": "Address"
    },
    {
-    "abs_pt": 48.7,
-    "dy": 48.7,
+    "abs_pt": 16.09,
+    "dy": 16.09,
     "size": 7.5,
     "text": "+91 98450 11223"
    },
    {
-    "abs_pt": 44.48,
-    "dy": 44.48,
+    "abs_pt": 15.59,
+    "dy": 15.59,
     "size": 7.5,
     "text": "Occupation"
    },
    {
-    "abs_pt": 44.48,
-    "dy": 44.48,
+    "abs_pt": 15.59,
+    "dy": 15.59,
     "size": 7.5,
     "text": "Godown supervisor"
    },
    {
-    "abs_pt": 44.48,
-    "dy": 44.48,
+    "abs_pt": 15.59,
+    "dy": 15.59,
     "size": 7.5,
     "text": "Caste / Religion"
    },
    {
-    "abs_pt": 44.48,
-    "dy": 44.48,
+    "abs_pt": 15.59,
+    "dy": 15.59,
     "size": 7.5,
     "text": "General / Hindu"
    },
    {
-    "abs_pt": 40.27,
-    "dy": 40.27,
+    "abs_pt": 15.09,
+    "dy": 15.09,
     "size": 7.5,
     "text": "Date / Year of birth"
    },
    {
-    "abs_pt": 40.27,
-    "dy": 40.27,
+    "abs_pt": 15.09,
+    "dy": 15.09,
     "size": 7.5,
     "text": "14-08-1982"
    },
    {
-    "abs_pt": 40.27,
-    "dy": 40.27,
+    "abs_pt": 15.09,
+    "dy": 15.09,
     "size": 7.5,
     "text": "Nationality"
    },
    {
-    "abs_pt": 40.27,
-    "dy": 40.27,
+    "abs_pt": 15.09,
+    "dy": 15.09,
     "size": 7.5,
     "text": "Indian"
    }
   ]
  },
- "engine": "f3f2ab4802b352ad",
+ "engine": "748d29186d4dd1ee",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

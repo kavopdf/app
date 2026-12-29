@@ -2,19 +2,18 @@
  "name": "306_clinical_protocol_synopsis",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-29T18:25:00",
- "docxml": "56335db4e230a16f697117d19351a25ed48082ca394ab56dbbcc0825bdcd7ec4",
- "passed": 45,
+ "at": "2026-12-29T20:42:18",
+ "docxml": "ef09e888204473a88e01db5c2a6f9e56f42e9ed70c671bc7601f1f1d15e0e572",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "23_line_pitch"
+  "18_displacement"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 63.4,
-  "worst_dy": 169.9,
+  "med_dy": 20.0,
+  "worst_dy": 101.9,
   "med_dx": 0.2,
   "bad_pages": [
    0
@@ -24,257 +23,257 @@
    {
     "page": 1,
     "runs": 75,
-    "n_out": 73,
+    "n_out": 67,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 169.86,
-    "worst_over_tolerance": 64.71
+    "worst_pt": 101.89,
+    "worst_over_tolerance": 38.82
    }
   ],
-  "n_out": 73,
+  "n_out": 67,
   "out_runs": [
    {
-    "abs_pt": 169.86,
-    "dy": 169.86,
+    "abs_pt": 101.89,
+    "dy": 101.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 161.07,
-    "dy": 161.07,
+    "abs_pt": 88.89,
+    "dy": 88.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 147.07,
-    "dy": 147.07,
+    "abs_pt": 74.89,
+    "dy": 74.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 147.07,
-    "dy": 147.07,
+    "abs_pt": 74.89,
+    "dy": 74.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 147.07,
-    "dy": 147.07,
+    "abs_pt": 74.89,
+    "dy": 74.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 147.07,
-    "dy": 147.07,
+    "abs_pt": 74.89,
+    "dy": 74.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 147.07,
-    "dy": 147.07,
+    "abs_pt": 74.89,
+    "dy": 74.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 136.64,
-    "dy": 136.64,
+    "abs_pt": 45.89,
+    "dy": 45.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 113.86,
-    "dy": 113.86,
+    "abs_pt": 45.89,
+    "dy": 45.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 113.86,
-    "dy": 113.86,
+    "abs_pt": 45.89,
+    "dy": 45.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 113.86,
-    "dy": 113.86,
-    "size": 7.5,
-    "text": "X"
-   },
-   {
-    "abs_pt": 108.64,
-    "dy": 108.64,
-    "size": 7.5,
-    "text": "X"
-   },
-   {
-    "abs_pt": 105.07,
-    "dy": 105.07,
+    "abs_pt": 32.89,
+    "dy": 32.89,
     "size": 7.5,
     "text": "Adverse events"
    },
    {
-    "abs_pt": 99.86,
-    "dy": 99.86,
+    "abs_pt": 31.89,
+    "dy": 31.89,
     "size": 7.5,
     "text": "Haematology"
    },
    {
-    "abs_pt": 94.64,
-    "dy": 94.64,
+    "abs_pt": 30.89,
+    "dy": 30.89,
     "size": 7.5,
     "text": "ACQ-5"
    },
    {
-    "abs_pt": 94.64,
-    "dy": 94.64,
+    "abs_pt": 30.89,
+    "dy": 30.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 94.64,
-    "dy": 94.64,
-    "size": 7.5,
-    "text": "X"
-   },
-   {
-    "abs_pt": 89.43,
-    "dy": 89.43,
+    "abs_pt": 29.89,
+    "dy": 29.89,
     "size": 7.5,
     "text": "FEV1"
    },
    {
-    "abs_pt": 89.43,
-    "dy": 89.43,
+    "abs_pt": 29.89,
+    "dy": 29.89,
     "size": 7.5,
     "text": "X"
    },
    {
-    "abs_pt": 84.21,
-    "dy": 84.21,
+    "abs_pt": 28.89,
+    "dy": 28.89,
     "size": 7.5,
     "text": "Randomisation"
    },
    {
-    "abs_pt": 80.64,
-    "dy": 80.64,
-    "size": 7.5,
-    "text": "X"
-   },
-   {
-    "abs_pt": 80.64,
-    "dy": 80.64,
-    "size": 7.5,
-    "text": "X"
-   },
-   {
-    "abs_pt": 80.64,
-    "dy": 80.64,
-    "size": 7.5,
-    "text": "X"
-   },
-   {
-    "abs_pt": 79.0,
-    "dy": 79.0,
+    "abs_pt": 27.89,
+    "dy": 27.89,
     "size": 7.5,
     "text": "Medical history"
    },
    {
-    "abs_pt": 75.43,
-    "dy": 75.43,
-    "size": 7.5,
-    "text": "X"
-   },
-   {
-    "abs_pt": 73.78,
-    "dy": 73.78,
+    "abs_pt": 26.89,
+    "dy": 26.89,
     "size": 7.5,
     "text": "Informed consent"
    },
    {
-    "abs_pt": 68.57,
-    "dy": 68.57,
+    "abs_pt": 25.89,
+    "dy": 25.89,
     "size": 7.5,
     "text": "Week"
    },
    {
-    "abs_pt": 68.57,
-    "dy": 68.57,
+    "abs_pt": 25.89,
+    "dy": 25.89,
     "size": 7.5,
     "text": "-2"
    },
    {
-    "abs_pt": 68.57,
-    "dy": 68.57,
+    "abs_pt": 25.89,
+    "dy": 25.89,
     "size": 7.5,
     "text": "0"
    },
    {
-    "abs_pt": 68.57,
-    "dy": 68.57,
+    "abs_pt": 25.89,
+    "dy": 25.89,
     "size": 7.5,
     "text": "2"
    },
    {
-    "abs_pt": 68.57,
-    "dy": 68.57,
+    "abs_pt": 25.89,
+    "dy": 25.89,
     "size": 7.5,
     "text": "4"
    },
    {
-    "abs_pt": 68.57,
-    "dy": 68.57,
+    "abs_pt": 25.89,
+    "dy": 25.89,
     "size": 7.5,
     "text": "8"
    },
    {
-    "abs_pt": 68.57,
-    "dy": 68.57,
+    "abs_pt": 25.89,
+    "dy": 25.89,
     "size": 7.5,
     "text": "12"
    },
    {
-    "abs_pt": 68.57,
-    "dy": 68.57,
+    "abs_pt": 25.89,
+    "dy": 25.89,
     "size": 7.5,
     "text": "16"
    },
    {
-    "abs_pt": 63.35,
-    "dy": 63.35,
+    "abs_pt": 24.89,
+    "dy": 24.89,
     "size": 7.5,
     "text": "Visit"
    },
    {
-    "abs_pt": 63.35,
-    "dy": 63.35,
+    "abs_pt": 24.89,
+    "dy": 24.89,
     "size": 7.5,
     "text": "V1"
    },
    {
-    "abs_pt": 63.35,
-    "dy": 63.35,
+    "abs_pt": 24.89,
+    "dy": 24.89,
     "size": 7.5,
     "text": "V2"
    },
    {
-    "abs_pt": 63.35,
-    "dy": 63.35,
+    "abs_pt": 24.89,
+    "dy": 24.89,
     "size": 7.5,
     "text": "V3"
    },
    {
-    "abs_pt": 63.35,
-    "dy": 63.35,
+    "abs_pt": 24.89,
+    "dy": 24.89,
     "size": 7.5,
     "text": "V4"
    },
    {
-    "abs_pt": 63.35,
-    "dy": 63.35,
+    "abs_pt": 24.89,
+    "dy": 24.89,
     "size": 7.5,
     "text": "V5"
+   },
+   {
+    "abs_pt": 24.89,
+    "dy": 24.89,
+    "size": 7.5,
+    "text": "V6"
+   },
+   {
+    "abs_pt": 24.89,
+    "dy": 24.89,
+    "size": 7.5,
+    "text": "EOT"
+   },
+   {
+    "abs_pt": 20.93,
+    "dy": 20.93,
+    "size": 8.0,
+    "text": "SCHEDULE OF ASSESSMENTS"
+   },
+   {
+    "abs_pt": 20.02,
+    "dy": 20.02,
+    "size": 7.5,
+    "text": "Exclusion criteria"
+   },
+   {
+    "abs_pt": 20.02,
+    "dy": 20.02,
+    "size": 7.5,
+    "text": "Smoking within 6 months; other significa"
+   },
+   {
+    "abs_pt": 19.02,
+    "dy": 19.02,
+    "size": 7.5,
+    "text": "Inclusion criteria"
+   },
+   {
+    "abs_pt": 19.02,
+    "dy": 19.02,
+    "size": 7.5,
+    "text": "Age 18-65 years; FEV1 60-80% predicted; "
    }
   ]
  },
- "engine": "f3f2ab4802b352ad",
+ "engine": "748d29186d4dd1ee",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

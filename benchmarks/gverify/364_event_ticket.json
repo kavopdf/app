@@ -2,22 +2,21 @@
  "name": "364_event_ticket",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-29T18:25:42",
- "docxml": "77a7c499cb0342a90adf62f2fa949e2f4d4992dc5bb1c93c0dfa1b181a6bf5a4",
- "passed": 37,
+ "at": "2026-12-29T20:43:02",
+ "docxml": "0c47d2c9a467acef8a30d71ddc4c8f0aa96688543775ae8dd1700c65f53b3e5f",
+ "passed": 38,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "18_displacement",
-  "23_line_pitch",
   "45_char_accuracy",
   "59_shape_anchor"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 46.9,
-  "worst_dy": 60.7,
+  "med_dy": 13.3,
+  "worst_dy": 14.4,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -30,113 +29,113 @@
     "n_out": 18,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 60.67,
-    "worst_over_tolerance": 26.04
+    "worst_pt": 14.4,
+    "worst_over_tolerance": 5.59
    }
   ],
   "n_out": 18,
   "out_runs": [
    {
-    "abs_pt": 60.67,
-    "dy": 60.67,
-    "size": 8.5,
-    "text": "WS24-4471-0082"
-   },
-   {
-    "abs_pt": 60.67,
-    "dy": 60.67,
-    "size": 8.5,
-    "text": "HALL 3 / GA"
-   },
-   {
-    "abs_pt": 59.23,
-    "dy": 59.23,
-    "size": 6.5,
-    "text": "Terms: entry subject to security screeni"
-   },
-   {
-    "abs_pt": 59.23,
-    "dy": 59.23,
-    "size": 6.5,
-    "text": "Carry a photo ID. Children below 12 not "
-   },
-   {
-    "abs_pt": 59.09,
-    "dy": 59.09,
-    "size": 7.0,
-    "text": "TEAR-OFF STUB"
-   },
-   {
-    "abs_pt": 59.02,
-    "dy": 59.02,
-    "size": 7.5,
-    "text": "ANANYA RAO | DELEGATE | 12-14 SEP 2024"
-   },
-   {
-    "abs_pt": 58.32,
-    "dy": 58.32,
-    "size": 11.0,
-    "text": "WS24-4471-0082"
-   },
-   {
-    "abs_pt": 51.25,
-    "dy": 51.25,
-    "size": 7.0,
-    "text": "TICKET NO."
-   },
-   {
-    "abs_pt": 51.25,
-    "dy": 51.25,
-    "size": 7.0,
-    "text": "SEAT / ZONE"
-   },
-   {
-    "abs_pt": 46.93,
-    "dy": 46.93,
+    "abs_pt": 14.4,
+    "dy": 14.4,
     "size": 8.5,
     "text": "ANANYA RAO"
    },
    {
-    "abs_pt": 46.93,
-    "dy": 46.93,
+    "abs_pt": 14.4,
+    "dy": 14.4,
     "size": 8.5,
     "text": "DELEGATE - 2 DAY"
    },
    {
-    "abs_pt": 36.22,
-    "dy": 36.22,
-    "size": 7.0,
-    "text": "ATTENDEE"
-   },
-   {
-    "abs_pt": 36.22,
-    "dy": 36.22,
-    "size": 7.0,
-    "text": "CATEGORY"
-   },
-   {
-    "abs_pt": 31.9,
-    "dy": 31.9,
+    "abs_pt": 14.15,
+    "dy": 14.15,
     "size": 8.5,
     "text": "12-14 September 2024, 09:30 hrs"
    },
    {
-    "abs_pt": 31.9,
-    "dy": 31.9,
+    "abs_pt": 14.15,
+    "dy": 14.15,
     "size": 8.5,
     "text": "BIEC, Bengaluru"
    },
    {
-    "abs_pt": 21.18,
-    "dy": 21.18,
+    "abs_pt": 13.71,
+    "dy": 13.71,
+    "size": 8.5,
+    "text": "WS24-4471-0082"
+   },
+   {
+    "abs_pt": 13.71,
+    "dy": 13.71,
+    "size": 8.5,
+    "text": "HALL 3 / GA"
+   },
+   {
+    "abs_pt": 13.69,
+    "dy": 13.69,
+    "size": 7.0,
+    "text": "TICKET NO."
+   },
+   {
+    "abs_pt": 13.69,
+    "dy": 13.69,
+    "size": 7.0,
+    "text": "SEAT / ZONE"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.0,
+    "text": "ATTENDEE"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.0,
+    "text": "CATEGORY"
+   },
+   {
+    "abs_pt": 13.18,
+    "dy": 13.18,
     "size": 7.0,
     "text": "DATE & TIME"
    },
    {
-    "abs_pt": 21.18,
-    "dy": 21.18,
+    "abs_pt": 13.18,
+    "dy": 13.18,
     "size": 7.0,
     "text": "VENUE"
+   },
+   {
+    "abs_pt": 12.27,
+    "dy": 12.27,
+    "size": 6.5,
+    "text": "Terms: entry subject to security screeni"
+   },
+   {
+    "abs_pt": 12.27,
+    "dy": 12.27,
+    "size": 6.5,
+    "text": "Carry a photo ID. Children below 12 not "
+   },
+   {
+    "abs_pt": 12.13,
+    "dy": 12.13,
+    "size": 7.0,
+    "text": "TEAR-OFF STUB"
+   },
+   {
+    "abs_pt": 12.06,
+    "dy": 12.06,
+    "size": 7.5,
+    "text": "ANANYA RAO | DELEGATE | 12-14 SEP 2024"
+   },
+   {
+    "abs_pt": 11.36,
+    "dy": 11.36,
+    "size": 11.0,
+    "text": "WS24-4471-0082"
    },
    {
     "abs_pt": 3.38,
@@ -146,6 +145,6 @@
    }
   ]
  },
- "engine": "f3f2ab4802b352ad",
+ "engine": "748d29186d4dd1ee",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

@@ -7,15 +7,15 @@ is unambiguous. `none-identified` means the counts do not point at one cause,
 and that is a real answer - a wrong mechanism sends the fixer after a patch
 that cannot work.
 
-**158 defective documents censused.**
+**161 defective documents censused.**
 
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
 | images-mostly-missing | 1 | 68.2% | Prakashan_Print_Fidelity_Handbook 68.2%@5 p9 |
 | rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
-| text-missing | 19 | 264.0% | 66_two_col_footnotes_bottom 65.6%@5 p1 |
+| text-missing | 21 | 267.0% | 66_two_col_footnotes_bottom 65.6%@5 p1 |
 | annotations-present | 1 | 38.5% | 600_reviewed_invoice_with_annotati 38.5%@5 p1 |
-| none-identified | 127 | 2960.4% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 128 | 2960.0% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -46,8 +46,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 39_small_caps_letter_spacing | 57.37 | 0.0 | 5.3 | 33.0 | 0.0% |
 | eq-fraction-03 | 57.24 | 1.4 | 0.0 | 1.0 | 23.0% |
 | 40_devanagari_shaping_font | 55.69 | 0.5 | 11.5 | 15.0 | 2.0% |
-| 360_restaurant_menu | 52.24 | 0.0 | -4.8 | 11.0 | 16.0% |
 | 34_monospace_document | 51.54 | 0.0 | -7.2 | 6.0 | 12.0% |
+| 360_restaurant_menu | 50.94 | 0.0 | -4.8 | 11.0 | 16.0% |
 | checkbox-mixed-07 | 50.91 | 0.0 | 33.6 | 3.0 | 5.0% |
 | boq-horizontal-rules-only | 49.69 | 0.0 | 0.0 | 0.0 | 6.0% |
 | bank-statement-horizontal-rules-on | 47.74 | 0.0 | 0.0 | 0.0 | 0.0% |
@@ -78,7 +78,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 405_sheet_music_lyrics | 1.93 | 1 | 0 | 0 | 371 | 382 | 144 | 0 |
 | 21_form_labels_x60_values_x300_txt | 1.49 | 1 | 0 | 0 | 1219 | 1117 | 21 | 0 |
 
-## text-missing (19 documents)
+## text-missing (21 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -99,8 +99,10 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 60_page_border | 2.87 | 1 | 0 | 0 | 782 | 571 | 15 | 0 |
 | policy-2col-spanning-section-headi | 2.36 | 1 | 0 | 0 | 3384 | 283 | 3 | 0 |
 | 375_attendance_register | 2.03 | 1 | 0 | 0 | 1258 | 799 | 456 | 455 |
+| 322_mutual_fund_factsheet | 1.69 | 1 | 0 | 0 | 1325 | 890 | 69 | 65 |
 | legal-lineno-table-04 | 1.58 | 1 | 0 | 0 | 1105 | 601 | 22 | 18 |
 | 403_crossword_puzzle | 1.4 | 1 | 0 | 0 | 438 | 337 | 169 | 14 |
+| 311_fir_police_form | 1.3 | 1 | 0 | 0 | 1417 | 1139 | 62 | 60 |
 
 ## annotations-present (1 documents)
 
@@ -108,7 +110,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | 600_reviewed_invoice_with_annotati | 38.53 | 1 | 0 | 0 | 776 | 722 | 23 | 50 |
 
-## none-identified (127 documents)
+## none-identified (128 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -131,10 +133,10 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 39_small_caps_letter_spacing | 57.37 | 1 | 0 | 0 | 1281 | 1183 | 2 | 2 |
 | eq-fraction-03 | 57.24 | 1 | 0 | 0 | 824 | 788 | 25 | 9 |
 | 40_devanagari_shaping_font | 55.69 | 1 | 0 | 0 | 891 | 865 | 12 | 14 |
-| 360_restaurant_menu | 52.24 | 1 | 0 | 0 | 1778 | 2116 | 45 | 82 |
 | 34_monospace_document | 51.54 | 1 | 0 | 0 | 1657 | 1555 | 2 | 0 |
+| 360_restaurant_menu | 50.94 | 1 | 0 | 0 | 1778 | 2116 | 45 | 82 |
 | checkbox-mixed-07 | 50.91 | 1 | 0 | 0 | 755 | 742 | 18 | 0 |
 | text-held-twice-shadow-text | 46.33 | 1 | 0 | 0 | 2165 | 2122 | 16 | 28 |
 | journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4311 | 2 | 0 |
 | legal-pleading-us-01 | 44.1 | 1 | 0 | 0 | 3303 | 3281 | 8 | 4 |
-| ... 102 more | | | | | | | | |
+| ... 103 more | | | | | | | | |

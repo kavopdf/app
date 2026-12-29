@@ -2,19 +2,18 @@
  "name": "393_spectrum_peak_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-29T18:26:18",
- "docxml": "04a4b604d86b54fc0815d52c1d6835320c985c530176f46e6ef5e7637bb6831d",
- "passed": 45,
+ "at": "2026-12-29T20:43:24",
+ "docxml": "c62b29b6468586c7aca2cf94c576f5e2aeea4a111e74e33d8d7d30a8cc3ca271",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "23_line_pitch"
+  "18_displacement"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 24.9,
-  "worst_dy": 35.4,
+  "med_dy": 12.1,
+  "worst_dy": 15.3,
   "med_dx": 0.1,
   "bad_pages": [
    0
@@ -27,135 +26,135 @@
     "n_out": 23,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 35.38,
-    "worst_over_tolerance": 14.15
+    "worst_pt": 15.33,
+    "worst_over_tolerance": 6.74
    }
   ],
   "n_out": 23,
   "out_runs": [
    {
-    "abs_pt": 35.38,
-    "dy": 35.38,
-    "size": 7.5,
-    "text": "3"
-   },
-   {
-    "abs_pt": 35.38,
-    "dy": 35.38,
-    "size": 7.5,
-    "text": "611.0"
-   },
-   {
-    "abs_pt": 35.38,
-    "dy": 35.38,
-    "size": 7.5,
-    "text": "0.468"
-   },
-   {
-    "abs_pt": 35.38,
-    "dy": 35.38,
-    "size": 7.5,
-    "text": "22.8"
-   },
-   {
-    "abs_pt": 35.38,
-    "dy": 35.38,
-    "size": 7.5,
-    "text": "charge transfer"
-   },
-   {
-    "abs_pt": 32.19,
-    "dy": 32.19,
+    "abs_pt": 15.33,
+    "dy": 15.33,
     "size": 6.5,
     "text": "Baseline corrected against deionised wat"
    },
    {
-    "abs_pt": 30.17,
-    "dy": 30.17,
+    "abs_pt": 14.14,
+    "dy": 14.14,
+    "size": 7.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 14.14,
+    "dy": 14.14,
+    "size": 7.5,
+    "text": "611.0"
+   },
+   {
+    "abs_pt": 14.14,
+    "dy": 14.14,
+    "size": 7.5,
+    "text": "0.468"
+   },
+   {
+    "abs_pt": 14.14,
+    "dy": 14.14,
+    "size": 7.5,
+    "text": "22.8"
+   },
+   {
+    "abs_pt": 14.14,
+    "dy": 14.14,
+    "size": 7.5,
+    "text": "charge transfer"
+   },
+   {
+    "abs_pt": 13.14,
+    "dy": 13.14,
     "size": 7.5,
     "text": "2"
    },
    {
-    "abs_pt": 30.17,
-    "dy": 30.17,
+    "abs_pt": 13.14,
+    "dy": 13.14,
     "size": 7.5,
     "text": "518.0"
    },
    {
-    "abs_pt": 30.17,
-    "dy": 30.17,
+    "abs_pt": 13.14,
+    "dy": 13.14,
     "size": 7.5,
     "text": "0.712"
    },
    {
-    "abs_pt": 30.17,
-    "dy": 30.17,
+    "abs_pt": 13.14,
+    "dy": 13.14,
     "size": 7.5,
     "text": "14.2"
    },
    {
-    "abs_pt": 30.17,
-    "dy": 30.17,
+    "abs_pt": 13.14,
+    "dy": 13.14,
     "size": 7.5,
     "text": "pi to pi*"
    },
    {
-    "abs_pt": 24.95,
-    "dy": 24.95,
+    "abs_pt": 12.14,
+    "dy": 12.14,
     "size": 7.5,
     "text": "1"
    },
    {
-    "abs_pt": 24.95,
-    "dy": 24.95,
+    "abs_pt": 12.14,
+    "dy": 12.14,
     "size": 7.5,
     "text": "452.0"
    },
    {
-    "abs_pt": 24.95,
-    "dy": 24.95,
+    "abs_pt": 12.14,
+    "dy": 12.14,
     "size": 7.5,
     "text": "1.042"
    },
    {
-    "abs_pt": 24.95,
-    "dy": 24.95,
+    "abs_pt": 12.14,
+    "dy": 12.14,
     "size": 7.5,
     "text": "18.4"
    },
    {
-    "abs_pt": 24.95,
-    "dy": 24.95,
+    "abs_pt": 12.14,
+    "dy": 12.14,
     "size": 7.5,
     "text": "n to pi*"
    },
    {
-    "abs_pt": 19.74,
-    "dy": 19.74,
+    "abs_pt": 11.14,
+    "dy": 11.14,
     "size": 7.5,
     "text": "Peak"
    },
    {
-    "abs_pt": 19.74,
-    "dy": 19.74,
+    "abs_pt": 11.14,
+    "dy": 11.14,
     "size": 7.5,
     "text": "Wavelength (nm)"
    },
    {
-    "abs_pt": 19.74,
-    "dy": 19.74,
+    "abs_pt": 11.14,
+    "dy": 11.14,
     "size": 7.5,
     "text": "Absorbance"
    },
    {
-    "abs_pt": 19.74,
-    "dy": 19.74,
+    "abs_pt": 11.14,
+    "dy": 11.14,
     "size": 7.5,
     "text": "Width (nm)"
    },
    {
-    "abs_pt": 19.74,
-    "dy": 19.74,
+    "abs_pt": 11.14,
+    "dy": 11.14,
     "size": 7.5,
     "text": "Assignment"
    },
@@ -173,6 +172,6 @@
    }
   ]
  },
- "engine": "f3f2ab4802b352ad",
+ "engine": "748d29186d4dd1ee",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

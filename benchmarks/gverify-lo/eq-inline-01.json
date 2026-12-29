@@ -1,533 +1,536 @@
 {
-  "source": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
-  "render": "/scratch/tmp/lo-one-ri1luu5g/eq-inline-01.pdf",
-  "passed": 33,
-  "total": 42,
-  "failed": [
-    "04_chars_missing",
-    "05_chars_extra",
-    "17_matched_runs",
-    "18_displacement",
-    "26_text_overlap",
-    "36_underline_rules",
-    "37_super_subscript",
-    "43_within_10pt_x",
-    "47_margins"
-  ],
-  "engine": "f3f2ab4802b352ad",
-  "ok": false,
-  "checks": {
-    "01_page_count": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "04_chars_missing": {
-      "source": 0,
-      "render": 28,
-      "ok": false
-    },
-    "05_chars_extra": {
-      "source": 0,
-      "render": 1,
-      "ok": false
-    },
-    "08_image_count": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "10_font_sizes": {
-      "source": 3,
-      "render": 2,
-      "ok": true
-    },
-    "13_text_colours": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "14_filled_shapes": {
-      "source": 0,
-      "render": 17,
-      "ok": true
-    },
-    "17_matched_runs": {
-      "source": 252,
-      "render": 218,
-      "ok": false
-    },
-    "18_displacement": {
-      "source": 0,
-      "render": 1,
-      "ok": false,
-      "detail": {
-        "med_dy": 0.5,
-        "worst_dy": 161.9,
-        "med_dx": -1.7,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 218,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 218,
-            "n_out": 57,
-            "budget": 11,
-            "every_run_out": false,
-            "worst_pt": 161.86,
-            "worst_over_tolerance": 42.43
-          }
-        ],
-        "n_out": 57,
-        "out_runs": [
-          {
-            "abs_pt": 161.86,
-            "dy": -161.86,
-            "size": 10.9,
-            "text": "= 2"
-          },
-          {
-            "abs_pt": 43.03,
-            "dy": 43.03,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 13.02,
-            "dy": -13.02,
-            "size": 10.9,
-            "text": "="
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "m"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "and"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "v"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "Substituting"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "numbers"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "in"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "consistent"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "SI"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "units"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "gives"
-          },
-          {
-            "abs_pt": 10.02,
-            "dy": 10.02,
-            "size": 10.9,
-            "text": "results"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": 9.99,
-            "size": 10.9,
-            "text": "spring"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": 9.99,
-            "size": 10.9,
-            "text": "shortens"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": 9.99,
-            "size": 10.9,
-            "text": "the"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": 9.99,
-            "size": 10.9,
-            "text": "period"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": 9.99,
-            "size": 10.9,
-            "text": "and"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": 9.99,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": 9.99,
-            "size": 10.9,
-            "text": "heavier"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": 9.99,
-            "size": 10.9,
-            "text": "mass"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": 9.99,
-            "size": 10.9,
-            "text": "lengthens"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": 9.99,
-            "size": 10.9,
-            "text": "it."
-          },
-          {
-            "abs_pt": 9.98,
-            "dy": 9.98,
-            "size": 10.9,
-            "text": "corresponding"
-          },
-          {
-            "abs_pt": 9.98,
-            "dy": 9.98,
-            "size": 10.9,
-            "text": "SI"
-          },
-          {
-            "abs_pt": 9.98,
-            "dy": 9.98,
-            "size": 10.9,
-            "text": "unit."
-          },
-          {
-            "abs_pt": 9.97,
-            "dy": 9.97,
-            "size": 10.9,
-            "text": "In"
-          },
-          {
-            "abs_pt": 9.97,
-            "dy": 9.97,
-            "size": 10.9,
-            "text": "each"
-          },
-          {
-            "abs_pt": 9.97,
-            "dy": 9.97,
-            "size": 10.9,
-            "text": "of"
-          },
-          {
-            "abs_pt": 9.97,
-            "dy": 9.97,
-            "size": 10.9,
-            "text": "these"
-          },
-          {
-            "abs_pt": 9.97,
-            "dy": 9.97,
-            "size": 10.9,
-            "text": "expressions"
-          },
-          {
-            "abs_pt": 9.97,
-            "dy": 9.97,
-            "size": 10.9,
-            "text": "the"
-          },
-          {
-            "abs_pt": 9.97,
-            "dy": 9.97,
-            "size": 10.9,
-            "text": "symbols"
-          },
-          {
-            "abs_pt": 9.97,
-            "dy": 9.97,
-            "size": 10.9,
-            "text": "keep"
-          },
-          {
-            "abs_pt": 9.97,
-            "dy": 9.97,
-            "size": 10.9,
-            "text": "their"
-          },
-          {
-            "abs_pt": 9.97,
-            "dy": 9.97,
-            "size": 10.9,
-            "text": "usual"
-          },
-          {
-            "abs_pt": 9.97,
-            "dy": 9.97,
-            "size": 10.9,
-            "text": "meaning:"
-          }
-        ]
-      }
-    },
-    "23_line_pitch": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "25_invisible_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "26_text_overlap": {
-      "source": 2,
-      "render": 7,
-      "ok": false,
-      "detail": {
-        "wrap": 4,
-        "line_on_line": 3,
-        "anchored": 0
-      }
-    },
-    "27_text_off_page": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "28_clipped_at_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "31_pages_lost_their_text": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "32_stroke_lines": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "34a_span_size_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34b_span_colour_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34c_span_weight_match": {
-      "source": 100,
-      "render": 97,
-      "ok": true
-    },
-    "35_rotation": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "36_underline_rules": {
-      "source": 4,
-      "render": 1,
-      "ok": false
-    },
-    "37_super_subscript": {
-      "source": [
-        4,
-        14
-      ],
-      "render": 0,
-      "ok": false
-    },
-    "38_list_markers": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "39_image_position": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "40_link_targets": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "42_justification_edges": {
-      "source": 0,
-      "render": 3,
-      "ok": true
-    },
-    "43_within_10pt_x": {
-      "source": 100,
-      "render": 75,
-      "ok": false
-    },
-    "44_header_footer": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "45_char_accuracy": {
-      "source": 100,
-      "render": 97,
-      "ok": true
-    },
-    "46_text_crossing_rule": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "47_margins": {
-      "source": 4.2,
-      "render": 148,
-      "ok": false
-    },
-    "48_image_area": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "49_page_size": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "50_annotation_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "51_field_values": {
-      "source": 0,
-      "render": 0,
-      "ok": true,
-      "detail": {
-        "state": "none",
-        "widgets": 0,
-        "empty": 0,
-        "unreadable": 0
-      }
-    },
-    "52_outline": {
-      "source": 0,
-      "render": 1,
-      "ok": true,
-      "detail": "source has no outline; render adds 1 entries (not scored)"
-    },
-    "53_embedded_faces": {
-      "source": 9,
-      "render": 9,
-      "ok": true
-    },
-    "54_image_dpi": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "55_orientation_mix": {
-      "source": [
-        0,
-        1
-      ],
-      "render": [
-        0,
-        1
-      ],
-      "ok": true
-    },
-    "59_shape_anchor": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "60_text_column_right_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "61_blank_not_filled": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    }
+ "checks": {
+  "01_page_count": {
+   "ok": true,
+   "render": 1,
+   "source": 1
   },
-  "detail": {
-    "47_margins": {
-      "worst_median_pt": 4.2,
-      "worst_unregistered": 148,
-      "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 148,
-          "worst_pt": 169.8
-        }
-      ]
-    }
+  "04_chars_missing": {
+   "ok": false,
+   "render": 28,
+   "source": 0
   },
-  "document": "eq-inline-01",
-  "name": "eq-inline-01",
-  "source_file": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
-  "render_file": "/scratch/tmp/lo-one-ri1luu5g/eq-inline-01.pdf"
+  "05_chars_extra": {
+   "ok": false,
+   "render": 1,
+   "source": 0
+  },
+  "08_image_count": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "10_font_sizes": {
+   "ok": true,
+   "render": 2,
+   "source": 3
+  },
+  "13_text_colours": {
+   "ok": true,
+   "render": 1,
+   "source": 1
+  },
+  "14_filled_shapes": {
+   "ok": true,
+   "render": 17,
+   "source": 0
+  },
+  "17_matched_runs": {
+   "ok": false,
+   "render": 218,
+   "source": 252
+  },
+  "18_displacement": {
+   "detail": {
+    "bad_pages": [
+     0
+    ],
+    "med_dx": -1.7,
+    "med_dy": 0.5,
+    "n_out": 57,
+    "out_runs": [
+     {
+      "abs_pt": 161.86,
+      "dy": -161.86,
+      "size": 10.9,
+      "text": "= 2"
+     },
+     {
+      "abs_pt": 43.03,
+      "dy": 43.03,
+      "size": 8.0,
+      "text": "2"
+     },
+     {
+      "abs_pt": 13.02,
+      "dy": -13.02,
+      "size": 10.9,
+      "text": "="
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "m"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "a"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "and"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "v"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "a"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "Substituting"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "numbers"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "in"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "consistent"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "SI"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "units"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "gives"
+     },
+     {
+      "abs_pt": 10.02,
+      "dy": 10.02,
+      "size": 10.9,
+      "text": "results"
+     },
+     {
+      "abs_pt": 9.99,
+      "dy": 9.99,
+      "size": 10.9,
+      "text": "spring"
+     },
+     {
+      "abs_pt": 9.99,
+      "dy": 9.99,
+      "size": 10.9,
+      "text": "shortens"
+     },
+     {
+      "abs_pt": 9.99,
+      "dy": 9.99,
+      "size": 10.9,
+      "text": "the"
+     },
+     {
+      "abs_pt": 9.99,
+      "dy": 9.99,
+      "size": 10.9,
+      "text": "period"
+     },
+     {
+      "abs_pt": 9.99,
+      "dy": 9.99,
+      "size": 10.9,
+      "text": "and"
+     },
+     {
+      "abs_pt": 9.99,
+      "dy": 9.99,
+      "size": 10.9,
+      "text": "a"
+     },
+     {
+      "abs_pt": 9.99,
+      "dy": 9.99,
+      "size": 10.9,
+      "text": "heavier"
+     },
+     {
+      "abs_pt": 9.99,
+      "dy": 9.99,
+      "size": 10.9,
+      "text": "mass"
+     },
+     {
+      "abs_pt": 9.99,
+      "dy": 9.99,
+      "size": 10.9,
+      "text": "lengthens"
+     },
+     {
+      "abs_pt": 9.99,
+      "dy": 9.99,
+      "size": 10.9,
+      "text": "it."
+     },
+     {
+      "abs_pt": 9.98,
+      "dy": 9.98,
+      "size": 10.9,
+      "text": "corresponding"
+     },
+     {
+      "abs_pt": 9.98,
+      "dy": 9.98,
+      "size": 10.9,
+      "text": "SI"
+     },
+     {
+      "abs_pt": 9.98,
+      "dy": 9.98,
+      "size": 10.9,
+      "text": "unit."
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": 9.97,
+      "size": 10.9,
+      "text": "In"
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": 9.97,
+      "size": 10.9,
+      "text": "each"
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": 9.97,
+      "size": 10.9,
+      "text": "of"
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": 9.97,
+      "size": 10.9,
+      "text": "these"
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": 9.97,
+      "size": 10.9,
+      "text": "expressions"
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": 9.97,
+      "size": 10.9,
+      "text": "the"
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": 9.97,
+      "size": 10.9,
+      "text": "symbols"
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": 9.97,
+      "size": 10.9,
+      "text": "keep"
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": 9.97,
+      "size": 10.9,
+      "text": "their"
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": 9.97,
+      "size": 10.9,
+      "text": "usual"
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": 9.97,
+      "size": 10.9,
+      "text": "meaning:"
+     }
+    ],
+    "pages": [
+     {
+      "budget": 11,
+      "every_run_out": false,
+      "n_out": 57,
+      "page": 1,
+      "runs": 218,
+      "worst_over_tolerance": 42.43,
+      "worst_pt": 161.86
+     }
+    ],
+    "runs_matched": 218,
+    "worst_dy": 161.9
+   },
+   "ok": false,
+   "render": 1,
+   "source": 0
+  },
+  "23_line_pitch": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "25_invisible_text": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "26_text_overlap": {
+   "detail": {
+    "anchored": 0,
+    "line_on_line": 3,
+    "wrap": 4
+   },
+   "ok": false,
+   "render": 7,
+   "source": 2
+  },
+  "27_text_off_page": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "28_clipped_at_edge": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "31_pages_lost_their_text": {
+   "ok": true,
+   "render": 0,
+   "source": 1
+  },
+  "32_stroke_lines": {
+   "ok": true,
+   "render": 0,
+   "source": 1
+  },
+  "34a_span_size_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "34b_span_colour_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "34c_span_weight_match": {
+   "ok": true,
+   "render": 97,
+   "source": 100
+  },
+  "35_rotation": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "36_underline_rules": {
+   "ok": false,
+   "render": 1,
+   "source": 4
+  },
+  "37_super_subscript": {
+   "ok": false,
+   "render": 0,
+   "source": [
+    4,
+    14
+   ]
+  },
+  "38_list_markers": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "39_image_position": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "40_link_targets": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "42_justification_edges": {
+   "ok": true,
+   "render": 3,
+   "source": 0
+  },
+  "43_within_10pt_x": {
+   "ok": false,
+   "render": 75,
+   "source": 100
+  },
+  "44_header_footer": {
+   "ok": true,
+   "render": 1,
+   "source": 1
+  },
+  "45_char_accuracy": {
+   "ok": true,
+   "render": 97,
+   "source": 100
+  },
+  "46_text_crossing_rule": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "47_margins": {
+   "ok": false,
+   "render": 148,
+   "source": 4.2
+  },
+  "48_image_area": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "49_page_size": {
+   "ok": true,
+   "render": 1,
+   "source": 1
+  },
+  "50_annotation_text": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "51_field_values": {
+   "detail": {
+    "empty": 0,
+    "state": "none",
+    "unreadable": 0,
+    "widgets": 0
+   },
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "52_outline": {
+   "detail": "source has no outline; render adds 1 entries (not scored)",
+   "ok": true,
+   "render": 1,
+   "source": 0
+  },
+  "53_embedded_faces": {
+   "ok": true,
+   "render": 9,
+   "source": 9
+  },
+  "54_image_dpi": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "55_orientation_mix": {
+   "ok": true,
+   "render": [
+    0,
+    1
+   ],
+   "source": [
+    0,
+    1
+   ]
+  },
+  "59_shape_anchor": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "60_text_column_right_edge": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "61_blank_not_filled": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 148,
+     "worst_pt": 169.8
+    }
+   ],
+   "margin_bad": [],
+   "worst_median_pt": 4.2,
+   "worst_unregistered": 148
+  }
+ },
+ "document": "eq-inline-01",
+ "engine": "748d29186d4dd1ee",
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "26_text_overlap",
+  "36_underline_rules",
+  "37_super_subscript",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
+ "name": "eq-inline-01",
+ "ok": false,
+ "passed": 33,
+ "render": "/scratch/tmp/lo-one-ri1luu5g/eq-inline-01.pdf",
+ "render_file": "/scratch/tmp/lo-one-ri1luu5g/eq-inline-01.pdf",
+ "restamp_at": "2026-12-29T21:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f3f2ab4802b352ad and 748d29186d4dd1ee, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f3f2ab4802b352ad",
+ "source": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
+ "source_file": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
+ "total": 42
 }

@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
-  "render": "/scratch/tmp/lo-one-agjkqv5c/311_fir_police_form.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-vdlqbi8o/311_fir_police_form.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "f3f2ab4802b352ad",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "748d29186d4dd1ee",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +51,64 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.6,
+        "med_dy": -2.3,
         "worst_dy": 3.0,
         "med_dx": 0.5,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 72,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 72,
+            "n_out": 6,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 3.0,
+            "worst_over_tolerance": 1.09
+          }
+        ],
+        "n_out": 6,
         "out_runs": [
           {
             "abs_pt": 3.0,
             "dy": -3.0,
             "size": 8.0,
             "text": "5. Complainant / Informant"
+          },
+          {
+            "abs_pt": 2.85,
+            "dy": -2.85,
+            "size": 7.5,
+            "text": "4"
+          },
+          {
+            "abs_pt": 2.85,
+            "dy": -2.85,
+            "size": 7.5,
+            "text": "Type of information"
+          },
+          {
+            "abs_pt": 2.85,
+            "dy": -2.85,
+            "size": 7.5,
+            "text": "Written"
+          },
+          {
+            "abs_pt": 2.85,
+            "dy": -2.85,
+            "size": 7.5,
+            "text": "Place of occurrence"
+          },
+          {
+            "abs_pt": 2.85,
+            "dy": -2.85,
+            "size": 7.5,
+            "text": "Godown 4, Chakan Industrial Area"
           }
         ]
       }
@@ -287,5 +331,5 @@
   "document": "311_fir_police_form",
   "name": "311_fir_police_form",
   "source_file": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
-  "render_file": "/scratch/tmp/lo-one-agjkqv5c/311_fir_police_form.pdf"
+  "render_file": "/scratch/tmp/lo-one-vdlqbi8o/311_fir_police_form.pdf"
 }
