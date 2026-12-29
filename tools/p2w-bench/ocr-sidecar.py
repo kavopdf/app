@@ -148,8 +148,19 @@ def main(argv):
                 skipped += 1
                 continue
             pages = ocr_pdf(p)
-            json.dump({"pages": pages}, open(out, "w", encoding="utf-8"), ensure_ascii=False)
             got = sum(1 for x in pages if x)
+            # AN EMPTY OCR RESULT IS A FAILURE, NOT A SIDECAR. Measured 29 Dec 2026: this pod had
+            # tesserocr installed but no tessdata (get_languages() == []), so every page came back
+            # "" - `_tess_text` swallows the exception and returns "". This block then wrote
+            # {"pages": [""]} as if it had read the page: ensure_sidecar sees the file, returns
+            # True, the document converts with an EMPTY text body and nothing anywhere says so.
+            # The 8 scans were converted that way and cached as fresh. Writing nothing lets the
+            # next run with a working tessdata do the job; the failure is printed, not swallowed.
+            if not got:
+                print("  %-40s %d page(s), 0 with text - NO sidecar written (tesseract read nothing: "
+                      "is tessdata present?)" % (base[:40], len(pages)))
+                continue
+            json.dump({"pages": pages}, open(out, "w", encoding="utf-8"), ensure_ascii=False)
             print("  %-40s %d page(s), %d with text" % (base[:40], len(pages), got))
             done += 1
         except Exception as e:

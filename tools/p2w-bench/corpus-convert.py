@@ -996,12 +996,29 @@ def pdf_sig(path):
     Content, not mtime: corpus-fetch.sh re-unpacks the release zips with `unzip -o` and `cp -n`, so a
     re-fetched document can arrive with the same name, the same size and a fresh mtime, or with an
     unchanged mtime and different bytes. The key has to name the bytes.
+
+    THE OCR SIDECAR IS AN INPUT TOO, AND IT WAS NOT IN THE KEY. Measured 29 Dec 2026: a fresh pod
+    built all 244 with no `tesserocr` installed, so `ensure_sidecar` returned False and the eight
+    image-only scans converted to the empty-body .docx (word/document.xml 1914 bytes, seven of them
+    one shared hash 2578c1fe0dd6...). After `pip install tesserocr` and tessdata_best the sidecars
+    were written and `corpus-convert.py --ensure` answered "corpus is warm: 244 documents ... nothing
+    to rebuild" - the per-document key named only the engine and the PDF, so a document converted
+    WITHOUT its OCR text stayed "fresh" for the whole life of that engine, and the manifest recorded
+    the empty hashes. Folding the sidecar's bytes in means the sidecar appearing, changing or being
+    deleted re-converts exactly that document and nothing else (no sidecar = the same key as before,
+    so the 236 text documents are untouched).
     """
     try:
         h = hashlib.sha256()
         with open(path, "rb") as f:
             for chunk in iter(lambda: f.read(1 << 20), b""):
                 h.update(chunk)
+        side = os.path.splitext(path)[0] + ".ocr.json"
+        if os.path.exists(side):
+            h.update(b"|ocr|")
+            with open(side, "rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    h.update(chunk)
         return h.hexdigest()[:16]
     except Exception:
         return None
