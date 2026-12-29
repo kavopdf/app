@@ -10841,3 +10841,4 @@
 {"t": 1798576649.9651406, "ist": "02:07:29", "ev": "beat", "d": "Stage B attempt 69 on regression:364_event_ticket: hairline cell box-exact arm, size-scoped"}
 {"t": 1798578281.0254848, "ist": "02:34:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798578464.1936786, "ist": "02:37:44", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1798578484.781259, "ist": "02:38:04", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
