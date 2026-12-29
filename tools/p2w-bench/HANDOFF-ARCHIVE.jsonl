@@ -2295,3 +2295,4 @@
 {"_list": "agents", "_entry": {"id": "04_cA-03", "class": "04_chars_missing", "angle": "A", "question": "does the hoisted Run lose its w:rFonts and w:color, and does that explain 53_embedded_faces and 34b_span_colour_match", "expected": "16:15", "deployed": "16:19", "status": "running", "finding": "", "deployed_at": "2026-12-28T16:19"}}
 {"_list": "notes", "_entry": {"at": "12:24", "text": "agent deployed: 04_chars_missing / A - characterise the 61 04_chars_missing failures: overprint vs writer loss, and whe"}}
 {"_list": "notes", "_entry": {"at": "12:25", "text": "agent deployed: txt / A - the two remaining .txt t01_word_accuracy failures: mechanism and whether a narro"}}
+{"_list": "notes", "_entry": {"at": "12:25", "text": "agent landed: 04_chars_missing / A -> FINDINGS/28DEC-04chars-AGENT-CENSUS-61-THE-DEFICIT-IS-OVERPRINT-5-AND-TEXTBOX-49-28DEC-agent.md"}}

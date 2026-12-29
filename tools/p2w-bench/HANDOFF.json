@@ -282,7 +282,7 @@
    "landed_at": "2026-12-29T09:52"
   }
  ],
- "context": "Stage D landed this run: report.py's 'documents clean' row and the 'other -30' line now agree with the headline (both use _record_current). No engine change; regress.py --check PASS.",
+ "context": "Stage C open (Google refused 0/244, LO refused 0/244, snapshot CLEAR). Google clean 33 of 244, LO 77 of 244. Attempt 57 on 18_displacement: the ARIAL ASCENT BOX (attempt 56's Arial auto box + baseline compensation by solving w:line as a multiple of the reader's line height). 7 docxml moved; LO share@5 measured on 6: k=0.2 gives 410 1.20, 413 0.46, 417 8.91, 602 1.04; k=1 gives 410 0.01 but 412 2.00, 413 0.78, 417 9.18. No single constant clears all six -> refused by the pixel ratchet, reverted. Patch on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
  "history": [
   {
    "at": "22:33",
@@ -393,13 +393,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 123 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is OPEN (skip reset, 54 attempts kept) and attempt 55 LANDED: the box-exact line box with LibreOffice's own box restored, scoped to a document that carries no anchored shape (DocxWriter BOXEXACT_EM/LO_BOX_EM, write() second pass). Google clean 30 -> 33 (310/313/321), LO 77, refused 0/0, engine 315bbe2480f682a8, regress PASS. NEXT ARM (measured by two agents, FINDINGS 18_dA-11 and 18_dB-07): 413/414/417 fail 18_displacement ALONE and are Arial in the HAIRLINE-EXACT branch - the auto line box (w:line=240 auto, before' = before+line-1.15*size*20) would give them n_out 0; corpus-wide that predicate is 14 documents / 661 paragraphs (601 of them 416_many_tiny_pages), ZERO clean documents touched. Test it as a byte arm on 413/414/417 first.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 123 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement is skipped at the tally - skip.py --reset 18_displacement first. NEXT CONSTRUCT (finding 29DEC-...ATT57): the attempt-55 trick on ARIAL - lineRule=\"exact\" with w:line=(1.15+(1.1641-1.15))*size and w:before = pitch - 1.15*size, anchor-free doc scope, Arial-family flow paragraphs >= 9.5 pt. It removes the LibreOffice advance drift (+0.12 pt a line) that the residual share@5 rise scales with (417: 8.91 at k=0.2, 9.18 at k=1). One-line extension of boxExactFace()'s face test.",
  "next_class": "",
  "notes": [
-  {
-   "at": "12:25",
-   "text": "agent landed: 04_chars_missing / A -> FINDINGS/28DEC-04chars-AGENT-CENSUS-61-THE-DEFICIT-IS-OVERPRINT-5-AND-TEXTBOX-49-28DEC-agent.md"
-  },
   {
    "at": "12:25",
    "text": "agent landed: txt / A -> FINDINGS/28DEC-TXT-AGENT-THE-TWO-REMAINING-FAILURES-ARE-MODEL-AND-CAP-28DEC-agent.md"
@@ -635,6 +631,10 @@
   {
    "at": "09:52",
    "text": "agent landed: gatecold-pod-manifest-check-01 /  -> FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md"
+  },
+  {
+   "at": "13:31",
+   "text": "attempt 56 on 18_displacement -> reverted (3/244 moved)"
   }
  ],
  "plan": "",
