@@ -2,13 +2,11 @@
  "name": "392_statistical_console_output",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-29T14:53:33",
- "docxml": "809a6e550864dbee96e489527f88e8b2cb9c98b54d77cea12779caa9f68e7934",
- "passed": 39,
+ "at": "2026-12-29T17:39:45",
+ "docxml": "23857f306b1cee3a2359b3c680dd300cef16bbe34862a834ec3fd67abe432f87",
+ "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement",
-  "23_line_pitch",
   "47_margins"
  ],
  "want": 1,
@@ -28,142 +26,15 @@
   }
  },
  "displacement": {
-  "med_dy": 69.5,
-  "worst_dy": 148.1,
+  "med_dy": -1.4,
+  "worst_dy": 2.0,
   "med_dx": -0.6,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 20,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 20,
-    "n_out": 19,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 148.12,
-    "worst_over_tolerance": 60.7
-   }
-  ],
-  "n_out": 19,
-  "out_runs": [
-   {
-    "abs_pt": 148.12,
-    "dy": 148.12,
-    "size": 7.0,
-    "text": "Note: standard errors are heteroskedasti"
-   },
-   {
-    "abs_pt": 140.22,
-    "dy": 140.22,
-    "size": 6.6,
-    "text": "F-statistic: 228.4 on 4 and 172 DF,  p-v"
-   },
-   {
-    "abs_pt": 125.32,
-    "dy": 125.32,
-    "size": 6.6,
-    "text": "Residual standard error: 62.41 on 172 de"
-   },
-   {
-    "abs_pt": 117.87,
-    "dy": 117.87,
-    "size": 6.6,
-    "text": "Signif. codes:  0 '***' 0.001 '**' 0.01 "
-   },
-   {
-    "abs_pt": 110.42,
-    "dy": 110.42,
-    "size": 6.6,
-    "text": "---"
-   },
-   {
-    "abs_pt": 102.97,
-    "dy": 102.97,
-    "size": 6.6,
-    "text": "factor(hub)Gurugram 18.7712    10.4410  "
-   },
-   {
-    "abs_pt": 95.52,
-    "dy": 95.52,
-    "size": 6.6,
-    "text": "factor(hub)Chennai -24.1184     9.8821  "
-   },
-   {
-    "abs_pt": 88.07,
-    "dy": 88.07,
-    "size": 6.6,
-    "text": "utilisation         -1.8842     0.4118  "
-   },
-   {
-    "abs_pt": 80.62,
-    "dy": 80.62,
-    "size": 6.6,
-    "text": "pallets              0.0184     0.0021  "
-   },
-   {
-    "abs_pt": 73.18,
-    "dy": 73.18,
-    "size": 6.6,
-    "text": "(Intercept)        412.8842    38.1142  "
-   },
-   {
-    "abs_pt": 65.73,
-    "dy": 65.73,
-    "size": 6.6,
-    "text": "                    Estimate Std. Error "
-   },
-   {
-    "abs_pt": 58.28,
-    "dy": 58.28,
-    "size": 6.6,
-    "text": "Coefficients:"
-   },
-   {
-    "abs_pt": 50.83,
-    "dy": 50.83,
-    "size": 6.6,
-    "text": "-184.220  -42.115   -6.408   38.902  212"
-   },
-   {
-    "abs_pt": 43.38,
-    "dy": 43.38,
-    "size": 6.6,
-    "text": "     Min       1Q   Median       3Q     "
-   },
-   {
-    "abs_pt": 35.93,
-    "dy": 35.93,
-    "size": 6.6,
-    "text": "Residuals:"
-   },
-   {
-    "abs_pt": 28.48,
-    "dy": 28.48,
-    "size": 6.6,
-    "text": "lm(formula = cost ~ pallets + utilisatio"
-   },
-   {
-    "abs_pt": 21.03,
-    "dy": 21.03,
-    "size": 6.6,
-    "text": "Call:"
-   },
-   {
-    "abs_pt": 13.58,
-    "dy": 13.58,
-    "size": 6.6,
-    "text": "> summary(fit)"
-   },
-   {
-    "abs_pt": 6.13,
-    "dy": 6.13,
-    "size": 6.6,
-    "text": "> fit <- lm(cost ~ pallets + utilisation"
-   }
-  ]
+  "bad_pages": [],
+  "runs_matched": 21,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "b473a827dfc723e7",
+ "engine": "f3f2ab4802b352ad",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

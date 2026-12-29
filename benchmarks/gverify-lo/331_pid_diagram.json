@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/331_pid_diagram.pdf",
-  "render": "/scratch/tmp/lo-one-koh0t961/331_pid_diagram.pdf",
+  "render": "/scratch/tmp/lo-one-1aye6ntm/331_pid_diagram.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "b473a827dfc723e7",
+  "engine": "f3f2ab4802b352ad",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -53,7 +53,7 @@
       "ok": true,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 0.0,
+        "worst_dy": 1.8,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 26,
@@ -255,5 +255,5 @@
   "document": "331_pid_diagram",
   "name": "331_pid_diagram",
   "source_file": "/scratch/work/p2w/corpus/331_pid_diagram.pdf",
-  "render_file": "/scratch/tmp/lo-one-koh0t961/331_pid_diagram.pdf"
+  "render_file": "/scratch/tmp/lo-one-1aye6ntm/331_pid_diagram.pdf"
 }

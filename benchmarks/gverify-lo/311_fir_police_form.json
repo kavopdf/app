@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
-  "render": "/scratch/tmp/lo-one-4akuyt66/311_fir_police_form.pdf",
+  "render": "/scratch/tmp/lo-one-7gyxdw6i/311_fir_police_form.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "b473a827dfc723e7",
+  "engine": "f3f2ab4802b352ad",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,14 +52,21 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": -0.5,
-        "worst_dy": 2.8,
+        "med_dy": -0.6,
+        "worst_dy": 3.0,
         "med_dx": 0.5,
         "bad_pages": [],
         "runs_matched": 72,
         "pages": [],
         "n_out": 0,
-        "out_runs": []
+        "out_runs": [
+          {
+            "abs_pt": 3.0,
+            "dy": -3.0,
+            "size": 8.0,
+            "text": "5. Complainant / Informant"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +287,5 @@
   "document": "311_fir_police_form",
   "name": "311_fir_police_form",
   "source_file": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
-  "render_file": "/scratch/tmp/lo-one-4akuyt66/311_fir_police_form.pdf"
+  "render_file": "/scratch/tmp/lo-one-7gyxdw6i/311_fir_police_form.pdf"
 }

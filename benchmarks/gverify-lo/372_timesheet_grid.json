@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/372_timesheet_grid.pdf",
-  "render": "/scratch/tmp/lo-one-az9bmegk/372_timesheet_grid.pdf",
+  "render": "/scratch/tmp/lo-one-wi4rtrvo/372_timesheet_grid.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "b473a827dfc723e7",
+  "engine": "f3f2ab4802b352ad",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -53,7 +53,7 @@
       "ok": true,
       "detail": {
         "med_dy": 0.3,
-        "worst_dy": 0.4,
+        "worst_dy": 1.7,
         "med_dx": 0.4,
         "bad_pages": [],
         "runs_matched": 68,
@@ -280,5 +280,5 @@
   "document": "372_timesheet_grid",
   "name": "372_timesheet_grid",
   "source_file": "/scratch/work/p2w/corpus/372_timesheet_grid.pdf",
-  "render_file": "/scratch/tmp/lo-one-az9bmegk/372_timesheet_grid.pdf"
+  "render_file": "/scratch/tmp/lo-one-wi4rtrvo/372_timesheet_grid.pdf"
 }

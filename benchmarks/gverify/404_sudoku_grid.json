@@ -2,8 +2,8 @@
  "name": "404_sudoku_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-29T14:53:56",
- "docxml": "e22922f3f38eac6527737833bd33779ec92521194c258e72f0e286ffb491e553",
+ "at": "2026-12-29T17:40:13",
+ "docxml": "905ebf7a5886cfc8ee3f8fbd6a841880109f4558590b22b7d6336e0056c813c4",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -13,8 +13,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 80.5,
-  "worst_dy": 113.9,
+  "med_dy": 71.9,
+  "worst_dy": 105.3,
   "med_dx": 0.2,
   "bad_pages": [
    0
@@ -24,209 +24,203 @@
    {
     "page": 1,
     "runs": 33,
-    "n_out": 32,
+    "n_out": 31,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 113.93,
-    "worst_over_tolerance": 45.77
+    "worst_pt": 105.33,
+    "worst_over_tolerance": 39.0
    }
   ],
-  "n_out": 32,
+  "n_out": 31,
   "out_runs": [
    {
-    "abs_pt": 113.93,
-    "dy": 113.93,
+    "abs_pt": 105.33,
+    "dy": 105.33,
     "size": 18.0,
     "text": "8"
    },
    {
-    "abs_pt": 113.93,
-    "dy": 113.93,
+    "abs_pt": 105.33,
+    "dy": 105.33,
     "size": 18.0,
     "text": "7"
    },
    {
-    "abs_pt": 113.93,
-    "dy": 113.93,
+    "abs_pt": 105.33,
+    "dy": 105.33,
     "size": 18.0,
     "text": "9"
    },
    {
-    "abs_pt": 112.14,
-    "dy": 112.14,
+    "abs_pt": 96.98,
+    "dy": 96.98,
+    "size": 18.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 96.98,
+    "dy": 96.98,
+    "size": 18.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 96.98,
+    "dy": 96.98,
+    "size": 18.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 96.98,
+    "dy": 96.98,
+    "size": 18.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 95.54,
+    "dy": 95.54,
     "size": 7.0,
     "text": "Difficulty: medium | Puzzle no. 4471 | A"
    },
    {
-    "abs_pt": 105.58,
-    "dy": 105.58,
-    "size": 18.0,
-    "text": "4"
-   },
-   {
-    "abs_pt": 105.58,
-    "dy": 105.58,
-    "size": 18.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 105.58,
-    "dy": 105.58,
-    "size": 18.0,
-    "text": "9"
-   },
-   {
-    "abs_pt": 105.58,
-    "dy": 105.58,
-    "size": 18.0,
-    "text": "5"
-   },
-   {
-    "abs_pt": 97.23,
-    "dy": 97.23,
+    "abs_pt": 88.63,
+    "dy": 88.63,
     "size": 18.0,
     "text": "6"
    },
    {
-    "abs_pt": 97.23,
-    "dy": 97.23,
+    "abs_pt": 88.63,
+    "dy": 88.63,
     "size": 18.0,
     "text": "2"
    },
    {
-    "abs_pt": 97.23,
-    "dy": 97.23,
+    "abs_pt": 88.63,
+    "dy": 88.63,
     "size": 18.0,
     "text": "8"
    },
    {
-    "abs_pt": 88.88,
-    "dy": 88.88,
+    "abs_pt": 80.28,
+    "dy": 80.28,
     "size": 18.0,
     "text": "7"
    },
    {
-    "abs_pt": 88.88,
-    "dy": 88.88,
+    "abs_pt": 80.28,
+    "dy": 80.28,
     "size": 18.0,
     "text": "2"
    },
    {
-    "abs_pt": 88.88,
-    "dy": 88.88,
+    "abs_pt": 80.28,
+    "dy": 80.28,
     "size": 18.0,
     "text": "6"
    },
    {
-    "abs_pt": 80.53,
-    "dy": 80.53,
+    "abs_pt": 71.93,
+    "dy": 71.93,
     "size": 18.0,
     "text": "4"
    },
    {
-    "abs_pt": 80.53,
-    "dy": 80.53,
+    "abs_pt": 71.93,
+    "dy": 71.93,
     "size": 18.0,
     "text": "8"
    },
    {
-    "abs_pt": 80.53,
-    "dy": 80.53,
+    "abs_pt": 71.93,
+    "dy": 71.93,
     "size": 18.0,
     "text": "3"
    },
    {
-    "abs_pt": 80.53,
-    "dy": 80.53,
+    "abs_pt": 71.93,
+    "dy": 71.93,
     "size": 18.0,
     "text": "1"
    },
    {
-    "abs_pt": 72.18,
-    "dy": 72.18,
+    "abs_pt": 63.58,
+    "dy": 63.58,
     "size": 18.0,
     "text": "8"
    },
    {
-    "abs_pt": 72.18,
-    "dy": 72.18,
+    "abs_pt": 63.58,
+    "dy": 63.58,
     "size": 18.0,
     "text": "6"
    },
    {
-    "abs_pt": 72.18,
-    "dy": 72.18,
+    "abs_pt": 63.58,
+    "dy": 63.58,
     "size": 18.0,
     "text": "3"
    },
    {
-    "abs_pt": 63.83,
-    "dy": 63.83,
+    "abs_pt": 55.23,
+    "dy": 55.23,
     "size": 18.0,
     "text": "9"
    },
    {
-    "abs_pt": 63.83,
-    "dy": 63.83,
+    "abs_pt": 55.23,
+    "dy": 55.23,
     "size": 18.0,
     "text": "8"
    },
    {
-    "abs_pt": 63.83,
-    "dy": 63.83,
+    "abs_pt": 55.23,
+    "dy": 55.23,
     "size": 18.0,
     "text": "6"
    },
    {
-    "abs_pt": 55.48,
-    "dy": 55.48,
+    "abs_pt": 46.88,
+    "dy": 46.88,
     "size": 18.0,
     "text": "6"
    },
    {
-    "abs_pt": 55.48,
-    "dy": 55.48,
+    "abs_pt": 46.88,
+    "dy": 46.88,
     "size": 18.0,
     "text": "1"
    },
    {
-    "abs_pt": 55.48,
-    "dy": 55.48,
+    "abs_pt": 46.88,
+    "dy": 46.88,
     "size": 18.0,
     "text": "9"
    },
    {
-    "abs_pt": 55.48,
-    "dy": 55.48,
+    "abs_pt": 46.88,
+    "dy": 46.88,
     "size": 18.0,
     "text": "5"
    },
    {
-    "abs_pt": 47.13,
-    "dy": 47.13,
+    "abs_pt": 38.53,
+    "dy": 38.53,
     "size": 18.0,
     "text": "5"
    },
    {
-    "abs_pt": 47.13,
-    "dy": 47.13,
+    "abs_pt": 38.53,
+    "dy": 38.53,
     "size": 18.0,
     "text": "3"
    },
    {
-    "abs_pt": 47.13,
-    "dy": 47.13,
+    "abs_pt": 38.53,
+    "dy": 38.53,
     "size": 18.0,
     "text": "7"
-   },
-   {
-    "abs_pt": 9.61,
-    "dy": 9.61,
-    "size": 7.5,
-    "text": "Fill every row, column and 3x3 box with "
    }
   ]
  },
- "engine": "b473a827dfc723e7",
+ "engine": "f3f2ab4802b352ad",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

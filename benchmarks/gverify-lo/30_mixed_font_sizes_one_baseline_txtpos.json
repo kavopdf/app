@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/30_mixed_font_sizes_one_baseline_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-o2_dmz1k/30_mixed_font_sizes_one_baseline_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-o5i361es/30_mixed_font_sizes_one_baseline_txtpos.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "b473a827dfc723e7",
+  "engine": "f3f2ab4802b352ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -325,5 +325,5 @@
   "document": "30_mixed_font_sizes_one_baseline_txtpos",
   "name": "30_mixed_font_sizes_one_baseline_txtpos",
   "source_file": "/scratch/work/p2w/corpus/30_mixed_font_sizes_one_baseline_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-o2_dmz1k/30_mixed_font_sizes_one_baseline_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-o5i361es/30_mixed_font_sizes_one_baseline_txtpos.pdf"
 }

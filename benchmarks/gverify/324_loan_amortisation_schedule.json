@@ -2,8 +2,8 @@
  "name": "324_loan_amortisation_schedule",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-29T14:54:18",
- "docxml": "247505f2f76a0a7d32182c58a79988ac0dbba955646789dde417b511aca0be25",
+ "at": "2026-12-29T17:40:20",
+ "docxml": "e9605935b10ea9a2515827c514095f3de55b98ccfa37628c4b8706b53d92fd3c",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -14,8 +14,8 @@
  "want": 7,
  "pages": 7,
  "displacement": {
-  "med_dy": 107.4,
-  "worst_dy": 706.8,
+  "med_dy": 98.8,
+  "worst_dy": 698.2,
   "med_dx": 0.2,
   "bad_pages": [
    0,
@@ -31,56 +31,56 @@
    {
     "page": 1,
     "runs": 249,
-    "n_out": 238,
+    "n_out": 236,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 706.19,
-    "worst_over_tolerance": 296.72
+    "worst_pt": 697.59,
+    "worst_over_tolerance": 293.11
    },
    {
     "page": 2,
     "runs": 249,
-    "n_out": 238,
+    "n_out": 236,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 706.75,
-    "worst_over_tolerance": 296.95
+    "worst_pt": 698.15,
+    "worst_over_tolerance": 293.34
    },
    {
     "page": 3,
     "runs": 249,
-    "n_out": 238,
+    "n_out": 236,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 706.75,
-    "worst_over_tolerance": 296.95
+    "worst_pt": 698.15,
+    "worst_over_tolerance": 293.34
    },
    {
     "page": 4,
     "runs": 249,
-    "n_out": 238,
+    "n_out": 236,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 706.75,
-    "worst_over_tolerance": 296.95
+    "worst_pt": 698.15,
+    "worst_over_tolerance": 293.34
    },
    {
     "page": 5,
     "runs": 249,
-    "n_out": 238,
+    "n_out": 236,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 706.75,
-    "worst_over_tolerance": 296.95
+    "worst_pt": 698.15,
+    "worst_over_tolerance": 293.34
    },
    {
     "page": 6,
     "runs": 249,
-    "n_out": 238,
+    "n_out": 236,
     "budget": 13,
     "every_run_out": false,
-    "worst_pt": 706.75,
-    "worst_over_tolerance": 296.95
+    "worst_pt": 698.15,
+    "worst_over_tolerance": 293.34
    },
    {
     "page": 7,
@@ -88,254 +88,254 @@
     "n_out": 1,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 14.46,
-    "worst_over_tolerance": 5.51
+    "worst_pt": 5.86,
+    "worst_over_tolerance": 2.23
    }
   ],
-  "n_out": 1429,
+  "n_out": 1417,
   "out_runs": [
    {
-    "abs_pt": 706.75,
-    "dy": 706.75,
+    "abs_pt": 698.15,
+    "dy": 698.15,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 706.75,
-    "dy": 706.75,
+    "abs_pt": 698.15,
+    "dy": 698.15,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 706.75,
-    "dy": 706.75,
+    "abs_pt": 698.15,
+    "dy": 698.15,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 706.75,
-    "dy": 706.75,
+    "abs_pt": 698.15,
+    "dy": 698.15,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 706.75,
-    "dy": 706.75,
+    "abs_pt": 698.15,
+    "dy": 698.15,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 706.19,
-    "dy": 706.19,
+    "abs_pt": 697.59,
+    "dy": 697.59,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 676.55,
-    "dy": 676.55,
+    "abs_pt": 667.95,
+    "dy": 667.95,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 676.55,
-    "dy": 676.55,
+    "abs_pt": 667.95,
+    "dy": 667.95,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 676.55,
-    "dy": 676.55,
+    "abs_pt": 667.95,
+    "dy": 667.95,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 676.55,
-    "dy": 676.55,
+    "abs_pt": 667.95,
+    "dy": 667.95,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 676.55,
-    "dy": 676.55,
+    "abs_pt": 667.95,
+    "dy": 667.95,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 675.99,
-    "dy": 675.99,
+    "abs_pt": 667.39,
+    "dy": 667.39,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 646.35,
-    "dy": 646.35,
+    "abs_pt": 611.75,
+    "dy": 611.75,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 646.35,
-    "dy": 646.35,
+    "abs_pt": 611.75,
+    "dy": 611.75,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 646.35,
-    "dy": 646.35,
+    "abs_pt": 611.75,
+    "dy": 611.75,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 646.35,
-    "dy": 646.35,
+    "abs_pt": 611.75,
+    "dy": 611.75,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 646.35,
-    "dy": 646.35,
+    "abs_pt": 611.75,
+    "dy": 611.75,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 645.79,
-    "dy": 645.79,
+    "abs_pt": 611.19,
+    "dy": 611.19,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 577.15,
-    "dy": 577.15,
+    "abs_pt": 542.55,
+    "dy": 542.55,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 577.15,
-    "dy": 577.15,
+    "abs_pt": 542.55,
+    "dy": 542.55,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 577.15,
-    "dy": 577.15,
+    "abs_pt": 542.55,
+    "dy": 542.55,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 577.15,
-    "dy": 577.15,
+    "abs_pt": 542.55,
+    "dy": 542.55,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 577.15,
-    "dy": 577.15,
+    "abs_pt": 542.55,
+    "dy": 542.55,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 576.59,
-    "dy": 576.59,
+    "abs_pt": 541.99,
+    "dy": 541.99,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 507.95,
-    "dy": 507.95,
+    "abs_pt": 473.35,
+    "dy": 473.35,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 507.95,
-    "dy": 507.95,
+    "abs_pt": 473.35,
+    "dy": 473.35,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 507.95,
-    "dy": 507.95,
+    "abs_pt": 473.35,
+    "dy": 473.35,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 507.95,
-    "dy": 507.95,
+    "abs_pt": 473.35,
+    "dy": 473.35,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 507.95,
-    "dy": 507.95,
+    "abs_pt": 473.35,
+    "dy": 473.35,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 507.39,
-    "dy": 507.39,
+    "abs_pt": 472.79,
+    "dy": 472.79,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 438.75,
-    "dy": 438.75,
+    "abs_pt": 404.15,
+    "dy": 404.15,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 438.75,
-    "dy": 438.75,
+    "abs_pt": 404.15,
+    "dy": 404.15,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 438.75,
-    "dy": 438.75,
+    "abs_pt": 404.15,
+    "dy": 404.15,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 438.75,
-    "dy": 438.75,
+    "abs_pt": 404.15,
+    "dy": 404.15,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 438.75,
-    "dy": 438.75,
+    "abs_pt": 404.15,
+    "dy": 404.15,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 438.2,
-    "dy": 438.2,
+    "abs_pt": 403.6,
+    "dy": 403.6,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 369.55,
-    "dy": 369.55,
+    "abs_pt": 334.95,
+    "dy": 334.95,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 369.55,
-    "dy": 369.55,
+    "abs_pt": 334.95,
+    "dy": 334.95,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 369.55,
-    "dy": 369.55,
+    "abs_pt": 334.95,
+    "dy": 334.95,
     "size": 6.8,
     "text": "38,620.00"
    },
    {
-    "abs_pt": 369.55,
-    "dy": 369.55,
+    "abs_pt": 334.95,
+    "dy": 334.95,
     "size": 6.8,
     "text": "38,620.00"
    }
   ]
  },
- "engine": "b473a827dfc723e7",
+ "engine": "f3f2ab4802b352ad",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

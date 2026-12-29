@@ -2,19 +2,18 @@
  "name": "335_msds_safety_data_sheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-29T14:53:23",
- "docxml": "cb8661078b5e67359fee74cb1c7ae51bfbf65c3d1f789714b16d39eb2e178c3c",
- "passed": 45,
+ "at": "2026-12-29T17:39:06",
+ "docxml": "b37bf42adbe97189392d14a927993eab10d33570de7c5f837d5d17d5c6be4116",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "23_line_pitch"
+  "18_displacement"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 177.4,
-  "worst_dy": 265.6,
+  "med_dy": 2.3,
+  "worst_dy": 33.5,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -24,257 +23,119 @@
    {
     "page": 1,
     "runs": 47,
-    "n_out": 46,
+    "n_out": 17,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 265.57,
-    "worst_over_tolerance": 116.73
+    "worst_pt": 33.52,
+    "worst_over_tolerance": 13.35
    }
   ],
-  "n_out": 46,
+  "n_out": 17,
   "out_runs": [
    {
-    "abs_pt": 265.57,
-    "dy": 265.57,
-    "size": 6.5,
-    "text": "9-16: physical properties, stability, to"
-   },
-   {
-    "abs_pt": 261.26,
-    "dy": 261.26,
+    "abs_pt": 33.52,
+    "dy": 33.52,
     "size": 7.2,
     "text": "Non-ionic surfactant"
    },
    {
-    "abs_pt": 261.26,
-    "dy": 261.26,
+    "abs_pt": 33.52,
+    "dy": 33.52,
     "size": 7.2,
     "text": "68439-46-3"
    },
    {
-    "abs_pt": 261.26,
-    "dy": 261.26,
+    "abs_pt": 33.52,
+    "dy": 33.52,
     "size": 7.2,
     "text": "3 - 5%"
    },
    {
-    "abs_pt": 261.26,
-    "dy": 261.26,
+    "abs_pt": 33.52,
+    "dy": 33.52,
     "size": 7.2,
     "text": "Eye dam. 1"
    },
    {
-    "abs_pt": 256.5,
-    "dy": 256.5,
+    "abs_pt": 30.38,
+    "dy": 30.38,
+    "size": 6.5,
+    "text": "9-16: physical properties, stability, to"
+   },
+   {
+    "abs_pt": 28.77,
+    "dy": 28.77,
     "size": 7.2,
     "text": "2-Butoxyethanol"
    },
    {
-    "abs_pt": 256.5,
-    "dy": 256.5,
+    "abs_pt": 28.77,
+    "dy": 28.77,
     "size": 7.2,
     "text": "111-76-2"
    },
    {
-    "abs_pt": 256.5,
-    "dy": 256.5,
+    "abs_pt": 28.77,
+    "dy": 28.77,
     "size": 7.2,
     "text": "5 - 8%"
    },
    {
-    "abs_pt": 256.5,
-    "dy": 256.5,
+    "abs_pt": 28.77,
+    "dy": 28.77,
     "size": 7.2,
     "text": "Acute tox. 4"
    },
    {
-    "abs_pt": 251.75,
-    "dy": 251.75,
+    "abs_pt": 24.01,
+    "dy": 24.01,
     "size": 7.2,
     "text": "Sodium hydroxide"
    },
    {
-    "abs_pt": 251.75,
-    "dy": 251.75,
+    "abs_pt": 24.01,
+    "dy": 24.01,
     "size": 7.2,
     "text": "1310-73-2"
    },
    {
-    "abs_pt": 251.75,
-    "dy": 251.75,
+    "abs_pt": 24.01,
+    "dy": 24.01,
     "size": 7.2,
     "text": "8 - 12%"
    },
    {
-    "abs_pt": 251.75,
-    "dy": 251.75,
+    "abs_pt": 24.01,
+    "dy": 24.01,
     "size": 7.2,
     "text": "Skin corr. 1A"
    },
    {
-    "abs_pt": 246.99,
-    "dy": 246.99,
+    "abs_pt": 19.25,
+    "dy": 19.25,
     "size": 7.2,
     "text": "Component"
    },
    {
-    "abs_pt": 246.99,
-    "dy": 246.99,
+    "abs_pt": 19.25,
+    "dy": 19.25,
     "size": 7.2,
     "text": "CAS no."
    },
    {
-    "abs_pt": 246.99,
-    "dy": 246.99,
+    "abs_pt": 19.25,
+    "dy": 19.25,
     "size": 7.2,
     "text": "Concentration"
    },
    {
-    "abs_pt": 246.99,
-    "dy": 246.99,
+    "abs_pt": 19.25,
+    "dy": 19.25,
     "size": 7.2,
     "text": "Hazard class"
-   },
-   {
-    "abs_pt": 229.66,
-    "dy": 229.66,
-    "size": 8.0,
-    "text": "exposure limit for sodium hydroxide: 2 m"
-   },
-   {
-    "abs_pt": 220.61,
-    "dy": 220.61,
-    "size": 8.0,
-    "text": "Wear chemical splash goggles, nitrile gl"
-   },
-   {
-    "abs_pt": 212.01,
-    "dy": 212.01,
-    "size": 7.0,
-    "text": "8. EXPOSURE CONTROLS"
-   },
-   {
-    "abs_pt": 203.56,
-    "dy": 203.56,
-    "size": 8.0,
-    "text": "Store in a cool, well ventilated place, "
-   },
-   {
-    "abs_pt": 194.96,
-    "dy": 194.96,
-    "size": 7.0,
-    "text": "7. HANDLING AND STORAGE"
-   },
-   {
-    "abs_pt": 186.5,
-    "dy": 186.5,
-    "size": 8.0,
-    "text": "protective equipment listed in section 8"
-   },
-   {
-    "abs_pt": 177.45,
-    "dy": 177.45,
-    "size": 8.0,
-    "text": "Absorb with inert material, collect in a"
-   },
-   {
-    "abs_pt": 168.85,
-    "dy": 168.85,
-    "size": 7.0,
-    "text": "6. ACCIDENTAL RELEASE MEASURES"
-   },
-   {
-    "abs_pt": 160.39,
-    "dy": 160.39,
-    "size": 8.0,
-    "text": "gases."
-   },
-   {
-    "abs_pt": 151.34,
-    "dy": 151.34,
-    "size": 8.0,
-    "text": "Use water spray, foam, dry powder or car"
-   },
-   {
-    "abs_pt": 142.74,
-    "dy": 142.74,
-    "size": 7.0,
-    "text": "5. FIRE FIGHTING MEASURES"
-   },
-   {
-    "abs_pt": 134.28,
-    "dy": 134.28,
-    "size": 8.0,
-    "text": "cases seek medical attention."
-   },
-   {
-    "abs_pt": 125.23,
-    "dy": 125.23,
-    "size": 8.0,
-    "text": "rinse cautiously for several minutes and"
-   },
-   {
-    "abs_pt": 116.18,
-    "dy": 116.18,
-    "size": 8.0,
-    "text": "Inhalation: move to fresh air. Skin cont"
-   },
-   {
-    "abs_pt": 107.58,
-    "dy": 107.58,
-    "size": 7.0,
-    "text": "4. FIRST AID MEASURES"
-   },
-   {
-    "abs_pt": 99.13,
-    "dy": 99.13,
-    "size": 8.0,
-    "text": "water to 100%."
-   },
-   {
-    "abs_pt": 90.08,
-    "dy": 90.08,
-    "size": 8.0,
-    "text": "Sodium hydroxide (CAS 1310-73-2) 8-12%; "
-   },
-   {
-    "abs_pt": 81.48,
-    "dy": 81.48,
-    "size": 7.0,
-    "text": "3. COMPOSITION"
-   },
-   {
-    "abs_pt": 73.02,
-    "dy": 73.02,
-    "size": 8.0,
-    "text": "DANGER."
-   },
-   {
-    "abs_pt": 63.97,
-    "dy": 63.97,
-    "size": 8.0,
-    "text": "Causes severe skin burns and eye damage."
-   },
-   {
-    "abs_pt": 55.37,
-    "dy": 55.37,
-    "size": 7.0,
-    "text": "2. HAZARD IDENTIFICATION"
-   },
-   {
-    "abs_pt": 46.91,
-    "dy": 46.91,
-    "size": 8.0,
-    "text": "Chemicals Pvt Ltd, Pune 410501. Emergenc"
-   },
-   {
-    "abs_pt": 37.86,
-    "dy": 37.86,
-    "size": 8.0,
-    "text": "Product name: SHRECLEAN HD-40. Recommend"
    }
   ]
  },
- "engine": "b473a827dfc723e7",
+ "engine": "f3f2ab4802b352ad",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

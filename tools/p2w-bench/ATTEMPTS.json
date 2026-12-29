@@ -1190,6 +1190,14 @@
     "outcome": "kept",
     "reason": "attempt 64 (29 Dec, this run): THE BOX-EXACT LINE BOX IN THE EXACT BRANCH. The arm landed at attempt 55 lives in the AUTO branch of DocxWriter.spacing() and never reaches the branch that writes most of the corpus (!auto: w:before=beforeTw, w:line=lineTw, lineRule=exact). Google ignores lineRule=exact and lays its own r_g*size box on top of w:before, so it advances beforeTw+r_g*size instead of the pitch the engine solved - (r_g*size - lineTw) a line, one sign, accumulating. New boxExactExactEm(p,size): r_g = 1.2002 (DejaVuSerif) / 1.215 (DejaVuSans) for size >= 9.5 pt in LINE_MODE==0; spacing() then writes w:before = (beforeTw+lineTw) - r_g*size, w:line = r_g*size, lineRule=exact. Google advances the pitch exactly; LibreOffice honours w:line and its ADVANCE is unchanged from HEAD (before'+w:line' == beforeTw+lineTw), only its baseline moves by 0.2*(lineTw-r_g*size). Engine b473a827dfc723e7, 244/244 converted, 12 of 244 word/document.xml moved (304, 306, 311, 317, 322, 324, 335, 364, 392, 393, 401, 404). ALL 12 measured in Google (gcheck release p2w-exactbranch-29dec, suffix exactbranch29decA): displacement falls on all 12 (317 med 148.6->18.1 worst 289.1->28.0, 404 worst 394.3->113.9, 364 med 85.9->50.7), 5 gain a check (317 40->41, 322 37->38, 324 43->44, 335 43->45, 404 43->45), 0 lose a check, 0 page-count refused. Google clean 36 of 244 (unchanged), LibreOffice 77 of 244 (unchanged, 244/244 re-measured on this engine). regress.py --check PASS, txt gate PASS. KEPT.",
     "total": null
+   },
+   {
+    "at": "29 Dec 23:33",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 18,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
    }
   ],
   "last": "29 Dec 20:34",
@@ -1266,6 +1274,7 @@
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
+  "pending_moved": 18,
   "ratchet_at": "29 Dec 20:34",
   "ratchet_docs": 0,
   "reason": "attempt 64 (29 Dec, this run): THE BOX-EXACT LINE BOX IN THE EXACT BRANCH. The arm landed at attempt 55 lives in the AUTO branch of DocxWriter.spacing() and never reaches the branch that writes most of the corpus (!auto: w:before=beforeTw, w:line=lineTw, lineRule=exact). Google ignores lineRule=exact and lays its own r_g*size box on top of w:before, so it advances beforeTw+r_g*size instead of the pitch the engine solved - (r_g*size - lineTw) a line, one sign, accumulating. New boxExactExactEm(p,size): r_g = 1.2002 (DejaVuSerif) / 1.215 (DejaVuSans) for size >= 9.5 pt in LINE_MODE==0; spacing() then writes w:before = (beforeTw+lineTw) - r_g*size, w:line = r_g*size, lineRule=exact. Google advances the pitch exactly; LibreOffice honours w:line and its ADVANCE is unchanged from HEAD (before'+w:line' == beforeTw+lineTw), only its baseline moves by 0.2*(lineTw-r_g*size). Engine b473a827dfc723e7, 244/244 converted, 12 of 244 word/document.xml moved (304, 306, 311, 317, 322, 324, 335, 364, 392, 393, 401, 404). ALL 12 measured in Google (gcheck release p2w-exactbranch-29dec, suffix exactbranch29decA): displacement falls on all 12 (317 med 148.6->18.1 worst 289.1->28.0, 404 worst 394.3->113.9, 364 med 85.9->50.7), 5 gain a check (317 40->41, 322 37->38, 324 43->44, 335 43->45, 404 43->45), 0 lose a check, 0 page-count refused. Google clean 36 of 244 (unchanged), LibreOffice 77 of 244 (unchanged, 244/244 re-measured on this engine). regress.py --check PASS, txt gate PASS. KEPT.",
@@ -1328,11 +1337,11 @@
    "attempt 64 (29 Dec, this run): THE BOX-EXACT LINE BOX IN THE EXACT BRANCH. The arm landed at attempt 55 lives in the AUTO branch of DocxWriter.spacing() and never reaches the branch that writes most of the corpus (!auto: w:before=beforeTw, w:line=lineTw, lineRule=exact). Google ignores lineRule=exact and lays its own r_g*size box on top of w:before, so it advances beforeTw+r_g*size instead of the pitch the engine solved - (r_g*size - lineTw) a line, one sign, accumulating. New boxExactExactEm(p,size): r_g = 1.2002 (DejaVuSerif) / 1.215 (DejaVuSans) for size >= 9.5 pt in LINE_MODE==0; spacing() then writes w:before = (beforeTw+lineTw) - r_g*size, w:line = r_g*size, lineRule=exact. Google advances the pitch exactly; LibreOffice honours w:line and its ADVANCE is unchanged from HEAD (before'+w:line' == beforeTw+lineTw), only its baseline moves by 0.2*(lineTw-r_g*size). Engine b473a827dfc723e7, 244/244 converted, 12 of 244 word/document.xml moved (304, 306, 311, 317, 322, 324, 335, 364, 392, 393, 401, 404). ALL 12 measured in Google (gcheck release p2w-exactbranch-29dec, suffix exactbranch29decA): displacement falls on all 12 (317 med 148.6->18.1 worst 289.1->28.0, 404 worst 394.3->113.9, 364 med 85.9->50.7), 5 gain a check (317 40->41, 322 37->38, 324 43->44, 335 43->45, 404 43->45), 0 lose a check, 0 page-count refused. Google clean 36 of 244 (unchanged), LibreOffice 77 of 244 (unchanged, 244/244 re-measured on this engine). regress.py --check PASS, txt gate PASS. KEPT."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-29T14:48Z",
+  "reset_at": "2026-12-29T17:33Z",
   "skipped_at": "29 Dec 20:34",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-29T17:33Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

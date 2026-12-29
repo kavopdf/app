@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/400_comic_page_speech_bubbles.pdf",
-  "render": "/scratch/tmp/lo-one-j3athrpt/400_comic_page_speech_bubbles.pdf",
+  "render": "/scratch/tmp/lo-one-cf8xomj6/400_comic_page_speech_bubbles.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "14_filled_shapes"
   ],
-  "engine": "b473a827dfc723e7",
+  "engine": "f3f2ab4802b352ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,20 +55,13 @@
       "ok": true,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 2.4,
+        "worst_dy": 1.6,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 26,
         "pages": [],
         "n_out": 0,
-        "out_runs": [
-          {
-            "abs_pt": 2.4,
-            "dy": -2.4,
-            "size": 6.0,
-            "text": "DRIVER"
-          }
-        ]
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -264,5 +257,5 @@
   "document": "400_comic_page_speech_bubbles",
   "name": "400_comic_page_speech_bubbles",
   "source_file": "/scratch/work/p2w/corpus/400_comic_page_speech_bubbles.pdf",
-  "render_file": "/scratch/tmp/lo-one-j3athrpt/400_comic_page_speech_bubbles.pdf"
+  "render_file": "/scratch/tmp/lo-one-cf8xomj6/400_comic_page_speech_bubbles.pdf"
 }

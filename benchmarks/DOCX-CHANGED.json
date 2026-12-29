@@ -1,16 +1,46 @@
 {
 "changed": [
-"410_form_xobject_reused",
-"413_tagged_pdf_actualtext",
-"414_transparency_softmask"
+"304_package_insert_small_print",
+"306_clinical_protocol_synopsis",
+"311_fir_police_form",
+"317_rti_response",
+"322_mutual_fund_factsheet",
+"324_loan_amortisation_schedule",
+"331_pid_diagram",
+"335_msds_safety_data_sheet",
+"364_event_ticket",
+"372_timesheet_grid",
+"380_runbook_terminal_output",
+"383_api_docs_page",
+"392_statistical_console_output",
+"393_spectrum_peak_table",
+"400_comic_page_speech_bubbles",
+"401_trifold_brochure",
+"404_sudoku_grid",
+"407_id_card_front_back"
 ],
 "unmeasured": [],
 "todo": [
-"410_form_xobject_reused",
-"413_tagged_pdf_actualtext",
-"414_transparency_softmask"
+"304_package_insert_small_print",
+"306_clinical_protocol_synopsis",
+"311_fir_police_form",
+"317_rti_response",
+"322_mutual_fund_factsheet",
+"324_loan_amortisation_schedule",
+"331_pid_diagram",
+"335_msds_safety_data_sheet",
+"364_event_ticket",
+"372_timesheet_grid",
+"380_runbook_terminal_output",
+"383_api_docs_page",
+"392_statistical_console_output",
+"393_spectrum_peak_table",
+"400_comic_page_speech_bubbles",
+"401_trifold_brochure",
+"404_sudoku_grid",
+"407_id_card_front_back"
 ],
 "of": 244,
-"at": "2026-12-29T10:40:07",
-"engine": "3fd8de454c1d069e"
+"at": "2026-12-29T17:49:35",
+"engine": "f3f2ab4802b352ad"
 }

@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/68_journal_wide_table_spanning.pdf",
-  "render": "/scratch/tmp/lo-one-y3pyjts7/68_journal_wide_table_spanning.pdf",
+  "render": "/scratch/tmp/lo-one-ocx0ho88/68_journal_wide_table_spanning.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "b473a827dfc723e7",
+  "engine": "f3f2ab4802b352ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -511,5 +511,5 @@
   "document": "68_journal_wide_table_spanning",
   "name": "68_journal_wide_table_spanning",
   "source_file": "/scratch/work/p2w/corpus/68_journal_wide_table_spanning.pdf",
-  "render_file": "/scratch/tmp/lo-one-y3pyjts7/68_journal_wide_table_spanning.pdf"
+  "render_file": "/scratch/tmp/lo-one-ocx0ho88/68_journal_wide_table_spanning.pdf"
 }

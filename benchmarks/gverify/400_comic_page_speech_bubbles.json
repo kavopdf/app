@@ -2,50 +2,30 @@
  "name": "400_comic_page_speech_bubbles",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-28T14:08:06",
- "docxml": "204bcce57518e9abd1f166036ab69c8e2427535f90c826508bbb2da6b6827c80",
- "passed": 35,
+ "at": "2026-12-29T17:40:11",
+ "docxml": "febbd5b9eaa85dc492117f2fdc163fd504e9ecc575f858e8000ed61dc71c6996",
+ "passed": 36,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "10_font_sizes",
   "13_text_colours",
   "17_matched_runs",
-  "18_displacement",
   "45_char_accuracy",
   "59_shape_anchor"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 4.7,
-  "worst_dy": 10.2,
+  "med_dy": 0.7,
+  "worst_dy": 2.2,
   "med_dx": -0.5,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 2,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 2,
-    "n_out": 1,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 10.22,
-    "worst_over_tolerance": 4.17
-   }
-  ],
-  "n_out": 1,
-  "out_runs": [
-   {
-    "abs_pt": 10.22,
-    "dy": 10.22,
-    "size": 7.0,
-    "text": "THE WAREHOUSE CHRONICLES - page 4"
-   }
-  ]
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "d18f7d0f42813e8d",
+ "engine": "f3f2ab4802b352ad",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

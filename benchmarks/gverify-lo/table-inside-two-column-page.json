@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
-  "render": "/scratch/tmp/lo-one-iv3ecpag/table-inside-two-column-page.pdf",
+  "render": "/scratch/tmp/lo-one-grhe7zik/table-inside-two-column-page.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "23_line_pitch"
   ],
-  "engine": "b473a827dfc723e7",
+  "engine": "f3f2ab4802b352ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -536,5 +536,5 @@
   "document": "table-inside-two-column-page",
   "name": "table-inside-two-column-page",
   "source_file": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
-  "render_file": "/scratch/tmp/lo-one-iv3ecpag/table-inside-two-column-page.pdf"
+  "render_file": "/scratch/tmp/lo-one-grhe7zik/table-inside-two-column-page.pdf"
 }

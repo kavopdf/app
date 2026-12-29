@@ -447,12 +447,20 @@ public final class DocxWriter {
      * measured box returns 0 and the paragraph is written exactly as HEAD writes it.
      */
     private static float boxExactExactEm(PdfToWord.Para p, float size) {
-        if (!boxExactOn() || LINE_MODE != 0 || p == null || size < 9.5f) return 0f;
+        // ATTEMPT 65, 29 Dec: the 9.5 pt floor is dropped. The construct writes
+        // w:before = pitch - r_g*size, so it applies to any paragraph whose pitch is at least
+        // the face's own box; the `eb >= 0` guard in spacing() is the only feasibility test it
+        // needs. The floor was inherited from the flow auto arm (attempt 60) and it excluded the
+        // small-type documents the arm can still reach: 304_package_insert_small_print (6.2 pt,
+        // pitch 156 tw vs r_g*size 151), 362_price_list_dense (5.8 pt, 168 vs 141),
+        // 392_statistical_console_output (6.6 pt, 192 vs 160) - all three anchor-free.
+        if (!boxExactOn() || LINE_MODE != 0 || p == null) return 0f;
         String f = tallestFace(p);
         if (f == null) return 0f;
         String fn = faceName(f);
         if ("DejaVuSerif".equals(fn)) return BOXEXACT_EM;
         if ("DejaVuSans".equals(fn)) return 1.215f;
+        if ("DejaVuSansMono".equals(fn)) return 1.215f;
         return 0f;
     }
 

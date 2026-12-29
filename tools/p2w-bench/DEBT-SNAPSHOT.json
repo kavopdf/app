@@ -1,6 +1,6 @@
 {
  "baseline": "benchmarks/RANKING-BASELINE.csv",
- "count": 173,
+ "count": 174,
  "documents": {
   "01_stamp_rotated_15deg_upright": 4.05,
   "02_stamp_rotated_15deg_upleft": 0.17,
@@ -30,7 +30,7 @@
   "302_radiology_report": 1.75,
   "305_vaccination_certificate": 0.75,
   "30_mixed_font_sizes_one_baseline_txtpos": 7.13,
-  "311_fir_police_form": 5.59,
+  "311_fir_police_form": 0.88,
   "312_affidavit_stamp_paper": 64.13,
   "314_tender_rfp_boq": 2.38,
   "315_gazette_notification": 4.23,
@@ -61,7 +61,7 @@
   "360_restaurant_menu": 52.24,
   "362_price_list_dense": 0.07,
   "363_warranty_card": 13.29,
-  "364_event_ticket": 1.64,
+  "364_event_ticket": 2.23,
   "365_recipe_card": 14.61,
   "36_embedded_subset_font": 0.01,
   "370_offer_letter": 6.14,
@@ -71,15 +71,16 @@
   "37_font_not_embedded_substitution": 0.84,
   "381_incident_report_timeline": 1.43,
   "382_architecture_diagram": 9.88,
-  "383_api_docs_page": 0.8,
+  "383_api_docs_page": 0.34,
   "38_faux_bold_italic_synthesised": 25.18,
   "390_wide_data_appendix": 4.84,
   "391_survey_questionnaire_grid": 17.98,
+  "392_statistical_console_output": 1.68,
   "394_map_with_legend": 25.06,
   "39_small_caps_letter_spacing": 57.37,
   "402_calendar_month_grid": 3.94,
   "403_crossword_puzzle": 1.4,
-  "404_sudoku_grid": 3.63,
+  "404_sudoku_grid": 0.74,
   "405_sheet_music_lyrics": 1.93,
   "406_passport_mrz_page": 8.3,
   "40_devanagari_shaping_font": 55.69,
@@ -177,5 +178,5 @@
   "text-held-twice-shadow-text": 46.33
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-29 10:40"
+ "taken_at": "2026-12-29 18:01"
 }

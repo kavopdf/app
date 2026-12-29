@@ -1,18 +1,13 @@
 {
- "agents": [],
- "attempts": 1,
+ "started_ts": 1798565349.9314504,
+ "started": "22:59",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "(never)",
- "ended_ts": 1798555710.705775,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "20:02",
- "started_ts": 1798554755.1555436,
- "ended_source": "last heartbeat",
- "ended_how": "killed - released by a later run",
- "duration_min": 15.9,
- "produced_nothing": true,
- "why_nothing": "1 attempt(s), 0 document(s) improved"
+ "needs_human": 0
 }
