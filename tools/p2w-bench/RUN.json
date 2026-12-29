@@ -1,16 +1,13 @@
 {
- "started_ts": 1798541645.9621613,
- "started": "16:24",
+ "started_ts": 1798543542.779122,
+ "started": "16:55",
  "ended_ts": null,
  "ended": null,
  "class": "",
  "attempts": 0,
  "kept": 0,
  "docs_improved": 0,
- "agents": [
-  "regress.py HEAD_STALE kept-row adversarial review",
-  "18_displacement next lever on the 48 solo docs"
- ],
+ "agents": [],
  "obstacles_cleared": 0,
  "needs_human": 0
 }
