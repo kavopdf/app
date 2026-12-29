@@ -3139,11 +3139,38 @@ def main(argv):
                         _g_ref += 1
                     else:
                         _lo_ref += 1
-            _stage = "A - refusals first" if (_g_ref or _lo_ref) else (
-                "B - the pending list" if (_pend or 0) else "C - new document fixing")
+            # THE GATE IS THE FROZEN SNAPSHOT, NOT THE LIVE PENDING LIST.
+            #
+            # This line read "B - the pending list" whenever pending.py printed a number, and that
+            # sentence is the one that kept the pipeline out of Stage C for days (OWNERSHIP 4p): the
+            # snapshot was CLEAR and classpick.py was already handing out classes, while the report's
+            # own next-run block told every run to stay in Stage B. Measured 29 Dec 2026: snapshot.py
+            # CLEAR (68 frozen, 0 open, 0 undecided), pending.py 129, and this line printed
+            # "Live stage now: B - the pending list. ... pending 129". The verdict is read from
+            # snapshot.py's own status(), not re-derived here, and the live pending count is printed
+            # beside it as what it is: deferred, not blocking.
+            _snap_verdict = "unread"
+            try:
+                import importlib.util as _ilu2
+                _sps = _ilu2.spec_from_file_location(
+                    "p2w_snapshot_for_report", os.path.join(HERE, "snapshot.py"))
+                _spm = _ilu2.module_from_spec(_sps)
+                _sps.loader.exec_module(_spm)
+                _snap_verdict = str(_spm.status().get("verdict") or "unread")
+            except Exception:
+                _snap_verdict = "unread"
+            if _g_ref or _lo_ref:
+                _stage = "A - refusals first"
+            elif _snap_verdict == "CLEAR":
+                _stage = "C - new document fixing"
+            elif _snap_verdict != "unread":
+                _stage = "B - the frozen snapshot rows"
+            else:
+                _stage = "B - the pending list" if (_pend or 0) else "C - new document fixing"
             L.append("**Live stage now: %s.** Google refused %d, LibreOffice refused %d of 244,"
-                     " pending %s. Read from the store by this report, not from HANDOFF."
-                     % (_stage, _g_ref, _lo_ref, _pend if _pend else "unread"))
+                     " snapshot %s, pending %s (deferred, not blocking). Read from the store by this"
+                     " report, not from HANDOFF."
+                     % (_stage, _g_ref, _lo_ref, _snap_verdict, _pend if _pend else "unread"))
             L.append("")
         except Exception:
             L.append("> The live stage could not be read from the store; the block below is"

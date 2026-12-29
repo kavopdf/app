@@ -9104,5 +9104,29 @@
    "kept"
   ],
   "state": "open"
+ },
+ "INSTRUMENT_report_stage_sentence_read_the_live_list": {
+  "attempts": 1,
+  "first_seen": "2026-12-29 00:51",
+  "history": [
+   {
+    "at": "2026-12-29 00:51",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/report.py"
+     ],
+     "last_engine_commit": "36f805300"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. report.py's 'Live stage now' sentence chose Stage B whenever pending.py printed a number, so on a snapshot-CLEAR tree it printed 'Live stage now: B - the pending list. Google refused 0, LibreOffice refused 0 of 244, pending 129' - the exact deadlock OWNERSHIP 4p describes (the gate is GATE-SNAPSHOT.json, and pending.py's rows are deferred, not blocking). Measured 29 Dec: snapshot.py CLEAR (68 frozen, 0 open, 0 undecided), pending 129, report said B. Fix: the verdict is read from snapshot.status() (not re-derived), Stage C when the snapshot is CLEAR, and the pending count is printed beside it labelled deferred. After: 'Live stage now: C - new document fixing. Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 129 (deferred, not blocking).' report-only; no verdict moved."
+   }
+  ],
+  "last_attempt": "2026-12-29T00:51Z",
+  "outcomes": [
+   "kept"
+  ],
+  "state": "open"
  }
 }

@@ -1,16 +1,16 @@
 {
- "agents": [
-  "stagA-01",
-  "18_dA-09"
- ],
- "attempts": 1,
+ "started_ts": 1798504064.2671916,
+ "started": "05:57",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "05:22",
- "ended_ts": 1798501958.687659,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [
+  "18_dA-10",
+  "txtA-02"
+ ],
  "obstacles_cleared": 0,
- "started": "04:58",
- "started_ts": 1798500480.1054504
+ "needs_human": 0
 }
