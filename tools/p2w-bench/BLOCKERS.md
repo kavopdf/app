@@ -2470,3 +2470,68 @@ available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALT
 zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>,
 schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
 cron(action="resume", cron_id=...).
+
+## Watchdog pass, 29 Dec 21:05 IST — the fixer slot was held by a dead run (released); the clean count on the engine in the tree is 0 and STALE; the last closed run is recorded as producing nothing although its kept attempt moved 5 documents; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 0 of 244, engine b473a827dfc723e7, measured within the
+hour, STALE — 36 row(s) pass every check but were measured on another engine. This is the only
+clean count quoted this pass.
+
+**Stages** (health.py): measure-google unreadable, 12 of 244, 0.5 h — the rest of the 244
+verdicts carry a word/document.xml hash whose .docx is not on this pod (build with
+corpus-convert.py --ensure; that is the gverify stage's job, not this pass). matrix done, 244 of
+244, 0.5 h. classify waiting, 0.3 h. fix moving, 4 attempt(s) in 3 h, 0.5 h. txt moving, 242
+clean, 2 failing, 0.5 h. round.py --phase: fix, so round.py --reopen does not apply.
+
+**The slot (STEP 4 D) — STOPPED, now released.** At the start of this pass health.py reported fix
+stopped: ROUND.json fixer_started 1798554755 (20:02 IST), fixer_last_beat 1798555710 (20:18
+IST), status.py verdict LIKELY DEAD (claim and beacon 48 min old, past the 45-min stale window).
+The run's last act was attempt 64 KEPT at 20:34 IST and it never beat again.
+round.py --release-fixer --force refused: "refused: 0 agent(s) with --force, and no unresolved
+blocker from today". round.py's own dead-claim path is --release-dead-fixer (round.py line
+2915), and that answered "fixer: releasing a DEAD claim this sandbox does not hold - claimed
+20:02, last activity 47 min ago" and "fixer released". Its warning: the engine moved under the
+dead run (1a24dc993 -> 50519d20f), and the release does not revert it. The release commit is
+08bcb36ef "release: fixer frees the slot"; the run record was closed as "killed - released by a
+later run". health.py now reads fix moving. The slot is free for the next fixer fire.
+NOTE: the watchdog prompt's STEP 4 D names `--release-fixer --force`; for a claim the caller
+does not hold that command refuses by design and the working flag is `--release-dead-fixer`.
+
+**Instrument defect — the run record under-counts a kept attempt.** RUN-HISTORY.json closes the
+20:02 run with attempts 1, docs_improved 0, produced_nothing true, why_nothing "1 attempt(s), 0
+document(s) improved". ATTEMPTS.json records the same run's attempt on 18_displacement as
+outcome kept, moved 5, at 20:34, and the commit 704d38d64 "attempt: 18_displacement -> kept (5 of
+None)" is the run's own. Cause, read in attempt.py: the attempt ledger is committed at line 1174
+and RUN.json's kept/docs_improved counters are incremented after it at line 1224, with no second
+commit; the run died before anything committed the incremented RUN.json, so the record closed on
+the pre-increment values. Effect: STEP 2b reads the last two closed runs (20:02 and 19:00) as
+both produced_nothing, and the 20:02 run in fact improved 5 documents (google clean 30 -> 36 is
+the progress.py row that carries it). Not fixed this pass (attempt.py is the fixer's tool, and a
+watchdog does not edit it); what would fix it: commit RUN.json after the counter update, or
+increment the counters before the ledger commit.
+
+**Documents table.** health.py read "documents table: STALE". docs-rank.py rebuilt it: 28 clean,
+0 refused, the rest failing or stale; health.py now reads up to date.
+
+**Trend (STEP 2).** progress.py: today already has a row and it matches the live tables, nothing
+appended. Against 2026-12-28: docx open 158 -> 157 (-1), txt failing 2 -> 2 no change, google 244
+-> 244 no change, google clean 30 -> 36 (+6). The .txt failing count has been 2 on every row for
+several days; the fixer's attempt count beside it is 4 attempt(s) in 3 h (health.py).
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json: the last two closed runs both carry produced_nothing
+true — the 20:02 run (attempts 1, docs 0, "killed - released by a later run") and the 19:00 run
+(attempts 1, docs 0, "released the slot itself"). The two-in-a-row condition is met on the
+record, and it is contradicted for the 20:02 run by ATTEMPTS.json, see the instrument defect
+above. The last movement is that kept attempt at 20:34 IST (5 documents, google clean 30 -> 36).
+
+**STEP 5 stall decision.** Not triggered: a document moved inside the last 24 h (attempt kept at
+20:34 IST, 5 documents). What would overturn this: a day-long window with no kept attempt that
+moves a document.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned no cron operation, so STEP 3 and STEP 4
+A/B did not run and could not. No cron was created, paused or resumed. The exact calls that are
+not available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>);
+for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
+cron(action="resume", cron_id=...).

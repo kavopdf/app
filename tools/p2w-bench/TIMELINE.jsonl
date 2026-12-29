@@ -10644,3 +10644,17 @@
 {"t": 1798555710.705473, "ist": "20:18:30", "ev": "beat", "d": "attempt 64: exact-branch box-exact, reopened 18_displacement"}
 {"t": 1798556670.892357, "ist": "20:34:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798556674.8596315, "ist": "20:34:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798558581.2397711, "ist": "21:06:21", "ev": "release", "d": "fixer released (dead claim, not this run's)"}
+{"t": 1798558581.2423205, "ist": "21:06:21", "ev": "killed", "d": "fixer: dead claim released by a later run - ran 16 min"}
+{"t": 1798558669.4278443, "ist": "21:07:49", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798558676.535799, "ist": "21:07:56", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798558676.5713856, "ist": "21:07:56", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798558676.6715908, "ist": "21:07:56", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798558683.7110312, "ist": "21:08:03", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798558683.7471955, "ist": "21:08:03", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798558744.5192323, "ist": "21:09:04", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798558751.7544744, "ist": "21:09:11", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798558751.7931025, "ist": "21:09:11", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798558751.8899844, "ist": "21:09:11", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798558759.0733292, "ist": "21:09:19", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798558759.1089597, "ist": "21:09:19", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
