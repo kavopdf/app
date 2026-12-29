@@ -995,21 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 56,
+  "attempts": 57,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-22 01:14",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "insideH -> w:pBdr removes the 0.75pt/row charge (pitch 19.15->18.40 = source, 26 rules still drawn) but clears no document: the table top is a separate pre-existing +5.91pt (HEAD and arm both first baseline 103.03 vs source 97.12), so n_out 196->212",
-    "total": null
-   },
    {
     "at": "2026-12-22 01:19",
     "changed": {
@@ -1211,9 +1199,21 @@
     "outcome": "reverted",
     "reason": "attempt 57: the ARIAL ASCENT BOX - attempt 56's Arial auto box with the first baseline put back by solving w:line as a multiple of the reader's line height (w:line = 240*(ascent*size + take)/(1.15*size), before' = before + line - (w:line/240)*1.15*size), anchor-free document scope, Arial-family flow paragraphs >= 9.5 pt. 7 of 244 docxml moved (410,412,413,414,416,417,602). LibreOffice share@5 (measured, 6 docs): 410 0.00->1.20, 413 0.38->0.46, 417 5.50->8.91, 602 0.00->1.04, 412 0.00->0.00, 414 0.00->0.00 with take=0.2*line; with take=line (baseline at the hairline box top) 410 0.00->0.01 but 412 0.00->2.00, 413 0.38->0.78, 414 0.00->0.06, 417 5.50->9.18. No single constant clears all six: the rise is per-document. Refused by the pixel ratchet; Google gain (410/413/414 clean, 33->36) unchanged by the dose. Engine reverted to 315bbe2480f682a8, corpus reconverted 244/244, docx-moved 0, regress PASS. Patch kept on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
     "total": 244
+   },
+   {
+    "at": "2026-12-29 13:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "29dec fixer: 18_displacement attempt 55 KEPT - the BOX-EXACT line box with LIBREOFFICE'S O"
+    },
+    "completed": null,
+    "moved": 3,
+    "outcome": "reverted",
+    "reason": "attempt 58: the ARIAL EXACT FORM - attempt 57's Arial construct written under lineRule=exact instead of auto (w:line = 1.15*size*20, w:before = pitch - 1.15*size), so both readers advance the page's own pitch exactly (Google ignores w:line under exact and lays r_g*size = 1.15*size; LibreOffice honours w:line = 1.15*size). 7 of 244 docxml moved (same seven). LO share@5 measured: 410 0.00->3.49, 412 0.00->2.10, 413 0.38->0.78, 414 0.00->0.12, 417 5.50->13.06, 602 0.00->2.55 - WORSE than attempt 57's auto ascent box on every one of the six. Cause: under exact LibreOffice places the baseline from the box bottom, so a 1.15 em exact box lifts the baseline ~0.9 em above where the hairline box had it; the advance is exact and the baseline is not, which is the same tension attempt 57 hit from the other side. Reverted; engine 315bbe2480f682a8 restored, docx-moved 0.",
+    "total": 244
    }
   ],
-  "last": "29 Dec 13:31",
+  "last": "29 Dec 13:40",
   "last_attempt": "2026-12-29T06:37Z",
   "last_engine": "6ca9c6056",
   "last_moved": 3,
@@ -1276,13 +1276,14 @@
    "reverted",
    "kept",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "attempt 57: the ARIAL ASCENT BOX - attempt 56's Arial auto box with the first baseline put back by solving w:line as a multiple of the reader's line height (w:line = 240*(ascent*size + take)/(1.15*size), before' = before + line - (w:line/240)*1.15*size), anchor-free document scope, Arial-family flow paragraphs >= 9.5 pt. 7 of 244 docxml moved (410,412,413,414,416,417,602). LibreOffice share@5 (measured, 6 docs): 410 0.00->1.20, 413 0.38->0.46, 417 5.50->8.91, 602 0.00->1.04, 412 0.00->0.00, 414 0.00->0.00 with take=0.2*line; with take=line (baseline at the hairline box top) 410 0.00->0.01 but 412 0.00->2.00, 413 0.38->0.78, 414 0.00->0.06, 417 5.50->9.18. No single constant clears all six: the rise is per-document. Refused by the pixel ratchet; Google gain (410/413/414 clean, 33->36) unchanged by the dose. Engine reverted to 315bbe2480f682a8, corpus reconverted 244/244, docx-moved 0, regress PASS. Patch kept on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
+  "reason": "attempt 58: the ARIAL EXACT FORM - attempt 57's Arial construct written under lineRule=exact instead of auto (w:line = 1.15*size*20, w:before = pitch - 1.15*size), so both readers advance the page's own pitch exactly (Google ignores w:line under exact and lays r_g*size = 1.15*size; LibreOffice honours w:line = 1.15*size). 7 of 244 docxml moved (same seven). LO share@5 measured: 410 0.00->3.49, 412 0.00->2.10, 413 0.38->0.78, 414 0.00->0.12, 417 5.50->13.06, 602 0.00->2.55 - WORSE than attempt 57's auto ascent box on every one of the six. Cause: under exact LibreOffice places the baseline from the box bottom, so a 1.15 em exact box lifts the baseline ~0.9 em above where the hairline box had it; the advance is exact and the baseline is not, which is the same tension attempt 57 hit from the other side. Reverted; engine 315bbe2480f682a8 restored, docx-moved 0.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1335,11 +1336,12 @@
    "attempt 52: SIZE-KEYED DejaVuSerif auto line box - autoLineEm(face,size) = 1.2002 only for DejaVuSerif at size >= 9.5 pt (below it Google's pixel rounding returns the 1.15 floor: 315_gazette_notification is 6.5 pt and was clean at 1.15), AUTO_LINE_EM 1.15 elsewhere. The face is the paragraph's largest run (boxFace/boxFaceOf/face/cp.face) at all four spacing() sites. Engine 813aa3fe7ab24340, 25 of 244 docxml moved (vs 31 at attempt 51 - 303's 8.5 pt and 315's 6.5 pt are below the threshold and no longer move), all 25 measured in Google (release p2w-sizeem-29dec, suffix sizeem29dec). GOOGLE vs HEAD: 7 documents gained a check, 3 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report) and 370_offer_letter gained 18_displacement but became page-count REFUSED 1 -> 2; 1 document LOST a check (312_affidavit_stamp_paper +59_shape_anchor); NO clean document lost (303 and 315 no longer move and stay as HEAD: 303 still fails 18_displacement, 315 stays clean). LO leg re-measured: 310, 313, 321 LOST 18_displacement in LibreOffice (they were clean at HEAD) - the face's box is 1.2002 in Google and 1.1641 in LibreOffice and w:before is shared 1:1, so the arm cannot hold on both renderers. REFUSED (regression + page-count refusal): reverted, engine back at d18f7d0f42813e8d, corpus reconverted, stores restored, Google 30 of 244, LO 77 of 244, refused 0/0.",
    "ATTEMPT 54 (29 Dec, this run) - THE BOX-EXACT CONSTRUCT: the auto page's w:line becomes the face's own GOOGLE line box under lineRule=\"exact\" (w:line = 1.2002*size twips, before = pitch - that box), so LibreOffice honours it as twips and Google ignores it and lays its own box - both advance the pitch the page drew. Engine 90018e28d2cbdf9c, 26 of 244 docxml moved, all 26 measured in GOOGLE (release p2w-boxexact-eng-29dec, suffix boxexacteng29) and LO. GOOGLE vs HEAD: 3 CLEAN GAINED (310_court_judgment, 313_power_of_attorney, 321_auditors_report), 352 and 371 gained 18_displacement, 405 gained 46_text_crossing_rule, 0 page-count refused (370_offer_letter stays 1 page), ONE CHECK LOST: 312_affidavit_stamp_paper +59_shape_anchor. LO: 2 LOST 18_displacement (370_offer_letter n_out 0->8, worst 4.92; 405_sheet_music_lyrics 0->3, worst 5.40). regress.py --check REFUSED on 312. The cost is systematic: LO puts a lineRule=exact baseline at 0.8*box, so the box-exact construct sits 0.2*box (0.24 em = 2.4 pt at 10 pt) higher than the auto construct - under 0.35*size tolerance for body sizes, over the 4.5 pt cap at 24 pt (405). REVERTED, engine back at d18f7d0f42813e8d, corpus 244/244 reconverted, stores restored, Google 30 of 244 LO 77 of 244 refused 0/0.",
    "attempt 55: the BOX-EXACT line box with LIBREOFFICE'S OWN BOX RESTORED (w:line = (1.2002 + (1.1641-1.15))*size twips, lineRule=exact, w:before = pitch - 1.2002*size) scoped to a document that carries no anchored shape (set in write() from the first pass's own bytes; 16 of 244 documents). Byte arm (release p2w-boxlo-29dec, suffix boxlo29decA) on the HEAD .docx: 310 42/42 Google + 42/42 LO, 321 42/42 + 42/42, 370 47/47 LO (attempt 53 lost 18_displacement there), 405 42/42 LO (attempt 53 lost it there), 312 37/42 Google (59_shape_anchor lost - the reason for the scope). Engine 315bbe2480f682a8, 244/244 reconverted, 3 of 244 docxml moved (310, 313, 321); gcheck (release p2w-boxlo-eng-29dec, suffix boxloeng29dec): all three 42/42 GOOGLE and 42/42 LIBREOFFICE. Google clean 30 -> 33 of 244, LO 77 unchanged, refused 0/0 both. regress.py --check PASS on the full corpus (LO leg re-measured 244/244 with gverify --lo-stale, table stamped 91f6a3c5c9a62ac7).",
-   "attempt 57: the ARIAL ASCENT BOX - attempt 56's Arial auto box with the first baseline put back by solving w:line as a multiple of the reader's line height (w:line = 240*(ascent*size + take)/(1.15*size), before' = before + line - (w:line/240)*1.15*size), anchor-free document scope, Arial-family flow paragraphs >= 9.5 pt. 7 of 244 docxml moved (410,412,413,414,416,417,602). LibreOffice share@5 (measured, 6 docs): 410 0.00->1.20, 413 0.38->0.46, 417 5.50->8.91, 602 0.00->1.04, 412 0.00->0.00, 414 0.00->0.00 with take=0.2*line; with take=line (baseline at the hairline box top) 410 0.00->0.01 but 412 0.00->2.00, 413 0.38->0.78, 414 0.00->0.06, 417 5.50->9.18. No single constant clears all six: the rise is per-document. Refused by the pixel ratchet; Google gain (410/413/414 clean, 33->36) unchanged by the dose. Engine reverted to 315bbe2480f682a8, corpus reconverted 244/244, docx-moved 0, regress PASS. Patch kept on branch fixer/arial-ascent-box-29dec (d5e1f6538)."
+   "attempt 57: the ARIAL ASCENT BOX - attempt 56's Arial auto box with the first baseline put back by solving w:line as a multiple of the reader's line height (w:line = 240*(ascent*size + take)/(1.15*size), before' = before + line - (w:line/240)*1.15*size), anchor-free document scope, Arial-family flow paragraphs >= 9.5 pt. 7 of 244 docxml moved (410,412,413,414,416,417,602). LibreOffice share@5 (measured, 6 docs): 410 0.00->1.20, 413 0.38->0.46, 417 5.50->8.91, 602 0.00->1.04, 412 0.00->0.00, 414 0.00->0.00 with take=0.2*line; with take=line (baseline at the hairline box top) 410 0.00->0.01 but 412 0.00->2.00, 413 0.38->0.78, 414 0.00->0.06, 417 5.50->9.18. No single constant clears all six: the rise is per-document. Refused by the pixel ratchet; Google gain (410/413/414 clean, 33->36) unchanged by the dose. Engine reverted to 315bbe2480f682a8, corpus reconverted 244/244, docx-moved 0, regress PASS. Patch kept on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
+   "attempt 58: the ARIAL EXACT FORM - attempt 57's Arial construct written under lineRule=exact instead of auto (w:line = 1.15*size*20, w:before = pitch - 1.15*size), so both readers advance the page's own pitch exactly (Google ignores w:line under exact and lays r_g*size = 1.15*size; LibreOffice honours w:line = 1.15*size). 7 of 244 docxml moved (same seven). LO share@5 measured: 410 0.00->3.49, 412 0.00->2.10, 413 0.38->0.78, 414 0.00->0.12, 417 5.50->13.06, 602 0.00->2.55 - WORSE than attempt 57's auto ascent box on every one of the six. Cause: under exact LibreOffice places the baseline from the box bottom, so a 1.15 em exact box lifts the baseline ~0.9 em above where the hairline box had it; the advance is exact and the baseline is not, which is the same tension attempt 57 hit from the other side. Reverted; engine 315bbe2480f682a8 restored, docx-moved 0."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-29T06:38Z",
-  "skipped_at": "29 Dec 13:31",
+  "reset_at": "2026-12-29T08:10Z",
+  "skipped_at": "29 Dec 13:40",
   "state": "skipped",
   "status": "PARKED",
   "why": "reached 10 attempts without closing (skip.py limit)"

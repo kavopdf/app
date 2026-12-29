@@ -9810,3 +9810,6 @@
 {"t": 1798531394.7459369, "ist": "13:33:14", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798531394.7720892, "ist": "13:33:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798531471.9450095, "ist": "13:34:31", "ev": "beat", "d": "attempt 57 recorded (arial ascent box, refused by pixel ratchet, reverted); starting attempt 58"}
+{"t": 1798531807.3813848, "ist": "13:40:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798531807.4106548, "ist": "13:40:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798531814.2306957, "ist": "13:40:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
