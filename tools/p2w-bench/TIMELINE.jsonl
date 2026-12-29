@@ -10183,3 +10183,4 @@
 {"t": 1798539704.8640754, "ist": "15:51:44", "ev": "beat", "d": "score-slice: slice 1 starting, 33 to go"}
 {"t": 1798539746.6297944, "ist": "15:52:26", "ev": "beat", "d": "p2w.py: scoring script-telugu-03 (2 in this pass)"}
 {"t": 1798539759.9297702, "ist": "15:52:39", "ev": "beat", "d": "p2w.py: scoring table-of-contents-dot-leader (4 in this pass)"}
+{"t": 1798539771.7116132, "ist": "15:52:51", "ev": "beat", "d": "p2w.py: scoring table-with-no-header-row (6 in this pass)"}
