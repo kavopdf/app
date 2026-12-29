@@ -284,11 +284,6 @@
  "context": "Stage C open (Google refused 0/244, LO refused 0/244, snapshot CLEAR). Google clean 33 of 244, LO 77 of 244. Attempt 57 on 18_displacement: the ARIAL ASCENT BOX (attempt 56's Arial auto box + baseline compensation by solving w:line as a multiple of the reader's line height). 7 docxml moved; LO share@5 measured on 6: k=0.2 gives 410 1.20, 413 0.46, 417 8.91, 602 1.04; k=1 gives 410 0.01 but 412 2.00, 413 0.78, 417 9.18. No single constant clears all six -> refused by the pixel ratchet, reverted. Patch on branch fixer/arial-ascent-box-29dec (d5e1f6538).",
  "history": [
   {
-   "at": "22:33",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "00:26",
    "how": "forced",
    "plan": ""
@@ -380,6 +375,11 @@
   },
   {
    "at": "12:18",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "14:38",
    "how": "released",
    "plan": ""
   }
@@ -639,7 +639,7 @@
  "plan": "",
  "run": {
   "started": "13:58",
-  "ended": null,
-  "ended_how": null
+  "ended": "14:38",
+  "ended_how": "released"
  }
 }
