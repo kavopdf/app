@@ -388,10 +388,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "23:46",
-   "text": "attempt 48 on 18_displacement -> reverted (4/244 moved)"
-  },
-  {
    "at": "00:29",
    "text": "agent deployed: 18_displacement / A - is there an engine-visible quantity separating the 4 pBdr gains from the 5 losse"
   },
@@ -626,6 +622,10 @@
   {
    "at": "03:06",
    "text": "agent deployed: 364_event_ticket / B - what would bring 364's LO share@5 back to the 0.25 baseline"
+  },
+  {
+   "at": "04:12",
+   "text": "attempt 66 on 18_displacement -> reverted (0/244 moved)"
   }
  ],
  "plan": "",

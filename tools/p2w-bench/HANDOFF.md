@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 03:22 |
+| started | 03:55 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:40` attempt 57 on 18_displacement -> reverted (3/244 moved)
 - `14:33` agent deployed: 18_displacement / A - what in 410 vs 412 decides the sign of the baseline term under the Arial ascent 
 - `14:33` agent deployed: 18_displacement / B - what LibreOffice's auto line height is for the substituted Arial face at w:line=
 - `16:20` agent deployed: 18_displacement / A - does regress.py ALLOW a LibreOffice share@5 rise when Google improved on the sam
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:21` agent deployed: 364 / B - does a docx-level feature separate the LO-better from LO-worse moved docs
 - `03:05` agent deployed: 59_shape_anchor / A - is there a computable structural predicate separating the 59 losers (402, 404) f
 - `03:06` agent deployed: 364_event_ticket / B - what would bring 364's LO share@5 back to the 0.25 baseline
+- `04:12` attempt 66 on 18_displacement -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 
