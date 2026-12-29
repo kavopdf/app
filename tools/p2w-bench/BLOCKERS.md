@@ -2198,3 +2198,56 @@ The exact calls that are not available: cron(action="list"); cron(action="runs",
 from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
 name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
 cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 29 Dec 06:10 IST — nothing stopped; fix slot live (claim inside the stale window); trend flat a third day (google clean 30, txt failing 2); classpick no longer refuses, snapshot CLEAR; truthnow CURRENT clean 30 of 244 on engine d18f7d0f42813e8d; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 30 of 244, engine d18f7d0f42813e8d, newest measurement
+626 min ago, CURRENT - every row is current against the engine in the tree by
+gverify._record_current(). This pod has the corpus built, so the count is readable here; the 03:12
+pass read it STALE (clean 0) because its pod did not. No STALE line is carried because truthnow
+does not print one.
+
+**Stages** (health.py; health.py --stalled exited 0, nothing is stopped): measure-google done,
+244 of 244, 9.6 h; matrix done, 244 of 244, 9.6 h; classify superseded, 9.3 h; fix moving,
+2 attempt(s) in 3 h, 0.8 h; txt moving, 242 clean, 2 failing, 3.6 h, current.
+
+**Trend (STEP 2).** progress.py appended today's row, 2026-12-29: docx open 158/243, txt failing
+2/244, google 244 (clean 30). Against 2026-12-28: docx open 158 -> 158 no change, txt failing 2 -> 2
+no change, google 244 -> 244 no change, google clean 30 -> 30 no change. Flat a third day: google
+clean 30 on 27, 28 and 29 Dec. No past row was edited.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json: the last 21 closed fixer runs in a row carry
+produced_nothing since the last run with docs_improved above zero (27 Dec 17:03, 2 documents). The
+last closed run: started 04:58, ended 05:22, released the slot itself, 1 attempt, 0 docs improved,
+produced_nothing true. The two before it: 04:15 (1 attempt, 0 docs), 01:56 (1 attempt, 0 docs).
+Attempts are still being made: ATTEMPTS.json records 18_displacement attempts at 02:27 (moved 4)
+and 04:41 (moved 6), both reverted, and an instrument fix kept at 05:19 with 0 documents moved.
+That is a stall signal and it is recorded here with the attempts.
+
+**Slot (STEP 4D).** status.py: verdict SILENT, claim and silence 13 min at read time, run record
+started 04:58, 73 min elapsed, 1 attempt, 0 kept, 0.8 attempts/hour. ROUND.json holds a claim at
+05:57 IST (fixer_started 1798504064), after the 04:58-05:22 run closed. The stale window is 45 min,
+so the claim is live and round.py --release-fixer --force was NOT run. round.py --phase: fix, so
+round.py --reopen does not apply.
+
+**classpick / snapshot.** classpick no longer refuses: the PENDING FIRST refusal on 3 frozen rows is
+gone. It suggests 51_field_values and prints the ceiling while a class is skipped: 38 of 244 clean,
+206 documents held back by 18_displacement (skipped). snapshot.py --status: the snapshot is CLEAR.
+docs-rank.py --check: up to date. No rebuild was needed.
+
+**STEP 5 stall decision.** Not triggered on the 24-hour clock. The last document movement is the
+kept 04_chars_missing attempt at 28 Dec 20:34 IST, moved 5 documents, and the 28 Dec progress row was
+amended to .docx open 158 that night - about 9.6 h ago, inside 24 h. The 03:12 pass said the
+overturn condition was the 29 Dec row still reading google clean 30 with no further kept attempt:
+the row now reads 30, and the only kept attempt since (05:19, instrument fix) moved 0 documents.
+So the clean count has been flat 30 for three rows, but the 24-hour clock since the last document
+movement has not run out. Decision: no park and no reopen this pass. What would overturn it: no
+document movement before 20:34 IST today (24 h after the 28 Dec kept attempt) - that would trigger
+the STEP 5 park on the evidence.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed.
+The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id=<fixer id
+from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
+cron_id=...) then cron(action="resume", cron_id=...).

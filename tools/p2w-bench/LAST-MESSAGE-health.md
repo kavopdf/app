@@ -1,45 +1,47 @@
 # P2W Watchdog - Run Report
 
-**29 Dec 2026 · 03:12 IST**
+**29 Dec 2026 · 06:10 IST**
 
-> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
+> Nothing is stopped. The fix slot is live and the trend row is flat a third day.
 
 ## Clean count
 
-truthnow.py: **clean 0 of 244** on engine d18f7d0f42813e8d, newest measurement 19:43 IST. 30 row(s) pass every check but were measured on another engine and are not counted. **STALE** - 30 row(s) are not a measurement of the bytes this tree emits: do not quote this as the current count; measure, then read it again.
+truthnow.py: **clean 30 of 244** on engine d18f7d0f42813e8d, newest measurement 19:43 IST, CURRENT - every row is current against the engine in the tree, so no STALE line applies.
 
 ## Stages
 
-
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 13 of 244 | 6.6 h |
-| matrix | done | 244 of 244 | 6.6 h |
-| classify | waiting |  | 6.4 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.7 h |
-| txt | moving | 242 clean, 2 failing | 0.6 h |
+| measure-google | done | 244 of 244 | 9.6 h |
+| matrix | done | 244 of 244 | 9.6 h |
+| classify | superseded |  | 9.3 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.8 h |
+| txt | moving | 242 clean, 2 failing | 3.6 h |
 
 ## Trend
 
-| | 2026-12-27 | 2026-12-28 | |
+| | 2026-12-28 | 2026-12-29 | |
 |:--|--:|--:|:--|
 | Google clean | 30 | **30** | no change |
 | Google measured | 244 | **244** | no change |
-| .docx open | 160 | **158** | -2 |
+| .docx open | 158 | **158** | no change |
 | .txt failing | 2 | **2** | no change |
 
 ## What this pass did
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod that has one.
-
-
-## Watchdog pass (this run)
-
-* The fixer slot is live - claim and beacon 8 min old, SILENT, inside the stale window - so nothing was released; round.py --reopen does not apply, the phase is fix.
-* Nothing is stopped: health.py --stalled exited 0. measure-google is unreadable because the corpus is not built on this pod, not because it stopped.
-* The movement signal is flat a second day: Google clean 30 and .txt failing 2 unchanged from the previous row; .docx open moved 160 to 158.
-* The last three closed fixer runs all produced nothing (1 attempt each, 0 documents improved, 40.7, 66.9 and 39.6 min); recorded in BLOCKERS.md with the attempt counts.
-* classpick still refuses PENDING FIRST: 3 frozen rows carry no attempt record, and snapshot.py reads the snapshot NOT clear. Recorded in BLOCKERS.md, unchanged from the 00:06 pass.
-* STEP 5 is not triggered: a kept attempt on 04_chars_missing at 20:34 IST on 28 Dec moved 5 documents, 6.5 h ago, though the RUN-HISTORY record for that slot reads 0 documents improved. Recorded in BLOCKERS.md with what would overturn it.
+* Appended the 2026-12-29 row to benchmarks/PROGRESS.md and committed it; no past row was edited.
+* Read health.py, health.py --stalled, progress.py, round.py --phase, status.py, classpick.py, snapshot.py --status, docs-rank.py --check and truthnow.py.
+* health.py --stalled: nothing is stopped. round.py --phase: fix, so round.py --reopen does not apply.
+* status.py: the claim is inside the stale window, so round.py --release-fixer --force was NOT run.
+* Wrote this pass into BLOCKERS.md.
 * No cron was created, paused or resumed - this watchdog has no cron tool.
+
+## What the evidence says
+
+**Slot.** status.py reads SILENT with the claim inside the stale window, so the slot is held by a live run and nothing was released.
+
+**Wasted slots.** RUN-HISTORY.json: twenty-one closed fixer runs in a row carry produced_nothing since the last run that improved anything (27 Dec 17:03, 2 documents). The last closed run went 04:58 to 05:22 with 1 attempt and 0 documents improved. Attempts are still being made: ATTEMPTS.json records 18\_displacement attempts at 02:27 and 04:41, both reverted, and an instrument fix kept at 05:19 moving 0 documents.
+
+**classpick and snapshot.** classpick no longer refuses and suggests 51\_field\_values; with 18\_displacement skipped no class can raise the clean count past its ceiling, and classpick names reopening a skipped class as the only work that does. snapshot.py reads the snapshot CLEAR. docs-rank.py --check: up to date.
+
+**STEP 5.** Not triggered on the day-long clock: the last document movement is the kept 04\_chars\_missing attempt at 28 Dec 20:34, moving 5 documents. The google clean count has now read 30 on the 27 Dec, 28 Dec and 29 Dec rows, and the only kept attempt since moved 0 documents. Recorded in BLOCKERS.md with what would overturn it: no document movement before 20:34 today.
