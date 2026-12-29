@@ -7717,7 +7717,7 @@
   "state": "open"
  },
  "regression:364_event_ticket": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-29 23:57",
@@ -7728,10 +7728,16 @@
     "at": "2026-12-30 01:14",
     "outcome": "reverted",
     "reason": "attempt 67 (30 Dec, Stage B): box-exact exact construct extended to TABLE-CELL paragraphs (both cell spacing() call sites passed 0f; boxExactExactEmForFace(face,size) now writes before'=before+box-r_g*size, line'=r_g*size, exact, same eb>=0 guard as the flow arm 64/65). Engine c64c0c9ecdc3db98, 244/244 converted, 46 of 244 word/document.xml moved. Google (gcheck release p2w-att67b-cellbox-30dec, suffix att67b30dec, 10 of the 46 probed: 364 + the 7 LO-worst + the 3 LO-best): 0 lost, 4 gained 23_line_pitch (364 37/42->38/42, 311 42->43, 322 38->39, 360 38->39), displacement falls hard (364 med_dy 46.9->14.2, worst_dy 60.7->23.1; 311 44.5->15.6; 322 90.3->35.2); 18_displacement still fails on all of them. LibreOffice (measure-moved, all 46): 7 WORSE (311 0.88->1.30, 322 0.00->1.48, 326 4.37->4.61, 340 27.67->27.97, 360 52.24->52.82, 365 14.61->14.67, 370 6.14->6.26), 3 BETTER (341 5.80->5.73, 364 2.23->1.99, 374 5.47->4.08), 36 SAME. REVERTED: regress.py --check refuses 7 documents worse, no document becomes clean in Google (no document fails 23_line_pitch alone), so the trade is refused as at attempt 61. Proves the cell hairline line box IS the mechanism of 364's remaining displacement (23_line_pitch is exactly that check) and that the LO baseline shift 0.2*(r_g*size-lineTw) is structural for the construct (2 Dec CELLBOX finding) - no cell-box arm can pass the gate."
+   },
+   {
+    "at": "2026-12-30 01:34",
+    "outcome": "reverted",
+    "reason": "attempt 68 (30 Dec, Stage B): attempt 67 scoped to HAIRLINE table cells (lineTw <= 0.5*r_g*size) with a pitch cap (where before+line < r_g*size the box IS the pitch, before'=0). Engine f0184efe5deb3cae, 244/244 converted, 17 of 244 word/document.xml moved (was 46). Google (gcheck release p2w-att68-hairline-30dec, suffix att68hair30dec, all 17): 10 documents gain 23_line_pitch (306 45->46, 311 42->43, 322 38->40 (+59_shape_anchor), 324 44->45, 360 38->39, 364 37->38, 372 44->45, 383 41->42, 393 45->46, 401 36->37), 364 med_dy 46.9->13.3, 324 98.8->23.4; BUT 2 LOST 59_shape_anchor: 402_calendar_month_grid 46/47->45/47 and 404_sudoku_grid 45/47->44/47. LibreOffice (measure-moved, all 17): WORSE 2 (311 0.88->1.30, 322 0.00->1.69), BETTER 3 (360 52.24->50.94, 364 2.23->1.99, 374 5.47->4.08), SAME 12. REVERTED: the 2 Google check losses are a Google regression and the gate refuses them; the LO regressions on 311/322 would have been allowed (Google improved on both) but the Google loss is not. The hairline scope works (46 -> 17 documents, 7 LO-worse -> 2, 10 Google gains), and the only blocker left is 59_shape_anchor on 402/404."
    }
   ],
-  "last_attempt": "2026-12-29T19:44Z",
+  "last_attempt": "2026-12-29T20:04Z",
   "outcomes": [
+   "reverted",
    "reverted",
    "reverted"
   ],
