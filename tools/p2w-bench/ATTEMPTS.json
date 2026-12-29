@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 61,
+  "attempts": 62,
   "first_seen": null,
   "history": [
    {
@@ -1197,10 +1197,15 @@
     "outcome": "reverted",
     "reason": "attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tblBorders sz=3): every tblBorders w:sz 3 -> 6 and 3 -> 1, one Google render each through gcheck (releases p2w-sz6-29dec / p2w-sz1-29dec, suffixes sz6probe / sz1probe). RESULT: sz=1, sz=3 and sz=6 lay IDENTICALLY - med_dy 20.8, worst_dy 328.3, n_out 274 of the same 305 runs, 46/47, failed 18_displacement on all three. REFUTED: Google's 0.75 pt per-ruled-row charge does not depend on the rule's width. The record is restored to HEAD (git checkout of benchmarks/gverify/341_shipping_manifest.json); no engine change was made and the tree is at 3fd8de454c1d069e, 36 clean Google / 77 clean LO, 0 refused.",
     "total": 48
+   },
+   {
+    "at": "2026-12-29 19:29",
+    "outcome": "reverted",
+    "reason": "attempt 63 (29 Dec, this run): the 29 Nov NET-OF-RULE-AND-FILL per-row border construct, re-derived on HEAD (ROW_RUNG_TW=15, spacing() afterTw overload, rungPageTw/rungLaidTw carry, cellAfterTw fill, writtenRowsTw += rowLaidTw, lastRowHeightTw = rowLaidTw). Engine ba3a3aa318c69b76, 244/244 converted (4.2 min), 127 of 244 word/document.xml moved. First 40 of the 127 measured in Google (gcheck release p2w-perrowfill-29dec, suffix perrowfill29decA): 5 PAGE-COUNT REFUSALS - 041122 9->11 pp, 301 1->2, 306 1->2, 324_loan_amortisation_schedule 7->13, 330_cad_drawing_sheet 1->2; 3 Google checks LOST (16_right_aligned_amounts_txtpos, 23_timetable_grid_txtpos, 320_balance_sheet_statutory each +23_line_pitch); 1 gained (335_msds_safety_data_sheet -59_shape_anchor); 31 unchanged. LO pixel table: 3 docs costs:true (balance-sheet-and-profit-loss 1.75->33.32, one-page-rotated-180-degrees 43.32->67.85, table-across-page-break-repeated-header 0.54->31.64). REVERTED: engine 3fd8de454c1d069e restored, corpus reconverted 244/244, docx-moved 0, regress PASS, gverify+gverify-lo stores restored. Refuted: the fill compounds with the engine's ROW_RUNG_UNDER_TW / rungToPitch / row-excess budget. FINDINGS/29DEC-18_DISPLACEMENT-ATT63-NET-OF-RULE-AND-FILL-REFUTED-BY-PAGE-COUNT-29DEC-fixer.md"
    }
   ],
   "last": "29 Dec 18:38",
-  "last_attempt": "2026-12-29T10:41Z",
+  "last_attempt": "2026-12-29T13:59Z",
   "last_engine": "1a24dc993",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -1267,6 +1272,7 @@
    "reverted",
    "kept",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
@@ -1332,11 +1338,11 @@
    "attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tblBorders sz=3): every tblBorders w:sz 3 -> 6 and 3 -> 1, one Google render each through gcheck (releases p2w-sz6-29dec / p2w-sz1-29dec, suffixes sz6probe / sz1probe). RESULT: sz=1, sz=3 and sz=6 lay IDENTICALLY - med_dy 20.8, worst_dy 328.3, n_out 274 of the same 305 runs, 46/47, failed 18_displacement on all three. REFUTED: Google's 0.75 pt per-ruled-row charge does not depend on the rule's width. The record is restored to HEAD (git checkout of benchmarks/gverify/341_shipping_manifest.json); no engine change was made and the tree is at 3fd8de454c1d069e, 36 clean Google / 77 clean LO, 0 refused."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-29T10:41Z",
+  "reset_at": "2026-12-29T13:37Z",
   "skipped_at": "29 Dec 18:31",
   "state": "skipped",
   "status": "PARKED",
-  "why": "reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-29T13:37Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-29 17:57
+# Fixer report - 2026-12-29 19:00
 
 ```
 # P2W Fixer - Run Report
 
-**29 Dec 2026 · slot 17:57 → running IST · 44 min**
+**29 Dec 2026 · slot 19:00 → running IST · 33 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **36** |
 | **Clean - every check offered, derived by truthnow.py** | **36** of 244 |
 | Engine the count describes | 3fd8de454c1d069e |
-| Age of that measurement | 153 min |
+| Age of that measurement | 204 min |
 | Clean across **all** engines | **36** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (50 h ago) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.48%** — mean 6.71 → 14.67 |
 | Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -41,13 +41,13 @@
 | Fixed - LibreOffice proxy | 12 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:31 | **reverted** | 0/48 | attempt 61 (29 Dec, this run): THE ARIAL AUTO-BOX ARM IN TABLE CELLS - the two cell call sites of DocxWriter.spacing() pass autoCellBoxes() (LINE_MODE==2, off) and never arialAutoFace, so the arm attempt 60 landed for flow paragraphs never reached a table cell. New gate arialAutoCell(face,size): doc |
-| 18:38 | **reverted** | 0/48 | attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tb |
+| 19:29 | **reverted** | None/None | attempt 63 (29 Dec, this run): the 29 Nov NET-OF-RULE-AND-FILL per-row border construct, re-derived on HEAD (ROW_RUNG_TW=15, spacing() afterTw overload, rungPageTw/rungLaidTw carry, cellAfterTw fill, writtenRowsTw += rowLaidTw, lastRowHeightTw = rowLaidTw). Engine ba3a3aa318c69b76, 244/244 converted |
 
 ## Why nothing moved, in this run's own words
 
@@ -55,6 +55,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -97,19 +99,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-02` | census of the 48 solo-18 docs: is the cell line box  | 18:39 | - | - |
-| `18_dB-02` | what has been tried on the ruled-row sub-class and w | 18:39 | - | - |
+| `18_dA-03` | where does PdfToWord drop the tail of the eq-inline- | 19:31 | - | - |
+| `18_dB-03` | is the residual on the 48 solo-18 documents a table- | 19:32 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:57 → running · 44 min |
+| Slot window | 19:00 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 76 |
-| Longest silence | **24.5 min** — from 18:06:56, after `Stage C open; inspecting 18_displacement scope and the 48 solo docs` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **32 min of 43 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 53 |
+| Longest silence | **20.8 min** — from 19:08:36, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **23 min of 31 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -117,9 +119,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `######` |
-| fix - diagnose and change the engine | **30 min** | `###############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -1,6 +1,6 @@
 # P2W Fixer - 29 Dec 2026
 
-slot 17:57 -> running IST
+slot 19:00 -> running IST · 33 min
 
 **Stage: C (new document fixing).** Google refused **0 of 244**, LibreOffice refused **0 of 244**,
 Stage B snapshot **CLEAR** (68 frozen, 0 still open).
@@ -8,39 +8,68 @@ Stage B snapshot **CLEAR** (68 frozen, 0 still open).
 **Google clean 36 of 244. LibreOffice clean 77 of 244.** Google is the number that counts.
 `.txt` 242 of 244 (2 documents fail `t01_word_accuracy`).
 
-**No patch landed this run.** Two attempts, both built, converted and measured on both renderers,
-both reverted. Engine `3fd8de454c1d069e` unchanged; corpus 244/244 warm on it; `regress.py --check`
-PASS; txt gate PASS.
+**No patch landed this run.** One attempt, built, converted and measured in Google, reverted.
+Engine `3fd8de454c1d069e` unchanged; corpus 244/244 warm on it; `docx-moved.py` 0 moved;
+`regress.py --check` PASS; txt gate PASS.
 
-1. **Attempt 61 - the Arial auto line box in TABLE CELLS.** The arm attempt 60 landed reaches flow
-   paragraphs only: both cell call sites of `DocxWriter.spacing()` pass `autoCellBoxes()`
-   (LINE_MODE 2, off) and never `arialAutoFace()`. New gate `arialAutoCell(face,size)` (one-sheet,
-   Arial family, any size - the cell population is 6-8 pt, below the flow arm's 9.5 pt floor).
-   Engine `0c308fdf91228329`, 41 of 244 `word/document.xml` moved. **Google: 0 gained, 0 clean,
-   1 LOST** (`600_reviewed_invoice_with_annotations` gained `59_shape_anchor`); LibreOffice 1 lost,
-   2 gained. Displacement magnitude DID fall (purchase-order med_dy 9.6 -> 3.1, worst 105.4 -> 14.3,
-   n_out 99 -> 75) but nothing passed. **Reverted.**
-2. **Attempt 62 - the w:sz border-width probe** (byte arm on `341_shipping_manifest`, `w:sz` 3 -> 6
-   and 3 -> 1). sz=1, sz=3 and sz=6 lay IDENTICALLY: med_dy 20.8, worst 328.3, n_out 274, 46/47.
-   **Refuted** - Google's 0.75 pt per-ruled-row charge does not depend on the rule width. Record
-   restored to HEAD after the probe.
+## What the run did
+
+**1. Reopened the gate.** `classpick.py` said NO CLASS reaches 243: `18_displacement` was SKIPPED at
+its 10-attempt limit and 200 of 244 documents fail a check that class owns (ceiling 44 of 244).
+`skip.py --reset 18_displacement` lifted the skip; the ceiling then read 244 of 244 and the gate was
+open. Reason for taking 18_displacement: it is the sole failure of 48 documents and is carried by
+200 of 244.
+
+**2. Attempt 63 - the 29 Nov "net-of-rule-and-fill" per-row border, re-derived on HEAD.**
+The record's own next lever (`18-DISPLACEMENT-RULED-PERROW-BORDER-29NOV.md`: 303 and 342 cleared in
+Google then). Its patch no longer applies after a month of engine change, so it was re-derived in
+`DocxWriter.java`: `ROW_RUNG_TW = 15`, a `spacing(...)` overload carrying `w:after`, a per-row
+`laid = 15*round(rungPageTw/15) - rungLaidTw` with `rowHeightTw = laid - ruleTwHere`, and a
+`cellAfterTw` fill in the cell's `w:after`.
+
+Engine `ba3a3aa318c69b76`, 244/244 converted (4.2 min), **127 of 244 `word/document.xml` moved**.
+The first 40 of the 127 measured in Google (`gcheck.py`, release `p2w-perrowfill-29dec`, suffix
+`perrowfill29decA`):
+
+| outcome | count | documents |
+|---|---:|---|
+| **page-count REFUSED** | **5** | `041122-Account_Opening_Form` 9 -> 11 pp, `301_lab_report_panel` 1 -> 2, `306_clinical_protocol_synopsis` 1 -> 2, `324_loan_amortisation_schedule` 7 -> 13, `330_cad_drawing_sheet` 1 -> 2 |
+| Google check lost | 3 | `16_right_aligned_amounts_txtpos`, `23_timetable_grid_txtpos`, `320_balance_sheet_statutory` - each +`23_line_pitch` |
+| Google check gained | 1 | `335_msds_safety_data_sheet` -`59_shape_anchor` |
+| unchanged | 31 | |
+
+LibreOffice pixel table, same 40: three `costs: true` - `balance-sheet-and-profit-loss` 1.75 ->
+33.32, `one-page-rotated-180-degrees` 43.32 -> 67.85,
+`table-across-page-break-repeated-header` 0.54 -> 31.64 share@5.
+
+**REVERTED.** Five page-count refusals where the gate stands at 0 on both renderers and three check
+losses for one gain. Engine restored to `3fd8de454c1d069e`, corpus reconverted 244/244 (1.8 min),
+`docx-moved.py` 0 moved, `regress.py --check` PASS, `benchmarks/gverify` and `benchmarks/gverify-lo`
+restored to HEAD.
+
+What it proves: the fill compounds with the engine's own `ROW_RUNG_UNDER_TW`, `rungToPitch` and
+row-excess budget (all added after 29 Nov) - the row is laid far too tall (324: 7 -> 13 pages).
+Any future attempt at this construct must reconcile with those three, not add a fourth.
 
 ## Sub-agents: 2 of 2 deployed
 
-1. `18_dA-02` - census of the 48 solo-18 documents: 46 of 48 carry cell paragraphs with an exact
-   hairline line box (the attempt-61 mechanism); 46 carry page-anchored shapes. Its own sandbox had
-   no corpus, so the census was re-run here and the numbers are in the finding.
-2. `18_dB-02` - what the record has already tried on the ruled-row sub-class, and what is untried.
-   Returned the attempt table (attempts 44-48 and the Nov-Dec arms) and named `w:sz` as the one
-   untried variable - which attempt 62 then refuted - and the 29 Nov net-of-rule-and-fill construct
-   as the only ruled-row arm with measured Google wins still unlanded.
+1. `eq-inline-01 txt word drop` - located the drop: `PdfToWord.toLines` cuts the line at the
+   startcluster gutter bound (`readPage` 1246-1266, x=378.17), and `toParagraphs` then marks the
+   tail fragments `b.mate` and skips them at `if (line.mate) continue;` (6107). Proposed a narrow
+   guard on the bound. Also showed `Prakashan_Print_Fidelity_Handbook` is a different cause
+   (empty `/ToUnicode` destination, 5 glyphs).
+2. `18_displacement block offset residual` - classified the 48 solo-18 documents: 5 block,
+   30 ramp, 13 scatter. Measured the pre-table spacer's `w:line` share on the built .docx (303: 69
+   tw = 3.45 pt of a 15.0 pt residual) - the spacer is NOT the block, and the `w:line -> 1` arm was
+   re-measured and refused 26 Dec. No engine-visible predicate selects the block group.
 
 ## What remains
 
-Google clean 36 of 244 against 243; 48 documents are one check from clean and 45 of them fail only
-`18_displacement`. Next lever from the record: widen the 29 Nov net-of-rule-and-fill gate
-(`pitchBinds && rowParts == 1 && !t.hasParas()` left 4 of 9 probed documents unengaged; the other 20
-need a fill per paragraph, not per cell).
+Google clean 36 of 244 against 243; LibreOffice 77 of 244 against 243; `.txt` 242 of 244 against
+243. 48 documents fail only `18_displacement` (the class is skipped again at 10 attempts after this
+attempt - a later run must reset it again to continue). The 29 Nov construct is now measured and
+refuted on this engine; the next lever named by the record is the insideH -> `w:pBdr` row construct
+with a scope that does not lose `59_shape_anchor`.
 
 ## Clean count
 
@@ -49,7 +78,7 @@ need a fill per paragraph, not per cell).
 | **Documents clean in Google (every applicable check)** | **36** |
 | **Clean - every check offered, derived by truthnow.py** | **36** of 244 |
 | Engine the count describes | 3fd8de454c1d069e |
-| Age of that measurement | 152 min |
+| Age of that measurement | 203 min |
 | Clean across **all** engines | **36** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -68,7 +97,7 @@ need a fill per paragraph, not per cell).
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (50 h ago) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **34** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.48%** — mean 6.71 → 14.67 |
 | Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -77,13 +106,13 @@ need a fill per paragraph, not per cell).
 | Fixed - LibreOffice proxy | 12 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:31 | **reverted** | 0/48 | attempt 61 (29 Dec, this run): THE ARIAL AUTO-BOX ARM IN TABLE CELLS - the two cell call sites of DocxWriter.spacing() pass autoCellBoxes() (LINE_MODE==2, off) and never arialAutoFace, so the arm attempt 60 landed for flow paragraphs never reached a table cell. New gate arialAutoCell(face,size): doc |
-| 18:38 | **reverted** | 0/48 | attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tb |
+| 19:29 | **reverted** | None/None | attempt 63 (29 Dec, this run): the 29 Nov NET-OF-RULE-AND-FILL per-row border construct, re-derived on HEAD (ROW_RUNG_TW=15, spacing() afterTw overload, rungPageTw/rungLaidTw carry, cellAfterTw fill, writtenRowsTw += rowLaidTw, lastRowHeightTw = rowLaidTw). Engine ba3a3aa318c69b76, 244/244 converted |
 
 ## Why nothing moved, in this run's own words
 
@@ -91,6 +120,8 @@ need a fill per paragraph, not per cell).
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -133,19 +164,19 @@ need a fill per paragraph, not per cell).
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-02` | census of the 48 solo-18 docs: is the cell line box  | 18:39 | - | - |
-| `18_dB-02` | what has been tried on the ruled-row sub-class and w | 18:39 | - | - |
+| `18_dA-03` | where does PdfToWord drop the tail of the eq-inline- | 19:31 | - | - |
+| `18_dB-03` | is the residual on the 48 solo-18 documents a table- | 19:32 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:57 → running · 44 min |
+| Slot window | 19:00 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 76 |
-| Longest silence | **24.5 min** — from 18:06:56, after `Stage C open; inspecting 18_displacement scope and the 48 solo docs` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **32 min of 43 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 53 |
+| Longest silence | **20.8 min** — from 19:08:36, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **23 min of 31 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -153,9 +184,8 @@ need a fill per paragraph, not per cell).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `######` |
-| fix - diagnose and change the engine | **30 min** | `###############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
