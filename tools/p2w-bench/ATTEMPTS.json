@@ -1327,11 +1327,11 @@
    "attempt 65 (29 Dec): box-exact exact branch, 9.5 pt floor DROPPED + DejaVuSansMono 1.215. 18 of 244 word/document.xml moved, all 18 measured in Google (gcheck release p2w-att65-floor-29dec, suffix att65floor29decA): 2 CLEAN - 304_package_insert_small_print 45/47->47/47 (med_dy 117.3->-1.5, worst 231.7->2.0), 317_rti_response 41/42->42/42 (med 18.1->-2.3, worst 28.0->2.6); 5 more gain a check (335, 380, 383, 400, 392); 0 lose; 0 page-count refused. Google clean 36->38 of 244; LibreOffice 244/244 re-measured, clean 77->77, no LO check lost. p2w share@5 rose on 7 of 18 (364 1.64->2.23, 392 1.61->1.68, 317 0.65->1.21, 311 0->0.88, 404 0->0.74, 383 0.30->0.34, 304 2.47->2.54) - the LO baseline term 0.2*(lineTw-r_g*size); all 7 justified in DEBT-JUSTIFIED.json, debt frozen, regress PASS, txt gate PASS. KEPT."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-29T17:33Z",
+  "reset_at": "2026-12-29T21:57Z",
   "skipped_at": "29 Dec 23:33",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-29T21:57Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
