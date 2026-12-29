@@ -1,11 +1,20 @@
 {
- "agents": [],
+ "agents": [
+  "18_dA-04",
+  "18_dB-04"
+ ],
  "attempts": 1,
- "class": "",
- "docs_improved": 0,
+ "class": "18_displacement",
+ "counted": [
+  [
+   "18_displacement",
+   18
+  ]
+ ],
+ "docs_improved": 18,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "22:59",
