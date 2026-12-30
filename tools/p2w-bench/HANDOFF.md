@@ -20,7 +20,7 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 12:42 |
-| ended | 14:45 |
+| ended | 14:51 |
 | how it ended | released |
 | plan | Stage C is open (refusals 0/0, snapshot CLEAR); take a Stage C class - the 47_margins lead-tab guards or the 18_displacement insideH three-term arm are the two evidence-backed candidates (see FINDINGS/30DEC-47_MARGINS-ATT3..., FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS...) |
 
