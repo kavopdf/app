@@ -387,10 +387,6 @@
  "notes": [
   {
    "at": "07:50",
-   "text": "agent landed: 18_dA-11 /  -> FINDINGS/29DEC-18_dA-11-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md"
-  },
-  {
-   "at": "07:50",
    "text": "agent landed: 18_dB-07 /  -> FINDINGS/29DEC-18_dB-07-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md"
   },
   {
@@ -624,6 +620,10 @@
   {
    "at": "16:45",
    "text": "agent landed: 18_displacement / A -> FINDINGS/30DEC-18_DISPLACEMENT-ATT72-FACE-TABLE-WIDENED-1-CLEAN-3-LOST-REFUSED-30DEC-fixer.md"
+  },
+  {
+   "at": "17:12",
+   "text": "attempt 72 on 18_displacement -> reverted (20/244 moved)"
   }
  ],
  "plan": "",
