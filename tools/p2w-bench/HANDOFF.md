@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `19:23` attempt 76 on 18_displacement -> reverted
 - `19:53` attempt 77 on 18_displacement -> reverted
 - `20:00` agent deployed: 18_displacement / A - are the 50 solo-18 gverify records current against the engine in the tree
 - `20:01` agent deployed: 18_displacement / B - census of the empty spacer paragraph before the first table across the 50 solo-1
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:45` attempt 84 on 18_displacement -> kept (2/244 moved)
 - `02:47` agent deployed: 18_displacement / A - does the Courier New auto-branch box account for legal-pleading-us-01's negative
 - `02:47` agent deployed: 18_displacement / B - what is the blast radius of widening the auto-branch box-exact face table
+- `03:25` attempt 85 on 18_displacement -> reverted (34/244 moved)
 
 ## Where the rest of the state lives
 

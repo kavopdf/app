@@ -383,10 +383,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "03:05",
-   "text": "agent deployed: 59_shape_anchor / A - is there a computable structural predicate separating the 59 losers (402, 404) f"
-  },
-  {
    "at": "03:06",
    "text": "agent deployed: 364_event_ticket / B - what would bring 364's LO share@5 back to the 0.25 baseline"
   },
@@ -621,6 +617,10 @@
   {
    "at": "02:47",
    "text": "agent deployed: 18_displacement / B - what is the blast radius of widening the auto-branch box-exact face table"
+  },
+  {
+   "at": "03:25",
+   "text": "attempt 85 on 18_displacement -> reverted (34/244 moved)"
   }
  ],
  "plan": "",
