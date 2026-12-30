@@ -12770,3 +12770,7 @@
 {"t": 1798666737.315917, "ist": "03:08:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798666744.129306, "ist": "03:09:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798666799.680278, "ist": "03:09:59", "ev": "beat", "d": "Stage C: reading 18_displacement census, planning the between-rows rule carrier probe"}
+{"t": 1798667696.0100684, "ist": "03:24:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798667700.027958, "ist": "03:25:00", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798667700.068596, "ist": "03:25:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798667706.8663712, "ist": "03:25:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
