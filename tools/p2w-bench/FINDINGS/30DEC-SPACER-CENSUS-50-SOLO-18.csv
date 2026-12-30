@@ -1,0 +1,51 @@
+name,empty_spacer,before_twips,after_twips,line_twips,lineRule,rpr_sz_halfpt,before_pt,line_pt,med_dy,worst_dy,docx_source
+374_org_chart,yes,1047,0,449,exact,2,52.35,22.45,4.5,52.2,release:p2w-att69-size9-30dec (374_org_chart.docx)
+invoice-line-items-qty-rate-amount,yes,299,0,129,exact,2,14.95,6.45,8.0,30.9,repo:tools/engine-verify/--help/invoice-line-items-qty-rate-amount.docx
+335_msds_safety_data_sheet,yes,292,0,126,exact,2,14.6,6.3,2.3,13.3,release:p2w-att69-size9-30dec (335_msds_safety_data_sheet.docx)
+341_shipping_manifest,yes,264,0,114,exact,2,13.2,5.7,20.8,328.3,repo:tools/engine-verify/--help/341_shipping_manifest.docx
+306_clinical_protocol_synopsis,yes,264,0,114,exact,2,13.2,5.7,20.0,101.9,release:p2w-att69-size9-30dec (306_clinical_protocol_synopsis.docx)
+eway-bill,yes,259,0,112,exact,2,12.95,5.6,27.1,162.1,repo:tools/engine-verify/--help/eway-bill.docx
+393_spectrum_peak_table,yes,249,0,108,exact,2,12.45,5.4,12.1,15.3,release:p2w-att69-size9-30dec (393_spectrum_peak_table.docx)
+301_lab_report_panel,yes,249,0,108,exact,2,12.45,5.4,17.6,68.6,repo:tools/engine-verify/--help/301_lab_report_panel.docx
+salary-slip-corporate,yes,246,0,106,exact,2,12.3,5.3,10.8,49.6,release:p2w-cellface-27dec (salary-slip-corporate.docx)
+purchase-order,yes,243,0,105,exact,2,12.15,5.25,9.6,105.4,release:p2w-colsplit-27dec (purchase-order.docx)
+73_marksheet_subject_marks_grade,yes,233,0,101,exact,2,11.65,5.05,7.9,11.8,repo:tools/engine-verify/--help/73_marksheet_subject_marks_grade.docx
+table-with-merged-cells,yes,228,0,99,exact,2,11.4,4.95,15.5,20.5,repo:tools/engine-verify/--help/table-with-merged-cells.docx
+29_dot_leaders_txtpos,yes,221,0,96,exact,2,11.05,4.8,-1.2,9.3,repo:tools/engine-verify/--help/29_dot_leaders_txtpos.docx
+landscape-page-inside-portrait-document,yes,216,0,94,exact,2,10.8,4.7,9.7,76.6,repo:tools/engine-verify/--help/landscape-page-inside-portrait-document.docx
+362_price_list_dense,yes,212,0,92,exact,2,10.6,4.6,7.7,11.1,repo:tools/engine-verify/--help/362_price_list_dense.docx
+marksheet-university-consolidated,yes,211,0,92,exact,2,10.55,4.6,15.6,163.3,repo:tools/engine-verify/--help/marksheet-university-consolidated.docx
+insurance-policy-schedule,yes,201,0,87,exact,2,10.05,4.35,19.0,93.8,release:p2w-colsplit-27dec (insurance-policy-schedule.docx)
+electricity-bill,yes,187,0,81,exact,2,9.35,4.05,11.5,65.2,repo:tools/engine-verify/--help/electricity-bill.docx
+marksheet-subject-left-marks-right,yes,185,0,80,exact,2,9.25,4.0,17.0,90.6,repo:tools/engine-verify/--help/marksheet-subject-left-marks-right.docx
+325_demat_holdings_statement,yes,180,0,78,exact,2,9.0,3.9,12.1,48.6,repo:tools/engine-verify/--help/325_demat_holdings_statement.docx
+balance-sheet-two-columns-of-figures,yes,176,0,76,exact,2,8.8,3.8,13.0,13.6,repo:tools/engine-verify/--help/balance-sheet-two-columns-of-figures.docx
+mobile-bill,yes,173,0,75,exact,2,8.65,3.75,10.4,174.9,repo:tools/engine-verify/--help/mobile-bill.docx
+two-tables-stacked-with-no-gap,yes,172,0,75,exact,2,8.6,3.75,14.5,50.5,release:p2w-colsplit-27dec (two-tables-stacked-with-no-gap.docx)
+table-with-no-header-row,yes,172,0,75,exact,2,8.6,3.75,11.1,371.7,repo:tools/engine-verify/--help/table-with-no-header-row.docx
+320_balance_sheet_statutory,yes,165,0,72,exact,2,8.25,3.6,18.3,143.0,repo:tools/engine-verify/--help/320_balance_sheet_statutory.docx
+payslip-label-left-amount-right,yes,164,0,71,exact,2,8.2,3.55,7.3,91.4,release:p2w-cellface-27dec (payslip-label-left-amount-right.docx)
+303_discharge_summary,yes,158,0,69,exact,2,7.9,3.45,15.0,15.6,release:p2w-colsplit-27dec (303_discharge_summary.docx)
+370_offer_letter,yes,147,0,64,exact,2,7.35,3.2,9.1,10.7,release:p2w-att71-widecap-30dec (370_offer_letter.docx)
+302_radiology_report,yes,137,0,60,exact,2,6.85,3.0,12.6,21.0,release:p2w-att69-size9-30dec (302_radiology_report.docx)
+316_contract_with_schedules,yes,116,0,51,exact,2,5.8,2.55,1.1,9.8,release:p2w-att71-widecap-30dec (316_contract_with_schedules.docx)
+report-2col-table-spanning-both-columns,yes,113,0,50,exact,2,5.65,2.5,1.7,5.1,repo:tools/engine-verify/--help/report-2col-table-spanning-both-columns.docx
+381_incident_report_timeline,yes,109,0,48,exact,2,5.45,2.4,13.5,58.5,repo:tools/engine-verify/--help/381_incident_report_timeline.docx
+402_calendar_month_grid,yes,109,0,48,exact,2,5.45,2.4,9.1,18.6,repo:tools/engine-verify/--help/402_calendar_month_grid.docx
+342_packing_list,yes,109,0,47,exact,2,5.45,2.35,17.4,18.6,repo:tools/engine-verify/--help/342_packing_list.docx
+gst-invoice-3line-items,yes,106,0,47,exact,2,5.3,2.35,23.7,98.3,repo:tools/engine-verify/--help/gst-invoice-3line-items.docx
+22_invoice_four_columns_txtpos,yes,92,0,41,exact,2,4.6,2.05,11.8,38.9,repo:tools/engine-verify/--help/22_invoice_four_columns_txtpos.docx
+balance-sheet-and-profit-loss,yes,89,0,39,exact,2,4.45,1.95,-11.9,40.0,release:p2w-colsplit-27dec (balance-sheet-and-profit-loss.docx)
+bus-timetable-station-left-times-right,yes,88,0,39,exact,2,4.4,1.95,4.8,119.4,repo:tools/engine-verify/--help/bus-timetable-station-left-times-right.docx
+25_signature_block_underscores_txtpos,yes,82,0,36,exact,2,4.1,1.8,9.8,40.8,repo:tools/engine-verify/--help/25_signature_block_underscores_txtpos.docx
+price-list-right-aligned-amounts,yes,75,0,33,exact,2,3.75,1.65,15.8,565.9,release:p2w-cellface-27dec (price-list-right-aligned-amounts.docx)
+16_right_aligned_amounts_txtpos,yes,64,0,29,exact,2,3.2,1.45,8.2,32.7,repo:tools/engine-verify/--help/16_right_aligned_amounts_txtpos.docx
+365_recipe_card,yes,53,0,24,exact,2,2.65,1.2,1.2,17.4,release:p2w-colsplit-27dec (365_recipe_card.docx)
+41_coloured_headings_white_bg,yes,48,0,22,exact,2,2.4,1.1,10.0,15.0,repo:tools/engine-verify/--help/41_coloured_headings_white_bg.docx
+27_two_column_left_short_txtpos,no,387,0,240,auto,22,19.35,12.0,-2.5,5.3,repo:tools/engine-verify/--help/27_two_column_left_short_txtpos.docx
+annual-review-2col-uneven-columns,no,59,0,240,auto,19,2.95,12.0,-6.8,13.3,repo:tools/engine-verify/--help/annual-review-2col-uneven-columns.docx
+legal-pleading-us-01,no,237,0,240,auto,20,11.85,12.0,-2.4,7.7,release:p2w-leadtab1-30dec (legal-pleading-us-01.docx)
+61_two_col_abstract_spanning,no,10,0,240,auto,17,0.5,12.0,-4.4,8.6,repo:tools/engine-verify/--help/61_two_col_abstract_spanning.docx
+334_patent_document,no_table,,,,,,,,1.2,25.9,repo:tools/engine-verify/--help/334_patent_document.docx
+417_rotate180_and_mirrored,no_table,,,,,,,,2.3,51.5,release:p2w-colsplit-27dec (417_rotate180_and_mirrored.docx)
+53_single_space_body_15_headings,no_table,,,,,,,,-2.1,4.8,repo:tools/engine-verify/--help/53_single_space_body_15_headings.docx
