@@ -36,9 +36,7 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-13 | 18_displacement | A | has a trHeight-lowering arm (0.75 pt per ruled row) ever been built an | 17:27 | 17:20 | landed | ATTEMPTS.json 18_displacement - trHeight arm record: 18 Dec arm B, 19 Dec row-lattice |
-| txtB-01 | txt | B | where does Prakashan_Print_Fidelity_Handbook lose its t01 words - mode | 17:27 | 17:20 | landed | FINDINGS/29DEC-THE-GUTTER-IS-THE-MECHANISM-THAT-LOSES-THE-19-WORDS-AND-THE-CROSSING-THRESHOLD-DOES-NOT-ISOLATE-IT-29DEC-fixer.md |
-| 18_dA-02 | 18_displacement | A | census of the 48 solo-18 docs: is the cell line box the mechanism | 18:39 | 18:20 | running |  |
+| 18_dA-02 | 18_displacement | A | census of the 48 solo-18 docs: is the cell line box the mechanism | 18:39 | 18:20 | landed | FINDINGS/30DEC-18_DISPLACEMENT-ATT72-FACE-TABLE-WIDENED-1-CLEAN-3-LOST-REFUSED-30DEC-fixer.md |
 | 18_dB-02 | 18_displacement | B | what has been tried on the ruled-row sub-class and what is untried | 18:39 | 18:25 | running |  |
 | 18_dA-03 | 18_displacement | A | where does PdfToWord drop the tail of the eq-inline-01 line: find the  | 19:31 | 20:00 | running |  |
 | 18_dB-03 | 18_displacement | B | is the residual on the 48 solo-18 documents a table-top offset, and wh | 19:32 | 20:05 | running |  |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | 18_dB-05 | 18_displacement | B | read HYPOTHESES.md + recent FINDINGS for Stage C candidates: 18_displa | 12:56 | 12:47 | running |  |
 | 18_dA-08 | 18_displacement | A | does dropping the 9.5pt floor in the AUTO branch of the box-exact arm  | 15:51 | 15:40 | landed | FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md |
 | 18_dB-06 | 18_displacement | B | audit the attempt 71 landing against the store and the gates | 15:51 | 15:40 | landed | FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md |
+| 18_dA-01 | 18_displacement | A | which face carries the out-of-tolerance runs of the 50 solo-18 documen | 16:45 | 16:23 | running |  |
+| 18_dB-01 | 18_displacement | B | why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch | 16:45 | 16:25 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:12` attempt 66 on 18_displacement -> reverted (0/244 moved)
-- `04:28` attempt 67 on 18_displacement -> reverted (0/244 moved)
-- `04:31` agent deployed: 18_displacement / A - what is the still-untested mechanism behind the residual displacement and does a
 - `04:31` agent deployed: txt / A - why do Prakashan_Print_Fidelity_Handbook and eq-inline-01 fail t01_word_accuracy
 - `05:58` agent deployed: 18_displacement / A - what mechanism or construct has not yet been tried on 18_displacement after 68 a
 - `05:59` agent deployed: txt / B - is there a route to clearing t01_word_accuracy on the two remaining .txt failure
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:51` agent landed: 18_displacement / B -> FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md
 - `15:52` agent landed: 18_dA-08 /  -> FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md
 - `15:52` agent landed: 18_dB-06 /  -> FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md
+- `16:45` agent deployed: 18_displacement / A - which face carries the out-of-tolerance runs of the 50 solo-18 documents
+- `16:45` agent deployed: 18_displacement / B - why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch arm
+- `16:45` agent landed: 18_displacement / A -> FINDINGS/30DEC-18_DISPLACEMENT-ATT72-FACE-TABLE-WIDENED-1-CLEAN-3-LOST-REFUSED-30DEC-fixer.md
 
 ## Where the rest of the state lives
 

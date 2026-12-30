@@ -1,11 +1,10 @@
-# Fixer report - 2026-12-30 15:01
+# Fixer report - 2026-12-30 16:19
 
 ```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 15:01 → running IST · 51 min**
+**30 Dec 2026 · slot 16:19 → running IST · 26 min**
 
-> **315_gazette_notification** improved — 4.23 → 5.21. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -14,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **40** |
 | **Clean - every check offered, derived by truthnow.py** | **40** of 244 |
 | Engine the count describes | 617f6a1e08ffe11c |
-| Age of that measurement | 37 min |
+| Age of that measurement | 89 min |
 | Clean across **all** engines | **40** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -31,10 +30,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-08, 18_dB-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify-lo: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-27T11:38:06 (71 h ago) |
-| Document-moves this run | **4** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gverify-lo: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-27T11:38:06 (72 h ago) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.90%** — mean 6.71 → 14.70 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,25 +42,54 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 15:35 | **kept** | 4/None | attempt 71 (30 Dec, this run): THE BOX-EXACT ARM'S DOCUMENT SCOPE WIDENED FROM no-wps:wsp TO no-anchored-text, CAPPED AT 18 PT FOR THE WIDENED SET ONLY (a document admitted at HEAD keeps its size range; the Arial auto-box arm stays anchor-free). 4 of 244 word/document.xml moved: 315_gazette_notifica |
+| 16:41 | **reverted** | None/None | attempt 72 (30 Dec, this run): THE BOX-EXACT FLOW ARM'S FACE TABLE WIDENED TO THE SUBSTITUTED FACES THE CORPUS CARRIES - Arial 1.1499, Times New Roman 1.1499, Courier New 1.1328 (the 03 Dec measured Google line boxes; attempt 67's cell-arm whitelist used the same three). DocxWriter.boxExactExactEm n |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why nothing moved this run
+>
+> One attempt, measured end to end, reverted: attempt 72 widened the box-exact FLOW arm's face
+> table from the DejaVu three to the substituted faces the corpus carries (Arial 1.1499, Times New
+> Roman 1.1499, Courier New 1.1328, the 03 Dec measured Google line boxes).
+>
+> The census that motivated it (sub-agent A, 1629 listed out_runs over the 50 documents that fail
+> ONLY 18_displacement) found Arial 700 runs, DejaVuSans 502, Times New Roman 340, DejaVuSerif 36,
+> Courier New 35, DejaVuSansMono 16, other 0 - so 32 of those 50 carry their out-of-tolerance runs
+> on a face the arm's table never returned an em for.
+>
+> Measured: 16 of 244 word/document.xml moved, all 16 through Google and LibreOffice. 8 gained a
+> check, checkbox-blank-05 went 39/42 -> 42/42 CLEAN, and THREE documents got worse:
+> 600_reviewed_invoice_with_annotations 39/44 -> 38/44 (+59_shape_anchor),
+> 65_two_col_full_width_figure_caption 34/42 -> 33/42 (+23_line_pitch),
+> magazine-2col-pullquote-spanning 33/42 -> 32/42 (+47_margins). regress.py --check REFUSED.
+>
+> Nothing could be narrowed out: the losers span both document scopes the arm has (wide and
+> excluded), three face combinations (Arial-only, TNR+Arial, TNR+Courier) and 6.5-20 pt, while the
+> winners span the same three axes. So the change is one indivisible thing that costs as much as it
+> buys, and the engine is back at 617f6a1e08ffe11c with 0 of 244 documents differing from HEAD.
+>
+> What the next run should take from it: the face table is a real lever but the construct's
+> first-line shift is not one-directional, so the next attempt at this arm needs a per-paragraph
+> direction guard (does HEAD put the paragraph's first line BELOW the source position?) rather than
+> a wider table.
 
 ### The run before this one said
 
+>
+
+Accounts share 3% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-30 14:24** |
+| Measured | **2026-12-30 16:21** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -72,19 +100,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-08` | does dropping the 9.5pt floor in the AUTO branch of  | 15:51 | 15:52 | 1 min |
-| `18_dB-06` | audit the attempt 71 landing against the store and t | 15:51 | 15:52 | 1 min |
+| `18_dA-01` | which face carries the out-of-tolerance runs of the  | 16:45 | - | - |
+| `18_dB-01` | why 300_prescription_rx grew 1->2 pages under attemp | 16:45 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:01 → running · 51 min |
+| Slot window | 16:19 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 89 |
-| Longest silence | **15.7 min** — from 15:35:37, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **36 min of 51 = 71%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 49 |
+| Longest silence | **16.8 min** — from 16:24:23, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **19 min of 26 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -92,15 +120,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `#####` |
-| fix - diagnose and change the engine | **12 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `###########` |
-| other - not attributed to a tool | **2 min** | `#` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `attempt 71 built: widened box-exact scope capped 18pt; 4 docxml moved, Google 405 +1 check, 316 n_out 30->19, `
-- `18_displacement -> kept`
+| setup - claim, housekeeping, reading the gate | **9 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
