@@ -2988,8 +2988,10 @@ the run that moved Google clean 41 -> 42 and docx open 161 -> 162. The four clos
 attempts 1, 1, 1 and 1 and 0 documents improved. The last two closed runs are therefore not both
 produced_nothing: no stall to record this pass.
 
-**Slot (STEP 4 D).** status.py: verdict IDLE - no fixer claim, the slot is free; the 01:55 run
-released the slot itself (1 attempt, 1 kept). round.py --release-fixer --force was NOT run.
+**Slot (STEP 4 D).** At the pass status.py read verdict IDLE - no fixer claim, the slot was free; the
+01:55 run released the slot itself (1 attempt, 1 kept). round.py --release-fixer --force was NOT run.
+While this pass was being committed a fixer claimed the slot (commit b80358a8b) and status.py now
+reads WORKING, beacon 1 min ago.
 
 **STEP 5.** Not triggered: google clean moved 38 -> 42 inside the last day. What would overturn it: a
 day-long window with no kept attempt that moves a document.

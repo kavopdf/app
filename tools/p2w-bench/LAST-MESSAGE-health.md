@@ -34,7 +34,7 @@ truthnow.py: **clean 42 of 244** on engine f3653aef41a937d4, newest measurement 
 * progress.py found today's 2026-12-30 row disagreed with the live tables and said to amend it. progress.py --amend rewrote it from the live tables (google clean 42, docx open 162, txt failing 1); the Trend table above is the amended row. Committed and pushed.
 * The documents table read STALE and was rebuilt with docs-rank.py; health.py now reads it up to date.
 * STEP 2b: the wasted-slot streak is broken. The last closed fixer run (started 01:55) kept an attempt and improved 2 documents, produced_nothing false. The four closed runs before it (20:19, 20:58, 00:17, 01:03) all carry produced_nothing true, attempts 1, 1, 1 and 1, 0 documents improved; the last run before the streak that improved anything was the 15:01 run. So the last two closed runs are not both produced_nothing and there is no stall to record.
-* Slot (STEP 4 D): status.py reads IDLE - no fixer claim, the slot is free. The 01:55 run released the slot itself (1 attempt, 1 kept). round.py --release-fixer --force was not run.
+* Slot (STEP 4 D): at the pass status.py read IDLE - no fixer claim, the slot was free, the 01:55 run having released it itself (1 attempt, 1 kept). round.py --release-fixer --force was not run. While this pass was being committed a fixer claimed the slot and status.py now reads WORKING, beacon 1 min ago.
 * round.py --phase is fix, round 1 of 3, so STEP 4 C (round.py --reopen) does not apply. health.py --stalled: nothing is stopped. STEP 5 is not triggered: google clean moved 38 -> 42 inside the last day.
 * No cron tool: STEP 3 and STEP 4 A/B could not run. No cron was created, paused, resumed or deleted. Recorded in BLOCKERS.md with the exact calls that are missing.
 
