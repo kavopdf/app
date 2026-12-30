@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-30 20:19
+# Fixer report - 2026-12-30 20:58
 
 ```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 20:19 → running IST · 30 min**
+**30 Dec 2026 · slot 20:58 → running IST · 53 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **40** |
 | **Clean - every check offered, derived by truthnow.py** | **40** of 244 |
 | Engine the count describes | 617f6a1e08ffe11c |
-| Age of that measurement | 334 min |
+| Age of that measurement | 395 min |
 | Clean across **all** engines | **40** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries StagB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify-lo: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-27T11:38:06 (76 h ago) |
+| Queued for re-measure | gverify-lo: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-27T11:38:06 (77 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.90%** — mean 6.71 → 14.70 |
@@ -42,14 +42,78 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:45 | **reverted** | 1/244 | attempt 79: the table-gap moved from the empty spacer paragraph into w:after of the preceding paragraph (303_discharge_summary only, one-doc byte probe). Google HONOURS w:after 1:1: med_dy 15.0 -> 10.5, worst_dy 15.6 -> 11.2, i.e. the 4.4 pt the spacer paragraph's 1.87 pt floor costs is removed exac |
+| 21:42 | **reverted** | None/None | attempt 80 (30 Dec, this run): THE FLOORED AUTO LINE'S ADVANCE, COUPLED TO THE PAGE MODEL. DocxWriter.spacing() floored branch (b<0) now writes lineOut = round(pitchTw*240/boxTw) (boxTw=round(AUTO_LINE_EM*size*20)) instead of the pitch in twips, because under lineRule=auto a reader advances line/240 |
 
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved this run
+>
+> **Stage C. Google refused 0 of 244, LibreOffice refused 0 of 244, GATE-SNAPSHOT CLEAR.
+> Google clean 40 of 244, LibreOffice 76 of 244, .txt 243 of 244. No document became clean.**
+>
+> ## The attempt: 80, on 18_displacement, reverted
+>
+> The floored auto line's advance, coupled to the page model. Two edits:
+>
+> 1. `DocxWriter.spacing()`, floored branch: `lineOut = round(pitchTw * 240 / boxTw)` instead of
+>    the pitch in twips. Under `lineRule="auto"` a reader advances `line/240` of its own line box,
+>    so a 10 pt line with a 9.98 pt pitch written `w:line="200"` lays 9.58 pt - 0.40 pt a line,
+>    4.8 pt by the foot of the page. That is the whole of `53_single_space_body_15_headings`'
+>    `18_displacement` tail (worst 4.83, n_out 7, budget 2).
+> 2. `pageSpacingTw(xml) = spacingTw(xml) + autoFloorAdvanceTw(xml)` charges back what the reader
+>    lays, so the page sum does not move - the 20 Dec attempt (`20DEC-FLOORSOLVE`) failed on
+>    exactly that cascade.
+>
+> Engine `345d3b6b9574bce3`, 244/244 converted, **78 of 244 `word/document.xml` moved**, **all 78
+> measured in Google** (release `p2w-att80-flooradv-30dec`, suffix `att80flooradv30decA`):
+>
+> | | count |
+> |---|---:|
+> | unchanged | 57 |
+> | gained a check | 11 |
+> | **lost a check** | **9** |
+> | **page-count refusal** | **1** (Prakashan_Print_Fidelity_Handbook 10 -> 11) |
+>
+> `53_single_space_body_15_headings` became CLEAN; `70_magazine_drop_cap_photo_caption` LOST its
+> clean status. Clean count 40 -> 40.
+>
+> **Why it could not be narrowed.** Losers and winners do not separate on any document feature:
+> floored-paragraph count, total delta in twips, or size. LOST deltas -483, -124, -90, -88, +7,
+> +24, +48, +211, +827; GAIN deltas -655, -320, -285, -280, -99, -96, -81, -56, -55, 0. Both signs
+> in both sets. `67_two_col_with_sidebar` moved with zero floored paragraphs - the change reaches
+> documents through the page sum and the squeeze decision, not only through a line it solved.
+>
+> Reverted: engine `617f6a1e08ffe11c` restored, 244/244 reconverted, docx-moved 0/244, both stores
+> restored from git, `regress.py --check` PASS, txt gate PASS.
+>
+> ## The class is now SKIPPED
+>
+> `skip.py --attempt 18_displacement` recorded this as the 10th attempt since the last landing, so
+> `18_displacement` is now in the skipped set. classpick's ceiling reads **49 of 244** while it is
+> skipped, and says so out loud: 195 documents fail a check a skipped class owns. That is the
+> honest statement of the situation, not a regression - the only work that raises the clean count
+> past 49 is reopening the class with a construct that has not been tried.
+>
+> ## Stage D
+>
+> `selfcheck.py` after the run: 221 tools, 5 start, 0 do not, 221 of 221 parse clean. No tool
+> broke, so nothing to revert. Two sub-agents were deployed and both answered:
+>
+> - **A (floor/resync)**: the floored branch is `DocxWriter.java:734-741`; `resync()` is NOT the
+>   cascade carrier (it is called with the nominal beforeTw/lineTw); the cascade is the height sum
+>   through `spacingTw` -> squeeze factor / shave. It named the coupled fix this run then measured,
+>   and the 16 solo-18 documents it touches.
+> - **B (store currency)**: the committed Google store is current - 4 records by engine id, 240 by
+>   `docx` hash, 0 match neither, 0 stale; all 244 carry the current `checks_stamp`. So the
+>   "clean 40 of 244" is a number about the current tree.
+
+### The run before this one said
 
 > # Why nothing moved this run
 >
@@ -95,15 +159,14 @@
 > robustly 2**. So neither a spacer constant nor a heading constant can carry this class.
 >
 > 1. Do not re-run the spacer at any value (0.70 and 1.00 bracket it; the error is signed per
->    document), and do not re-run the `w:after` carrier - it is measured exact and it did not clear.
+> document), and do not re-run the `w:after` carrier - it is measured exact and it did not clear.
 > 2. The residual is inside the table's rows. The next arm has to change what a row lays, not what
->    sits above it. `rowgap.py` (w:before on the row's first paragraph) is closed at corpus scale
->    (25 worse) and `trHeight` tuning is refuted - so it needs a construct that has not been tried.
+> sits above it. `rowgap.py` (w:before on the row's first paragraph) is closed at corpus scale
+> (25 worse) and `trHeight` tuning is refuted - so it needs a construct that has not been tried.
 > 3. `18_displacement` is the only class that can finish a document (50 solo-18, every other class 0
->    one-check-away). Nothing else in the .docx half can move the clean count.
-
-### The run before this one said
-
+> one-check-away). Nothing else in the .docx half can move the clean count.
+>
+>
 > # Why nothing moved this run
 >
 > **Stage C. Google refused 0 of 244, LibreOffice refused 0 of 244, GATE-SNAPSHOT CLEAR. Google clean
@@ -375,6 +438,8 @@
 > Accounts share 70% of their significant words - **the same blocker, named twice** (the cut is 50%).
 >
 > Accounts share 17% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 19% of their significant words - a different account (the cut is 50%).
 
 Accounts share 19% of their significant words - a different account (the cut is 50%).
 
@@ -382,7 +447,7 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Measured | **2026-12-30 17:00** |
+| Measured | **2026-12-30 21:24** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -393,19 +458,19 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-03` | shape of the 50 solo-18 documents: uniform offset or | 20:48 | - | - |
-| `StagB-01` | is selfcheck.py a real detector or blind - import pr | 20:48 | - | - |
+| `18_dA-04` | what makes the floored auto line's advance cascade,  | 21:50 | - | - |
+| `18_dB-03` | is the committed Google measurement store current ag | 21:50 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:19 → running · 30 min |
+| Slot window | 20:58 → running · 53 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Longest silence | **20.5 min** — from 20:23:25, after `pending.py: reading the pending gate` |
+| Tool beats | 39 |
+| Longest silence | **41.1 min** — from 21:00:59, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **23 min of 28 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **47 min of 52 = 91%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -413,14 +478,8 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `#################` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `Stage D selfcheck import probe landed`
-- `18_displacement -> reverted`
+| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **40 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -433,9 +492,9 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 113 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
+**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 112 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 113 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
