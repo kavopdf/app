@@ -383,10 +383,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "03:06",
-   "text": "agent deployed: 364_event_ticket / B - what would bring 364's LO share@5 back to the 0.25 baseline"
-  },
-  {
    "at": "04:12",
    "text": "attempt 66 on 18_displacement -> reverted (0/244 moved)"
   },
@@ -621,6 +617,10 @@
   {
    "at": "03:25",
    "text": "attempt 85 on 18_displacement -> reverted (34/244 moved)"
+  },
+  {
+   "at": "04:31",
+   "text": "attempt 86 on 18_displacement -> reverted (34/244 moved)"
   }
  ],
  "plan": "",
