@@ -9225,5 +9225,61 @@
   ],
   "requeues": 0,
   "status": "OPEN"
+ },
+ "INSTRUMENT_lo_store_docxml_stamp": {
+  "attempts": 1,
+  "first_seen": "2026-12-30 11:28",
+  "history": [
+   {
+    "at": "2026-12-30 11:28",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/gverify.py"
+     ],
+     "last_engine_commit": "5ff76e96bfc1f1db"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "STAGE D instrument fix (30 Dec, commit 84b9b21e3): 0 of 244 LibreOffice store records carried `docxml`, so gverify._record_current could only compare the engine string and every engine change made the whole LO store stale (after the 47_margins attempt-3 landing: google 244/244 current on the tree engine, libreoffice 0/244). collect_lo wrote its row via verify_google.py --json and never stamped docxml; the Google half does. Patched collect_lo to write docxml = _docxml_sha(name, docx) over the .docx actually converted. Verified on 06_rect_paid_stamp_red_transparent: docxml written, _record_current True. No document changed; no verdict changed.",
+    "total": 244
+   }
+  ],
+  "last": "2026-12-30 11:28",
+  "last_attempt": "2026-12-30 11:28",
+  "outcomes": [
+   "kept"
+  ],
+  "state": "open",
+  "status": "OPEN",
+  "reason": "STAGE D instrument fix (30 Dec, commit 84b9b21e3): 0 of 244 LibreOffice store records carried `docxml`, so gverify._record_current could only compare the engine string and every engine change made the whole LO store stale (after the 47_margins attempt-3 landing: google 244/244 current on the tree engine, libreoffice 0/244). collect_lo wrote its row via verify_google.py --json and never stamped docxml; the Google half does. Patched collect_lo to write docxml = _docxml_sha(name, docx) over the .docx actually converted. Verified on 06_rect_paid_stamp_red_transparent: docxml written, _record_current True. No document changed; no verdict changed."
+ },
+ "INSTRUMENT_lo_store_remeasured_on_tree_engine": {
+  "attempts": 1,
+  "first_seen": "2026-12-30 11:28",
+  "history": [
+   {
+    "at": "2026-12-30 11:28",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/gverify.py"
+     ],
+     "last_engine_commit": "5ff76e96bfc1f1db"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "STAGE D measurement catch-up (30 Dec, commit 1a7dce016): re-measured the LibreOffice half of all 244 documents on the engine in the tree 5ff76e96bfc1f1db with gverify.py --lo-stale (244 of 244 current, was 0 of 244). LO clean 76 measured on THIS engine + 0 carried (was 0 measured + 76 carried), 0 refused. Diff of old vs new LO verdicts: 0 worse, 0 better. regress.py --check went from CANNOT CERTIFY (76 clean documents unmeasured on this engine) to PASS. Google unchanged: 39 of 244 clean, 244 of 244 current.",
+    "total": 244
+   }
+  ],
+  "last": "2026-12-30 11:28",
+  "last_attempt": "2026-12-30 11:28",
+  "outcomes": [
+   "kept"
+  ],
+  "state": "open",
+  "status": "OPEN",
+  "reason": "STAGE D measurement catch-up (30 Dec, commit 1a7dce016): re-measured the LibreOffice half of all 244 documents on the engine in the tree 5ff76e96bfc1f1db with gverify.py --lo-stale (244 of 244 current, was 0 of 244). LO clean 76 measured on THIS engine + 0 carried (was 0 measured + 76 carried), 0 refused. Diff of old vs new LO verdicts: 0 worse, 0 better. regress.py --check went from CANNOT CERTIFY (76 clean documents unmeasured on this engine) to PASS. Google unchanged: 39 of 244 clean, 244 of 244 current."
  }
 }
