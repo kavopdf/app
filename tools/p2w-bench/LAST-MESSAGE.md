@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 00:17 → running IST · 24 min**
+**31 Dec 2026 · slot 00:17 → 00:43 IST · 26 min**
 
 
 ## The headline, in the run's own words
@@ -23,7 +23,7 @@ is page-wide rather than accumulated, and its one mechanism-shaped candidate (`f
 refuted by measurement: Google honours `w:lineRule="exact"`.
 
 **0 rows closed, 1 attempt, 0 of 244 `word/document.xml` moved, engine unchanged
-`49ac8ef1d5b9c21b`.** Commit `fa1fd8fdb` pushed. selfcheck `--save` exit 0.
+`49ac8ef1d5b9c21b`.** Commits `fa1fd8fdb`, `08de9c0ea`, `e51178149` pushed. selfcheck `--save` exit 0.
 
 
 ## Clean count
@@ -33,7 +33,7 @@ refuted by measurement: Google honours `w:lineRule="exact"`.
 | **Documents clean in Google (every applicable check)** | **41** |
 | **Clean - every check offered, derived by truthnow.py** | **41** of 244 |
 | Engine the count describes | 49ac8ef1d5b9c21b |
-| Age of that measurement | 134 min |
+| Age of that measurement | 137 min |
 | Clean across **all** engines | **41** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -50,7 +50,7 @@ refuted by measurement: Google honours `w:lineRule="exact"`.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dB-09 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (80 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -130,12 +130,12 @@ refuted by measurement: Google honours `w:lineRule="exact"`.
 
 | | |
 |:--|:--|
-| Slot window | 00:17 → running · 24 min |
+| Slot window | 00:17 → 00:43 · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 45 |
+| Tool beats | 50 |
 | Longest silence | **11.9 min** — from 00:23:32, after `Stage C, 18_displacement: probing the Google-only vertical inflation (` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **17 min of 23 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **19 min of 26 = 74%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -143,7 +143,7 @@ refuted by measurement: Google honours `w:lineRule="exact"`.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `##########` |
 | measure or build - a conversion, screen or compile writes no beacon | **11 min** | `############` |
 ## Best results this round
 
