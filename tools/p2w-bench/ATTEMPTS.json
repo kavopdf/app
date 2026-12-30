@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 70,
+  "attempts": 71,
   "first_seen": null,
   "history": [
    {
@@ -1191,10 +1191,15 @@
     "outcome": "kept",
     "reason": "attempt 71 (30 Dec, this run): THE BOX-EXACT ARM'S DOCUMENT SCOPE WIDENED FROM no-wps:wsp TO no-anchored-text, CAPPED AT 18 PT FOR THE WIDENED SET ONLY (a document admitted at HEAD keeps its size range; the Arial auto-box arm stays anchor-free). 4 of 244 word/document.xml moved: 315_gazette_notification, 316_contract_with_schedules, 370_offer_letter, 405_sheet_music_lyrics. All 4 measured in Google + LibreOffice (release p2w-att71-widecap-30dec, suffix att71widecap30decA): 405 37/42 -> 38/42 (+46_text_crossing_rule), 316 n_out 30 -> 19 worst 34.3 -> 9.8, 370 26 -> 24 worst 15.8 -> 10.7, 315 stays CLEAN 42/42; 0 Google check lost, 0 page-count refused. LO checks unchanged on all 4; LO share5 rises 315 4.23 -> 5.21 and 370 6.14 -> 8.61 (the 0.2*(lineTw-r_g*size) baseline term attempt 65 justified), both named in DEBT-JUSTIFIED.json in this commit and the debt frozen. docx table re-measured 243/243 on tree engine 617f6a1e08ffe11c, measure_gate READY, regress.py --stamp/--check PASS, txt gate PASS. Google clean 40 of 244, LO 76, refused 0/0.",
     "total": null
+   },
+   {
+    "at": "2026-12-30 16:41",
+    "outcome": "reverted",
+    "reason": "attempt 72 (30 Dec, this run): THE BOX-EXACT FLOW ARM'S FACE TABLE WIDENED TO THE SUBSTITUTED FACES THE CORPUS CARRIES - Arial 1.1499, Times New Roman 1.1499, Courier New 1.1328 (the 03 Dec measured Google line boxes; attempt 67's cell-arm whitelist used the same three). DocxWriter.boxExactExactEm now returns an em for those faces, so the exact-branch construct writes w:before=pitch-r_g*size, w:line=r_g*size there too. Engine a1f993a2f1309230, 244/244 converted (2.0 min), 16 of 244 word/document.xml moved. ALL 16 measured in Google and LO (release p2w-att72-faceexact-30dec, suffix att72faceexact30decA, 0 refused): checkbox-blank-05 39/42 -> 42/42 CLEAN (+1 clean, 40 -> 41); 20_numbered_list_separate_column_txtpos 36 -> 38 (-18_displacement,-23_line_pitch); 411 39 -> 40 (-18_displacement); 412 39 -> 41; 416 39 -> 41; 602 39 -> 40; 69_two_col 31 -> 33; gst-invoice-horizontal-rules-only 32 -> 34; 417/66/academic-paper/policy-2col unchanged. BUT THREE DOCUMENTS GOT WORSE: 600_reviewed_invoice_with_annotations 39/44 -> 38/44 (+59_shape_anchor), 65_two_col_full_width_figure_caption 34/42 -> 33/42 (+23_line_pitch), magazine-2col-pullquote-spanning 33/42 -> 32/42 (+47_margins); legal-lineno-table-04 39/47 -> 39/47 (+59_shape_anchor, -43_within_10pt_x, net 0). regress.py --check REFUSED: '3 document(s) fail MORE of Google's 42 checks than the committed results'. No structural narrowing separates the losers from the winners: losers span wide (600) and excluded (65, legal-lineno, magazine) scope and Arial-only (600) and TNR+Arial and TNR+Courier; sizes overlap (losers 6.5-20 pt, winners 7-16 pt); the 4 losers' checks gained (59_shape_anchor x2, 23_line_pitch, 47_margins) do not name one site. REVERTED: DocxWriter restored, engine 617f6a1e08ffe11c rebuilt, 244/244 reconverted, 0 of 244 word/document.xml differ from HEAD, gverify/gverify-lo records restored from git. Google clean 40 of 244, LO 76 of 244, refused 0/0 both."
    }
   ],
   "last": "30 Dec 15:35",
-  "last_attempt": "2026-12-30T08:29Z",
+  "last_attempt": "2026-12-30T11:11Z",
   "last_engine": "939dea2b5",
   "last_moved": 6,
   "last_moved_from": "google",
@@ -1270,7 +1275,8 @@
    "reverted",
    "kept",
    "reverted",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
