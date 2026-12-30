@@ -2958,3 +2958,7 @@ available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALT
 zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
 prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
 cron(action="resume", cron_id=...).
+
+**After the pass was written.** At 00:06:45 IST the 23:17 run released the slot itself (commit
+da97f5618, "release: fixer frees the slot"); status.py now reads IDLE - no fixer claim - the slot is
+free.
