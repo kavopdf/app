@@ -1,7 +1,7 @@
 {
-  "baseline_doing": "p2w.py: scoring legal-pleading-us-02 (6 in this pass)",
-  "baseline_doing_since": 1798620535.749956,
-  "baseline_last_beat": 1798620535.7499564,
+  "baseline_doing": "p2w.py: scoring one-page-rotated-180-degrees (8 in this pass)",
+  "baseline_doing_since": 1798620552.441237,
+  "baseline_last_beat": 1798620552.4412374,
   "baseline_started": 1798619849.3853855,
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
