@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 12:42 |
-| ended | still running |
-| how it ended | - |
+| ended | 14:45 |
+| how it ended | released |
 | plan | Stage C is open (refusals 0/0, snapshot CLEAR); take a Stage C class - the 47_margins lead-tab guards or the 18_displacement insideH three-term arm are the two evidence-backed candidates (see FINDINGS/30DEC-47_MARGINS-ATT3..., FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS...) |
 
 ## The picture, in the words of the run that left it
@@ -30,7 +30,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 113 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
 
 ## Agents deployed and not yet accounted for
 
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `19:32` agent deployed: 18_displacement / B - is the residual on the 48 solo-18 documents a table-top offset, and what engine-
 - `23:34` attempt 64 on 18_displacement -> kept (18/244 moved)
 - `23:37` agent deployed: 18_displacement / A - constant-vs-ramp census of the 49 solo-18 documents
 - `23:42` agent deployed: 18_displacement / B - shape census of the 49 solo-18 displacement records (constant vs ramp, step in p
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:30` agent landed: 45_char_accuracy / B -> FINDINGS/30DEC-45-CHAR-ACCURACY-CAUSE-CENSUS-30DEC-agent.md
 - `12:56` agent deployed: Stage D / A - audit of stale docx-stamp claims after the catch-up: measure_gate READY, regress
 - `12:56` agent deployed: 18_displacement / B - read HYPOTHESES.md + recent FINDINGS for Stage C candidates: 18_displacement ins
+- `14:44` attempt 69 on 18_displacement -> reverted (6/244 moved)
 
 ## Where the rest of the state lives
 

@@ -1,7 +1,3 @@
-| 25 Dec 07:09 | fixer | slot claimed - fixer running |
-| 25 Dec 08:16 | fixer | slot claimed - fixer running |
-| 25 Dec 08:16 | fixer | slot claimed - fixer running |
-| 25 Dec 08:16 | fixer | slot claimed - fixer running |
 | 25 Dec 08:16 | fixer | slot claimed - fixer running |
 | 25 Dec 08:16 | fixer | slot claimed - fixer running |
 | 25 Dec 08:16 | fixer | slot claimed - fixer running |
@@ -198,3 +194,7 @@
 | 30 Dec 10:56 | fixer | slot claimed - fixer running |
 | 30 Dec 12:07 | fixer | slot claimed - fixer running |
 | 30 Dec 14:07 | baseline | slot claimed - baseline running |
+- 30 Dec 14:44 fixer released with 0 agent(s), fewer than the two the brief requires.
+- 30 Dec 14:44 fixer released with 0 agent(s), fewer than the two the brief requires.
+| 30 Dec 14:44 | fixer | attempt 18_displacement -> reverted (6/244 moved) |
+- 30 Dec 14:44 fixer released with 0 agent(s), fewer than the two the brief requires.

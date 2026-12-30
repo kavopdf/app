@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 67,
+  "attempts": 68,
   "first_seen": null,
   "history": [
    {
@@ -1184,10 +1184,15 @@
     "outcome": "reverted",
     "reason": "attempt 68 (30 Dec): THE CELL ARM'S SCOPE WIDENED TO THE CHARGE MODEL'S OWN CONDITION - line < box. boxExactCellEm gated on lineTw <= 0.5*box (attempt 68's hairline scope); Google charges max(w:line, box), so HEAD drifts (box - line) on ANY cell paragraph whose w:line is below the face's box. 41 documents carry such paragraphs (0.5*box < line < box), 15 of them solo 18_displacement (301_lab_report_panel 62 paragraphs DejaVuSans 8pt w:line=189 box 9.72pt, 320_balance_sheet_statutory 64, 325_demat_holdings_statement 72, 306 74). Construct unchanged (before'=pitch-box, line'=box), only the gate changed to lineTw >= boxTw. Engine bc97c3009316efaa, 244/244 converted, 35 of 244 word/document.xml moved. ALL 35 measured in Google and LO (gcheck release p2w-att68-celllinebox-30dec, suffix att68cellbox30dec, 2 chunks, 0 refused): 0 CLEAN gained, 0 Google checks gained, 0 LOST, 0 LO checks changed. Displacement moved only by 0.1-0.5 pt (300 65.5->64.7, 383 36.7->34.6, 362 7.7->7.4) - below the 2.45 pt tolerance at 7 pt and below the page budget everywhere. REVERTED (Google flat is not a reason to keep an arm): engine 748d29186d4dd1ee restored, 244/244 reconverted, docxml-moved 0, both stores restored.",
     "total": 244
+   },
+   {
+    "at": "2026-12-30 13:59",
+    "outcome": "kept",
+    "reason": "attempt 69 (30 Dec, this run): THE BOX-EXACT ARM'S DOCUMENT SCOPE WIDENED FROM no-wp:anchor TO no-wps:wsp (DocxWriter.java:2315). A picture anchor (pic:pic) encloses no text, so 59_shape_anchor cannot be broken by the arm's constant first-line shift, while a drawn shape (wps:wsp) can. 1 of 244 word/document.xml moved: 415_inline_images (2 pic anchors, no wsp). Measured in Google + LibreOffice (release p2w-wspscope-30dec, suffix wspscope30decA): 415_inline_images 41/42 -> 42/42 CLEAN in Google and 42/42 in LibreOffice. Google clean 39 -> 40 of 244, LO 76, refused 0/0. docx table re-measured 243/243 on the tree engine (7bea03028c7a2966), gate.py OK, regress.py --stamp + --check PASS, txt gate PASS. FIRST TRY WAS TOO WIDE AND WAS REFUSED: the same scope as no-w:txbxContent moved 9 docxml and gave 415 CLEAN + 405 +1 + 600 47_margins, but regress.py --check REFUSED it on 2 documents newly failing Google 59_shape_anchor (600, checkbox-blank-05) and checkbox-blank-05 lost 3 LO checks - both carry wps:wsp shapes; all 9 records were reverted and the store restored before the narrower scope was built."
    }
   ],
   "last": "30 Dec 04:27",
-  "last_attempt": "2026-12-29T22:11Z",
+  "last_attempt": "2026-12-30T08:29Z",
   "last_engine": "0418e9386",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -1260,7 +1265,8 @@
    "kept",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
@@ -1740,7 +1746,7 @@
   "state": "open"
  },
  "47_margins": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -1767,17 +1773,23 @@
     "at": "2026-12-30 05:39",
     "outcome": "kept",
     "reason": "a flow paragraph whose FIRST run opens with spaces is placed by a w:tab stop at the run's ink x (the lead-tab mechanism, which required i>0 and runs.size()>1 and so excluded it); the tab run carries the run's own rPr; 7 of 244 docxml moved; 392_statistical_console_output 41/42 -> 42/42 CLEAN in Google, 380_runbook 38->39 and 383_api_docs 42->43 (47_margins cleared on both), Google clean 38->39, LO clean 76, refused 0/0"
+   },
+   {
+    "at": "2026-12-30 12:48",
+    "outcome": "reverted",
+    "reason": "attempt 4: released the !ctx.inColumn lead-tab guard and made the tab pos cell-relative (r.x - cellLeftPt) for in-column runs - built, whole corpus converted (244/244), corpus-changed --list 0 of 244 docxml moved: no in-column flow paragraph meets the lead-tab shape, so that guard excludes none of the 18 excluded documents; reverted, engine back on 5ff76e96"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-30T00:09Z",
+  "last_attempt": "2026-12-30T07:18Z",
   "last_engine": "75491a72",
   "last_moved": 1,
   "last_moved_from": "google",
   "last_total": 243,
   "outcomes": [
    "kept",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "pending_moved": 1,
   "reason": "a centred line whose face the reader lacks is placed by w:ind at the page's own x instead of by w:jc; DejaVu only, subset tag stripped; 317_rti_response 41/42 -> 42/42 in Google, 313/321/362/394 unmoved at 42/42",
@@ -1923,6 +1935,62 @@
    "kept"
   ],
   "state": "open"
+ },
+ "INSTRUMENT_lo_store_docxml_stamp": {
+  "attempts": 1,
+  "first_seen": "2026-12-30 11:28",
+  "history": [
+   {
+    "at": "2026-12-30 11:28",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/gverify.py"
+     ],
+     "last_engine_commit": "5ff76e96bfc1f1db"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "STAGE D instrument fix (30 Dec, commit 84b9b21e3): 0 of 244 LibreOffice store records carried `docxml`, so gverify._record_current could only compare the engine string and every engine change made the whole LO store stale (after the 47_margins attempt-3 landing: google 244/244 current on the tree engine, libreoffice 0/244). collect_lo wrote its row via verify_google.py --json and never stamped docxml; the Google half does. Patched collect_lo to write docxml = _docxml_sha(name, docx) over the .docx actually converted. Verified on 06_rect_paid_stamp_red_transparent: docxml written, _record_current True. No document changed; no verdict changed.",
+    "total": 244
+   }
+  ],
+  "last": "2026-12-30 11:28",
+  "last_attempt": "2026-12-30 11:28",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "STAGE D instrument fix (30 Dec, commit 84b9b21e3): 0 of 244 LibreOffice store records carried `docxml`, so gverify._record_current could only compare the engine string and every engine change made the whole LO store stale (after the 47_margins attempt-3 landing: google 244/244 current on the tree engine, libreoffice 0/244). collect_lo wrote its row via verify_google.py --json and never stamped docxml; the Google half does. Patched collect_lo to write docxml = _docxml_sha(name, docx) over the .docx actually converted. Verified on 06_rect_paid_stamp_red_transparent: docxml written, _record_current True. No document changed; no verdict changed.",
+  "state": "open",
+  "status": "OPEN"
+ },
+ "INSTRUMENT_lo_store_remeasured_on_tree_engine": {
+  "attempts": 1,
+  "first_seen": "2026-12-30 11:28",
+  "history": [
+   {
+    "at": "2026-12-30 11:28",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/gverify.py"
+     ],
+     "last_engine_commit": "5ff76e96bfc1f1db"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "STAGE D measurement catch-up (30 Dec, commit 1a7dce016): re-measured the LibreOffice half of all 244 documents on the engine in the tree 5ff76e96bfc1f1db with gverify.py --lo-stale (244 of 244 current, was 0 of 244). LO clean 76 measured on THIS engine + 0 carried (was 0 measured + 76 carried), 0 refused. Diff of old vs new LO verdicts: 0 worse, 0 better. regress.py --check went from CANNOT CERTIFY (76 clean documents unmeasured on this engine) to PASS. Google unchanged: 39 of 244 clean, 244 of 244 current.",
+    "total": 244
+   }
+  ],
+  "last": "2026-12-30 11:28",
+  "last_attempt": "2026-12-30 11:28",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "STAGE D measurement catch-up (30 Dec, commit 1a7dce016): re-measured the LibreOffice half of all 244 documents on the engine in the tree 5ff76e96bfc1f1db with gverify.py --lo-stale (244 of 244 current, was 0 of 244). LO clean 76 measured on THIS engine + 0 carried (was 0 measured + 76 carried), 0 refused. Diff of old vs new LO verdicts: 0 worse, 0 better. regress.py --check went from CANNOT CERTIFY (76 clean documents unmeasured on this engine) to PASS. Google unchanged: 39 of 244 clean, 244 of 244 current.",
+  "state": "open",
+  "status": "OPEN"
  },
  "INSTRUMENT_lo_store_row_carried_no_name": {
   "attempts": 1,
@@ -8652,7 +8720,7 @@
   "why": "reached 3 attempts without closing"
  },
  "t01_word_accuracy": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -8710,25 +8778,40 @@
     "pending_moved": 1,
     "reason": "measured on a dirty tree - not credited; commit and re-record",
     "total": 244
+   },
+   {
+    "at": "2026-12-30 10:19",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "30dec fixer: .txt carries the row-mate its owner never took - eq-inline-01 t01_word_accura"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "txt-only: buildPara merges a row-mate whose owner never took it into the owner's .txt line (p.lines) instead of dropping it - eq-inline-01 t01_word_accuracy 92.3 -> 100.0, .txt clean 242 -> 243 of 244, txt gate PASS (2 improved, 0 worse), 0 of 244 word/document.xml moved",
+    "total": 244
    }
   ],
-  "last": "23 Dec 05:40",
-  "last_engine": "d891234b6",
-  "last_moved": 5,
+  "last": "30 Dec 10:19",
+  "last_engine": "d23f6d70a",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
+   "kept",
    "kept",
    "kept",
    "kept",
    "kept"
   ],
   "pending_moved": 1,
-  "reason": "attempt 2 on the same row, different approach after attempt 1 proved the same-span rule finds nothing on a split line. Added two measured shapes: zero-advance phantom at its span trailing edge with an inked twin on the same baseline (tamil U+0B95, phantom at 418.60 w=0, twin at 428.29 w=9.394, different PyMuPDF line), and the ActualText text-mode excess (Counter(get_text)-Counter(rawdict)={'U+0BAE':1}). t07 subtraction floored at 1 so the census cannot delete a character the .txt carries and make t07 report it INVENTED. script-tamil-01 2->0. Full corpus: 1 better, 0 worse. txt 238->239 of 244. commit 56280d53e",
+  "reason": "txt-only: buildPara merges a row-mate whose owner never took it into the owner's .txt line (p.lines) instead of dropping it - eq-inline-01 t01_word_accuracy 92.3 -> 100.0, .txt clean 242 -> 243 of 244, txt gate PASS (2 improved, 0 worse), 0 of 244 word/document.xml moved",
   "reasons": [
    "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean).",
    "the t01/t03/t07 charges on the 4 scan-* and 3 hand-note-* documents were the STALE instrument, not the .txt: restamp_txt.py with the current verify_txt.py scores all 7 clean and 0 documents newly failing. 231/244 clean, 13 failing.",
    "zero-advance glyph beside its own twin added to the dup_chars census in glyph_truth(); t01 and t07 both subtract that census. script-bengali-02, script-kannada-05, script-malayalam-06 all 2->0 failing checks. Full-corpus diff: 3 better, 0 worse. txt 235->238 of 244. commit 380b4ef93",
-   "attempt 2 on the same row, different approach after attempt 1 proved the same-span rule finds nothing on a split line. Added two measured shapes: zero-advance phantom at its span trailing edge with an inked twin on the same baseline (tamil U+0B95, phantom at 418.60 w=0, twin at 428.29 w=9.394, different PyMuPDF line), and the ActualText text-mode excess (Counter(get_text)-Counter(rawdict)={'U+0BAE':1}). t07 subtraction floored at 1 so the census cannot delete a character the .txt carries and make t07 report it INVENTED. script-tamil-01 2->0. Full corpus: 1 better, 0 worse. txt 238->239 of 244. commit 56280d53e"
+   "attempt 2 on the same row, different approach after attempt 1 proved the same-span rule finds nothing on a split line. Added two measured shapes: zero-advance phantom at its span trailing edge with an inked twin on the same baseline (tamil U+0B95, phantom at 418.60 w=0, twin at 428.29 w=9.394, different PyMuPDF line), and the ActualText text-mode excess (Counter(get_text)-Counter(rawdict)={'U+0BAE':1}). t07 subtraction floored at 1 so the census cannot delete a character the .txt carries and make t07 report it INVENTED. script-tamil-01 2->0. Full corpus: 1 better, 0 worse. txt 238->239 of 244. commit 56280d53e",
+   "txt-only: buildPara merges a row-mate whose owner never took it into the owner's .txt line (p.lines) instead of dropping it - eq-inline-01 t01_word_accuracy 92.3 -> 100.0, .txt clean 242 -> 243 of 244, txt gate PASS (2 improved, 0 worse), 0 of 244 word/document.xml moved"
   ],
   "requeues": 0,
   "skipped_at": "23 Dec 05:29",
@@ -9042,7 +9125,7 @@
   "why": "re-opened 2026-12-29T11:55Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing"
  },
  "txt:eq-inline-01": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -9102,16 +9185,22 @@
     "at": "2026-12-29 17:25",
     "outcome": "reverted",
     "reason": "ATTEMPT 4 (29 Dec fixer, this run) - THE STARTCLUSTER GUTTER BOUND: the fallback column detector that exists for 'a page where the columns are already separate lines, so no line spans anything' had never enforced that premise. eq-inline-01's single column of prose has wide-gap equation fragments starting at 319-347 and 409-487, the clusters read as two columns, a gutter lands at 378.17, the line 's = ut + 1at2. Eliminating ... gives v2 = u2 + 2as, which is' is cut there into three segments, the tail becomes a row-mate of a line that is not the first of its paragraph and 'if (line.mate) continue;' drops it (19 source words lost). CHANGE: PdfToWord.java startcluster block - a bound more than a quarter of the page's lines cross (l.x < b-2 && l.right > b+2) is refused. BUILT engine 38b116aec49e3c35, corpus 244/244 converted 2.4 min, 14 of 244 word/document.xml moved. .txt: eq-inline-01 verify_txt 9 passed 3 abstained PASS (t01 92.3 -> 100.0), txt gate 'no document worse'. GOOGLE (gcheck tag p2w-guttercross-29dec suffix guttercross29decA, 13 of 14 measured, 1 not measured): eq-inline-01 34->33, 70_magazine_drop_cap_photo_caption 42->41 (clean -> 18_displacement), checkbox-mixed-07 42->41 (clean -> 18_displacement), 78_mixed_english_devanagari_line 36->35, table-of-contents-dot-leaders 40->37; gains 28_value_overflows_cell_txtpos 38->39 and checkbox-blank-05 39->42 CLEAN. REVERTED: five Google regressions, two of them a clean document made unclean - Google decides (OWNERSHIP 4t). A narrower threshold cannot separate them: the crossing fractions overlap (eq-inline 11/36 = 30.6 %, the five regressions 30-62 %, the two gains 35.6 % and 41 %) and the endNear==0 && startNear==0 signature is shared by eq-inline-01 and checkbox-mixed-07 (which regressed). What this proves: the gutter IS the mechanism that loses the 19 words, and no threshold on the crossing fraction isolates it."
+   },
+   {
+    "at": "2026-12-30 10:20",
+    "outcome": "kept",
+    "reason": "txt-only merge of the orphaned row-mate into the owner's .txt line (p.lines): t01_word_accuracy 92.3 -> 100.0, .txt clean 242 -> 243 of 244"
    }
   ],
   "last": "24 Dec 11:08",
-  "last_attempt": "2026-12-29T11:55Z",
+  "last_attempt": "2026-12-30T04:50Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
    "lead",
    "lead",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "pending_moved": 1,
   "reason": "ATTEMPT 3 of 3 (24 Dec, this run) - THE CLAIMED FLAG. Change: PdfToWord.toParagraphs claim loop set b.mate=true (a CLAIM treated as an attachment) -> new Line.claimed; mate is set only in addRowMates where a row-mate is really attached, so a claimed line whose owner never started a one-line paragraph is no longer skipped by the grouping loop. Built 8 s (engine 352e71db1a80d162), corpus converted 244/244 in 4.2 min: 6 .docx changed (041122-Account_Opening_Form, 67_two_col_with_sidebar, 69_two_col_legal_numbered_clauses, Account_Opening_Form_Fillable_filled, eq-inline-01, eq-integral-04). TXT GATE: 240 -> 238 clean of 244 (WORSE). eq-inline-01 t01_word_accuracy is FIXED but t04_structure now FAILS (36 lines vs 33 at HEAD, ceiling 34.5), and two new failures appear: 69_two_col_legal_numbered_clauses and eq-integral-04 both t12_word_invention. Reverted.",
@@ -9121,12 +9210,12 @@
    "ATTEMPT 3 of 3 (24 Dec, this run) - THE CLAIMED FLAG. Change: PdfToWord.toParagraphs claim loop set b.mate=true (a CLAIM treated as an attachment) -> new Line.claimed; mate is set only in addRowMates where a row-mate is really attached, so a claimed line whose owner never started a one-line paragraph is no longer skipped by the grouping loop. Built 8 s (engine 352e71db1a80d162), corpus converted 244/244 in 4.2 min: 6 .docx changed (041122-Account_Opening_Form, 67_two_col_with_sidebar, 69_two_col_legal_numbered_clauses, Account_Opening_Form_Fillable_filled, eq-inline-01, eq-integral-04). TXT GATE: 240 -> 238 clean of 244 (WORSE). eq-inline-01 t01_word_accuracy is FIXED but t04_structure now FAILS (36 lines vs 33 at HEAD, ceiling 34.5), and two new failures appear: 69_two_col_legal_numbered_clauses and eq-integral-04 both t12_word_invention. Reverted."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-29T11:55Z",
+  "reset_at": "2026-12-30T04:50Z",
   "skipped_at": "24 Dec 11:08",
-  "state": "skipped",
+  "state": "open",
   "status": "OPEN",
   "suspect": 1,
-  "why": "re-opened 2026-12-29T11:55Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-30T04:50Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-29T11:55Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "txt:eq-matrix-05": {
   "attempts": 2,

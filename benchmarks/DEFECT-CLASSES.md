@@ -36,7 +36,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 |---|---|---|---|---|---|---|---|
 | 1 | `Prakashan_Print_Fidelity_Handbook` | content-missing-partly-replaced | 68.16 | 276.48 | 9 | OPEN | - |
 | 2 | `69_two_col_legal_numbered_clauses` | content-missing-nothing-in-its-place | 3.38 | 19.68 | 1 | OPEN | - |
-| 3 | `392_statistical_console_output` | content-missing-nothing-in-its-place | 1.68 | 5.28 | 1 | OPEN | - |
+| 3 | `392_statistical_console_output` | content-missing-nothing-in-its-place | 1.57 | 5.28 | 1 | OPEN | - |
 | 4 | `312_affidavit_stamp_paper` | content-partly-lost-and-displaced | 64.13 | 49.92 | 1 | OPEN | - |
 | 5 | `391_survey_questionnaire_grid` | content-missing-partly-replaced | 17.98 | 11.04 | 1 | OPEN | ink absent, position clean |
 | 6 | `041122-Account_Opening_Form` | content-missing-nothing-in-its-place | 99.02 | 929.76 | 9 | OPEN | - |
@@ -233,7 +233,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 197 | `411_nested_xobject_transforms` | none | 0.00 | 1.44 | 1 | FIXED | no defect |
 | 198 | `412_page_labels_roman` | none | 0.00 | 0.00 | 1 | FIXED | no defect |
 | 199 | `414_transparency_softmask` | none | 0.06 | 2.88 | 1 | FIXED | no defect |
-| 200 | `415_inline_images` | none | 0.00 | 0.00 | 1 | FIXED | no defect |
+| 200 | `415_inline_images` | none | 0.01 | 2.88 | 1 | FIXED | no defect |
 | 201 | `43_red_stamp_over_black_text` | none | 0.01 | 3.36 | 1 | FIXED | no defect |
 | 202 | `47_grey_body_black_headings` | none | 0.00 | 2.40 | 1 | FIXED | no defect |
 | 203 | `48_form_coloured_border_coloured_values` | none | 0.00 | 1.92 | 1 | FIXED | no defect |
