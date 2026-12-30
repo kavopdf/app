@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-30T06:55:04",
- "engine": "d23f6d70a",
+ "ran_at": "2026-12-30T08:23:41",
+ "engine": "d23f6d70a+241ea371a9",
  "layers": {
   "ground_truth": {
    "status": "pass",
@@ -10,7 +10,7 @@
    ]
   },
   "measurement": {
-   "status": "exit124",
+   "status": "ok",
    "docs_with_result": 243,
    "of": 243,
    "complete": true
@@ -32,6 +32,11 @@
    ]
   }
  },
+ "signatures": [
+  "[08:25:36]   content-loss    23 docs  median share@1px  67.1%",
+  "[08:25:36]   displacement   106 docs  median share@1px  40.0%",
+  "[08:25:36]   clean           82 docs  median share@1px  17.3%"
+ ],
  "round": 1,
  "ratchet": {
   "status": "compared",

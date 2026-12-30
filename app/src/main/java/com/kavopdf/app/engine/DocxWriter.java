@@ -2312,7 +2312,7 @@ public final class DocxWriter {
         // not 244. Measured 29 Dec: the arm gains 310/313/321 and costs 312_affidavit_stamp_paper
         // 59_shape_anchor, the only document of the 26 it moved that carries anchors among the
         // documents it makes clean.
-        if (boxExactOn() && LINE_MODE == 0 && !documentXml.contains("wp:anchor")) {
+        if (boxExactOn() && LINE_MODE == 0 && !documentXml.contains("wps:wsp")) {
             boxExactDocOk = true;
             Ctx ctx2 = new Ctx();
             ctx2.docName = ctx.docName;
