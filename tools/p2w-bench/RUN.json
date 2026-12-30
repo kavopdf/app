@@ -1,18 +1,11 @@
 {
- "agents": [
-  "StagA-01",
-  "18_dB-05",
-  "18_dA-70: shape-enclosing predicate for the 18_displacement ",
-  "18_dB-71: anchor-offset compensation viability for the box-e"
- ],
- "attempts": 2,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1798619849.3853855,
+ "started": "14:07",
+ "window_for_claim": 1798619849.3853855,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "12:02",
- "started_ts": 1798612348.9509947
+ "agents": [],
+ "docs_improved": 0
 }
