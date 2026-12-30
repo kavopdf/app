@@ -11509,3 +11509,4 @@
 {"t": 1798614709.0581267, "ist": "12:41:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798614752.8536596, "ist": "12:42:32", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798614752.8869884, "ist": "12:42:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614797.2523575, "ist": "12:43:17", "ev": "beat", "d": "Stage C: 47_margins attempt 4 - releasing the !ctx.inColumn lead-tab guard (tab pos relative to the cell) and measuring"}
