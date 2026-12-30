@@ -1,30 +1,8 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 00:17 → 00:43 IST · 26 min**
+**31 Dec 2026 · slot 01:03 -> running IST · 34 min**
 
-
-## The headline, in the run's own words
-
-**STAGE C. Google refused 0 of 244, LibreOffice refused 0 of 244, GATE-SNAPSHOT CLEAR (68 frozen,
-0 still open). Google clean 41 of 244, LibreOffice 76 of 244, .txt 243 of 244 - unchanged: nothing
-landed this run, and no document got worse.**
-
-**Attempt 83 on `18_displacement`, reverted.** Google sizes a styled paragraph's line box from the
-paragraph style's `w:sz`, not from the run's - measured on `342_packing_list` with seven
-one-document Google renders: HEAD control median dy 14.82 pt, `Heading1` style `w:sz` 32 -> 26 reads
-11.61 pt. Worth 3.3 pt on a 14.8 pt displacement; a corpus-wide version moves 103 documents toward
-zero and 42 away with no docx-visible predicate. NOT LANDED.
-
-**Two sub-agents, both landed in HANDOFF.json.** (1) heading-style exposure census over the 244
-built `.docx`: 148 documents carry the construct, 103 improve / 42 worsen, no predicate. (2) a
-131-feature discriminant search, 50 solo-18 vs 41 clean: the separation is document type, not a
-mechanism - the displacement has the same sign inside and outside table cells in 34 of 34 documents,
-is page-wide rather than accumulated, and its one mechanism-shaped candidate (`fsp_exact`) was
-refuted by measurement: Google honours `w:lineRule="exact"`.
-
-**0 rows closed, 1 attempt, 0 of 244 `word/document.xml` moved, engine unchanged
-`49ac8ef1d5b9c21b`.** Commits `fa1fd8fdb`, `08de9c0ea`, `e51178149` pushed. selfcheck `--save` exit 0.
-
+> **Stage C, refusals 0 on both renderers, gate snapshot CLEAR.** Google clean **41 of 244**, LibreOffice **76 of 244**, .txt **243 of 244**. One patch landed: the .txt ratchet was inert and the gate exited 0 on it. One attempt (84) on `18_displacement`, not landed.
 
 ## Clean count
 
@@ -33,7 +11,7 @@ refuted by measurement: Google honours `w:lineRule="exact"`.
 | **Documents clean in Google (every applicable check)** | **41** |
 | **Clean - every check offered, derived by truthnow.py** | **41** of 244 |
 | Engine the count describes | 49ac8ef1d5b9c21b |
-| Age of that measurement | 137 min |
+| Age of that measurement | 190 min |
 | Clean across **all** engines | **41** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -50,7 +28,7 @@ refuted by measurement: Google honours `w:lineRule="exact"`.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (80 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -68,9 +46,13 @@ refuted by measurement: Google honours `w:lineRule="exact"`.
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:35 | **reverted** | None/None | attempt 83 (31 Dec, this run): THE PARAGRAPH STYLE'S w:sz IS THE LINE BOX GOOGLE LAYS. Seven one-document Google renders of 342_packing_list through gone.py (--no-collect, --allow-foreign, kept under /scratch/work/exp), each a single byte edit of the built docx, measured with gdisp.py against the so |
+| 01:26 | **reverted** | None/None | attempt 84 (31 Dec, this run): THE BOLD RUN IN A TABLE CELL AND THE SPACER BOX, measured on 342_packing_list with ten live Google renders (release p2w-att84-342-31dec, gone.py --no-collect --allow-foreign) plus one local LibreOffice render. (1) A table row whose cell runs are BOLD is content-driven  |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **Stage C, and the only class that blocks it is `18_displacement`.** 194 of 244 documents fail it and
 > 50 fail nothing else. Both refusal counts are 0 and the gate snapshot is CLEAR, so the stage is open;
@@ -112,7 +94,7 @@ refuted by measurement: Google honours `w:lineRule="exact"`.
 
 | | |
 |:--|:--|
-| Measured | **2026-12-30 23:12** |
+| Measured | **2026-12-31 01:35** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -123,19 +105,19 @@ refuted by measurement: Google honours `w:lineRule="exact"`.
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-05` | does removing the heading styles w:sz move Google di | 00:40 | - | - |
-| `18_dB-09` | which docx-visible feature separates the 50 solo-18  | 00:40 | - | - |
+| `18_dA-06` | docx-visible predicate separating the 50 solo-18 doc | 01:37 | - | - |
+| `txtB-01` | is the .txt ratchet gated or inert - RATCHET-TXT.jso | 01:37 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:17 → 00:43 · 26 min |
+| Slot window | 01:03 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 50 |
-| Longest silence | **11.9 min** — from 00:23:32, after `Stage C, 18_displacement: probing the Google-only vertical inflation (` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **19 min of 26 = 74%** - every minute outside a tool call; a run that is working calls tools |
+| Longest silence | **14.5 min** — from 01:12:12, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **22 min of 34 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -143,8 +125,8 @@ refuted by measurement: Google honours `w:lineRule="exact"`.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -166,4 +148,56 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+## This run — what was found and what landed
+
+**LANDED: the .txt ratchet was inert and the gate exited 0 on it.** `txt/RATCHET-TXT.json` carried
+`instrument.sha 18d2c574309a` against the live universe `2721671832e0`, so `txt_rank.py:236` set
+`stale` and skipped the whole comparison (`:238`) and the mark-raising (`:253`), returned 3, and
+`txt_gate.py`'s `--score` branch printed "the txt ratchet did NOT COMPARE" and then fell through to
+`return 0`. The one scheduled caller (`gverify.py`) discards its output. Proof it was not comparing:
+the marks held 240 same / **4 better** / 0 worse against `RANKING-TXT.csv`. A .txt document going
+0 -> 1 failing would have been reported and exited 0.
+
+* `txt_gate.py` — `score_rc = r.returncode` carried to the exit code. Measured: `--score 1` exited
+  **0** before, **3** after.
+* marks reset with `txt_marks_reset.py --reason ...`: archived to `RATCHET-TXT-20261230T200235.json`,
+  stamped `2721671832e0`, 244 documents re-marked (0 worse, 4 better — no high-water mark lost).
+  `txt_marks_reset.py --show` now reads **IN STEP**; `txt_gate.py --score 1` prints
+  `ratchet: no document got worse`, exits 0.
+* commit `ff82f6611`, pushed. `regress.py --check` PASS, `selfcheck.py --save` exit 0, commit gate PASS.
+
+**NOT LANDED: attempt 84 on `18_displacement`** — 13 live Google renders on `342_packing_list`
+(release `p2w-att84-342-31dec`, `gone.py --no-collect --allow-foreign`) plus one local LibreOffice
+render; nothing in `app/` changed, no store record written.
+
+* **A bold run in a table cell makes Google's row 5.16 pt taller** (new): the header row is 21.0 pt
+  in Google where the same row without `w:b` is 16.0, and LibreOffice lays both at 16.0. Content-driven
+  (`trHeight 400` -> 21.0, `trHeight 40` -> 21.0, `w:before 78 -> 0` -> 17.0). Three levers fail:
+  `w:line 165 -> 20` (21.0), header cells to `line=240 auto` (page 14.82, identical to HEAD),
+  `rFonts -> Verdana` (21.0), paragraph-mark `w:sz 2` (21.0). Only the run's own size moves it
+  (`w:sz 14 -> 12` -> 16.0).
+* **A plain cell row = trHeight + the two 0.375 pt border strokes** (16 -> 16.75), Google-only —
+  LibreOffice lays the same bytes at 16.0 five times over. That is the +0.50 pt per row of the profile,
+  and `trHeight` cannot buy it back without breaking LibreOffice.
+* **The table spacer costs Google 10.83 pt against the 7.80 the engine intends** — deleting it takes
+  median dy 14.82 -> 3.99 (attempt 76's 1.87 + 1.73*L, reproduced on a second document). 47 of the 50
+  solo-`18_displacement` documents carry one; 37 carry a bold cell row.
+* Best arm: spacer deleted + header bold removed -> median 1.17, dy within +-1.7 across the table, but
+  **16 runs over tolerance against a budget of 3** — not clean, so not landed.
+
+**Sub-agents: 2, both returned.** (A) the docx construct census — corrected the comparison set (50 pass
+`18_displacement`, 194 fail, so 50 vs 50) and found the one clean separator: a table-cell paragraph
+written `w:lineRule="exact"` is 45 of 50 solo against 0 of 50 passing, precision 1.00; every one of the
+142 documents carrying HEAD's default cell construct fails the check. (B) the txt gate audit — the
+inert ratchet above, the four-link code path, and confirmation that 243 of 244 is real (the one failure
+is `Prakashan_Print_Fidelity_Handbook` `t01_word_accuracy` 98.6 against a deliberate 99.0 bar) and that
+`t15..t18` structure checks are in no scored universe (25 of 244 fail one).
+
+**What remains.** Stage C: Google 41 -> 243, LibreOffice 76 -> 243. `18_displacement` (194 documents,
+83 attempts) is a composite of at least four Google-only terms and no single one clears a document.
+The spacer is the only term with a lever that satisfies both renderers — delete it and move its
+intended height into the first row's cell `w:before` with `trHeight = before + line`; that is an engine
+change in the spacer-writing path and needs a full-corpus conversion plus a Google measurement of every
+moved document. `gverify.py:1955-1956` still discards the return code of `txt_gate.py --score 60`.
+`txt_rank.py:244-248` compares only the failed count, never `best_ids`.

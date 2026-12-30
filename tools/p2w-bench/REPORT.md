@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-31 00:17
+# Fixer report - 2026-12-31 01:03
 
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 00:17 → 00:43 IST · 26 min**
+**31 Dec 2026 · slot 01:03 → running IST · 35 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **41** |
 | **Clean - every check offered, derived by truthnow.py** | **41** of 244 |
 | Engine the count describes | 49ac8ef1d5b9c21b |
-| Age of that measurement | 138 min |
+| Age of that measurement | 190 min |
 | Clean across **all** engines | **41** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (80 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (81 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.03%** — mean 6.71 → 14.71 |
@@ -48,9 +48,13 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:35 | **reverted** | None/None | attempt 83 (31 Dec, this run): THE PARAGRAPH STYLE'S w:sz IS THE LINE BOX GOOGLE LAYS. Seven one-document Google renders of 342_packing_list through gone.py (--no-collect, --allow-foreign, kept under /scratch/work/exp), each a single byte edit of the built docx, measured with gdisp.py against the so |
+| 01:26 | **reverted** | None/None | attempt 84 (31 Dec, this run): THE BOLD RUN IN A TABLE CELL AND THE SPACER BOX, measured on 342_packing_list with ten live Google renders (release p2w-att84-342-31dec, gone.py --no-collect --allow-foreign) plus one local LibreOffice render. (1) A table row whose cell runs are BOLD is content-driven  |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **Stage C, and the only class that blocks it is `18_displacement`.** 194 of 244 documents fail it and
 > 50 fail nothing else. Both refusal counts are 0 and the gate snapshot is CLEAR, so the stage is open;
@@ -92,7 +96,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-30 23:12** |
+| Measured | **2026-12-31 01:35** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -103,19 +107,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-05` | does removing the heading styles w:sz move Google di | 00:40 | - | - |
-| `18_dB-09` | which docx-visible feature separates the 50 solo-18  | 00:40 | - | - |
+| `18_dA-06` | docx-visible predicate separating the 50 solo-18 doc | 01:37 | - | - |
+| `txtB-01` | is the .txt ratchet gated or inert - RATCHET-TXT.jso | 01:37 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:17 → 00:43 · 26 min |
+| Slot window | 01:03 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 50 |
-| Longest silence | **11.9 min** — from 00:23:32, after `Stage C, 18_displacement: probing the Google-only vertical inflation (` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **19 min of 26 = 74%** - every minute outside a tool call; a run that is working calls tools |
+| Longest silence | **14.5 min** — from 01:12:12, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **22 min of 34 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,8 +127,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

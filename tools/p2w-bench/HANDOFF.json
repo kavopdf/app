@@ -1,29 +1,6 @@
 {
  "agents": [
   {
-   "id": "t01_B-01",
-   "class": "t01_word_accuracy",
-   "angle": "B",
-   "question": "is the narrow empty-ToUnicode fallback a route to Prakashan t01_word_accuracy - blast radius census across the 244",
-   "expected": "landed: at most +1 clean, screen first - 43 empty-dest bfchar entries on Prakashan, but the arm is new code (no bfchar parsing exists) and the instrument hard-fails when declared==drawn; corpus PDFs not in the clone so the firing count is UNMEASURED - FINDINGS/30DEC-TXT-PRAKASHAN-EMPTY-TOUNICODE-BLAST-RADIUS-30DEC-agent.md",
-   "deployed": "10:29",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-30T10:29"
-  },
-  {
-   "id": "18_dA-07",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "census of the 51 one-check-away 18_displacement documents - shared signature, refuted families, untried constructs",
-   "expected": "landed: 51 (not 50/52); 47 of 51 carry a w:tbl, median 0.83 pt per table row; 21 families refuted; one untried (between-rows rule carrier, expected still failing); the linebox arm clears a solo-18 doc but costs 29 LO docs - a wall at HEAD - FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md",
-   "deployed": "10:30",
-   "status": "landed",
-   "finding": "148 of 244 carry a heading style w:sz larger than the run's with lineRule auto; 103 med_dy improve, 42 worsen, no predicate (best 82 pct)",
-   "deployed_at": "2026-12-30T10:30",
-   "landed_at": "2026-12-31T00:40"
-  },
-  {
    "id": "13_tA-01",
    "class": "13_text_colours",
    "angle": "A",
@@ -269,6 +246,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-31T00:40"
+  },
+  {
+   "id": "18_dA-06",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "docx-visible predicate separating the 50 solo-18 docs from the 50 that pass it",
+   "expected": "none separates them: a table-cell paragraph with w:lineRule=exact is 45/50 vs 0/50, precision 1.00 - every one of the 142 documents carrying HEAD's default cell construct fails 18_displacement",
+   "deployed": "01:37",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-31T01:37"
+  },
+  {
+   "id": "txtB-01",
+   "class": "txt",
+   "angle": "B",
+   "question": "is the .txt ratchet gated or inert - RATCHET-TXT.json STALE MARKS",
+   "expected": "inert: txt_rank exits 3 and skips the whole comparison, txt_gate printed the warning and returned 0, gverify discards its output. Fixed this run: score_rc carried to the exit code, marks reset to 2721671832e0 (0 worse / 4 better)",
+   "deployed": "01:37",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-31T01:37"
   }
  ],
  "context": "30 Dec 12:xx fixer: the pipeline was UNCLAIMABLE at the start of this slot - regress.py --check refused every commit on main because ENGINE-STAMP.json said docx 6766bc0114fdab3b (a08bc71f1's build) while the tree hashes 5ff76e96bfc1f1db (d23f6d70a). Cause: a08bc71f1 edited PdfToWord.java and stamped docx WITHOUT re-measuring RANKING.csv; regress.py:_newer_than_engine compared commit times, and an uncommitted engine edit does not move that time. Fixed both: (1) re-measured the whole corpus on the tree engine (corpus-convert warm, measure-parallel -j3 x3 = 243/243, benchmarks/gate.py published RANKING.csv + STATE.json, regress.py --stamp --only docx) - 1 of 244 share5 moved, 392_statistical_console_output 1.68 -> 1.57 (better), no regressions; (2) regress.py:_newer_than_engine now returns False when any of the format's engine sources is modified/staged/untracked (STATE.json is the only evidence for a dirty engine). Commits 3467606a8 and ad4d59fad. Numbers after: Google clean 39 of 244, LibreOffice 76, refused 0/0 both, .txt 243 of 244 clean, snapshot CLEAR, gate PASS, measure_gate READY. No document became clean this run - the work was unblocking the gate.",
@@ -385,14 +384,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.",
  "next_class": "",
  "notes": [
-  {
-   "at": "23:34",
-   "text": "attempt 64 on 18_displacement -> kept (18/244 moved)"
-  },
-  {
-   "at": "23:37",
-   "text": "agent deployed: 18_displacement / A - constant-vs-ramp census of the 49 solo-18 documents"
-  },
   {
    "at": "23:42",
    "text": "agent deployed: 18_displacement / B - shape census of the 49 solo-18 displacement records (constant vs ramp, step in p"
@@ -624,6 +615,14 @@
   {
    "at": "00:40",
    "text": "agent landed: 18_displacement / B -> discriminant is document type not a mechanism; displacement is page-wide same sign in/out of cells 34 of 34; exact-line lead refuted by measurement"
+  },
+  {
+   "at": "01:37",
+   "text": "agent deployed: 18_displacement / A - docx-visible predicate separating the 50 solo-18 docs from the 50 that pass it"
+  },
+  {
+   "at": "01:37",
+   "text": "agent deployed: txt / B - is the .txt ratchet gated or inert - RATCHET-TXT.json STALE MARKS"
   }
  ],
  "plan": "",
