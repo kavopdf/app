@@ -2,7 +2,7 @@
 
 **30 Dec 2026 · 12:08 IST**
 
-> Nothing is stopped. The fixer slot is free: the run that claimed it at 10:55 IST released it at 11:35 IST and left its RUN.json record open; the last closed RUN-HISTORY row is the 10:00 run, which kept one document.
+> Nothing is stopped. A fixer run claimed the slot at 12:07 IST and is beating; the run before it released the slot at 11:35 IST and left its RUN.json record open; the last closed RUN-HISTORY row is the 10:00 run, which kept one document.
 
 ## Clean count
 
@@ -37,12 +37,12 @@ RUN-HISTORY.json: the last closed fixer run (10:00 -> 10:21, released the slot i
 
 ## Slot
 
-status.py: verdict IDLE, no fixer claim - the slot is free. ROUND.json on main carries no fixer claim (release commit at 11:35 IST). No claim and no commit since then; the 11:50 fire left no claim. round.py --release-fixer --force was not run: the slot is not held.
+status.py at the pass: verdict IDLE, no fixer claim - the slot was free after the release at 11:35 IST, and round.py --release-fixer --force was not run. At 12:07 IST the fixer claimed the slot (commit claim: fixer takes the slot) and status.py now reads WORKING with a beacon minutes ago.
 
 ## What this pass did
 
 * Read truthnow.py, health.py, health.py --stalled, progress.py, round.py --phase, status.py, RUN-HISTORY.json and the timeline.
 * Amended today's trend row with progress.py --amend and committed it.
-* No slot release and no --reopen: the phase is fix and the slot is free.
+* No slot release and no --reopen: the phase is fix and the slot was free, then claimed at 12:07 IST.
 * Stall decision: not triggered - Google clean moved 38 -> 39 within the last day.
 * No cron tool: tool_search found no cron operation, so no cron was listed, paused, resumed or recreated; the cron steps of the watchdog did not run. Recorded in BLOCKERS.md.

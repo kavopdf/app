@@ -2769,3 +2769,7 @@ cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); 
 cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
 prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
 cron(action="resume", cron_id=...).
+
+**Update, 12:09 IST.** While this pass was finishing, the fixer claimed the slot at 12:07 IST
+(commit "claim: fixer takes the slot", fixer_started set) and status.py now reads WORKING with a
+beacon minutes ago. So the slot is held by a live run; no release, no reopen.
