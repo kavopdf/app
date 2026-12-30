@@ -11664,3 +11664,4 @@
 {"t": 1798623612.5626667, "ist": "15:10:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798623678.5569727, "ist": "15:11:18", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798624049.1157458, "ist": "15:17:29", "ev": "beat", "d": "attempt 71 built: widened box-exact scope capped 18pt; 4 docxml moved, Google 405 +1 check, 316 n_out 30->19, 370 26->24, no loss; measuring the docx table"}
+{"t": 1798624174.9771748, "ist": "15:19:34", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
