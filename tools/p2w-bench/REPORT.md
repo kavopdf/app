@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-30 23:17
+# Fixer report - 2026-12-31 00:17
 
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 23:17 → running IST · 46 min**
+**31 Dec 2026 · slot 00:17 → running IST · 25 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **41** |
 | **Clean - every check offered, derived by truthnow.py** | **41** of 244 |
 | Engine the count describes | 49ac8ef1d5b9c21b |
-| Age of that measurement | 97 min |
+| Age of that measurement | 134 min |
 | Clean across **all** engines | **41** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dB-09 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (79 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (80 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.03%** — mean 6.71 → 14.71 |
@@ -42,19 +42,56 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 23:58 | **reverted** | 0/244 | attempt 82 (30 Dec, this run; measured on engine 617f6a1e08ffe11c, before the concurrent attempt 81 landed the flow face-table widening): THE SUBSTITUTED-FACE CELL WHITELIST SCOPED TO THE ONE-SHEET DOCUMENT. Attempt 67 widened boxExactCellEm's face whitelist to Arial/TNR/Courier/Georgia/Calibri/Helv |
+| 00:35 | **reverted** | None/None | attempt 83 (31 Dec, this run): THE PARAGRAPH STYLE'S w:sz IS THE LINE BOX GOOGLE LAYS. Seven one-document Google renders of 342_packing_list through gone.py (--no-collect, --allow-foreign, kept under /scratch/work/exp), each a single byte edit of the built docx, measured with gdisp.py against the so |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> **Stage C, and the only class that blocks it is `18_displacement`.** 194 of 244 documents fail it and
+> 50 fail nothing else. Both refusal counts are 0 and the gate snapshot is CLEAR, so the stage is open;
+> what is missing is a construct that clears the check.
+>
+> **What this run measured, and why it did not land.** Google sizes a styled paragraph's line box from
+> the paragraph style's `w:sz`, not from the run's. On `342_packing_list` that is a real, repeatable
+> 3.3 pt over-charge: the HEAD control render reads median dy 14.82 pt, and setting the `Heading1`
+> style's `w:sz` from 32 to 26 (the run's own size) reads 11.61 pt. Deleting every `w:pStyle` reads
+> 10.86, deleting only the first paragraph's reads 11.11, and neither the paragraph mark's own
+> `w:pPr/w:rPr` size (15.28) nor the document defaults (15.32) move it at all - so the size Google reads
+> is the one on the style. `stylesXml()` declares `Heading1` 32, `Heading2` 28, `Heading3` 24 while the
+> runs the engine writes under them are the page's own sizes.
+>
+> It is 3.3 pt on a 14.8 pt displacement, so no document becomes clean, and a corpus-wide version is
+> mixed-sign: a sub-agent's census over the 244 built `.docx` found 148 documents carrying the
+> construct, 103 whose `med_dy` would move toward zero and 42 whose `med_dy` would move away, with no
+> docx-visible predicate separating them (best single feature 82 %). That is the same failure mode as
+> attempts 67 and 80, and `regress.py` gates on LibreOffice, which this edit also changes.
+>
+> **The second sub-agent killed the class's working assumption.** A 131-feature discriminant search
+> over the 244 `.docx` (50 solo-18 vs 41 clean) tops out at 86/91 = 0.945 accuracy, and the top twelve
+> features are all one variable - "this document contains a data table". Three tests kill the table
+> mechanism: in the 34 documents carrying displaced runs both inside and outside cells, the cell median
+> |dy| is 13.93 pt and the body median 16.66 pt, the same sign in 34 of 34; the spread of `abs_pt`
+> within a document is 3.0 pt, so it is a page-wide offset rather than an accumulation down the rows;
+> and nothing in the row structure predicts magnitude (`n_tr` partial r +0.244). The one
+> mechanism-shaped candidate it named, `fsp_exact` at partial r +0.583, was refuted by measurement:
+> doubling every `w:line` on a `w:lineRule="exact"` paragraph took the median from 14.82 to 46.49 pt,
+> so Google honours exact line spacing in twips.
+>
+> **So why nothing moved: no arm was left that both changes Google and survives the gate.** Attempts
+> 49-83 have now measured and refuted the line-box constants, the per-face tables, `trHeight`, the
+> rule carriers, the spacer spend, the paragraph mark, the document defaults and the exact-line
+> branch. What remains untried is the between-rows rule carrier, which the 30 Dec census predicted
+> would fail on the second residual.
 
 ### The run before this one said
 
+>
+>
 > # What moved, and why
 >
 > **Stage C. Google refused 0 of 244, LibreOffice refused 0 of 244, GATE-SNAPSHOT CLEAR.
@@ -488,6 +525,8 @@
 >
 > Accounts share 15% of their significant words - a different account (the cut is 50%).
 
+Accounts share 12% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -503,19 +542,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-11` | does the 1.00 pt body-to-heading w:before step gener | 00:03 | - | - |
-| `18_dB-08` | what is the ceiling of the untried between-rows rule | 00:03 | - | - |
+| `18_dA-05` | does removing the heading styles w:sz move Google di | 00:40 | - | - |
+| `18_dB-09` | which docx-visible feature separates the 50 solo-18  | 00:40 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:17 → running · 46 min |
+| Slot window | 00:17 → running · 25 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 78 |
-| Longest silence | **25.5 min** — from 23:26:50, after `pending.py: reading the pending gate` |
+| Tool beats | 45 |
+| Longest silence | **11.9 min** — from 00:23:32, after `Stage C, 18_displacement: probing the Google-only vertical inflation (` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **32 min of 44 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **17 min of 23 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -523,9 +562,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `######` |
-| build - compiling the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
