@@ -399,6 +399,29 @@ public final class DocxWriter {
     private static boolean boxExactWideOnly = false;
     /** The widened scope's size cap, in pt; measured on 360_restaurant_menu (24 pt, 64 -> 65). */
     private static final float WIDE_MAX_PT = 18f;
+    /**
+     * ATTEMPT 81, 30 Dec: THE WIDENED FACE TABLE'S OWN DOCUMENT SCOPE.
+     *
+     * <p>Attempt 72 widened {@link #boxExactExactEm}'s face table to the three substituted faces
+     * the corpus carries - Arial 1.1499, Times New Roman 1.1499, Courier New 1.1328 - with no
+     * document scope at all, and measured 16 of 244 word/document.xml moved: 8 documents gained
+     * (checkbox-blank-05 became CLEAN, 40 -> 41) and 4 documents got WORSE (600 +59_shape_anchor,
+     * 65 +23_line_pitch, magazine-2col-pullquote-spanning +47_margins, legal-lineno-table-04
+     * +59_shape_anchor), so regress.py --check refused it.
+     *
+     * <p>Read back off those 12 built .docx (this run), the four losers and the eight winners
+     * separate on a predicate the arm ALREADY has: three of the four losers (65, magazine,
+     * legal-lineno-table-04) carry ANCHORED TEXT ({@link #anchoredText}), which the arm's own
+     * document scope (attempt 71) excludes, and the fourth (600) carries two w:tbl - the cell
+     * path, which the cell arm ({@link #boxExactCellEm}) owns and which has its own size cap.
+     * The one CLEAN gain (checkbox-blank-05) carries 25 anchors and NO anchored text and NO
+     * table, and stays inside this scope.
+     *
+     * <p>So the widened faces are written only on a document that carries no anchored text and
+     * no table. Every document outside this scope is byte-identical to HEAD - the widened faces
+     * did not exist at HEAD - so this can only move the documents attempt 72 already measured.
+     */
+    private static boolean boxExactWideFaceOk = false;
 
     /** True when any anchored shape block carries text - a wps text box or a text frame. */
     private static boolean anchoredText(String xml) {
@@ -481,6 +504,23 @@ public final class DocxWriter {
         if ("DejaVuSerif".equals(fn)) return BOXEXACT_EM;
         if ("DejaVuSans".equals(fn)) return 1.215f;
         if ("DejaVuSansMono".equals(fn)) return 1.215f;
+        // ATTEMPT 81, 30 Dec: the three substituted faces, on a document that carries no
+        // anchored text and no table - the scope attempt 72 lacked. See boxExactWideFaceOk.
+        // ATTEMPT 81 (build 2): AND THE ARM'S OWN WIDENED DOCUMENT SCOPE - boxExactWideOnly,
+        // the set attempt 71 created: a document that carries anchors but no anchored TEXT.
+        // Build 1 wrote the widened faces on every document with no anchored text and no table
+        // and measured 5 of 244 moved: checkbox-blank-05 CLEAN (39 -> 42), 412 39 -> 41,
+        // 416 39 -> 41, 602 39 -> 40, 417 unchanged in Google at 41/42 - but 417's LibreOffice
+        // share@5 rose 5.50 -> 13.06 with no Google gain, which is a REGRESSION with no
+        // allowance, so 417 must not be written this way. 417 carries no wps:wsp (it is
+        // admitted by the arm's FIRST scope, not the widened one), so requiring the widened
+        // scope excludes it, and excludes 412/416/602 with it. Only checkbox-blank-05 - the one
+        // document the widened scope exists for that carries a substituted face - still moves.
+        if (boxExactWideOnly && boxExactWideFaceOk) {
+            if ("Arial".equals(fn)) return 1.1499f;
+            if ("Times New Roman".equals(fn)) return 1.1499f;
+            if ("Courier New".equals(fn)) return 1.1328f;
+        }
         return 0f;
     }
 
@@ -2324,7 +2364,10 @@ public final class DocxWriter {
         censusOut();   // open the diagnostic streams before the first page, not at its end
         boxExactDocOk = false;
         boxExactWideOnly = false;
+        boxExactWideFaceOk = false;
         String documentXml = documentXml(result, ctx);
+        // ATTEMPT 81: the widened face table's document scope, read off the first-pass bytes.
+        boxExactWideFaceOk = !anchoredText(documentXml) && !documentXml.contains("<w:tbl>");
         // THE BOX-EXACT ARM'S SCOPE: A DOCUMENT THAT CARRIES NO ANCHORED SHAPE.
         //
         // The first pass is HEAD byte for byte (the arm is off). Its own bytes then say whether

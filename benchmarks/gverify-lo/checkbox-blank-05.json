@@ -1,10 +1,10 @@
 {
  "source": "/scratch/work/p2w/corpus/checkbox-blank-05.pdf",
- "render": "/scratch/tmp/lo-one-qvofkq3w/checkbox-blank-05.pdf",
+ "render": "/scratch/tmp/lo-one-aw8qg8p5/checkbox-blank-05.pdf",
  "passed": 42,
  "total": 42,
  "failed": [],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "2c2f9b847f4c42bf",
  "ok": true,
  "checks": {
   "01_page_count": {
@@ -52,8 +52,8 @@
    "render": 0,
    "ok": true,
    "detail": {
-    "med_dy": 0.0,
-    "worst_dy": 0.0,
+    "med_dy": -2.3,
+    "worst_dy": 3.3,
     "med_dx": 0.1,
     "bad_pages": [],
     "runs_matched": 34,
@@ -119,7 +119,7 @@
   },
   "36_underline_rules": {
    "source": 0,
-   "render": 4,
+   "render": 0,
    "ok": true
   },
   "37_super_subscript": {
@@ -255,6 +255,6 @@
  "document": "checkbox-blank-05",
  "name": "checkbox-blank-05",
  "source_file": "/scratch/work/p2w/corpus/checkbox-blank-05.pdf",
- "render_file": "/scratch/tmp/lo-one-qvofkq3w/checkbox-blank-05.pdf",
- "docxml": "65b7d6bbe2909402ed30d987479f5337a5078b700c81eb3fe65609344e51f562"
+ "render_file": "/scratch/tmp/lo-one-aw8qg8p5/checkbox-blank-05.pdf",
+ "docxml": "8ee1d21833cf5fe5d4f75a6f82176114d250ca2a79352ecb12bf9a10dffc3bcd"
 }

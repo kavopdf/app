@@ -7,15 +7,15 @@ is unambiguous. `none-identified` means the counts do not point at one cause,
 and that is a real answer - a wrong mechanism sends the fixer after a patch
 that cannot work.
 
-**161 defective documents censused.**
+**164 defective documents censused.**
 
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
 | images-mostly-missing | 1 | 68.2% | Prakashan_Print_Fidelity_Handbook 68.2%@5 p9 |
-| rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
+| rules-not-tables | 11 | 219.0% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 21 | 267.0% | 66_two_col_footnotes_bottom 65.6%@5 p1 |
 | annotations-present | 1 | 38.5% | 600_reviewed_invoice_with_annotati 38.5%@5 p1 |
-| none-identified | 128 | 2959.9% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 130 | 2975.6% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -63,7 +63,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | Prakashan_Print_Fidelity_Handbook | 68.16 | 9 | 300 | 33 | 23231 | 11173 | 1280 | 316 |
 
-## rules-not-tables (10 documents)
+## rules-not-tables (11 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -75,6 +75,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 391_survey_questionnaire_grid | 17.98 | 1 | 0 | 0 | 556 | 562 | 81 | 0 |
 | 382_architecture_diagram | 9.88 | 1 | 0 | 0 | 382 | 365 | 34 | 0 |
 | 46_chart_coloured_labels_body_text | 7.3 | 1 | 0 | 0 | 895 | 807 | 24 | 0 |
+| checkbox-blank-05 | 2.08 | 1 | 0 | 0 | 558 | 558 | 25 | 0 |
 | 405_sheet_music_lyrics | 1.93 | 1 | 0 | 0 | 371 | 382 | 144 | 0 |
 | 21_form_labels_x60_values_x300_txt | 1.49 | 1 | 0 | 0 | 1219 | 1117 | 21 | 0 |
 
@@ -110,7 +111,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | 600_reviewed_invoice_with_annotati | 38.53 | 1 | 0 | 0 | 776 | 722 | 23 | 50 |
 
-## none-identified (128 documents)
+## none-identified (130 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -139,4 +140,4 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | text-held-twice-shadow-text | 46.33 | 1 | 0 | 0 | 2165 | 2122 | 16 | 28 |
 | journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4311 | 2 | 0 |
 | legal-pleading-us-01 | 44.1 | 1 | 0 | 0 | 3303 | 3235 | 8 | 4 |
-| ... 103 more | | | | | | | | |
+| ... 105 more | | | | | | | | |

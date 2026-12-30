@@ -1,155 +1,24 @@
 {
  "name": "checkbox-blank-05",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-27T12:16:49",
- "docxml": "65b7d6bbe2909402ed30d987479f5337a5078b700c81eb3fe65609344e51f562",
- "passed": 39,
+ "rc": 0,
+ "at": "2026-12-30T16:57:51",
+ "docxml": "8ee1d21833cf5fe5d4f75a6f82176114d250ca2a79352ecb12bf9a10dffc3bcd",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch"
- ],
+ "failed": [],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 106.7,
-  "worst_dy": 188.7,
-  "med_dx": -0.4,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 19,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 19,
-    "n_out": 19,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 188.7,
-    "worst_over_tolerance": 71.89
-   }
-  ],
-  "n_out": 19,
-  "out_runs": [
-   {
-    "abs_pt": 188.7,
-    "dy": 188.7,
-    "size": 7.5,
-    "text": "Verified by"
-   },
-   {
-    "abs_pt": 188.7,
-    "dy": 188.7,
-    "size": 7.5,
-    "text": "Remarks"
-   },
-   {
-    "abs_pt": 180.58,
-    "dy": 180.58,
-    "size": 7.5,
-    "text": "Received by"
-   },
-   {
-    "abs_pt": 180.58,
-    "dy": 180.58,
-    "size": 7.5,
-    "text": "Date of receipt"
-   },
-   {
-    "abs_pt": 172.29,
-    "dy": 172.29,
-    "size": 8.5,
-    "text": "For office use only"
-   },
-   {
-    "abs_pt": 162.69,
-    "dy": 162.69,
-    "size": 10.5,
-    "text": "Date: ______________"
-   },
-   {
-    "abs_pt": 161.57,
-    "dy": 161.57,
-    "size": 10.5,
-    "text": "No"
-   },
-   {
-    "abs_pt": 151.48,
-    "dy": 151.48,
-    "size": 9.5,
-    "text": "I declare that the information furnished"
-   },
-   {
-    "abs_pt": 140.99,
-    "dy": 140.99,
-    "size": 10.5,
-    "text": "UPI"
-   },
-   {
-    "abs_pt": 106.72,
-    "dy": 106.72,
-    "size": 10.5,
-    "text": "Divorced"
-   },
-   {
-    "abs_pt": 95.3,
-    "dy": 95.3,
-    "size": 10.5,
-    "text": "Other"
-   },
-   {
-    "abs_pt": 86.15,
-    "dy": 86.15,
-    "size": 10.5,
-    "text": "No"
-   },
-   {
-    "abs_pt": 83.77,
-    "dy": 83.77,
-    "size": 11.0,
-    "text": "Section 2 - Particulars"
-   },
-   {
-    "abs_pt": 71.87,
-    "dy": 71.87,
-    "size": 10.5,
-    "text": "Application number:"
-   },
-   {
-    "abs_pt": 60.45,
-    "dy": 60.45,
-    "size": 10.5,
-    "text": "Date of birth:"
-   },
-   {
-    "abs_pt": 49.03,
-    "dy": 49.03,
-    "size": 10.5,
-    "text": "Full name:"
-   },
-   {
-    "abs_pt": 37.5,
-    "dy": 37.5,
-    "size": 11.0,
-    "text": "Section 1 - Applicant details"
-   },
-   {
-    "abs_pt": 25.71,
-    "dy": 25.71,
-    "size": 10.0,
-    "text": "Form ADM/PA/2024   |   Office use only: "
-   },
-   {
-    "abs_pt": 13.48,
-    "dy": 13.48,
-    "size": 15.0,
-    "text": "APPLICATION FOR ADMISSION - PART A"
-   }
-  ]
+  "med_dy": -1.7,
+  "worst_dy": 3.1,
+  "med_dx": -0.5,
+  "bad_pages": [],
+  "runs_matched": 34,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "2c2f9b847f4c42bf",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }
