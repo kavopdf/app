@@ -12425,3 +12425,7 @@
 {"t": 1798655239.4771833, "ist": "23:57:19", "ev": "beat", "d": "corpus-slice: 50 of 90 converted"}
 {"t": 1798655241.71845, "ist": "23:57:21", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
 {"t": 1798655249.5019295, "ist": "23:57:29", "ev": "beat", "d": "corpus-slice: 60 of 90 converted"}
+{"t": 1798655257.9953287, "ist": "23:57:37", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798655277.429189, "ist": "23:57:57", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798655277.476887, "ist": "23:57:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798655284.3535426, "ist": "23:58:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
