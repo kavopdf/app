@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pendratchet-currency-audit-01 | pending | ratchet-currency-audit | does the ratchet _verdict_current fix clear a row that is real work? | 09:52 | SAFE: 61/61, 40/40, 1/1 failing docs carry a current verdict; no kept class left without coverage | landed | FINDINGS/29DEC-THE-RATCHET-CURRENCY-FIX-CLEARS-NOTHING-REAL-29DEC-agent.md |
-| gatecold-pod-manifest-check-01 | gate | cold-pod-manifest-check | is the gate pod-independent after the manifest re-record? | 09:52 | POD-INDEPENDENT: fresh clone reads 0 open 0 undecided; counterfactual reproduces 4 open 3 undecided | landed | FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md |
 | 18_dA-12 | 18_displacement | A | what in 410 vs 412 decides the sign of the baseline term under the Ari | 14:33 | 14:02 | landed | FINDINGS/30DEC-47_MARGINS-ATT3-THE-LEAD-TAB-EXCLUDED-THE-PARAGRAPHS-FIRST-RUN-30DEC-fixer.md |
 | 18_dB-08 | 18_displacement | B | what LibreOffice's auto line height is for the substituted Arial face  | 14:33 | 14:10 | running |  |
 | 18_dA-01 | 18_displacement | A | does regress.py ALLOW a LibreOffice share@5 rise when Google improved  | 16:20 | 17:20 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | txtB-02 | txt | B | is there a route to clearing t01_word_accuracy on the two remaining .t | 05:59 | 05:44 | landed | FINDINGS/30DEC-47_MARGINS-ATT3-THE-LEAD-TAB-EXCLUDED-THE-PARAGRAPHS-FIRST-RUN-30DEC-fixer.md |
 | t01_B-01 | t01_word_accuracy | B | is the narrow empty-ToUnicode fallback a route to Prakashan t01_word_a | 10:29 | landed: at most +1 clean, screen first - 43 empty-dest bfchar entries on Prakashan, but the arm is new code (no bfchar parsing exists) and the instrument hard-fails when declared==drawn; corpus PDFs not in the clone so the firing count is UNMEASURED - FINDINGS/30DEC-TXT-PRAKASHAN-EMPTY-TOUNICODE-BLAST-RADIUS-30DEC-agent.md | running |  |
 | 18_dA-07 | 18_displacement | A | census of the 51 one-check-away 18_displacement documents - shared sig | 10:30 | landed: 51 (not 50/52); 47 of 51 carry a w:tbl, median 0.83 pt per table row; 21 families refuted; one untried (between-rows rule carrier, expected still failing); the linebox arm clears a solo-18 doc but costs 29 LO docs - a wall at HEAD - FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md | running |  |
+| 13_tA-01 | 13_text_colours | A | what is the measured cause of 13_text_colours failing 32/244 in Google | 11:30 | 11:25 | landed | FINDINGS/30DEC-13-TEXT-COLOURS-CAUSE-CENSUS-30DEC-agent.md |
+| 45_cB-01 | 45_char_accuracy | B | what is the measured cause of 45_char_accuracy failing 45/244 in Googl | 11:30 | 11:25 | landed | FINDINGS/30DEC-45-CHAR-ACCURACY-CAUSE-CENSUS-30DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:38` attempt 61 on 18_displacement -> reverted (0/48 moved)
-- `18:39` agent deployed: 18_displacement / A - census of the 48 solo-18 docs: is the cell line box the mechanism
-- `18:39` agent deployed: 18_displacement / B - what has been tried on the ruled-row sub-class and what is untried
-- `18:39` agent landed: 18_displacement / A -> FINDINGS/29DEC-CELL-AUTO-BOX-MOVES-DISPLACEMENT-BUT-CLEARS-NOTHING-AND-THE-SZ-PROBE-REFUTES-RULE-WIDTH-29DEC-fixer.md
 - `18:40` agent landed: 18_displacement / B -> FINDINGS/29DEC-CELL-AUTO-BOX-MOVES-DISPLACEMENT-BUT-CLEARS-NOTHING-AND-THE-SZ-PROBE-REFUTES-RULE-WIDTH-29DEC-fixer.md
 - `19:31` agent deployed: 18_displacement / A - where does PdfToWord drop the tail of the eq-inline-01 line: find the exact run-
 - `19:32` agent deployed: 18_displacement / B - is the residual on the 48 solo-18 documents a table-top offset, and what engine-
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `10:19` attempt 5 on t01_word_accuracy -> kept (1/244 moved)
 - `10:29` agent deployed: t01_word_accuracy / B - is the narrow empty-ToUnicode fallback a route to Prakashan t01_word_accuracy - 
 - `10:30` agent deployed: 18_displacement / A - census of the 51 one-check-away 18_displacement documents - shared signature, re
+- `11:30` agent deployed: 13_text_colours / A - what is the measured cause of 13_text_colours failing 32/244 in Google and 0 in 
+- `11:30` agent deployed: 45_char_accuracy / B - what is the measured cause of 45_char_accuracy failing 45/244 in Google and 2 in
+- `11:30` agent landed: 13_text_colours / A -> FINDINGS/30DEC-13-TEXT-COLOURS-CAUSE-CENSUS-30DEC-agent.md
+- `11:30` agent landed: 45_char_accuracy / B -> FINDINGS/30DEC-45-CHAR-ACCURACY-CAUSE-CENSUS-30DEC-agent.md
 
 ## Where the rest of the state lives
 

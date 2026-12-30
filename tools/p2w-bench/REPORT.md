@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-30 10:00
+# Fixer report - 2026-12-30 10:55
 
 ```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 10:00 → running IST · 3 min**
+**30 Dec 2026 · slot 10:55 → running IST · 37 min**
 
 
 ## Clean count
@@ -12,8 +12,8 @@
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **39** |
 | **Clean - every check offered, derived by truthnow.py** | **39** of 244 |
-| Engine the count describes | 6766bc0114fdab3b |
-| Age of that measurement | 267 min |
+| Engine the count describes | 5ff76e96bfc1f1db |
+| Age of that measurement | 358 min |
 | Clean across **all** engines | **39** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -25,15 +25,15 @@
 
 | Check-instances passing | **9912** of 10639 (93.2%) on 244 documents |
 | Check-instances still failing | **727** |
-| Kept attempts vs documents clean | **54** classes with a kept attempt, **39** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **57** classes with a kept attempt, **39** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **39** of those 39 were scored on the check code in the tree (sha1:7f52ee3e2); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (65 h ago) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (66 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.69%** — mean 6.71 → 14.68 |
 | Regressions | **149** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -44,34 +44,48 @@
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 11:28 | **kept** | 0/244 | STAGE D instrument fix (30 Dec, commit 84b9b21e3): 0 of 244 LibreOffice store records carried `docxml`, so gverify._record_current could only compare the engine string and every engine change made the whole LO store stale (after the 47_margins attempt-3 landing: google 244/244 current on the tree en |
+| 11:28 | **kept** | 0/244 | STAGE D measurement catch-up (30 Dec, commit 1a7dce016): re-measured the LibreOffice half of all 244 documents on the engine in the tree 5ff76e96bfc1f1db with gverify.py --lo-stale (244 of 244 current, was 0 of 244). LO clean 76 measured on THIS engine + 0 carried (was 0 measured + 76 carried), 0 re |
+
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-30 05:53** |
+| Measured | **2026-12-30 10:17** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **242** (99.2%) |
-| Failing at least one check | **2** |
+| Clean - every applicable check passes | **243** (99.6%) |
+| Failing at least one check | **1** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t01_word_accuracy` - 2 documents |
+| Most common failure | `t01_word_accuracy` - 1 documents |
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `13_tA-01` | what is the measured cause of 13_text_colours failin | 11:30 | 11:30 | not recorded |
+| `45_cB-01` | what is the measured cause of 45_char_accuracy faili | 11:30 | 11:30 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 10:00 → running · 3 min |
+| Slot window | 10:55 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 2 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 78 |
+| Longest silence | **11.9 min** — from 11:05:19, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **24 min of 34 = 70%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -79,7 +93,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `#########` |
+| fix - diagnose and change the engine | **9 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
