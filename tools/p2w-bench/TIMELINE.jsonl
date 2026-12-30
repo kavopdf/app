@@ -12027,3 +12027,6 @@
 {"t": 1798642369.3696802, "ist": "20:22:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798642405.8741322, "ist": "20:23:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798643633.39141, "ist": "20:43:53", "ev": "beat", "d": "Stage D selfcheck import probe landed"}
+{"t": 1798643705.4667916, "ist": "20:45:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798643705.5075138, "ist": "20:45:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798643712.354695, "ist": "20:45:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
