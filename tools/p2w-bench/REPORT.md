@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 03:03 → running IST · 26 min**
+**31 Dec 2026 · slot 03:03 → running IST · 30 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **42** |
 | **Clean - every check offered, derived by truthnow.py** | **42** of 244 |
 | Engine the count describes | f3653aef41a937d4 |
-| Age of that measurement | 66 min |
+| Age of that measurement | 70 min |
 | Clean across **all** engines | **42** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -53,6 +53,9 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
@@ -72,7 +75,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:03 → running · 26 min |
+| Slot window | 03:03 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 42 |
 | Longest silence | **14.9 min** — from 03:09:59, after `Stage C: reading 18_displacement census, planning the between-rows rul` |

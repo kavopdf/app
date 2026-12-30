@@ -1,10 +1,17 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 03:03 → running IST · 25 min**
+**31 Dec 2026 · slot 03:03 → running IST · 30 min**
 
 Wall clock: the slot was claimed at 03:03 IST and this report was written at ~04:06 IST. report.py's own
 Slot window row reads what it reads because that is the stamp it measures from; the wall clock above is the
 time the run actually held the slot.
+
+## After the report checkpoint: attempt 87, the table spacer (no build, 3 Google renders, nothing landed)
+
+The measured residual after attempt 86 was the table top (+8.01 pt). Three byte edits of the HEAD `303_discharge_summary.docx`, one Google render each, read off the table's top rule against the source's 273.4: no spacer paragraph 270.5; `w:before=0` 278.5; HEAD (`before=158, line=69 exact`) 286.5; the pitch moved into `w:line` (0 / 227 exact) 296.5.
+
+Google charges the spacer's `w:before` 1:1 on top of its own 8.0 pt box, and the pitch-in-line form is refuted (the charge rises 16.0 -> 26.0). LibreOffice honours `before + line` = 11.35 pt and its table is already at the source; Google needs the charge to be 8.0. No pair of the two knobs gives both. Nothing landed, tree and store unchanged. Recorded in the same finding.
+
 
 ## Stage
 
