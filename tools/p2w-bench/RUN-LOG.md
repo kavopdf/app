@@ -1,5 +1,4 @@
 | 25 Dec 08:19 | fixer | slot claimed - fixer running |
-| 25 Dec 08:19 | fixer | slot claimed - fixer running |
 | 25 Dec 08:21 | fixer | slot FORCED released - run window reset: RUN.json started_ts 07:48 came from origin after the classifier's release rewrote main at 07:50 IST; this run claimed at 07:09 and its attempt (defect-group-big:gate 9/10, ATTEMPTS.j |
 | 25 Dec 09:01 | fixer | slot claimed - fixer running |
 | 25 Dec 09:04 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 - 30 Dec 19:59 fixer released with 0 agent(s), fewer than the two the brief requires.
 | 30 Dec 20:20 | fixer | slot claimed - fixer running |
 | 30 Dec 20:45 | fixer | attempt 18_displacement -> reverted (1/244 moved) |
+| 30 Dec 20:58 | fixer | slot claimed - fixer running |

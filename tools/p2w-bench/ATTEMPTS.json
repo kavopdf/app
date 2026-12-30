@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 78,
+  "attempts": 79,
   "first_seen": null,
   "history": [
    {
@@ -1194,10 +1194,15 @@
     "outcome": "reverted",
     "reason": "attempt 79: the table-gap moved from the empty spacer paragraph into w:after of the preceding paragraph (303_discharge_summary only, one-doc byte probe). Google HONOURS w:after 1:1: med_dy 15.0 -> 10.5, worst_dy 15.6 -> 11.2, i.e. the 4.4 pt the spacer paragraph's 1.87 pt floor costs is removed exactly. n_out stays 37 of 45 (budget 3), verdict 46/47 -> 46/47: the residual is not the spacer. Refuted for this document; the construct itself is measured as exact.",
     "total": 244
+   },
+   {
+    "at": "2026-12-30 21:42",
+    "outcome": "reverted",
+    "reason": "attempt 80 (30 Dec, this run): THE FLOORED AUTO LINE'S ADVANCE, COUPLED TO THE PAGE MODEL. DocxWriter.spacing() floored branch (b<0) now writes lineOut = round(pitchTw*240/boxTw) (boxTw=round(AUTO_LINE_EM*size*20)) instead of the pitch in twips, because under lineRule=auto a reader advances line/240 of its own line box (53_single_space: pitch 9.98 pt, w:line 200 -> reader lays 9.58, 0.40 pt a line, 4.8 pt down the page). New pageSpacingTw(xml) = spacingTw(xml) + autoFloorAdvanceTw(xml) charges round(line*boxTw/240) for top-level auto paragraphs with line<240 and a single size (widget docs excluded), so the model does not over-read the corrected line. Engine 345d3b6b9574bce3, 244/244 converted (4.3 min), 78 of 244 word/document.xml moved, ALL 78 measured in Google (release p2w-att80-flooradv-30dec, suffix att80flooradv30decA, 3 gcheck calls + 2 re-measured). RESULT: 57 unchanged, 11 gained a check, 9 LOST a check, 1 PAGE-COUNT REFUSAL (Prakashan_Print_Fidelity_Handbook 10 -> 11). GAINS: 53_single_space_body_15_headings became CLEAN (+1 clean), 26_text_overlap x6 (406, 67, 71, academic-paper-ieee, delivery-challan, gst-invoice-with-qr-code), 59_shape_anchor x3 (361, form16-part-b), 17_matched_runs (46_chart), 59_shape_anchor... LOSSES: 70_magazine_drop_cap_photo_caption LOST its clean status (18_displacement), 59_shape_anchor x3 (312_affidavit, 374_org_chart, 390_wide_data_appendix), 61_blank_not_filled (Account_Opening_Form_Fillable_filled), 46_text_crossing_rule (eq-mixed-06), 26_text_overlap (newspaper-2col-fullwidth-headline), 47_margins (payslip-label-left-amount-right), 25_invisible_text (script-tamil-01). Clean count UNCHANGED 40 (one gained, one lost). No predicate separates the losers from the winners: losers and winners both carry floored paragraphs with negative and positive delta (losers -483, -124, -90, -88, +7, +24, +48, +211, +827; winners -655, -320, -285, -280, -99, -96, -81, -56, -55, 0). REVERTED: DocxWriter restored, engine 617f6a1e08ffe11c rebuilt, 244/244 reconverted, 0 of 244 word/document.xml differ from HEAD, both stores restored from git, regress.py --check PASS. Google clean 40 of 244, LO 76 of 244, refused 0/0."
    }
   ],
   "last": "30 Dec 20:45",
-  "last_attempt": "2026-12-30T13:05Z",
+  "last_attempt": "2026-12-30T16:12Z",
   "last_engine": "939dea2b5",
   "last_moved": 1,
   "last_moved_from": "proxy",
@@ -1274,6 +1279,7 @@
    "kept",
    "reverted",
    "kept",
+   "reverted",
    "reverted",
    "reverted",
    "reverted",
@@ -1361,7 +1367,7 @@
   "requeues": 0,
   "reset_at": "2026-12-29T22:44Z",
   "skipped_at": "30 Dec 04:12",
-  "state": "open",
+  "state": "skipped",
   "status": "PARKED",
   "why": "re-opened 2026-12-29T22:44Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },

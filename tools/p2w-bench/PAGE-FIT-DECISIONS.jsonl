@@ -142,3 +142,6 @@
 {"key": "c637ca5f2a312e5939825cb4445a993d91916ceb3560c1201a2f660313330791", "costs": false, "doc": "041122-Account_Opening_Form", "a": 99.02, "b": 99.02, "at": "2026-12-30T13:58:49"}
 {"key": "0bcd8bbe5213c9f62ce33a4bc184864807490cadf270559fc5ed1f4792a4975c", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-30T13:58:52"}
 {"key": "28f9cc67f34a85c17f76c2c20a3e82d4cfc6748231ec042af25386c9a5ab60dd", "costs": true, "doc": "balance-sheet-and-profit-loss", "a": 2.79, "b": 38.27, "at": "2026-12-30T13:58:58"}
+{"key": "98fe40927330c40a1241238f279c8a0063d9c62cb85f5e7224a32ca27ec99f54", "costs": true, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 69.05, "b": 69.37, "at": "2026-12-30T15:53:50"}
+{"key": "5ff7f3c58ff9ef82fb30bd6d07d926bdc2c9d92d7fd351e721d29c4f526ac014", "costs": false, "doc": "041122-Account_Opening_Form", "a": 99.02, "b": 99.02, "at": "2026-12-30T15:54:25"}
+{"key": "68bc2a9d0b0b493c46f85841ce551bf7e9029baa9a83ac125f045c8335ad43a8", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-30T15:54:25"}
