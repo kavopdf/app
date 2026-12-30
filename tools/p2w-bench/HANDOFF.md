@@ -36,13 +36,11 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-10 | 18_displacement | A | why 413/414/415 fail only 18_displacement at +15.8 pt and whether a ge | 06:19 | 06:40 | running |  |
-| txtA-02 | txt | A | whether the two remaining .txt t01 failures can be cleared by a TxtWri | 06:19 | 06:40 | landed | FINDINGS/29DEC-18_dA-10-txtA-02-18DIS-413-415-HAIRLINE-BOX-AND-TWO-TXT-FAILURES-MODEL-SIDE-29DEC-fixer.md |
 | 18_dA-11 | 18_displacement | A | why the box-exact construct did not move 362/413/414/417 - they never  | 07:49 | 07:45 | landed | FINDINGS/29DEC-18_dA-11-AGENT-18DIS-FOUR-ANCHORFREE-DOCS-THE-CONSTRUCT-NEVER-ENTERS-THE-AUTO-BRANCH-29DEC-agent.md |
 | 18_dB-07 | 18_displacement | B | blast radius of extending the auto line box to Arial flow paragraphs:  | 07:49 | 07:45 | landed | FINDINGS/29DEC-18_dB-07-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md |
 | pendratchet-currency-audit-01 | pending | ratchet-currency-audit | does the ratchet _verdict_current fix clear a row that is real work? | 09:52 | SAFE: 61/61, 40/40, 1/1 failing docs carry a current verdict; no kept class left without coverage | landed | FINDINGS/29DEC-THE-RATCHET-CURRENCY-FIX-CLEARS-NOTHING-REAL-29DEC-agent.md |
 | gatecold-pod-manifest-check-01 | gate | cold-pod-manifest-check | is the gate pod-independent after the manifest re-record? | 09:52 | POD-INDEPENDENT: fresh clone reads 0 open 0 undecided; counterfactual reproduces 4 open 3 undecided | landed | FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md |
-| 18_dA-12 | 18_displacement | A | what in 410 vs 412 decides the sign of the baseline term under the Ari | 14:33 | 14:02 | running |  |
+| 18_dA-12 | 18_displacement | A | what in 410 vs 412 decides the sign of the baseline term under the Ari | 14:33 | 14:02 | landed | FINDINGS/30DEC-47_MARGINS-ATT3-THE-LEAD-TAB-EXCLUDED-THE-PARAGRAPHS-FIRST-RUN-30DEC-fixer.md |
 | 18_dB-08 | 18_displacement | B | what LibreOffice's auto line height is for the substituted Arial face  | 14:33 | 14:10 | running |  |
 | 18_dA-01 | 18_displacement | A | does regress.py ALLOW a LibreOffice share@5 rise when Google improved  | 16:20 | 17:20 | running |  |
 | 18_dB-01 | 18_displacement | B | is the gate's LO-regression-allowed-when-Google-improved branch reacha | 16:20 | 17:20 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 364_B-01 | 364_event_ticket | B | what would bring 364's LO share@5 back to the 0.25 baseline | 03:06 | 03:25 | running |  |
 | 18_dA-05 | 18_displacement | A | what is the still-untested mechanism behind the residual displacement  | 04:31 | A: box-exact arm fires only on 3 DejaVu faces; 28 solo docs carry no DejaVu run (21 Arial/TNR cell paragraphs 6.5-9.0 pt) -> became attempt 67 | running |  |
 | txtA-01 | txt | A | why do Prakashan_Print_Fidelity_Handbook and eq-inline-01 fail t01_wor | 04:31 | B: eq-inline-01 loses 19 tokens incl 3 drawn lines also missing from the docx; Prakashan 57 boundary disagreements; dropping '.' from BARE_DELIMS takes 57->50 lost, still FAIL - no TxtWriter-only change clears either | running |  |
+| 18_dA-06 | 18_displacement | A | what mechanism or construct has not yet been tried on 18_displacement  | 05:58 | 05:44 | running |  |
+| txtB-02 | txt | B | is there a route to clearing t01_word_accuracy on the two remaining .t | 05:59 | 05:44 | landed | FINDINGS/30DEC-47_MARGINS-ATT3-THE-LEAD-TAB-EXCLUDED-THE-PARAGRAPHS-FIRST-RUN-30DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:20` agent deployed: 18_displacement / B - is the gate's LO-regression-allowed-when-Google-improved branch reachable for a 
-- `17:27` agent deployed: 18_displacement / A - has a trHeight-lowering arm (0.75 pt per ruled row) ever been built and measured
-- `17:27` agent deployed: txt / B - where does Prakashan_Print_Fidelity_Handbook lose its t01 words - model or write
-- `17:27` agent landed: 18_displacement / A -> ATTEMPTS.json 18_displacement - the trHeight arm record
 - `17:28` agent landed: txt / B -> FINDINGS/29DEC-THE-GUTTER-IS-THE-MECHANISM-THAT-LOSES-THE-19-WORDS-AND-THE-CROSSING-THRESHOLD-DOES-NOT-ISOLATE-IT-29DEC-fixer.md
 - `17:28` agent landed: 18_dA-13 /  -> ATTEMPTS.json 18_displacement - trHeight arm record: 18 Dec arm B, 19 Dec row-lattice
 - `18:31` attempt 60 on 18_displacement -> reverted (0/48 moved)
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:28` attempt 67 on 18_displacement -> reverted (0/244 moved)
 - `04:31` agent deployed: 18_displacement / A - what is the still-untested mechanism behind the residual displacement and does a
 - `04:31` agent deployed: txt / A - why do Prakashan_Print_Fidelity_Handbook and eq-inline-01 fail t01_word_accuracy
+- `05:58` agent deployed: 18_displacement / A - what mechanism or construct has not yet been tried on 18_displacement after 68 a
+- `05:59` agent deployed: txt / B - is there a route to clearing t01_word_accuracy on the two remaining .txt failure
+- `05:59` agent landed: 18_displacement / A -> FINDINGS/30DEC-47_MARGINS-ATT3-THE-LEAD-TAB-EXCLUDED-THE-PARAGRAPHS-FIRST-RUN-30DEC-fixer.md
+- `05:59` agent landed: txt / B -> FINDINGS/30DEC-47_MARGINS-ATT3-THE-LEAD-TAB-EXCLUDED-THE-PARAGRAPHS-FIRST-RUN-30DEC-fixer.md
 
 ## Where the rest of the state lives
 
