@@ -12220,3 +12220,4 @@
 {"t": 1798650819.6913679, "ist": "22:43:39", "ev": "beat", "d": "p2w.py: scoring 400_comic_page_speech_bubble (12 in this pass)"}
 {"t": 1798650884.7256653, "ist": "22:44:44", "ev": "beat", "d": "p2w.py: scoring 402_calendar_month_grid (2 in this pass)"}
 {"t": 1798650897.7971277, "ist": "22:44:57", "ev": "beat", "d": "p2w.py: scoring 404_sudoku_grid (4 in this pass)"}
+{"t": 1798650909.5180979, "ist": "22:45:09", "ev": "beat", "d": "p2w.py: scoring 406_passport_mrz_page (6 in this pass)"}
