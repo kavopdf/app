@@ -1,22 +1,22 @@
 # P2W Watchdog - Run Report
 
-**30 Dec 2026 · 09:06 IST**
+**30 Dec 2026 · 12:08 IST**
 
-> Nothing is stopped. The fixer slot is held by the run that claimed it at 08:22 IST and last beaconed at 08:39 IST, inside the stale window.
+> Nothing is stopped. The fixer slot is free: the run that claimed it at 10:55 IST released it at 11:35 IST and left its RUN.json record open; the last closed RUN-HISTORY row is the 10:00 run, which kept one document.
 
 ## Clean count
 
-truthnow.py: **clean 39 of 244** on engine 6766bc0114fdab3b, newest measurement 05:35 IST, CURRENT — every row is current against the engine in the tree by gverify._record_current().
+truthnow.py: **clean 39 of 244** on engine 5ff76e96bfc1f1db, newest measurement 05:35 IST.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 3.4 h |
-| matrix | done | 244 of 244 | 3.4 h |
-| classify | superseded |  | 2.2 h |
-| fix | moving | 0 attempt(s) in 3 h | 3.4 h |
-| txt | moving | 242 clean, 2 failing | 3.1 h |
+| measure-google | done | 244 of 244 | 6.5 h |
+| matrix | done | 244 of 244 | 0.7 h |
+| classify | superseded |  | 5.2 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.7 h |
+| txt | moving | 243 clean, 1 failing | 1.8 h |
 
 health.py --stalled: nothing is stopped. round.py --phase: fix, round 1 of 3, so round.py --reopen does not apply.
 
@@ -27,22 +27,22 @@ health.py --stalled: nothing is stopped. round.py --phase: fix, round 1 of 3, so
 | Google clean | 38 | **39** | +1 |
 | Google measured | 244 | **244** | no change |
 | .docx open | 161 | **161** | no change |
-| .txt failing | 2 | **2** | no change |
+| .txt failing | 2 | **1** | -1 |
 
-Today's row was already present, so progress.py appended nothing. .docx open and .txt failing are unchanged from the previous row; the fixer's attempt count beside it reads 0 attempt(s) in 3 h.
+Today's row was amended with progress.py --amend: the stored row had .txt failing 2, the live table 1. .docx open is unchanged from the previous row; google clean moved 38 -> 39.
 
 ## Wasted slots
 
-RUN-HISTORY.json: the last two closed fixer runs both carry produced_nothing true — the 03:22 run (attempts 1, docs improved 0, ended_how "killed - never released the slot") and the 03:55 run (attempts 2, docs improved 0, ended_how "released the slot itself", class 18_displacement). The run before them (started 05:00) kept 47_margins attempt 3 and moved Google clean 38 -> 39. Both stall rows are in BLOCKERS.md.
+RUN-HISTORY.json: the last closed fixer run (10:00 -> 10:21, released the slot itself, class t01_word_accuracy) has attempts 2, docs improved 1, kept 1, produced_nothing false. The run before it (05:00, killed - never released the slot) has attempts 1, docs improved 0, produced_nothing true. So the last two closed runs are not both produced_nothing. The run that claimed at 10:55 IST and released the slot at 11:35 IST carries attempts 2 and docs improved 0 in RUN.json, and its record was never closed: RUN.json on main still has ended null and RUN-HISTORY has no row for it. Written up in BLOCKERS.md.
 
 ## Slot
 
-ROUND.json on main is the claim commit of the 08:22 IST run; the beacon-fixer ref carries its own beat at 08:39 IST with doing "Stage C open (refusals 0/0, snapshot CLEAR): diagnosing txt eq-inline-01 row-mate merge". The last beat is inside the stale window, so the slot is not held by a dead run and round.py --release-fixer --force was not run.
+status.py: verdict IDLE, no fixer claim - the slot is free. ROUND.json on main carries no fixer claim (release commit at 11:35 IST). No claim and no commit since then; the 11:50 fire left no claim. round.py --release-fixer --force was not run: the slot is not held.
 
 ## What this pass did
 
-* Read truthnow.py, health.py, health.py --stalled, progress.py, round.py --phase, status.py and RUN-HISTORY.json.
-* No trend row appended — today's row already exists.
-* No slot release and no --reopen: the phase is fix and the slot is held by a live run.
-* Stall decision: not triggered — Google clean moved 38 -> 39 within the last day.
+* Read truthnow.py, health.py, health.py --stalled, progress.py, round.py --phase, status.py, RUN-HISTORY.json and the timeline.
+* Amended today's trend row with progress.py --amend and committed it.
+* No slot release and no --reopen: the phase is fix and the slot is free.
+* Stall decision: not triggered - Google clean moved 38 -> 39 within the last day.
 * No cron tool: tool_search found no cron operation, so no cron was listed, paused, resumed or recreated; the cron steps of the watchdog did not run. Recorded in BLOCKERS.md.
