@@ -1,8 +1,6 @@
 {
-  "baseline_doing": "p2w.py: scoring Account_Opening_Form_Fillabl (6 in this pass)",
-  "baseline_doing_since": 1798620781.2240937,
   "baseline_last_beat": 1798620781.2240942,
-  "baseline_started": 1798619849.3853855,
+  "baseline_started": 0,
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
