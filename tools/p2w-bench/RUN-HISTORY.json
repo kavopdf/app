@@ -7,27 +7,6 @@
   "attempts": 1,
   "class": "",
   "docs_improved": 0,
-  "ended": "21:42",
-  "ended_ts": 1798301527.983691,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "21:00",
-  "started_ts": 1798299052.9133909,
-  "ended_how": "released the slot itself (forced)",
-  "ended_source": "its own release",
-  "duration_min": 41.3,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
-   "defeA-02",
-   "defeB-03"
-  ],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
   "ended": "22:33",
   "ended_ts": 1798304623.1436093,
   "kept": 0,
@@ -1259,5 +1238,26 @@
   "duration_min": 38.6,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-09",
+   "18_dB-07"
+  ],
+  "attempts": 2,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "17:59",
+  "ended_ts": 1798633759.254955,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "16:57",
+  "started_ts": 1798630045.0125976,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 61.9,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
