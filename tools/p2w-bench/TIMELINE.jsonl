@@ -12242,3 +12242,4 @@
 {"t": 1798651219.5782332, "ist": "22:50:19", "ev": "beat", "d": "p2w.py: scoring 72_bank_statement_no_rules_r (8 in this pass)"}
 {"t": 1798651233.136226, "ist": "22:50:33", "ev": "beat", "d": "p2w.py: scoring 74_balance_sheet_indented_su (10 in this pass)"}
 {"t": 1798651244.9296656, "ist": "22:50:44", "ev": "beat", "d": "p2w.py: scoring 76_devanagari_table (12 in this pass)"}
+{"t": 1798651258.3082, "ist": "22:50:58", "ev": "beat", "d": "p2w.py: scoring 78_mixed_english_devanagari_ (2 in this pass)"}
