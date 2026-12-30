@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 111 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 59_sA-01 | 59_shape_anchor | A | is there a computable structural predicate separating the 59 losers (4 | 03:05 | 03:20 | running |  |
-| 364_B-01 | 364_event_ticket | B | what would bring 364's LO share@5 back to the 0.25 baseline | 03:06 | 03:25 | running |  |
 | 18_dA-05 | 18_displacement | A | what is the still-untested mechanism behind the residual displacement  | 04:31 | A: box-exact arm fires only on 3 DejaVu faces; 28 solo docs carry no DejaVu run (21 Arial/TNR cell paragraphs 6.5-9.0 pt) -> became attempt 67 | running |  |
 | txtA-01 | txt | A | why do Prakashan_Print_Fidelity_Handbook and eq-inline-01 fail t01_wor | 04:31 | B: eq-inline-01 loses 19 tokens incl 3 drawn lines also missing from the docx; Prakashan 57 boundary disagreements; dropping '.' from BARE_DELIMS takes 57->50 lost, still FAIL - no TxtWriter-only change clears either | running |  |
 | 18_dA-06 | 18_displacement | A | what mechanism or construct has not yet been tried on 18_displacement  | 05:58 | 05:44 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | StagB-01 | Stage D | B | is selfcheck.py a real detector or blind - import probe over all 221 t | 20:48 | 20:40 | running |  |
 | 18_dA-04 | 18_displacement | A | what makes the floored auto line's advance cascade, and the coupled mo | 21:50 | 21:30 | running |  |
 | 18_dB-03 | 18_displacement | B | is the committed Google measurement store current against the tree bui | 21:50 | 21:35 | running |  |
+| 18_dA-10 | 18_displacement | A | verify the classpick ceiling of 49 from the store and the skip ledger | 23:26 | 23:20 | running |  |
+| 18_dB-04 | 18_displacement | B | trace 334_patent_document's 25.93 pt out-run to a construct in DocxWri | 23:26 | 23:25 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:51` agent deployed: 18_displacement / A - does dropping the 9.5pt floor in the AUTO branch of the box-exact arm clear any 
-- `15:51` agent deployed: 18_displacement / B - audit the attempt 71 landing against the store and the gates
 - `15:51` agent landed: 18_displacement / A -> FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md
 - `15:51` agent landed: 18_displacement / B -> FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md
 - `15:52` agent landed: 18_dA-08 /  -> FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:48` agent deployed: Stage D / B - is selfcheck.py a real detector or blind - import probe over all 221 tools
 - `21:50` agent deployed: 18_displacement / A - what makes the floored auto line's advance cascade, and the coupled model fix
 - `21:50` agent deployed: 18_displacement / B - is the committed Google measurement store current against the tree build
+- `23:26` agent deployed: 18_displacement / A - verify the classpick ceiling of 49 from the store and the skip ledger
+- `23:26` agent deployed: 18_displacement / B - trace 334_patent_document's 25.93 pt out-run to a construct in DocxWriter
 
 ## Where the rest of the state lives
 

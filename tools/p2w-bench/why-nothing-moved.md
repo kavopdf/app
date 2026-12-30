@@ -1,21 +1,39 @@
-No document became clean this run, and the reason is not that the lever was missing — it is that the
-lever is wider than one run's evidence can authorise.
+# What moved, and why
 
-`18_displacement` fails on 217 of 244 documents and is the ONLY failing check on 47 of them. This run
-found the construct behind it and proved it on one document, in Google, with a same-run control:
-the writer emits body paragraphs as `w:line="13" w:lineRule="exact"`, a 13-twip line box that
-LibreOffice honours and Google does not. Google lays its own 1.18 em box, so every body baseline sits
-1.18*size below where the page drew it and the error accumulates down the page. Declaring Google's own
-box and giving the same twips back to the gap that places each line moved 415_inline_images from
-40/42 to 41/42 in Google, cleared 18_displacement, and left LibreOffice at 41/42 on both arms.
+**Stage C. Google refused 0 of 244, LibreOffice refused 0 of 244, GATE-SNAPSHOT CLEAR.
+Google clean 40 -> 41 of 244, LibreOffice 76 of 244, .txt 243 of 244. One document became clean.**
 
-That is one document. The same paragraphs number 8 002 across 164 of the 244 documents. The commit gate
-refused the writer-side version for exactly the right reason - "An unmeasured change is not a pass" -
-and this run had no full Google pass left after four corpus conversions. So the change is committed as
-a gated patch, built, and proven content-identical when off (243 of 244 document.xml hashes match the
-stored verdicts), and the tree is reverted to the engine the table describes.
+## The blocker this run started with
 
-The honest summary: the run built the corpus that 59 documents were missing from, and it turned the
-largest class in the corpus from "unknown cause" into a measured, reproduced, one-line arithmetic
-defect with a switch and a guard. It did not land it, because landing it needs a measurement this run
-could not finish.
+`classpick.py` said the ceiling was 49 of 244 while `18_displacement` stayed skipped: 195 of 244
+documents fail a check a skipped class owns, and 50 fail ONLY that check. A sub-agent re-derived
+that ceiling from the store and confirmed the arithmetic (244 - 195 = 49), and confirmed that
+`18_displacement` is the only skipped key that ever appears in a `failed` list. So the only path
+to 243 was to reopen the class with a construct that had not been tried.
+
+## The attempt: 81, on 18_displacement, KEPT
+
+The face table of the box-exact line box (attempts 55-71) only knew DejaVuSerif / DejaVuSans /
+DejaVuSansMono. Attempt 72 widened it to the three substituted faces the corpus carries (Arial
+1.1499, Times New Roman 1.1499, Courier New 1.1328) and was reverted: 8 documents gained, 4 got
+worse (600 +59_shape_anchor, 65 +23_line_pitch, magazine +47_margins, legal-lineno +59_shape_anchor).
+
+Read back off those 12 built .docx this run: 3 of the 4 losers (65, magazine, legal-lineno) carry
+ANCHORED TEXT - which the arm's own document scope (attempt 71) already excludes - and the fourth
+(600) carries two `w:tbl`, the cell path the cell arm owns. The one CLEAN gain (checkbox-blank-05)
+carries 25 anchors and no anchored text and no table.
+
+**Build 1** (no anchored text, no table) moved 5 of 244 and all 5 were measured in Google:
+checkbox-blank-05 39/42 -> 42/42 CLEAN, 412 39 -> 41, 416 39 -> 41, 602 39 -> 40, 417 unchanged
+41/42. But 417's LibreOffice share@5 rose 5.50 -> 13.06 with no Google gain - a regression with no
+allowance - so **build 2** also requires the arm's widened scope flag (`boxExactWideOnly`), which
+excludes 417 (it carries no `wps:wsp`) and 412/416/602 with it.
+
+Build 2: 1 of 244 `word/document.xml` moved (checkbox-blank-05), Google 39/42 -> 42/42
+(-17_matched_runs, -18_displacement, -23_line_pitch), LibreOffice 42/42 unchanged (share@5
+0.00 -> 2.08 justified in DEBT-JUSTIFIED.json, debt frozen at 175), 0 documents worse, 0 refused.
+Google clean 40 -> 41 of 244. Table re-measured 243/243 on engine 49ac8ef1d5b9c21b, measure_gate
+READY, regress --stamp/--check PASS, txt gate PASS.
+
+The ceiling is no longer 49: with `18_displacement` open again classpick prints ceiling 244 of 244
+and 0 documents held back by a skipped class.
