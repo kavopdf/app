@@ -122,3 +122,31 @@ store rows restored to their committed HEAD verdicts, `gverify.py --report` read
   `303_discharge_summary__att86dvs.pdf`, and 35 `__att86dvsauto.pdf`
 * releases: `p2w-att86-303head-31dec`, `p2w-att86-dvs-303-31dec`, `p2w-att86-dvs-auto-31dec`
 * probe script: `/scratch/work/att86_edit.py`; stem list `/scratch/work/att86_stems.txt`
+
+## 6. The spacer probe that followed (attempt 87, no build, 3 Google renders, nothing landed)
+
+Three byte edits of the HEAD `303_discharge_summary.docx`, each one Google render (`gone.py
+--no-collect --allow-foreign`), the table's top rule read off the render against the source's 273.4:
+
+| arm | spacer `w:before` / `w:line` | table top rule | charge Google lays for the spacer |
+|---|---:|---:|---:|
+| no spacer paragraph at all | — | 270.5 | 0 |
+| `nobefore` | 0 / 69 exact | 278.5 | **8.0** |
+| HEAD | 158 / 69 exact | 286.5 | **16.0** |
+| `pitchline` (pitch moved into w:line) | 0 / 227 exact | 296.5 | **26.0** |
+
+What it says:
+
+1. **Google charges the spacer's `w:before` 1:1** (158 tw = 7.9 pt; 286.5 -> 278.5) **on top of its
+   own box**, and that box is 8.0 pt for a paragraph whose mark is 1 pt.
+2. **The pitch-in-line form is refuted in Google**: moving 227 tw into `w:line` raises the charge from
+   16.0 to 26.0, i.e. Google grows the box with `w:line` instead of replacing it.
+3. **So the two renderers cannot both be given the gap.** LibreOffice honours `before + line` = 11.35
+   pt and its table is already at the source's 273.4; Google needs the charge to be 8.0. With
+   `before=0, line=69` Google lands at 278.5 (correct once the body drift above it is removed: 273.3
+   against 273.4) and LibreOffice's table would rise 7.9 pt off the source. No pair of the two knobs
+   gives LO 11.35 and Google 8.0.
+4. Nothing landed; the tree, engine and store are as HEAD.
+
+Renders: `/scratch/work/exp/303_discharge_summary__att87{nospacer,nobefore,pitchline}.pdf`;
+releases `p2w-att87-{nospacer,nobefore,pitchline}-31dec`.
