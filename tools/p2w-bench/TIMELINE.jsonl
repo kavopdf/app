@@ -12237,3 +12237,4 @@
 {"t": 1798651084.6247993, "ist": "22:48:04", "ev": "beat", "d": "p2w.py: scoring 62_two_col_newsletter_pull_q (10 in this pass)"}
 {"t": 1798651097.8963957, "ist": "22:48:17", "ev": "beat", "d": "p2w.py: scoring 64_newspaper_uneven_columns_ (12 in this pass)"}
 {"t": 1798651180.0874567, "ist": "22:49:40", "ev": "beat", "d": "p2w.py: scoring 66_two_col_footnotes_bottom (2 in this pass)"}
+{"t": 1798651193.8763978, "ist": "22:49:53", "ev": "beat", "d": "p2w.py: scoring 68_journal_wide_table_spanni (4 in this pass)"}
