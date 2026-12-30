@@ -2862,3 +2862,50 @@ available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALT
 cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
 prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
 cron(action="resume", cron_id=...).
+
+## Watchdog pass, 30 Dec 21:12 IST — nothing stopped; clean 40 of 244 on engine 617f6a1e08ffe11c; three closed fixer runs in a row produced nothing (attempts 1, 2 and 3, 0 documents improved); slot held by the live 20:19 run; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 40 of 244, engine 617f6a1e08ffe11c, measured 356 min ago,
+CURRENT - every row is current against the engine in the tree. No STALE line.
+
+**Stages** (health.py): measure-google done, 244 of 244, 5.6 h. matrix done, 244 of 244, 5.6 h (only 4
+of 244 LIBREOFFICE results carry the engine in the tree). classify superseded, 5.4 h. fix moving, 5
+attempt(s) in 3 h, 0.5 h. txt moving, 243 clean, 1 failing, 4.0 h. health.py --stalled: nothing is
+stopped. round.py --phase: fix, round 1 of 3, so round.py --reopen does not apply. documents table:
+up to date.
+
+**Trend (STEP 2).** progress.py: today's 2026-12-30 row already exists and agrees with the live tables
+(docx open 161/243, txt failing 1/244, google 244 clean 40), so nothing was appended. Against
+2026-12-29: docx open 161 -> 161 no change; txt failing 2 -> 1; google 244 -> 244 no change; google
+clean 38 -> 40. **.docx open is unchanged from the previous row (161 -> 161) with the fixer's 5
+attempt(s) in 3 h beside it.**
+
+**Wasted slots (STEP 2b) — STALL ON THE RECORD.** RUN-HISTORY.json: the last three closed fixer runs
+all carry produced_nothing true, all on class 18_displacement:
+- started 16:19, "killed - never released the slot", 38.6 min: attempts 1, docs improved 0,
+  why_nothing "1 attempt(s), 0 document(s) improved".
+- started 16:57, "released the slot itself" at 17:59, 61.9 min: attempts 2, docs improved 0,
+  why_nothing "2 attempt(s), 0 document(s) improved".
+- started 19:03, "released the slot itself" at 20:00, 57.2 min: attempts 3, docs improved 0,
+  why_nothing "3 attempt(s), 0 document(s) improved".
+The last run that improved a document was the 15:01 run (attempts 1, docs improved 4, kept 1). So
+three closed runs in a row made 6 attempt(s) for 0 document(s) improved. The 20:19 run is live and has
+made 1 attempt, 0 kept so far.
+
+**Slot (STEP 4 D).** status.py: verdict SILENT - the run that started at 20:19 claimed the slot at
+20:58 and has not beaconed for a while (last beat in TIMELINE.jsonl 20:50:48); it is inside a long
+step, not a dead run, and the claim is minutes old. round.py --release-fixer --force was NOT run: the
+slot is held by a live run, not by a dead one.
+
+**STEP 5 stall decision.** Not triggered: google clean moved 38 -> 40 inside the last day (the
+2026-12-30 row). What would overturn it: a day-long window with no kept attempt that moves a document.
+The class the three empty runs worked is 18_displacement; if the next closed run also produces
+nothing, that is the class to look at.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned no cron operation, so STEP 3 and STEP 4 A/B did
+not run and could not. No cron was created, paused, resumed or deleted. The exact calls that are not
+available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a
+zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
+cron(action="resume", cron_id=...).
