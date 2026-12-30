@@ -12192,3 +12192,4 @@
 {"t": 1798650388.1941373, "ist": "22:36:28", "ev": "beat", "d": "p2w.py: scoring 314_tender_rfp_boq (2 in this pass)"}
 {"t": 1798650401.4628088, "ist": "22:36:41", "ev": "beat", "d": "p2w.py: scoring 316_contract_with_schedules (4 in this pass)"}
 {"t": 1798650413.284919, "ist": "22:36:53", "ev": "beat", "d": "p2w.py: scoring 318_court_summons_form (6 in this pass)"}
+{"t": 1798650426.262662, "ist": "22:37:06", "ev": "beat", "d": "p2w.py: scoring 320_balance_sheet_statutory (8 in this pass)"}
