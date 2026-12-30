@@ -54,6 +54,7 @@ Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-T
 
 
 
+
 ---
 
 # P2W Fixer - Run Report
@@ -68,7 +69,7 @@ Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-T
 | **Documents clean in Google (every applicable check)** | **42** |
 | **Clean - every check offered, derived by truthnow.py** | **42** of 244 |
 | Engine the count describes | f3653aef41a937d4 |
-| Age of that measurement | 140 min |
+| Age of that measurement | 141 min |
 | Clean across **all** engines | **42** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -85,7 +86,7 @@ Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-T
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dB-11 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (84 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -110,6 +111,8 @@ Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-T
 
 ### The run before this one said
 
+>
+>
 >
 
 ## The txt
