@@ -11511,3 +11511,15 @@
 {"t": 1798614752.8869884, "ist": "12:42:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798614797.2523575, "ist": "12:43:17", "ev": "beat", "d": "Stage C: 47_margins attempt 4 - releasing the !ctx.inColumn lead-tab guard (tab pos relative to the cell) and measuring"}
 {"t": 1798615115.6600854, "ist": "12:48:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798615576.234516, "ist": "12:56:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798615576.2647493, "ist": "12:56:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798615583.308667, "ist": "12:56:23", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798615583.3374739, "ist": "12:56:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798615590.2249298, "ist": "12:56:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798615590.2471952, "ist": "12:56:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798615631.8385086, "ist": "12:57:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798615658.1868374, "ist": "12:57:38", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798615671.776236, "ist": "12:57:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798615698.3323402, "ist": "12:58:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798615700.1016617, "ist": "12:58:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798615726.5892212, "ist": "12:58:46", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

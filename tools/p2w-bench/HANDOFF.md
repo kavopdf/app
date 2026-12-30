@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. Stage C: pick a class with classpick.py; the two evidence-backed candidates are 47_margins (release one of the four lead-tab guards: !ctx.inColumn / p.align==0 / tickStopTw<0 / r.x>=pen+floor - 18 documents carry the shape) and 18_displacement (the insideH three-term arm, 26 solo documents). Do not retry trHeight tuning, footer parts, or the wrap-charge family (all measured dead ends).
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 113 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-12 | 18_displacement | A | what in 410 vs 412 decides the sign of the baseline term under the Ari | 14:33 | 14:02 | landed | FINDINGS/30DEC-47_MARGINS-ATT3-THE-LEAD-TAB-EXCLUDED-THE-PARAGRAPHS-FIRST-RUN-30DEC-fixer.md |
-| 18_dB-08 | 18_displacement | B | what LibreOffice's auto line height is for the substituted Arial face  | 14:33 | 14:10 | running |  |
 | 18_dA-01 | 18_displacement | A | does regress.py ALLOW a LibreOffice share@5 rise when Google improved  | 16:20 | 17:20 | running |  |
 | 18_dB-01 | 18_displacement | B | is the gate's LO-regression-allowed-when-Google-improved branch reacha | 16:20 | 17:20 | running |  |
 | 18_dA-13 | 18_displacement | A | has a trHeight-lowering arm (0.75 pt per ruled row) ever been built an | 17:27 | 17:20 | landed | ATTEMPTS.json 18_displacement - trHeight arm record: 18 Dec arm B, 19 Dec row-lattice |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dA-07 | 18_displacement | A | census of the 51 one-check-away 18_displacement documents - shared sig | 10:30 | landed: 51 (not 50/52); 47 of 51 carry a w:tbl, median 0.83 pt per table row; 21 families refuted; one untried (between-rows rule carrier, expected still failing); the linebox arm clears a solo-18 doc but costs 29 LO docs - a wall at HEAD - FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md | running |  |
 | 13_tA-01 | 13_text_colours | A | what is the measured cause of 13_text_colours failing 32/244 in Google | 11:30 | 11:25 | landed | FINDINGS/13_tA-01-30DEC-13-TEXT-COLOURS-CAUSE-CENSUS-agent.md |
 | 45_cB-01 | 45_char_accuracy | B | what is the measured cause of 45_char_accuracy failing 45/244 in Googl | 11:30 | 11:25 | landed | FINDINGS/45_cB-01-30DEC-45-CHAR-ACCURACY-CAUSE-CENSUS-agent.md |
+| StagA-01 | Stage D | A | audit of stale docx-stamp claims after the catch-up: measure_gate READ | 12:56 | 12:44 | running |  |
+| 18_dB-05 | 18_displacement | B | read HYPOTHESES.md + recent FINDINGS for Stage C candidates: 18_displa | 12:56 | 12:47 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:40` agent landed: 18_displacement / B -> FINDINGS/29DEC-CELL-AUTO-BOX-MOVES-DISPLACEMENT-BUT-CLEARS-NOTHING-AND-THE-SZ-PROBE-REFUTES-RULE-WIDTH-29DEC-fixer.md
-- `19:31` agent deployed: 18_displacement / A - where does PdfToWord drop the tail of the eq-inline-01 line: find the exact run-
 - `19:32` agent deployed: 18_displacement / B - is the residual on the 48 solo-18 documents a table-top offset, and what engine-
 - `23:34` attempt 64 on 18_displacement -> kept (18/244 moved)
 - `23:37` agent deployed: 18_displacement / A - constant-vs-ramp census of the 49 solo-18 documents
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:30` agent deployed: 45_char_accuracy / B - what is the measured cause of 45_char_accuracy failing 45/244 in Google and 2 in
 - `11:30` agent landed: 13_text_colours / A -> FINDINGS/30DEC-13-TEXT-COLOURS-CAUSE-CENSUS-30DEC-agent.md
 - `11:30` agent landed: 45_char_accuracy / B -> FINDINGS/30DEC-45-CHAR-ACCURACY-CAUSE-CENSUS-30DEC-agent.md
+- `12:56` agent deployed: Stage D / A - audit of stale docx-stamp claims after the catch-up: measure_gate READY, regress
+- `12:56` agent deployed: 18_displacement / B - read HYPOTHESES.md + recent FINDINGS for Stage C candidates: 18_displacement ins
 
 ## Where the rest of the state lives
 
