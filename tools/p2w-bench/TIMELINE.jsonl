@@ -11556,3 +11556,4 @@
 {"t": 1798620416.6491117, "ist": "14:16:56", "ev": "beat", "d": "p2w.py: scoring table-of-contents-dot-leader (2 in this pass)"}
 {"t": 1798620430.141219, "ist": "14:17:10", "ev": "beat", "d": "p2w.py: scoring table-with-no-header-row (4 in this pass)"}
 {"t": 1798620441.9617326, "ist": "14:17:21", "ev": "beat", "d": "p2w.py: scoring text-held-twice-shadow-text (6 in this pass)"}
+{"t": 1798620455.2852597, "ist": "14:17:35", "ev": "beat", "d": "p2w.py: scoring 12_stamp_across_page_break (8 in this pass)"}
