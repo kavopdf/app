@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-30 05:00
+# Fixer report - 2026-12-30 10:00
 
 ```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 05:00 → running IST · 57 min**
+**30 Dec 2026 · slot 10:00 → running IST · 3 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **39** |
 | **Clean - every check offered, derived by truthnow.py** | **39** of 244 |
 | Engine the count describes | 6766bc0114fdab3b |
-| Age of that measurement | 22 min |
+| Age of that measurement | 267 min |
 | Clean across **all** engines | **39** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,8 +32,8 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (61 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (65 h ago) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.69%** — mean 6.71 → 14.68 |
 | Regressions | **149** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -44,95 +44,9 @@
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 05:39 | **kept** | None/None | a flow paragraph whose FIRST run opens with spaces is placed by a w:tab stop at the run's ink x (the lead-tab mechanism, which required i>0 and runs.size()>1 and so excluded it); the tab run carries the run's own rPr; 7 of 244 docxml moved; 392_statistical_console_output 41/42 -> 42/42 CLEAN in Goog |
-
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
-> Two real attempts on `18_displacement` this run, both measured in Google and LibreOffice, both
-> reverted on the measurement.
->
-> **Attempt 67 — the face whitelist of the box-exact cell arm.** `boxExactCellEm` mapped only the
-> three DejaVu faces, so the 28 solo-18_displacement documents whose cell paragraphs carry no DejaVu
-> run could never receive the arm. Added the six faces whose Google line box was measured 03 Dec
-> (Arial/Times New Roman 1.1499, Courier New 1.1328, Georgia 1.1362, Calibri 1.2207, Helvetica
-> 1.2602). 21 of 244 `word/document.xml` moved, all 21 measured: 0 clean gained, 3 gained a check
-> (`59_shape_anchor`), and **`balance-sheet-and-profit-loss` LOST one** (46/47 -> 45/47,
-> `23_line_pitch`); LibreOffice `23_timetable_grid_txtpos` 47/47 -> 45/47. `regress.py --check`
-> REFUSED. Reverted.
->
-> What it proved: the construct moves displacement the right way where the render sits low
-> (purchase-order med 9.6 -> 3.1, worst 105.4 -> 14.3; 23_timetable 21.7 -> 12.4, worst 61.7 ->
-> 15.1) and the wrong way where it sits high (balance-sheet -11.9 -> -17.5, bank-statement -18.6 ->
-> -25.4). All 21 documents have the same shape — Arial hairline cell paragraphs at 6.5-9.0 pt — so
-> there is no docx-visible predicate that separates the two populations, and the engine cannot read
-> Google's sign.
->
-> **Attempt 68 — the scope widened to the charge model's own condition.** Google charges
-> `max(w:line, box)` for a paragraph, so HEAD drifts `(box - line)` on ANY cell paragraph whose
-> `w:line` is below the face's box, not only a hairline. 41 documents carry such paragraphs (15 of
-> them solo 18_displacement); the construct is unchanged, only the gate `lineTw > 0.5*box` became
-> `lineTw >= box`. 35 of 244 moved, all 35 measured: 0 clean gained, 0 checks gained, 0 lost, LO
-> unchanged; displacement moved 0.1-0.5 pt everywhere — below the 2.45 pt tolerance at 7 pt. Reverted
-> (Google flat is not a reason to keep an arm).
->
-> So the residual displacement of these table documents is not the line box: it is the documented
-> `0.75 pt per ruled row` charge (`FINDINGS/GOOGLE-CHARGES-0.75PT-PER-RULED-TABLE-ROW...-20DEC`),
-> which the 20 Dec finding measured as a flat charge for `w:tblBorders` membership that no
-> row-height knob removes. Nothing in this run's evidence contradicts that.
->
-> The one thing this run DID land is a pipeline fix (Stage D): `attempt.py` parked a class on its
-> LIFETIME tally, so `18_displacement` — which landed two clean documents at attempt 65 — was
-> re-parked two attempts later at 66/10 and `classpick.py` read ceiling 48 of 244 with 196 documents
-> held back. `skip.py` was given the streak rule on 30 Dec 04:40; `attempt.py`, the recorder that
-> actually writes `state: skipped`, still had the lifetime comparison. It now counts the streak since
-> the last kept attempt too, and the class was reset (ceiling 48 -> 244).
->
->
->
->
-> **Stage C is open and the class that was holding it shut is open again — but the one attempt this
-> run made did not clear a document.**
->
-> `18_displacement` was SKIPPED at its 10-attempt limit, holding back 196 of 244 documents and capping
-> `classpick.py`'s ceiling at 48 of 244. It had been parked two minutes after attempt 65 landed two
-> clean documents, because `skip.py` compares the LIFETIME tally (64) with the limit (10). This run
-> reset the class (ceiling 48 -> 244) and fixed the rule: the limit now counts the streak of attempts
-> since the row last landed.
->
-> Attempt 66 then built the box-exact construct in the AUTO branch of `DocxWriter.spacing()`, scoped
-> to a document with no anchored TEXT BOX (`w:txbxContent`) — the structural predicate that excludes
-> `312_affidavit_stamp_paper`, the one document attempt 55 broke when the arm was unscoped. 37 of 244
-> `word/document.xml` moved. Google measured on 4: displacement fell on all three scored documents
-> (303_discharge_summary med 15.0 -> 8.2, worst 15.6 -> 9.5, n_out 37 -> 26; 302 12.6 -> 10.1; 301
-> 17.6 -> 16.4) but **none became clean**, and `300_prescription_rx` became a PAGE-COUNT REFUSAL
-> (1 -> 2 pages). Reverted: engine 748d29186d4dd1ee, 0 of 244 docxml moved, 38 clean / 0 refused.
->
-> So nothing moved because the AUTO-branch box-exact arm lowers the displacement without removing it
-> (the residual is the table cells the exact branch writes), and the same arm grows one document by a
-> page — a refusal, which Stage A forbids.
->
->
->
->
->
->
->
->
->
->
-> See `tools/p2w-bench/REPORT.md` for the previous run's own words.
->
-> Accounts share 5% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 21% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -153,12 +67,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:00 → running · 57 min |
+| Slot window | 10:00 → running · 3 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
-| Longest silence | **32.4 min** — from 05:06:51, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **45 min of 52 = 86%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 24 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 2 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -166,9 +79,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
-| fix - diagnose and change the engine | **32 min** | `#############` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `#####` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

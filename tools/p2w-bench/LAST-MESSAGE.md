@@ -1,78 +1,49 @@
-**30 Dec 2026 · slot 05:00 → running IST · 56 min**
+# P2W Fixer - Run Report
+
+**30 Dec 2026 · slot 10:00 → running IST · 3 min**
 
 
-**Stage C.** Refusals are zero on both renderers (Google 0 of 244, LibreOffice 0 of 244) and the
-frozen snapshot is CLEAR (68 frozen, 0 still open), so new document work is open.
+## Clean count
 
-| measurement | before this run | after |
-|---|---:|---:|
-| Google clean (primary) | 38 of 244 | **39 of 244** |
-| LibreOffice clean (secondary) | 76 of 244 | 76 of 244 |
-| .txt clean | 242 of 244 | 242 of 244 |
-| refused (page count) Google / LO | 0 / 0 | 0 / 0 |
+| | |
+|---|---:|
+| **Documents clean in Google (every applicable check)** | **39** |
+| **Clean - every check offered, derived by truthnow.py** | **39** of 244 |
+| Engine the count describes | 6766bc0114fdab3b |
+| Age of that measurement | 267 min |
+| Clean across **all** engines | **39** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
+| **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **51** documents - one class fix finishes each outright |
+| 2 checks from clean | 51 documents |
+| 3 or more | 103 documents |
 
-## What landed
+## Progress
 
-One patch, in hand, committed and pushed: **`47_margins` attempt 3 — KEPT**
-(`app/src/main/java/com/kavopdf/app/engine/DocxWriter.java`, commit `a08bc71f1`).
+| Check-instances passing | **9912** of 10639 (93.2%) on 244 documents |
+| Check-instances still failing | **727** |
+| Kept attempts vs documents clean | **54** classes with a kept attempt, **39** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **39** of those 39 were scored on the check code in the tree (sha1:7f52ee3e2); the other 0 carry a verdict from an older check code |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
+| | |
+|:--|:--|
+| Self-check | **every field agrees with its second source** |
+| Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (65 h ago) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **33** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-118.69%** — mean 6.71 → 14.68 |
+| Regressions | **149** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
+| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
+| **Fixed - Google, every applicable check** | **39** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
+| Moved but still open | **22** — improved, not fixed |
+| Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-`392_statistical_console_output` was the only document in the corpus that was one
-non-`18_displacement` check from clean (41/42 Google, 42/42 LibreOffice, failing only
-`47_margins`). I did not take the classpick suggestion (`51_field_values`, one document that is
-19 checks from clean) for that reason.
+## Why nothing moved, in this run's own words
 
-Mechanism, measured on the Google export: the two indented console rows are drawn with leading
-spaces, Google substitutes `DejaVuSansMono` with the proportional Verdana, and the ink lands
-8.7 pt and 34.1 pt left of the page. `DocxWriter.flowFromBox` already carries the fix — a `w:tab`
-stop at the run's ink x — but it required `i > 0` and `b.runs.size() > 1`, and these are the
-paragraph's first and only run. The change admits that form and gives the tab run the same rPr as
-the text it precedes.
-
-- **392_statistical_console_output 41/42 -> 42/42 CLEAN in Google** (LO 42/42 unchanged)
-- 380_runbook_terminal_output 38 -> 39 and 383_api_docs_page 42 -> 43 (47_margins cleared on both)
-- 7 of 244 docxml moved, all 7 measured in both renderers
-- `regress.py --check` PASS; txt gate PASS (2 improved); `selfcheck.py --save` clean
-
-Two narrowings, each forced by a measurement, not by taste: the tab run's bare rPr cost 392 its
-`18_displacement` (n_out 14, worst_dy 9.4), and applying that rPr to every lead-tab run cost
-365_recipe_card `60_text_column_right_edge` in LibreOffice (41 -> 40). Both were dropped and
-re-measured.
-
-## Rows and attempts
-
-1 attempt this run: `47_margins` attempt 3, kept (`skip.py --attempt 47_margins --kept`).
-0 rows closed elsewhere. Nothing reverted — the two interim forms were measured and narrowed
-before the commit, and the tree that was committed is the tree that passed the gate.
-
-## Sub-agents: 2
-
-- **18_displacement — is there an untried lever?** Answer: the construct space is exhausted
-  except one family never built — a ruled table's horizontal rule carried by a zero-height
-  paragraph BETWEEN rows (or a line shape) instead of `w:tblBorders/insideH`. Cheapest
-  discriminator: one byte edit on `303_discharge_summary`'s .docx and one Google render; expected
-  n_out 37 -> ~33, still failing (the 2.80 pt staircase against a 15 pt median). 26 of the 51
-  solo-18 documents carry an `insideH`.
-- **txt — is there a route on the two remaining `t01_word_accuracy` failures?** Answer: not "no
-  route". Best untried candidate: merge the orphaned row-mates into their OWNER's existing line
-  rather than releasing them as a new line (attempts 1-3 added lines and broke t04 at 35-36 vs a
-  ceiling of 34; a merge adds none and simulates t01 92.3 -> 100.0 with t04 unchanged at 32
-  lines). Risk: `t12_word_invention` on `69_two_col_legal_numbered_clauses` and `eq-integral-04`,
-  measured for the release variant and unmeasured for the merge. A second candidate on Prakashan:
-  a narrow empty-ToUnicode fallback for single-byte ASCII destinations, which recovers the 5
-  missing characters and lets the check's zero-deficit cap fire (simulated t01 100.0).
-
-## What remains
-
-- **Google 39 of 244, goal 243.** 205 documents fail at least one check.
-- `18_displacement` is still the wall: 51 of the 52 documents that are one check from clean fail
-  it and nothing else, and it is parked at 68 attempts.
-- .txt: 242 of 244, two `t01_word_accuracy` failures (`Prakashan_Print_Fidelity_Handbook`,
-  `eq-inline-01`). The route above is the next thing to build.
-- Snapshot CLEAR, refusals 0/0 — Stage C stays open.
-
-## Time
-
-Run started 04:56 IST, released about 05:53 IST — roughly 57 minutes.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
@@ -85,16 +56,19 @@ Run started 04:56 IST, released about 05:53 IST — roughly 57 minutes.
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 2 documents |
 
+## Subagents
+
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:00 → running · 56 min |
+| Slot window | 10:00 → running · 3 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
-| Longest silence | **32.4 min** — from 05:06:51, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **45 min of 52 = 86%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 24 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 2 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -102,6 +76,24 @@ Run started 04:56 IST, released about 05:53 IST — roughly 57 minutes.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
-| fix - diagnose and change the engine | **32 min** | `#############` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `#####` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `######################` |
+## Best results this round
+
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.00 | -59.75 | **CLEAN** 42/42 - not a regression |
+| `601_fillable_admission_form` | 52.39 | 0.61 | -51.78 | **CLEAN** 42/42 - not a regression |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
+
+## Next run
+
+**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 112 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 112 item(s) you can close - run pending.py and take them in its order before the class below. Stage C open: Google clean 36 of 244, LibreOffice 77, refused 0/0 both, snapshot CLEAR. 29 Dec attempt 60 LANDED the ARIAL AUTO-BOX arm scoped to a ONE-SHEET anchor-free document (docSourcePages==1 in DocxWriter.arialAutoFace): 3 of 244 word/document.xml moved (410, 413, 414), all three 42/42 CLEAN in Google, Google clean 33 -> 36. LO share@5 rose on 413 0.38->0.78 and 414 0.00->0.06, justified in DEBT-JUSTIFIED.json and frozen; LO clean 77 unchanged. Engine 3fd8de454c1d069e. DO NOT re-run the Arial auto-box family unscoped: the multi-page anchor-free docs 412/416/417/602 pay LO pixels for no Google gain (417 and 602 gain no check at all). NEXT STAGE D DEFECT, proven by two sub-agents: regress.py's 'a LibreOffice regression is ALLOWED when Google improved on the same document' branch is DEAD for any document whose word/document.xml moved - HEAD_STALE (regress.py:1018) pops the row out of g_before at :1618 so the allowance test at :1758 never reaches the comparison at :1760; it has never fired since 20 Dec, and OWNERSHIP 4t cites the wrong line numbers. Fixing that is the highest-value pipeline work in this slot. The .txt half is 242 of 244 (2 t01_word_accuracy).
+
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
