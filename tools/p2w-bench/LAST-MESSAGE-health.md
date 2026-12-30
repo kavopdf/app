@@ -1,43 +1,43 @@
 # P2W Watchdog - Run Report
 
-**30 Dec 2026 · 03:10 IST**
+**30 Dec 2026 · 06:05 IST**
 
 > Nothing is stopped.
 
 ## Clean count
 
-truthnow.py: **clean 38 of 244** on engine 748d29186d4dd1ee, newest measurement under an hour old, CURRENT — every row is current against the engine in the tree by gverify._record_current().
+truthnow.py: **clean 39 of 244** on engine 6766bc0114fdab3b, newest measurement 05:35 IST, CURRENT — every row is current against the engine in the tree by gverify._record_current().
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 0.6 h |
-| matrix | done | 244 of 244 | 0.6 h |
-| classify | moving |  | 3.3 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.1 h |
-| txt | moving | 242 clean, 2 failing | 2.7 h |
+| measure-google | done | 244 of 244 | 0.4 h |
+| matrix | done | 244 of 244 | 0.4 h |
+| classify | moving |  | 1.8 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.4 h |
+| txt | moving | 242 clean, 2 failing | 0.1 h |
 
 health.py --stalled: nothing is stopped. round.py --phase: fix, round 1 of 3, so round.py --reopen does not apply.
 
 ## Trend
 
-| | 2026-12-28 | 2026-12-29 | |
+| | 2026-12-29 | 2026-12-30 | |
 |:--|--:|--:|:--|
-| Google clean | 30 | **38** | +8 |
+| Google clean | 38 | **39** | +1 |
 | Google measured | 244 | **244** | no change |
-| .docx open | 158 | **161** | +3 |
+| .docx open | 161 | **161** | no change |
 | .txt failing | 2 | **2** | no change |
 
-progress.py found today's row already present and disagreeing with the live tables, and pointed at --amend; progress.py --amend rewrote today's row only, naming what it used to say.
+progress.py appended today's row. .txt failing is unchanged from the previous row while the fixer's attempt count beside it reads 4 attempt(s) in 3 h.
 
 ## Wasted slots
 
-RUN-HISTORY.json: the last two closed fixer runs both carry produced_nothing true — the 00:56 run (attempts 2, docs 0, 18.7 min, ended_how "killed - never released the slot") and the 02:01 run (attempts 2, docs 0, 66.4 min, ended_how "released the slot itself"). The 02:01 run kept one attempt and reverted the other, but no document became clean. The run before them did improve documents, and Google clean moved 30 -> 38 today, so this is a two-run stall, not a day-long one. Written up in BLOCKERS.md.
+RUN-HISTORY.json: the last two closed fixer runs both carry produced_nothing true — the 03:22 run (attempts 1, docs 0, ended_how "killed - never released the slot") and the 03:55 run (attempts 2, docs 0, ended_how "released the slot itself"). The run that started 05:00 and released the slot at 06:00 IST landed 47_margins attempt 3 kept, Google clean 38 -> 39 (392_statistical_console_output clean), so the record is stale: its RUN.json is still open and it has no RUN-HISTORY record. Written up in BLOCKERS.md.
 
 ## What this pass did
 
-* Amended today's trend row from the live tables (progress.py --amend).
+* Appended today's trend row (progress.py) and committed it.
 * Rebuilt the documents table (docs-rank.py); health.py now reads up to date.
 * Slot (status.py): IDLE, no fixer claim, the slot is free — no release needed.
 * Stall decision: not triggered — Google clean moved inside the last day.
