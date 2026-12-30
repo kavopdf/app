@@ -11199,3 +11199,14 @@
 {"t": 1798589355.2568874, "ist": "05:39:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798589359.8921752, "ist": "05:39:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798589410.8721051, "ist": "05:40:10", "ev": "beat", "d": "landed 47_margins attempt 3 (lead tab on a paragraph's first run): Google clean 38->39; writing the finding"}
+{"t": 1798590188.7763848, "ist": "05:53:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798590206.750025, "ist": "05:53:26", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798590232.727811, "ist": "05:53:52", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798590293.8001108, "ist": "05:54:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798590319.6406648, "ist": "05:55:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798590342.7924383, "ist": "05:55:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798590368.6784687, "ist": "05:56:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798590402.6917095, "ist": "05:56:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798590428.3247826, "ist": "05:57:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798590457.147561, "ist": "05:57:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798590483.0113587, "ist": "05:58:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

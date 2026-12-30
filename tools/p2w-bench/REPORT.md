@@ -1,56 +1,60 @@
-# Fixer report - 2026-12-30 03:55
+# Fixer report - 2026-12-30 05:00
 
 ```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 03:55 → running IST · 36 min**
+**30 Dec 2026 · slot 05:00 → running IST · 57 min**
 
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google (every applicable check)** | **38** |
-| **Clean - every check offered, derived by truthnow.py** | **38** of 244 |
-| Engine the count describes | 748d29186d4dd1ee |
-| Age of that measurement | 138 min |
-| Clean across **all** engines | **38** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
+| **Documents clean in Google (every applicable check)** | **39** |
+| **Clean - every check offered, derived by truthnow.py** | **39** of 244 |
+| Engine the count describes | 6766bc0114fdab3b |
+| Age of that measurement | 22 min |
+| Clean across **all** engines | **39** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **52** documents - one class fix finishes each outright |
+| **1 check from clean** | **51** documents - one class fix finishes each outright |
 | 2 checks from clean | 51 documents |
 | 3 or more | 103 documents |
 
 ## Progress
 
-| Check-instances passing | **9909** of 10639 (93.1%) on 244 documents |
-| Check-instances still failing | **730** |
-| Kept attempts vs documents clean | **54** classes with a kept attempt, **38** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **38** of those 38 were scored on the check code in the tree (sha1:7f52ee3e2); the other 0 carry a verdict from an older check code |
+| Check-instances passing | **9912** of 10639 (93.2%) on 244 documents |
+| Check-instances still failing | **727** |
+| Kept attempts vs documents clean | **54** classes with a kept attempt, **39** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **39** of those 39 were scored on the check code in the tree (sha1:7f52ee3e2); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Restamp proof | 8 restamped row(s): 8 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (59 h ago) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (61 h ago) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.69%** — mean 6.71 → 14.68 |
 | Regressions | **149** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **38** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **39** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:12 | **reverted** | 0/244 | attempt 67 (30 Dec): THE FACE WHITELIST OF THE BOX-EXACT CELL ARM. boxExactCellEm (DocxWriter.java:501-509) mapped only DejaVuSerif/Sans/Mono, so the 28 solo-18_displacement documents whose table-cell paragraphs carry no DejaVu run could never receive the arm. Added the six faces whose Google line b |
-| 04:27 | **reverted** | 0/244 | attempt 68 (30 Dec): THE CELL ARM'S SCOPE WIDENED TO THE CHARGE MODEL'S OWN CONDITION - line < box. boxExactCellEm gated on lineTw <= 0.5*box (attempt 68's hairline scope); Google charges max(w:line, box), so HEAD drifts (box - line) on ANY cell paragraph whose w:line is below the face's box. 41 doc |
+| 05:39 | **kept** | None/None | a flow paragraph whose FIRST run opens with spaces is placed by a w:tab stop at the run's ink x (the lead-tab mechanism, which required i>0 and runs.size()>1 and so excluded it); the tab run carries the run's own rPr; 7 of 244 docxml moved; 392_statistical_console_output 41/42 -> 42/42 CLEAN in Goog |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Two real attempts on `18_displacement` this run, both measured in Google and LibreOffice, both
 > reverted on the measurement.
@@ -90,9 +94,8 @@
 > held back. `skip.py` was given the streak rule on 30 Dec 04:40; `attempt.py`, the recorder that
 > actually writes `state: skipped`, still had the lifetime comparison. It now counts the streak since
 > the last kept attempt too, and the class was reset (ceiling 48 -> 244).
-
-### The run before this one said
-
+>
+>
 >
 >
 > **Stage C is open and the class that was holding it shut is open again — but the one attempt this
@@ -128,14 +131,14 @@
 > See `tools/p2w-bench/REPORT.md` for the previous run's own words.
 >
 > Accounts share 5% of their significant words - a different account (the cut is 50%).
-
-Accounts share 21% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 21% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-30 03:29** |
+| Measured | **2026-12-30 05:53** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **242** (99.2%) |
 | Failing at least one check | **2** |
@@ -144,21 +147,18 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-05` | what is the still-untested mechanism behind the resi | 04:31 | - | - |
-| `txtA-01` | why do Prakashan_Print_Fidelity_Handbook and eq-inli | 04:31 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:55 → running · 36 min |
+| Slot window | 05:00 → running · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 73 |
-| Longest silence | **10.3 min** — from 04:17:15, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **23 min of 36 = 64%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 51 |
+| Longest silence | **32.4 min** — from 05:06:51, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **45 min of 52 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -166,9 +166,9 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `#######` |
-| fix - diagnose and change the engine | **23 min** | `##############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
+| fix - diagnose and change the engine | **32 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `#####` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
