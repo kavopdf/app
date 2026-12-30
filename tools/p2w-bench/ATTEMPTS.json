@@ -995,26 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 68,
+  "attempts": 69,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-29 01:06",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "28dec fixer: 04_chars_missing attempt 8 KEPT - textbox hoist v6 (v3 patch + anchor width c"
-    },
-    "completed": 4,
-    "moved": 15,
-    "outcome": "reverted",
-    "reason": "AUTO_LINE_EM 1.15 -> 1.20 (DocxWriter.java:323) on the measured 1.20 em Google line box for 10 pt DejaVuSerif (313_power_of_attorney: dy 0.50 pt per line). 193 of 244 docxml moved; all 193 measured in Google (gcheck --tag p2w-autoem-29dec --suffix autoem29). 15 documents gained a check and 4 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report, 334_patent_document) but 38 documents LOST a check and 2 became page-count REFUSED (370_offer_letter, Prakashan_Print_Fidelity_Handbook); Google clean 30 -> 14; LO lost 60 check-instances. One constant cannot be the per-face box: Arial is 1.15 em, the Indic faces 1.24-1.55. REVERTED, engine back at d18f7d0f42813e8d, corpus reconverted 244/244, stores restored.",
-    "total": 193
-   },
-   {
-    "at": "2026-12-29 01:50",
-    "outcome": "reverted",
-    "reason": "attempt 50: the reader's auto line box is a PER-FACE quantity, measured in Google (DejaVuSerif 1.2002, DejaVuSans 1.215, NotoSans 1.362, NotoSansDevanagari 1.304, NotoSerifDevanagari 1.555, NotoSerifTamil 1.561, NotoSansTelugu 1.352, NotoSansTamil 1.240, Liberation Serif/Sans 1.200, Courier New 1.1328, CMR10 1.236) - AUTO_LINE_EM replaced by autoLineEm(face) at all four spacing() sites, face read from the paragraph's largest run (boxFace -> faceName). Engine 04d809184c649a5f, 60 of 244 docxml moved, all 60 measured in Google (release p2w-faceem-29dec, suffix faceem29). GOOGLE: 13 documents gained a check, 4 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report, legal-pleading-us-01) so clean 30 -> 33; 9 documents LOST a check; 1 page-count REFUSED (370_offer_letter renders 2, source 1); LO clean 77 -> 69. REFUSED: not landed."
-   },
    {
     "at": "2026-12-29 01:50",
     "outcome": "reverted",
@@ -1189,12 +1172,24 @@
     "at": "2026-12-30 13:59",
     "outcome": "kept",
     "reason": "attempt 69 (30 Dec, this run): THE BOX-EXACT ARM'S DOCUMENT SCOPE WIDENED FROM no-wp:anchor TO no-wps:wsp (DocxWriter.java:2315). A picture anchor (pic:pic) encloses no text, so 59_shape_anchor cannot be broken by the arm's constant first-line shift, while a drawn shape (wps:wsp) can. 1 of 244 word/document.xml moved: 415_inline_images (2 pic anchors, no wsp). Measured in Google + LibreOffice (release p2w-wspscope-30dec, suffix wspscope30decA): 415_inline_images 41/42 -> 42/42 CLEAN in Google and 42/42 in LibreOffice. Google clean 39 -> 40 of 244, LO 76, refused 0/0. docx table re-measured 243/243 on the tree engine (7bea03028c7a2966), gate.py OK, regress.py --stamp + --check PASS, txt gate PASS. FIRST TRY WAS TOO WIDE AND WAS REFUSED: the same scope as no-w:txbxContent moved 9 docxml and gave 415 CLEAN + 405 +1 + 600 47_margins, but regress.py --check REFUSED it on 2 documents newly failing Google 59_shape_anchor (600, checkbox-blank-05) and checkbox-blank-05 lost 3 LO checks - both carry wps:wsp shapes; all 9 records were reverted and the store restored before the narrower scope was built."
+   },
+   {
+    "at": "2026-12-30 14:44",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "30dec fixer: 18_displacement attempt 69 KEPT - the box-exact line-box arm's DOCUMENT scope"
+    },
+    "completed": 0,
+    "moved": 6,
+    "outcome": "reverted",
+    "reason": "attempt 70 (30 Dec): widen the box-exact arm scope from no-anchored-shape to no-anchored-TEXT (228 of 244 carry a wp:anchor, all page-relative, only 52 carry anchored text). Build 1 (both arms): 9 docxml moved, LO checkbox-blank-05 42/42 -> 39/42 (Arial arm) -> Arial arm back to anchor-free. Build 2: 6 moved, LO unchanged, Google 405 37/42->38/42 (+46_text_crossing_rule), 316 n_out 30->19 worst 34.3->9.8, 370 26->24, but 360_restaurant_menu n_out 64->65 -> gate REFUSED. Build 3 (<=18pt cap both sites): 360 out, 364_event_ticket n_out 18->19 worst 14.4->38.1 -> REFUSED. Build 4 (+exclude w:txbxContent): 364/401 still move. All reverted; engine 5ff76e96bfc1f1db.",
+    "total": 244
    }
   ],
-  "last": "30 Dec 04:27",
+  "last": "30 Dec 14:44",
   "last_attempt": "2026-12-30T08:29Z",
-  "last_engine": "0418e9386",
-  "last_moved": 0,
+  "last_engine": "8466b236a",
+  "last_moved": 6,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
@@ -1266,14 +1261,15 @@
    "reverted",
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "pending_moved": 18,
   "ratchet_at": "29 Dec 20:34",
   "ratchet_docs": 0,
-  "reason": "attempt 68 (30 Dec): THE CELL ARM'S SCOPE WIDENED TO THE CHARGE MODEL'S OWN CONDITION - line < box. boxExactCellEm gated on lineTw <= 0.5*box (attempt 68's hairline scope); Google charges max(w:line, box), so HEAD drifts (box - line) on ANY cell paragraph whose w:line is below the face's box. 41 documents carry such paragraphs (0.5*box < line < box), 15 of them solo 18_displacement (301_lab_report_panel 62 paragraphs DejaVuSans 8pt w:line=189 box 9.72pt, 320_balance_sheet_statutory 64, 325_demat_holdings_statement 72, 306 74). Construct unchanged (before'=pitch-box, line'=box), only the gate changed to lineTw >= boxTw. Engine bc97c3009316efaa, 244/244 converted, 35 of 244 word/document.xml moved. ALL 35 measured in Google and LO (gcheck release p2w-att68-celllinebox-30dec, suffix att68cellbox30dec, 2 chunks, 0 refused): 0 CLEAN gained, 0 Google checks gained, 0 LOST, 0 LO checks changed. Displacement moved only by 0.1-0.5 pt (300 65.5->64.7, 383 36.7->34.6, 362 7.7->7.4) - below the 2.45 pt tolerance at 7 pt and below the page budget everywhere. REVERTED (Google flat is not a reason to keep an arm): engine 748d29186d4dd1ee restored, 244/244 reconverted, docxml-moved 0, both stores restored.",
+  "reason": "attempt 70 (30 Dec): widen the box-exact arm scope from no-anchored-shape to no-anchored-TEXT (228 of 244 carry a wp:anchor, all page-relative, only 52 carry anchored text). Build 1 (both arms): 9 docxml moved, LO checkbox-blank-05 42/42 -> 39/42 (Arial arm) -> Arial arm back to anchor-free. Build 2: 6 moved, LO unchanged, Google 405 37/42->38/42 (+46_text_crossing_rule), 316 n_out 30->19 worst 34.3->9.8, 370 26->24, but 360_restaurant_menu n_out 64->65 -> gate REFUSED. Build 3 (<=18pt cap both sites): 360 out, 364_event_ticket n_out 18->19 worst 14.4->38.1 -> REFUSED. Build 4 (+exclude w:txbxContent): 364/401 still move. All reverted; engine 5ff76e96bfc1f1db.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1333,7 +1329,8 @@
    "attempt 64 (29 Dec, this run): THE BOX-EXACT LINE BOX IN THE EXACT BRANCH. The arm landed at attempt 55 lives in the AUTO branch of DocxWriter.spacing() and never reaches the branch that writes most of the corpus (!auto: w:before=beforeTw, w:line=lineTw, lineRule=exact). Google ignores lineRule=exact and lays its own r_g*size box on top of w:before, so it advances beforeTw+r_g*size instead of the pitch the engine solved - (r_g*size - lineTw) a line, one sign, accumulating. New boxExactExactEm(p,size): r_g = 1.2002 (DejaVuSerif) / 1.215 (DejaVuSans) for size >= 9.5 pt in LINE_MODE==0; spacing() then writes w:before = (beforeTw+lineTw) - r_g*size, w:line = r_g*size, lineRule=exact. Google advances the pitch exactly; LibreOffice honours w:line and its ADVANCE is unchanged from HEAD (before'+w:line' == beforeTw+lineTw), only its baseline moves by 0.2*(lineTw-r_g*size). Engine b473a827dfc723e7, 244/244 converted, 12 of 244 word/document.xml moved (304, 306, 311, 317, 322, 324, 335, 364, 392, 393, 401, 404). ALL 12 measured in Google (gcheck release p2w-exactbranch-29dec, suffix exactbranch29decA): displacement falls on all 12 (317 med 148.6->18.1 worst 289.1->28.0, 404 worst 394.3->113.9, 364 med 85.9->50.7), 5 gain a check (317 40->41, 322 37->38, 324 43->44, 335 43->45, 404 43->45), 0 lose a check, 0 page-count refused. Google clean 36 of 244 (unchanged), LibreOffice 77 of 244 (unchanged, 244/244 re-measured on this engine). regress.py --check PASS, txt gate PASS. KEPT.",
    "attempt 65 (29 Dec): box-exact exact branch, 9.5 pt floor DROPPED + DejaVuSansMono 1.215. 18 of 244 word/document.xml moved, all 18 measured in Google (gcheck release p2w-att65-floor-29dec, suffix att65floor29decA): 2 CLEAN - 304_package_insert_small_print 45/47->47/47 (med_dy 117.3->-1.5, worst 231.7->2.0), 317_rti_response 41/42->42/42 (med 18.1->-2.3, worst 28.0->2.6); 5 more gain a check (335, 380, 383, 400, 392); 0 lose; 0 page-count refused. Google clean 36->38 of 244; LibreOffice 244/244 re-measured, clean 77->77, no LO check lost. p2w share@5 rose on 7 of 18 (364 1.64->2.23, 392 1.61->1.68, 317 0.65->1.21, 311 0->0.88, 404 0->0.74, 383 0.30->0.34, 304 2.47->2.54) - the LO baseline term 0.2*(lineTw-r_g*size); all 7 justified in DEBT-JUSTIFIED.json, debt frozen, regress PASS, txt gate PASS. KEPT.",
    "attempt 67 (30 Dec): THE FACE WHITELIST OF THE BOX-EXACT CELL ARM. boxExactCellEm (DocxWriter.java:501-509) mapped only DejaVuSerif/Sans/Mono, so the 28 solo-18_displacement documents whose table-cell paragraphs carry no DejaVu run could never receive the arm. Added the six faces whose Google line box was measured 03 Dec (FINDINGS/18disp-B-FINDINGS-03DEC-agent.md): Arial 1.1499, Times New Roman 1.1499, Courier New 1.1328, Georgia 1.1362, Calibri 1.2207, Helvetica 1.2602. Engine 45d7697299454a53, 244/244 converted, 21 of 244 word/document.xml moved (all Arial cell paragraphs 6.5-9.0 pt with hairline w:line, exactly as predicted). ALL 21 measured in Google and LO (gcheck release p2w-att67-arialface-30dec, suffix att67arialface30dec, 0 refused): 0 became CLEAN; 3 gained a check (bank-statement-5-pages 43->44, form16-part-b 44->45, table-across-page-break 44->45, all 59_shape_anchor), 1 LOST a Google check - balance-sheet-and-profit-loss 46/47 -> 45/47 (23_line_pitch), 600 net 0 (gained 23_line_pitch, lost 59_shape_anchor); LO: 23_timetable_grid_txtpos 47/47 -> 45/47 (lost 18_displacement, 59_shape_anchor), gst-invoice-with-qr-code 43->44. Displacement moved the RIGHT way where med_dy was positive (purchase-order 9.6->3.1 worst 105.4->14.3; 23_timetable 21.7->12.4 worst 61.7->15.1; eway-bill 27.1->22.0) and the WRONG way where med_dy was negative (balance-sheet -11.9->-17.5, bank-statement -18.6->-25.4, form16 -6.8->-16.3, gst-invoice-multipage -21.0->-27.8, table-across -14.0->-21.4): the construct moves the first line UP by (r_g*size - lineTw), so its sign is right only on the positive-dy population, and no measured docx-visible predicate separates the two populations (all 21 are the same Arial hairline cell). regress.py --check REFUSED (balance-sheet-and-profit-loss 1 -> 2 failing). REVERTED: DocxWriter.java and both stores restored, engine 748d29186d4dd1ee, corpus reconverted, docxml-moved 0.",
-   "attempt 68 (30 Dec): THE CELL ARM'S SCOPE WIDENED TO THE CHARGE MODEL'S OWN CONDITION - line < box. boxExactCellEm gated on lineTw <= 0.5*box (attempt 68's hairline scope); Google charges max(w:line, box), so HEAD drifts (box - line) on ANY cell paragraph whose w:line is below the face's box. 41 documents carry such paragraphs (0.5*box < line < box), 15 of them solo 18_displacement (301_lab_report_panel 62 paragraphs DejaVuSans 8pt w:line=189 box 9.72pt, 320_balance_sheet_statutory 64, 325_demat_holdings_statement 72, 306 74). Construct unchanged (before'=pitch-box, line'=box), only the gate changed to lineTw >= boxTw. Engine bc97c3009316efaa, 244/244 converted, 35 of 244 word/document.xml moved. ALL 35 measured in Google and LO (gcheck release p2w-att68-celllinebox-30dec, suffix att68cellbox30dec, 2 chunks, 0 refused): 0 CLEAN gained, 0 Google checks gained, 0 LOST, 0 LO checks changed. Displacement moved only by 0.1-0.5 pt (300 65.5->64.7, 383 36.7->34.6, 362 7.7->7.4) - below the 2.45 pt tolerance at 7 pt and below the page budget everywhere. REVERTED (Google flat is not a reason to keep an arm): engine 748d29186d4dd1ee restored, 244/244 reconverted, docxml-moved 0, both stores restored."
+   "attempt 68 (30 Dec): THE CELL ARM'S SCOPE WIDENED TO THE CHARGE MODEL'S OWN CONDITION - line < box. boxExactCellEm gated on lineTw <= 0.5*box (attempt 68's hairline scope); Google charges max(w:line, box), so HEAD drifts (box - line) on ANY cell paragraph whose w:line is below the face's box. 41 documents carry such paragraphs (0.5*box < line < box), 15 of them solo 18_displacement (301_lab_report_panel 62 paragraphs DejaVuSans 8pt w:line=189 box 9.72pt, 320_balance_sheet_statutory 64, 325_demat_holdings_statement 72, 306 74). Construct unchanged (before'=pitch-box, line'=box), only the gate changed to lineTw >= boxTw. Engine bc97c3009316efaa, 244/244 converted, 35 of 244 word/document.xml moved. ALL 35 measured in Google and LO (gcheck release p2w-att68-celllinebox-30dec, suffix att68cellbox30dec, 2 chunks, 0 refused): 0 CLEAN gained, 0 Google checks gained, 0 LOST, 0 LO checks changed. Displacement moved only by 0.1-0.5 pt (300 65.5->64.7, 383 36.7->34.6, 362 7.7->7.4) - below the 2.45 pt tolerance at 7 pt and below the page budget everywhere. REVERTED (Google flat is not a reason to keep an arm): engine 748d29186d4dd1ee restored, 244/244 reconverted, docxml-moved 0, both stores restored.",
+   "attempt 70 (30 Dec): widen the box-exact arm scope from no-anchored-shape to no-anchored-TEXT (228 of 244 carry a wp:anchor, all page-relative, only 52 carry anchored text). Build 1 (both arms): 9 docxml moved, LO checkbox-blank-05 42/42 -> 39/42 (Arial arm) -> Arial arm back to anchor-free. Build 2: 6 moved, LO unchanged, Google 405 37/42->38/42 (+46_text_crossing_rule), 316 n_out 30->19 worst 34.3->9.8, 370 26->24, but 360_restaurant_menu n_out 64->65 -> gate REFUSED. Build 3 (<=18pt cap both sites): 360 out, 364_event_ticket n_out 18->19 worst 14.4->38.1 -> REFUSED. Build 4 (+exclude w:txbxContent): 364/401 still move. All reverted; engine 5ff76e96bfc1f1db."
   ],
   "requeues": 0,
   "reset_at": "2026-12-29T22:44Z",

@@ -11568,3 +11568,6 @@
 {"t": 1798620730.050948, "ist": "14:22:10", "ev": "beat", "d": "p2w.py: scoring 412_page_labels_roman (2 in this pass)"}
 {"t": 1798620752.4680371, "ist": "14:22:32", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (4 in this pass)"}
 {"t": 1798620781.2239573, "ist": "14:23:01", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (6 in this pass)"}
+{"t": 1798622050.4638789, "ist": "14:44:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798622050.507813, "ist": "14:44:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798622057.4920347, "ist": "14:44:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
