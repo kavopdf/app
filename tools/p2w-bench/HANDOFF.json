@@ -386,10 +386,6 @@
  "notes": [
   {
    "at": "06:19",
-   "text": "agent deployed: 18_displacement / A - why 413/414/415 fail only 18_displacement at +15.8 pt and whether a general Goog"
-  },
-  {
-   "at": "06:19",
    "text": "agent landed: 18_displacement / A -> FINDINGS/29DEC-18DIS-THE-413-415-OFFSET-IS-THE-HAIRLINE-BOX-AND-THE-TWO-TXT-FAILURES-ARE-MODEL-SIDE-29DEC-fixer.md"
   },
   {
@@ -623,6 +619,10 @@
   {
    "at": "14:44",
    "text": "attempt 69 on 18_displacement -> reverted (6/244 moved)"
+  },
+  {
+   "at": "15:35",
+   "text": "attempt 70 on 18_displacement -> kept"
   }
  ],
  "plan": "",

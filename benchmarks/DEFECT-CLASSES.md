@@ -15,9 +15,9 @@ outlier pixel dominates it.
 | content-loss | content-missing-partly-replaced | 23 | 2 |
 | content-loss | content-missing-nothing-in-its-place | 5 | 0 |
 | mixed | content-partly-lost-and-displaced | 11 | 2 |
-| displacement | content-present-wholly-displaced | 42 | 20 |
+| displacement | content-present-wholly-displaced | 43 | 20 |
 | displacement | content-present-partly-displaced | 14 | 16 |
-| clean | single-element-far-out | 2 | 0 |
+| clean | single-element-far-out | 1 | 0 |
 | clean | none | 0 | 106 |
 
 `none` is `FIXED`: the document is below the 1 % bar and there is nothing to do on it.
@@ -133,7 +133,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 97 | `304_package_insert_small_print` | content-present-partly-displaced | 2.54 | 12.96 | 1 | OPEN | - |
 | 98 | `brochure-3col-with-sidebar-box` | content-present-wholly-displaced | 21.73 | 21.12 | 1 | OPEN | - |
 | 99 | `salary-slip-corporate` | content-present-wholly-displaced | 8.87 | 8.16 | 1 | OPEN | - |
-| 100 | `315_gazette_notification` | content-present-partly-displaced | 4.23 | 8.64 | 1 | OPEN | - |
+| 100 | `315_gazette_notification` | content-present-partly-displaced | 5.21 | 8.64 | 1 | OPEN | - |
 | 101 | `30_mixed_font_sizes_one_baseline_txtpos` | content-present-partly-displaced | 7.13 | 4.80 | 1 | FIXED | no defect |
 | 102 | `65_two_col_full_width_figure_caption` | content-missing-partly-replaced | 12.16 | 36.96 | 1 | OPEN | - |
 | 103 | `78_mixed_english_devanagari_line` | content-missing-partly-replaced | 67.32 | 78.24 | 1 | OPEN | - |
@@ -150,7 +150,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 114 | `gst-invoice-3line-items` | content-present-wholly-displaced | 13.32 | 11.52 | 1 | OPEN | - |
 | 115 | `306_clinical_protocol_synopsis` | content-present-partly-displaced | 0.00 | 1.92 | 1 | FIXED | no defect |
 | 116 | `375_attendance_register` | content-present-partly-displaced | 2.03 | 7.20 | 1 | FIXED | no defect |
-| 117 | `370_offer_letter` | single-element-far-out | 6.14 | 31.20 | 1 | OPEN | - |
+| 117 | `370_offer_letter` | content-present-wholly-displaced | 8.61 | 30.72 | 1 | OPEN | - |
 | 118 | `344_customs_declaration` | none | 2.07 | 49.92 | 1 | FIXED | no defect |
 | 119 | `04_stamp_180deg_upside_down` | none | 3.28 | 5.28 | 1 | FIXED | no defect |
 | 120 | `34_monospace_document` | none | 51.54 | 46.56 | 1 | FIXED | no defect |

@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:34` attempt 64 on 18_displacement -> kept (18/244 moved)
 - `23:37` agent deployed: 18_displacement / A - constant-vs-ramp census of the 49 solo-18 documents
 - `23:42` agent deployed: 18_displacement / B - shape census of the 49 solo-18 displacement records (constant vs ramp, step in p
 - `01:21` agent deployed: 364 / A - is any w:spacing form LO-neutral for a table-cell paragraph
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:56` agent deployed: Stage D / A - audit of stale docx-stamp claims after the catch-up: measure_gate READY, regress
 - `12:56` agent deployed: 18_displacement / B - read HYPOTHESES.md + recent FINDINGS for Stage C candidates: 18_displacement ins
 - `14:44` attempt 69 on 18_displacement -> reverted (6/244 moved)
+- `15:35` attempt 70 on 18_displacement -> kept
 
 ## Where the rest of the state lives
 

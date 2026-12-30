@@ -11681,3 +11681,7 @@
 {"t": 1798624376.7339633, "ist": "15:22:56", "ev": "beat", "d": "p2w.py: scoring 301_lab_report_panel (6 in this pass)"}
 {"t": 1798624386.7099302, "ist": "15:23:06", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (8 in this pass)"}
 {"t": 1798625120.600002, "ist": "15:35:20", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798625130.6108131, "ist": "15:35:30", "ev": "attempt", "d": "18_displacement -> kept"}
+{"t": 1798625130.6391387, "ist": "15:35:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798625130.6637752, "ist": "15:35:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798625137.81927, "ist": "15:35:37", "ev": "beat", "d": "classrow.py: refreshing the class file"}
