@@ -2052,6 +2052,7 @@ def _newer_than_engine(relpath, fmt=None):
         except Exception:
             return 0
     eng = _t("app/src/main/java/com/kavopdf/app/engine/")
+    _names = []
     if fmt in ("docx", "txt"):
         _ex = DOCX_EXCLUDES if fmt == "docx" else TXT_EXCLUDES
         try:
@@ -2062,6 +2063,29 @@ def _newer_than_engine(relpath, fmt=None):
         _times = [t for t in (_t("app/src/main/java/com/kavopdf/app/engine/" + n) for n in _names) if t]
         if _times:
             eng = max(_times)
+    # AN UNCOMMITTED ENGINE CHANGE IS IN NO COMMIT, SO THE COMMIT TIME CANNOT SPEAK ABOUT IT.
+    #
+    # Measured 30 Dec 2026: a08bc71f1 edited PdfToWord.java (the docx engine) and ran
+    # `regress.py --stamp --only docx`. `git log -1 -- PdfToWord.java` still named 0418e9386,
+    # the same commit that last touched benchmarks/RANKING.csv, so `tbl >= eng` was True and the
+    # stamp wrote the NEW fingerprint over a table measured on the PREVIOUS engine. The next run
+    # could not claim the slot at all: regress.py --check refused every commit on main
+    # ("table measured on 6766bc0114fdab3b, the tree is 5ff76e96bfc1f1db") until the whole
+    # corpus was re-measured - this function said "the table is newer than the engine" for an
+    # engine that had never been committed.
+    #
+    # A modified, staged or untracked engine source is evidence that the engine the table was
+    # measured on is not the engine in the tree. The only proof for a dirty engine is
+    # STATE.json - a completed measurement of THIS tree (_measured_on_this_tree()), which is
+    # exactly the path stamp() already accepts.
+    try:
+        _paths = ["app/src/main/java/com/kavopdf/app/engine/" + n for n in _names] or [
+            "app/src/main/java/com/kavopdf/app/engine/"]
+        _st = sh("git status --porcelain -- %s" % " ".join(_paths), timeout=30)
+        if _st is not None and (_st.stdout or "").strip():
+            return False
+    except Exception:
+        pass
     tbl = _t(relpath)
     return bool(eng and tbl and tbl >= eng)
 
