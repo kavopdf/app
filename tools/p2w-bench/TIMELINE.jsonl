@@ -11565,3 +11565,4 @@
 {"t": 1798620552.4411788, "ist": "14:19:12", "ev": "beat", "d": "p2w.py: scoring one-page-rotated-180-degrees (8 in this pass)"}
 {"t": 1798620570.3652155, "ist": "14:19:30", "ev": "beat", "d": "p2w.py: scoring landscape-page-inside-portra (10 in this pass)"}
 {"t": 1798620589.5898197, "ist": "14:19:49", "ev": "beat", "d": "p2w.py: scoring very-long-single-column-tabl (12 in this pass)"}
+{"t": 1798620730.050948, "ist": "14:22:10", "ev": "beat", "d": "p2w.py: scoring 412_page_labels_roman (2 in this pass)"}
