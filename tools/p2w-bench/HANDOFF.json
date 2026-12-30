@@ -385,10 +385,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "09:52",
-   "text": "agent landed: gatecold-pod-manifest-check-01 /  -> FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md"
-  },
-  {
    "at": "13:31",
    "text": "attempt 56 on 18_displacement -> reverted (3/244 moved)"
   },
@@ -623,6 +619,10 @@
   {
    "at": "19:19",
    "text": "attempt 75 on 18_displacement -> reverted"
+  },
+  {
+   "at": "19:23",
+   "text": "attempt 76 on 18_displacement -> reverted"
   }
  ],
  "plan": "",
