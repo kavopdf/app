@@ -309,6 +309,21 @@ def exhausted():
             # not hold; three of them in the recent tail means this approach has been tried and has failed.
             _tail_oc = [x.get("outcome") for x in _h[-5:]]
             _tail_rev = sum(1 for o in _tail_oc if o == "reverted")
+            # A KEPT ATTEMPT AFTER THE REVERSIONS OVERTURNS THEM.
+            #
+            # Measured 30 Dec 2026: 18_displacement's last five attempts are
+            # [kept(moved 18), reverted, reverted, reverted, kept] - three reversions, then a
+            # LANDED attempt at 13:59 that took 415_inline_images to 42/42 and Google clean 39->40.
+            # The count over the whole tail read the three reversions and called the class spent,
+            # so removing the 25 Nov hand-written exhaustion would have re-added it on the same
+            # call. "Three reverts in the recent tail means this approach has failed" is only true
+            # while nothing has landed since: the reversions must be counted AFTER the most recent
+            # kept/partial, not across it.
+            _last_landed = -1
+            for _i, _o in enumerate(_tail_oc):
+                if _o in ("kept", "partial"):
+                    _last_landed = _i
+            _tail_rev = sum(1 for o in _tail_oc[_last_landed + 1:] if o == "reverted")
             _tail_dead = (len(_tail_m) >= 3 and sum(_tail_m) == 0) or _tail_rev >= 3
             if len(_h) >= 5 and (_mv <= 1 or _tail_dead):
                 hand[_k] = ("derived: %d attempt(s), %d moved lifetime, last %d measured moved %d - from ATTEMPTS.json" % (len(_h), _mv, len(_tail_m), sum(_tail_m)))
@@ -512,9 +527,26 @@ def open_leads():
 
 
 def _solo_counts():
-    """{check: documents that fail ONLY this check} - the ones a fix can finish outright."""
+    """{check: documents that fail ONLY this check} - the ones a fix can finish outright.
+
+    WHICH ROWS COUNT AS CURRENT IS gverify's OWN DEFINITION, NOT THE ENGINE STAMP.
+
+    Measured 30 Dec 2026: this filtered on `v['engine'] == .stamp['engine']` and answered {} on a
+    pod whose store is 244 of 244 current - `gverify.py --report` printed "244 of 244 current"
+    the same minute, because a record is ALSO current when its `word/document.xml` hash is the
+    one this build emits (`gverify._record_current`). Only 1 of the 244 rows carries the tree's
+    engine string; the other 243 are current by bytes. So the completion value of EVERY class read
+    0, `by_expected_fixes` scored them all on kept-rate alone, and the picker answered
+    `51_field_values` - one document that fails 23 checks, which no fix of that class can finish -
+    while 50 documents were one `18_displacement` away. The same defect classpick's own `refusals()`
+    fixed with the same call ("THIS TOOL PRINTED THE STAMP COUNT"); this function did not get it.
+    """
     import json as _j, glob as _g, os as _o
     out = {}
+    try:
+        import gverify as _gv
+    except Exception:
+        _gv = None
     try:
         eng = (_j.load(open('/scratch/work/p2w/.stamp', encoding='utf-8')).get('engine') or '')
     except Exception:
@@ -524,7 +556,13 @@ def _solo_counts():
             v = _j.load(open(f, encoding='utf-8'))
         except Exception:
             continue
-        if eng and (v.get('engine') or '') != eng:
+        if _gv is not None:
+            try:
+                if not _gv._record_current(_o.path.basename(f)[:-5], v):
+                    continue
+            except Exception:
+                pass
+        elif eng and (v.get('engine') or '') != eng:
             continue
         fl = v.get('failed') or []
         if len(fl) == 1:
