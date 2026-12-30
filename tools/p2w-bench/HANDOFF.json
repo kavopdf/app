@@ -386,10 +386,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "07:50",
-   "text": "agent landed: 18_dB-07 /  -> FINDINGS/29DEC-18_dB-07-AGENT-18DIS-ARIAL-AUTOBOX-BLAST-RADIUS-14-DOCS-ZERO-CLEAN-29DEC-agent.md"
-  },
-  {
    "at": "09:52",
    "text": "agent deployed: pending / ratchet-currency-audit - does the ratchet _verdict_current fix clear a row that is real work?"
   },
@@ -624,6 +620,10 @@
   {
    "at": "17:12",
    "text": "attempt 72 on 18_displacement -> reverted (20/244 moved)"
+  },
+  {
+   "at": "17:47",
+   "text": "attempt 73 on 18_displacement -> reverted (35/244 moved)"
   }
  ],
  "plan": "",
