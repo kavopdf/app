@@ -1,35 +1,5 @@
 [
  {
-  "agents": [
-   "defeA-06",
-   "defeB-06"
-  ],
-  "attempts": 2,
-  "class": "defect-group-big:table",
-  "counted": [
-   [
-    "defect-group-big:column",
-    7
-   ],
-   [
-    "defect-group-big:table",
-    1
-   ]
-  ],
-  "docs_improved": 8,
-  "ended": "08:09",
-  "ended_ts": 1798339167.2035513,
-  "kept": 2,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "07:02",
-  "started_ts": 1798335171.5261824,
-  "ended_how": "released the slot itself (forced)",
-  "ended_source": "its own release",
-  "duration_min": 66.6,
-  "produced_nothing": false
- },
- {
   "agents": [],
   "attempts": 2,
   "class": "defect-group-big:font",
@@ -1258,6 +1228,24 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 22.6,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "04:43",
+  "ended_ts": 1798672400.4296527,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "04:00",
+  "started_ts": 1798669819.5265656,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 43.0,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
