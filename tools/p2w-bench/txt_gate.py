@@ -72,6 +72,14 @@ BOTH_BEFORE = os.path.join(TXT, "BOTH-WATCH.json")
 def main(argv):
     os.makedirs(TXT, exist_ok=True)
     docx_before = sha(DOCX_RANK)
+    # THE RATCHET'S REFUSAL MUST LEAVE THIS PROCESS. Measured 31 Dec 2026: RATCHET-TXT.json has
+    # been stamped under a different set of checks since verify_txt.py moved (marks 18d2c574309a,
+    # live 2721671832e0), so txt_rank.py exits 3 and compares NOTHING - and this gate printed
+    # "the txt ratchet did NOT COMPARE (txt_rank exit 3) - nothing was proved about any document"
+    # and then fell through to the row count and returned 0. The one scheduled caller
+    # (gverify.py, txt_gate.py --score 60) discards the output, so the .txt half was ungated and
+    # said so to nobody. score_rc carries that refusal to the exit code below.
+    score_rc = 0
 
     # THE OTHER DIRECTION. A docx-motivated change can move the txt, because DocxWriter.orderStamps()
     # mutates page.blocks (line 4757, blocks.removeAll) and TxtWriter walks it. Note it is that
@@ -169,6 +177,7 @@ def main(argv):
                     print("  " + l.strip())
                 print("  the txt ratchet did NOT COMPARE (txt_rank exit %d) - nothing was proved"
                       " about any document" % r.returncode)
+            score_rc = r.returncode
 
     # score the state from the csv, independently of how it was produced
     rows, clean, failing = 0, 0, 0
@@ -237,7 +246,7 @@ def main(argv):
         print("  run was only meant to touch the txt, revert the engine change.")
         return 1
     print("  docx untouched: benchmarks/RANKING.csv is %s, unchanged by this gate" % docx_after)
-    return 0
+    return score_rc
 
 
 if __name__ == "__main__":

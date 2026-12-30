@@ -2,7 +2,7 @@
  "instrument": {
   "checks": 12,
   "error": "",
-  "sha": "18d2c574309a",
+  "sha": "2721671832e0",
   "tool": "verify_txt.py"
  },
  "marks": {
@@ -647,8 +647,8 @@
    "best_ids": "-"
   },
   "Prakashan_Print_Fidelity_Handbook": {
-   "best_failed": 2,
-   "best_ids": "t01_word_accuracy t12_word_invention"
+   "best_failed": 1,
+   "best_ids": "t01_word_accuracy"
   },
   "academic-paper-ieee-2col-abstract": {
    "best_failed": 0,
@@ -731,8 +731,8 @@
    "best_ids": "-"
   },
   "eq-inline-01": {
-   "best_failed": 1,
-   "best_ids": "t01_word_accuracy"
+   "best_failed": 0,
+   "best_ids": "-"
   },
   "eq-integral-04": {
    "best_failed": 0,
@@ -819,8 +819,8 @@
    "best_ids": "-"
   },
   "legal-pleading-us-02": {
-   "best_failed": 1,
-   "best_ids": "t08_line_order"
+   "best_failed": 0,
+   "best_ids": "-"
   },
   "magazine-2col-pullquote-spanning": {
    "best_failed": 0,
@@ -943,8 +943,8 @@
    "best_ids": "-"
   },
   "script-telugu-03": {
-   "best_failed": 1,
-   "best_ids": "t12_word_invention"
+   "best_failed": 0,
+   "best_ids": "-"
   },
   "table-across-page-break-repeated-header": {
    "best_failed": 0,

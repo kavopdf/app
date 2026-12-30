@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 82,
+  "attempts": 83,
   "first_seen": null,
   "history": [
    {
@@ -1192,10 +1192,15 @@
     "at": "2026-12-31 00:35",
     "outcome": "reverted",
     "reason": "attempt 83 (31 Dec, this run): THE PARAGRAPH STYLE'S w:sz IS THE LINE BOX GOOGLE LAYS. Seven one-document Google renders of 342_packing_list through gone.py (--no-collect, --allow-foreign, kept under /scratch/work/exp), each a single byte edit of the built docx, measured with gdisp.py against the source PDF. HEAD control: median dy 14.82 pt. REFUTED, in order: (a) docDefaults rPrDefault w:sz 22 -> 2: 15.32, no effect; (b) w:ppr/w:rPr <w:sz> added to all 39 styled paragraphs (the paragraph mark's own size): 15.28, no effect - Google ignores the paragraph mark's direct size; (c) removing every w:pStyle: 10.86; (d) removing only the FIRST paragraph's w:pStyle Heading1: 11.11; (e) Heading1 style w:sz 32 -> 26: 11.61; (f) Heading1/2/3 style w:sz all -> 2: 11.51. So Google sizes a styled paragraph's line box from the STYLE's w:sz, not the run's - measured, a 3.3 pt over-charge on 342's 13 pt heading - but it is worth only 3.3 pt on a 14.8 pt displacement and the other three exposed paragraphs (Heading3 24 vs run 17) contribute nothing. (g) INSTRUMENT TEST, the sub-agent's exact-line lead: every w:line with w:lineRule=exact doubled (36 paragraphs) -> median 46.49, so Google HONOURS w:line exact in twips; the exact-line branch is not a drift source. NOT LANDED: no document cleared, and the sub-agent's corpus census says the same edit would reduce med_dy on 103 of 148 exposed documents and INCREASE it on 42 with no docx-visible predicate (best single feature 82 pct, hits/pStyle <= 0.273), the mixed-sign failure mode of attempts 67 and 80. Tree unchanged, engine unchanged, store unchanged, 0 of 244 word/document.xml moved. Google clean 41 of 244, LO 76 of 244, refused 0/0."
+   },
+   {
+    "at": "2026-12-31 01:26",
+    "outcome": "reverted",
+    "reason": "attempt 84 (31 Dec, this run): THE BOLD RUN IN A TABLE CELL AND THE SPACER BOX, measured on 342_packing_list with ten live Google renders (release p2w-att84-342-31dec, gone.py --no-collect --allow-foreign) plus one local LibreOffice render. (1) A table row whose cell runs are BOLD is content-driven in Google at 21.0 pt where the same row without w:b is 16.0 pt: removing w:b from the header row only takes gdisp median 14.82 -> 9.66 (-5.16), and the row stays 21.0 under trHeight 400 and trHeight 40 while w:before 78->0 takes it to 17.0, so the row is before + 16.25 + 0.75. w:line is ignored in a cell (165->20 leaves it 21.0; header cells to line=240 auto leaves the page at 14.82 identical to HEAD) - NO docx-visible lever. (2) A plain cell row = trHeight + the two 0.375 pt border strokes (16 -> 16.75, measured off the drawn insideH rules 116.5,137.5,154.5,170.5,187.5,203.5 = 21.0,17,16,17,16; LibreOffice lays the same bytes at 16.0,16.0,16.0,16.0,16.0). trHeight 320->400 gives 21.0, so the charge is additive and Google-only. (3) The table spacer paragraph (before 109, line 47 exact, sz 2) costs Google 10.83 pt against the 7.80 the engine intends: DELETING it takes median 14.82 -> 3.99 and the header +9.16 -> -1.67 - attempt 76's 1.87+1.73L reproduced on a different document. (4) Best arm: spacer deleted + header bold removed = median 1.17, dy within +-1.7 across the table, but 16 runs over _tol against a budget of 3 (last block -3.7..-4.5) - NOT CLEAN. Nothing landed: no engine byte changed, every render --no-collect, the 342 store record untouched. Google clean 41 of 244, LO 76 of 244, refused 0/0. Full write-up: FINDINGS/18disp-ATT84-BOLD-CELL-ROW-IS-5PT-TALLER-IN-GOOGLE-31DEC-fixer.md"
    }
   ],
   "last": "30 Dec 23:58",
-  "last_attempt": "2026-12-30T19:05Z",
+  "last_attempt": "2026-12-30T19:56Z",
   "last_engine": "956a7a839",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -1282,6 +1287,7 @@
    "reverted",
    "reverted",
    "kept",
+   "reverted",
    "reverted",
    "reverted"
   ],
