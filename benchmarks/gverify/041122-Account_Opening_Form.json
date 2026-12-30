@@ -2,8 +2,8 @@
  "name": "041122-Account_Opening_Form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-28T14:11:31",
- "docxml": "1cc6039c6ca9ba9f0c2ae2909440f6016411783a366bb068185523d2b853615e",
+ "at": "2026-12-30T00:04:30",
+ "docxml": "78d3dda16d64b3e0048d7a24e3fb4a5abfa596c28a80db89565119ec5d9aa233",
  "passed": 26,
  "total": 47,
  "failed": [
@@ -71,7 +71,7 @@
   }
  },
  "displacement": {
-  "med_dy": -111.3,
+  "med_dy": -110.9,
   "worst_dy": 621.1,
   "med_dx": -0.3,
   "bad_pages": [
@@ -85,7 +85,7 @@
    7,
    8
   ],
-  "runs_matched": 870,
+  "runs_matched": 869,
   "pages": [
    {
     "page": 1,
@@ -125,8 +125,8 @@
    },
    {
     "page": 5,
-    "runs": 69,
-    "n_out": 69,
+    "runs": 68,
+    "n_out": 68,
     "budget": 4,
     "every_run_out": true,
     "worst_pt": 616.27,
@@ -169,7 +169,7 @@
     "worst_over_tolerance": 106.6
    }
   ],
-  "n_out": 838,
+  "n_out": 837,
   "out_runs": [
    {
     "abs_pt": 621.12,
@@ -413,6 +413,6 @@
    }
   ]
  },
- "engine": "d18f7d0f42813e8d",
+ "engine": "6766bc0114fdab3b",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

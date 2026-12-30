@@ -1,35 +1,12 @@
 {
- "name": "302_radiology_report",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-29T20:42:14",
- "docxml": "e8a77fd3dbce90b3bc5deafae77e4061badf1498d114a693e31f0716824cf75b",
- "passed": 41,
- "total": 42,
- "failed": [
-  "18_displacement"
- ],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:7f52ee3e28ef4e46",
  "displacement": {
-  "med_dy": 12.6,
-  "worst_dy": 21.0,
-  "med_dx": -0.6,
   "bad_pages": [
    0
   ],
-  "runs_matched": 33,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 33,
-    "n_out": 30,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 20.97,
-    "worst_over_tolerance": 9.22
-   }
-  ],
+  "med_dx": -0.6,
+  "med_dy": 12.6,
   "n_out": 30,
   "out_runs": [
    {
@@ -212,8 +189,34 @@
     "size": 7.0,
     "text": "ACCESSION"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 30,
+    "page": 1,
+    "runs": 33,
+    "worst_over_tolerance": 9.22,
+    "worst_pt": 20.97
+   }
+  ],
+  "runs_matched": 33,
+  "worst_dy": 21.0
  },
- "engine": "748d29186d4dd1ee",
- "checks_stamp": "sha1:7f52ee3e28ef4e46"
+ "docxml": "e8a77fd3dbce90b3bc5deafae77e4061badf1498d114a693e31f0716824cf75b",
+ "engine": "6766bc0114fdab3b",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "302_radiology_report",
+ "pages": 1,
+ "passed": 41,
+ "rc": 1,
+ "restamp_at": "2026-12-30T00:06Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 748d29186d4dd1ee and 6766bc0114fdab3b, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "748d29186d4dd1ee",
+ "status": "ok",
+ "total": 42,
+ "want": 1
 }

@@ -1,35 +1,12 @@
 {
- "name": "306_clinical_protocol_synopsis",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-29T20:42:18",
- "docxml": "ef09e888204473a88e01db5c2a6f9e56f42e9ed70c671bc7601f1f1d15e0e572",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
- ],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:7f52ee3e28ef4e46",
  "displacement": {
-  "med_dy": 20.0,
-  "worst_dy": 101.9,
-  "med_dx": 0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 75,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 75,
-    "n_out": 67,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 101.89,
-    "worst_over_tolerance": 38.82
-   }
-  ],
+  "med_dx": 0.2,
+  "med_dy": 20.0,
   "n_out": 67,
   "out_runs": [
    {
@@ -272,8 +249,34 @@
     "size": 7.5,
     "text": "Age 18-65 years; FEV1 60-80% predicted; "
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 4,
+    "every_run_out": false,
+    "n_out": 67,
+    "page": 1,
+    "runs": 75,
+    "worst_over_tolerance": 38.82,
+    "worst_pt": 101.89
+   }
+  ],
+  "runs_matched": 75,
+  "worst_dy": 101.9
  },
- "engine": "748d29186d4dd1ee",
- "checks_stamp": "sha1:7f52ee3e28ef4e46"
+ "docxml": "ef09e888204473a88e01db5c2a6f9e56f42e9ed70c671bc7601f1f1d15e0e572",
+ "engine": "6766bc0114fdab3b",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "306_clinical_protocol_synopsis",
+ "pages": 1,
+ "passed": 46,
+ "rc": 1,
+ "restamp_at": "2026-12-30T00:06Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 748d29186d4dd1ee and 6766bc0114fdab3b, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "748d29186d4dd1ee",
+ "status": "ok",
+ "total": 47,
+ "want": 1
 }

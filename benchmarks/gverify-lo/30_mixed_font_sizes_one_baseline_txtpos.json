@@ -313,7 +313,7 @@
   }
  },
  "document": "30_mixed_font_sizes_one_baseline_txtpos",
- "engine": "748d29186d4dd1ee",
+ "engine": "6766bc0114fdab3b",
  "failed": [
   "18_displacement",
   "59_shape_anchor"
@@ -323,9 +323,9 @@
  "passed": 40,
  "render": "/scratch/tmp/lo-one-o5i361es/30_mixed_font_sizes_one_baseline_txtpos.pdf",
  "render_file": "/scratch/tmp/lo-one-o5i361es/30_mixed_font_sizes_one_baseline_txtpos.pdf",
- "restamp_at": "2026-12-29T21:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f3f2ab4802b352ad and 748d29186d4dd1ee, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f3f2ab4802b352ad",
+ "restamp_at": "2026-12-30T00:06Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 748d29186d4dd1ee and 6766bc0114fdab3b, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "748d29186d4dd1ee",
  "source": "/scratch/work/p2w/corpus/30_mixed_font_sizes_one_baseline_txtpos.pdf",
  "source_file": "/scratch/work/p2w/corpus/30_mixed_font_sizes_one_baseline_txtpos.pdf",
  "total": 42

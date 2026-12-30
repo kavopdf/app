@@ -2,33 +2,18 @@
  "name": "383_api_docs_page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-29T20:43:22",
- "docxml": "36018ecee524e487cde203fc0c973b92952c5d30de9106a8eaf0219d6b00d9e9",
- "passed": 42,
+ "at": "2026-12-30T00:02:23",
+ "docxml": "0e03d32e5fcf6f21be0e6b5f300dc4d8ec71b40bfeb1cff901da0fbd790fdd89",
+ "passed": 43,
  "total": 47,
  "failed": [
   "18_displacement",
   "25_invisible_text",
-  "47_margins",
   "60_text_column_right_edge",
   "66_table_cell_width"
  ],
  "want": 1,
  "pages": 1,
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.3,
-   "worst_unregistered": 7,
-   "margin_bad": [],
-   "indent_bad": [
-    {
-     "page": 1,
-     "unregistered": 7,
-     "worst_pt": 6.8
-    }
-   ]
-  }
- },
  "displacement": {
   "med_dy": 36.7,
   "worst_dy": 46.4,
@@ -292,6 +277,6 @@
    }
   ]
  },
- "engine": "748d29186d4dd1ee",
+ "engine": "6766bc0114fdab3b",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

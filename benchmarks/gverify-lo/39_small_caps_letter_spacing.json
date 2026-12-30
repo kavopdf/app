@@ -505,7 +505,7 @@
   }
  },
  "document": "39_small_caps_letter_spacing",
- "engine": "748d29186d4dd1ee",
+ "engine": "6766bc0114fdab3b",
  "failed": [
   "18_displacement",
   "25_invisible_text",
@@ -517,9 +517,9 @@
  "passed": 38,
  "render": "/scratch/tmp/lo-one-3v68r35g/39_small_caps_letter_spacing.pdf",
  "render_file": "/scratch/tmp/lo-one-3v68r35g/39_small_caps_letter_spacing.pdf",
- "restamp_at": "2026-12-29T21:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f3f2ab4802b352ad and 748d29186d4dd1ee, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f3f2ab4802b352ad",
+ "restamp_at": "2026-12-30T00:06Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 748d29186d4dd1ee and 6766bc0114fdab3b, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "748d29186d4dd1ee",
  "source": "/scratch/work/p2w/corpus/39_small_caps_letter_spacing.pdf",
  "source_file": "/scratch/work/p2w/corpus/39_small_caps_letter_spacing.pdf",
  "total": 42

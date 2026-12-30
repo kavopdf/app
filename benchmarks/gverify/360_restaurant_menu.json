@@ -1,57 +1,32 @@
 {
- "name": "360_restaurant_menu",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-29T20:42:42",
- "docxml": "89ba1c215633e11fba178998dd93964fd9b7bfcb8935ce3cdc0ffd6130278073",
- "passed": 39,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "43_within_10pt_x",
-  "47_margins"
- ],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:7f52ee3e28ef4e46",
  "detail": {
   "47_margins": {
-   "worst_median_pt": 0.3,
-   "worst_unregistered": 13,
-   "margin_bad": [
-    {
-     "page": 1,
-     "source": 52,
-     "render": 40
-    }
-   ],
    "indent_bad": [
     {
      "page": 1,
      "unregistered": 13,
      "worst_pt": 12.4
     }
-   ]
+   ],
+   "margin_bad": [
+    {
+     "page": 1,
+     "render": 40,
+     "source": 52
+    }
+   ],
+   "worst_median_pt": 0.3,
+   "worst_unregistered": 13
   }
  },
  "displacement": {
-  "med_dy": 45.1,
-  "worst_dy": 93.0,
-  "med_dx": -0.7,
   "bad_pages": [
    0
   ],
-  "runs_matched": 66,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 66,
-    "n_out": 64,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 92.96,
-    "worst_over_tolerance": 29.62
-   }
-  ],
+  "med_dx": -0.7,
+  "med_dy": 45.1,
   "n_out": 64,
   "out_runs": [
    {
@@ -294,8 +269,36 @@
     "size": 8.5,
     "text": "420"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 4,
+    "every_run_out": false,
+    "n_out": 64,
+    "page": 1,
+    "runs": 66,
+    "worst_over_tolerance": 29.62,
+    "worst_pt": 92.96
+   }
+  ],
+  "runs_matched": 66,
+  "worst_dy": 93.0
  },
- "engine": "748d29186d4dd1ee",
- "checks_stamp": "sha1:7f52ee3e28ef4e46"
+ "docxml": "89ba1c215633e11fba178998dd93964fd9b7bfcb8935ce3cdc0ffd6130278073",
+ "engine": "6766bc0114fdab3b",
+ "failed": [
+  "18_displacement",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
+ "name": "360_restaurant_menu",
+ "pages": 1,
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-30T00:06Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 748d29186d4dd1ee and 6766bc0114fdab3b, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "748d29186d4dd1ee",
+ "status": "ok",
+ "total": 42,
+ "want": 1
 }

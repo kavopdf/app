@@ -7868,7 +7868,7 @@ public final class DocxWriter {
         //   * no tick stop in the same paragraph: one w:tabs element, written once.
         int leadTabTw = -1, leadTabRun = -1;
         int tickStopTw = tickTabTw(b, ctx);
-        if (!ctx.inColumn && p.align == 0 && tickStopTw < 0 && b.runs.size() > 1) {
+        if (!ctx.inColumn && p.align == 0 && tickStopTw < 0 && !b.runs.isEmpty()) {
             int before = 0;
             float maxSize = 0f;
             for (int i = 0; i < b.runs.size(); i++) {
@@ -7876,6 +7876,25 @@ public final class DocxWriter {
                 int lead = 0;
                 while (lead < r.text.length()
                         && (r.text.charAt(lead) == ' ' || r.text.charAt(lead) == '\t')) lead++;
+                // THE PARAGRAPH'S OWN FIRST RUN IS THE SAME SHAPE, AND `i > 0` EXCLUDED IT.
+                //
+                // Measured 30 Dec on 392_statistical_console_output: its two indented rows
+                // ("     Min       1Q ..." and the 20-space "Estimate" row) are ONE run each
+                // whose text opens with spaces, so `i > 0` never fired and `b.runs.size() > 1`
+                // excluded them a second time. Google substitutes DejaVuSansMono with Verdana
+                // (proportional: space 2.28 pt against the page's 3.97 pt monospace advance),
+                // so the ink of those two rows lands 8.7 pt and 34.1 pt left of where the page
+                // drew it: 47_margins reads 2 unregistered runs, worst 34.1 pt - and it is that
+                // document's ONLY failing check (41/42 Google, 42/42 LibreOffice). A tab stop
+                // is a position, not an advance, which is the whole of the mechanism the run
+                // after the first already uses. The floor uses the run's OWN size because at
+                // i == 0 `maxSize` is still 0.
+                if (i == 0 && lead > 0 && lead < r.text.length() && r.x > 0f
+                        && r.x >= leftTw / (float) TWIPS_PER_PT + Math.max(1f, r.sizePt)) {
+                    leadTabTw = (int) Math.round(r.x * TWIPS_PER_PT);
+                    leadTabRun = i;
+                    break;
+                }
                 // A STOP BEHIND THE PEN IS SKIPPED FOR THE NEXT DEFAULT STOP, 0.5 in AWAY.
                 // Measured on eq-integral-04, the one paragraph the first form of this guard
                 // let through with slack: pen 229.80, stop 233.90, the run ahead of it a single
@@ -7930,7 +7949,8 @@ public final class DocxWriter {
         for (int i = 0; i < b.runs.size(); i++) {
             PdfToWord.Run run = b.runs.get(i);
             if (run.text.isEmpty()) continue;
-            if (i == leadTabRun) runXmlTabbed(sb, run, p.heading > 0, spacingTw, p.hidden);
+            if (i == leadTabRun) runXmlTabbed(sb, run, p.heading > 0, spacingTw, p.hidden,
+                    leadTabRun == 0);
             else runXml(sb, run, p.heading > 0, spacingTw, p.hidden);
         }
         // A ticked checkbox the page DREW is written here, at the box's own column on this row,
@@ -8279,13 +8299,32 @@ public final class DocxWriter {
      * same pair flowRow writes, for the same reason.
      */
     private static void runXmlTabbed(StringBuilder sb, PdfToWord.Run run, boolean styleBold,
-                                     int spacingTw, boolean hidden) {
+                                     int spacingTw, boolean hidden, boolean withRPr) {
         int lead = 0;
         while (lead < run.text.length()
                 && (run.text.charAt(lead) == ' ' || run.text.charAt(lead) == '\t')) lead++;
         PdfToWord.Run cut = new PdfToWord.Run(run.text.substring(lead), run.bold, run.italic,
                 run.sizePt, run.font, run.color);
-        sb.append("<w:r><w:t xml:space=\"preserve\"> </w:t><w:tab/></w:r>");
+        // THE TAB RUN CARRIES THE RUN'S OWN rPr, NOT THE DOCUMENT DEFAULT.
+        //
+        // It was written bare - <w:r><w:t> </w:t><w:tab/></w:r>, no rPr - so its size was the
+        // default (11 pt) while the text it stands in front of is 6.6 pt. Measured 30 Dec on
+        // 392_statistical_console_output: with the tab on the two indented console rows the
+        // document's 18_displacement went from clean (n_out 0, worst_dy 2.0) to n_out 14,
+        // med_dy 8.8, worst_dy 9.4 - the rows below the tab grew 2.7 and 5.4 pt - while
+        // 47_margins, the check the tab was written for, cleared. The same rPr the run it
+        // replaces would have carried costs nothing and is what the page drew.
+        // ONLY THE PARAGRAPH-FIRST-RUN FORM (leadTabRun == 0) CARRIES IT. Measured 30 Dec: with
+        // the rPr on every lead-tab run, 365_recipe_card - the document this mechanism was built
+        // for - lost 60_text_column_right_edge in LibreOffice (41 -> 40) while gaining nothing.
+        // A change goes no wider than its measurement.
+        if (withRPr) {
+            sb.append("<w:r><w:rPr>");
+            rPr(sb, cut, styleBold, spacingTw, hidden);
+            sb.append("</w:rPr><w:t xml:space=\"preserve\"> </w:t><w:tab/></w:r>");
+        } else {
+            sb.append("<w:r><w:t xml:space=\"preserve\"> </w:t><w:tab/></w:r>");
+        }
         runXml(sb, cut, styleBold, spacingTw, hidden);
     }
 
@@ -8336,6 +8375,14 @@ public final class DocxWriter {
     private static void runXml(StringBuilder sb, PdfToWord.Run run, boolean styleBold,
                                int spacingTw, boolean hidden) {
         sb.append("<w:r><w:rPr>");
+        rPr(sb, run, styleBold, spacingTw, hidden);
+        sb.append("</w:rPr><w:t xml:space=\"preserve\">").append(esc(run.text))
+                .append("</w:t></w:r>");
+    }
+
+    /** The run properties of one run, without the {@code <w:rPr>} wrapper. */
+    private static void rPr(StringBuilder sb, PdfToWord.Run run, boolean styleBold,
+                            int spacingTw, boolean hidden) {
         // The typeface and colour the PDF used. Without these every document came out in
         // the default font in black, and "the Word file should look like the PDF" had no
         // way to be measured - both benchmarks read 0 %.
@@ -8371,8 +8418,6 @@ public final class DocxWriter {
             sb.append("<w:szCs w:val=\"").append(Math.min(3276, Math.max(2, half)))
                     .append("\"/>");
         }
-        sb.append("</w:rPr><w:t xml:space=\"preserve\">").append(esc(run.text))
-                .append("</w:t></w:r>");
     }
 
     // ------------------------------------------------------------------ the anchor
