@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 81,
+  "attempts": 82,
   "first_seen": null,
   "history": [
    {
@@ -1187,10 +1187,15 @@
     "outcome": "reverted",
     "reason": "attempt 82 (30 Dec, this run; measured on engine 617f6a1e08ffe11c, before the concurrent attempt 81 landed the flow face-table widening): THE SUBSTITUTED-FACE CELL WHITELIST SCOPED TO THE ONE-SHEET DOCUMENT. Attempt 67 widened boxExactCellEm's face whitelist to Arial/TNR/Courier/Georgia/Calibri/Helvetica (21 docs moved, 0 clean, 3 gained, 1 lost) and its record said no predicate separated its positive-drift winners from its negative-drift losers. Measured on the committed store: all five negative-drift losers are MULTI-PAGE (2,5,2,4,3 pages), every positive-drift winner is ONE page. So the widening was gated on docSourcePages == 1. Engine 118d92bc5a69bdce, 244/244 converted, 15 of 244 word/document.xml moved; release p2w-att81-cellsheet-30dec, suffix att81cellsheet30dec, gcheck --jobs 4; 13 of 15 measured in Google: 0 CLEAN, 0 checks gained, 0 lost (600 net 0: +23_line_pitch, -59_shape_anchor); displacement fell on 10 of 13 (purchase-order n_out 99->75, gst-invoice-with-qr-code 84->44, gst-invoice-3line-items 103->94, two-tables med 14.5->9.3) but no document crossed. The one-sheet scope removes the loss AND the gains: attempt 67's three gains were all multi-page. REVERTED: engine 617f6a1e08ffe11c restored, 244/244 reconverted, docx-moved 0/244, both stores restored from git. Also this run: gverify --lo-stale re-measured the 6 stale LibreOffice rows (238 -> 244 of 244 current, 0 verdict changes).",
     "total": 244
+   },
+   {
+    "at": "2026-12-31 00:35",
+    "outcome": "reverted",
+    "reason": "attempt 83 (31 Dec, this run): THE PARAGRAPH STYLE'S w:sz IS THE LINE BOX GOOGLE LAYS. Seven one-document Google renders of 342_packing_list through gone.py (--no-collect, --allow-foreign, kept under /scratch/work/exp), each a single byte edit of the built docx, measured with gdisp.py against the source PDF. HEAD control: median dy 14.82 pt. REFUTED, in order: (a) docDefaults rPrDefault w:sz 22 -> 2: 15.32, no effect; (b) w:ppr/w:rPr <w:sz> added to all 39 styled paragraphs (the paragraph mark's own size): 15.28, no effect - Google ignores the paragraph mark's direct size; (c) removing every w:pStyle: 10.86; (d) removing only the FIRST paragraph's w:pStyle Heading1: 11.11; (e) Heading1 style w:sz 32 -> 26: 11.61; (f) Heading1/2/3 style w:sz all -> 2: 11.51. So Google sizes a styled paragraph's line box from the STYLE's w:sz, not the run's - measured, a 3.3 pt over-charge on 342's 13 pt heading - but it is worth only 3.3 pt on a 14.8 pt displacement and the other three exposed paragraphs (Heading3 24 vs run 17) contribute nothing. (g) INSTRUMENT TEST, the sub-agent's exact-line lead: every w:line with w:lineRule=exact doubled (36 paragraphs) -> median 46.49, so Google HONOURS w:line exact in twips; the exact-line branch is not a drift source. NOT LANDED: no document cleared, and the sub-agent's corpus census says the same edit would reduce med_dy on 103 of 148 exposed documents and INCREASE it on 42 with no docx-visible predicate (best single feature 82 pct, hits/pStyle <= 0.273), the mixed-sign failure mode of attempts 67 and 80. Tree unchanged, engine unchanged, store unchanged, 0 of 244 word/document.xml moved. Google clean 41 of 244, LO 76 of 244, refused 0/0."
    }
   ],
   "last": "30 Dec 23:58",
-  "last_attempt": "2026-12-30T17:44Z",
+  "last_attempt": "2026-12-30T19:05Z",
   "last_engine": "956a7a839",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -1277,6 +1282,7 @@
    "reverted",
    "reverted",
    "kept",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
