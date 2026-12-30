@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 15:02 |
-| ended | still running |
-| how it ended | - |
+| ended | 15:55 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -38,8 +38,8 @@ unfinished work, not as a result.
 |---|---|---|---|---|---|---|---|
 | 18_dA-13 | 18_displacement | A | has a trHeight-lowering arm (0.75 pt per ruled row) ever been built an | 17:27 | 17:20 | landed | ATTEMPTS.json 18_displacement - trHeight arm record: 18 Dec arm B, 19 Dec row-lattice |
 | txtB-01 | txt | B | where does Prakashan_Print_Fidelity_Handbook lose its t01 words - mode | 17:27 | 17:20 | landed | FINDINGS/29DEC-THE-GUTTER-IS-THE-MECHANISM-THAT-LOSES-THE-19-WORDS-AND-THE-CROSSING-THRESHOLD-DOES-NOT-ISOLATE-IT-29DEC-fixer.md |
-| 18_dA-02 | 18_displacement | A | census of the 48 solo-18 docs: is the cell line box the mechanism | 18:39 | 18:20 | landed | FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md |
-| 18_dB-02 | 18_displacement | B | what has been tried on the ruled-row sub-class and what is untried | 18:39 | 18:25 | landed | FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md |
+| 18_dA-02 | 18_displacement | A | census of the 48 solo-18 docs: is the cell line box the mechanism | 18:39 | 18:20 | running |  |
+| 18_dB-02 | 18_displacement | B | what has been tried on the ruled-row sub-class and what is untried | 18:39 | 18:25 | running |  |
 | 18_dA-03 | 18_displacement | A | where does PdfToWord drop the tail of the eq-inline-01 line: find the  | 19:31 | 20:00 | running |  |
 | 18_dB-03 | 18_displacement | B | is the residual on the 48 solo-18 documents a table-top offset, and wh | 19:32 | 20:05 | running |  |
 | 18_dA-04 | 18_displacement | A | constant-vs-ramp census of the 49 solo-18 documents | 23:37 | 23:20 | running |  |
