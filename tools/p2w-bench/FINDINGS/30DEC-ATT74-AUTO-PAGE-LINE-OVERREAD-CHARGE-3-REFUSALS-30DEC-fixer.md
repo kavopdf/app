@@ -62,3 +62,20 @@ corrected one would unsqueeze a page that needed it.
 - Engine unchanged: `617f6a1e08ffe11c`; corpus rebuilt at HEAD (244/244), 0 of 244 differ.
 - Google clean 40 of 244, LibreOffice clean 76 of 244, refused 0/0, .txt 243 of 244 - no move.
 - Attempt recorded in ATTEMPTS.json on `18_displacement` as `reverted`, moved 35, google 0.
+
+## The margin scope tested after the revert (read-only, no new measurement)
+
+The obvious narrowing — apply the correction only to a page whose corrected sum still has room —
+does not separate the three refusals from the gain. `-Dp2w.debugFlow` on the patched build:
+
+| document | writtenTw | budgetTw | ratio |
+|---|---:|---:|---:|
+| 300_prescription_rx (refused) | 15917 | 16836 | 94.5% |
+| 332_bom_on_drawing (refused) | 11496 | 11904 | 96.6% |
+| 52_one_cm_margin_wide_body (refused) | 10699 | 11904 | 89.9% |
+| 334_patent_document (gained 18_displacement, lost 59_shape_anchor) | 15907 | 16836 | 94.5% |
+| 382_architecture_diagram (lost 59_shape_anchor) | 12529 | 16836 | 74.4% |
+
+300 and 334 sit at the same ratio and one refused while the other did not; 52 refuses at 89.9%
+while 382 is fine at 74.4%. No margin threshold on the corrected sum separates them. The scope
+would have to key on the real rendered page height, which the model does not have.
