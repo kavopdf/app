@@ -12894,3 +12894,6 @@
 {"t": 1798670346.438993, "ist": "04:09:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798670353.266627, "ist": "04:09:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798670534.8418481, "ist": "04:12:14", "ev": "beat", "d": "Stage C: reading attempt 86/87 and preparing attempt 88 (auto-branch box-exact without the LO term)"}
+{"t": 1798671688.6538177, "ist": "04:31:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798671688.6818638, "ist": "04:31:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798671695.4904263, "ist": "04:31:35", "ev": "beat", "d": "pending.py: reading the pending gate"}

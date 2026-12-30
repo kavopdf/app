@@ -995,21 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 85,
+  "attempts": 86,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-30 04:27",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "30dec fixer: Stage B attempt 69 on regression:364_event_ticket KEPT - box-exact line box i"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "attempt 68 (30 Dec): THE CELL ARM'S SCOPE WIDENED TO THE CHARGE MODEL'S OWN CONDITION - line < box. boxExactCellEm gated on lineTw <= 0.5*box (attempt 68's hairline scope); Google charges max(w:line, box), so HEAD drifts (box - line) on ANY cell paragraph whose w:line is below the face's box. 41 documents carry such paragraphs (0.5*box < line < box), 15 of them solo 18_displacement (301_lab_report_panel 62 paragraphs DejaVuSans 8pt w:line=189 box 9.72pt, 320_balance_sheet_statutory 64, 325_demat_holdings_statement 72, 306 74). Construct unchanged (before'=pitch-box, line'=box), only the gate changed to lineTw >= boxTw. Engine bc97c3009316efaa, 244/244 converted, 35 of 244 word/document.xml moved. ALL 35 measured in Google and LO (gcheck release p2w-att68-celllinebox-30dec, suffix att68cellbox30dec, 2 chunks, 0 refused): 0 CLEAN gained, 0 Google checks gained, 0 LOST, 0 LO checks changed. Displacement moved only by 0.1-0.5 pt (300 65.5->64.7, 383 36.7->34.6, 362 7.7->7.4) - below the 2.45 pt tolerance at 7 pt and below the page budget everywhere. REVERTED (Google flat is not a reason to keep an arm): engine 748d29186d4dd1ee restored, 244/244 reconverted, docxml-moved 0, both stores restored.",
-    "total": 244
-   },
    {
     "at": "2026-12-30 13:59",
     "outcome": "kept",
@@ -1184,13 +1172,25 @@
     "outcome": "reverted",
     "reason": "attempt 86 (31 Dec, this run): THE DEJAVUSANS FACE IN THE AUTO BRANCH, FLOOR DROPPED, WIDENED SCOPE. DocxWriter.boxExactAutoEm now answers DejaVuSans/DejaVuSansMono at 1.215 em (the number the exact branch already uses) and the 9.5 pt floor is dropped for that face only. Measured in Google on all 36 documents the construct moved (release p2w-att86-dvs-auto-31dec, suffix att86dvsauto): med_dy improved on 28 of 36 (303 15.0->9.9 n_out 37->30, 394 -43.8->+5.6, 382 -55.8->-4.1, 350 -26.0->-15.6) and NO document became clean; the clean count stayed 42. REFUTED because it breaks two: 300_prescription_rx became a Google PAGE-COUNT REFUSAL (renders 2, source 1 - Stage A) and 334_patent_document lost 59_shape_anchor (41/42 -> 40/42). Engine reverted, corpus reconverted to f3653aef41a937d4, store restored, 0 of 244 document.xml moved, regress clean.",
     "total": 244
+   },
+   {
+    "at": "2026-12-31 04:31",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "31dec fixer: attempt 85 on 18_displacement LANDED - the Courier New face in the auto branc"
+    },
+    "completed": null,
+    "moved": 34,
+    "outcome": "reverted",
+    "reason": "attempt 88 (31 Dec, this run): THE DEJAVUSANS AUTO-BRANCH BOX-EXACT WITH THE LO_BOX TERM DROPPED. DocxWriter: boxExactAutoEm answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope ahead of the 9.5 pt floor; in spacing()'s AUTO branch the (LO_BOX_EM - AUTO_LINE_EM) term is dropped for that face only, so w:line = r_g*size exact and w:before = pitch - r_g*size (the EXACT-branch construct of attempt 64/65). Built, corpus converted (244 in 1.8 min), 36 of 244 word/document.xml moved, all 36 rendered through Google (p2w-att88-dvs-nolo-31dec, suffix att88dvsnolo, 35 of 36 measured). Google clean 42 -> 42, 0 check-level gains and 0 losses, 29 of 35 med_dy better (303 15.0 -> 9.1, 382 -55.8 -> -4.4, 394 -43.8 -> +5.1), and 334_patent_document KEEPS every check (attempt 86 lost 59_shape_anchor there). BUT 300_prescription_rx is a page-count refusal again (2 pages for 1; the trailing 1 pt anchor paragraph that holds the signature picture is pushed to page 2 at y 815.4 of 842). Stage A: a refusal outranks every clean count. REVERTED, store restored, corpus reconverted to f3653aef41a937d4, regress.py --check PASS. Finding FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-TERM-ONE-REFUSAL-REVERTED-31DEC-fixer.md",
+    "total": 244
    }
   ],
-  "last": "31 Dec 03:25",
+  "last": "31 Dec 04:31",
   "last_attempt": "2026-12-30T19:56Z",
   "last_engine": "625ab668d",
   "last_moved": 34,
-  "last_moved_from": "google",
+  "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
    "lead",
@@ -1278,6 +1278,7 @@
    "reverted",
    "reverted",
    "kept",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
@@ -1285,7 +1286,7 @@
   "pending_moved": 20,
   "ratchet_at": "29 Dec 20:34",
   "ratchet_docs": 0,
-  "reason": "attempt 86 (31 Dec, this run): THE DEJAVUSANS FACE IN THE AUTO BRANCH, FLOOR DROPPED, WIDENED SCOPE. DocxWriter.boxExactAutoEm now answers DejaVuSans/DejaVuSansMono at 1.215 em (the number the exact branch already uses) and the 9.5 pt floor is dropped for that face only. Measured in Google on all 36 documents the construct moved (release p2w-att86-dvs-auto-31dec, suffix att86dvsauto): med_dy improved on 28 of 36 (303 15.0->9.9 n_out 37->30, 394 -43.8->+5.6, 382 -55.8->-4.1, 350 -26.0->-15.6) and NO document became clean; the clean count stayed 42. REFUTED because it breaks two: 300_prescription_rx became a Google PAGE-COUNT REFUSAL (renders 2, source 1 - Stage A) and 334_patent_document lost 59_shape_anchor (41/42 -> 40/42). Engine reverted, corpus reconverted to f3653aef41a937d4, store restored, 0 of 244 document.xml moved, regress clean.",
+  "reason": "attempt 88 (31 Dec, this run): THE DEJAVUSANS AUTO-BRANCH BOX-EXACT WITH THE LO_BOX TERM DROPPED. DocxWriter: boxExactAutoEm answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope ahead of the 9.5 pt floor; in spacing()'s AUTO branch the (LO_BOX_EM - AUTO_LINE_EM) term is dropped for that face only, so w:line = r_g*size exact and w:before = pitch - r_g*size (the EXACT-branch construct of attempt 64/65). Built, corpus converted (244 in 1.8 min), 36 of 244 word/document.xml moved, all 36 rendered through Google (p2w-att88-dvs-nolo-31dec, suffix att88dvsnolo, 35 of 36 measured). Google clean 42 -> 42, 0 check-level gains and 0 losses, 29 of 35 med_dy better (303 15.0 -> 9.1, 382 -55.8 -> -4.4, 394 -43.8 -> +5.1), and 334_patent_document KEEPS every check (attempt 86 lost 59_shape_anchor there). BUT 300_prescription_rx is a page-count refusal again (2 pages for 1; the trailing 1 pt anchor paragraph that holds the signature picture is pushed to page 2 at y 815.4 of 842). Stage A: a refusal outranks every clean count. REVERTED, store restored, corpus reconverted to f3653aef41a937d4, regress.py --check PASS. Finding FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-TERM-ONE-REFUSAL-REVERTED-31DEC-fixer.md",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1356,7 +1357,8 @@
    "attempt 79: the table-gap moved from the empty spacer paragraph into w:after of the preceding paragraph (303_discharge_summary only, one-doc byte probe). Google HONOURS w:after 1:1: med_dy 15.0 -> 10.5, worst_dy 15.6 -> 11.2, i.e. the 4.4 pt the spacer paragraph's 1.87 pt floor costs is removed exactly. n_out stays 37 of 45 (budget 3), verdict 46/47 -> 46/47: the residual is not the spacer. Refuted for this document; the construct itself is measured as exact.",
    "attempt 82 (30 Dec, this run; measured on engine 617f6a1e08ffe11c, before the concurrent attempt 81 landed the flow face-table widening): THE SUBSTITUTED-FACE CELL WHITELIST SCOPED TO THE ONE-SHEET DOCUMENT. Attempt 67 widened boxExactCellEm's face whitelist to Arial/TNR/Courier/Georgia/Calibri/Helvetica (21 docs moved, 0 clean, 3 gained, 1 lost) and its record said no predicate separated its positive-drift winners from its negative-drift losers. Measured on the committed store: all five negative-drift losers are MULTI-PAGE (2,5,2,4,3 pages), every positive-drift winner is ONE page. So the widening was gated on docSourcePages == 1. Engine 118d92bc5a69bdce, 244/244 converted, 15 of 244 word/document.xml moved; release p2w-att81-cellsheet-30dec, suffix att81cellsheet30dec, gcheck --jobs 4; 13 of 15 measured in Google: 0 CLEAN, 0 checks gained, 0 lost (600 net 0: +23_line_pitch, -59_shape_anchor); displacement fell on 10 of 13 (purchase-order n_out 99->75, gst-invoice-with-qr-code 84->44, gst-invoice-3line-items 103->94, two-tables med 14.5->9.3) but no document crossed. The one-sheet scope removes the loss AND the gains: attempt 67's three gains were all multi-page. REVERTED: engine 617f6a1e08ffe11c restored, 244/244 reconverted, docx-moved 0/244, both stores restored from git. Also this run: gverify --lo-stale re-measured the 6 stale LibreOffice rows (238 -> 244 of 244 current, 0 verdict changes).",
    "attempt 85 (31 Dec, this run): THE COURIER NEW FACE IN THE AUTO BRANCH. DocxWriter.boxExactFace (boolean, DejaVuSerif only) became boxExactAutoEm: the auto branch's box-exact construct now also answers for Courier New (Google box 1.1328 em, measured 03 Dec) on the arm's widened document scope (boxExactWideOnly, no anchored text). The auto construct assumes AUTO_LINE_EM 1.15 em a line and writes w:before = before + line - 1.15*size; Google lays its own 1.1328 em for Courier New, 0.0172 em a line short, so the error accumulates down the page. Measured on legal-pleading-us-01: its 25 out-runs are the Courier New line numbers at 10 pt and regress on line number at -0.17190 pt/line, R2 = 0.999995, against -0.0172*10 = -0.1720. Probe (byte edit, gcheck --allow-foreign): w:before 250 -> 253, w:line 240 auto -> 229 exact, Google 41/42 -> 42/42. Engine f3653aef41a937d4, 244/244 converted, 2 of 244 word/document.xml moved (legal-pleading-us-01, 34_monospace_document), both measured in Google and LibreOffice (release p2w-att85-cn-auto-31dec, suffix att85cnauto31dec): legal-pleading-us-01 Google 41/42 -> 42/42 CLEAN (n_out 25 -> 0, med_dy -2.4 -> -1.7, worst 7.7 -> 3.4), LibreOffice 41/42 unchanged (same check 18_displacement, bad pages 2 -> 1, share5 44.10 -> 50.48 justified in DEBT-JUSTIFIED.json); 34_monospace_document Google 40/42 unchanged, LibreOffice 41/42 unchanged; 0 lost a Google check, 0 page-count refused. Google clean 41 -> 42 of 244. Table re-measured 243/243 on the tree engine, regress --stamp/--check PASS, txt gate PASS.",
-   "attempt 86 (31 Dec, this run): THE DEJAVUSANS FACE IN THE AUTO BRANCH, FLOOR DROPPED, WIDENED SCOPE. DocxWriter.boxExactAutoEm now answers DejaVuSans/DejaVuSansMono at 1.215 em (the number the exact branch already uses) and the 9.5 pt floor is dropped for that face only. Measured in Google on all 36 documents the construct moved (release p2w-att86-dvs-auto-31dec, suffix att86dvsauto): med_dy improved on 28 of 36 (303 15.0->9.9 n_out 37->30, 394 -43.8->+5.6, 382 -55.8->-4.1, 350 -26.0->-15.6) and NO document became clean; the clean count stayed 42. REFUTED because it breaks two: 300_prescription_rx became a Google PAGE-COUNT REFUSAL (renders 2, source 1 - Stage A) and 334_patent_document lost 59_shape_anchor (41/42 -> 40/42). Engine reverted, corpus reconverted to f3653aef41a937d4, store restored, 0 of 244 document.xml moved, regress clean."
+   "attempt 86 (31 Dec, this run): THE DEJAVUSANS FACE IN THE AUTO BRANCH, FLOOR DROPPED, WIDENED SCOPE. DocxWriter.boxExactAutoEm now answers DejaVuSans/DejaVuSansMono at 1.215 em (the number the exact branch already uses) and the 9.5 pt floor is dropped for that face only. Measured in Google on all 36 documents the construct moved (release p2w-att86-dvs-auto-31dec, suffix att86dvsauto): med_dy improved on 28 of 36 (303 15.0->9.9 n_out 37->30, 394 -43.8->+5.6, 382 -55.8->-4.1, 350 -26.0->-15.6) and NO document became clean; the clean count stayed 42. REFUTED because it breaks two: 300_prescription_rx became a Google PAGE-COUNT REFUSAL (renders 2, source 1 - Stage A) and 334_patent_document lost 59_shape_anchor (41/42 -> 40/42). Engine reverted, corpus reconverted to f3653aef41a937d4, store restored, 0 of 244 document.xml moved, regress clean.",
+   "attempt 88 (31 Dec, this run): THE DEJAVUSANS AUTO-BRANCH BOX-EXACT WITH THE LO_BOX TERM DROPPED. DocxWriter: boxExactAutoEm answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope ahead of the 9.5 pt floor; in spacing()'s AUTO branch the (LO_BOX_EM - AUTO_LINE_EM) term is dropped for that face only, so w:line = r_g*size exact and w:before = pitch - r_g*size (the EXACT-branch construct of attempt 64/65). Built, corpus converted (244 in 1.8 min), 36 of 244 word/document.xml moved, all 36 rendered through Google (p2w-att88-dvs-nolo-31dec, suffix att88dvsnolo, 35 of 36 measured). Google clean 42 -> 42, 0 check-level gains and 0 losses, 29 of 35 med_dy better (303 15.0 -> 9.1, 382 -55.8 -> -4.4, 394 -43.8 -> +5.1), and 334_patent_document KEEPS every check (attempt 86 lost 59_shape_anchor there). BUT 300_prescription_rx is a page-count refusal again (2 pages for 1; the trailing 1 pt anchor paragraph that holds the signature picture is pushed to page 2 at y 815.4 of 842). Stage A: a refusal outranks every clean count. REVERTED, store restored, corpus reconverted to f3653aef41a937d4, regress.py --check PASS. Finding FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-TERM-ONE-REFUSAL-REVERTED-31DEC-fixer.md"
   ],
   "requeues": 0,
   "reset_at": "2026-12-30T16:54Z",
