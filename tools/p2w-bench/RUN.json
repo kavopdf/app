@@ -1,7 +1,16 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "18_dA-08",
+  "18_dB-06"
+ ],
+ "attempts": 1,
  "class": "18_displacement",
+ "counted": [
+  [
+   "18_displacement",
+   4
+  ]
+ ],
  "docs_improved": 4,
  "ended": null,
  "ended_ts": null,
@@ -9,11 +18,5 @@
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "15:01",
- "started_ts": 1798623114.4096842,
- "counted": [
-  [
-   "18_displacement",
-   4
-  ]
- ]
+ "started_ts": 1798623114.4096842
 }

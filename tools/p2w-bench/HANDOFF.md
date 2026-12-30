@@ -36,12 +36,10 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-01 | 18_displacement | A | does regress.py ALLOW a LibreOffice share@5 rise when Google improved  | 16:20 | 17:20 | running |  |
-| 18_dB-01 | 18_displacement | B | is the gate's LO-regression-allowed-when-Google-improved branch reacha | 16:20 | 17:20 | running |  |
 | 18_dA-13 | 18_displacement | A | has a trHeight-lowering arm (0.75 pt per ruled row) ever been built an | 17:27 | 17:20 | landed | ATTEMPTS.json 18_displacement - trHeight arm record: 18 Dec arm B, 19 Dec row-lattice |
 | txtB-01 | txt | B | where does Prakashan_Print_Fidelity_Handbook lose its t01 words - mode | 17:27 | 17:20 | landed | FINDINGS/29DEC-THE-GUTTER-IS-THE-MECHANISM-THAT-LOSES-THE-19-WORDS-AND-THE-CROSSING-THRESHOLD-DOES-NOT-ISOLATE-IT-29DEC-fixer.md |
-| 18_dA-02 | 18_displacement | A | census of the 48 solo-18 docs: is the cell line box the mechanism | 18:39 | 18:20 | running |  |
-| 18_dB-02 | 18_displacement | B | what has been tried on the ruled-row sub-class and what is untried | 18:39 | 18:25 | running |  |
+| 18_dA-02 | 18_displacement | A | census of the 48 solo-18 docs: is the cell line box the mechanism | 18:39 | 18:20 | landed | FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md |
+| 18_dB-02 | 18_displacement | B | what has been tried on the ruled-row sub-class and what is untried | 18:39 | 18:25 | landed | FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md |
 | 18_dA-03 | 18_displacement | A | where does PdfToWord drop the tail of the eq-inline-01 line: find the  | 19:31 | 20:00 | running |  |
 | 18_dB-03 | 18_displacement | B | is the residual on the 48 solo-18 documents a table-top offset, and wh | 19:32 | 20:05 | running |  |
 | 18_dA-04 | 18_displacement | A | constant-vs-ramp census of the 49 solo-18 documents | 23:37 | 23:20 | running |  |
@@ -60,18 +58,14 @@ unfinished work, not as a result.
 | 45_cB-01 | 45_char_accuracy | B | what is the measured cause of 45_char_accuracy failing 45/244 in Googl | 11:30 | 11:25 | landed | FINDINGS/45_cB-01-30DEC-45-CHAR-ACCURACY-CAUSE-CENSUS-agent.md |
 | StagA-01 | Stage D | A | audit of stale docx-stamp claims after the catch-up: measure_gate READ | 12:56 | 12:44 | running |  |
 | 18_dB-05 | 18_displacement | B | read HYPOTHESES.md + recent FINDINGS for Stage C candidates: 18_displa | 12:56 | 12:47 | running |  |
+| 18_dA-08 | 18_displacement | A | does dropping the 9.5pt floor in the AUTO branch of the box-exact arm  | 15:51 | 15:40 | landed | FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md |
+| 18_dB-06 | 18_displacement | B | audit the attempt 71 landing against the store and the gates | 15:51 | 15:40 | landed | FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:37` agent deployed: 18_displacement / A - constant-vs-ramp census of the 49 solo-18 documents
-- `23:42` agent deployed: 18_displacement / B - shape census of the 49 solo-18 displacement records (constant vs ramp, step in p
-- `01:21` agent deployed: 364 / A - is any w:spacing form LO-neutral for a table-cell paragraph
-- `01:21` agent deployed: 364 / B - does a docx-level feature separate the LO-better from LO-worse moved docs
-- `03:05` agent deployed: 59_shape_anchor / A - is there a computable structural predicate separating the 59 losers (402, 404) f
-- `03:06` agent deployed: 364_event_ticket / B - what would bring 364's LO share@5 back to the 0.25 baseline
 - `04:12` attempt 66 on 18_displacement -> reverted (0/244 moved)
 - `04:28` attempt 67 on 18_displacement -> reverted (0/244 moved)
 - `04:31` agent deployed: 18_displacement / A - what is the still-untested mechanism behind the residual displacement and does a
@@ -91,6 +85,12 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:56` agent deployed: 18_displacement / B - read HYPOTHESES.md + recent FINDINGS for Stage C candidates: 18_displacement ins
 - `14:44` attempt 69 on 18_displacement -> reverted (6/244 moved)
 - `15:35` attempt 70 on 18_displacement -> kept
+- `15:51` agent deployed: 18_displacement / A - does dropping the 9.5pt floor in the AUTO branch of the box-exact arm clear any 
+- `15:51` agent deployed: 18_displacement / B - audit the attempt 71 landing against the store and the gates
+- `15:51` agent landed: 18_displacement / A -> FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md
+- `15:51` agent landed: 18_displacement / B -> FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md
+- `15:52` agent landed: 18_dA-08 /  -> FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md
+- `15:52` agent landed: 18_dB-06 /  -> FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md
 
 ## Where the rest of the state lives
 

@@ -11685,3 +11685,19 @@
 {"t": 1798625130.6391387, "ist": "15:35:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798625130.6637752, "ist": "15:35:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798625137.81927, "ist": "15:35:37", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798626079.1774693, "ist": "15:51:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798626079.205224, "ist": "15:51:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798626098.8060422, "ist": "15:51:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798626098.8417737, "ist": "15:51:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798626105.8348222, "ist": "15:51:45", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798626105.8717124, "ist": "15:51:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798626112.738992, "ist": "15:51:52", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798626112.766155, "ist": "15:51:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798626119.7399583, "ist": "15:51:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798626119.7675335, "ist": "15:51:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798626161.1210613, "ist": "15:52:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798626161.1538851, "ist": "15:52:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798626168.1919854, "ist": "15:52:48", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798626168.219926, "ist": "15:52:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798626220.5385683, "ist": "15:53:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798626246.7403805, "ist": "15:54:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
