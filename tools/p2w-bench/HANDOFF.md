@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-02 | 18_displacement | A | census of the 48 solo-18 docs: is the cell line box the mechanism | 18:39 | 18:20 | landed | FINDINGS/30DEC-18_DISPLACEMENT-ATT72-FACE-TABLE-WIDENED-1-CLEAN-3-LOST-REFUSED-30DEC-fixer.md |
-| 18_dB-02 | 18_displacement | B | what has been tried on the ruled-row sub-class and what is untried | 18:39 | 18:25 | running |  |
 | 18_dA-03 | 18_displacement | A | where does PdfToWord drop the tail of the eq-inline-01 line: find the  | 19:31 | 20:00 | running |  |
 | 18_dB-03 | 18_displacement | B | is the residual on the 48 solo-18 documents a table-top offset, and wh | 19:32 | 20:05 | running |  |
 | 18_dA-04 | 18_displacement | A | constant-vs-ramp census of the 49 solo-18 documents | 23:37 | 23:20 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dB-06 | 18_displacement | B | audit the attempt 71 landing against the store and the gates | 15:51 | 15:40 | landed | FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md |
 | 18_dA-01 | 18_displacement | A | which face carries the out-of-tolerance runs of the 50 solo-18 documen | 16:45 | 16:23 | running |  |
 | 18_dB-01 | 18_displacement | B | why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch | 16:45 | 16:25 | running |  |
+| 18_dA-09 | 18_displacement | A | census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragrap | 17:49 | 17:35 | running |  |
+| 18_dB-07 | 18_displacement | B | found the auto-page line over-read: spacingTw reads w:line=240 lineRul | 17:50 | 18:00 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:59` agent deployed: txt / B - is there a route to clearing t01_word_accuracy on the two remaining .txt failure
-- `05:59` agent landed: 18_displacement / A -> FINDINGS/30DEC-47_MARGINS-ATT3-THE-LEAD-TAB-EXCLUDED-THE-PARAGRAPHS-FIRST-RUN-30DEC-fixer.md
 - `05:59` agent landed: txt / B -> FINDINGS/30DEC-47_MARGINS-ATT3-THE-LEAD-TAB-EXCLUDED-THE-PARAGRAPHS-FIRST-RUN-30DEC-fixer.md
 - `10:19` attempt 5 on t01_word_accuracy -> kept (1/244 moved)
 - `10:29` agent deployed: t01_word_accuracy / B - is the narrow empty-ToUnicode fallback a route to Prakashan t01_word_accuracy - 
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:45` agent landed: 18_displacement / A -> FINDINGS/30DEC-18_DISPLACEMENT-ATT72-FACE-TABLE-WIDENED-1-CLEAN-3-LOST-REFUSED-30DEC-fixer.md
 - `17:12` attempt 72 on 18_displacement -> reverted (20/244 moved)
 - `17:47` attempt 73 on 18_displacement -> reverted (35/244 moved)
+- `17:49` agent deployed: 18_displacement / A - census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragraph: 27 of 4
+- `17:50` agent deployed: 18_displacement / B - found the auto-page line over-read: spacingTw reads w:line=240 lineRule=auto as 
 
 ## Where the rest of the state lives
 

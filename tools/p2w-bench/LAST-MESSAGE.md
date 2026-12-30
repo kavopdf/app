@@ -1,21 +1,18 @@
-# Fixer report - 2026-12-30 16:19
-
-```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 16:19 → running IST · 26 min**
-
+**30 Dec 2026 · slot 16:57 → running IST · 52 min**
 
 ## Stage
 
 | | |
 |---|---:|
-| Stage | **C** (new document fixing — both refusal counts 0, snapshot CLEAR) |
+| Stage | **C** (new document fixing - both refusal counts 0, snapshot CLEAR) |
 | Google refused (page count) | **0** of 244 |
 | LibreOffice refused (page count) | **0** of 244 |
-| GATE-SNAPSHOT.json | **CLEAR** — 68 frozen, 0 still open, 112 deferred |
-| Patches in hand | 0 — the one change measured this run was refused by the gate and reverted |
-| Rows closed | 0 (18_displacement stays open, attempt 72 recorded against it) |
+| GATE-SNAPSHOT.json | **CLEAR** - 68 frozen, 0 still open, 112 deferred |
+| Patches in hand | 0 - both changes measured this run were refused and reverted |
+| Rows closed | 0 (18_displacement stays open; attempts 73 and 74 recorded against it) |
+
 
 ## Clean count
 
@@ -24,7 +21,7 @@
 | **Documents clean in Google (every applicable check)** | **40** |
 | **Clean - every check offered, derived by truthnow.py** | **40** of 244 |
 | Engine the count describes | 617f6a1e08ffe11c |
-| Age of that measurement | 89 min |
+| Age of that measurement | 154 min |
 | Clean across **all** engines | **40** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -41,10 +38,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-09 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify-lo: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-27T11:38:06 (72 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gverify-lo: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-27T11:38:06 (73 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.90%** — mean 6.71 → 14.70 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -53,15 +50,61 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 16:41 | **reverted** | None/None | attempt 72 (30 Dec, this run): THE BOX-EXACT FLOW ARM'S FACE TABLE WIDENED TO THE SUBSTITUTED FACES THE CORPUS CARRIES - Arial 1.1499, Times New Roman 1.1499, Courier New 1.1328 (the 03 Dec measured Google line boxes; attempt 67's cell-arm whitelist used the same three). DocxWriter.boxExactExactEm n |
+| 17:12 | **reverted** | 20/244 | attempt 73 (30 Dec, this run): THE BOX-EXACT AUTO BRANCH'S 9.5 PT FLOOR DROPPED (DocxWriter.boxExactFace, the same floor attempt 65 dropped in boxExactExactEm). 20 of 244 word/document.xml moved, ALL 20 measured in Google and LO (release p2w-att73-floorauto-30dec, suffix att73floorauto30decA, 0 refu |
+| 17:47 | **reverted** | 35/244 | attempt 74 (30 Dec, this run): THE AUTO-PAGE LINE OVER-READ CHARGE CORRECTED - pageSpacingTw(pg, ctx.autoPage) = spacingTw(pg) - autoLineOverTw(pg), i.e. an auto-construct paragraph written w:line=240 lineRule=auto is charged the face's own line box (em*size) instead of 240 twips. On 334_patent_docu |
 
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved this run
+>
+> Two attempts, both measured end to end in Google and LibreOffice, both reverted. Google clean
+> stays 40 of 244; no document became clean.
+>
+> **Attempt 73 — the box-exact AUTO branch's 9.5 pt floor dropped.** The 30 Dec census of the 50
+> documents that fail ONLY 18_displacement ranked 334_patent_document first (n_out 2 against a
+> budget of 2, failing only the tail clause, worst_over_tolerance 10.58) and 9 of the 50 carry an
+> auto-rule DejaVuSerif paragraph below 9.5 pt. Dropping the floor moved 20 of 244 documents.
+> Measured in Google: 19 unchanged in checks, and 334_patent_document 41/42 -> 40/42 - it LOST
+> 59_shape_anchor and its n_out went 2 -> 31. worst_dy fell on 9 documents (302 21.0->18.9, 303
+> 15.6->13.9, 365 17.4->15.6, 370 10.7->10.1, 381 58.5->57.8, 340 47.0->36.1, 343 15.8->14.7, 350
+> 710->637, 394 49.2->44.5) but n_out was unchanged on 17 of the 20, so the arm moves in the right
+> direction and not far enough. LibreOffice: 334 40/42 -> 42/42, 340 +23_line_pitch, 343
+> +59_shape_anchor, 350 lost 23_line_pitch. Google lost 1 check and gained 0: the floor was not
+> what blocked those 9 documents.
+>
+> **Attempt 74 — the auto-page line over-read charge corrected.** A sub-agent instrumented the
+> writer on 334_patent_document and found the page ledger over-reads by ~80 pt: spacingTw charges
+> w:line="240" as 240 twips on a page the auto rewrite re-laid with lineRule="auto", where the
+> reader lays the face's own box (1.15 * size). For sub-10.4 pt type that is 240 - em*size*20 twips
+> a line of phantom page height, 1621 twips on 334, which pushes the model to 17268 tw against a
+> 16836 budget, trips the squeeze ladder (f = 0.97146) and lands the last paragraph at 760.35 where
+> the page drew 781.89 - Google -25.93 pt on its only failing check. Correcting the charge moved 35
+> of 244 documents. Measured in Google: THREE DOCUMENTS BECAME PAGE-COUNT REFUSED
+> (300_prescription_rx 45/47 ok -> refused, 332_bom_on_drawing 44/47 ok -> refused,
+> 52_one_cm_margin_wide_body 40/42 ok -> refused) - the squeeze the correction removes was the only
+> thing keeping those three on one sheet; 334_patent_document 41/42 -> 40/42 (lost 59_shape_anchor)
+> and 382_architecture_diagram 40/42 -> 39/42; gains 350_question_paper +23_line_pitch,
+> academic-paper-ieee-2col-abstract 39/47 -> 41/47, journal-2col-with-footnotes 38 -> 39,
+> table-inside-two-column-page 45 -> 46. LibreOffice gained 18_displacement on 16_right_aligned,
+> 22_invoice_four_columns, 394_map_with_legend and 403_crossword_puzzle. Zero documents became
+> clean.
+>
+> What the next run should take from attempt 74: the over-read is real and its size is exact
+> (240 - em*size*20 twips a line), but a page the model squeezes to fit is a page the renderer
+> really does overflow, so the correction needs a scope that leaves a page that needed the squeeze
+> alone - the over-read alone does not name the three documents that refuse (they are ordinary
+> auto-rewritten pages with sub-10.4 pt type, the same shape as the 32 that did not).
+>
+> What the next run should take from attempt 73 and attempt 72: the box-exact arm's face table and
+> size floor are both measured and both refuted, and the construct's first-line shift is
+> one-directional, so no widening of it is landable without a per-paragraph direction guard.
+
+### The run before this one said
 
 > # Why nothing moved this run
 >
@@ -89,18 +132,19 @@
 > first-line shift is not one-directional, so the next attempt at this arm needs a per-paragraph
 > direction guard (does HEAD put the paragraph's first line BELOW the source position?) rather than
 > a wider table.
-
-### The run before this one said
-
 >
+>
+>
+>
+> Accounts share 3% of their significant words - a different account (the cut is 50%).
 
-Accounts share 3% of their significant words - a different account (the cut is 50%).
+Accounts share 22% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-30 16:21** |
+| Measured | **2026-12-30 17:00** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -111,19 +155,19 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-01` | which face carries the out-of-tolerance runs of the  | 16:45 | - | - |
-| `18_dB-01` | why 300_prescription_rx grew 1->2 pages under attemp | 16:45 | - | - |
+| `18_dA-09` | census of the 41 solo-18 docs with no <9.5pt DejaVuS | 17:49 | - | - |
+| `18_dB-07` | found the auto-page line over-read: spacingTw reads  | 17:50 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:19 → running · 26 min |
+| Slot window | 16:57 → running · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 49 |
-| Longest silence | **16.8 min** — from 16:24:23, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **19 min of 26 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 70 |
+| Longest silence | **23.8 min** — from 17:23:35, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **41 min of 52 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -131,8 +175,10 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `###` |
+| fix - diagnose and change the engine | **32 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `####` |
+| record - attempt, handoff, class rows | **3 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -153,9 +199,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
