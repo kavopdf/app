@@ -6,11 +6,11 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       28
-    failing at least one     160
+    failing at least one     159
     not scored (page count)  0
-    on another engine        56   <- their verdict is not this engine's
-    of which clean           11   <- no failing check on their own engine
-        304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 317_rti_response, 321_auditors_report, 392_statistical_console_output, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask, 601_fillable_admission_form, checkbox-acroform-08
+    on another engine        57   <- their verdict is not this engine's
+    of which clean           12   <- no failing check on their own engine
+        304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 317_rti_response, 321_auditors_report, 392_statistical_console_output, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask, 415_inline_images, 601_fillable_admission_form, checkbox-acroform-08
     engine                   dc5072e4a11656a6
 
 ## Distance to clean
@@ -19,7 +19,7 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 42 |
+| 1 | 41 |
 | 2 | 44 |
 | 3 | 26 |
 | 4 | 16 |
@@ -51,7 +51,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `370_offer_letter` | **1** | `18_displacement` |
 | `381_incident_report_timeline` | **1** | `18_displacement` |
 | `402_calendar_month_grid` | **1** | `18_displacement` |
-| `415_inline_images` | **1** | `18_displacement` |
 | `417_rotate180_and_mirrored` | **1** | `18_displacement` |
 | `41_coloured_headings_white_bg` | **1** | `18_displacement` |
 | `53_single_space_body_15_headings` | **1** | `18_displacement` |
@@ -262,6 +261,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `410_form_xobject_reused` | `3fd8de454c1d069e` |
 | `413_tagged_pdf_actualtext` | `3fd8de454c1d069e` |
 | `414_transparency_softmask` | `3fd8de454c1d069e` |
+| `415_inline_images` | `7bea03028c7a2966` |
 | `601_fillable_admission_form` | `04d72245eaacb503` |
 | `65_two_col_full_width_figure_caption` | `d18f7d0f42813e8d` |
 | `66_two_col_footnotes_bottom` | `d18f7d0f42813e8d` |
