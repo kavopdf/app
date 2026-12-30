@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-30 16:57
+# Fixer report - 2026-12-30 19:03
 
 ```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 16:57 → 17:59 IST · 1h 01m**
+**30 Dec 2026 · slot 19:03 → running IST · 55 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **40** |
 | **Clean - every check offered, derived by truthnow.py** | **40** of 244 |
 | Engine the count describes | 617f6a1e08ffe11c |
-| Age of that measurement | 164 min |
+| Age of that measurement | 282 min |
 | Clean across **all** engines | **40** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,8 +32,8 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify-lo: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-27T11:38:06 (73 h ago) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gverify-lo: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-27T11:38:06 (75 h ago) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.90%** — mean 6.71 → 14.70 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -47,11 +47,96 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 17:12 | **reverted** | 20/244 | attempt 73 (30 Dec, this run): THE BOX-EXACT AUTO BRANCH'S 9.5 PT FLOOR DROPPED (DocxWriter.boxExactFace, the same floor attempt 65 dropped in boxExactExactEm). 20 of 244 word/document.xml moved, ALL 20 measured in Google and LO (release p2w-att73-floorauto-30dec, suffix att73floorauto30decA, 0 refu |
-| 17:47 | **reverted** | 35/244 | attempt 74 (30 Dec, this run): THE AUTO-PAGE LINE OVER-READ CHARGE CORRECTED - pageSpacingTw(pg, ctx.autoPage) = spacingTw(pg) - autoLineOverTw(pg), i.e. an auto-construct paragraph written w:line=240 lineRule=auto is charged the face's own line box (em*size) instead of 240 twips. On 334_patent_docu |
+| 19:19 | **reverted** | 0/None | attempt 76 (30 Dec, this run): THE TABLE SPACER PARAGRAPH ON 303_discharge_summary - three byte-edit probes on the HEAD build (engine 617f6a1e08ffe11c), each one live Google render via gcheck --allow-foreign (releases p2w-att76-before0-30dec / p2w-att76-nospacer-30dec / p2w-att76-hairline-30dec). HE |
+| 19:23 | **reverted** | 0/None | attempt 77 (30 Dec, this run): THE +1.00 PT BODY-TO-7PT-HEADING STEP IS THE HEADING'S w:before - byte edit on the HEAD build of 303_discharge_summary (release p2w-att76-headbefore-30dec, suffix att76headbefore, --allow-foreign), w:before -20 tw (1.0 pt) on the five 7 pt headings before the table: PR |
+| 19:53 | **reverted** | 131/None | attempt 78 (30 Dec, this run): SPACER_SPEND_FRAC 0.70 -> 1.00 - put the whole table gap in w:before and leave only the hairline in w:line (DocxWriter.java:160). LO-NEUTRAL BY CONSTRUCTION: before+line still equals the gap to the twip, so LibreOffice/Word see the identical page; only Google changes,  |
 
 ## Why nothing moved, in this run's own words
 
+> # Why nothing moved this run
+>
+> **Stage C. Google refused 0 of 244, LibreOffice refused 0 of 244, GATE-SNAPSHOT CLEAR. Google clean
+> 40 of 244, LibreOffice 76 of 244, txt 243 of 244. Three attempts on `18_displacement`, all three
+> REVERTED. No document became clean.**
+>
+> ## The row
+>
+> `18_displacement` is the only class in the .docx half that can finish a document: **50 documents
+> fail it and nothing else** (classpick --leverage: 50, every other check 0). Attempt 75 closed arm 15
+> and left a question, and this run answered it.
+>
+> ## Attempt 76 — the table spacer paragraph (3 byte-edit probes, 3 live Google renders)
+>
+> `303_discharge_summary`, HEAD build, `gcheck.py --allow-foreign`, one document per release.
+>
+> | probe | Google | med_dy | n_out | table header dy |
+> |---|---|---:|---:|---:|
+> | HEAD | 46/47 | 15.0 | 37 | +14.96 |
+> | A `w:before` 158→0 | 46/47 | **7.1** | 37 | +7.06 |
+> | B spacer paragraph DELETED | 46/47 | **−0.8** | **12** | **−0.79** |
+> | C `w:line` 69→1 (hairline) | 46/47 | 9.8 | 37 | +9.86 |
+>
+> `w:before` is laid 1:1 by Google (exactly 7.90 pt). The **empty** spacer paragraph costs Google
+> **7.85 pt** for a 3.45 pt declaration — the `SPACER_SPEND_FRAC` comment in `DocxWriter.java` models
+> that as 0.744 pt (21.6 % of what is asked), a 10× error — and it scales: 1.87 + 1.73·L. Deleting the
+> spacer is the ceiling of the construct and it still leaves **12 runs out** (budget 3), so the spacer
+> is not the class's dominant term.
+>
+> ## Attempt 77 — the ramp above the table is the heading's `w:before`
+>
+> The 12 survivors of probe B are a ramp: −1.21 at the page top, +8.10 at `MEDICATION ON DISCHARGE`.
+> Every heading→body step is exact; every body→next-7-pt-heading step is **+1.00 pt**. Probe D
+> (`w:before` −20 tw on the five 7 pt headings): MEDICATION dy 8.05→3.05, table 14.96→9.96, med_dy
+> 15.0→10.0, n_out 37→35 — **both fell by exactly 5.00 = 5 headings × 1.00**. So it is a dose, not a
+> line-box drift. Still 35 out; nothing landed.
+>
+> ## Attempt 78 — `SPACER_SPEND_FRAC` 0.70 → 1.00, the one arm that was big enough to land
+>
+> LO-neutral by construction (`before + line` still equals the gap to the twip). Built, corpus
+> reconverted 244/244, **131 of 244** `word/document.xml` moved, **all 131 measured in Google**:
+>
+> * **5 gained a check** — including `29_dot_leaders_txtpos` gaining `18_displacement`, which would
+>   have been the **41st clean document**;
+> * **8 LOST a check** — six `59_shape_anchor` (306, 374, 390, 393, gst-invoice-multipage-item-table,
+>   purchase-order) and two `25_invisible_text` (script-devanagari-heavy-08, script-tamil-01);
+> * 0 page-count refusals.
+>
+> Eight documents made worse against one clean gained is the trade the hard rule forbids. Engine
+> reverted to `617f6a1e08ffe11c`, corpus reconverted (docx-moved 0 of 244), store restored,
+> `regress.py --check` PASS.
+>
+> ## What the next run should take
+>
+> 1. **Do not re-run the spacer constant at any value.** 0.70 and 1.00 bracket it and the error is
+>    signed per document, not a constant. `59_shape_anchor` is the check that pays for it (6 of 8).
+> 2. **The next arm is the heading's `w:before`** — measured 1.0 pt too large on 5 headings of 303
+>    (attempt 77), and it is the ramp, not the spacer, that dominates. It needs a corpus-wide screen
+>    before it is built: the same +1.00 has not yet been measured on any document but 303.
+> 3. **The measurement loop is now cheap enough**: 131 documents through Google in five ~290 s
+>    `gcheck.py --stems-from` calls, release `p2w-att78-spacerfrac-30dec` still holds the arm builds.
+>
+> ## Subagents (2, both landed)
+>
+> * **A — store currency of the 50 solo-18 records.** They are **current on bytes**: all 50 `docxml`
+>   values equal the committed `benchmarks/DOCX-HASHES.json`. The `engine` stamp is mixed (39 on
+>   `dc5072e4a11656a6`, 3 on `a4814b5246bc0114`, 6 on `6766bc0114fdab3b`, 2 on the tree's
+>   `617f6a1e08ffe11c`) — a label, not stale evidence. Nothing to re-measure.
+>   `FINDINGS/30DEC-SUBAGENTS-…-30DEC-fixer.md`, `30DEC-SOLO-18-STORE-50.csv`.
+> * **B — the spacer census across the 50.** **43 of 50** carry an empty spacer paragraph before their
+>   first `<w:tbl>`, all one shape (`w:after=0`, `lineRule=exact`, `rPr sz=2`, `w:before` ≈ 2.3×`w:line`);
+>   4 have a text paragraph there; 3 have no table. `w:before` does not track the displacement
+>   (`374_org_chart` 52.35 pt before / worst_dy 52.2 against `price-list-right-aligned-amounts`
+>   3.75 pt / worst_dy 565.9). `30DEC-SPACER-CENSUS-50-SOLO-18.csv`.
+>
+> ## Time
+>
+> Slot claimed 19:03 IST; this report written at ~19:56, 53 minutes in. The slot continues past the
+> checkpoint.
+
+### The run before this one said
+
+>
+>
 > # Why nothing moved this run
 >
 > Two attempts, both measured end to end in Google and LibreOffice, both reverted. Google clean
@@ -102,9 +187,8 @@
 > 334_patent_document 94.5 % (gained 18_displacement, lost 59_shape_anchor), 382_architecture_diagram
 > 74.4 % (lost 59_shape_anchor). 300 and 334 sit at the same ratio and one refused while the other
 > did not, so no margin threshold on the corrected sum separates them.
-
-### The run before this one said
-
+>
+>
 > # Why nothing moved this run
 >
 > Two attempts, both measured end to end in Google and LibreOffice, both reverted. Google clean
@@ -237,8 +321,10 @@
 > Accounts share 22% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 65% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 70% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
-Accounts share 70% of their significant words - **the same blocker, named twice** (the cut is 50%).
+Accounts share 17% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -253,21 +339,18 @@ Accounts share 70% of their significant words - **the same blocker, named twice*
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-09` |  | - | - | not recorded |
-| `18_dB-07` |  | - | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:57 → 17:59 · 1h 01m |
+| Slot window | 19:03 → running · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 76 |
-| Longest silence | **23.8 min** — from 17:23:35, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **48 min of 61 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 40 |
+| Longest silence | **29.5 min** — from 19:23:34, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **46 min of 50 = 91%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -275,10 +358,9 @@ Accounts share 70% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `####` |
-| fix - diagnose and change the engine | **32 min** | `#############` |
-| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `####` |
-| record - attempt, handoff, class rows | **3 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| fix - diagnose and change the engine | **45 min** | `####################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

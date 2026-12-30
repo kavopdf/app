@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 16:57 |
-| ended | 17:59 |
-| how it ended | released |
+| started | 19:03 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -58,17 +58,14 @@ unfinished work, not as a result.
 | 18_dB-06 | 18_displacement | B | audit the attempt 71 landing against the store and the gates | 15:51 | 15:40 | landed | FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md |
 | 18_dA-01 | 18_displacement | A | which face carries the out-of-tolerance runs of the 50 solo-18 documen | 16:45 | 16:23 | running |  |
 | 18_dB-01 | 18_displacement | B | why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch | 16:45 | 16:25 | running |  |
-| 18_dA-09 | 18_displacement | A | census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragrap | 17:49 | 17:35 | running |  |
-| 18_dB-07 | 18_displacement | B | found the auto-page line over-read: spacingTw reads w:line=240 lineRul | 17:50 | 18:00 | running |  |
+| 18_dA-09 | 18_displacement | A | census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragrap | 17:49 | 17:35 | done | FINDINGS/18_dA-09-CENSUS-OF-THE-41-SOLO-18-DOCS-30DEC-agent.md |
+| 18_dB-07 | 18_displacement | B | found the auto-page line over-read: spacingTw reads w:line=240 lineRul | 17:50 | 18:00 | done | FINDINGS/18_dB-07-THE-AUTO-PAGE-LINE-OVER-READ-334-30DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:59` agent landed: txt / B -> FINDINGS/30DEC-47_MARGINS-ATT3-THE-LEAD-TAB-EXCLUDED-THE-PARAGRAPHS-FIRST-RUN-30DEC-fixer.md
-- `10:19` attempt 5 on t01_word_accuracy -> kept (1/244 moved)
-- `10:29` agent deployed: t01_word_accuracy / B - is the narrow empty-ToUnicode fallback a route to Prakashan t01_word_accuracy - 
 - `10:30` agent deployed: 18_displacement / A - census of the 51 one-check-away 18_displacement documents - shared signature, re
 - `11:30` agent deployed: 13_text_colours / A - what is the measured cause of 13_text_colours failing 32/244 in Google and 0 in 
 - `11:30` agent deployed: 45_char_accuracy / B - what is the measured cause of 45_char_accuracy failing 45/244 in Google and 2 in
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:47` attempt 73 on 18_displacement -> reverted (35/244 moved)
 - `17:49` agent deployed: 18_displacement / A - census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragraph: 27 of 4
 - `17:50` agent deployed: 18_displacement / B - found the auto-page line over-read: spacingTw reads w:line=240 lineRule=auto as 
+- `19:19` attempt 75 on 18_displacement -> reverted
+- `19:23` attempt 76 on 18_displacement -> reverted
+- `19:53` attempt 77 on 18_displacement -> reverted
 
 ## Where the rest of the state lives
 

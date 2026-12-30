@@ -2385,3 +2385,6 @@
 {"_list": "agents", "_entry": {"id": "18_dA-02", "class": "18_displacement", "angle": "A", "question": "census of the 48 solo-18 docs: is the cell line box the mechanism", "expected": "18:20", "deployed": "18:39", "status": "landed", "finding": "FINDINGS/30DEC-18_DISPLACEMENT-ATT72-FACE-TABLE-WIDENED-1-CLEAN-3-LOST-REFUSED-30DEC-fixer.md", "deployed_at": "2026-12-29T18:39", "landed_at": "2026-12-30T16:45"}}
 {"_list": "notes", "_entry": {"at": "09:52", "text": "agent deployed: gate / cold-pod-manifest-check - is the gate pod-independent after the manifest re-record?"}}
 {"_list": "agents", "_entry": {"id": "18_dB-02", "class": "18_displacement", "angle": "B", "question": "what has been tried on the ruled-row sub-class and what is untried", "expected": "18:25", "deployed": "18:39", "status": "running", "finding": "", "deployed_at": "2026-12-29T18:39"}}
+{"_list": "notes", "_entry": {"at": "09:52", "text": "agent landed: pendratchet-currency-audit-01 /  -> FINDINGS/29DEC-THE-RATCHET-CURRENCY-FIX-CLEARS-NOTHING-REAL-29DEC-agent.md"}}
+{"_list": "notes", "_entry": {"at": "09:52", "text": "agent landed: gatecold-pod-manifest-check-01 /  -> FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md"}}
+{"_list": "notes", "_entry": {"at": "13:31", "text": "attempt 56 on 18_displacement -> reverted (3/244 moved)"}}

@@ -135,3 +135,10 @@
 {"key": "ed042dc390e97b87d13cbbd9ccda74678f8b5cae7dcf2e3da94e0c6f8dbca277", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-30T00:00:40"}
 {"key": "957a08186dbf8dd2f55b11797352e335f230ce79d875bf4c00c1a5fa81366332", "costs": false, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 68.63, "b": 68.18, "at": "2026-12-30T07:16:15"}
 {"key": "ade44f57656eae8081d41e9a7a5af710922ef8b9fbaae1544d1005d355eb931b", "costs": true, "doc": "academic-paper-ieee-2col-abstract", "a": 52.13, "b": 53.76, "at": "2026-12-30T12:10:06"}
+{"key": "973d07cd76a1f1cead5d5e8a1eb5befed50c0cce18bd4934302033607016ed96", "costs": true, "doc": "one-page-rotated-180-degrees", "a": 43.32, "b": 67.85, "at": "2026-12-30T13:56:29"}
+{"key": "c6544ec64379caca8b1a059c8d78b5210ce51c0ac3995fa050086454cd3a1e7e", "costs": true, "doc": "very-long-single-column-table", "a": 2.36, "b": 41.32, "at": "2026-12-30T13:57:01"}
+{"key": "175e5f430a99af51c07548bdef02532ec56eef698022fae31f35ddd6468c083a", "costs": true, "doc": "table-across-page-break-repeated-header", "a": 2.01, "b": 32.4, "at": "2026-12-30T13:57:18"}
+{"key": "c57803005d8aa58aaa1a7733ddb18b61f90013662a83211e14c37986a24fdfe4", "costs": false, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 68.61, "b": 68.16, "at": "2026-12-30T13:58:24"}
+{"key": "c637ca5f2a312e5939825cb4445a993d91916ceb3560c1201a2f660313330791", "costs": false, "doc": "041122-Account_Opening_Form", "a": 99.02, "b": 99.02, "at": "2026-12-30T13:58:49"}
+{"key": "0bcd8bbe5213c9f62ce33a4bc184864807490cadf270559fc5ed1f4792a4975c", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-30T13:58:52"}
+{"key": "28f9cc67f34a85c17f76c2c20a3e82d4cfc6748231ec042af25386c9a5ab60dd", "costs": true, "doc": "balance-sheet-and-profit-loss", "a": 2.79, "b": 38.27, "at": "2026-12-30T13:58:58"}
