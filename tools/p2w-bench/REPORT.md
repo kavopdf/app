@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-31 03:03
+# Fixer report - 2026-12-31 04:00
 
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 03:03 → running IST · 30 min**
+**31 Dec 2026 · slot 04:00 → running IST · 41 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **42** |
 | **Clean - every check offered, derived by truthnow.py** | **42** of 244 |
 | Engine the count describes | f3653aef41a937d4 |
-| Age of that measurement | 70 min |
+| Age of that measurement | 138 min |
 | Clean across **all** engines | **42** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (82 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (84 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.30%** — mean 6.71 → 14.72 |
@@ -47,7 +47,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:25 | **reverted** | 34/244 | attempt 86 (31 Dec, this run): THE DEJAVUSANS FACE IN THE AUTO BRANCH, FLOOR DROPPED, WIDENED SCOPE. DocxWriter.boxExactAutoEm now answers DejaVuSans/DejaVuSansMono at 1.215 em (the number the exact branch already uses) and the 9.5 pt floor is dropped for that face only. Measured in Google on all 36 |
+| 04:31 | **reverted** | 34/244 | attempt 88 (31 Dec, this run): THE DEJAVUSANS AUTO-BRANCH BOX-EXACT WITH THE LO_BOX TERM DROPPED. DocxWriter: boxExactAutoEm answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope ahead of the 9.5 pt floor; in spacing()'s AUTO branch the (LO_BOX_EM - AUTO_LINE_EM) term is dropped for tha |
 
 ## Why nothing moved, in this run's own words
 
@@ -60,7 +60,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-31 03:24** |
+| Measured | **2026-12-31 04:33** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -75,12 +75,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:03 → running · 30 min |
+| Slot window | 04:00 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 42 |
-| Longest silence | **14.9 min** — from 03:09:59, after `Stage C: reading 18_displacement census, planning the between-rows rul` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **14 min of 22 = 66%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 69 |
+| Longest silence | **19.2 min** — from 04:12:14, after `Stage C: reading attempt 86/87 and preparing attempt 88 (auto-branch b` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **22 min of 33 = 67%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -88,9 +88,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `######` |
-| fix - diagnose and change the engine | **14 min** | `###############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `########` |
+| fix - diagnose and change the engine | **19 min** | `#############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
