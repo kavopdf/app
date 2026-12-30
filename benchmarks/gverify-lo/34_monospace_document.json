@@ -1,12 +1,12 @@
 {
  "source": "/scratch/work/p2w/corpus/34_monospace_document.pdf",
- "render": "/scratch/tmp/lo-one-h_k6nuf2/34_monospace_document.pdf",
+ "render": "/scratch/tmp/lo-one-oq0uaer7/34_monospace_document.pdf",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "f3653aef41a937d4",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -54,7 +54,7 @@
    "render": 1,
    "ok": false,
    "detail": {
-    "med_dy": -25.3,
+    "med_dy": -25.2,
     "worst_dy": 46.6,
     "med_dx": 0.1,
     "bad_pages": [
@@ -81,236 +81,236 @@
       "text": "any proportional substitution will destr"
      },
      {
-      "abs_pt": 45.7,
-      "dy": -45.7,
+      "abs_pt": 45.6,
+      "dy": -45.6,
       "size": 9.0,
       "text": "Note: the source is set in Courier throu"
      },
      {
-      "abs_pt": 43.79,
-      "dy": -43.79,
+      "abs_pt": 43.69,
+      "dy": -43.69,
       "size": 8.6,
       "text": "0360      END-IF."
      },
      {
-      "abs_pt": 42.79,
-      "dy": -42.79,
+      "abs_pt": 42.69,
+      "dy": -42.69,
       "size": 8.6,
       "text": "0350          ADD WS-GROSS TO WS-GROSS-T"
      },
      {
-      "abs_pt": 41.8,
-      "dy": -41.8,
+      "abs_pt": 41.7,
+      "dy": -41.7,
       "size": 8.6,
       "text": "0340          COMPUTE WS-GROSS = EMP-BAS"
      },
      {
-      "abs_pt": 40.79,
-      "dy": -40.79,
+      "abs_pt": 40.69,
+      "dy": -40.69,
       "size": 8.6,
       "text": "0330      ELSE"
      },
      {
-      "abs_pt": 39.79,
-      "dy": -39.79,
+      "abs_pt": 39.69,
+      "dy": -39.69,
       "size": 8.6,
       "text": "0320          MOVE 'BASIC NOT NUMERIC' T"
      },
      {
-      "abs_pt": 38.79,
-      "dy": -38.79,
+      "abs_pt": 38.69,
+      "dy": -38.69,
       "size": 8.6,
       "text": "0310          ADD 1 TO WS-ERROR-COUNT"
      },
      {
-      "abs_pt": 37.79,
-      "dy": -37.79,
+      "abs_pt": 37.69,
+      "dy": -37.69,
       "size": 8.6,
       "text": "0300      IF EMP-BASIC NOT NUMERIC"
      },
      {
-      "abs_pt": 36.8,
-      "dy": -36.8,
+      "abs_pt": 36.7,
+      "dy": -36.7,
       "size": 8.6,
       "text": "0290      ADD 1 TO WS-READ-COUNT"
      },
      {
-      "abs_pt": 35.79,
-      "dy": -35.79,
+      "abs_pt": 35.69,
+      "dy": -35.69,
       "size": 8.6,
       "text": "0280  1000-PROCESS-EMPLOYEE."
      },
      {
-      "abs_pt": 34.79,
-      "dy": -34.79,
+      "abs_pt": 34.69,
+      "dy": -34.69,
       "size": 8.6,
       "text": "0270      STOP RUN."
      },
      {
-      "abs_pt": 33.79,
-      "dy": -33.79,
+      "abs_pt": 33.69,
+      "dy": -33.69,
       "size": 8.6,
       "text": "0260      DISPLAY 'RECORDS IN ERROR: ' W"
      },
      {
-      "abs_pt": 32.79,
-      "dy": -32.79,
+      "abs_pt": 32.69,
+      "dy": -32.69,
       "size": 8.6,
       "text": "0250      DISPLAY 'RECORDS READ    : ' W"
      },
      {
-      "abs_pt": 31.8,
-      "dy": -31.8,
+      "abs_pt": 31.7,
+      "dy": -31.7,
       "size": 8.6,
       "text": "0240      CLOSE EMPLOYEE-FILE"
      },
      {
-      "abs_pt": 30.79,
-      "dy": -30.79,
+      "abs_pt": 30.69,
+      "dy": -30.69,
       "size": 8.6,
       "text": "0230      END-PERFORM"
      },
      {
-      "abs_pt": 29.79,
-      "dy": -29.79,
+      "abs_pt": 29.69,
+      "dy": -29.69,
       "size": 8.6,
       "text": "0220          END-READ"
      },
      {
-      "abs_pt": 28.79,
-      "dy": -28.79,
+      "abs_pt": 28.69,
+      "dy": -28.69,
       "size": 8.6,
       "text": "0210              NOT AT END PERFORM 100"
      },
      {
-      "abs_pt": 27.79,
-      "dy": -27.79,
+      "abs_pt": 27.69,
+      "dy": -27.69,
       "size": 8.6,
       "text": "0200              AT END MOVE 'Y' TO WS-"
      },
      {
-      "abs_pt": 26.8,
-      "dy": -26.8,
+      "abs_pt": 26.7,
+      "dy": -26.7,
       "size": 8.6,
       "text": "0190          READ EMPLOYEE-FILE"
      },
      {
-      "abs_pt": 25.79,
-      "dy": -25.79,
+      "abs_pt": 25.69,
+      "dy": -25.69,
       "size": 8.6,
       "text": "0180      PERFORM UNTIL WS-END-OF-FILE"
      },
      {
-      "abs_pt": 24.8,
-      "dy": -24.8,
+      "abs_pt": 24.7,
+      "dy": -24.7,
       "size": 8.6,
       "text": "0170      OPEN INPUT EMPLOYEE-FILE"
      },
      {
-      "abs_pt": 23.79,
-      "dy": -23.79,
+      "abs_pt": 23.69,
+      "dy": -23.69,
       "size": 8.6,
       "text": "0160  PROCEDURE DIVISION."
      },
      {
-      "abs_pt": 22.79,
-      "dy": -22.79,
+      "abs_pt": 22.69,
+      "dy": -22.69,
       "size": 8.6,
       "text": "0150      05  WS-GROSS-TOTAL     PIC 9(1"
      },
      {
-      "abs_pt": 21.8,
-      "dy": -21.8,
+      "abs_pt": 21.7,
+      "dy": -21.7,
       "size": 8.6,
       "text": "0140      05  WS-ERROR-COUNT     PIC 9(0"
      },
      {
-      "abs_pt": 20.79,
-      "dy": -20.79,
+      "abs_pt": 20.69,
+      "dy": -20.69,
       "size": 8.6,
       "text": "0130      05  WS-READ-COUNT      PIC 9(0"
      },
      {
-      "abs_pt": 19.8,
-      "dy": -19.8,
+      "abs_pt": 19.7,
+      "dy": -19.7,
       "size": 8.6,
       "text": "0120  01  WS-COUNTERS."
      },
      {
-      "abs_pt": 18.79,
-      "dy": -18.79,
+      "abs_pt": 18.69,
+      "dy": -18.69,
       "size": 8.6,
       "text": "0110  WORKING-STORAGE SECTION."
      },
      {
-      "abs_pt": 17.79,
-      "dy": -17.79,
+      "abs_pt": 17.69,
+      "dy": -17.69,
       "size": 8.6,
       "text": "0100  DATA DIVISION."
      },
      {
-      "abs_pt": 16.8,
-      "dy": -16.8,
+      "abs_pt": 16.7,
+      "dy": -16.7,
       "size": 8.6,
       "text": "0090          RECORD KEY IS EMP-CODE."
      },
      {
-      "abs_pt": 15.79,
-      "dy": -15.79,
+      "abs_pt": 15.69,
+      "dy": -15.69,
       "size": 8.6,
       "text": "0080          ACCESS MODE IS SEQUENTIAL"
      },
      {
-      "abs_pt": 14.8,
-      "dy": -14.8,
+      "abs_pt": 14.7,
+      "dy": -14.7,
       "size": 8.6,
       "text": "0070          ORGANIZATION IS INDEXED"
      },
      {
-      "abs_pt": 13.79,
-      "dy": -13.79,
+      "abs_pt": 13.69,
+      "dy": -13.69,
       "size": 8.6,
       "text": "0060      SELECT EMPLOYEE-FILE ASSIGN TO"
      },
      {
-      "abs_pt": 12.79,
-      "dy": -12.79,
+      "abs_pt": 12.69,
+      "dy": -12.69,
       "size": 8.6,
       "text": "0050  FILE-CONTROL."
      },
      {
-      "abs_pt": 11.8,
-      "dy": -11.8,
+      "abs_pt": 11.7,
+      "dy": -11.7,
       "size": 8.6,
       "text": "0040  INPUT-OUTPUT SECTION."
      },
      {
-      "abs_pt": 10.79,
-      "dy": -10.79,
+      "abs_pt": 10.69,
+      "dy": -10.69,
       "size": 8.6,
       "text": "0030  ENVIRONMENT DIVISION."
      },
      {
-      "abs_pt": 9.8,
-      "dy": -9.8,
+      "abs_pt": 9.7,
+      "dy": -9.7,
       "size": 8.6,
       "text": "0020  PROGRAM-ID. PAYBATCH."
      },
      {
-      "abs_pt": 8.79,
-      "dy": -8.79,
+      "abs_pt": 8.69,
+      "dy": -8.69,
       "size": 8.6,
       "text": "0010  IDENTIFICATION DIVISION."
      },
      {
-      "abs_pt": 7.29,
-      "dy": -7.29,
+      "abs_pt": 7.09,
+      "dy": -7.09,
       "size": 9.0,
       "text": "System: payroll processing, nightly batc"
      },
      {
-      "abs_pt": 6.89,
-      "dy": -6.89,
+      "abs_pt": 5.89,
+      "dy": -5.89,
       "size": 11.0,
       "text": "ANNEXURE B \u00b7 EXTRACT OF THE BATCH CONTRO"
      }
@@ -510,6 +510,6 @@
  "document": "34_monospace_document",
  "name": "34_monospace_document",
  "source_file": "/scratch/work/p2w/corpus/34_monospace_document.pdf",
- "render_file": "/scratch/tmp/lo-one-h_k6nuf2/34_monospace_document.pdf",
- "docxml": "203232b84cce9ba3df883120a6478d7d53288e140c54597ff43835700e8c4c1a"
+ "render_file": "/scratch/tmp/lo-one-oq0uaer7/34_monospace_document.pdf",
+ "docxml": "eeb2cc779bcc0e8362cc69af858aaa15bf044ff59845f11ac6898c8311e3e0ce"
 }

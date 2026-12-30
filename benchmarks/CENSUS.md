@@ -7,7 +7,7 @@ is unambiguous. `none-identified` means the counts do not point at one cause,
 and that is a real answer - a wrong mechanism sends the fixer after a patch
 that cannot work.
 
-**164 defective documents censused.**
+**162 defective documents censused.**
 
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
@@ -15,7 +15,7 @@ that cannot work.
 | rules-not-tables | 11 | 219.0% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 21 | 267.0% | 66_two_col_footnotes_bottom 65.6%@5 p1 |
 | annotations-present | 1 | 38.5% | 600_reviewed_invoice_with_annotati 38.5%@5 p1 |
-| none-identified | 130 | 2975.6% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 128 | 2967.9% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -46,15 +46,15 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 39_small_caps_letter_spacing | 57.37 | 0.0 | 5.3 | 33.0 | 0.0% |
 | eq-fraction-03 | 57.24 | 1.4 | 0.0 | 1.0 | 23.0% |
 | 40_devanagari_shaping_font | 55.69 | 0.5 | 11.5 | 15.0 | 2.0% |
-| 34_monospace_document | 51.54 | 0.0 | -7.2 | 6.0 | 12.0% |
 | 360_restaurant_menu | 50.94 | 0.0 | -4.8 | 11.0 | 16.0% |
 | checkbox-mixed-07 | 50.91 | 0.0 | 33.6 | 3.0 | 5.0% |
+| legal-pleading-us-01 | 50.48 | 0.0 | 23.0 | 36.0 | 7.0% |
 | boq-horizontal-rules-only | 49.69 | 0.0 | 0.0 | 0.0 | 6.0% |
+| 34_monospace_document | 49.66 | 0.0 | -6.2 | 5.0 | 12.0% |
 | bank-statement-horizontal-rules-on | 47.74 | 0.0 | 0.0 | 0.0 | 0.0% |
 | academic-paper-ieee-2col-abstract | 47.58 | -0.7 | -3.0 | 2.0 | 4.0% |
 | text-held-twice-shadow-text | 46.33 | 0.0 | -2.4 | 3.0 | 7.0% |
 | journal-2col-with-footnotes | 45.94 | 0.0 | -10.1 | 11.0 | 8.0% |
-| legal-pleading-us-01 | 44.1 | 0.0 | 22.4 | 35.0 | 7.0% |
 
 
 ## images-mostly-missing (1 documents)
@@ -111,7 +111,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | 600_reviewed_invoice_with_annotati | 38.53 | 1 | 0 | 0 | 776 | 722 | 23 | 50 |
 
-## none-identified (130 documents)
+## none-identified (128 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -134,10 +134,10 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 39_small_caps_letter_spacing | 57.37 | 1 | 0 | 0 | 1281 | 1183 | 2 | 2 |
 | eq-fraction-03 | 57.24 | 1 | 0 | 0 | 824 | 788 | 25 | 9 |
 | 40_devanagari_shaping_font | 55.69 | 1 | 0 | 0 | 891 | 865 | 12 | 14 |
-| 34_monospace_document | 51.54 | 1 | 0 | 0 | 1657 | 1555 | 2 | 0 |
 | 360_restaurant_menu | 50.94 | 1 | 0 | 0 | 1778 | 2116 | 45 | 82 |
 | checkbox-mixed-07 | 50.91 | 1 | 0 | 0 | 755 | 742 | 18 | 0 |
+| legal-pleading-us-01 | 50.48 | 1 | 0 | 0 | 3303 | 3235 | 8 | 4 |
+| 34_monospace_document | 49.66 | 1 | 0 | 0 | 1657 | 1555 | 2 | 0 |
 | text-held-twice-shadow-text | 46.33 | 1 | 0 | 0 | 2165 | 2122 | 16 | 28 |
 | journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4311 | 2 | 0 |
-| legal-pleading-us-01 | 44.1 | 1 | 0 | 0 | 3303 | 3235 | 8 | 4 |
-| ... 105 more | | | | | | | | |
+| ... 103 more | | | | | | | | |

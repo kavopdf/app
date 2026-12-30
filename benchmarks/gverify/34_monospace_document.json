@@ -2,8 +2,8 @@
  "name": "34_monospace_document",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T11:57:35",
- "docxml": "203232b84cce9ba3df883120a6478d7d53288e140c54597ff43835700e8c4c1a",
+ "at": "2026-12-30T20:54:15",
+ "docxml": "eeb2cc779bcc0e8362cc69af858aaa15bf044ff59845f11ac6898c8311e3e0ce",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -14,7 +14,7 @@
  "pages": 1,
  "displacement": {
   "med_dy": -23.3,
-  "worst_dy": 45.0,
+  "worst_dy": 45.1,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -27,21 +27,21 @@
     "n_out": 40,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 44.98,
-    "worst_over_tolerance": 14.28
+    "worst_pt": 45.08,
+    "worst_over_tolerance": 14.31
    }
   ],
   "n_out": 40,
   "out_runs": [
    {
-    "abs_pt": 44.98,
-    "dy": -44.98,
+    "abs_pt": 45.08,
+    "dy": -45.08,
     "size": 9.0,
     "text": "any proportional substitution will destr"
    },
    {
-    "abs_pt": 44.03,
-    "dy": -44.03,
+    "abs_pt": 44.08,
+    "dy": -44.08,
     "size": 9.0,
     "text": "Note: the source is set in Courier throu"
    },
@@ -262,19 +262,19 @@
     "text": "0010  IDENTIFICATION DIVISION."
    },
    {
-    "abs_pt": 4.91,
-    "dy": -4.91,
+    "abs_pt": 4.86,
+    "dy": -4.86,
     "size": 9.0,
     "text": "System: payroll processing, nightly batc"
    },
    {
-    "abs_pt": 4.5,
-    "dy": -4.5,
+    "abs_pt": 4.4,
+    "dy": -4.4,
     "size": 11.0,
     "text": "ANNEXURE B \u00b7 EXTRACT OF THE BATCH CONTRO"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "f3653aef41a937d4",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

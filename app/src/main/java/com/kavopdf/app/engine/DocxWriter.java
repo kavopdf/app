@@ -457,11 +457,28 @@ public final class DocxWriter {
         return f;
     }
     /** The face of the paragraph's tallest run - the face whose line box the construct writes. */
-    private static boolean boxExactFace(PdfToWord.Para p, float size) {
-        if (!boxExactArm() || size < 9.5f || p == null) return false;
-        if (boxExactWideOnly && size > WIDE_MAX_PT) return false;
+    private static float boxExactAutoEm(PdfToWord.Para p, float size) {
+        if (!boxExactArm() || size < 9.5f || p == null) return 0f;
+        if (boxExactWideOnly && size > WIDE_MAX_PT) return 0f;
         String f = tallestFace(p);
-        return f != null && "DejaVuSerif".equals(faceName(f));
+        if (f == null) return 0f;
+        String fn = faceName(f);
+        if ("DejaVuSerif".equals(fn)) return BOXEXACT_EM;
+        // ATTEMPT 85, 31 Dec: COURIER NEW IN THE AUTO BRANCH.
+        // The auto construct assumes the reader lays AUTO_LINE_EM (1.15) em per line, and writes
+        // w:before = before + line - 1.15*size. Google lays its OWN box for the face: Courier New
+        // 1.1328 em (measured 03 Dec), 0.0172 em a line under 1.15, so every auto paragraph in
+        // Courier New advances short by that and the error accumulates down the page. Measured on
+        // legal-pleading-us-01: its 25 out-runs are the Courier New line numbers at 10 pt and
+        // regress on line number at -0.17190 pt/line, R2 = 0.999995, against -0.0172*10 = -0.1720.
+        // The construct is the one the auto branch already writes for DejaVuSerif: w:line =
+        // (r_g + (LO_BOX - AUTO_LINE))*size with lineRule=exact, so Google advances
+        // before + line exactly and LibreOffice's advance is unchanged from HEAD.
+        // Scope: the widened document scope (no anchored text) only, and Courier New only -
+        // Arial/TNR are 1.1499 em, within 0.0001 em of 1.15, so they gain nothing and the
+        // widening would move 31 documents for nothing.
+        if (boxExactWideOnly && "Courier New".equals(fn)) return 1.1328f;
+        return 0f;
     }
 
     /**
@@ -6928,7 +6945,7 @@ public final class DocxWriter {
                 .append(spacing(beforeTw, lineTw, size,
                         autoFlowLines() || ctx.autoPage || arialAutoFace(p, size), ctx.newPage,
                         (autoFlowLines() || ctx.autoPage || arialAutoFace(p, size))
-                                ? (boxExactFace(p, size) ? BOXEXACT_EM : 0f)
+                                ? boxExactAutoEm(p, size)
                                 : boxExactExactEm(p, size)))
                 // A row is laid out by its tab stops, so it must not also be centred or pushed
                 // right: justification would move the first field off the indent the stops are
@@ -8017,7 +8034,7 @@ public final class DocxWriter {
                 .append(spacing(beforeTw, lineTw, b.size,
                         autoFlowLines() || ctx.autoPage || arialAutoFace(p, b.size), ctx.newPage,
                         (autoFlowLines() || ctx.autoPage || arialAutoFace(p, b.size))
-                                ? (boxExactFace(p, b.size) ? BOXEXACT_EM : 0f)
+                                ? boxExactAutoEm(p, b.size)
                                 : boxExactExactEm(p, b.size)))
                 .append("<w:ind w:left=\"").append(pIndentTw)
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");

@@ -52,7 +52,7 @@
   "342_packing_list": 0.27,
   "343_air_waybill": 5.94,
   "344_customs_declaration": 2.07,
-  "34_monospace_document": 51.54,
+  "34_monospace_document": 49.66,
   "350_question_paper": 58.84,
   "351_omr_answer_sheet": 0.98,
   "352_certificate_ornate_border": 6.32,
@@ -150,7 +150,7 @@
   "journal-2col-with-footnotes": 45.94,
   "legal-indian-court-03": 71.5,
   "legal-lineno-table-04": 1.58,
-  "legal-pleading-us-01": 44.1,
+  "legal-pleading-us-01": 50.48,
   "legal-pleading-us-02": 64.03,
   "magazine-2col-pullquote-spanning": 12.72,
   "marksheet-subject-left-marks-right": 24.33,
@@ -179,5 +179,5 @@
   "text-held-twice-shadow-text": 46.33
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-30 17:42"
+ "taken_at": "2026-12-30 21:12"
 }

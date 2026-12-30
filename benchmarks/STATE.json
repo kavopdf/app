@@ -1,20 +1,35 @@
 {
- "ran_at": "2026-12-30T17:41:41",
- "engine": "939dea2b5+4e90f39180",
+ "ran_at": "2026-12-30T21:08:21",
+ "engine": "956a7a839+0cb9cf3b4e",
  "layers": {
   "ground_truth": {
-   "status": "not-run",
-   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
+   "status": "pass",
+   "exit": 0,
+   "tail": [
+    "  warnings.warn("
+   ]
   },
   "measurement": {
-   "status": "ok",
+   "status": "exit124",
    "docs_with_result": 243,
    "of": 243,
    "complete": true
   },
   "txt_checks": {
-   "status": "not-run",
-   "reason": "not a .txt measurement; see regress.py txt_regressions"
+   "status": "available",
+   "exit": 0,
+   "note": "named semantic checks; advisory, not a size"
+  },
+  "census": {
+   "status": "ok",
+   "summary": [
+    "  images-mostly-missing    1",
+    "  rules-not-tables         11",
+    "  text-missing             21",
+    "  annotations-present      1",
+    "  none-identified          128",
+    "  warnings.warn("
+   ]
   }
  },
  "round": 1,
@@ -26,20 +41,21 @@
   "improvements": [],
   "within_noise": [
    {
-    "document": "checkbox-blank-05",
-    "was": 0.0,
-    "now": 2.08,
-    "delta": 2.08
+    "document": "legal-pleading-us-01",
+    "was": 44.1,
+    "now": 50.48,
+    "delta": 6.38
+   },
+   {
+    "document": "34_monospace_document",
+    "was": 51.54,
+    "now": 49.66,
+    "delta": -1.88
    }
   ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
- "published_by": "tools/p2w-bench/rank.py",
- "publish_notes": [
-  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 49ac8ef1d5b9c21b == tree 49ac8ef1d5b9c21b"
- ]
+ "verdict": "OK: no regressions against baseline"
 }
