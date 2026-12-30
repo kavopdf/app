@@ -11839,3 +11839,10 @@
 {"t": 1798630305.1316433, "ist": "17:01:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798630320.715779, "ist": "17:02:00", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1798630393.9363854, "ist": "17:03:13", "ev": "beat", "d": "Stage C, 18_displacement: reading the box-exact arm and the 50 solo docs"}
+{"t": 1798630779.0580597, "ist": "17:09:39", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798630788.2605221, "ist": "17:09:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798630788.3031952, "ist": "17:09:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798630795.3979018, "ist": "17:09:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798630948.454502, "ist": "17:12:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798630948.5042665, "ist": "17:12:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798630955.576546, "ist": "17:12:35", "ev": "beat", "d": "pending.py: reading the pending gate"}

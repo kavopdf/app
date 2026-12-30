@@ -995,45 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 71,
+  "attempts": 72,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-29 02:27",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "28dec fixer: 04_chars_missing attempt 8 KEPT - textbox hoist v6 (v3 patch + anchor width c"
-    },
-    "completed": 3,
-    "moved": 4,
-    "outcome": "reverted",
-    "reason": "attempt 52: SIZE-KEYED DejaVuSerif auto line box - autoLineEm(face,size) = 1.2002 only for DejaVuSerif at size >= 9.5 pt (below it Google's pixel rounding returns the 1.15 floor: 315_gazette_notification is 6.5 pt and was clean at 1.15), AUTO_LINE_EM 1.15 elsewhere. The face is the paragraph's largest run (boxFace/boxFaceOf/face/cp.face) at all four spacing() sites. Engine 813aa3fe7ab24340, 25 of 244 docxml moved (vs 31 at attempt 51 - 303's 8.5 pt and 315's 6.5 pt are below the threshold and no longer move), all 25 measured in Google (release p2w-sizeem-29dec, suffix sizeem29dec). GOOGLE vs HEAD: 7 documents gained a check, 3 became CLEAN (310_court_judgment, 313_power_of_attorney, 321_auditors_report) and 370_offer_letter gained 18_displacement but became page-count REFUSED 1 -> 2; 1 document LOST a check (312_affidavit_stamp_paper +59_shape_anchor); NO clean document lost (303 and 315 no longer move and stay as HEAD: 303 still fails 18_displacement, 315 stays clean). LO leg re-measured: 310, 313, 321 LOST 18_displacement in LibreOffice (they were clean at HEAD) - the face's box is 1.2002 in Google and 1.1641 in LibreOffice and w:before is shared 1:1, so the arm cannot hold on both renderers. REFUSED (regression + page-count refusal): reverted, engine back at d18f7d0f42813e8d, corpus reconverted, stores restored, Google 30 of 244, LO 77 of 244, refused 0/0.",
-    "total": null
-   },
-   {
-    "at": "2026-12-29 04:41",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "28dec fixer: 04_chars_missing attempt 8 KEPT - textbox hoist v6 (v3 patch + anchor width c"
-    },
-    "completed": 3,
-    "moved": 6,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 54 (29 Dec, this run) - THE BOX-EXACT CONSTRUCT: the auto page's w:line becomes the face's own GOOGLE line box under lineRule=\"exact\" (w:line = 1.2002*size twips, before = pitch - that box), so LibreOffice honours it as twips and Google ignores it and lays its own box - both advance the pitch the page drew. Engine 90018e28d2cbdf9c, 26 of 244 docxml moved, all 26 measured in GOOGLE (release p2w-boxexact-eng-29dec, suffix boxexacteng29) and LO. GOOGLE vs HEAD: 3 CLEAN GAINED (310_court_judgment, 313_power_of_attorney, 321_auditors_report), 352 and 371 gained 18_displacement, 405 gained 46_text_crossing_rule, 0 page-count refused (370_offer_letter stays 1 page), ONE CHECK LOST: 312_affidavit_stamp_paper +59_shape_anchor. LO: 2 LOST 18_displacement (370_offer_letter n_out 0->8, worst 4.92; 405_sheet_music_lyrics 0->3, worst 5.40). regress.py --check REFUSED on 312. The cost is systematic: LO puts a lineRule=exact baseline at 0.8*box, so the box-exact construct sits 0.2*box (0.24 em = 2.4 pt at 10 pt) higher than the auto construct - under 0.35*size tolerance for body sizes, over the 4.5 pt cap at 24 pt (405). REVERTED, engine back at d18f7d0f42813e8d, corpus 244/244 reconverted, stores restored, Google 30 of 244 LO 77 of 244 refused 0/0.",
-    "total": 244
-   },
-   {
-    "at": "2026-12-29 07:30",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "29dec fixer: 18_displacement attempt 55 KEPT - the BOX-EXACT line box with LIBREOFFICE'S O"
-    },
-    "completed": 3,
-    "moved": 3,
-    "outcome": "kept",
-    "reason": "attempt 55: the BOX-EXACT line box with LIBREOFFICE'S OWN BOX RESTORED (w:line = (1.2002 + (1.1641-1.15))*size twips, lineRule=exact, w:before = pitch - 1.2002*size) scoped to a document that carries no anchored shape (set in write() from the first pass's own bytes; 16 of 244 documents). Byte arm (release p2w-boxlo-29dec, suffix boxlo29decA) on the HEAD .docx: 310 42/42 Google + 42/42 LO, 321 42/42 + 42/42, 370 47/47 LO (attempt 53 lost 18_displacement there), 405 42/42 LO (attempt 53 lost it there), 312 37/42 Google (59_shape_anchor lost - the reason for the scope). Engine 315bbe2480f682a8, 244/244 reconverted, 3 of 244 docxml moved (310, 313, 321); gcheck (release p2w-boxlo-eng-29dec, suffix boxloeng29dec): all three 42/42 GOOGLE and 42/42 LIBREOFFICE. Google clean 30 -> 33 of 244, LO 77 unchanged, refused 0/0 both. regress.py --check PASS on the full corpus (LO leg re-measured 244/244 with gverify --lo-stale, table stamped 91f6a3c5c9a62ac7).",
-    "total": 244
-   },
    {
     "at": "2026-12-29 12:07",
     "outcome": "reverted",
@@ -1196,12 +1160,32 @@
     "at": "2026-12-30 16:41",
     "outcome": "reverted",
     "reason": "attempt 72 (30 Dec, this run): THE BOX-EXACT FLOW ARM'S FACE TABLE WIDENED TO THE SUBSTITUTED FACES THE CORPUS CARRIES - Arial 1.1499, Times New Roman 1.1499, Courier New 1.1328 (the 03 Dec measured Google line boxes; attempt 67's cell-arm whitelist used the same three). DocxWriter.boxExactExactEm now returns an em for those faces, so the exact-branch construct writes w:before=pitch-r_g*size, w:line=r_g*size there too. Engine a1f993a2f1309230, 244/244 converted (2.0 min), 16 of 244 word/document.xml moved. ALL 16 measured in Google and LO (release p2w-att72-faceexact-30dec, suffix att72faceexact30decA, 0 refused): checkbox-blank-05 39/42 -> 42/42 CLEAN (+1 clean, 40 -> 41); 20_numbered_list_separate_column_txtpos 36 -> 38 (-18_displacement,-23_line_pitch); 411 39 -> 40 (-18_displacement); 412 39 -> 41; 416 39 -> 41; 602 39 -> 40; 69_two_col 31 -> 33; gst-invoice-horizontal-rules-only 32 -> 34; 417/66/academic-paper/policy-2col unchanged. BUT THREE DOCUMENTS GOT WORSE: 600_reviewed_invoice_with_annotations 39/44 -> 38/44 (+59_shape_anchor), 65_two_col_full_width_figure_caption 34/42 -> 33/42 (+23_line_pitch), magazine-2col-pullquote-spanning 33/42 -> 32/42 (+47_margins); legal-lineno-table-04 39/47 -> 39/47 (+59_shape_anchor, -43_within_10pt_x, net 0). regress.py --check REFUSED: '3 document(s) fail MORE of Google's 42 checks than the committed results'. No structural narrowing separates the losers from the winners: losers span wide (600) and excluded (65, legal-lineno, magazine) scope and Arial-only (600) and TNR+Arial and TNR+Courier; sizes overlap (losers 6.5-20 pt, winners 7-16 pt); the 4 losers' checks gained (59_shape_anchor x2, 23_line_pitch, 47_margins) do not name one site. REVERTED: DocxWriter restored, engine 617f6a1e08ffe11c rebuilt, 244/244 reconverted, 0 of 244 word/document.xml differ from HEAD, gverify/gverify-lo records restored from git. Google clean 40 of 244, LO 76 of 244, refused 0/0 both."
+   },
+   {
+    "at": "30 Dec 17:10",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 20,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
+   },
+   {
+    "at": "2026-12-30 17:12",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "30dec fixer: 18_displacement attempt 71 KEPT - the box-exact arm's DOCUMENT scope widened "
+    },
+    "completed": 0,
+    "moved": 20,
+    "outcome": "reverted",
+    "reason": "attempt 73 (30 Dec, this run): THE BOX-EXACT AUTO BRANCH'S 9.5 PT FLOOR DROPPED (DocxWriter.boxExactFace, the same floor attempt 65 dropped in boxExactExactEm). 20 of 244 word/document.xml moved, ALL 20 measured in Google and LO (release p2w-att73-floorauto-30dec, suffix att73floorauto30decA, 0 refused). GOOGLE: 19 of 20 unchanged in checks; 334_patent_document 41/42 -> 40/42 (LOST 59_shape_anchor) with n_out 2 -> 31 - the top-ranked target of the 30 Dec census was made worse, not clean. worst_dy fell on 302 21.0->18.9, 303 15.6->13.9, 365 17.4->15.6, 370 10.7->10.1, 381 58.5->57.8, 340 47.0->36.1, 343 15.8->14.7, 350 710->637, 394 49.2->44.5 - the arm moves the right way but n_out is unchanged on 17 of 20 (301 86->86, 302 30->30, 303 37->37, 342 50->50, 365 17->17, 370 24->24, 381 60->60, 320 72->72, 326 65->65, 340 50->50, 363 26->26, 373 29->29, 394 14->14). LO: 334 40/42 -> 42/42 (+18_displacement,+59_shape_anchor), 340 +23_line_pitch, 343 +59_shape_anchor, 350 LOST 23_line_pitch. Google lost 1 check, gained 0 -> REFUTED and REVERTED. Conclusion: the 9.5 pt floor was NOT what blocked the 9 documents it touched; the construct does not close the 18_displacement tail on them. DocxWriter restored, engine 617f6a1e08ffe11c rebuilt, 244/244 reconverted, 0 of 244 word/document.xml differ from HEAD, gverify/gverify-lo records restored from git. Google clean 40 of 244, LO 76 of 244, refused 0/0 both, txt 243 of 244.",
+    "total": 244
    }
   ],
-  "last": "30 Dec 15:35",
+  "last": "30 Dec 17:12",
   "last_attempt": "2026-12-30T11:11Z",
   "last_engine": "939dea2b5",
-  "last_moved": 6,
+  "last_moved": 20,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
@@ -1276,14 +1260,15 @@
    "kept",
    "reverted",
    "kept",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
-  "pending_moved": 18,
+  "pending_moved": 20,
   "ratchet_at": "29 Dec 20:34",
   "ratchet_docs": 0,
-  "reason": "attempt 71 (30 Dec, this run): THE BOX-EXACT ARM'S DOCUMENT SCOPE WIDENED FROM no-wps:wsp TO no-anchored-text, CAPPED AT 18 PT FOR THE WIDENED SET ONLY (a document admitted at HEAD keeps its size range; the Arial auto-box arm stays anchor-free). 4 of 244 word/document.xml moved: 315_gazette_notification, 316_contract_with_schedules, 370_offer_letter, 405_sheet_music_lyrics. All 4 measured in Google + LibreOffice (release p2w-att71-widecap-30dec, suffix att71widecap30decA): 405 37/42 -> 38/42 (+46_text_crossing_rule), 316 n_out 30 -> 19 worst 34.3 -> 9.8, 370 26 -> 24 worst 15.8 -> 10.7, 315 stays CLEAN 42/42; 0 Google check lost, 0 page-count refused. LO checks unchanged on all 4; LO share5 rises 315 4.23 -> 5.21 and 370 6.14 -> 8.61 (the 0.2*(lineTw-r_g*size) baseline term attempt 65 justified), both named in DEBT-JUSTIFIED.json in this commit and the debt frozen. docx table re-measured 243/243 on tree engine 617f6a1e08ffe11c, measure_gate READY, regress.py --stamp/--check PASS, txt gate PASS. Google clean 40 of 244, LO 76, refused 0/0.",
+  "reason": "attempt 73 (30 Dec, this run): THE BOX-EXACT AUTO BRANCH'S 9.5 PT FLOOR DROPPED (DocxWriter.boxExactFace, the same floor attempt 65 dropped in boxExactExactEm). 20 of 244 word/document.xml moved, ALL 20 measured in Google and LO (release p2w-att73-floorauto-30dec, suffix att73floorauto30decA, 0 refused). GOOGLE: 19 of 20 unchanged in checks; 334_patent_document 41/42 -> 40/42 (LOST 59_shape_anchor) with n_out 2 -> 31 - the top-ranked target of the 30 Dec census was made worse, not clean. worst_dy fell on 302 21.0->18.9, 303 15.6->13.9, 365 17.4->15.6, 370 10.7->10.1, 381 58.5->57.8, 340 47.0->36.1, 343 15.8->14.7, 350 710->637, 394 49.2->44.5 - the arm moves the right way but n_out is unchanged on 17 of 20 (301 86->86, 302 30->30, 303 37->37, 342 50->50, 365 17->17, 370 24->24, 381 60->60, 320 72->72, 326 65->65, 340 50->50, 363 26->26, 373 29->29, 394 14->14). LO: 334 40/42 -> 42/42 (+18_displacement,+59_shape_anchor), 340 +23_line_pitch, 343 +59_shape_anchor, 350 LOST 23_line_pitch. Google lost 1 check, gained 0 -> REFUTED and REVERTED. Conclusion: the 9.5 pt floor was NOT what blocked the 9 documents it touched; the construct does not close the 18_displacement tail on them. DocxWriter restored, engine 617f6a1e08ffe11c rebuilt, 244/244 reconverted, 0 of 244 word/document.xml differ from HEAD, gverify/gverify-lo records restored from git. Google clean 40 of 244, LO 76 of 244, refused 0/0 both, txt 243 of 244.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1345,7 +1330,8 @@
    "attempt 67 (30 Dec): THE FACE WHITELIST OF THE BOX-EXACT CELL ARM. boxExactCellEm (DocxWriter.java:501-509) mapped only DejaVuSerif/Sans/Mono, so the 28 solo-18_displacement documents whose table-cell paragraphs carry no DejaVu run could never receive the arm. Added the six faces whose Google line box was measured 03 Dec (FINDINGS/18disp-B-FINDINGS-03DEC-agent.md): Arial 1.1499, Times New Roman 1.1499, Courier New 1.1328, Georgia 1.1362, Calibri 1.2207, Helvetica 1.2602. Engine 45d7697299454a53, 244/244 converted, 21 of 244 word/document.xml moved (all Arial cell paragraphs 6.5-9.0 pt with hairline w:line, exactly as predicted). ALL 21 measured in Google and LO (gcheck release p2w-att67-arialface-30dec, suffix att67arialface30dec, 0 refused): 0 became CLEAN; 3 gained a check (bank-statement-5-pages 43->44, form16-part-b 44->45, table-across-page-break 44->45, all 59_shape_anchor), 1 LOST a Google check - balance-sheet-and-profit-loss 46/47 -> 45/47 (23_line_pitch), 600 net 0 (gained 23_line_pitch, lost 59_shape_anchor); LO: 23_timetable_grid_txtpos 47/47 -> 45/47 (lost 18_displacement, 59_shape_anchor), gst-invoice-with-qr-code 43->44. Displacement moved the RIGHT way where med_dy was positive (purchase-order 9.6->3.1 worst 105.4->14.3; 23_timetable 21.7->12.4 worst 61.7->15.1; eway-bill 27.1->22.0) and the WRONG way where med_dy was negative (balance-sheet -11.9->-17.5, bank-statement -18.6->-25.4, form16 -6.8->-16.3, gst-invoice-multipage -21.0->-27.8, table-across -14.0->-21.4): the construct moves the first line UP by (r_g*size - lineTw), so its sign is right only on the positive-dy population, and no measured docx-visible predicate separates the two populations (all 21 are the same Arial hairline cell). regress.py --check REFUSED (balance-sheet-and-profit-loss 1 -> 2 failing). REVERTED: DocxWriter.java and both stores restored, engine 748d29186d4dd1ee, corpus reconverted, docxml-moved 0.",
    "attempt 68 (30 Dec): THE CELL ARM'S SCOPE WIDENED TO THE CHARGE MODEL'S OWN CONDITION - line < box. boxExactCellEm gated on lineTw <= 0.5*box (attempt 68's hairline scope); Google charges max(w:line, box), so HEAD drifts (box - line) on ANY cell paragraph whose w:line is below the face's box. 41 documents carry such paragraphs (0.5*box < line < box), 15 of them solo 18_displacement (301_lab_report_panel 62 paragraphs DejaVuSans 8pt w:line=189 box 9.72pt, 320_balance_sheet_statutory 64, 325_demat_holdings_statement 72, 306 74). Construct unchanged (before'=pitch-box, line'=box), only the gate changed to lineTw >= boxTw. Engine bc97c3009316efaa, 244/244 converted, 35 of 244 word/document.xml moved. ALL 35 measured in Google and LO (gcheck release p2w-att68-celllinebox-30dec, suffix att68cellbox30dec, 2 chunks, 0 refused): 0 CLEAN gained, 0 Google checks gained, 0 LOST, 0 LO checks changed. Displacement moved only by 0.1-0.5 pt (300 65.5->64.7, 383 36.7->34.6, 362 7.7->7.4) - below the 2.45 pt tolerance at 7 pt and below the page budget everywhere. REVERTED (Google flat is not a reason to keep an arm): engine 748d29186d4dd1ee restored, 244/244 reconverted, docxml-moved 0, both stores restored.",
    "attempt 70 (30 Dec): widen the box-exact arm scope from no-anchored-shape to no-anchored-TEXT (228 of 244 carry a wp:anchor, all page-relative, only 52 carry anchored text). Build 1 (both arms): 9 docxml moved, LO checkbox-blank-05 42/42 -> 39/42 (Arial arm) -> Arial arm back to anchor-free. Build 2: 6 moved, LO unchanged, Google 405 37/42->38/42 (+46_text_crossing_rule), 316 n_out 30->19 worst 34.3->9.8, 370 26->24, but 360_restaurant_menu n_out 64->65 -> gate REFUSED. Build 3 (<=18pt cap both sites): 360 out, 364_event_ticket n_out 18->19 worst 14.4->38.1 -> REFUSED. Build 4 (+exclude w:txbxContent): 364/401 still move. All reverted; engine 5ff76e96bfc1f1db.",
-   "attempt 71 (30 Dec, this run): THE BOX-EXACT ARM'S DOCUMENT SCOPE WIDENED FROM no-wps:wsp TO no-anchored-text, CAPPED AT 18 PT FOR THE WIDENED SET ONLY (a document admitted at HEAD keeps its size range; the Arial auto-box arm stays anchor-free). 4 of 244 word/document.xml moved: 315_gazette_notification, 316_contract_with_schedules, 370_offer_letter, 405_sheet_music_lyrics. All 4 measured in Google + LibreOffice (release p2w-att71-widecap-30dec, suffix att71widecap30decA): 405 37/42 -> 38/42 (+46_text_crossing_rule), 316 n_out 30 -> 19 worst 34.3 -> 9.8, 370 26 -> 24 worst 15.8 -> 10.7, 315 stays CLEAN 42/42; 0 Google check lost, 0 page-count refused. LO checks unchanged on all 4; LO share5 rises 315 4.23 -> 5.21 and 370 6.14 -> 8.61 (the 0.2*(lineTw-r_g*size) baseline term attempt 65 justified), both named in DEBT-JUSTIFIED.json in this commit and the debt frozen. docx table re-measured 243/243 on tree engine 617f6a1e08ffe11c, measure_gate READY, regress.py --stamp/--check PASS, txt gate PASS. Google clean 40 of 244, LO 76, refused 0/0."
+   "attempt 71 (30 Dec, this run): THE BOX-EXACT ARM'S DOCUMENT SCOPE WIDENED FROM no-wps:wsp TO no-anchored-text, CAPPED AT 18 PT FOR THE WIDENED SET ONLY (a document admitted at HEAD keeps its size range; the Arial auto-box arm stays anchor-free). 4 of 244 word/document.xml moved: 315_gazette_notification, 316_contract_with_schedules, 370_offer_letter, 405_sheet_music_lyrics. All 4 measured in Google + LibreOffice (release p2w-att71-widecap-30dec, suffix att71widecap30decA): 405 37/42 -> 38/42 (+46_text_crossing_rule), 316 n_out 30 -> 19 worst 34.3 -> 9.8, 370 26 -> 24 worst 15.8 -> 10.7, 315 stays CLEAN 42/42; 0 Google check lost, 0 page-count refused. LO checks unchanged on all 4; LO share5 rises 315 4.23 -> 5.21 and 370 6.14 -> 8.61 (the 0.2*(lineTw-r_g*size) baseline term attempt 65 justified), both named in DEBT-JUSTIFIED.json in this commit and the debt frozen. docx table re-measured 243/243 on tree engine 617f6a1e08ffe11c, measure_gate READY, regress.py --stamp/--check PASS, txt gate PASS. Google clean 40 of 244, LO 76, refused 0/0.",
+   "attempt 73 (30 Dec, this run): THE BOX-EXACT AUTO BRANCH'S 9.5 PT FLOOR DROPPED (DocxWriter.boxExactFace, the same floor attempt 65 dropped in boxExactExactEm). 20 of 244 word/document.xml moved, ALL 20 measured in Google and LO (release p2w-att73-floorauto-30dec, suffix att73floorauto30decA, 0 refused). GOOGLE: 19 of 20 unchanged in checks; 334_patent_document 41/42 -> 40/42 (LOST 59_shape_anchor) with n_out 2 -> 31 - the top-ranked target of the 30 Dec census was made worse, not clean. worst_dy fell on 302 21.0->18.9, 303 15.6->13.9, 365 17.4->15.6, 370 10.7->10.1, 381 58.5->57.8, 340 47.0->36.1, 343 15.8->14.7, 350 710->637, 394 49.2->44.5 - the arm moves the right way but n_out is unchanged on 17 of 20 (301 86->86, 302 30->30, 303 37->37, 342 50->50, 365 17->17, 370 24->24, 381 60->60, 320 72->72, 326 65->65, 340 50->50, 363 26->26, 373 29->29, 394 14->14). LO: 334 40/42 -> 42/42 (+18_displacement,+59_shape_anchor), 340 +23_line_pitch, 343 +59_shape_anchor, 350 LOST 23_line_pitch. Google lost 1 check, gained 0 -> REFUTED and REVERTED. Conclusion: the 9.5 pt floor was NOT what blocked the 9 documents it touched; the construct does not close the 18_displacement tail on them. DocxWriter restored, engine 617f6a1e08ffe11c rebuilt, 244/244 reconverted, 0 of 244 word/document.xml differ from HEAD, gverify/gverify-lo records restored from git. Google clean 40 of 244, LO 76 of 244, refused 0/0 both, txt 243 of 244."
   ],
   "requeues": 0,
   "reset_at": "2026-12-29T22:44Z",
