@@ -466,12 +466,23 @@ def render(p):
             L.append("  tree       matches by word/document.xml byte proof - all %d records are "
                      "current for %s (the same document, not the same code)"
                      % (p["byte_current_total"], p["tree_engine"]))
+        elif not p.get("byte_current_total"):
+            # THE BYTE PROOF COULD NOT RUN ON THIS POD, AND "CANNOT RUN" IS NOT "THE BYTES MOVED".
+            # Measured 30 Dec 2026: this line printed "WARNING the tree builds 49ac8ef1 - this store
+            # is from an older engine" while truthnow.py and gverify.py read the SAME store as
+            # "clean 41 of 244, CURRENT". The stamp on these records is the majority engine; the
+            # byte proof is what decides whether the documents are the ones this tree emits, and
+            # on a pod with no built .docx it cannot be asked. Say that, not "the store is old".
+            L.append("  tree       builds %s - the engine stamp on these records is %s"
+                     % (p["tree_engine"], str(p["engine"])[:8]))
+            L.append("  byte proof could not run on this pod (no built .docx here), so this tool")
+            L.append("             cannot say whether the bytes moved. truthnow.py derives the")
+            L.append("             current count through gverify._record_current() - read that")
+            L.append("             before quoting this number as current.")
         else:
-            L.append("  WARNING    the tree builds %s - this store is from an older engine"
-                     % p["tree_engine"])
-            if p.get("byte_current_total"):
-                L.append("             %d of %d records are current by word/document.xml byte proof"
-                         % (p["byte_current"], p["byte_current_total"]))
+            L.append("  WARNING    the tree builds %s - %d of %d records are current by "
+                     "word/document.xml byte proof; the rest carry an older engine stamp"
+                     % (p["tree_engine"], p["byte_current"], p["byte_current_total"]))
     elif p.get("engine_matches_tree") is True:
         L.append("  tree       matches - these verdicts are about the engine in the tree")
     L.append("")
