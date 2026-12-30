@@ -1,52 +1,78 @@
 {
+ "source": "/scratch/work/p2w/corpus/322_mutual_fund_factsheet.pdf",
+ "render": "/scratch/tmp/lo-one-oq7oei5j/322_mutual_fund_factsheet.pdf",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
+ ],
+ "engine": "5ff76e96bfc1f1db",
+ "ok": false,
  "checks": {
   "01_page_count": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "04_chars_missing": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "05_chars_extra": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "08_image_count": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "10_font_sizes": {
-   "ok": true,
+   "source": 8,
    "render": 8,
-   "source": 8
+   "ok": true
   },
   "13_text_colours": {
-   "ok": true,
+   "source": 3,
    "render": 3,
-   "source": 3
+   "ok": true
   },
   "14_filled_shapes": {
-   "ok": true,
+   "source": 39131,
    "render": 39464,
-   "source": 39131
+   "ok": true
   },
   "17_matched_runs": {
-   "ok": true,
+   "source": 87,
    "render": 87,
-   "source": 87
+   "ok": true
   },
   "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
    "detail": {
+    "med_dy": -3.0,
+    "worst_dy": 3.5,
+    "med_dx": 0.5,
     "bad_pages": [
      0
     ],
-    "med_dx": 0.5,
-    "med_dy": -3.0,
+    "runs_matched": 87,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 87,
+      "n_out": 44,
+      "budget": 5,
+      "every_run_out": false,
+      "worst_pt": 3.5,
+      "worst_over_tolerance": 1.25
+     }
+    ],
     "n_out": 44,
     "out_runs": [
      {
@@ -289,255 +315,227 @@
       "size": 8.0,
       "text": "5.42"
      }
-    ],
-    "pages": [
-     {
-      "budget": 5,
-      "every_run_out": false,
-      "n_out": 44,
-      "page": 1,
-      "runs": 87,
-      "worst_over_tolerance": 1.25,
-      "worst_pt": 3.5
-     }
-    ],
-    "runs_matched": 87,
-    "worst_dy": 3.5
-   },
-   "ok": false,
-   "render": 1,
-   "source": 0
+    ]
+   }
   },
   "23_line_pitch": {
-   "ok": true,
+   "source": 14.0,
    "render": 14.0,
-   "source": 14.0
+   "ok": true
   },
   "25_invisible_text": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "26_text_overlap": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "27_text_off_page": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "28_clipped_at_edge": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "31_pages_lost_their_text": {
-   "ok": true,
+   "source": 1,
    "render": 0,
-   "source": 1
+   "ok": true
   },
   "32_stroke_lines": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "34a_span_size_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "34b_span_colour_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "34c_span_weight_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "35_rotation": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "36_underline_rules": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "37_super_subscript": {
-   "ok": true,
-   "render": 0,
    "source": [
     0,
     0
-   ]
+   ],
+   "render": 0,
+   "ok": true
   },
   "38_list_markers": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "39_image_position": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "40_link_targets": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "42_justification_edges": {
-   "ok": true,
+   "source": 0,
    "render": 3,
-   "source": 0
+   "ok": true
   },
   "43_within_10pt_x": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "44_header_footer": {
-   "ok": true,
+   "source": 12,
    "render": 12,
-   "source": 12
+   "ok": true
   },
   "45_char_accuracy": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "46_text_crossing_rule": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "47_margins": {
-   "ok": true,
+   "source": 0.5,
    "render": 1,
-   "source": 0.5
+   "ok": true
   },
   "48_image_area": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "49_page_size": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "50_annotation_text": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "51_field_values": {
-   "detail": {
-    "empty": 0,
-    "state": "none",
-    "unreadable": 0,
-    "widgets": 0
-   },
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
   },
   "52_outline": {
-   "detail": "source has no outline; render adds 4 entries (not scored)",
-   "ok": true,
+   "source": 0,
    "render": 4,
-   "source": 0
+   "ok": true,
+   "detail": "source has no outline; render adds 4 entries (not scored)"
   },
   "53_embedded_faces": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "54_image_dpi": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "55_orientation_mix": {
-   "ok": true,
+   "source": [
+    0,
+    1
+   ],
    "render": [
     0,
     1
    ],
-   "source": [
-    0,
-    1
-   ]
+   "ok": true
   },
   "59_shape_anchor": {
-   "ok": false,
+   "source": 71,
    "render": 65,
-   "source": 71
+   "ok": false
   },
   "60_text_column_right_edge": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "61_blank_not_filled": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "62_table_columns": {
-   "ok": true,
+   "source": 3,
    "render": 0,
-   "source": 3
+   "ok": true
   },
   "63_table_rows": {
-   "ok": true,
+   "source": 3,
    "render": 0,
-   "source": 3
+   "ok": true
   },
   "64_table_span_across": {
-   "ok": true,
+   "source": 3,
    "render": 0,
-   "source": 3
+   "ok": true
   },
   "65_table_span_down": {
-   "ok": true,
+   "source": 3,
    "render": 0,
-   "source": 3
+   "ok": true
   },
   "66_table_cell_width": {
-   "ok": true,
+   "source": 3,
    "render": 0,
-   "source": 3
+   "ok": true
   }
  },
  "detail": {
   "47_margins": {
-   "indent_bad": [],
-   "margin_bad": [],
    "worst_median_pt": 0.5,
-   "worst_unregistered": 1
+   "worst_unregistered": 1,
+   "margin_bad": [],
+   "indent_bad": []
   }
  },
  "document": "322_mutual_fund_factsheet",
- "engine": "6766bc0114fdab3b",
- "failed": [
-  "18_displacement",
-  "59_shape_anchor"
- ],
  "name": "322_mutual_fund_factsheet",
- "ok": false,
- "passed": 45,
- "render": "/scratch/tmp/lo-one-mly_rrkw/322_mutual_fund_factsheet.pdf",
- "render_file": "/scratch/tmp/lo-one-mly_rrkw/322_mutual_fund_factsheet.pdf",
- "restamp_at": "2026-12-30T00:06Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 748d29186d4dd1ee and 6766bc0114fdab3b, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "748d29186d4dd1ee",
- "source": "/scratch/work/p2w/corpus/322_mutual_fund_factsheet.pdf",
  "source_file": "/scratch/work/p2w/corpus/322_mutual_fund_factsheet.pdf",
- "total": 47
+ "render_file": "/scratch/tmp/lo-one-oq7oei5j/322_mutual_fund_factsheet.pdf",
+ "docxml": "aaeb7efef28a16d67e85926e7ce0304de47851f846277a5185fc89d2c8e746bd"
 }

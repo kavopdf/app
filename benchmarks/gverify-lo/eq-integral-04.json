@@ -1,530 +1,531 @@
 {
-  "source": "/scratch/work/p2w/corpus/eq-integral-04.pdf",
-  "render": "/scratch/tmp/lo-one-da460qq3/eq-integral-04.pdf",
-  "passed": 31,
-  "total": 42,
-  "failed": [
-    "04_chars_missing",
-    "05_chars_extra",
-    "10_font_sizes",
-    "17_matched_runs",
-    "18_displacement",
-    "23_line_pitch",
-    "36_underline_rules",
-    "37_super_subscript",
-    "43_within_10pt_x",
-    "47_margins",
-    "60_text_column_right_edge"
-  ],
-  "engine": "6766bc0114fdab3b",
-  "ok": false,
-  "checks": {
-    "01_page_count": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "04_chars_missing": {
-      "source": 0,
-      "render": 10,
-      "ok": false
-    },
-    "05_chars_extra": {
-      "source": 0,
-      "render": 10,
-      "ok": false
-    },
-    "08_image_count": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "10_font_sizes": {
-      "source": 4,
-      "render": 2,
-      "ok": false
-    },
-    "13_text_colours": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "14_filled_shapes": {
-      "source": 0,
-      "render": 90,
-      "ok": true
-    },
-    "17_matched_runs": {
-      "source": 191,
-      "render": 110,
-      "ok": false
-    },
-    "18_displacement": {
-      "source": 0,
-      "render": 1,
-      "ok": false,
-      "detail": {
-        "med_dy": 47.1,
-        "worst_dy": 234.9,
-        "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 110,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 110,
-            "n_out": 92,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 234.89,
-            "worst_over_tolerance": 83.89
-          }
-        ],
-        "n_out": 92,
-        "out_runs": [
-          {
-            "abs_pt": 234.89,
-            "dy": 234.89,
-            "size": 8.0,
-            "text": "N"
-          },
-          {
-            "abs_pt": 215.76,
-            "dy": 215.76,
-            "size": 10.9,
-            "text": "="
-          },
-          {
-            "abs_pt": 171.19,
-            "dy": 171.19,
-            "size": 10.9,
-            "text": " \u2212"
-          },
-          {
-            "abs_pt": 152.45,
-            "dy": 152.45,
-            "size": 10.9,
-            "text": "1"
-          },
-          {
-            "abs_pt": 121.77,
-            "dy": 121.77,
-            "size": 8.0,
-            "text": "\u03c0"
-          },
-          {
-            "abs_pt": 97.09,
-            "dy": 97.09,
-            "size": 10.9,
-            "text": "\u03c0"
-          },
-          {
-            "abs_pt": 92.38,
-            "dy": 92.38,
-            "size": 10.9,
-            "text": "f"
-          },
-          {
-            "abs_pt": 92.38,
-            "dy": 92.38,
-            "size": 10.9,
-            "text": "("
-          },
-          {
-            "abs_pt": 92.38,
-            "dy": 92.38,
-            "size": 10.9,
-            "text": "x"
-          },
-          {
-            "abs_pt": 92.38,
-            "dy": 92.38,
-            "size": 10.9,
-            "text": ") cos("
-          },
-          {
-            "abs_pt": 92.38,
-            "dy": 92.38,
-            "size": 10.9,
-            "text": "nx"
-          },
-          {
-            "abs_pt": 92.38,
-            "dy": 92.38,
-            "size": 10.9,
-            "text": ") d"
-          },
-          {
-            "abs_pt": 92.38,
-            "dy": 92.38,
-            "size": 10.9,
-            "text": "x."
-          },
-          {
-            "abs_pt": 84.88,
-            "dy": 84.88,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 84.88,
-            "dy": 84.88,
-            "size": 10.9,
-            "text": "(6)"
-          },
-          {
-            "abs_pt": 83.47,
-            "dy": 83.47,
-            "size": 10.9,
-            "text": "r"
-          },
-          {
-            "abs_pt": 79.17,
-            "dy": 79.17,
-            "size": 8.0,
-            "text": "k"
-          },
-          {
-            "abs_pt": 76.02,
-            "dy": 76.02,
-            "size": 8.0,
-            "text": "k"
-          },
-          {
-            "abs_pt": 76.02,
-            "dy": 76.02,
-            "size": 8.0,
-            "text": "=0"
-          },
-          {
-            "abs_pt": 75.99,
-            "dy": 75.99,
-            "size": 10.9,
-            "text": "1"
-          },
-          {
-            "abs_pt": 74.67,
-            "dy": 74.67,
-            "size": 10.9,
-            "text": "r"
-          },
-          {
-            "abs_pt": 74.67,
-            "dy": 74.67,
-            "size": 10.9,
-            "text": ","
-          },
-          {
-            "abs_pt": 74.67,
-            "dy": 74.67,
-            "size": 10.9,
-            "text": " 1"
-          },
-          {
-            "abs_pt": 74.67,
-            "dy": 74.67,
-            "size": 10.9,
-            "text": "."
-          },
-          {
-            "abs_pt": 74.67,
-            "dy": 74.67,
-            "size": 10.9,
-            "text": "(5)"
-          },
-          {
-            "abs_pt": 71.2,
-            "dy": 71.2,
-            "size": 8.0,
-            "text": "\u221e"
-          },
-          {
-            "abs_pt": 67.46,
-            "dy": 67.46,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 64.7,
-            "dy": 64.7,
-            "size": 8.0,
-            "text": "=1"
-          },
-          {
-            "abs_pt": 64.28,
-            "dy": 64.28,
-            "size": 10.9,
-            "text": "6"
-          },
-          {
-            "abs_pt": 62.96,
-            "dy": 62.96,
-            "size": 10.9,
-            "text": "n"
-          },
-          {
-            "abs_pt": 62.96,
-            "dy": 62.96,
-            "size": 10.9,
-            "text": "(4)"
-          },
-          {
-            "abs_pt": 61.94,
-            "dy": 61.94,
-            "size": 10.9,
-            "text": "N"
-          },
-          {
-            "abs_pt": 61.94,
-            "dy": 61.94,
-            "size": 10.9,
-            "text": "("
-          },
-          {
-            "abs_pt": 61.94,
-            "dy": 61.94,
-            "size": 10.9,
-            "text": "N"
-          },
-          {
-            "abs_pt": 61.94,
-            "dy": 61.94,
-            "size": 10.9,
-            "text": "+ 1)(2"
-          },
-          {
-            "abs_pt": 61.94,
-            "dy": 61.94,
-            "size": 10.9,
-            "text": "N"
-          },
-          {
-            "abs_pt": 61.94,
-            "dy": 61.94,
-            "size": 10.9,
-            "text": "+ 1)"
-          },
-          {
-            "abs_pt": 59.88,
-            "dy": 59.88,
-            "size": 8.0,
-            "text": "\u03c0"
-          },
-          {
-            "abs_pt": 52.71,
-            "dy": 52.71,
-            "size": 10.9,
-            "text": "N"
-          },
-          {
-            "abs_pt": 51.84,
-            "dy": 51.84,
-            "size": 8.0,
-            "text": "R"
-          }
-        ]
-      }
-    },
-    "23_line_pitch": {
-      "source": 72.1,
-      "render": 83.8,
-      "ok": false
-    },
-    "25_invisible_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "26_text_overlap": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "27_text_off_page": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "28_clipped_at_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "31_pages_lost_their_text": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "32_stroke_lines": {
-      "source": 5,
-      "render": 0,
-      "ok": true
-    },
-    "34a_span_size_match": {
-      "source": 100,
-      "render": 96,
-      "ok": true
-    },
-    "34b_span_colour_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34c_span_weight_match": {
-      "source": 100,
-      "render": 97,
-      "ok": true
-    },
-    "35_rotation": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "36_underline_rules": {
-      "source": 2,
-      "render": 0,
-      "ok": false
-    },
-    "37_super_subscript": {
-      "source": [
-        7,
-        4
-      ],
-      "render": 0,
-      "ok": false
-    },
-    "38_list_markers": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "39_image_position": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "40_link_targets": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "42_justification_edges": {
-      "source": 0,
-      "render": 3,
-      "ok": true
-    },
-    "43_within_10pt_x": {
-      "source": 100,
-      "render": 86,
-      "ok": false
-    },
-    "44_header_footer": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "45_char_accuracy": {
-      "source": 100,
-      "render": 98,
-      "ok": true
-    },
-    "46_text_crossing_rule": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "47_margins": {
-      "source": 1.3,
-      "render": 49,
-      "ok": false
-    },
-    "48_image_area": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "49_page_size": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "50_annotation_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "51_field_values": {
-      "source": 0,
-      "render": 0,
-      "ok": true,
-      "detail": {
-        "state": "none",
-        "widgets": 0,
-        "empty": 0,
-        "unreadable": 0
-      }
-    },
-    "52_outline": {
-      "source": 0,
-      "render": 1,
-      "ok": true,
-      "detail": "source has no outline; render adds 1 entries (not scored)"
-    },
-    "53_embedded_faces": {
-      "source": 10,
-      "render": 10,
-      "ok": true
-    },
-    "54_image_dpi": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "55_orientation_mix": {
-      "source": [
-        0,
-        1
-      ],
-      "render": [
-        0,
-        1
-      ],
-      "ok": true
-    },
-    "59_shape_anchor": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "60_text_column_right_edge": {
-      "source": 0,
-      "render": 1,
-      "ok": false
-    },
-    "61_blank_not_filled": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    }
+ "source": "/scratch/work/p2w/corpus/eq-integral-04.pdf",
+ "render": "/scratch/tmp/lo-one-lwd048_f/eq-integral-04.pdf",
+ "passed": 31,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "10_font_sizes",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "36_underline_rules",
+  "37_super_subscript",
+  "43_within_10pt_x",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "engine": "5ff76e96bfc1f1db",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
   },
-  "detail": {
-    "47_margins": {
-      "worst_median_pt": 1.3,
-      "worst_unregistered": 49,
-      "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 49,
-          "worst_pt": 140.2
-        }
-      ]
-    }
+  "04_chars_missing": {
+   "source": 0,
+   "render": 10,
+   "ok": false
   },
-  "document": "eq-integral-04",
-  "name": "eq-integral-04",
-  "source_file": "/scratch/work/p2w/corpus/eq-integral-04.pdf",
-  "render_file": "/scratch/tmp/lo-one-da460qq3/eq-integral-04.pdf"
+  "05_chars_extra": {
+   "source": 0,
+   "render": 10,
+   "ok": false
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 4,
+   "render": 2,
+   "ok": false
+  },
+  "13_text_colours": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 90,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 191,
+   "render": 110,
+   "ok": false
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 47.1,
+    "worst_dy": 234.9,
+    "med_dx": 0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 110,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 110,
+      "n_out": 92,
+      "budget": 6,
+      "every_run_out": false,
+      "worst_pt": 234.89,
+      "worst_over_tolerance": 83.89
+     }
+    ],
+    "n_out": 92,
+    "out_runs": [
+     {
+      "abs_pt": 234.89,
+      "dy": 234.89,
+      "size": 8.0,
+      "text": "N"
+     },
+     {
+      "abs_pt": 215.76,
+      "dy": 215.76,
+      "size": 10.9,
+      "text": "="
+     },
+     {
+      "abs_pt": 171.19,
+      "dy": 171.19,
+      "size": 10.9,
+      "text": " \u2212"
+     },
+     {
+      "abs_pt": 152.45,
+      "dy": 152.45,
+      "size": 10.9,
+      "text": "1"
+     },
+     {
+      "abs_pt": 121.77,
+      "dy": 121.77,
+      "size": 8.0,
+      "text": "\u03c0"
+     },
+     {
+      "abs_pt": 97.09,
+      "dy": 97.09,
+      "size": 10.9,
+      "text": "\u03c0"
+     },
+     {
+      "abs_pt": 92.38,
+      "dy": 92.38,
+      "size": 10.9,
+      "text": "f"
+     },
+     {
+      "abs_pt": 92.38,
+      "dy": 92.38,
+      "size": 10.9,
+      "text": "("
+     },
+     {
+      "abs_pt": 92.38,
+      "dy": 92.38,
+      "size": 10.9,
+      "text": "x"
+     },
+     {
+      "abs_pt": 92.38,
+      "dy": 92.38,
+      "size": 10.9,
+      "text": ") cos("
+     },
+     {
+      "abs_pt": 92.38,
+      "dy": 92.38,
+      "size": 10.9,
+      "text": "nx"
+     },
+     {
+      "abs_pt": 92.38,
+      "dy": 92.38,
+      "size": 10.9,
+      "text": ") d"
+     },
+     {
+      "abs_pt": 92.38,
+      "dy": 92.38,
+      "size": 10.9,
+      "text": "x."
+     },
+     {
+      "abs_pt": 84.88,
+      "dy": 84.88,
+      "size": 10.9,
+      "text": "a"
+     },
+     {
+      "abs_pt": 84.88,
+      "dy": 84.88,
+      "size": 10.9,
+      "text": "(6)"
+     },
+     {
+      "abs_pt": 83.47,
+      "dy": 83.47,
+      "size": 10.9,
+      "text": "r"
+     },
+     {
+      "abs_pt": 79.17,
+      "dy": 79.17,
+      "size": 8.0,
+      "text": "k"
+     },
+     {
+      "abs_pt": 76.02,
+      "dy": 76.02,
+      "size": 8.0,
+      "text": "k"
+     },
+     {
+      "abs_pt": 76.02,
+      "dy": 76.02,
+      "size": 8.0,
+      "text": "=0"
+     },
+     {
+      "abs_pt": 75.99,
+      "dy": 75.99,
+      "size": 10.9,
+      "text": "1"
+     },
+     {
+      "abs_pt": 74.67,
+      "dy": 74.67,
+      "size": 10.9,
+      "text": "r"
+     },
+     {
+      "abs_pt": 74.67,
+      "dy": 74.67,
+      "size": 10.9,
+      "text": ","
+     },
+     {
+      "abs_pt": 74.67,
+      "dy": 74.67,
+      "size": 10.9,
+      "text": " 1"
+     },
+     {
+      "abs_pt": 74.67,
+      "dy": 74.67,
+      "size": 10.9,
+      "text": "."
+     },
+     {
+      "abs_pt": 74.67,
+      "dy": 74.67,
+      "size": 10.9,
+      "text": "(5)"
+     },
+     {
+      "abs_pt": 71.2,
+      "dy": 71.2,
+      "size": 8.0,
+      "text": "\u221e"
+     },
+     {
+      "abs_pt": 67.46,
+      "dy": 67.46,
+      "size": 8.0,
+      "text": "2"
+     },
+     {
+      "abs_pt": 64.7,
+      "dy": 64.7,
+      "size": 8.0,
+      "text": "=1"
+     },
+     {
+      "abs_pt": 64.28,
+      "dy": 64.28,
+      "size": 10.9,
+      "text": "6"
+     },
+     {
+      "abs_pt": 62.96,
+      "dy": 62.96,
+      "size": 10.9,
+      "text": "n"
+     },
+     {
+      "abs_pt": 62.96,
+      "dy": 62.96,
+      "size": 10.9,
+      "text": "(4)"
+     },
+     {
+      "abs_pt": 61.94,
+      "dy": 61.94,
+      "size": 10.9,
+      "text": "N"
+     },
+     {
+      "abs_pt": 61.94,
+      "dy": 61.94,
+      "size": 10.9,
+      "text": "("
+     },
+     {
+      "abs_pt": 61.94,
+      "dy": 61.94,
+      "size": 10.9,
+      "text": "N"
+     },
+     {
+      "abs_pt": 61.94,
+      "dy": 61.94,
+      "size": 10.9,
+      "text": "+ 1)(2"
+     },
+     {
+      "abs_pt": 61.94,
+      "dy": 61.94,
+      "size": 10.9,
+      "text": "N"
+     },
+     {
+      "abs_pt": 61.94,
+      "dy": 61.94,
+      "size": 10.9,
+      "text": "+ 1)"
+     },
+     {
+      "abs_pt": 59.88,
+      "dy": 59.88,
+      "size": 8.0,
+      "text": "\u03c0"
+     },
+     {
+      "abs_pt": 52.71,
+      "dy": 52.71,
+      "size": 10.9,
+      "text": "N"
+     },
+     {
+      "abs_pt": 51.84,
+      "dy": 51.84,
+      "size": 8.0,
+      "text": "R"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 72.1,
+   "render": 83.8,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 5,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 96,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 97,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 2,
+   "render": 0,
+   "ok": false
+  },
+  "37_super_subscript": {
+   "source": [
+    7,
+    4
+   ],
+   "render": 0,
+   "ok": false
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 86,
+   "ok": false
+  },
+  "44_header_footer": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 98,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 1.3,
+   "render": 49,
+   "ok": false
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 10,
+   "render": 10,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 1,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 1.3,
+   "worst_unregistered": 49,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 49,
+     "worst_pt": 140.2
+    }
+   ]
+  }
+ },
+ "document": "eq-integral-04",
+ "name": "eq-integral-04",
+ "source_file": "/scratch/work/p2w/corpus/eq-integral-04.pdf",
+ "render_file": "/scratch/tmp/lo-one-lwd048_f/eq-integral-04.pdf",
+ "docxml": "b683df8f508b7db49fe3ec52f87c3a4c7eba5ecad8d205b99190e766075888da"
 }

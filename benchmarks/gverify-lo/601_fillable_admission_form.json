@@ -1,50 +1,63 @@
 {
+ "source": "/scratch/work/p2w/corpus/601_fillable_admission_form.pdf",
+ "render": "/scratch/tmp/lo-one-7s3egk9b/601_fillable_admission_form.pdf",
+ "passed": 42,
+ "total": 42,
+ "failed": [],
+ "engine": "5ff76e96bfc1f1db",
+ "ok": true,
  "checks": {
   "01_page_count": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "04_chars_missing": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "05_chars_extra": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "08_image_count": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "10_font_sizes": {
-   "ok": true,
+   "source": 4,
    "render": 4,
-   "source": 4
+   "ok": true
   },
   "13_text_colours": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "14_filled_shapes": {
-   "ok": true,
+   "source": 0,
    "render": 255,
-   "source": 0
+   "ok": true
   },
   "17_matched_runs": {
-   "ok": true,
+   "source": 23,
    "render": 23,
-   "source": 23
+   "ok": true
   },
   "18_displacement": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
    "detail": {
-    "bad_pages": [],
-    "med_dx": -0.1,
     "med_dy": -1.0,
+    "worst_dy": 3.4,
+    "med_dx": -0.1,
+    "bad_pages": [],
+    "runs_matched": 23,
+    "pages": [],
     "n_out": 0,
     "out_runs": [
      {
@@ -53,217 +66,202 @@
       "size": 9.0,
       "text": "3"
      }
-    ],
-    "pages": [],
-    "runs_matched": 23,
-    "worst_dy": 3.4
-   },
-   "ok": true,
-   "render": 0,
-   "source": 0
+    ]
+   }
   },
   "23_line_pitch": {
-   "ok": true,
+   "source": 26.0,
    "render": 26.0,
-   "source": 26.0
+   "ok": true
   },
   "25_invisible_text": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "26_text_overlap": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "27_text_off_page": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "28_clipped_at_edge": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "31_pages_lost_their_text": {
-   "ok": true,
+   "source": 1,
    "render": 0,
-   "source": 1
+   "ok": true
   },
   "32_stroke_lines": {
-   "ok": true,
+   "source": 2,
    "render": 0,
-   "source": 2
+   "ok": true
   },
   "34a_span_size_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "34b_span_colour_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "34c_span_weight_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "35_rotation": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "36_underline_rules": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "37_super_subscript": {
-   "ok": true,
-   "render": 0,
    "source": [
     0,
     0
-   ]
+   ],
+   "render": 0,
+   "ok": true
   },
   "38_list_markers": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "39_image_position": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "40_link_targets": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "42_justification_edges": {
-   "ok": true,
+   "source": 0,
    "render": 3,
-   "source": 0
+   "ok": true
   },
   "43_within_10pt_x": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "44_header_footer": {
-   "ok": true,
+   "source": 3,
    "render": 3,
-   "source": 3
+   "ok": true
   },
   "45_char_accuracy": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "46_text_crossing_rule": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "47_margins": {
-   "ok": true,
+   "source": 0.1,
    "render": 0,
-   "source": 0.1
+   "ok": true
   },
   "48_image_area": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "49_page_size": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "50_annotation_text": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "51_field_values": {
-   "detail": {
-    "empty": 8,
-    "state": "asked",
-    "unreadable": 0,
-    "widgets": 11
-   },
-   "ok": true,
+   "source": 3,
    "render": 3,
-   "source": 3
+   "ok": true,
+   "detail": {
+    "state": "asked",
+    "widgets": 11,
+    "empty": 8,
+    "unreadable": 0
+   }
   },
   "52_outline": {
-   "detail": "source has no outline; render adds 3 entries (not scored)",
-   "ok": true,
+   "source": 0,
    "render": 3,
-   "source": 0
+   "ok": true,
+   "detail": "source has no outline; render adds 3 entries (not scored)"
   },
   "53_embedded_faces": {
-   "ok": true,
+   "source": 2,
    "render": 2,
-   "source": 2
+   "ok": true
   },
   "54_image_dpi": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "55_orientation_mix": {
-   "ok": true,
+   "source": [
+    0,
+    1
+   ],
    "render": [
     0,
     1
    ],
-   "source": [
-    0,
-    1
-   ]
+   "ok": true
   },
   "59_shape_anchor": {
-   "ok": true,
+   "source": 3,
    "render": 2,
-   "source": 3
+   "ok": true
   },
   "60_text_column_right_edge": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "61_blank_not_filled": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   }
  },
  "detail": {
   "47_margins": {
-   "indent_bad": [],
-   "margin_bad": [],
    "worst_median_pt": 0.1,
-   "worst_unregistered": 0
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
   }
  },
  "document": "601_fillable_admission_form",
- "engine": "6766bc0114fdab3b",
- "failed": [],
  "name": "601_fillable_admission_form",
- "ok": true,
- "passed": 42,
- "render": "/scratch/tmp/lo-one-8rmnm1dl/601_fillable_admission_form.pdf",
- "render_file": "/scratch/tmp/lo-one-8rmnm1dl/601_fillable_admission_form.pdf",
- "restamp_at": "2026-12-30T00:06Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 748d29186d4dd1ee and 6766bc0114fdab3b, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "748d29186d4dd1ee",
- "source": "/scratch/work/p2w/corpus/601_fillable_admission_form.pdf",
  "source_file": "/scratch/work/p2w/corpus/601_fillable_admission_form.pdf",
- "total": 42
+ "render_file": "/scratch/tmp/lo-one-7s3egk9b/601_fillable_admission_form.pdf",
+ "docxml": "00437e48b74f2fb8fc7cf38028df80d42bf611f9c631574347a6a9a625ea35d8"
 }

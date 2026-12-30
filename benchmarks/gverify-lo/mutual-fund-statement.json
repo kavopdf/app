@@ -1,53 +1,90 @@
 {
+ "source": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
+ "render": "/scratch/tmp/lo-one-3yl7w2cq/mutual-fund-statement.pdf",
+ "passed": 43,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "44_header_footer",
+  "59_shape_anchor",
+  "66_table_cell_width"
+ ],
+ "engine": "5ff76e96bfc1f1db",
+ "ok": false,
  "checks": {
   "01_page_count": {
-   "ok": true,
+   "source": 2,
    "render": 2,
-   "source": 2
+   "ok": true
   },
   "04_chars_missing": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "05_chars_extra": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "08_image_count": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "10_font_sizes": {
-   "ok": true,
+   "source": 5,
    "render": 5,
-   "source": 5
+   "ok": true
   },
   "13_text_colours": {
-   "ok": true,
+   "source": 4,
    "render": 4,
-   "source": 4
+   "ok": true
   },
   "14_filled_shapes": {
-   "ok": true,
+   "source": 25036,
    "render": 28570,
-   "source": 25036
+   "ok": true
   },
   "17_matched_runs": {
-   "ok": true,
+   "source": 256,
    "render": 256,
-   "source": 256
+   "ok": true
   },
   "18_displacement": {
+   "source": 0,
+   "render": 2,
+   "ok": false,
    "detail": {
+    "med_dy": -3.2,
+    "worst_dy": 108.9,
+    "med_dx": 0.6,
     "bad_pages": [
      0,
      1
     ],
-    "med_dx": 0.6,
-    "med_dy": -3.2,
+    "runs_matched": 256,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 164,
+      "n_out": 118,
+      "budget": 9,
+      "every_run_out": false,
+      "worst_pt": 108.87,
+      "worst_over_tolerance": 48.6
+     },
+     {
+      "page": 2,
+      "runs": 92,
+      "n_out": 50,
+      "budget": 5,
+      "every_run_out": false,
+      "worst_pt": 81.97,
+      "worst_over_tolerance": 36.59
+     }
+    ],
     "n_out": 168,
     "out_runs": [
      {
@@ -290,266 +327,227 @@
       "size": 6.6,
       "text": "2,595.338"
      }
-    ],
-    "pages": [
-     {
-      "budget": 9,
-      "every_run_out": false,
-      "n_out": 118,
-      "page": 1,
-      "runs": 164,
-      "worst_over_tolerance": 48.6,
-      "worst_pt": 108.87
-     },
-     {
-      "budget": 5,
-      "every_run_out": false,
-      "n_out": 50,
-      "page": 2,
-      "runs": 92,
-      "worst_over_tolerance": 36.59,
-      "worst_pt": 81.97
-     }
-    ],
-    "runs_matched": 256,
-    "worst_dy": 108.9
-   },
-   "ok": false,
-   "render": 2,
-   "source": 0
+    ]
+   }
   },
   "23_line_pitch": {
-   "ok": true,
+   "source": 18.4,
    "render": 18.4,
-   "source": 18.4
+   "ok": true
   },
   "25_invisible_text": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "26_text_overlap": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "27_text_off_page": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "28_clipped_at_edge": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "31_pages_lost_their_text": {
-   "ok": true,
+   "source": 2,
    "render": 0,
-   "source": 2
+   "ok": true
   },
   "32_stroke_lines": {
-   "ok": true,
+   "source": 4,
    "render": 0,
-   "source": 4
+   "ok": true
   },
   "34a_span_size_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "34b_span_colour_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "34c_span_weight_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "35_rotation": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "36_underline_rules": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "37_super_subscript": {
-   "ok": true,
-   "render": 0,
    "source": [
     0,
     0
-   ]
+   ],
+   "render": 0,
+   "ok": true
   },
   "38_list_markers": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "39_image_position": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "40_link_targets": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "42_justification_edges": {
-   "ok": true,
+   "source": 0,
    "render": 4,
-   "source": 0
+   "ok": true
   },
   "43_within_10pt_x": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "44_header_footer": {
-   "ok": false,
+   "source": 14,
    "render": 10,
-   "source": 14
+   "ok": false
   },
   "45_char_accuracy": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "46_text_crossing_rule": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "47_margins": {
-   "ok": true,
+   "source": 0.6,
    "render": 0,
-   "source": 0.6
+   "ok": true
   },
   "48_image_area": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "49_page_size": {
-   "ok": true,
+   "source": 2,
    "render": 2,
-   "source": 2
+   "ok": true
   },
   "50_annotation_text": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "51_field_values": {
-   "detail": {
-    "empty": 0,
-    "state": "none",
-    "unreadable": 0,
-    "widgets": 0
-   },
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
   },
   "52_outline": {
-   "detail": "neither side carries an outline",
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true,
+   "detail": "neither side carries an outline"
   },
   "53_embedded_faces": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "54_image_dpi": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "55_orientation_mix": {
-   "ok": true,
+   "source": [
+    0,
+    2
+   ],
    "render": [
     0,
     2
    ],
-   "source": [
-    0,
-    2
-   ]
+   "ok": true
   },
   "59_shape_anchor": {
-   "ok": false,
+   "source": 234,
    "render": 198,
-   "source": 234
+   "ok": false
   },
   "60_text_column_right_edge": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "61_blank_not_filled": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "62_table_columns": {
-   "ok": true,
+   "source": 4,
    "render": 0,
-   "source": 4
+   "ok": true
   },
   "63_table_rows": {
-   "ok": true,
+   "source": 4,
    "render": 0,
-   "source": 4
+   "ok": true
   },
   "64_table_span_across": {
-   "ok": true,
+   "source": 4,
    "render": 0,
-   "source": 4
+   "ok": true
   },
   "65_table_span_down": {
-   "ok": true,
+   "source": 4,
    "render": 0,
-   "source": 4
+   "ok": true
   },
   "66_table_cell_width": {
-   "ok": false,
+   "source": 4,
    "render": 1,
-   "source": 4
+   "ok": false
   }
  },
  "detail": {
   "47_margins": {
-   "indent_bad": [],
-   "margin_bad": [],
    "worst_median_pt": 0.6,
-   "worst_unregistered": 0
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
   }
  },
  "document": "mutual-fund-statement",
- "engine": "6766bc0114fdab3b",
- "failed": [
-  "18_displacement",
-  "44_header_footer",
-  "59_shape_anchor",
-  "66_table_cell_width"
- ],
  "name": "mutual-fund-statement",
- "ok": false,
- "passed": 43,
- "render": "/scratch/tmp/lo-one-6hdalx5r/mutual-fund-statement.pdf",
- "render_file": "/scratch/tmp/lo-one-6hdalx5r/mutual-fund-statement.pdf",
- "restamp_at": "2026-12-30T00:06Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 748d29186d4dd1ee and 6766bc0114fdab3b, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "748d29186d4dd1ee",
- "source": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
  "source_file": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
- "total": 47
+ "render_file": "/scratch/tmp/lo-one-3yl7w2cq/mutual-fund-statement.pdf",
+ "docxml": "7d10be920a3f586e6de694441c3e024a32efb0414eb5777b411b3197918eddd3"
 }

@@ -1,52 +1,80 @@
 {
+ "source": "/scratch/work/p2w/corpus/77_arabic_rtl_document.pdf",
+ "render": "/scratch/tmp/lo-one-qqqum2d9/77_arabic_rtl_document.pdf",
+ "passed": 43,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "43_within_10pt_x",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "engine": "5ff76e96bfc1f1db",
+ "ok": false,
  "checks": {
   "01_page_count": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "04_chars_missing": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "05_chars_extra": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "08_image_count": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "10_font_sizes": {
-   "ok": true,
+   "source": 2,
    "render": 2,
-   "source": 2
+   "ok": true
   },
   "13_text_colours": {
-   "ok": true,
+   "source": 2,
    "render": 2,
-   "source": 2
+   "ok": true
   },
   "14_filled_shapes": {
-   "ok": true,
+   "source": 0,
    "render": 188,
-   "source": 0
+   "ok": true
   },
   "17_matched_runs": {
-   "ok": true,
+   "source": 44,
    "render": 40,
-   "source": 44
+   "ok": true
   },
   "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
    "detail": {
+    "med_dy": 31.8,
+    "worst_dy": 48.4,
+    "med_dx": 0.6,
     "bad_pages": [
      0
     ],
-    "med_dx": 0.6,
-    "med_dy": 31.8,
+    "runs_matched": 40,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 40,
+      "n_out": 36,
+      "budget": 2,
+      "every_run_out": false,
+      "worst_pt": 48.4,
+      "worst_over_tolerance": 12.57
+     }
+    ],
     "n_out": 36,
     "out_runs": [
      {
@@ -265,263 +293,233 @@
       "size": 11.0,
       "text": "ME/INV/"
      }
-    ],
-    "pages": [
-     {
-      "budget": 2,
-      "every_run_out": false,
-      "n_out": 36,
-      "page": 1,
-      "runs": 40,
-      "worst_over_tolerance": 12.57,
-      "worst_pt": 48.4
-     }
-    ],
-    "runs_matched": 40,
-    "worst_dy": 48.4
-   },
-   "ok": false,
-   "render": 1,
-   "source": 0
+    ]
+   }
   },
   "23_line_pitch": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "25_invisible_text": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "26_text_overlap": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "27_text_off_page": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "28_clipped_at_edge": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "31_pages_lost_their_text": {
-   "ok": true,
+   "source": 1,
    "render": 0,
-   "source": 1
+   "ok": true
   },
   "32_stroke_lines": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "34a_span_size_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "34b_span_colour_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "34c_span_weight_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "35_rotation": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "36_underline_rules": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "37_super_subscript": {
-   "ok": true,
-   "render": 0,
    "source": [
     0,
     0
-   ]
+   ],
+   "render": 0,
+   "ok": true
   },
   "38_list_markers": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "39_image_position": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "40_link_targets": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "42_justification_edges": {
-   "ok": true,
+   "source": 0,
    "render": 3,
-   "source": 0
+   "ok": true
   },
   "43_within_10pt_x": {
-   "ok": false,
+   "source": 100,
    "render": 85,
-   "source": 100
+   "ok": false
   },
   "44_header_footer": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "45_char_accuracy": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "46_text_crossing_rule": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "47_margins": {
-   "ok": false,
+   "source": 0.6,
    "render": 6,
-   "source": 0.6
+   "ok": false
   },
   "48_image_area": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "49_page_size": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "50_annotation_text": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "51_field_values": {
-   "detail": {
-    "empty": 0,
-    "state": "none",
-    "unreadable": 0,
-    "widgets": 0
-   },
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
   },
   "52_outline": {
-   "detail": "neither side carries an outline",
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true,
+   "detail": "neither side carries an outline"
   },
   "53_embedded_faces": {
-   "ok": true,
+   "source": 2,
    "render": 2,
-   "source": 2
+   "ok": true
   },
   "54_image_dpi": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "55_orientation_mix": {
-   "ok": true,
+   "source": [
+    0,
+    1
+   ],
    "render": [
     0,
     1
    ],
-   "source": [
-    0,
-    1
-   ]
+   "ok": true
   },
   "59_shape_anchor": {
-   "ok": true,
+   "source": 26,
    "render": 23,
-   "source": 26
+   "ok": true
   },
   "60_text_column_right_edge": {
-   "ok": false,
+   "source": 0,
    "render": 1,
-   "source": 0
+   "ok": false
   },
   "61_blank_not_filled": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "62_table_columns": {
-   "ok": true,
+   "source": 1,
    "render": 0,
-   "source": 1
+   "ok": true
   },
   "63_table_rows": {
-   "ok": true,
+   "source": 1,
    "render": 0,
-   "source": 1
+   "ok": true
   },
   "64_table_span_across": {
-   "ok": true,
+   "source": 1,
    "render": 0,
-   "source": 1
+   "ok": true
   },
   "65_table_span_down": {
-   "ok": true,
+   "source": 1,
    "render": 0,
-   "source": 1
+   "ok": true
   },
   "66_table_cell_width": {
-   "ok": true,
+   "source": 1,
    "render": 0,
-   "source": 1
+   "ok": true
   }
  },
  "detail": {
   "47_margins": {
+   "worst_median_pt": 0.6,
+   "worst_unregistered": 6,
+   "margin_bad": [],
    "indent_bad": [
     {
      "page": 1,
      "unregistered": 6,
      "worst_pt": 66.2
     }
-   ],
-   "margin_bad": [],
-   "worst_median_pt": 0.6,
-   "worst_unregistered": 6
+   ]
   }
  },
  "document": "77_arabic_rtl_document",
- "engine": "6766bc0114fdab3b",
- "failed": [
-  "18_displacement",
-  "43_within_10pt_x",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
  "name": "77_arabic_rtl_document",
- "ok": false,
- "passed": 43,
- "render": "/scratch/tmp/lo-one-dxqpwzko/77_arabic_rtl_document.pdf",
- "render_file": "/scratch/tmp/lo-one-dxqpwzko/77_arabic_rtl_document.pdf",
- "restamp_at": "2026-12-30T00:06Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 748d29186d4dd1ee and 6766bc0114fdab3b, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "748d29186d4dd1ee",
- "source": "/scratch/work/p2w/corpus/77_arabic_rtl_document.pdf",
  "source_file": "/scratch/work/p2w/corpus/77_arabic_rtl_document.pdf",
- "total": 47
+ "render_file": "/scratch/tmp/lo-one-qqqum2d9/77_arabic_rtl_document.pdf",
+ "docxml": "136f7c27f342f1210f4f41620c14279ce74fa9a2d913495212bdeb4fa5b3cfaf"
 }
