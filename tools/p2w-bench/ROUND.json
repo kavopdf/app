@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "14:04",
+        "claim": 1798619060.8681164,
+        "result": "No docx-visible predicate separates the 2 documents that lost 59_shape_anchor (600_reviewed_invoice_with_annotations, checkbox-blank-05) from the 50 solo 18_displacement documents: 59_shape_anchor judges a run whose CENTRE falls inside a shape rect (verify_google.py:761,812), and word/document.xml states no text positions. 48-49 of the 50 carry wps:wsp; wps:txbx/txbxContent cannot serve (0 of 51 carry it). The discriminating fact is page geometry, not the bytes.",
+        "role": "Explore",
+        "title": "18_dA-70: shape-enclosing predicate for the 18_displacement box-exact doc scope"
+      },
+      {
+        "at": "14:04",
+        "claim": 1798619060.8681164,
+        "result": "Anchor compensation is NOT determinable at anchorShape(): it takes geometry only (DocxWriter.java:9424) and the anchor run is spliced into a constant-spacing carrier paragraph (SHAPE_PARA_PPR, 5978-6009), so the arm-affected paragraph's beforeTw/lineTw are not in scope. The arm's Google first-line offset is (lineTw - r_g*size) (437-441), not 0.2 of it (0.2 is LibreOffice's). The arm also fires INSIDE anchored boxes (anchorBox -> lineParagraph at 5864 -> spacing at 7941), so shifting offYpt cannot restore the text-vs-frame relation. Untried lever named next: a ruled row's horizontal rule carried BETWEEN rows instead of tblBorders/insideH (26 of 51 solo docs, expected n_out 37->~33, still failing).",
+        "role": "Explore",
+        "title": "18_dB-71: anchor-offset compensation viability for the box-exact arm"
+      }
+    ],
     "agents_for_claim": 1798619060.8681164
   },
   "fixer_engine_at_claim": "d23f6d70a",

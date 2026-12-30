@@ -1,9 +1,11 @@
 {
  "agents": [
   "StagA-01",
-  "18_dB-05"
+  "18_dB-05",
+  "18_dA-70: shape-enclosing predicate for the 18_displacement ",
+  "18_dB-71: anchor-offset compensation viability for the box-e"
  ],
- "attempts": 1,
+ "attempts": 2,
  "class": "",
  "docs_improved": 0,
  "ended": null,
