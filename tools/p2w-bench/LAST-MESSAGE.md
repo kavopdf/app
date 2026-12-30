@@ -1,15 +1,6 @@
-# P2W Fixer - Run Report - 30 Dec 2026, slot 10:55 IST
-
-**Stage C is open** (Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR, .txt 243 of 244).
-**Google clean 39 of 244, LibreOffice clean 76 of 244.** Two Stage D patches landed; no document
-became clean this run. 2 sub-agents deployed, both landed findings.
-
-# Fixer report - 2026-12-30 10:55
-
-```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 10:55 → running IST · 36 min**
+**30 Dec 2026 · slot 12:02 → running IST · 39 min**
 
 
 ## Clean count
@@ -19,7 +10,7 @@ became clean this run. 2 sub-agents deployed, both landed findings.
 | **Documents clean in Google (every applicable check)** | **39** |
 | **Clean - every check offered, derived by truthnow.py** | **39** of 244 |
 | Engine the count describes | 5ff76e96bfc1f1db |
-| Age of that measurement | 357 min |
+| Age of that measurement | 426 min |
 | Clean across **all** engines | **39** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -38,11 +29,11 @@ became clean this run. 2 sub-agents deployed, both landed findings.
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (66 h ago) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (68 h ago) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.69%** — mean 6.71 → 14.68 |
-| Regressions | **149** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
+| Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
 | **Fixed - Google, every applicable check** | **39** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
@@ -50,62 +41,43 @@ became clean this run. 2 sub-agents deployed, both landed findings.
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 11:28 | **kept** | 0/244 | STAGE D instrument fix (30 Dec, commit 84b9b21e3): 0 of 244 LibreOffice store records carried `docxml`, so gverify._record_current could only compare the engine string and every engine change made the whole LO store stale (after the 47_margins attempt-3 landing: google 244/244 current on the tree en |
-| 11:28 | **kept** | 0/244 | STAGE D measurement catch-up (30 Dec, commit 1a7dce016): re-measured the LibreOffice half of all 244 documents on the engine in the tree 5ff76e96bfc1f1db with gverify.py --lo-stale (244 of 244 current, was 0 of 244). LO clean 76 measured on THIS engine + 0 carried (was 0 measured + 76 carried), 0 re |
-
 ## Why nothing moved, in this run's own words
 
-No document became clean this run, and the reason is named: the two landed changes are Stage D
-(pipeline), not document work. Stage C is open (Google refused 0, LibreOffice refused 0 of 244,
-snapshot CLEAR, .txt 243 of 244) but the class that holds 51 documents one check from clean is
-`18_displacement`, and its construct space is exhausted after 67 attempts: the 30 Dec census
-(FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md) shows 48 of the 51
-violate the single-run clause with 100-566 pt outlier runs, and the only construct ever to clear a
-solo-18 document (the linebox arm) costs 29 LibreOffice checks.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-What this run did instead - two Stage D fixes, both measured and committed:
+### The run before this one said
 
-1. **The LibreOffice store never recorded `docxml`** - 0 of 244 LO records carried it, so
-   `_record_current` could only compare the engine string and every engine change made the whole LO
-   store stale (after the 47_margins attempt-3 landing: google 244/244 current, libreoffice 0/244).
-   `collect_lo` wrote its row through `verify_google.py --json` and never stamped the bytes; the
-   Google half does. Patched `gverify.py` collect_lo to stamp `docxml` over the .docx actually
-   converted (commit 84b9b21e3). Verified on 06_rect_paid_stamp_red_transparent.
-2. **Re-measured the LibreOffice half of all 244 documents on the tree engine 5ff76e96bfc1f1db**
-   (`gverify.py --lo-stale`): 244 of 244 current, was 0 of 244. LO clean 76 measured on THIS engine
-   + 0 carried (was 0 measured + 76 carried), 0 refused. Old vs new LO verdicts: 0 worse, 0 better.
-   `regress.py --check` went from **CANNOT CERTIFY** (76 clean documents unmeasured on this engine)
-   to **PASS** (commit 1a7dce016).
-
-Also: the report's own self-check flagged the charter line (`FIXER-BRIEF.md` said 242 clean of 244
-in txt, the store says 243) - fixed with `charter.py --write`; and the two sub-agent findings were
-renamed so their filenames carry the agent ids.
-
-## Subagents - what each found
-
-* **13_tA-01 - `13_text_colours` (32 of 244 Google, 0 LO, no attempts in the ledger).** Real
-  construct defect, not a bad check: 26 of the 32 have a colour that exists only inside
-  `w:txbxContent`, and 32/32 also fail `04_chars_missing` - Google's export drops the anchored
-  `wps:wsp` text-box text. It is a second charge for one defect and never fails alone. The hoist
-  arms were measured four times and reverted (page-count refusals, LO losses). No new lever.
-* **45_cB-01 - `45_char_accuracy` (45 of 244 Google, 2 LO, no attempts in the ledger).** 34/45 is the
-  same text-box loss; 7/45 is the source's own text layer disagreeing. **4/45 is an instrument
-  fault**: `verify_google.py:4539` (`_glyphs`) does not strip `\u200b`, while `norm_text()` (:378)
-  documents that Google's PDF export writes one U+200B per `<w:tab/>` and strips it - so 45 charges
-  a zero-width space its own sibling checks define as not a character. The one-line fix clears 4 of
-  the 45 and makes 0 documents clean. **NOT LANDED**: editing verify_google.py changes the
-  check-code sha, which retires the verdict of all 244 documents - it needs a full Google re-measure
-  in the same run. That is the first thing the next run should pick up.
+> No document became clean this run, and the reason is named: the two landed changes are Stage D
+> (pipeline), not document work. Stage C is open (Google refused 0, LibreOffice refused 0 of 244,
+> snapshot CLEAR, .txt 243 of 244) but the class that holds 51 documents one check from clean is
+> `18_displacement`, and its construct space is exhausted after 67 attempts: the 30 Dec census
+> (FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md) shows 48 of the 51
+> violate the single-run clause with 100-566 pt outlier runs, and the only construct ever to clear a
+> solo-18 document (the linebox arm) costs 29 LibreOffice checks.
+>
+> What this run did instead - two Stage D fixes, both measured and committed:
+>
+> 1. **The LibreOffice store never recorded `docxml`** - 0 of 244 LO records carried it, so
+> `_record_current` could only compare the engine string and every engine change made the whole LO
+> store stale (after the 47_margins attempt-3 landing: google 244/244 current, libreoffice 0/244).
+> `collect_lo` wrote its row through `verify_google.py --json` and never stamped the bytes; the
+> Google half does. Patched `gverify.py` collect_lo to stamp `docxml` over the .docx actually
+> converted (commit 84b9b21e3). Verified on 06_rect_paid_stamp_red_transparent.
+> 2. **Re-measured the LibreOffice half of all 244 documents on the tree engine 5ff76e96bfc1f1db**
+> (`gverify.py --lo-stale`): 244 of 244 current, was 0 of 244. LO clean 76 measured on THIS engine
+> + 0 carried (was 0 measured + 76 carried), 0 refused. Old vs new LO verdicts: 0 worse, 0 better.
+> `regress.py --check` went from **CANNOT CERTIFY** (76 clean documents unmeasured on this engine)
+> to **PASS** (commit 1a7dce016).
+>
+> Also: the report's own self-check flagged the charter line (`FIXER-BRIEF.md` said 242 clean of 244
+> in txt, the store says 243) - fixed with `charter.py --write`; and the two sub-agent findings were
+> renamed so their filenames carry the agent ids.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-30 10:17** |
+| Measured | **2026-12-30 12:25** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -114,21 +86,18 @@ renamed so their filenames carry the agent ids.
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `13_tA-01` | what is the measured cause of 13_text_colours failin | 11:30 | 11:30 | not recorded |
-| `45_cB-01` | what is the measured cause of 45_char_accuracy faili | 11:30 | 11:30 | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 10:55 → running · 36 min |
+| Slot window | 12:02 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 78 |
-| Longest silence | **11.9 min** — from 11:05:19, after `pending.py: reading the pending gate` |
+| Tool beats | 37 |
+| Longest silence | **20.5 min** — from 12:09:55, after `re-measuring the docx table on the tree engine (5ff76e96) - the stamp ` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **24 min of 34 = 70%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **34 min of 39 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -136,9 +105,8 @@ renamed so their filenames carry the agent ids.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `#########` |
-| fix - diagnose and change the engine | **9 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#######` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -159,9 +127,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.

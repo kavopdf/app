@@ -11486,3 +11486,26 @@
 {"t": 1798612733.4950688, "ist": "12:08:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798612740.4387236, "ist": "12:09:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798612795.935595, "ist": "12:09:55", "ev": "beat", "d": "re-measuring the docx table on the tree engine (5ff76e96) - the stamp is stale and the gate refuses every commit"}
+{"t": 1798614028.4298186, "ist": "12:30:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614037.5643282, "ist": "12:30:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614044.4715264, "ist": "12:30:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614053.8067827, "ist": "12:30:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614062.9642205, "ist": "12:31:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614069.88294, "ist": "12:31:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614078.9092448, "ist": "12:31:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614085.7330778, "ist": "12:31:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614097.422834, "ist": "12:31:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614106.5879793, "ist": "12:31:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614113.5231798, "ist": "12:31:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614122.7297103, "ist": "12:32:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614131.9410179, "ist": "12:32:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614138.9425325, "ist": "12:32:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614147.9549937, "ist": "12:32:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614154.839955, "ist": "12:32:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614168.1441228, "ist": "12:32:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614180.038838, "ist": "12:33:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614187.3841271, "ist": "12:33:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614709.0295756, "ist": "12:41:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798614709.0581267, "ist": "12:41:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798614752.8536596, "ist": "12:42:32", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798614752.8869884, "ist": "12:42:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
