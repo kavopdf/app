@@ -54,6 +54,73 @@ def _compiles(name):
         return False, "%s: %s" % (type(e).__name__, str(e)[:80])
 
 
+# THE IMPORT PROBE - the half of the detector that was blind.
+#
+# Measured 30 Dec 2026, this slot: `selfcheck.py` printed "221 tool(s), 5 start, 0 do not".
+# The gate that decides whether a tool is started at all is `"--help" not in _src` - a
+# substring search over the source, comments included - and 216 of 221 tools do not contain
+# it. So the detector examined 5 tools, 2.3 % of the directory, and answered "0 do not" about
+# the other 216 having never run them: the one question this file exists to answer ("is a
+# tool broken?") was answered over 5 files.
+#
+# The 25 Dec lesson stands - running a tool's main has side effects (step.py --help claimed
+# the slot) - so this does NOT run main. It IMPORTS the module in its own process with
+# sys.argv cleared, so `if __name__ == "__main__":` never fires and a tool that reads
+# sys.argv[1] at module level raises IndexError instead of doing its job. Measured on this
+# tree: 208 of 221 import clean, 10 raise on argv or a missing path (UNKNOWN, not broken),
+# and 1 - tail-check-probes.py, `KeyError: '42_alignment_mix'` at line 55 - is genuinely
+# broken and was invisible to the detector until now.
+_IMPORT_PROBE = (
+    "import importlib.util, os, sys\n"
+    "d = os.environ.get('P2W_SELFCHECK_DIR')\n"
+    "if d and d not in sys.path: sys.path.insert(0, d)\n"
+    "sys.argv = ['_selfcheck_probe']\n"
+    "spec = importlib.util.spec_from_file_location('_selfcheck_probe',"
+    " os.environ['P2W_SELFCHECK_PROBE'])\n"
+    "m = importlib.util.module_from_spec(spec)\n"
+    "spec.loader.exec_module(m)\n"
+)
+
+
+def _imports(name):
+    """(ok, detail). Import the module in its own process; a raise at import is a broken tool.
+
+    True  - imported with no exception (the tool still may need arguments to run).
+    None  - could not be judged: argv or the environment, not a defect.
+    False - it raises on its own import, with no argument in sight. Broken.
+    """
+    env = dict(os.environ)
+    env["P2W_SELFCHECK_PROBE"] = os.path.join(HERE, name)
+    env["P2W_SELFCHECK_DIR"] = HERE
+    try:
+        p = subprocess.run([sys.executable, "-c", _IMPORT_PROBE], capture_output=True, text=True,
+                           timeout=TIMEOUT, cwd=os.path.dirname(os.path.dirname(HERE)), env=env)
+    except subprocess.TimeoutExpired:
+        return None, "import did not finish in %ds - slow, or it does work at module level" % TIMEOUT
+    except Exception as e:
+        return None, "%s: %s" % (type(e).__name__, str(e)[:80])
+    if p.returncode == 0:
+        return True, ""
+    _err = p.stderr or ""
+    _last = (_err.strip().splitlines() or [""])[-1]
+    # A TOOL THAT READS sys.argv[1] AT MODULE LEVEL IS FRAGILE ABOUT ARGUMENTS, NOT BROKEN.
+    # The probe clears argv on purpose, so the IndexError it causes is the probe's own doing.
+    if "sys.argv" in _err:
+        return None, _last[:100]
+    # A TOOL THAT EXITS WITHOUT A TRACEBACK IS ANSWERING A BAD ARGUMENT, NOT CRASHING - the same
+    # rule the --help path below already applies. Measured this run: screen.py calls
+    # `sys.exit(main(sys.argv))` at module level, so the probe ran its main and it exited 2 with a
+    # usage message. That is the tool refusing an argument, not a defect.
+    if "Traceback (most recent call last)" not in _err:
+        return None, (_last or "exit %d on import, no traceback" % p.returncode)[:100]
+    for _m in ("FileNotFoundError", "IsADirectoryError", "PermissionError", "Errno 11",
+               "can't start new thread", "Resource temporarily unavailable", "unable to create",
+               "newosproc"):
+        if _m in _last:
+            return None, _last[:100]
+    return False, (_last or "exit %d on import" % p.returncode)[:120]
+
+
 def run_one(name):
     """(ok, detail). A tool is broken when it cannot parse or cannot even start.
 
@@ -98,6 +165,12 @@ def run_one(name):
     # selfcheck run (measured 09:28:28, 09:28:35, 09:28:45 - one beat per run). Only a source that
     # names `--help` itself is asked.
     if "--help" not in _src:
+        # NOT ASKED IS NOT UNEXAMINED. The compile check above runs on every file; this adds the
+        # import check, which is the only other question that can be asked of a tool without
+        # running its main. A tool that raises on import is broken however it is invoked.
+        _ok, _why = _imports(name)
+        if _ok is False:
+            return False, "raises on import: " + _why
         return None, "does not answer --help (no --help in source) - not started, main not run"
     try:
         p = subprocess.run([sys.executable, path, "--help"], capture_output=True, text=True,

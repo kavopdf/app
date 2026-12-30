@@ -33,6 +33,9 @@ def doc(fn, w=595, h=842):
 
 
 def claim(name, cond, detail=""):
+    if cond is None:
+        print("skip %s%s" % (name, ("  [%s]" % detail) if detail else ""))
+        return
     print("%-4s %s%s" % ("ok" if cond else "FAIL", name, ("  [%s]" % detail) if detail else ""))
     if not cond:
         BAD.append(name)
@@ -40,6 +43,14 @@ def claim(name, cond, detail=""):
 
 def verdict(a, b, check):
     r = V.compare(a, b)
+    # A RETIRED CHECK CANNOT BE PROBED, AND IT MUST NOT RAISE.
+    # 42_alignment_mix was retired (verify_google.py:4159). This file went on asking for it and
+    # raised `KeyError: '42_alignment_mix'` at import, so it had not run at all since the
+    # retirement - and selfcheck.py could not see it, because selfcheck never imported anything
+    # (fixed 30 Dec: selfcheck now imports every tool). A claim about a check that no longer
+    # exists is SKIPPED, not PASSED and not FAILED.
+    if check not in r["checks"]:
+        return None, "%s is retired - not in the check universe" % check
     c = r["checks"][check]
     return (check in r["failed"]), c
 
@@ -53,7 +64,8 @@ def lines(n):
 
 
 fired, c = verdict(doc(lines(24)), doc(lines(16)), "42_alignment_mix")
-claim("42: 24 left lines vs 16 left lines, same alignment -> PASS", not fired, str(c))
+claim("42: 24 left lines vs 16 left lines, same alignment -> PASS",
+      None if fired is None else not fired, str(c))
 
 def pricelist(right):
     def f(p):
@@ -67,7 +79,7 @@ def pricelist(right):
 fired, c = verdict(doc(pricelist(True)), doc(pricelist(False)), "42_alignment_mix")
 claim("42: right-aligned amounts -> flush left -> FAIL", fired, str(c))
 fired, c = verdict(doc(pricelist(True)), doc(pricelist(True)), "42_alignment_mix")
-claim("42: identical price list -> PASS", not fired, str(c))
+claim("42: identical price list -> PASS", None if fired is None else not fired, str(c))
 
 # ---------------------------------------------------------------- 43_within_10pt_x
 def body(dx=0.0):
@@ -147,7 +159,7 @@ for gone in ("11_bold_runs", "16_numeric_runs", "21_median_dx"):
     claim("%s is out of the universe" % gone, gone not in ids)
 for kept in ("01_page_count", "13_text_colours", "27_text_off_page", "28_clipped_at_edge",
              "34a_span_size_match", "34b_span_colour_match", "34c_span_weight_match",
-             "36_underline_rules", "38_list_markers", "42_alignment_mix", "43_within_10pt_x"):
+             "36_underline_rules", "38_list_markers", "43_within_10pt_x"):
     claim("%s is still in the universe" % kept, kept in ids)
 
 # 16's two blind spots, measured on the predicate it used (kept here so the retirement
