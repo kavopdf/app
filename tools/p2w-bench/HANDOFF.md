@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 04:00 |
-| ended | still running |
-| how it ended | - |
+| ended | 04:43 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| StagA-01 | Stage D | A | audit of stale docx-stamp claims after the catch-up: measure_gate READ | 12:56 | 12:44 | running |  |
-| 18_dB-05 | 18_displacement | B | read HYPOTHESES.md + recent FINDINGS for Stage C candidates: 18_displa | 12:56 | 12:47 | landed | discriminant is document type not a mechanism; displacement is page-wide same sign in/out of cells 34 of 34; exact-line lead refuted by measurement |
 | 18_dA-08 | 18_displacement | A | does dropping the 9.5pt floor in the AUTO branch of the box-exact arm  | 15:51 | 15:40 | landed | FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md |
 | 18_dB-06 | 18_displacement | B | audit the attempt 71 landing against the store and the gates | 15:51 | 15:40 | landed | FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md |
 | 18_dA-01 | 18_displacement | A | which face carries the out-of-tolerance runs of the 50 solo-18 documen | 16:45 | 16:23 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | txtB-01 | txt | B | is the .txt ratchet gated or inert - RATCHET-TXT.json STALE MARKS | 01:37 | inert: txt_rank exits 3 and skips the whole comparison, txt_gate printed the warning and returned 0, gverify discards its output. Fixed this run: score_rc carried to the exit code, marks reset to 2721671832e0 (0 worse / 4 better) | running |  |
 | 18_dA-07 | 18_displacement | A | does the Courier New auto-branch box account for legal-pleading-us-01' | 02:47 | 02:05 | running |  |
 | 18_dB-10 | 18_displacement | B | what is the blast radius of widening the auto-branch box-exact face ta | 02:47 | 02:05 | running |  |
+| 18_dA-12 | 18_displacement | A | is there a document-visible predicate separating attempt 86's two lose | 04:43 | 04:15 | running |  |
+| 18_dB-11 | 18_displacement | B | is there a document-level predicate (page fullness, max font, anchors) | 04:43 | 04:55 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:00` agent deployed: 18_displacement / A - are the 50 solo-18 gverify records current against the engine in the tree
-- `20:01` agent deployed: 18_displacement / B - census of the empty spacer paragraph before the first table across the 50 solo-1
 - `20:01` agent landed: 18_displacement / A -> FINDINGS/30DEC-SUBAGENTS-THE-50-SOLO-18-ARE-CURRENT-AND-43-CARRY-THE-TABLE-SPACER-30DEC-fixer.md
 - `20:01` agent landed: 18_displacement / B -> FINDINGS/30DEC-SPACER-CENSUS-50-SOLO-18.csv
 - `20:45` attempt 78 on 18_displacement -> reverted (1/244 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:47` agent deployed: 18_displacement / B - what is the blast radius of widening the auto-branch box-exact face table
 - `03:25` attempt 85 on 18_displacement -> reverted (34/244 moved)
 - `04:31` attempt 86 on 18_displacement -> reverted (34/244 moved)
+- `04:43` agent deployed: 18_displacement / A - is there a document-visible predicate separating attempt 86's two losers (300_pr
+- `04:43` agent deployed: 18_displacement / B - is there a document-level predicate (page fullness, max font, anchors) separatin
 
 ## Where the rest of the state lives
 
