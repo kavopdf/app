@@ -12200,3 +12200,4 @@
 {"t": 1798650499.6640167, "ist": "22:38:19", "ev": "beat", "d": "p2w.py: scoring 333_datasheet_spec_tables (6 in this pass)"}
 {"t": 1798650513.0673802, "ist": "22:38:33", "ev": "beat", "d": "p2w.py: scoring 335_msds_safety_data_sheet (8 in this pass)"}
 {"t": 1798650524.9471986, "ist": "22:38:44", "ev": "beat", "d": "p2w.py: scoring 340_bill_of_lading (10 in this pass)"}
+{"t": 1798650595.8679028, "ist": "22:39:55", "ev": "beat", "d": "p2w.py: scoring 342_packing_list (2 in this pass)"}
