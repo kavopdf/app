@@ -82,3 +82,26 @@ clean (42 before, 42 after). Engine `git checkout`, store rows restored, corpus 
 
 * releases: `p2w-att88-dvs-nolo-31dec`
 * moved list: `/scratch/work/att88_moved.txt`; HEAD docx hashes `/scratch/work/head_hashes.json`
+
+## 5. The two sub-agents (both deployed this run, both answered)
+
+**Agent A — "is there a document-visible predicate separating attempt 86's two losers?"** Rebuilt the
+36-document set from the build (diffed `word/document.xml` HEAD vs attempt-86 arm: exactly 36 moved),
+measured 25 features over them and searched 912 atomic threshold predicates plus all 2-term ANDs and
+ORs. **Verdict: no predicate.** No single feature and no 2-term combination separates
+{300_prescription_rx, 334_patent_document} from the other 34. The only zero-false-positive atom is
+`max w:sz >= 52 half-points` (26 pt), which catches 300 alone.
+
+**Agent B — "is there a document-level predicate that separates 300_prescription_rx from the other
+35 that took attempt 88's construct?"** Measured 47 features over the 36 from the source PDFs, the
+att88 .docx and a LibreOffice render; swept 751 threshold atoms. **Verdict: no mechanism-shaped
+predicate.** 300's source has **39.4 pt** of free paper below its last ink (lowest ink bottom 802.5 of
+841.9) — **11th of 36 ascending; 10 of the other 35 have less free paper** (350_question_paper 4.6 pt)
+and did not refuse. The trailing text-less 1 pt anchor paragraph is shared by 5 others (303, 315, 361,
+363, 365). LibreOffice renders all 36 att88 .docx to 1 page. The only zero-false-positive atoms are
+coincidences (`max font >= 25 pt`, `n_sz_ge52 >= 1`, `last_anchor_para_index >= 48`). What differs is a
+render quantity: 300 has the largest HEAD Google med_dy of the 36 (65.5 pt) and the largest residual
+after the construct (+28.4 pt). The tightest mechanism-shaped guard (`trailing 1 pt anchor-only
+paragraph AND < 40 pt free`) still catches 361_product_catalogue_grid.
+
+Files: `att88_36_features.csv`, `att88_docx_predicates.md` (returned by agent B).
