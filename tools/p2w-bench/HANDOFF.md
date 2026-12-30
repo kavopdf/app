@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 111 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-05 | 18_displacement | A | what is the still-untested mechanism behind the residual displacement  | 04:31 | A: box-exact arm fires only on 3 DejaVu faces; 28 solo docs carry no DejaVu run (21 Arial/TNR cell paragraphs 6.5-9.0 pt) -> became attempt 67 | running |  |
-| txtA-01 | txt | A | why do Prakashan_Print_Fidelity_Handbook and eq-inline-01 fail t01_wor | 04:31 | B: eq-inline-01 loses 19 tokens incl 3 drawn lines also missing from the docx; Prakashan 57 boundary disagreements; dropping '.' from BARE_DELIMS takes 57->50 lost, still FAIL - no TxtWriter-only change clears either | running |  |
 | 18_dA-06 | 18_displacement | A | what mechanism or construct has not yet been tried on 18_displacement  | 05:58 | 05:44 | running |  |
 | txtB-02 | txt | B | is there a route to clearing t01_word_accuracy on the two remaining .t | 05:59 | 05:44 | landed | FINDINGS/30DEC-47_MARGINS-ATT3-THE-LEAD-TAB-EXCLUDED-THE-PARAGRAPHS-FIRST-RUN-30DEC-fixer.md |
 | t01_B-01 | t01_word_accuracy | B | is the narrow empty-ToUnicode fallback a route to Prakashan t01_word_a | 10:29 | landed: at most +1 clean, screen first - 43 empty-dest bfchar entries on Prakashan, but the arm is new code (no bfchar parsing exists) and the instrument hard-fails when declared==drawn; corpus PDFs not in the clone so the firing count is UNMEASURED - FINDINGS/30DEC-TXT-PRAKASHAN-EMPTY-TOUNICODE-BLAST-RADIUS-30DEC-agent.md | running |  |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | 18_dB-03 | 18_displacement | B | is the committed Google measurement store current against the tree bui | 21:50 | 21:35 | running |  |
 | 18_dA-10 | 18_displacement | A | verify the classpick ceiling of 49 from the store and the skip ledger | 23:26 | 23:20 | running |  |
 | 18_dB-04 | 18_displacement | B | trace 334_patent_document's 25.93 pt out-run to a construct in DocxWri | 23:26 | 23:25 | running |  |
+| 18_dA-11 | 18_displacement | A | does the 1.00 pt body-to-heading w:before step generalise across the 5 | 00:03 | 23:30 | running |  |
+| 18_dB-08 | 18_displacement | B | what is the ceiling of the untried between-rows rule-carrier family fo | 00:03 | 23:40 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:51` agent landed: 18_displacement / A -> FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md
-- `15:51` agent landed: 18_displacement / B -> FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md
-- `15:52` agent landed: 18_dA-08 /  -> FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md
 - `15:52` agent landed: 18_dB-06 /  -> FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md
 - `16:45` agent deployed: 18_displacement / A - which face carries the out-of-tolerance runs of the 50 solo-18 documents
 - `16:45` agent deployed: 18_displacement / B - why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch arm
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:50` agent deployed: 18_displacement / B - is the committed Google measurement store current against the tree build
 - `23:26` agent deployed: 18_displacement / A - verify the classpick ceiling of 49 from the store and the skip ledger
 - `23:26` agent deployed: 18_displacement / B - trace 334_patent_document's 25.93 pt out-run to a construct in DocxWriter
+- `23:58` attempt 81 on 18_displacement -> reverted (0/244 moved)
+- `00:03` agent deployed: 18_displacement / A - does the 1.00 pt body-to-heading w:before step generalise across the 50 solo-18 
+- `00:03` agent deployed: 18_displacement / B - what is the ceiling of the untried between-rows rule-carrier family for the 50 s
 
 ## Where the rest of the state lives
 

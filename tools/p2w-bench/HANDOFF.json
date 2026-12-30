@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-05",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "what is the still-untested mechanism behind the residual displacement and does a docx-visible predicate separate gainers from losers",
-   "expected": "A: box-exact arm fires only on 3 DejaVu faces; 28 solo docs carry no DejaVu run (21 Arial/TNR cell paragraphs 6.5-9.0 pt) -> became attempt 67",
-   "deployed": "04:31",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-30T04:31"
-  },
-  {
-   "id": "txtA-01",
-   "class": "txt",
-   "angle": "A",
-   "question": "why do Prakashan_Print_Fidelity_Handbook and eq-inline-01 fail t01_word_accuracy and what txt-writer change would clear one",
-   "expected": "B: eq-inline-01 loses 19 tokens incl 3 drawn lines also missing from the docx; Prakashan 57 boundary disagreements; dropping '.' from BARE_DELIMS takes 57->50 lost, still FAIL - no TxtWriter-only change clears either",
-   "deployed": "04:31",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-30T04:31"
-  },
-  {
    "id": "18_dA-06",
    "class": "18_displacement",
    "angle": "A",
@@ -268,6 +246,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-30T23:26"
+  },
+  {
+   "id": "18_dA-11",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "does the 1.00 pt body-to-heading w:before step generalise across the 50 solo-18 docs",
+   "expected": "23:30",
+   "deployed": "00:03",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-31T00:03"
+  },
+  {
+   "id": "18_dB-08",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "what is the ceiling of the untried between-rows rule-carrier family for the 50 solo-18 docs",
+   "expected": "23:40",
+   "deployed": "00:03",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-31T00:03"
   }
  ],
  "context": "30 Dec 12:xx fixer: the pipeline was UNCLAIMABLE at the start of this slot - regress.py --check refused every commit on main because ENGINE-STAMP.json said docx 6766bc0114fdab3b (a08bc71f1's build) while the tree hashes 5ff76e96bfc1f1db (d23f6d70a). Cause: a08bc71f1 edited PdfToWord.java and stamped docx WITHOUT re-measuring RANKING.csv; regress.py:_newer_than_engine compared commit times, and an uncommitted engine edit does not move that time. Fixed both: (1) re-measured the whole corpus on the tree engine (corpus-convert warm, measure-parallel -j3 x3 = 243/243, benchmarks/gate.py published RANKING.csv + STATE.json, regress.py --stamp --only docx) - 1 of 244 share5 moved, 392_statistical_console_output 1.68 -> 1.57 (better), no regressions; (2) regress.py:_newer_than_engine now returns False when any of the format's engine sources is modified/staged/untracked (STATE.json is the only evidence for a dirty engine). Commits 3467606a8 and ad4d59fad. Numbers after: Google clean 39 of 244, LibreOffice 76, refused 0/0 both, .txt 243 of 244 clean, snapshot CLEAR, gate PASS, measure_gate READY. No document became clean this run - the work was unblocking the gate.",
@@ -381,21 +381,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 111 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.",
  "next_class": "",
  "notes": [
-  {
-   "at": "18:38",
-   "text": "attempt 61 on 18_displacement -> reverted (0/48 moved)"
-  },
-  {
-   "at": "18:39",
-   "text": "agent deployed: 18_displacement / A - census of the 48 solo-18 docs: is the cell line box the mechanism"
-  },
-  {
-   "at": "18:39",
-   "text": "agent deployed: 18_displacement / B - what has been tried on the ruled-row sub-class and what is untried"
-  },
   {
    "at": "18:39",
    "text": "agent landed: 18_displacement / A -> FINDINGS/29DEC-CELL-AUTO-BOX-MOVES-DISPLACEMENT-BUT-CLEARS-NOTHING-AND-THE-SZ-PROBE-REFUTES-RULE-WIDTH-29DEC-fixer.md"
@@ -623,6 +611,18 @@
   {
    "at": "23:26",
    "text": "agent deployed: 18_displacement / B - trace 334_patent_document's 25.93 pt out-run to a construct in DocxWriter"
+  },
+  {
+   "at": "23:58",
+   "text": "attempt 81 on 18_displacement -> reverted (0/244 moved)"
+  },
+  {
+   "at": "00:03",
+   "text": "agent deployed: 18_displacement / A - does the 1.00 pt body-to-heading w:before step generalise across the 50 solo-18 "
+  },
+  {
+   "at": "00:03",
+   "text": "agent deployed: 18_displacement / B - what is the ceiling of the untried between-rows rule-carrier family for the 50 s"
   }
  ],
  "plan": "",

@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-30 22:04
+# Fixer report - 2026-12-30 23:17
 
 ```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 22:04 → running IST · 1h 23m**
+**31 Dec 2026 · slot 23:17 → running IST · 46 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **41** |
 | **Clean - every check offered, derived by truthnow.py** | **41** of 244 |
 | Engine the count describes | 49ac8ef1d5b9c21b |
-| Age of that measurement | 60 min |
+| Age of that measurement | 97 min |
 | Clean across **all** engines | **41** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify-lo: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-27T11:38:06 (78 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (79 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.03%** — mean 6.71 → 14.71 |
@@ -42,15 +42,18 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 23:14 | **kept** | None/None | attempt 81 (30 Dec, this run): THE BOX-EXACT FACE TABLE WIDENED TO THE SUBSTITUTED FACES, SCOPED TO THE ARM'S WIDENED DOCUMENT SCOPE. DocxWriter.boxExactExactEm now returns Arial 1.1499 / Times New Roman 1.1499 / Courier New 1.1328 where boxExactWideOnly && boxExactWideFaceOk (no anchored text, no w |
+| 23:58 | **reverted** | 0/244 | attempt 82 (30 Dec, this run; measured on engine 617f6a1e08ffe11c, before the concurrent attempt 81 landed the flow face-table widening): THE SUBSTITUTED-FACE CELL WHITELIST SCOPED TO THE ONE-SHEET DOCUMENT. Attempt 67 widened boxExactCellEm's face whitelist to Arial/TNR/Courier/Georgia/Calibri/Helv |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # What moved, and why
 >
@@ -91,9 +94,8 @@
 >
 > The ceiling is no longer 49: with `18_displacement` open again classpick prints ceiling 244 of 244
 > and 0 documents held back by a skipped class.
-
-### The run before this one said
-
+>
+>
 > # Why nothing moved this run
 >
 > **Stage C. Google refused 0 of 244, LibreOffice refused 0 of 244, GATE-SNAPSHOT CLEAR.
@@ -483,8 +485,8 @@
 > Accounts share 19% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 19% of their significant words - a different account (the cut is 50%).
-
-Accounts share 15% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 15% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -501,19 +503,19 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-10` | verify the classpick ceiling of 49 from the store an | 23:26 | - | - |
-| `18_dB-04` | trace 334_patent_document's 25.93 pt out-run to a co | 23:26 | - | - |
+| `18_dA-11` | does the 1.00 pt body-to-heading w:before step gener | 00:03 | - | - |
+| `18_dB-08` | what is the ceiling of the untried between-rows rule | 00:03 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 22:04 → running · 1h 23m |
+| Slot window | 23:17 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 215 |
-| Longest silence | **20.6 min** — from 22:10:26, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **36 min of 82 = 45%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 78 |
+| Longest silence | **25.5 min** — from 23:26:50, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **32 min of 44 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -521,14 +523,9 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **18 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 02m** | `#################` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 66 min, found dead, no beat`
-- `attempt 81 LANDED in tree: widened face table scoped to no-anchored-text and no-table; checkbox-blank-05 CLEAN`
+| setup - claim, housekeeping, reading the gate | **10 min** | `######` |
+| build - compiling the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -541,9 +538,9 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 111 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
+**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 110 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 111 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
