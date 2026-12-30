@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 73,
+  "attempts": 74,
   "first_seen": null,
   "history": [
    {
@@ -1187,10 +1187,15 @@
     "outcome": "reverted",
     "reason": "attempt 74 (30 Dec, this run): THE AUTO-PAGE LINE OVER-READ CHARGE CORRECTED - pageSpacingTw(pg, ctx.autoPage) = spacingTw(pg) - autoLineOverTw(pg), i.e. an auto-construct paragraph written w:line=240 lineRule=auto is charged the face's own line box (em*size) instead of 240 twips. On 334_patent_document the phantom 81 pt of page height put the model at 17268 tw against a 16836 budget, the squeeze ladder re-laid the sheet at f=0.97146 and the last paragraph landed at 760.35 where the page drew 781.89 (Google -25.93 pt). 35 of 244 word/document.xml moved, ALL 35 measured in Google and LO (release p2w-att74-autoline-30dec, suffix att74autoline30decA). GOOGLE: 3 DOCUMENTS BECAME PAGE-COUNT REFUSED - 300_prescription_rx 45/47 ok -> refused (2 pages for 1), 332_bom_on_drawing 44/47 ok -> refused, 52_one_cm_margin_wide_body 40/42 ok -> refused: the squeeze the correction removes was what kept them on one sheet. Also 334_patent_document 41/42 -> 40/42 (lost 59_shape_anchor) and 382_architecture_diagram 40/42 -> 39/42 (lost 59_shape_anchor); gains: 350_question_paper +23_line_pitch (39->40), academic-paper-ieee-2col-abstract 39/47 -> 41/47 (+23_line_pitch,+26_text_overlap), journal-2col-with-footnotes 38->39 (+23_line_pitch), table-inside-two-column-page 45->46 (+23_line_pitch). LO: 16_right_aligned +18_displacement (41->42), 22_invoice_four_columns +18_displacement (41->42), 334 40/42 -> 42/42, 340 +23_line_pitch +59_shape_anchor (39->41), 343 +59_shape_anchor, 394 +18_displacement (40->41), 403 +18_displacement +25_invisible_text (39->41), 55_sidebar_box_beside_body 40/42 -> 42/42, 373_leave_application_form 47/47 -> 45/47 (lost 18_displacement, 59_shape_anchor), 350 lost 23_line_pitch. Google: 3 new refusals, 2 checks lost, 4 checks gained, 0 CLEAN -> REFUTED AND REVERTED. FINDING: the auto-rewrite page model over-reads w:line=240 for sub-10.4 pt type by (240 - em*size*20) twips a line, and on 3 documents that over-read was the only thing squeezing the page onto one sheet - so the correction needs a scope that keeps those 3 squeezed, which is not docx-visible from the over-read alone. DocxWriter restored, engine 617f6a1e08ffe11c rebuilt, 244/244 reconverted, 0 of 244 differ from HEAD, both stores restored from git. Google clean 40 of 244, LO 76 of 244, refused 0/0 both, txt 243 of 244.",
     "total": 244
+   },
+   {
+    "at": "2026-12-30 18:35",
+    "outcome": "reverted",
+    "reason": "attempt 75 (30 Dec, this run): arm15 (insideH -> per-cell w:pBdr on each cell's last paragraph) re-measured on 303_discharge_summary - the one document whose drift HYPOTHESES.md calls exactly 4 ruled rows x 0.70 pt. Byte edit on the HEAD build (release p2w-att75-arm15probe-30dec, suffix att75arm15probe, 4 rows given pBdr, insideH=none), one live Google render: 46/47 -> 46/47, n_out 37 -> 37, med_dy 15.0 -> 12.0, worst_dy 15.6 -> 15.0. The ruled-row charge is REAL and is exactly 3.0 pt (4 x 0.75) - and it is 3 of the 15 pt this document carries. The other 12 pt is already there at the table header (out_runs top: Medicine/Dose/Frequency/Duration at +14.96), i.e. above the table, not in it. So arm15 cannot clear this class and the ruled-row charge is not its dominant term."
    }
   ],
   "last": "30 Dec 17:47",
-  "last_attempt": "2026-12-30T11:11Z",
+  "last_attempt": "2026-12-30T13:05Z",
   "last_engine": "939dea2b5",
   "last_moved": 35,
   "last_moved_from": "google",
@@ -1267,6 +1272,7 @@
    "kept",
    "reverted",
    "kept",
+   "reverted",
    "reverted",
    "reverted",
    "reverted"
