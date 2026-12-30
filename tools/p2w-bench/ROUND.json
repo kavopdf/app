@@ -1,7 +1,7 @@
 {
-  "baseline_doing": "p2w.py: scoring table-of-contents-dot-leader (2 in this pass)",
-  "baseline_doing_since": 1798620416.6493578,
-  "baseline_last_beat": 1798620416.6493583,
+  "baseline_doing": "p2w.py: scoring table-with-no-header-row (4 in this pass)",
+  "baseline_doing_since": 1798620430.1412928,
+  "baseline_last_beat": 1798620430.1412933,
   "baseline_started": 1798619849.3853855,
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
