@@ -12184,3 +12184,4 @@
 {"t": 1798650249.6936784, "ist": "22:34:09", "ev": "beat", "d": "p2w.py: scoring 29_dot_leaders_txtpos (4 in this pass)"}
 {"t": 1798650259.099772, "ist": "22:34:19", "ev": "beat", "d": "attempt 81 LANDED in tree: widened face table scoped to no-anchored-text and no-table; checkbox-blank-05 CLEAN (Google 40->41), 412/416 39->41, 602 39->40, 417 same, 0 worse, 0 refused; now re-measuring the docx table on the new engine to earn the stamp"}
 {"t": 1798650302.5272968, "ist": "22:35:02", "ev": "beat", "d": "p2w.py: scoring 300_prescription_rx (2 in this pass)"}
+{"t": 1798650316.0885196, "ist": "22:35:16", "ev": "beat", "d": "p2w.py: scoring 302_radiology_report (4 in this pass)"}
