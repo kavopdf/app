@@ -1,27 +1,6 @@
 [
  {
   "agents": [
-   "encodingA: is the txt gate's rows metric a false refusal on ",
-   "stampB: is there a rotation arm that clears 35_rotation insi"
-  ],
-  "attempts": 2,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "01:34",
-  "ended_ts": 1798315457.725565,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "00:56",
-  "started_ts": 1798313177.9365149,
-  "ended_how": "released the slot itself (forced)",
-  "ended_source": "its own release",
-  "duration_min": 38.0,
-  "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "stamA-01",
    "stamB-01"
   ],
@@ -1254,6 +1233,27 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 66.4,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-05",
+   "18_dB-09"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "00:43",
+  "ended_ts": 1798658031.4336905,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "00:17",
+  "started_ts": 1798656427.5779667,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 26.7,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
