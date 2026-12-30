@@ -679,12 +679,46 @@ def _pick(fmt, rot, dead):
     # returned the class unchanged on every call, so the .txt turn was spent on a row the ledger had
     # closed. A class in the dead set is left whatever the attempt count says.
     if cur in dead and cur in names:
-        _nxt = next((n for n in names if n not in dead), None)
+        # MOVE TO A CLASS THAT CAN FINISH A DOCUMENT, NOT TO THE NEXT OPEN NAME IN THE LIST.
+        #
+        # Measured 30 Dec 18:20: 18_displacement was in the dead set (its last three attempts after
+        # the last landing were all reverted), so this block moved the rotation to the next open
+        # name in the by_expected_fixes order - `51_field_values`, score 0.23 against
+        # 18_displacement's 12.86. Its one document fails 23 checks, so no fix of that class can
+        # make it clean: its SOLO is 0 and it is the only class in the .docx half with SOLO > 0 that
+        # is 18_displacement's 50. The rotation parked the slot on a class whose completion value is
+        # zero while 50 documents were one 18_displacement away from clean.
+        #
+        # A class with SOLO 0 cannot move the clean count at all. While one with SOLO > 0 is open it
+        # is the only class a run may spend its attempts on; and when every such class is spent, the
+        # spent one is still the only work there is - returning it says so, and a class with SOLO 0
+        # is never the answer. `SOLO` is read from the same current store by_expected_fixes uses.
+        _nxt = next((n for n in names if n not in dead and SOLO.get(n, 0) > 0), None)
         if _nxt:
             return _nxt, ("%s is dead and the rotation may not stay on it: %s | moving to the next "
-                          "open class in the .%s half: %s, %d documents"
-                          % (cur, dead[cur], fmt, _nxt, docs.get(_nxt, 0))), \
+                          "open class in the .%s half that can finish a document: %s, %d documents, "
+                          "%d one check from clean"
+                          % (cur, dead[cur], fmt, _nxt, docs.get(_nxt, 0),
+                             SOLO.get(_nxt, 0))), \
                    {"class": _nxt, "since": now_str()}
+        _solo = sorted(((SOLO.get(n, 0), n) for n in names), reverse=True)
+        if _solo and _solo[0][0] > 0:
+            _best = _solo[0][1]
+            if _best != cur:
+                return _best, ("%s is dead and the rotation may not stay on it: %s | but no OPEN "
+                               "class in the .%s half has a document its check alone can finish "
+                               "(SOLO > 0). %s is the only class that can move the clean count: %d "
+                               "documents, %d one check from clean. Back to it - the run must bring "
+                               "a construct that has not been tried, not rotate to a class that "
+                               "cannot finish anything."
+                               % (cur, dead[cur], fmt, _best, docs.get(_best, 0),
+                                  SOLO.get(_best, 0))), \
+                       {"class": _best, "since": now_str()}
+            return cur, ("%s is dead (%s) but it is the only class in the .%s half with a document "
+                         "its check alone can finish: %d documents, %d one check from clean. No open "
+                         "class can move the clean count, so the rotation stays here and the run "
+                         "must bring a construct that has not been tried."
+                         % (cur, dead[cur], fmt, docs.get(cur, 0), SOLO.get(cur, 0))), rot
 
     # ANY OPEN LEAD, ON ANY CLASS, OUTRANKS THE ROTATION. See open_leads() for why.
     _leads = open_leads()
@@ -732,16 +766,35 @@ def _pick(fmt, rot, dead):
                      % (cur, docs[cur], fmt)), rot
 
     if n >= MIN_ATTEMPTS_FOR_A_VERDICT and moved == 0:
+        # ROTATE TO A CLASS THAT CAN FINISH A DOCUMENT, NOT TO THE NEXT NAME IN THE LIST.
+        #
+        # Measured 30 Dec 18:20: 18_displacement had 73 attempts and moved 0 in the last run, so the
+        # rotation stepped to the next name in the by_expected_fixes order - `51_field_values`,
+        # score 0.23 against 18_displacement's 12.86. Its one document fails 23 checks, so no fix of
+        # that class can make it clean: SOLO is 0. The rotation therefore parked the slot on a class
+        # whose completion value is zero while 50 documents were one 18_displacement away from clean.
+        # A class with SOLO 0 cannot move the clean count at all; while one with SOLO > 0 is open it
+        # is the only class a run may spend its attempts on. `SOLO` is read from the same current
+        # store `by_expected_fixes` uses, so the two cannot disagree.
         i = names.index(cur)
-        nxt = cur
+        nxt = None
         for step in range(1, len(names) + 1):
             cand = names[(i + step) % len(names)]
-            if cand not in dead:
+            if cand in dead:
+                continue
+            if SOLO.get(cand, 0) > 0:
                 nxt = cand
                 break
+        if nxt is None:
+            return cur, ("%s had %d attempt(s) since %s and moved 0 documents, but no other class in "
+                         "the .%s half has a document this check alone can finish (SOLO > 0) - staying "
+                         "on %s: %d document(s), %d of them one check from clean. Rotating to a class "
+                         "with SOLO 0 spends the run where no fix can make a document clean."
+                         % (cur, n, since, fmt, cur, docs[cur], SOLO.get(cur, 0))), rot
         return nxt, ("%s had %d attempt(s) since %s and moved 0 documents - rotating to the next "
-                     "biggest in the .%s half: %s, %d documents"
-                     % (cur, n, since, fmt, nxt, docs[nxt])), \
+                     "class in the .%s half that can finish a document: %s, %d documents, %d one "
+                     "check from clean"
+                     % (cur, n, since, fmt, nxt, docs[nxt], SOLO.get(nxt, 0))), \
                {"class": nxt, "since": now_str()}
 
     # LEVERAGE. A small class that is trickling must not hold a large one hostage.
@@ -768,6 +821,24 @@ def _pick(fmt, rot, dead):
                    {"class": big, "since": now_str()}
 
     if n == 0:
+        # A CLASS WITH SOLO 0 CANNOT FINISH A DOCUMENT, AND "NOTHING RECORDED YET" HOLDS IT FOR EVER.
+        # Measured 30 Dec 18:20: the rotation was set to 51_field_values (SOLO 0 - its one document
+        # fails 23 checks) by the rotate branch above, and this branch then returned it unchanged on
+        # every call because no attempt has been recorded against it since. A slot held there cannot
+        # make one document clean. Leave it for a class that can, without waiting for an attempt to
+        # be logged on a class no attempt can help.
+        if SOLO.get(cur, 0) == 0:
+            _nxt = next((n for n in names if n not in dead and SOLO.get(n, 0) > 0), None)
+            if not _nxt:
+                _s = sorted(((SOLO.get(n, 0), n) for n in names), reverse=True)
+                _nxt = _s[0][1] if _s and _s[0][0] > 0 else None
+            if _nxt:
+                return _nxt, ("%s (%d documents, .%s) has no document its check alone can finish "
+                              "(SOLO 0) and nothing recorded on it since %s - moving to the class "
+                              "that can finish documents: %s, %d documents, %d one check from clean"
+                              % (cur, docs[cur], fmt, since, _nxt, docs[_nxt],
+                                 SOLO.get(_nxt, 0))), \
+                       {"class": _nxt, "since": now_str()}
         return cur, ("staying on %s (%d documents, .%s): nothing recorded on it since %s yet"
                      % (cur, docs[cur], fmt, since)), rot
 
