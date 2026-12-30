@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 19:03 |
-| ended | still running |
-| how it ended | - |
+| ended | 20:00 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,10 +36,8 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-03 | 18_displacement | A | where does PdfToWord drop the tail of the eq-inline-01 line: find the  | 19:31 | 20:00 | running |  |
-| 18_dB-03 | 18_displacement | B | is the residual on the 48 solo-18 documents a table-top offset, and wh | 19:32 | 20:05 | running |  |
-| 18_dA-04 | 18_displacement | A | constant-vs-ramp census of the 49 solo-18 documents | 23:37 | 23:20 | running |  |
-| 18_dB-04 | 18_displacement | B | shape census of the 49 solo-18 displacement records (constant vs ramp, | 23:42 | 23:55 | running |  |
+| 18_dA-04 | 18_displacement | A | constant-vs-ramp census of the 49 solo-18 documents | 23:37 | 23:20 | landed | FINDINGS/30DEC-SUBAGENTS-THE-50-SOLO-18-ARE-CURRENT-AND-43-CARRY-THE-TABLE-SPACER-30DEC-fixer.md |
+| 18_dB-04 | 18_displacement | B | shape census of the 49 solo-18 displacement records (constant vs ramp, | 23:42 | 23:55 | landed | FINDINGS/30DEC-SPACER-CENSUS-50-SOLO-18.csv |
 | 364A-01 | 364 | A | is any w:spacing form LO-neutral for a table-cell paragraph | 01:21 | construct proof | running |  |
 | 364B-01 | 364 | B | does a docx-level feature separate the LO-better from LO-worse moved d | 01:21 | scope predicate | running |  |
 | 59_sA-01 | 59_shape_anchor | A | is there a computable structural predicate separating the 59 losers (4 | 03:05 | 03:20 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 18_dB-01 | 18_displacement | B | why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch | 16:45 | 16:25 | running |  |
 | 18_dA-09 | 18_displacement | A | census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragrap | 17:49 | 17:35 | done | FINDINGS/18_dA-09-CENSUS-OF-THE-41-SOLO-18-DOCS-30DEC-agent.md |
 | 18_dB-07 | 18_displacement | B | found the auto-page line over-read: spacingTw reads w:line=240 lineRul | 17:50 | 18:00 | done | FINDINGS/18_dB-07-THE-AUTO-PAGE-LINE-OVER-READ-334-30DEC-agent.md |
+| 18_dA-02 | 18_displacement | A | are the 50 solo-18 gverify records current against the engine in the t | 20:00 | 19:10 | running |  |
+| 18_dB-02 | 18_displacement | B | census of the empty spacer paragraph before the first table across the | 20:01 | 19:10 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:30` agent deployed: 18_displacement / A - census of the 51 one-check-away 18_displacement documents - shared signature, re
-- `11:30` agent deployed: 13_text_colours / A - what is the measured cause of 13_text_colours failing 32/244 in Google and 0 in 
-- `11:30` agent deployed: 45_char_accuracy / B - what is the measured cause of 45_char_accuracy failing 45/244 in Google and 2 in
-- `11:30` agent landed: 13_text_colours / A -> FINDINGS/30DEC-13-TEXT-COLOURS-CAUSE-CENSUS-30DEC-agent.md
 - `11:30` agent landed: 45_char_accuracy / B -> FINDINGS/30DEC-45-CHAR-ACCURACY-CAUSE-CENSUS-30DEC-agent.md
 - `12:56` agent deployed: Stage D / A - audit of stale docx-stamp claims after the catch-up: measure_gate READY, regress
 - `12:56` agent deployed: 18_displacement / B - read HYPOTHESES.md + recent FINDINGS for Stage C candidates: 18_displacement ins
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `19:19` attempt 75 on 18_displacement -> reverted
 - `19:23` attempt 76 on 18_displacement -> reverted
 - `19:53` attempt 77 on 18_displacement -> reverted
+- `20:00` agent deployed: 18_displacement / A - are the 50 solo-18 gverify records current against the engine in the tree
+- `20:01` agent deployed: 18_displacement / B - census of the empty spacer paragraph before the first table across the 50 solo-1
+- `20:01` agent landed: 18_displacement / A -> FINDINGS/30DEC-SUBAGENTS-THE-50-SOLO-18-ARE-CURRENT-AND-43-CARRY-THE-TABLE-SPACER-30DEC-fixer.md
+- `20:01` agent landed: 18_displacement / B -> FINDINGS/30DEC-SPACER-CENSUS-50-SOLO-18.csv
 
 ## Where the rest of the state lives
 

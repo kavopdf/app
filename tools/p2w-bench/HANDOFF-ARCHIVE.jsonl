@@ -2388,3 +2388,9 @@
 {"_list": "notes", "_entry": {"at": "09:52", "text": "agent landed: pendratchet-currency-audit-01 /  -> FINDINGS/29DEC-THE-RATCHET-CURRENCY-FIX-CLEARS-NOTHING-REAL-29DEC-agent.md"}}
 {"_list": "notes", "_entry": {"at": "09:52", "text": "agent landed: gatecold-pod-manifest-check-01 /  -> FINDINGS/29DEC-THE-GATE-IS-POD-INDEPENDENT-AGAIN-29DEC-agent.md"}}
 {"_list": "notes", "_entry": {"at": "13:31", "text": "attempt 56 on 18_displacement -> reverted (3/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "13:40", "text": "attempt 57 on 18_displacement -> reverted (3/244 moved)"}}
+{"_list": "agents", "_entry": {"id": "18_dA-03", "class": "18_displacement", "angle": "A", "question": "where does PdfToWord drop the tail of the eq-inline-01 line: find the exact run-collection code site and the predicate that drops it", "expected": "20:00", "deployed": "19:31", "status": "running", "finding": "", "deployed_at": "2026-12-29T19:31"}}
+{"_list": "notes", "_entry": {"at": "14:33", "text": "agent deployed: 18_displacement / A - what in 410 vs 412 decides the sign of the baseline term under the Arial ascent "}}
+{"_list": "agents", "_entry": {"id": "18_dB-03", "class": "18_displacement", "angle": "B", "question": "is the residual on the 48 solo-18 documents a table-top offset, and what engine-visible predicate selects it", "expected": "20:05", "deployed": "19:32", "status": "running", "finding": "", "deployed_at": "2026-12-29T19:32"}}
+{"_list": "notes", "_entry": {"at": "14:33", "text": "agent deployed: 18_displacement / B - what LibreOffice's auto line height is for the substituted Arial face at w:line="}}
+{"_list": "notes", "_entry": {"at": "16:20", "text": "agent deployed: 18_displacement / A - does regress.py ALLOW a LibreOffice share@5 rise when Google improved on the sam"}}
