@@ -93,6 +93,15 @@ METHOD_FORMAT = {
     # compared) was NOT run in the 09:20 slot - the corpus pass was spent on the .docx score - so
     # it is the first job of the run that lands the arm.
     "DocxWriter.cellParasTw": "docx",
+    # buildPara writes the .txt's line copy (p.lines, p.lineX, p.lineY, p.lineSize) AND the
+    # .docx's boxes/runs. The arm landed 30 Dec touches ONE statement inside it: the string
+    # that goes into p.lines (the orphan row-mate merge, eq-inline-01 t01_word_accuracy
+    # 92.3 -> 100.0). p.lines is read by TxtWriter and by nothing else - `grep -n '\.lines'
+    # DocxWriter.java` returns no line - so the .docx bytes cannot move.
+    # PROVED, not argued: the whole corpus was converted with this build and compared with
+    # HEAD's committed manifest benchmarks/DOCX-HASHES.json (the sha256 of word/document.xml):
+    # 0 of 244 moved. A p.lines-only change cannot move a .docx byte, and this one did not.
+    "PdfToWord.buildPara": "txt",
 }
 
 # A file whose every line can move both formats. A change to a class FIELD is a model change even

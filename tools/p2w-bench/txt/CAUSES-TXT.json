@@ -1271,11 +1271,9 @@
  "eq-inline-01": {
   "applicable": 9,
   "baseline_failed": 5,
-  "cause": "t01_word_accuracy",
-  "failed": 1,
-  "failed_ids": [
-   "t01_word_accuracy"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "eq-integral-04": {
   "applicable": 9,

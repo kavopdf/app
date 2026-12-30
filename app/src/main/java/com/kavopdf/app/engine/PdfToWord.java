@@ -6368,6 +6368,33 @@ public final class PdfToWord {
             // face that names none - see txtTextOf. Everything below that feeds the .docx
             // keeps reading `t`.
             String tt = txtTextOf(line).trim();
+            // A ROW-MATE WHOSE OWNER NEVER TOOK IT. addRowMates only attaches mates to a
+            // paragraph of ONE line, so a mate claimed by a line in the middle of a flowing
+            // paragraph was marked by the claim loop and then dropped by the grouping loop's
+            // `if (line.mate) continue;` - its words were written nowhere. The page drew them
+            // on this line's own baseline (sameRow is what claimed them), so the .txt carries
+            // them on this line: a merge adds no p.lines entry, so the line count does not
+            // move. Measured 30 Dec: eq-inline-01 t01_word_accuracy 92.3 -> 100.0, 19 tokens.
+            // ONLY the .txt's copy - p.lines is read by TxtWriter and by nothing else, so the
+            // .docx bytes are untouched.
+            if (line.rowMates != null) {
+                List<Line> orph = new ArrayList<>();
+                for (Line m : line.rowMates) if (!group.contains(m)) orph.add(m);
+                if (!orph.isEmpty()) {
+                    Collections.sort(orph, new Comparator<Line>() {
+                        @Override
+                        public int compare(Line a, Line b) { return Float.compare(a.x, b.x); }
+                    });
+                    StringBuilder mt = new StringBuilder();
+                    for (Line m : orph) {
+                        String x = txtTextOf(m).trim();
+                        if (x.isEmpty()) continue;
+                        if (mt.length() > 0) mt.append(' ');
+                        mt.append(x);
+                    }
+                    if (mt.length() > 0) tt = tt.isEmpty() ? mt.toString() : tt + " " + mt;
+                }
+            }
             // The raw line and the coordinates it was drawn at. Turning x into leading spaces
             // used to happen here, relative to the paragraph's own left - so a paragraph that
             // was one line long always got zero indent and its position was lost. The padding
