@@ -12289,3 +12289,4 @@
 {"t": 1798652040.229039, "ist": "23:04:00", "ev": "beat", "d": "p2w.py: scoring very-long-single-column-tabl (2 in this pass)"}
 {"t": 1798652060.1415527, "ist": "23:04:20", "ev": "beat", "d": "p2w.py: scoring 412_page_labels_roman (4 in this pass)"}
 {"t": 1798652082.1876032, "ist": "23:04:42", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (6 in this pass)"}
+{"t": 1798652110.6624222, "ist": "23:05:10", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (8 in this pass)"}
