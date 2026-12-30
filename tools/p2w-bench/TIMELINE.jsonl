@@ -11851,3 +11851,17 @@
 {"t": 1798630974.621314, "ist": "17:12:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798630981.5832684, "ist": "17:13:01", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1798631001.4382155, "ist": "17:13:21", "ev": "beat", "d": "Stage C, attempt 73 on 18_displacement recorded (reverted); now the next lever"}
+{"t": 1798631531.6410131, "ist": "17:22:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798631540.8208025, "ist": "17:22:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798631547.7296333, "ist": "17:22:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798631557.2361815, "ist": "17:22:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798631566.4953647, "ist": "17:22:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798631573.5222528, "ist": "17:22:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798631582.683741, "ist": "17:23:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798631591.7622054, "ist": "17:23:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798631598.7548778, "ist": "17:23:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798631607.9782312, "ist": "17:23:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798631615.0101948, "ist": "17:23:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798633043.2447379, "ist": "17:47:23", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798633043.293627, "ist": "17:47:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798633050.385224, "ist": "17:47:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
