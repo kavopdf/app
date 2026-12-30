@@ -12778,3 +12778,4 @@
 {"t": 1798667724.0918617, "ist": "03:25:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798667724.1190877, "ist": "03:25:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798667730.916492, "ist": "03:25:30", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798667771.11737, "ist": "03:26:11", "ev": "beat", "d": "attempt 86 committed (DejaVuSans auto box-exact, refuted); probing the table-top step on 303"}
