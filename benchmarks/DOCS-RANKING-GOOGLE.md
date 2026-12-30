@@ -6,10 +6,10 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       27
-    failing at least one     156
+    failing at least one     155
     not scored (page count)  0
-    on another engine        61   <- their verdict is not this engine's
-    of which clean           13   <- no failing check on their own engine
+    on another engine        62   <- their verdict is not this engine's
+    of which clean           14   <- no failing check on their own engine
         304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 315_gazette_notification, 317_rti_response, 321_auditors_report, 392_statistical_console_output, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask, 415_inline_images, 601_fillable_admission_form
     engine                   dc5072e4a11656a6
 
@@ -21,7 +21,7 @@ A document with one check left is finished outright by one class fix. This is th
 |---:|---:|
 | 1 | 39 |
 | 2 | 44 |
-| 3 | 26 |
+| 3 | 25 |
 | 4 | 16 |
 | 5 | 12 |
 | 6 | 9 |
@@ -135,7 +135,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `bank-statement-horizontal-rules-only` | **3** | `18_displacement`, `23_line_pitch`, `45_char_accuracy` |
 | `boq-horizontal-rules-only` | **3** | `18_displacement`, `23_line_pitch`, `45_char_accuracy` |
 | `brochure-3col-with-sidebar-box` | **3** | `18_displacement`, `26_text_overlap`, `59_shape_anchor` |
-| `checkbox-blank-05` | **3** | `17_matched_runs`, `18_displacement`, `23_line_pitch` |
 | `form16-part-b` | **3** | `18_displacement`, `44_header_footer`, `59_shape_anchor` |
 | `gst-invoice-multipage-item-table` | **3** | `18_displacement`, `25_invisible_text`, `44_header_footer` |
 | `itr-computation-with-slab-table` | **3** | `18_displacement`, `32_stroke_lines`, `63_table_rows` |
@@ -269,6 +268,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `academic-paper-ieee-2col-abstract` | `d18f7d0f42813e8d` |
 | `Account_Opening_Form_Fillable_filled` | `6766bc0114fdab3b` |
 | `checkbox-acroform-08` | `04d72245eaacb503` |
+| `checkbox-blank-05` | `2c2f9b847f4c42bf` |
 | `eq-display-02` | `a4814b5246bc0114` |
 | `eq-fraction-03` | `60fe837710dee002` |
 | `eq-inline-01` | `d18f7d0f42813e8d` |

@@ -2909,3 +2909,52 @@ available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALT
 zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
 prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
 cron(action="resume", cron_id=...).
+
+## Watchdog pass, 31 Dec 00:06 IST — nothing stopped; clean 41 of 244 on engine 49ac8ef1d5b9c21b; five closed fixer runs in a row produced nothing (attempts 1, 2, 3, 1, 1, 0 documents improved); trend row amended (google clean 40 -> 41, docx open 161 -> 162); the slot is held by the live 23:17 run; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 41 of 244, engine 49ac8ef1d5b9c21b, measured 99 min ago,
+CURRENT - every row is current against the engine in the tree. No STALE line.
+
+**Stages** (health.py): measure-google done, 244 of 244, 0.9 h. matrix done, 244 of 244, 0.0 h (6 of
+244 LIBREOFFICE results carry the engine in the tree). classify superseded, 0.3 h. fix moving, 3
+attempt(s) in 3 h, 0.1 h. txt moving, 243 clean, 1 failing, 0.9 h. health.py --stalled: nothing is
+stopped. round.py --phase: fix, round 1 of 3, so round.py --reopen does not apply. documents table read
+STALE and was rebuilt with docs-rank.py; health.py now reads it up to date.
+
+**Trend (STEP 2).** progress.py found today's 2026-12-30 row disagreeing with the live tables
+(docx_open stored 161 vs live 162; google_clean stored 40 vs live 41) and said to amend.
+progress.py --amend rewrote the 2026-12-30 row from the live tables (google clean 41, docx open 162,
+txt failing 1), note "amended: was google 1/40, docx 161, txt 244", committed and pushed. Against
+2026-12-29: google clean 38 -> 41 (+3); docx open 161 -> 162 (+1); txt failing 2 -> 1 (-1); google
+measured 244 -> 244 no change.
+
+**Wasted slots (STEP 2b) — STALL ON THE RECORD.** RUN-HISTORY.json: the last five closed fixer runs
+all carry produced_nothing true, on class 18_displacement where a class is recorded:
+- started 16:19, "killed - never released the slot", 38.6 min: attempts 1, docs improved 0, why_nothing
+  "1 attempt(s), 0 document(s) improved".
+- started 16:57, "released the slot itself", 61.9 min: attempts 2, docs improved 0.
+- started 19:03, "released the slot itself", 57.2 min: attempts 3, docs improved 0.
+- started 20:19, "killed - never released the slot", 25.6 min: attempts 1, docs improved 0.
+- started 20:58, "killed - never released the slot", 66.4 min: attempts 1, docs improved 0.
+The last run that improved a document was the 15:01 run (attempts 1, docs improved 4, kept 1). So five
+closed runs in a row made 8 attempt(s) for 0 document(s) improved on 18_displacement. The 23:17 run is
+live and has made 1 attempt (attempt 82, 18_displacement, reverted, 0 of 244).
+
+**Slot (STEP 4 D).** status.py: verdict WORKING, beacon 8 min ago, claim 8 min old, run started 23:17,
+1 attempt(s) - 0 kept. round.py --release-fixer --force was NOT run: the slot is held by a live run. At
+00:01 IST health.py briefly read fix stopped - "a run is still marked running but has not beaconed for
+45 min" - because the attempt-revert commit 8c93656ae put ROUND.json's fixer_last_beat back to the
+20:45 IST value (1798643731) while TIMELINE.jsonl showed beats at 23:58 IST; the run's report commit
+965a70fdc at 00:05 IST restored it and status.py reads WORKING. Not a stop, a rollback in the beacon
+field.
+
+**STEP 5 stall decision.** Not triggered: google clean moved 38 -> 41 inside the last day (the
+2026-12-30 row). What would overturn it: a day-long window with no kept attempt that moves a document.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned no cron operation, so STEP 3 and STEP 4 A/B did
+not run and could not. No cron was created, paused, resumed or deleted. The exact calls that are not
+available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a
+zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
+cron(action="resume", cron_id=...).
