@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-29T20:55:44",
- "engine": "74e602e1c+421fe4f7e3",
+ "ran_at": "2026-12-30T06:55:04",
+ "engine": "d23f6d70a",
  "layers": {
   "ground_truth": {
    "status": "pass",
@@ -16,8 +16,9 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "not-run",
-   "reason": "verify_txt.py not present in this checkout"
+   "status": "available",
+   "exit": 0,
+   "note": "named semantic checks; advisory, not a size"
   },
   "census": {
    "status": "ok",
@@ -38,26 +39,7 @@
   "current_docs": 243,
   "regressions": [],
   "improvements": [],
-  "within_noise": [
-   {
-    "document": "322_mutual_fund_factsheet",
-    "was": 0.0,
-    "now": 1.69,
-    "delta": 1.69
-   },
-   {
-    "document": "374_org_chart",
-    "was": 5.47,
-    "now": 4.08,
-    "delta": -1.39
-   },
-   {
-    "document": "360_restaurant_menu",
-    "was": 52.24,
-    "now": 50.94,
-    "delta": -1.3
-   }
-  ],
+  "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
