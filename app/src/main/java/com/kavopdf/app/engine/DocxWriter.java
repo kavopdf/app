@@ -395,6 +395,24 @@ public final class DocxWriter {
     private static final float LO_BOX_EM = 1.1641f;
     /** True while the document being written carries no anchored shape; see {@link #write}. */
     private static boolean boxExactDocOk = false;
+    /** True when this document is admitted ONLY by the widened (no-anchored-text) scope. */
+    private static boolean boxExactWideOnly = false;
+    /** The widened scope's size cap, in pt; measured on 360_restaurant_menu (24 pt, 64 -> 65). */
+    private static final float WIDE_MAX_PT = 18f;
+
+    /** True when any anchored shape block carries text - a wps text box or a text frame. */
+    private static boolean anchoredText(String xml) {
+        int i = 0;
+        while (true) {
+            int a = xml.indexOf("<wp:anchor", i);
+            if (a < 0) return false;
+            int e = xml.indexOf("</wp:anchor>", a);
+            if (e < 0) return false;
+            String seg = xml.substring(a, e);
+            if (seg.contains("<w:t>") || seg.contains("<w:t ") || seg.contains("<a:t>")) return true;
+            i = e + 1;
+        }
+    }
     private static boolean boxExactOn() {
         return !"0".equals(System.getProperty("p2w.boxExact", "1"));
     }
@@ -418,6 +436,7 @@ public final class DocxWriter {
     /** The face of the paragraph's tallest run - the face whose line box the construct writes. */
     private static boolean boxExactFace(PdfToWord.Para p, float size) {
         if (!boxExactArm() || size < 9.5f || p == null) return false;
+        if (boxExactWideOnly && size > WIDE_MAX_PT) return false;
         String f = tallestFace(p);
         return f != null && "DejaVuSerif".equals(faceName(f));
     }
@@ -455,6 +474,7 @@ public final class DocxWriter {
         // pitch 156 tw vs r_g*size 151), 362_price_list_dense (5.8 pt, 168 vs 141),
         // 392_statistical_console_output (6.6 pt, 192 vs 160) - all three anchor-free.
         if (!boxExactOn() || LINE_MODE != 0 || p == null) return 0f;
+        if (boxExactWideOnly && size > WIDE_MAX_PT) return 0f;
         String f = tallestFace(p);
         if (f == null) return 0f;
         String fn = faceName(f);
@@ -561,7 +581,7 @@ public final class DocxWriter {
     }
     /** True for a flow paragraph of a one-sheet anchor-free document whose tallest run is Arial. */
     private static boolean arialAutoFace(PdfToWord.Para p, float size) {
-        if (!arialAutoOn() || !boxExactDocOk || LINE_MODE != 0) return false;
+        if (!arialAutoOn() || !boxExactDocOk || boxExactWideOnly || LINE_MODE != 0) return false;
         if (docSourcePages != 1) return false;
         if (size < 9.5f || p == null) return false;
         String f = null;
@@ -2303,6 +2323,7 @@ public final class DocxWriter {
         docWidgets = result.report == null ? 0 : result.report.widgets;
         censusOut();   // open the diagnostic streams before the first page, not at its end
         boxExactDocOk = false;
+        boxExactWideOnly = false;
         String documentXml = documentXml(result, ctx);
         // THE BOX-EXACT ARM'S SCOPE: A DOCUMENT THAT CARRIES NO ANCHORED SHAPE.
         //
@@ -2314,6 +2335,21 @@ public final class DocxWriter {
         // documents it makes clean.
         if (boxExactOn() && LINE_MODE == 0 && !documentXml.contains("wps:wsp")) {
             boxExactDocOk = true;
+            Ctx ctx2 = new Ctx();
+            ctx2.docName = ctx.docName;
+            documentXml = documentXml(result, ctx2);
+            ctx = ctx2;
+        } else if (boxExactOn() && LINE_MODE == 0 && !anchoredText(documentXml)) {
+            // ATTEMPT 71, 30 Dec: THE SCOPE WIDENED FROM "no anchored shape" TO "no anchored
+            // TEXT". A picture anchor (pic:pic) carries no text and cannot be moved by the
+            // arm's constant first-line shift; a text box can. Measured (attempt 70 build 2):
+            // 6 of 244 word/document.xml move, LibreOffice unchanged on all 6, Google gains
+            // 405 +1 check, 316 n_out 30 -> 19, 370 26 -> 24 - and ONE document gets worse:
+            // 360_restaurant_menu n_out 64 -> 65 through its 24 pt DejaVuSerif Heading1.
+            // So the widened set is capped at 18 pt (see boxExactWideOnly); the 25 documents
+            // the HEAD scope already admits are untouched.
+            boxExactDocOk = true;
+            boxExactWideOnly = true;
             Ctx ctx2 = new Ctx();
             ctx2.docName = ctx.docName;
             documentXml = documentXml(result, ctx2);

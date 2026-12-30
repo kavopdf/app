@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-30 14:07
+# Fixer report - 2026-12-30 15:01
 
 ```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 14:07 → 14:45 IST · 37 min**
+**30 Dec 2026 · slot 15:01 → running IST · 2 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **40** |
 | **Clean - every check offered, derived by truthnow.py** | **40** of 244 |
 | Engine the count describes | 7bea03028c7a2966 |
-| Age of that measurement | 74 min |
+| Age of that measurement | 88 min |
 | Clean across **all** engines | **40** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -33,7 +33,7 @@
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify-lo: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-27T11:38:06 (70 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.69%** — mean 6.71 → 14.68 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,50 +42,11 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 14:44 | **reverted** | 6/244 | attempt 70 (30 Dec): widen the box-exact arm scope from no-anchored-shape to no-anchored-TEXT (228 of 244 carry a wp:anchor, all page-relative, only 52 carry anchored text). Build 1 (both arms): 9 docxml moved, LO checkbox-blank-05 42/42 -> 39/42 (Arial arm) -> Arial arm back to anchor-free. Build 2 |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
->
->
->
->
->
->
-> No document became clean this run, and the reason is named: the two landed changes are Stage D
-> (pipeline), not document work. Stage C is open (Google refused 0, LibreOffice refused 0 of 244,
-> snapshot CLEAR, .txt 243 of 244) but the class that holds 51 documents one check from clean is
-> `18_displacement`, and its construct space is exhausted after 67 attempts: the 30 Dec census
-> (FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md) shows 48 of the 51
-> violate the single-run clause with 100-566 pt outlier runs, and the only construct ever to clear a
-> solo-18 document (the linebox arm) costs 29 LibreOffice checks.
->
-> What this run did instead - two Stage D fixes, both measured and committed:
->
-> 1. **The LibreOffice store never recorded `docxml`** - 0 of 244 LO records carried it, so
-> `_record_current` could only compare the engine string and every engine change made the whole LO
-> store stale (after the 47_margins attempt-3 landing: google 244/244 current, libreoffice 0/244).
-> `collect_lo` wrote its row through `verify_google.py --json` and never stamped the bytes; the
-> Google half does. Patched `gverify.py` collect_lo to stamp `docxml` over the .docx actually
-> converted (commit 84b9b21e3). Verified on 06_rect_paid_stamp_red_transparent.
-> 2. **Re-measured the LibreOffice half of all 244 documents on the tree engine 5ff76e96bfc1f1db**
-> (`gverify.py --lo-stale`): 244 of 244 current, was 0 of 244. LO clean 76 measured on THIS engine
-> + 0 carried (was 0 measured + 76 carried), 0 refused. Old vs new LO verdicts: 0 worse, 0 better.
-> `regress.py --check` went from **CANNOT CERTIFY** (76 clean documents unmeasured on this engine)
-> to **PASS** (commit 1a7dce016).
->
-> Also: the report's own self-check flagged the charter line (`FIXER-BRIEF.md` said 242 clean of 244
-> in txt, the store says 243) - fixed with `charter.py --write`; and the two sub-agent findings were
-> renamed so their filenames carry the agent ids.
 
 ## The txt
 
@@ -106,12 +67,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 14:07 → 14:45 · 37 min |
+| Slot window | 15:01 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
-| Longest silence | **21.2 min** — from 14:23:01, after `p2w.py: scoring Account_Opening_Form_Fillabl (6 in this pass)` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **32 min of 37 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 23 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 2 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -119,9 +79,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **21 min** | `############` |
-| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

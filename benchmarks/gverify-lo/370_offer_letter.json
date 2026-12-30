@@ -1,10 +1,10 @@
 {
  "source": "/scratch/work/p2w/corpus/370_offer_letter.pdf",
- "render": "/scratch/tmp/lo-one-scaa9qad/370_offer_letter.pdf",
+ "render": "/scratch/tmp/lo-one-548degs5/370_offer_letter.pdf",
  "passed": 47,
  "total": 47,
  "failed": [],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "617f6a1e08ffe11c",
  "ok": true,
  "checks": {
   "01_page_count": {
@@ -52,8 +52,8 @@
    "render": 0,
    "ok": true,
    "detail": {
-    "med_dy": -0.8,
-    "worst_dy": 2.9,
+    "med_dy": -1.1,
+    "worst_dy": 3.4,
     "med_dx": 0.1,
     "bad_pages": [],
     "runs_matched": 37,
@@ -64,7 +64,7 @@
   },
   "23_line_pitch": {
    "source": 18.3,
-   "render": 17.9,
+   "render": 17.8,
    "ok": true
   },
   "25_invisible_text": {
@@ -280,6 +280,6 @@
  "document": "370_offer_letter",
  "name": "370_offer_letter",
  "source_file": "/scratch/work/p2w/corpus/370_offer_letter.pdf",
- "render_file": "/scratch/tmp/lo-one-scaa9qad/370_offer_letter.pdf",
- "docxml": "41e83d4f77a2dc6bd9a8dd348e28b84626187f8c0eb4f571d0f7cdd19d6bde19"
+ "render_file": "/scratch/tmp/lo-one-548degs5/370_offer_letter.pdf",
+ "docxml": "defd58483ff96ca619bd7a10404ec484997daf01163f723303b933b9582ee085"
 }

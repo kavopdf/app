@@ -2,8 +2,8 @@
  "name": "316_contract_with_schedules",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:07:16",
- "docxml": "2e5d3af6eec34dbd0c329e6fbe983ffea0c9f42d7a6916be6931ec868221b0f3",
+ "at": "2026-12-30T09:46:26",
+ "docxml": "e7d7535098aa5cb0409d64e362c3ee969c976bc99c58327b96ae6dc6d21aadc8",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -12,8 +12,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 7.6,
-  "worst_dy": 34.3,
+  "med_dy": 1.1,
+  "worst_dy": 9.8,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -23,197 +23,131 @@
    {
     "page": 1,
     "runs": 42,
-    "n_out": 30,
+    "n_out": 19,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 34.3,
-    "worst_over_tolerance": 12.25
+    "worst_pt": 9.75,
+    "worst_over_tolerance": 3.48
    }
   ],
-  "n_out": 30,
+  "n_out": 19,
   "out_runs": [
    {
-    "abs_pt": 34.3,
-    "dy": 34.3,
-    "size": 8.0,
-    "text": "per pallet"
-   },
-   {
-    "abs_pt": 17.1,
-    "dy": 17.1,
+    "abs_pt": 9.75,
+    "dy": 9.75,
     "size": 8.0,
     "text": "Loading / unloading"
    },
    {
-    "abs_pt": 17.1,
-    "dy": 17.1,
+    "abs_pt": 9.75,
+    "dy": 9.75,
     "size": 8.0,
     "text": "per tonne"
    },
    {
-    "abs_pt": 17.1,
-    "dy": 17.1,
+    "abs_pt": 9.75,
+    "dy": 9.75,
     "size": 8.0,
     "text": "1,250.00"
    },
    {
-    "abs_pt": 16.7,
-    "dy": 16.7,
+    "abs_pt": 9.35,
+    "dy": 9.35,
     "size": 8.0,
     "text": "Handling (outbound)"
    },
    {
-    "abs_pt": 16.7,
-    "dy": 16.7,
+    "abs_pt": 9.35,
+    "dy": 9.35,
+    "size": 8.0,
+    "text": "per pallet"
+   },
+   {
+    "abs_pt": 9.35,
+    "dy": 9.35,
     "size": 8.0,
     "text": "92.00"
    },
    {
-    "abs_pt": 16.3,
-    "dy": 16.3,
+    "abs_pt": 8.95,
+    "dy": 8.95,
     "size": 8.0,
     "text": "Handling (inbound)"
    },
    {
-    "abs_pt": 16.3,
-    "dy": 16.3,
+    "abs_pt": 8.95,
+    "dy": 8.95,
+    "size": 8.0,
+    "text": "per pallet"
+   },
+   {
+    "abs_pt": 8.95,
+    "dy": 8.95,
     "size": 8.0,
     "text": "85.00"
    },
    {
-    "abs_pt": 15.9,
-    "dy": 15.9,
+    "abs_pt": 8.55,
+    "dy": 8.55,
     "size": 8.0,
     "text": "Storage"
    },
    {
-    "abs_pt": 15.9,
-    "dy": 15.9,
+    "abs_pt": 8.55,
+    "dy": 8.55,
     "size": 8.0,
     "text": "per pallet position per month"
    },
    {
-    "abs_pt": 15.9,
-    "dy": 15.9,
+    "abs_pt": 8.55,
+    "dy": 8.55,
     "size": 8.0,
     "text": "412.00"
    },
    {
-    "abs_pt": 15.74,
-    "dy": 15.74,
-    "size": 9.5,
-    "text": "Authorised Signatory      Authorised Sig"
-   },
-   {
-    "abs_pt": 15.5,
-    "dy": 15.5,
+    "abs_pt": 8.15,
+    "dy": 8.15,
     "size": 8.0,
     "text": "Service"
    },
    {
-    "abs_pt": 15.5,
-    "dy": 15.5,
+    "abs_pt": 8.15,
+    "dy": 8.15,
     "size": 8.0,
     "text": "Unit"
    },
    {
-    "abs_pt": 15.5,
-    "dy": 15.5,
+    "abs_pt": 8.15,
+    "dy": 8.15,
     "size": 8.0,
     "text": "Rate (INR)"
    },
    {
-    "abs_pt": 15.29,
-    "dy": 15.29,
-    "size": 9.5,
-    "text": "_________________________      _________"
-   },
-   {
-    "abs_pt": 14.84,
-    "dy": 14.84,
+    "abs_pt": 7.49,
+    "dy": 7.49,
     "size": 9.5,
     "text": "IN WITNESS WHEREOF the parties have exec"
    },
    {
-    "abs_pt": 14.84,
-    "dy": 14.84,
+    "abs_pt": 7.34,
+    "dy": 7.34,
+    "size": 9.5,
+    "text": "Authorised Signatory      Authorised Sig"
+   },
+   {
+    "abs_pt": 7.2,
+    "dy": 7.2,
+    "size": 9.5,
+    "text": "_________________________      _________"
+   },
+   {
+    "abs_pt": 7.05,
+    "dy": 7.05,
     "size": 9.5,
     "text": "For Shreeji Logistics Pvt Ltd      For M"
-   },
-   {
-    "abs_pt": 8.72,
-    "dy": 8.72,
-    "size": 10.0,
-    "text": "SCHEDULE C - CHARGES"
-   },
-   {
-    "abs_pt": 8.34,
-    "dy": 8.34,
-    "size": 9.5,
-    "text": "pallet positions and four temperature-co"
-   },
-   {
-    "abs_pt": 7.89,
-    "dy": 7.89,
-    "size": 9.5,
-    "text": "Warehouse at Survey No. 142/2, Chakan, P"
-   },
-   {
-    "abs_pt": 7.32,
-    "dy": 7.32,
-    "size": 10.0,
-    "text": "SCHEDULE A - FACILITY"
-   },
-   {
-    "abs_pt": 6.94,
-    "dy": 6.94,
-    "size": 9.5,
-    "text": "in the aggregate in any contract year, s"
-   },
-   {
-    "abs_pt": 6.49,
-    "dy": 6.49,
-    "size": 9.5,
-    "text": "4.1 The Service Provider's liability for"
-   },
-   {
-    "abs_pt": 5.92,
-    "dy": 5.92,
-    "size": 10.0,
-    "text": "4. LIABILITY"
-   },
-   {
-    "abs_pt": 5.54,
-    "dy": 5.54,
-    "size": 9.5,
-    "text": "earlier by 90 days' written notice."
-   },
-   {
-    "abs_pt": 5.09,
-    "dy": 5.09,
-    "size": 9.5,
-    "text": "3.1 This Agreement commences on 1 April "
-   },
-   {
-    "abs_pt": 4.52,
-    "dy": 4.52,
-    "size": 10.0,
-    "text": "3. TERM AND TERMINATION"
-   },
-   {
-    "abs_pt": 4.14,
-    "dy": 4.14,
-    "size": 9.5,
-    "text": "2.2 Invoices shall be raised monthly and"
-   },
-   {
-    "abs_pt": 3.69,
-    "dy": 3.69,
-    "size": 9.5,
-    "text": "shall be charged at the prevailing rate."
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "617f6a1e08ffe11c",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

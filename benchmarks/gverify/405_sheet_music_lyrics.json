@@ -2,22 +2,21 @@
  "name": "405_sheet_music_lyrics",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:17:50",
- "docxml": "77c588fa951607adcc0bddd9e39f0139e59984fe1dfe4c3373a3e9497aca03ce",
- "passed": 37,
+ "at": "2026-12-30T09:46:34",
+ "docxml": "ab1a4d7558b4013f214b328bf4107566ef2705c617d746bc4b12dd7f9a0d97ff",
+ "passed": 38,
  "total": 42,
  "failed": [
   "17_matched_runs",
   "18_displacement",
   "45_char_accuracy",
-  "46_text_crossing_rule",
   "60_text_column_right_edge"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 4.9,
-  "worst_dy": 9.5,
+  "med_dy": 4.2,
+  "worst_dy": 8.8,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -27,179 +26,143 @@
    {
     "page": 1,
     "runs": 32,
-    "n_out": 27,
+    "n_out": 21,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 9.46,
-    "worst_over_tolerance": 4.16
+    "worst_pt": 8.76,
+    "worst_over_tolerance": 3.85
    }
   ],
-  "n_out": 27,
+  "n_out": 21,
   "out_runs": [
    {
-    "abs_pt": 9.46,
-    "dy": 9.46,
+    "abs_pt": 8.76,
+    "dy": 8.76,
     "size": 6.5,
     "text": "(c) 2024 Meridian Music Publishing. All "
    },
    {
-    "abs_pt": 8.9,
-    "dy": 8.9,
+    "abs_pt": 8.2,
+    "dy": 8.2,
     "size": 7.0,
     "text": "Tempo: 84 bpm, 4/4 | Key: C major | Dura"
    },
    {
-    "abs_pt": 8.09,
-    "dy": 8.09,
+    "abs_pt": 7.39,
+    "dy": 7.39,
     "size": 7.5,
     "text": "count-ed, ev-"
    },
    {
-    "abs_pt": 8.09,
-    "dy": 8.09,
+    "abs_pt": 7.39,
+    "dy": 7.39,
     "size": 7.5,
     "text": "ery cart-on"
    },
    {
-    "abs_pt": 8.09,
-    "dy": 8.09,
+    "abs_pt": 7.39,
+    "dy": 7.39,
     "size": 7.5,
     "text": "sealed."
    },
    {
-    "abs_pt": 6.87,
-    "dy": 6.87,
+    "abs_pt": 6.17,
+    "dy": 6.17,
     "size": 7.0,
     "text": "C"
    },
    {
-    "abs_pt": 6.87,
-    "dy": 6.87,
+    "abs_pt": 6.17,
+    "dy": 6.17,
     "size": 7.0,
     "text": "G"
    },
    {
-    "abs_pt": 6.87,
-    "dy": 6.87,
+    "abs_pt": 6.17,
+    "dy": 6.17,
     "size": 7.0,
     "text": "Am"
    },
    {
-    "abs_pt": 6.87,
-    "dy": 6.87,
+    "abs_pt": 6.17,
+    "dy": 6.17,
     "size": 7.0,
     "text": "F"
    },
    {
-    "abs_pt": 6.87,
-    "dy": 6.87,
+    "abs_pt": 6.17,
+    "dy": 6.17,
     "size": 7.0,
     "text": "C"
    },
    {
-    "abs_pt": 6.87,
-    "dy": 6.87,
+    "abs_pt": 6.17,
+    "dy": 6.17,
     "size": 7.0,
     "text": "G"
    },
    {
-    "abs_pt": 6.09,
-    "dy": 6.09,
+    "abs_pt": 5.39,
+    "dy": 5.39,
     "size": 7.5,
     "text": "way know my"
    },
    {
-    "abs_pt": 6.09,
-    "dy": 6.09,
+    "abs_pt": 5.39,
+    "dy": 5.39,
     "size": 7.5,
     "text": "name."
    },
    {
-    "abs_pt": 4.87,
-    "dy": 4.87,
+    "abs_pt": 4.17,
+    "dy": 4.17,
     "size": 7.0,
     "text": "C"
    },
    {
-    "abs_pt": 4.87,
-    "dy": 4.87,
+    "abs_pt": 4.17,
+    "dy": 4.17,
     "size": 7.0,
     "text": "G"
    },
    {
-    "abs_pt": 4.87,
-    "dy": 4.87,
+    "abs_pt": 4.17,
+    "dy": 4.17,
     "size": 7.0,
     "text": "Am"
    },
    {
-    "abs_pt": 4.87,
-    "dy": 4.87,
+    "abs_pt": 4.17,
+    "dy": 4.17,
     "size": 7.0,
     "text": "F"
    },
    {
-    "abs_pt": 4.87,
-    "dy": 4.87,
+    "abs_pt": 4.17,
+    "dy": 4.17,
     "size": 7.0,
     "text": "C"
    },
    {
-    "abs_pt": 4.87,
-    "dy": 4.87,
+    "abs_pt": 4.17,
+    "dy": 4.17,
     "size": 7.0,
     "text": "G"
    },
    {
-    "abs_pt": 4.08,
-    "dy": 4.08,
+    "abs_pt": 3.38,
+    "dy": 3.38,
     "size": 7.5,
     "text": "ing me back,"
    },
    {
-    "abs_pt": 4.08,
-    "dy": 4.08,
+    "abs_pt": 3.38,
+    "dy": 3.38,
     "size": 7.5,
     "text": "house gate"
-   },
-   {
-    "abs_pt": 2.86,
-    "dy": 2.86,
-    "size": 7.0,
-    "text": "C"
-   },
-   {
-    "abs_pt": 2.86,
-    "dy": 2.86,
-    "size": 7.0,
-    "text": "G"
-   },
-   {
-    "abs_pt": 2.86,
-    "dy": 2.86,
-    "size": 7.0,
-    "text": "Am"
-   },
-   {
-    "abs_pt": 2.86,
-    "dy": 2.86,
-    "size": 7.0,
-    "text": "F"
-   },
-   {
-    "abs_pt": 2.86,
-    "dy": 2.86,
-    "size": 7.0,
-    "text": "C"
-   },
-   {
-    "abs_pt": 2.86,
-    "dy": 2.86,
-    "size": 7.0,
-    "text": "G"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "617f6a1e08ffe11c",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

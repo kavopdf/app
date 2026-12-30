@@ -1,12 +1,12 @@
 {
  "source": "/scratch/work/p2w/corpus/315_gazette_notification.pdf",
- "render": "/scratch/tmp/lo-one-jpypqdn4/315_gazette_notification.pdf",
+ "render": "/scratch/tmp/lo-one-64ep_j9k/315_gazette_notification.pdf",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "617f6a1e08ffe11c",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -54,8 +54,8 @@
    "render": 1,
    "ok": false,
    "detail": {
-    "med_dy": -0.8,
-    "worst_dy": 4.1,
+    "med_dy": -1.0,
+    "worst_dy": 4.3,
     "med_dx": 0.1,
     "bad_pages": [
      0
@@ -65,74 +65,68 @@
      {
       "page": 1,
       "runs": 35,
-      "n_out": 10,
+      "n_out": 9,
       "budget": 2,
       "every_run_out": false,
-      "worst_pt": 4.1,
-      "worst_over_tolerance": 1.72
+      "worst_pt": 4.3,
+      "worst_over_tolerance": 1.81
      }
     ],
-    "n_out": 10,
+    "n_out": 9,
     "out_runs": [
      {
-      "abs_pt": 4.1,
-      "dy": -4.1,
+      "abs_pt": 4.3,
+      "dy": -4.3,
       "size": 6.8,
       "text": "into force on the date of their"
      },
      {
-      "abs_pt": 3.9,
-      "dy": -3.9,
+      "abs_pt": 4.0,
+      "dy": -4.0,
       "size": 6.8,
       "text": "Amendment Rules, 2024. (2) They shall co"
      },
      {
-      "abs_pt": 3.9,
-      "dy": 3.9,
-      "size": 6.5,
-      "text": "(3)"
-     },
-     {
-      "abs_pt": 3.6,
-      "dy": -3.6,
+      "abs_pt": 3.8,
+      "dy": -3.8,
       "size": 6.8,
       "text": "Warehousing (Development and Regulation)"
      },
      {
-      "abs_pt": 3.4,
-      "dy": -3.4,
+      "abs_pt": 3.7,
+      "dy": 3.7,
+      "size": 6.5,
+      "text": "(3)"
+     },
+     {
+      "abs_pt": 3.5,
+      "dy": -3.5,
       "size": 6.8,
       "text": "namely:- 1. (1) These rules may be calle"
      },
      {
-      "abs_pt": 3.1,
-      "dy": -3.1,
+      "abs_pt": 3.3,
+      "dy": -3.3,
       "size": 6.8,
       "text": "(Development and Regulation) Rules, 2009"
      },
      {
-      "abs_pt": 2.9,
-      "dy": -2.9,
+      "abs_pt": 3.0,
+      "dy": -3.0,
       "size": 6.8,
       "text": "further to amend the Warehousing"
      },
      {
-      "abs_pt": 2.6,
-      "dy": -2.6,
+      "abs_pt": 2.8,
+      "dy": -2.8,
       "size": 6.8,
       "text": "Government hereby makes the following ru"
      },
      {
-      "abs_pt": 2.4,
-      "dy": -2.4,
+      "abs_pt": 2.5,
+      "dy": -2.5,
       "size": 6.8,
       "text": "Regulation Act, 2007 (42 of 2007), the C"
-     },
-     {
-      "abs_pt": 2.4,
-      "dy": 2.4,
-      "size": 6.8,
-      "text": "publication in the Official Gazette. 2. "
      }
     ]
    }
@@ -330,6 +324,6 @@
  "document": "315_gazette_notification",
  "name": "315_gazette_notification",
  "source_file": "/scratch/work/p2w/corpus/315_gazette_notification.pdf",
- "render_file": "/scratch/tmp/lo-one-jpypqdn4/315_gazette_notification.pdf",
- "docxml": "ecbc7348512b9784d07f74690005b3657ee6679acd617608d0b31ab8c11c05fc"
+ "render_file": "/scratch/tmp/lo-one-64ep_j9k/315_gazette_notification.pdf",
+ "docxml": "8990baf3a5a9d3a50978139e5054efc53741ca956153d3100d81617462c04a51"
 }
