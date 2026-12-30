@@ -1,27 +1,6 @@
 [
  {
   "agents": [
-   "frozA-01",
-   "tallB-01"
-  ],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "13:21",
-  "ended_ts": 1798271471.05774,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "12:58",
-  "started_ts": 1798270114.1217282,
-  "ended_how": "released the slot itself (forced)",
-  "ended_source": "its own release",
-  "duration_min": 22.6,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "defecolourA-01",
    "defestampA-01",
    "frozen-row closability audit",
@@ -1255,5 +1234,26 @@
   "duration_min": 37.9,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-06",
+   "txtB-02"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798589410.8721921,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "05:00",
+  "started_ts": 1798587036.2737014,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 39.6,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
