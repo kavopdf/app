@@ -1,10 +1,10 @@
 # P2W Google Verify - Run Report
 
-**30 Dec 2026 · stage fix**
+**30 Dec 2026 · 21:30 IST · stage fix**
 
 **not my stage - fix.** `stage.py` reads the stage as fix, which belongs to the fixer cron, so this run measured nothing through Google, wrote no result and changed no engine code. The Google side is already complete: 244 of 244 measured, 244 scored, 0 refused on page count.
 
-Clean count, quoted from `truthnow.py`: **clean 40 of 244 · engine 617f6a1e08ffe11c · CURRENT** - measured 77 min ago; every row is current against the engine in the tree by `gverify._record_current()`. `gverify.py --report` adds the detail: CLEAN on google 1 measured on THIS engine + 39 carried from older engines = 40.
+Clean count, quoted from `truthnow.py`: **clean 40 of 244 · engine 617f6a1e08ffe11c · CURRENT** - measured 374 min ago; every row is current against the engine in the tree by `gverify._record_current()`. `gverify.py --report` adds the detail: CLEAN on google 1 measured on THIS engine + 39 carried from older engines = 40.
 
 ## Measured
 
