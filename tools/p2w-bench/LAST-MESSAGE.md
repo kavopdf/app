@@ -1,8 +1,59 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 01:55 → running IST · 52 min**
+**31 Dec 2026 · slot 03:03 → running IST · 25 min**
 
-> **34_monospace_document** improved — 51.54 → 49.66. Corpus ratchet clean across 244 documents.
+Wall clock: the slot was claimed at 03:03 IST and this report was written at ~04:06 IST. report.py's own
+Slot window row reads what it reads because that is the stamp it measures from; the wall clock above is the
+time the run actually held the slot.
+
+## Stage
+
+**Stage C.** Both refusal counts read 0 - `gverify.py --report`: **google 0 of 244 refused, libreoffice 0 of 244 refused** - and `snapshot.py` reports the frozen snapshot CLEAR (68 frozen, 0 still open, 109 deferred), so the gate is open and new document work is legal. The work order was `18_displacement`: the only class with `alone -> clean` above zero (49 documents fail it and nothing else).
+
+## Patches in hand
+
+**None landed this run.** One engine patch was built, measured on all 36 documents it moved through Google, and **reverted** - it adds a Google page-count refusal, which outranks every clean count. Nothing else was in hand.
+
+## The attempt: 18_displacement, attempt 86 (reverted, 0 documents became clean)
+
+The DejaVuSans line box in the AUTO branch. The store's med_dy of +15.0 on `303_discharge_summary` reads like a page-wide constant and is not one: a HEAD Google render paired line-for-line against the source is a **ramp** of -4.40 pt at the top of the page to +5.17 pt at the body's end, in steps of +1.00 pt per heading+body pair, and then a **step** of +7.9 pt at the table top (everything in and below the table at +13.04).
+
+The ramp is the auto-branch box error. Every body paragraph is `w:line="240" w:lineRule="auto"` with `w:before = pitch - 1.15*size`, and Google lays its own box for DejaVuSans: **1.215 em** - the number the exact branch already uses. 0.065 em x (7.0 + 8.5) pt = 1.00 pt, the measured step to the hundredth.
+
+Probe (byte edit of the built docx, no build, release `p2w-att86-dvs-303-31dec`, suffix `att86dvs`): the body goes -4.40 -> **+0.39** pt, the table-top rule 286.5 -> **281.5** (source 273.4), **n_out 37 -> 24**, and all 24 that remain are the table block. LibreOffice: page count 1 -> 1, table rule unchanged, text moves a constant -0.6 pt.
+
+Engine: `boxExactAutoEm` answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope, the 9.5 pt floor dropped for that face only. Built, corpus converted (244 in 2.0 min), **36 of 244 `word/document.xml` moved**, all 36 rendered in Google (`p2w-att86-dvs-auto-31dec`, suffix `att86dvsauto`, 35 of 36 measured).
+
+| | before | after |
+|---|---:|---:|
+| clean, every check, Google | 42 | 42 |
+| Google page-count refused | 0 | **1** (`300_prescription_rx`, renders 2, source 1) |
+| documents improved | - | 28 of 36 |
+| documents worse | - | **2** |
+
+28 of 36 improved (394 -43.8 -> +5.6, 382 -55.8 -> -4.1, 350 -26.0 -> -15.6, 303 15.0 -> 9.9); 315_gazette_notification, the one clean document of the 36, stayed clean. Two break it: `300_prescription_rx` becomes a **page-count refusal** and `334_patent_document` loses `59_shape_anchor` (41/42 -> 40/42). No document became clean either way, and there is no document-visible predicate that separates those two from the other 34.
+
+**Reverted**: engine `git checkout`, corpus reconverted to `f3653aef41a937d4`, the 36 store rows restored to their committed HEAD verdicts, `gverify.py --report` reads 244 verified / 42 clean / 0 refused again, `regress.py --check` PASS. Recorded as attempt 86 on `18_displacement` in `ATTEMPTS.json`, finding `FINDINGS/31DEC-18_DISPLACEMENT-ATT86-DEJAVUSANS-AUTO-BOX-EXACT-REFUTED-31DEC-fixer.md`.
+
+## Rows closed
+
+**0.** No row was closed: attempt 86 was a class attempt on `18_displacement` (84 -> 85 recorded attempts on the class), not a pending-row attempt, and it changed no document's verdict.
+
+## What remains
+
+The measured residual on `303_discharge_summary` is the **table-top step, not the body**: after the probe 24 of 40 runs are out and every one of them is the table block, the first row sitting **+8.01 pt** low with the row pitch correct (15.0 pt in both renders). The spacer paragraph before the table is `w:before="158" w:line="69" w:lineRule="exact"` with a 1 pt paragraph mark - that is the next target, independent of the face question. Do not re-run the blanket DejaVuSans auto construct: its two costs are named and measured.
+
+## Sub-agents
+
+**None deployed** this run - 0 of 2. The work was one measurement chain (render -> compare -> build -> 36 renders -> revert) that I could run myself end to end, and no question arose that needed its own reading. No blocker.
+
+# Fixer report - 2026-12-31 03:03
+
+```
+# P2W Fixer - Run Report
+
+**31 Dec 2026 · slot 03:03 → running IST · 25 min**
+
 
 ## Clean count
 
@@ -11,7 +62,7 @@
 | **Documents clean in Google (every applicable check)** | **42** |
 | **Clean - every check offered, derived by truthnow.py** | **42** of 244 |
 | Engine the count describes | f3653aef41a937d4 |
-| Age of that measurement | 24 min |
+| Age of that measurement | 65 min |
 | Clean across **all** engines | **42** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -28,10 +79,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-07, 18_dB-10 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (82 h ago) |
-| Document-moves this run | **2** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.30%** — mean 6.71 → 14.72 |
 | Regressions | **149** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -45,60 +96,37 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 02:44 | **kept** | 2/244 | attempt 85 (31 Dec, this run): THE COURIER NEW FACE IN THE AUTO BRANCH. DocxWriter.boxExactFace (boolean, DejaVuSerif only) became boxExactAutoEm: the auto branch's box-exact construct now also answers for Courier New (Google box 1.1328 em, measured 03 Dec) on the arm's widened document scope (boxEx |
+| 03:25 | **reverted** | 34/244 | attempt 86 (31 Dec, this run): THE DEJAVUSANS FACE IN THE AUTO BRANCH, FLOOR DROPPED, WIDENED SCOPE. DocxWriter.boxExactAutoEm now answers DejaVuSans/DejaVuSansMono at 1.215 em (the number the exact branch already uses) and the 9.5 pt floor is dropped for that face only. Measured in Google on all 36 |
 
-## Stage, and what this run did
+## Why nothing moved, in this run's own words
 
-**Stage C.** Both refusal counts read 0 (`gverify.py --report`: google 0 of 244, libreoffice 0 of 244) and `snapshot.py` reports the frozen snapshot CLEAR, so the gate is open and new document work is legal. The work order was `18_displacement` - the only class that can move the clean count (all 50 one-check-from-clean documents fail it and nothing else).
-
-**The patch in hand LANDED - the first document made clean by 18_displacement in this stretch.**
-
-`DocxWriter.boxExactFace` (boolean, DejaVuSerif only) became `boxExactAutoEm`: the AUTO branch's box-exact construct now also answers for **Courier New** (Google line box 1.1328 em, measured 03 Dec) on the arm's widened document scope (`boxExactWideOnly`, no anchored text).
-
-The mechanism, measured: the auto construct assumes the reader lays `AUTO_LINE_EM` 1.15 em a line and writes `w:before = before + line - 1.15*size`. Google lays its own box for the face. For Courier New that is 1.1328 em, 0.0172 em a line SHORT, so the error accumulates up the page. On `legal-pleading-us-01` the 25 out-runs are its Courier New line numbers at 10 pt, regressing on line number at **-0.17190 pt/line, R2 = 0.999995**, against the predicted -0.0172 x 10 = -0.1720. The construct writes `w:line = (r_g + (LO_BOX - AUTO_LINE))*size` with `lineRule=exact`, so Google advances `before + line` exactly and LibreOffice's advance is unchanged from HEAD.
-
-| | before | after |
-|---|---:|---:|
-| legal-pleading-us-01, Google | 41/42 (18_displacement, n_out 25, med -2.4, worst 7.7) | **42/42 CLEAN** (n_out 0, med -1.7, worst 3.4) |
-| legal-pleading-us-01, LibreOffice | 41/42 (18_displacement, bad pages 2) | 41/42 (same check, bad pages 1) |
-| 34_monospace_document, Google | 40/42 | 40/42 unchanged |
-| 34_monospace_document, LibreOffice | 41/42 | 41/42 unchanged |
-| Google clean of 244 | 41 | **42** |
-
-2 of 244 `word/document.xml` moved, both measured in Google and LibreOffice (release `p2w-att85-cn-auto-31dec`, suffix `att85cnauto31dec`): 0 documents lost a Google check, 0 page-count refused. The table was re-measured 243/243 on engine `f3653aef41a937d4`, `regress.py --stamp/--check` PASS, txt gate PASS. One debt entry: legal-pleading-us-01 LibreOffice share5 44.10 -> 50.48, justified in `DEBT-JUSTIFIED.json` (the cell's w:line goes 240 auto -> 229 exact, so the 28 line-number rows are 0.19 pt shorter each and the flow below the table moves up ~5 pt - a proxy artefact on a document Google now scores 42/42). Debt frozen at 175.
-
-**Before the engine change** one byte-edit probe on the HEAD build (`gcheck --allow-foreign`, releases `p2w-att85-lp-probe-31dec` and `-probe2-31dec`) confirmed the mechanism on legal-pleading-us-01 alone: Google 41/42 -> 42/42 with w:before 250 -> 253, w:line 240 auto -> 229 exact.
-
-## Subagents (2)
-
-* **A** - does the Courier New auto-branch box account for legal-pleading-us-01's negative drift slope? Found it: of the 50 one-check documents exactly one has a negative accumulating drift that matches a 1.1328 em box - legal-pleading-us-01, -0.17190 pt/line, R2 0.999995, 25/25 displaced runs Courier New at 10 pt. The other three negative ramps (27_two_column, 61_two_col, annual-review) step 2.2x faster, in Times New Roman, and match no measured face. That is the finding the landed patch rests on.
-* **B** - what is the blast radius of widening the auto-branch box-exact face table? Scope (a), all boxExactDocOk documents: **0 affected**. Scope (b), boxExactWideOnly && boxExactWideFaceOk: 31 documents, 15 of them LibreOffice-clean, and Arial/TNR are 1.1499 em (within 0.0001 em of 1.15) so they gain nothing. That is why the landed patch is **Courier New only** and does not require the no-table predicate: it moves 2 documents, not 31.
-
-## What remains
-
-Google 42 of 244, LibreOffice 76 of 244, .txt 243 of 244 (1 failing). 49 documents are one check from clean and every one of them is still `18_displacement`. The next construct to try on it is the one attempt 84 named and no run has built: Google sizes a styled paragraph's line box from the paragraph STYLE's `w:sz` (3.3 pt on 342_packing_list, measured), a lever the corpus-wide face census could not reach.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-31 01:35** |
+| Measured | **2026-12-31 03:24** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 1 documents |
 
+## Subagents
+
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:55 → running · 52 min |
+| Slot window | 03:03 → running · 25 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 52 |
-| Longest silence | **42.8 min** — from 02:01:06, after `pending.py: reading the pending gate` |
+| Tool beats | 42 |
+| Longest silence | **14.9 min** — from 03:09:59, after `Stage C: reading 18_displacement census, planning the between-rows rul` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **42 min of 51 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **14 min of 22 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -106,9 +134,9 @@ Google 42 of 244, LibreOffice 76 of 244, .txt 243 of 244 (1 failing). 49 documen
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
-| fix - diagnose and change the engine | **42 min** | `##################` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `######` |
+| fix - diagnose and change the engine | **14 min** | `###############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -130,4 +158,8 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.

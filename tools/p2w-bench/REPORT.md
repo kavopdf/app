@@ -1,11 +1,10 @@
-# Fixer report - 2026-12-31 01:55
+# Fixer report - 2026-12-31 03:03
 
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 01:55 → running IST · 53 min**
+**31 Dec 2026 · slot 03:03 → running IST · 26 min**
 
-> **34_monospace_document** improved — 51.54 → 49.66. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -14,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **42** |
 | **Clean - every check offered, derived by truthnow.py** | **42** of 244 |
 | Engine the count describes | f3653aef41a937d4 |
-| Age of that measurement | 24 min |
+| Age of that measurement | 66 min |
 | Clean across **all** engines | **42** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -31,10 +30,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-07, 18_dB-10 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (82 h ago) |
-| Document-moves this run | **2** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.30%** — mean 6.71 → 14.72 |
 | Regressions | **149** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,59 +47,17 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 02:44 | **kept** | 2/244 | attempt 85 (31 Dec, this run): THE COURIER NEW FACE IN THE AUTO BRANCH. DocxWriter.boxExactFace (boolean, DejaVuSerif only) became boxExactAutoEm: the auto branch's box-exact construct now also answers for Courier New (Google box 1.1328 em, measured 03 Dec) on the arm's widened document scope (boxEx |
+| 03:25 | **reverted** | 34/244 | attempt 86 (31 Dec, this run): THE DEJAVUSANS FACE IN THE AUTO BRANCH, FLOOR DROPPED, WIDENED SCOPE. DocxWriter.boxExactAutoEm now answers DejaVuSans/DejaVuSansMono at 1.215 em (the number the exact branch already uses) and the 9.5 pt floor is dropped for that face only. Measured in Google on all 36 |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
->
->
-> **Stage C, and the only class that blocks it is `18_displacement`.** 194 of 244 documents fail it and
-> 50 fail nothing else. Both refusal counts are 0 and the gate snapshot is CLEAR, so the stage is open;
-> what is missing is a construct that clears the check.
->
-> **What this run measured, and why it did not land.** Google sizes a styled paragraph's line box from
-> the paragraph style's `w:sz`, not from the run's. On `342_packing_list` that is a real, repeatable
-> 3.3 pt over-charge: the HEAD control render reads median dy 14.82 pt, and setting the `Heading1`
-> style's `w:sz` from 32 to 26 (the run's own size) reads 11.61 pt. Deleting every `w:pStyle` reads
-> 10.86, deleting only the first paragraph's reads 11.11, and neither the paragraph mark's own
-> `w:pPr/w:rPr` size (15.28) nor the document defaults (15.32) move it at all - so the size Google reads
-> is the one on the style. `stylesXml()` declares `Heading1` 32, `Heading2` 28, `Heading3` 24 while the
-> runs the engine writes under them are the page's own sizes.
->
-> It is 3.3 pt on a 14.8 pt displacement, so no document becomes clean, and a corpus-wide version is
-> mixed-sign: a sub-agent's census over the 244 built `.docx` found 148 documents carrying the
-> construct, 103 whose `med_dy` would move toward zero and 42 whose `med_dy` would move away, with no
-> docx-visible predicate separating them (best single feature 82 %). That is the same failure mode as
-> attempts 67 and 80, and `regress.py` gates on LibreOffice, which this edit also changes.
->
-> **The second sub-agent killed the class's working assumption.** A 131-feature discriminant search
-> over the 244 `.docx` (50 solo-18 vs 41 clean) tops out at 86/91 = 0.945 accuracy, and the top twelve
-> features are all one variable - "this document contains a data table". Three tests kill the table
-> mechanism: in the 34 documents carrying displaced runs both inside and outside cells, the cell median
-> |dy| is 13.93 pt and the body median 16.66 pt, the same sign in 34 of 34; the spread of `abs_pt`
-> within a document is 3.0 pt, so it is a page-wide offset rather than an accumulation down the rows;
-> and nothing in the row structure predicts magnitude (`n_tr` partial r +0.244). The one
-> mechanism-shaped candidate it named, `fsp_exact` at partial r +0.583, was refuted by measurement:
-> doubling every `w:line` on a `w:lineRule="exact"` paragraph took the median from 14.82 to 46.49 pt,
-> so Google honours exact line spacing in twips.
->
-> **So why nothing moved: no arm was left that both changes Google and survives the gate.** Attempts
-> 49-83 have now measured and refuted the line-box constants, the per-face tables, `trHeight`, the
-> rule carriers, the spacer spend, the paragraph mark, the document defaults and the exact-line
-> branch. What remains untried is the between-rows rule carrier, which the 30 Dec census predicted
-> would fail on the second residual.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-31 01:35** |
+| Measured | **2026-12-31 03:24** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -109,21 +66,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-07` | does the Courier New auto-branch box account for leg | 02:47 | - | - |
-| `18_dB-10` | what is the blast radius of widening the auto-branch | 02:47 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:55 → running · 53 min |
+| Slot window | 03:03 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 52 |
-| Longest silence | **42.8 min** — from 02:01:06, after `pending.py: reading the pending gate` |
+| Tool beats | 42 |
+| Longest silence | **14.9 min** — from 03:09:59, after `Stage C: reading 18_displacement census, planning the between-rows rul` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **42 min of 51 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **14 min of 22 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -131,9 +85,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
-| fix - diagnose and change the engine | **42 min** | `##################` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `######` |
+| fix - diagnose and change the engine | **14 min** | `###############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
