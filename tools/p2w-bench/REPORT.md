@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**30 Dec 2026 · slot 16:57 → running IST · 1h 00m**
+**30 Dec 2026 · slot 16:57 → 17:59 IST · 1h 01m**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **40** |
 | **Clean - every check offered, derived by truthnow.py** | **40** of 244 |
 | Engine the count describes | 617f6a1e08ffe11c |
-| Age of that measurement | 161 min |
+| Age of that measurement | 164 min |
 | Clean across **all** engines | **40** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-09 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify-lo: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-27T11:38:06 (73 h ago) |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -149,6 +149,58 @@
 > size floor are both measured and both refuted, and the construct's first-line shift is
 > one-directional, so no widening of it is landable without a per-paragraph direction guard.
 >
+> **After the revert — the margin scope, tested read-only.** `-Dp2w.debugFlow` on the patched build
+> gives the corrected page sum as a fraction of the budget: 300_prescription_rx 94.5 % (refused),
+> 332_bom_on_drawing 96.6 % (refused), 52_one_cm_margin_wide_body 89.9 % (refused),
+> 334_patent_document 94.5 % (gained 18_displacement, lost 59_shape_anchor), 382_architecture_diagram
+> 74.4 % (lost 59_shape_anchor). 300 and 334 sit at the same ratio and one refused while the other
+> did not, so no margin threshold on the corrected sum separates them.
+>
+>
+> # Why nothing moved this run
+>
+> Two attempts, both measured end to end in Google and LibreOffice, both reverted. Google clean
+> stays 40 of 244; no document became clean.
+>
+> **Attempt 73 — the box-exact AUTO branch's 9.5 pt floor dropped.** The 30 Dec census of the 50
+> documents that fail ONLY 18_displacement ranked 334_patent_document first (n_out 2 against a
+> budget of 2, failing only the tail clause, worst_over_tolerance 10.58) and 9 of the 50 carry an
+> auto-rule DejaVuSerif paragraph below 9.5 pt. Dropping the floor moved 20 of 244 documents.
+> Measured in Google: 19 unchanged in checks, and 334_patent_document 41/42 -> 40/42 - it LOST
+> 59_shape_anchor and its n_out went 2 -> 31. worst_dy fell on 9 documents (302 21.0->18.9, 303
+> 15.6->13.9, 365 17.4->15.6, 370 10.7->10.1, 381 58.5->57.8, 340 47.0->36.1, 343 15.8->14.7, 350
+> 710->637, 394 49.2->44.5) but n_out was unchanged on 17 of the 20, so the arm moves in the right
+> direction and not far enough. LibreOffice: 334 40/42 -> 42/42, 340 +23_line_pitch, 343
+> +59_shape_anchor, 350 lost 23_line_pitch. Google lost 1 check and gained 0: the floor was not
+> what blocked those 9 documents.
+>
+> **Attempt 74 — the auto-page line over-read charge corrected.** A sub-agent instrumented the
+> writer on 334_patent_document and found the page ledger over-reads by ~80 pt: spacingTw charges
+> w:line="240" as 240 twips on a page the auto rewrite re-laid with lineRule="auto", where the
+> reader lays the face's own box (1.15 * size). For sub-10.4 pt type that is 240 - em*size*20 twips
+> a line of phantom page height, 1621 twips on 334, which pushes the model to 17268 tw against a
+> 16836 budget, trips the squeeze ladder (f = 0.97146) and lands the last paragraph at 760.35 where
+> the page drew 781.89 - Google -25.93 pt on its only failing check. Correcting the charge moved 35
+> of 244 documents. Measured in Google: THREE DOCUMENTS BECAME PAGE-COUNT REFUSED
+> (300_prescription_rx 45/47 ok -> refused, 332_bom_on_drawing 44/47 ok -> refused,
+> 52_one_cm_margin_wide_body 40/42 ok -> refused) - the squeeze the correction removes was the only
+> thing keeping those three on one sheet; 334_patent_document 41/42 -> 40/42 (lost 59_shape_anchor)
+> and 382_architecture_diagram 40/42 -> 39/42; gains 350_question_paper +23_line_pitch,
+> academic-paper-ieee-2col-abstract 39/47 -> 41/47, journal-2col-with-footnotes 38 -> 39,
+> table-inside-two-column-page 45 -> 46. LibreOffice gained 18_displacement on 16_right_aligned,
+> 22_invoice_four_columns, 394_map_with_legend and 403_crossword_puzzle. Zero documents became
+> clean.
+>
+> What the next run should take from attempt 74: the over-read is real and its size is exact
+> (240 - em*size*20 twips a line), but a page the model squeezes to fit is a page the renderer
+> really does overflow, so the correction needs a scope that leaves a page that needed the squeeze
+> alone - the over-read alone does not name the three documents that refuse (they are ordinary
+> auto-rewritten pages with sub-10.4 pt type, the same shape as the 32 that did not).
+>
+> What the next run should take from attempt 73 and attempt 72: the box-exact arm's face table and
+> size floor are both measured and both refuted, and the construct's first-line shift is
+> one-directional, so no widening of it is landable without a per-paragraph direction guard.
+>
 >
 > # Why nothing moved this run
 >
@@ -183,8 +235,10 @@
 > Accounts share 3% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 22% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 65% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
-Accounts share 65% of their significant words - **the same blocker, named twice** (the cut is 50%).
+Accounts share 70% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
@@ -201,19 +255,19 @@ Accounts share 65% of their significant words - **the same blocker, named twice*
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-09` | census of the 41 solo-18 docs with no <9.5pt DejaVuS | 17:49 | - | - |
-| `18_dB-07` | found the auto-page line over-read: spacingTw reads  | 17:50 | - | - |
+| `18_dA-09` |  | - | - | not recorded |
+| `18_dB-07` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:57 → running · 1h 00m |
+| Slot window | 16:57 → 17:59 · 1h 01m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 71 |
+| Tool beats | 76 |
 | Longest silence | **23.8 min** — from 17:23:35, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **41 min of 54 = 77%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **48 min of 61 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -221,8 +275,8 @@ Accounts share 65% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `###` |
-| fix - diagnose and change the engine | **32 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `####` |
+| fix - diagnose and change the engine | **32 min** | `#############` |
 | measure or build - a conversion, screen or compile writes no beacon | **8 min** | `####` |
 | record - attempt, handoff, class rows | **3 min** | `#` |
 ## Best results this round
