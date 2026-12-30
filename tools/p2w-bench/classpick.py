@@ -191,13 +191,33 @@ def ranking_txt():
     return sorted(out, key=lambda x: -x[1])
 
 
+def _at_iso(at, year):
+    """Normalise a history `at` to the ISO form the `since` comparison expects.
+
+    MEASURED 30 Dec 2026: 9 of 655 history records carry "30 Dec 04:27" (day-month, no year)
+    instead of "2026-12-30 04:27", and a plain string compare against an ISO `since` puts five of
+    them on the WRONG side - "29 Dec 23:33" >= "2026-12-30 15:05" is True because '3' > '2'. So
+    attempts_for(18_displacement, "2026-12-30 15:05") returned n=1 where the true answer is 0, and
+    that phantom row was read by _pick's open-LEAD loop as a lead that does not exist. Four more
+    compare the other way and drop a real record from every since-window.
+    """
+    if not at or at[:4].isdigit():
+        return at
+    try:
+        import datetime as _dt
+        return "%d-%s" % (int(year), _dt.datetime.strptime(at, "%d %b %H:%M").strftime("%m-%d %H:%M"))
+    except Exception:
+        return at
+
+
 def attempts_for(cls, since=None):
     """The attempts recorded on a class, optionally only those at or after `since`."""
     d = load(ATTEMPTS, {})
     rec = d.get(cls) or d.get(TXT_CHECK_LEDGER.get(cls, ""), {}) or {}
     h = rec.get("history") or []
     if since:
-        h = [x for x in h if (x.get("at") or "") >= since]
+        _y = since[:4] if since[:4].isdigit() else "2026"
+        h = [x for x in h if (_at_iso(x.get("at") or "", _y) or "") >= since]
     return h
 
 
