@@ -86,6 +86,28 @@ The increment is in one place only. Every **heading → its body** step is exact
 INVESTIGATIONS and CONDITION, `w:before="199"` on PRESENTING and `w:before="308"` on MEDICATION. So the ramp is **+1.0 pt per body→7 pt-heading transition**, not a
 per-paragraph drift, and it is worth 4.78 of the 8.10 pt on this page.
 
+
+## Probe D (attempt 77) — the +1.00 pt step IS the heading's `w:before`
+
+Byte edit on the HEAD build, `w:before` **−20 tw (−1.0 pt)** on the five 7 pt headings before the
+table (PRESENTING COMPLAINTS 199→179, COURSE IN HOSPITAL 228→208, INVESTIGATIONS 228→208,
+CONDITION AT DISCHARGE 228→208, MEDICATION ON DISCHARGE 308→288), release
+`p2w-att76-headbefore-30dec`, suffix `att76headbefore`, one live Google render:
+
+| | HEAD | probe D |
+|---|---:|---:|
+| MEDICATION ON DISCHARGE dy | 8.05 | **3.05** |
+| table header dy | 14.96 | **9.96** |
+| med_dy | 15.0 | **10.0** |
+| worst_dy | 15.6 | 10.6 |
+| n_out | 37 | **35** |
+
+Both fell by **exactly 5.00 pt = 5 headings × 1.00**. So the ramp is one **1.0 pt over-charge in each
+heading paragraph's `w:before`** — a dose, not a line-box drift — and the engine's `w:before` on a 7 pt
+heading that follows a body paragraph is 1.0 pt too large on this document. Still 35 runs out: the
+spacer and a ~4 pt drift in the header block (DISCHARGE SUMMARY −1.21 → DIAGNOSIS +2.81, the
+`w:before="556"` block) remain. Nothing landed.
+
 ## Verdict
 
 * **The spacer is refuted as a standalone fix**: deleting it is the maximum this construct can give
