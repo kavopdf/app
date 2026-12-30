@@ -1188,6 +1188,19 @@ def collect_lo(name, force=False):
     if not os.path.exists(out_json):
         return "verify_google produced nothing"
     d = json.load(open(out_json, encoding="utf-8"))
+    # THE LO ROW RECORDS THE BYTES IT MEASURED, AS THE GOOGLE ROW DOES.
+    #
+    # Measured 30 Dec 2026: 0 of 244 LibreOffice records carried `docxml`, so `_record_current`
+    # could only compare the ENGINE string, and every engine change made the whole LO store stale -
+    # 0 of 244 current on the engine in the tree after the 47_margins attempt-3 landing, while the
+    # Google store was 244 of 244 current on the same build by the byte proof. The Google half
+    # writes `docxml` in collect(); collect_lo wrote the row through verify_google.py --json and
+    # never stamped it, so the byte proof could never apply to the secondary renderer and each
+    # engine change forced a 27-minute 244-document LO re-measure (gverify --lo-stale, 6.7 s a doc).
+    # The hash is taken over the .docx that was actually converted, so it names those bytes.
+    if isinstance(d, dict) and not d.get("docxml"):
+        d["docxml"] = _docxml_sha(name, docx)
+        json.dump(d, open(out_json, "w", encoding="utf-8"), indent=1)
     # THE LO HALF RECORDS THE SAME FACT THE GOOGLE HALF DOES. A render that drew the wrong number of
     # pages is not comparable, and until 10 Dec only the Google side said so: the LibreOffice store
     # carried 9 such documents (measured on 807d2127417fe090) with no status at all, so "LO refused"
