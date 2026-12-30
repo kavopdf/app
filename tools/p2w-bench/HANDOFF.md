@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 110 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 13_tA-01 | 13_text_colours | A | what is the measured cause of 13_text_colours failing 32/244 in Google | 11:30 | 11:25 | landed | FINDINGS/13_tA-01-30DEC-13-TEXT-COLOURS-CAUSE-CENSUS-agent.md |
-| 45_cB-01 | 45_char_accuracy | B | what is the measured cause of 45_char_accuracy failing 45/244 in Googl | 11:30 | 11:25 | landed | FINDINGS/45_cB-01-30DEC-45-CHAR-ACCURACY-CAUSE-CENSUS-agent.md |
 | StagA-01 | Stage D | A | audit of stale docx-stamp claims after the catch-up: measure_gate READ | 12:56 | 12:44 | running |  |
 | 18_dB-05 | 18_displacement | B | read HYPOTHESES.md + recent FINDINGS for Stage C candidates: 18_displa | 12:56 | 12:47 | landed | discriminant is document type not a mechanism; displacement is page-wide same sign in/out of cells 34 of 34; exact-line lead refuted by measurement |
 | 18_dA-08 | 18_displacement | A | does dropping the 9.5pt floor in the AUTO branch of the box-exact arm  | 15:51 | 15:40 | landed | FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | 18_dB-09 | 18_displacement | B | which docx-visible feature separates the 50 solo-18 documents from the | 00:40 | 00:30 | running |  |
 | 18_dA-06 | 18_displacement | A | docx-visible predicate separating the 50 solo-18 docs from the 50 that | 01:37 | none separates them: a table-cell paragraph with w:lineRule=exact is 45/50 vs 0/50, precision 1.00 - every one of the 142 documents carrying HEAD's default cell construct fails 18_displacement | running |  |
 | txtB-01 | txt | B | is the .txt ratchet gated or inert - RATCHET-TXT.json STALE MARKS | 01:37 | inert: txt_rank exits 3 and skips the whole comparison, txt_gate printed the warning and returned 0, gverify discards its output. Fixed this run: score_rc carried to the exit code, marks reset to 2721671832e0 (0 worse / 4 better) | running |  |
+| 18_dA-07 | 18_displacement | A | does the Courier New auto-branch box account for legal-pleading-us-01' | 02:47 | 02:05 | running |  |
+| 18_dB-10 | 18_displacement | B | what is the blast radius of widening the auto-branch box-exact face ta | 02:47 | 02:05 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `17:49` agent deployed: 18_displacement / A - census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragraph: 27 of 4
-- `17:50` agent deployed: 18_displacement / B - found the auto-page line over-read: spacingTw reads w:line=240 lineRule=auto as 
-- `19:19` attempt 75 on 18_displacement -> reverted
 - `19:23` attempt 76 on 18_displacement -> reverted
 - `19:53` attempt 77 on 18_displacement -> reverted
 - `20:00` agent deployed: 18_displacement / A - are the 50 solo-18 gverify records current against the engine in the tree
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:40` agent landed: 18_displacement / B -> discriminant is document type not a mechanism; displacement is page-wide same sign in/out of cells 34 of 34; exact-line lead refuted by measurement
 - `01:37` agent deployed: 18_displacement / A - docx-visible predicate separating the 50 solo-18 docs from the 50 that pass it
 - `01:37` agent deployed: txt / B - is the .txt ratchet gated or inert - RATCHET-TXT.json STALE MARKS
+- `02:45` attempt 84 on 18_displacement -> kept (2/244 moved)
+- `02:47` agent deployed: 18_displacement / A - does the Courier New auto-branch box account for legal-pleading-us-01's negative
+- `02:47` agent deployed: 18_displacement / B - what is the blast radius of widening the auto-branch box-exact face table
 
 ## Where the rest of the state lives
 

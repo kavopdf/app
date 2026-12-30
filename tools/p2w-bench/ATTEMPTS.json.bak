@@ -995,38 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 80,
+  "attempts": 83,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-29 18:38",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "29dec fixer: 18_displacement attempt 60 KEPT - the ARIAL AUTO-BOX arm scoped to a ONE-SHEE"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "attempt 62 (29 Dec, this run): THE w:sz BORDER-WIDTH PROBE - the one variable of the ruled-row construct never varied in Google (sub-agent 2 this run, from 25DEC-THE-BELOW-BUCKET-IS-REAL... and row-pitch-constructs-23DEC). Byte arm on the HEAD 341_shipping_manifest.docx (25 rows, trHeight 260 tw, tblBorders sz=3): every tblBorders w:sz 3 -> 6 and 3 -> 1, one Google render each through gcheck (releases p2w-sz6-29dec / p2w-sz1-29dec, suffixes sz6probe / sz1probe). RESULT: sz=1, sz=3 and sz=6 lay IDENTICALLY - med_dy 20.8, worst_dy 328.3, n_out 274 of the same 305 runs, 46/47, failed 18_displacement on all three. REFUTED: Google's 0.75 pt per-ruled-row charge does not depend on the rule's width. The record is restored to HEAD (git checkout of benchmarks/gverify/341_shipping_manifest.json); no engine change was made and the tree is at 3fd8de454c1d069e, 36 clean Google / 77 clean LO, 0 refused.",
-    "total": 48
-   },
-   {
-    "at": "2026-12-29 19:29",
-    "outcome": "reverted",
-    "reason": "attempt 63 (29 Dec, this run): the 29 Nov NET-OF-RULE-AND-FILL per-row border construct, re-derived on HEAD (ROW_RUNG_TW=15, spacing() afterTw overload, rungPageTw/rungLaidTw carry, cellAfterTw fill, writtenRowsTw += rowLaidTw, lastRowHeightTw = rowLaidTw). Engine ba3a3aa318c69b76, 244/244 converted (4.2 min), 127 of 244 word/document.xml moved. First 40 of the 127 measured in Google (gcheck release p2w-perrowfill-29dec, suffix perrowfill29decA): 5 PAGE-COUNT REFUSALS - 041122 9->11 pp, 301 1->2, 306 1->2, 324_loan_amortisation_schedule 7->13, 330_cad_drawing_sheet 1->2; 3 Google checks LOST (16_right_aligned_amounts_txtpos, 23_timetable_grid_txtpos, 320_balance_sheet_statutory each +23_line_pitch); 1 gained (335_msds_safety_data_sheet -59_shape_anchor); 31 unchanged. LO pixel table: 3 docs costs:true (balance-sheet-and-profit-loss 1.75->33.32, one-page-rotated-180-degrees 43.32->67.85, table-across-page-break-repeated-header 0.54->31.64). REVERTED: engine 3fd8de454c1d069e restored, corpus reconverted 244/244, docx-moved 0, regress PASS, gverify+gverify-lo stores restored. Refuted: the fill compounds with the engine's ROW_RUNG_UNDER_TW / rungToPitch / row-excess budget. FINDINGS/29DEC-18_DISPLACEMENT-ATT63-NET-OF-RULE-AND-FILL-REFUTED-BY-PAGE-COUNT-29DEC-fixer.md"
-   },
-   {
-    "at": "2026-12-29 20:34",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "29dec fixer: attempt 64 (18_displacement) - the box-exact line box in the EXACT branch: Go"
-    },
-    "completed": 0,
-    "moved": 5,
-    "outcome": "kept",
-    "reason": "attempt 64 (29 Dec, this run): THE BOX-EXACT LINE BOX IN THE EXACT BRANCH. The arm landed at attempt 55 lives in the AUTO branch of DocxWriter.spacing() and never reaches the branch that writes most of the corpus (!auto: w:before=beforeTw, w:line=lineTw, lineRule=exact). Google ignores lineRule=exact and lays its own r_g*size box on top of w:before, so it advances beforeTw+r_g*size instead of the pitch the engine solved - (r_g*size - lineTw) a line, one sign, accumulating. New boxExactExactEm(p,size): r_g = 1.2002 (DejaVuSerif) / 1.215 (DejaVuSans) for size >= 9.5 pt in LINE_MODE==0; spacing() then writes w:before = (beforeTw+lineTw) - r_g*size, w:line = r_g*size, lineRule=exact. Google advances the pitch exactly; LibreOffice honours w:line and its ADVANCE is unchanged from HEAD (before'+w:line' == beforeTw+lineTw), only its baseline moves by 0.2*(lineTw-r_g*size). Engine b473a827dfc723e7, 244/244 converted, 12 of 244 word/document.xml moved (304, 306, 311, 317, 322, 324, 335, 364, 392, 393, 401, 404). ALL 12 measured in Google (gcheck release p2w-exactbranch-29dec, suffix exactbranch29decA): displacement falls on all 12 (317 med 148.6->18.1 worst 289.1->28.0, 404 worst 394.3->113.9, 364 med 85.9->50.7), 5 gain a check (317 40->41, 322 37->38, 324 43->44, 335 43->45, 404 43->45), 0 lose a check, 0 page-count refused. Google clean 36 of 244 (unchanged), LibreOffice 77 of 244 (unchanged, 244/244 re-measured on this engine). regress.py --check PASS, txt gate PASS. KEPT.",
-    "total": null
-   },
    {
     "at": "29 Dec 23:33",
     "moved": null,
@@ -1204,13 +1175,35 @@
     "at": "2026-12-30 23:14",
     "outcome": "kept",
     "reason": "attempt 81 (30 Dec, this run): THE BOX-EXACT FACE TABLE WIDENED TO THE SUBSTITUTED FACES, SCOPED TO THE ARM'S WIDENED DOCUMENT SCOPE. DocxWriter.boxExactExactEm now returns Arial 1.1499 / Times New Roman 1.1499 / Courier New 1.1328 where boxExactWideOnly && boxExactWideFaceOk (no anchored text, no w:tbl) - the scope attempt 71 created. Build 1 (scope = no anchored text, no table) moved 5 of 244: checkbox-blank-05 39/42 -> 42/42 CLEAN, 412 39->41, 416 39->41, 602 39->40, 417 unchanged 41/42 in Google BUT its LibreOffice share@5 rose 5.50 -> 13.06 with no Google gain, a regression with no allowance; so build 2 additionally requires the arm's widened scope (boxExactWideOnly), which excludes 417 (no wps:wsp) and 412/416/602 with it. Build 2: 1 of 244 word/document.xml moved (checkbox-blank-05), Google 39/42 -> 42/42 (-17_matched_runs, -18_displacement, -23_line_pitch), LibreOffice 42/42 unchanged (share@5 0.00 -> 2.08 justified in DEBT-JUSTIFIED.json, debt frozen at 175), 0 documents worse, 0 refused. Google clean 40 -> 41 of 244. Table re-measured 243/243 on engine 49ac8ef1d5b9c21b, measure_gate READY, regress --stamp/--check PASS, txt gate PASS."
+   },
+   {
+    "at": "2026-12-30 23:58",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "30dec fixer: 18_displacement attempt 81 KEPT - box-exact face table widened to the substit"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 82 (30 Dec, this run; measured on engine 617f6a1e08ffe11c, before the concurrent attempt 81 landed the flow face-table widening): THE SUBSTITUTED-FACE CELL WHITELIST SCOPED TO THE ONE-SHEET DOCUMENT. Attempt 67 widened boxExactCellEm's face whitelist to Arial/TNR/Courier/Georgia/Calibri/Helvetica (21 docs moved, 0 clean, 3 gained, 1 lost) and its record said no predicate separated its positive-drift winners from its negative-drift losers. Measured on the committed store: all five negative-drift losers are MULTI-PAGE (2,5,2,4,3 pages), every positive-drift winner is ONE page. So the widening was gated on docSourcePages == 1. Engine 118d92bc5a69bdce, 244/244 converted, 15 of 244 word/document.xml moved; release p2w-att81-cellsheet-30dec, suffix att81cellsheet30dec, gcheck --jobs 4; 13 of 15 measured in Google: 0 CLEAN, 0 checks gained, 0 lost (600 net 0: +23_line_pitch, -59_shape_anchor); displacement fell on 10 of 13 (purchase-order n_out 99->75, gst-invoice-with-qr-code 84->44, gst-invoice-3line-items 103->94, two-tables med 14.5->9.3) but no document crossed. The one-sheet scope removes the loss AND the gains: attempt 67's three gains were all multi-page. REVERTED: engine 617f6a1e08ffe11c restored, 244/244 reconverted, docx-moved 0/244, both stores restored from git. Also this run: gverify --lo-stale re-measured the 6 stale LibreOffice rows (238 -> 244 of 244 current, 0 verdict changes).",
+    "total": 244
+   },
+   {
+    "at": "2026-12-31 00:35",
+    "outcome": "reverted",
+    "reason": "attempt 83 (31 Dec, this run): THE PARAGRAPH STYLE'S w:sz IS THE LINE BOX GOOGLE LAYS. Seven one-document Google renders of 342_packing_list through gone.py (--no-collect, --allow-foreign, kept under /scratch/work/exp), each a single byte edit of the built docx, measured with gdisp.py against the source PDF. HEAD control: median dy 14.82 pt. REFUTED, in order: (a) docDefaults rPrDefault w:sz 22 -> 2: 15.32, no effect; (b) w:ppr/w:rPr <w:sz> added to all 39 styled paragraphs (the paragraph mark's own size): 15.28, no effect - Google ignores the paragraph mark's direct size; (c) removing every w:pStyle: 10.86; (d) removing only the FIRST paragraph's w:pStyle Heading1: 11.11; (e) Heading1 style w:sz 32 -> 26: 11.61; (f) Heading1/2/3 style w:sz all -> 2: 11.51. So Google sizes a styled paragraph's line box from the STYLE's w:sz, not the run's - measured, a 3.3 pt over-charge on 342's 13 pt heading - but it is worth only 3.3 pt on a 14.8 pt displacement and the other three exposed paragraphs (Heading3 24 vs run 17) contribute nothing. (g) INSTRUMENT TEST, the sub-agent's exact-line lead: every w:line with w:lineRule=exact doubled (36 paragraphs) -> median 46.49, so Google HONOURS w:line exact in twips; the exact-line branch is not a drift source. NOT LANDED: no document cleared, and the sub-agent's corpus census says the same edit would reduce med_dy on 103 of 148 exposed documents and INCREASE it on 42 with no docx-visible predicate (best single feature 82 pct, hits/pStyle <= 0.273), the mixed-sign failure mode of attempts 67 and 80. Tree unchanged, engine unchanged, store unchanged, 0 of 244 word/document.xml moved. Google clean 41 of 244, LO 76 of 244, refused 0/0."
+   },
+   {
+    "at": "2026-12-31 01:26",
+    "outcome": "reverted",
+    "reason": "attempt 84 (31 Dec, this run): THE BOLD RUN IN A TABLE CELL AND THE SPACER BOX, measured on 342_packing_list with ten live Google renders (release p2w-att84-342-31dec, gone.py --no-collect --allow-foreign) plus one local LibreOffice render. (1) A table row whose cell runs are BOLD is content-driven in Google at 21.0 pt where the same row without w:b is 16.0 pt: removing w:b from the header row only takes gdisp median 14.82 -> 9.66 (-5.16), and the row stays 21.0 under trHeight 400 and trHeight 40 while w:before 78->0 takes it to 17.0, so the row is before + 16.25 + 0.75. w:line is ignored in a cell (165->20 leaves it 21.0; header cells to line=240 auto leaves the page at 14.82 identical to HEAD) - NO docx-visible lever. (2) A plain cell row = trHeight + the two 0.375 pt border strokes (16 -> 16.75, measured off the drawn insideH rules 116.5,137.5,154.5,170.5,187.5,203.5 = 21.0,17,16,17,16; LibreOffice lays the same bytes at 16.0,16.0,16.0,16.0,16.0). trHeight 320->400 gives 21.0, so the charge is additive and Google-only. (3) The table spacer paragraph (before 109, line 47 exact, sz 2) costs Google 10.83 pt against the 7.80 the engine intends: DELETING it takes median 14.82 -> 3.99 and the header +9.16 -> -1.67 - attempt 76's 1.87+1.73L reproduced on a different document. (4) Best arm: spacer deleted + header bold removed = median 1.17, dy within +-1.7 across the table, but 16 runs over _tol against a budget of 3 (last block -3.7..-4.5) - NOT CLEAN. Nothing landed: no engine byte changed, every render --no-collect, the 342 store record untouched. Google clean 41 of 244, LO 76 of 244, refused 0/0. Full write-up: FINDINGS/18disp-ATT84-BOLD-CELL-ROW-IS-5PT-TALLER-IN-GOOGLE-31DEC-fixer.md"
    }
   ],
-  "last": "30 Dec 20:45",
-  "last_attempt": "2026-12-30T17:44Z",
-  "last_engine": "939dea2b5",
-  "last_moved": 1,
-  "last_moved_from": "proxy",
+  "last": "30 Dec 23:58",
+  "last_attempt": "2026-12-30T19:56Z",
+  "last_engine": "956a7a839",
+  "last_moved": 0,
+  "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
    "lead",
@@ -1293,14 +1286,17 @@
    "reverted",
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "reverted",
+   "reverted",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "pending_moved": 20,
   "ratchet_at": "29 Dec 20:34",
   "ratchet_docs": 0,
-  "reason": "attempt 79: the table-gap moved from the empty spacer paragraph into w:after of the preceding paragraph (303_discharge_summary only, one-doc byte probe). Google HONOURS w:after 1:1: med_dy 15.0 -> 10.5, worst_dy 15.6 -> 11.2, i.e. the 4.4 pt the spacer paragraph's 1.87 pt floor costs is removed exactly. n_out stays 37 of 45 (budget 3), verdict 46/47 -> 46/47: the residual is not the spacer. Refuted for this document; the construct itself is measured as exact.",
+  "reason": "attempt 82 (30 Dec, this run; measured on engine 617f6a1e08ffe11c, before the concurrent attempt 81 landed the flow face-table widening): THE SUBSTITUTED-FACE CELL WHITELIST SCOPED TO THE ONE-SHEET DOCUMENT. Attempt 67 widened boxExactCellEm's face whitelist to Arial/TNR/Courier/Georgia/Calibri/Helvetica (21 docs moved, 0 clean, 3 gained, 1 lost) and its record said no predicate separated its positive-drift winners from its negative-drift losers. Measured on the committed store: all five negative-drift losers are MULTI-PAGE (2,5,2,4,3 pages), every positive-drift winner is ONE page. So the widening was gated on docSourcePages == 1. Engine 118d92bc5a69bdce, 244/244 converted, 15 of 244 word/document.xml moved; release p2w-att81-cellsheet-30dec, suffix att81cellsheet30dec, gcheck --jobs 4; 13 of 15 measured in Google: 0 CLEAN, 0 checks gained, 0 lost (600 net 0: +23_line_pitch, -59_shape_anchor); displacement fell on 10 of 13 (purchase-order n_out 99->75, gst-invoice-with-qr-code 84->44, gst-invoice-3line-items 103->94, two-tables med 14.5->9.3) but no document crossed. The one-sheet scope removes the loss AND the gains: attempt 67's three gains were all multi-page. REVERTED: engine 617f6a1e08ffe11c restored, 244/244 reconverted, docx-moved 0/244, both stores restored from git. Also this run: gverify --lo-stale re-measured the 6 stale LibreOffice rows (238 -> 244 of 244 current, 0 verdict changes).",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1368,7 +1364,8 @@
    "attempt 76 (30 Dec, this run): THE TABLE SPACER PARAGRAPH ON 303_discharge_summary - three byte-edit probes on the HEAD build (engine 617f6a1e08ffe11c), each one live Google render via gcheck --allow-foreign (releases p2w-att76-before0-30dec / p2w-att76-nospacer-30dec / p2w-att76-hairline-30dec). HEAD: 46/47 fail 18_displacement, med_dy 15.0, n_out 37/45, table header +14.96. A: spacer w:before 158->0 (w:line 69 kept): med_dy 15.0->7.1, n_out 37->37 - w:before is laid 1:1 by Google, exactly 7.90 pt. B: spacer PARAGRAPH DELETED: med_dy 15.0->-0.8, n_out 37->12, table header -0.79 (now clean) - the spacer is 15.75 pt of Google's layout = before 7.90 + 7.85 for the empty paragraph. C: w:line 69->1 (hairline), before 158 kept: med_dy 15.0->9.8, n_out 37->37 - the empty paragraph still lays 1.96 pt, so Google's exact-line box on an EMPTY spacer paragraph is ~1.87+1.73*L pt, not the 2.5873*max(L/240,0.06)=0.744 pt the engine's SPACER_SPEND_FRAC comment models (DocxWriter.java ~10290). That is a 7.1 pt over-charge per table spacer on the 43 of 50 solo-18 documents that carry one. Deleting the spacer alone does NOT clean 303: a separate ramp survives - at nospacer the page ramps -1.21 (top) to +8.10 (MEDICATION ON DISCHARGE, y 261) then the table drops back to -0.79, i.e. +0.8..1.0 pt per paragraph pair above the table. Nothing landed: engine and build unchanged, store record for 303 restored to HEAD after each probe.",
    "attempt 77 (30 Dec, this run): THE +1.00 PT BODY-TO-7PT-HEADING STEP IS THE HEADING'S w:before - byte edit on the HEAD build of 303_discharge_summary (release p2w-att76-headbefore-30dec, suffix att76headbefore, --allow-foreign), w:before -20 tw (1.0 pt) on the five 7 pt headings before the table: PRESENTING COMPLAINTS 199->179, COURSE IN HOSPITAL 228->208, INVESTIGATIONS 228->208, CONDITION AT DISCHARGE 228->208, MEDICATION ON DISCHARGE 308->288. One live Google render: MEDICATION ON DISCHARGE dy 8.05 -> 3.05 (exactly -5.00 = 5 headings x 1.00), table header 14.96 -> 9.96 (also -5.00), med_dy 15.0 -> 10.0, worst 15.6 -> 10.6, n_out 37 -> 35. So the ramp above the table is exactly one 1.0 pt over-charge in each heading paragraph's w:before, not a line-box drift: the engine's w:before on a 7 pt heading that follows a body paragraph is 1.0 pt too large (measured on 303; the fifth heading PRESENTING with before=199 carried +0.77, the other four with 228 carried +1.00). Still 35 runs out after the change - the spacer and the ~4 pt header-block drift remain - so nothing landed, engine and build unchanged.",
    "attempt 78 (30 Dec, this run): SPACER_SPEND_FRAC 0.70 -> 1.00 - put the whole table gap in w:before and leave only the hairline in w:line (DocxWriter.java:160). LO-NEUTRAL BY CONSTRUCTION: before+line still equals the gap to the twip, so LibreOffice/Word see the identical page; only Google changes, and it changes by 0.219*want (1.1-4.4 pt less per table spacer), because attempt 76 measured Google laying an EMPTY spacer paragraph at 1.87+1.73*L pt, not the 0.216*L the SPACER_SPEND_FRAC comment assumes. Built engine a39e68b9b61f62a1, corpus reconverted 244/244 in 4.5 min, 131 of 244 word/document.xml moved, ALL 131 measured in Google (release p2w-att78-spacerfrac-30dec, suffix att78frac, 5 gcheck calls). RESULT: 118 unchanged, 5 gained a check, 8 LOST a check, 0 page-count refusals. GAINS: 07_stamp_over_table +59_shape_anchor, 29_dot_leaders_txtpos +18_displacement (would have been the 41st clean), 324_loan_amortisation_schedule +44_header_footer, 74_balance_sheet_indented_subitems +43_within_10pt_x, table-across-page-break-repeated-header +59_shape_anchor. LOSSES: 306_clinical_protocol_synopsis, 374_org_chart, 390_wide_data_appendix, 393_spectrum_peak_table, gst-invoice-multipage-item-table, purchase-order all -59_shape_anchor; script-devanagari-heavy-08 and script-tamil-01 -25_invisible_text. 8 documents worse against 1 clean gained = REFUTED. Engine reverted to 617f6a1e08ffe11c, corpus reconverted (docx-moved 0 of 244), store restored, regress.py --check PASS.",
-   "attempt 79: the table-gap moved from the empty spacer paragraph into w:after of the preceding paragraph (303_discharge_summary only, one-doc byte probe). Google HONOURS w:after 1:1: med_dy 15.0 -> 10.5, worst_dy 15.6 -> 11.2, i.e. the 4.4 pt the spacer paragraph's 1.87 pt floor costs is removed exactly. n_out stays 37 of 45 (budget 3), verdict 46/47 -> 46/47: the residual is not the spacer. Refuted for this document; the construct itself is measured as exact."
+   "attempt 79: the table-gap moved from the empty spacer paragraph into w:after of the preceding paragraph (303_discharge_summary only, one-doc byte probe). Google HONOURS w:after 1:1: med_dy 15.0 -> 10.5, worst_dy 15.6 -> 11.2, i.e. the 4.4 pt the spacer paragraph's 1.87 pt floor costs is removed exactly. n_out stays 37 of 45 (budget 3), verdict 46/47 -> 46/47: the residual is not the spacer. Refuted for this document; the construct itself is measured as exact.",
+   "attempt 82 (30 Dec, this run; measured on engine 617f6a1e08ffe11c, before the concurrent attempt 81 landed the flow face-table widening): THE SUBSTITUTED-FACE CELL WHITELIST SCOPED TO THE ONE-SHEET DOCUMENT. Attempt 67 widened boxExactCellEm's face whitelist to Arial/TNR/Courier/Georgia/Calibri/Helvetica (21 docs moved, 0 clean, 3 gained, 1 lost) and its record said no predicate separated its positive-drift winners from its negative-drift losers. Measured on the committed store: all five negative-drift losers are MULTI-PAGE (2,5,2,4,3 pages), every positive-drift winner is ONE page. So the widening was gated on docSourcePages == 1. Engine 118d92bc5a69bdce, 244/244 converted, 15 of 244 word/document.xml moved; release p2w-att81-cellsheet-30dec, suffix att81cellsheet30dec, gcheck --jobs 4; 13 of 15 measured in Google: 0 CLEAN, 0 checks gained, 0 lost (600 net 0: +23_line_pitch, -59_shape_anchor); displacement fell on 10 of 13 (purchase-order n_out 99->75, gst-invoice-with-qr-code 84->44, gst-invoice-3line-items 103->94, two-tables med 14.5->9.3) but no document crossed. The one-sheet scope removes the loss AND the gains: attempt 67's three gains were all multi-page. REVERTED: engine 617f6a1e08ffe11c restored, 244/244 reconverted, docx-moved 0/244, both stores restored from git. Also this run: gverify --lo-stale re-measured the 6 stale LibreOffice rows (238 -> 244 of 244 current, 0 verdict changes)."
   ],
   "requeues": 0,
   "reset_at": "2026-12-30T16:54Z",
