@@ -12198,3 +12198,4 @@
 {"t": 1798650474.730356, "ist": "22:37:54", "ev": "beat", "d": "p2w.py: scoring 32_serif_nondefault_body (2 in this pass)"}
 {"t": 1798650487.9836173, "ist": "22:38:07", "ev": "beat", "d": "p2w.py: scoring 331_pid_diagram (4 in this pass)"}
 {"t": 1798650499.6640167, "ist": "22:38:19", "ev": "beat", "d": "p2w.py: scoring 333_datasheet_spec_tables (6 in this pass)"}
+{"t": 1798650513.0673802, "ist": "22:38:33", "ev": "beat", "d": "p2w.py: scoring 335_msds_safety_data_sheet (8 in this pass)"}
