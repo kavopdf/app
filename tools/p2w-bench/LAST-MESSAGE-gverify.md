@@ -1,10 +1,10 @@
 # P2W Google Verify - Run Report
 
-**30 Dec 2026 · 23:30 IST · stage fix**
+**31 Dec 2026 · 01:25 IST · stage fix**
 
 **not my stage - fix.** `stage.py` reads the stage as fix, which belongs to the fixer cron, so this run measured nothing through Google, wrote no result and changed no engine code. The Google side is already complete: 244 of 244 measured, 244 scored, 0 refused on page count.
 
-Clean count, quoted from `truthnow.py`: **clean 41 of 244 · engine 49ac8ef1d5b9c21b · CURRENT** - measured 68 min ago; every row is current against the engine in the tree by `gverify._record_current()`. `gverify.py --report` adds the detail: CLEAN on google 0 measured on THIS engine + 41 carried from older engines = 41.
+Clean count, quoted from `truthnow.py`: **clean 41 of 244 · engine 49ac8ef1d5b9c21b · CURRENT** - measured 179 min ago; every row is current against the engine in the tree by `gverify._record_current()`. `gverify.py --report` adds the detail: CLEAN on google 0 measured on THIS engine + 41 carried from older engines = 41.
 
 ## Measured
 
@@ -16,9 +16,9 @@ Clean count, quoted from `truthnow.py`: **clean 41 of 244 · engine 49ac8ef1d5b9
 | refused (page count) | 0 |
 | clean in Google | **41** |
 | failing at least one check | 203 |
-| LibreOffice pairs current on the engine in the tree | 238 of 244 |
+| LibreOffice pairs on the engine in the tree | 244 of 244 |
 
-The two halves are not on one engine: 6 of 244 pairs are not on the tree engine, so the LibreOffice column describes the .docx an older engine wrote and cannot be read against the Google column. 76 of 238 current pairs pass every check offered in LibreOffice.
+Both halves are on the engine in the tree: Google 244 of 244 pairs, LibreOffice 244 of 244 pairs. 76 of those pairs pass every check offered in LibreOffice, against 41 in Google.
 
 ## Checks Google fails
 
