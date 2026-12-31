@@ -3,9 +3,6 @@
 | 25 Dec 09:08 | fixer | slot claimed - fixer running |
 | 25 Dec 09:08 | fixer | slot claimed - fixer running |
 | 25 Dec 09:08 | fixer | slot claimed - fixer running |
-| 25 Dec 09:08 | fixer | slot claimed - fixer running |
-| 25 Dec 09:08 | fixer | slot claimed - fixer running |
-| 25 Dec 09:08 | fixer | slot claimed - fixer running |
 | 25 Dec 09:26 | fixer | slot claimed - fixer running |
 | 25 Dec 09:26 | fixer | slot claimed - fixer running |
 | 25 Dec 09:26 | fixer | slot claimed - fixer running |

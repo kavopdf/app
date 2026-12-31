@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 108 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-08 | 18_displacement | A | does dropping the 9.5pt floor in the AUTO branch of the box-exact arm  | 15:51 | 15:40 | landed | FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md |
-| 18_dB-06 | 18_displacement | B | audit the attempt 71 landing against the store and the gates | 15:51 | 15:40 | landed | FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md |
 | 18_dA-01 | 18_displacement | A | which face carries the out-of-tolerance runs of the 50 solo-18 documen | 16:45 | 16:23 | running |  |
 | 18_dB-01 | 18_displacement | B | why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch | 16:45 | 16:25 | running |  |
 | 18_dA-09 | 18_displacement | A | census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragrap | 17:49 | 17:35 | done | FINDINGS/18_dA-09-CENSUS-OF-THE-41-SOLO-18-DOCS-30DEC-agent.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dB-10 | 18_displacement | B | what is the blast radius of widening the auto-branch box-exact face ta | 02:47 | 02:05 | running |  |
 | 18_dA-12 | 18_displacement | A | is there a document-visible predicate separating attempt 86's two lose | 04:43 | 04:15 | running |  |
 | 18_dB-11 | 18_displacement | B | is there a document-level predicate (page fullness, max font, anchors) | 04:43 | 04:55 | running |  |
+| 18_dA-13 | 18_displacement | A | what line box does Google advance for a w:line=200 auto (fractional) l | 06:32 | 06:25 | running |  |
+| 18_dB-05 | 18_displacement | B | audit the attempt 89 landing against the committed stores and gates: c | 06:32 | 07:20 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:01` agent landed: 18_displacement / A -> FINDINGS/30DEC-SUBAGENTS-THE-50-SOLO-18-ARE-CURRENT-AND-43-CARRY-THE-TABLE-SPACER-30DEC-fixer.md
-- `20:01` agent landed: 18_displacement / B -> FINDINGS/30DEC-SPACER-CENSUS-50-SOLO-18.csv
 - `20:45` attempt 78 on 18_displacement -> reverted (1/244 moved)
 - `20:48` agent deployed: 18_displacement / A - shape of the 50 solo-18 documents: uniform offset or ramp, and by side of the fi
 - `20:48` agent deployed: Stage D / B - is selfcheck.py a real detector or blind - import probe over all 221 tools
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:31` attempt 86 on 18_displacement -> reverted (34/244 moved)
 - `04:43` agent deployed: 18_displacement / A - is there a document-visible predicate separating attempt 86's two losers (300_pr
 - `04:43` agent deployed: 18_displacement / B - is there a document-level predicate (page fullness, max font, anchors) separatin
+- `06:32` agent deployed: 18_displacement / A - what line box does Google advance for a w:line=200 auto (fractional) line, and d
+- `06:32` agent deployed: 18_displacement / B - audit the attempt 89 landing against the committed stores and gates: clean count
 
 ## Where the rest of the state lives
 
