@@ -198,3 +198,4 @@
 - 31 Dec 19:52 fixer released with 0 agent(s), fewer than the two the brief requires.
 | 31 Dec 20:02 | fixer | slot claimed - fixer running |
 | 31 Dec 20:13 | fixer | attempt 18_displacement -> lead (0/? moved) |
+- 31 Dec 21:06 fixer released with 0 agent(s), fewer than the two the brief requires.
