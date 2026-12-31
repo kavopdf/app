@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-05",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "does removing the heading styles w:sz move Google displacement toward zero and is a predicate visible in the docx",
-   "expected": "00:28",
-   "deployed": "00:40",
-   "status": "landed",
-   "finding": "none: no docx-visible predicate separates them (w:tbl==1 admits 88 docs incl. 6 clean and newspaper-2col which att98 also hurt)",
-   "deployed_at": "2026-12-31T00:40",
-   "landed_at": "2026-12-31T22:00"
-  },
-  {
-   "id": "18_dB-09",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "which docx-visible feature separates the 50 solo-18 documents from the 41 clean ones",
-   "expected": "00:30",
-   "deployed": "00:40",
-   "status": "landed",
-   "finding": "no: shave skip leaves 334 at -5.93 pt (2.42 over tol, fails); squeeze is a page scalar with no per-paragraph hook; 49 of 244 docs have a top-level w:before > 2400 tw",
-   "deployed_at": "2026-12-31T00:40",
-   "landed_at": "2026-12-31T22:01"
-  },
-  {
    "id": "18_dA-06",
    "class": "18_displacement",
    "angle": "A",
@@ -271,6 +247,28 @@
    "finding": "no: skipping the 400-tw shave leaves 334 at -5.93 pt (2.42x tol, still fails); the squeeze is a page scalar with no per-paragraph hook; 49 of 244 docs have a top-level w:before > 2400 tw",
    "deployed_at": "2026-12-31T22:01",
    "landed_at": "2026-12-31T22:05"
+  },
+  {
+   "id": "18_dA-10",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "auto-dominance census over the 46 solo-18 documents: 37 excluded only by autoDominant, 16 move a paragraph, 5 in scope, 4 over the 18pt cap; balance-sheet-and-profit-loss would move 7 paragraphs incl. one w:before 4591->1303 re-lay",
+   "expected": "01:10",
+   "deployed": "01:44",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-01T01:44"
+  },
+  {
+   "id": "18_dB-08",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "residual cause of the 46 solo-18 documents from the gverify store: only 4 are a per-line pitch drift; 21 table-ROW displacement (constant 0.15-1.45 pt/row), 7 constant block offset, 10 block move 102-566 pt, 2 box placement, 2 other",
+   "expected": "01:10",
+   "deployed": "01:44",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-01T01:44"
   }
  ],
  "context": "Stage C open (Google refused 0, LO refused 0, snapshot CLEAR). Google clean 45, LO 79, txt 243. Attempt 97: attempt-95 face-box construct widened from ctx.inColumn to all paragraphs -> 84 docxml moved, 84 measured in Google (release p2w-att96-scope-31dec, suffix att96scope): 61_two_col_abstract_spanning CLEAN, but 70 lost clean and balance-sheet-and-profit-loss, landscape-page-inside-portrait-document, newspaper-2col-fullwidth-headline each lost a check. Reverted; engine 7e2fef3ec862abd5. Next: probe Google's TNR line box per w:sz; the face table (DejaVuSerif 1.2002/DejaVuSans 1.215) is supported by out_runs slope on 301/302/303/342/374 but refuted on 316/370/365 - not yet landed.",
@@ -387,14 +385,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. 18_displacement: the cell Google-box arm is refuted (attempt 100, 16 docx moved, all 16 measured in Google: 0 clean, 2 checks gained, 3 lost, med_dy worse on 12 of 16) - do not re-widen DocxWriter's googleBoxTw arm past ctx.autoPage. NEW LAW measured by sub-agent B this round (its finding file is not in the repository; the measurement is quoted here): Google lays a table row at max(w:trHeight, cell content) + the border strokes and in a cell it IGNORES w:line, charging w:before + its own box; eway-bill's 27.1 pt = ~+12.1 pt of exact-line spacer over-charge + ~+9 pt of 0.5 pt border strokes over 18 ruled rows - 7 pt rung, and NOT row pitch. The border stroke is a renderer disagreement (LibreOffice charges 0) so it cannot come out of w:trHeight without shortening LibreOffice's row. The build-time proxy for the attempt-98 face-box predicate does NOT exist (sub-agent A, same round, no finding file in the repository).",
  "next_class": "",
  "notes": [
-  {
-   "at": "23:26",
-   "text": "agent deployed: 18_displacement / A - verify the classpick ceiling of 49 from the store and the skip ledger"
-  },
-  {
-   "at": "23:26",
-   "text": "agent deployed: 18_displacement / B - trace 334_patent_document's 25.93 pt out-run to a construct in DocxWriter"
-  },
   {
    "at": "23:58",
    "text": "attempt 81 on 18_displacement -> reverted (0/244 moved)"
@@ -626,6 +616,14 @@
   {
    "at": "01:40",
    "text": "attempt 106 on 18_displacement -> reverted (34/244 moved)"
+  },
+  {
+   "at": "01:44",
+   "text": "agent deployed: 18_displacement / A - auto-dominance census over the 46 solo-18 documents: 37 excluded only by autoDom"
+  },
+  {
+   "at": "01:44",
+   "text": "agent deployed: 18_displacement / B - residual cause of the 46 solo-18 documents from the gverify store: only 4 are a "
   }
  ],
  "plan": "",

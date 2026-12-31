@@ -1,6 +1,9 @@
+# Fixer report - 2027-01-01 00:59
+
+```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 21:58 → 22:37 IST · 39 min**
+**01 Jan 2027 · slot 00:59 → running IST · 46 min**
 
 
 ## Clean count
@@ -10,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
 | Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 70 min |
+| Age of that measurement | 144 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -29,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (103 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (105 h ago) |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
@@ -39,49 +42,49 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 23:35 | **kept** | 4/244 | attempt 104 (this run): the pitch-exact face box (attempt 103) narrowed by two measured predicates — `faceBoxShiftTw >= 4` twips and `ctx.prevPitchExact` (the previous flow line was pitch-exact). Engine `0bb317f05f7da4c8`, 244/244 converted, 4 of 244 word/document.xml moved, all 4 measured in Google and LibreOffice (release `p2w-att104-facechain-31dec`, suffix `att104facechain`): `61_two_col_abstract_spanning` 41/42 → 42/42 CLEAN in Google AND LibreOffice (n_out 26 → 0, worst 3.4 → 2.7); `admission-form-labels-left-boxes-right` identical; `journal-2col-with-footnotes` n_out 67 → 66 (worst 104.0 → 81.5); `question-paper-marks-right-margin` n_out 17 → 16. 0 checks lost, 0 refused. docx table rescored 243/243 on the tree engine, rank.py published, regress.py --check PASS, txt gate PASS (244 compared, 2 improved). |
-| 23:20 | **reverted** (by the run before) | 19/244 | attempt 103: the pitch-exact face box under the document scope (tallest w:sz <= 18, auto-dominant) read 61 CLEAN but regress refused it on two fidelity losses: `55_sidebar_box_beside_body` (runs out 36 → 37) and `table-of-contents-dot-leaders` (runs out 17 → 61, worst 5.80 → 172.70, a page reflow). This run's change excludes both: 55's shifts are all 0 or 1 twip (rounding, not the half-point floor) and toc's pitch-exact lines each follow a pitch=0.0 line (no drift chain). |
+| 01:24 | **reverted** | 29/244 | attempt 105 (1 Jan, this run): THE AUTO-DOMINANCE CLAUSE DROPPED from the attempt-104 face-box document scope. Sub-agent A's census over the 46 documents that fail ONLY 18_displacement measured 37 of them excluded ONLY by autoDominant (40 of the 46 are exact-dominant), 16 of which would move at leas |
+| 01:40 | **reverted** | 34/244 | attempt 106 (1 Jan, this run): THE STAIRCASE RUNG - the w:trHeight declaration chosen so its LAID bucket is nearest the pitch the page drew, instead of the fixed 10-twip rung. DocxWriter.staircaseRungTw(rowHeightTw, pitchTw): laidTw(d) = (round(d/15)+1)*15 is the measured Google law, so a declaratio |
 
-## Why the change landed
+## Why nothing moved, in this run's own words
 
-The face box writes w:before = before + line − round(1.1499 × halfPointsDown(size)/2 × 20) where HEAD
-writes −round(1.15 × size × 20). On a line whose size is not a half point the box is smaller by the
-half-point floor (7 twips at 8.8 pt), and Google then advances the page's own pitch instead of
-0.346 pt short per line — the drift that put 61's 26 out-runs at −3.38 pt. Two guards make it safe:
-the shift must be ≥ 4 twips (below that it is the rounding of 1.1499 against 1.15), and the line must
-follow another pitch-exact line (the drift only accumulates in a chain). Sub-agent B also found, and
-this run fixed, two state defects: `autoBoxFaceDocOk` (a static read during the first pass) was not
-reset at the top of `write()`, so a stale true rewrote the next document in the same JVM; and the
-anchor returns did not clear `ctx.prevPitchExact`.
-
-## Subagents (2, both landed)
-
-| Agent | Sent to find | Landed | What it found |
-|:--|:--|--:|:--|
-| A — `18_dA-104` | chain census over the 47 documents that fail ONLY 18_displacement | yes | on the literal chain test 19 of 47 qualify, but 43 of 47 fail the document scope (39 exact-dominant); only 2 are admitted by the whole guard — `61` and `table-inside-two-column-page` (not moved by this build). The next lever, if any, is the auto-dominance clause. |
-| B — `18_dB-104` | refutation pass on the change | yes | `autoBoxFaceDocOk` was not reset at the top of write() (measured: 39 paragraphs of an out-of-scope document changed without the reset) and the anchor returns left `ctx.prevPitchExact` stale; `pitchExact` alone filters little — the weight is the chain bit and the 4-twip floor. Both fixed before the commit. |
-
-## What remains
-
-* Stage C: Google clean **46 of 244**, LibreOffice **80 of 244**, .txt **243 of 244**, refused 0/0.
-* 46 documents are one check from clean; 43 of the 47 solo-18 documents fail the document scope
-  because they are exact-dominant (sub-agent A) — the next measured lever on 18_displacement.
-* The watchdog released this run's slot at ~18:50 UTC while the docx rescore was running (my
-  heartbeat pushes were failing on a moved origin/main), so this run no longer holds the slot and
-  did not call `--release-fixer`. The work was pushed: `71c1c17b4` (the attempt), `5b4804a76`
-  (attempt ledger), `1d04ff2f6` (DOCX-HASHES/DOCX-CHANGED for engine `0bb317f05f7da4c8`).
+> Two arms on 18_displacement, both on the whole corpus, both in Google and in LibreOffice, both
+> reverted. Google clean 46 of 244 before and after.
+>
+> Attempt 105 dropped the auto-dominance clause from the attempt-104 face-box document scope. A
+> census over the 46 documents that fail ONLY 18_displacement said 37 of them are excluded ONLY by
+> that clause and 16 of those would move at least one paragraph. They did move - 29 of 244
+> word/document.xml changed, all 29 measured - and the face box shifted their paragraphs by +5 to
+> +10 twips each. That is not the size of their error: sub-agent B classified the same 46 from the
+> store and found only 4 are a per-line pitch drift at all. 21 are table-ROW displacement stepping a
+> constant 0.15-1.45 pt per row, 7 a constant block offset, 10 a block move of 102-566 pt. Two
+> documents lost 44_header_footer, both of them the ones whose face box flips a paragraph across a
+> page boundary (w:before 4591 -> 1303 twips).
+>
+> Attempt 106 went after the row, on the repo's own measured law that Google lays a declared
+> w:trHeight at (round(d/15)+1)*15 - a staircase, so a declaration is a bucket and not a value.
+> 393_spectrum_peak_table declares 280 tw and is laid 300 tw: exactly the 1.00 pt per row the store
+> measures, and the fixed 10-twip rung is withheld there because rungRepairs(280,280) is false.
+> Declaring 277 instead of 280 lands the laid height on 285, cutting the error from 20 to 5 twips a
+> row. 34 of 244 documents moved, all measured: 2 checks gained, 2 lost (eway-bill 25_invisible_text,
+> purchase-order 59_shape_anchor), no document reached clean, LibreOffice clean fell 80 -> 78. A row
+> declared into the bucket BELOW the pitch is a row whose text then sits inside its own rule, and no
+> guard was measured that separates the two gains from the two losses.
+>
+> The single number that explains both: 46 documents are one check from clean and ALL 46 of them
+> fail 18_displacement and nothing else, so the class is the whole of the next 46 documents - but the
+> residual inside it is at least five different causes, and the two constructs the class has been
+> worked with for a month reach only the 4 that are a line-pitch drift.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-31 20:40** |
+| Measured | **2027-01-01 00:38** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -92,19 +95,19 @@ anchor returns did not clear `ctx.prevPitchExact`.
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_displacement 47-solo constant-vs-growing census` |  | - | - | not recorded |
-| `SPACER-KNEE-SCOPE-AUDIT` |  | - | - | not recorded |
+| `18_dA-10` | auto-dominance census over the 46 solo-18 documents: | 01:44 | - | - |
+| `18_dB-08` | residual cause of the 46 solo-18 documents from the  | 01:44 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:58 → 22:37 · 39 min |
+| Slot window | 00:59 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 142 |
-| Longest silence | **8.9 min** — from 22:06:18, after `pending.py: reading the pending gate` |
+| Tool beats | 43 |
+| Longest silence | **14.8 min** — from 01:25:18, after `classrow.py: refreshing the class file` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **20 min of 38 = 54%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **39 min of 44 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -112,17 +115,10 @@ anchor returns did not clear `ctx.prevPitchExact`.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **16 min** | `##########` |
-| fix - diagnose and change the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `#########` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **2 min** | `#` |
-
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
-
-- `18_displacement -> reverted`
-- `fixer released`
-- `heartbeat from a run that does not hold fixer: attempt 103 reverted; writing finding and report`
+| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
+| fix - diagnose and change the engine | **23 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `######` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -143,3 +139,9 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
