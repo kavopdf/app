@@ -1,30 +1,34 @@
 {
 "changed": [
-"25_signature_block_underscores_txtpos",
-"29_dot_leaders_txtpos",
-"362_price_list_dense",
-"40_devanagari_shaping_font",
-"72_bank_statement_no_rules_right_amounts",
-"73_marksheet_subject_marks_grade",
-"76_devanagari_table",
-"77_arabic_rtl_document",
-"landscape-page-inside-portrait-document",
-"text-held-twice-shadow-text"
+"07_stamp_over_table",
+"27_two_column_left_short_txtpos",
+"54_two_column_body_full_width_header_footer",
+"55_sidebar_box_beside_body",
+"61_two_col_abstract_spanning",
+"67_two_col_with_sidebar",
+"annual-review-2col-uneven-columns",
+"brochure-3col-with-sidebar-box",
+"newsletter-3col-header-footer",
+"one-page-rotated-180-degrees",
+"product-catalogue-code-left-price-right",
+"table-inside-two-column-page"
 ],
 "unmeasured": [],
 "todo": [
-"25_signature_block_underscores_txtpos",
-"29_dot_leaders_txtpos",
-"362_price_list_dense",
-"40_devanagari_shaping_font",
-"72_bank_statement_no_rules_right_amounts",
-"73_marksheet_subject_marks_grade",
-"76_devanagari_table",
-"77_arabic_rtl_document",
-"landscape-page-inside-portrait-document",
-"text-held-twice-shadow-text"
+"07_stamp_over_table",
+"27_two_column_left_short_txtpos",
+"54_two_column_body_full_width_header_footer",
+"55_sidebar_box_beside_body",
+"61_two_col_abstract_spanning",
+"67_two_col_with_sidebar",
+"annual-review-2col-uneven-columns",
+"brochure-3col-with-sidebar-box",
+"newsletter-3col-header-footer",
+"one-page-rotated-180-degrees",
+"product-catalogue-code-left-price-right",
+"table-inside-two-column-page"
 ],
 "of": 244,
-"at": "2026-12-31T03:24:19",
-"engine": "9a9320bcf5d05b07"
+"at": "2026-12-31T07:27:43",
+"engine": "7e2fef3ec862abd5"
 }

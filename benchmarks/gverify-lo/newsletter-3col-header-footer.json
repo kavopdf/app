@@ -1,6 +1,6 @@
 {
  "source": "/scratch/work/p2w/corpus/newsletter-3col-header-footer.pdf",
- "render": "/scratch/tmp/lo-one-j135wiiw/newsletter-3col-header-footer.pdf",
+ "render": "/scratch/tmp/lo-one-5gb_tk11/newsletter-3col-header-footer.pdf",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -8,7 +8,7 @@
   "26_text_overlap",
   "59_shape_anchor"
  ],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "7e2fef3ec862abd5",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -56,8 +56,8 @@
    "render": 1,
    "ok": false,
    "detail": {
-    "med_dy": -36.1,
-    "worst_dy": 75.4,
+    "med_dy": -35.9,
+    "worst_dy": 72.5,
     "med_dx": 0.1,
     "bad_pages": [
      0
@@ -67,218 +67,20 @@
      {
       "page": 1,
       "runs": 129,
-      "n_out": 112,
+      "n_out": 124,
       "budget": 7,
       "every_run_out": false,
-      "worst_pt": 75.4,
-      "worst_over_tolerance": 32.55
+      "worst_pt": 72.5,
+      "worst_over_tolerance": 30.22
      }
     ],
-    "n_out": 112,
+    "n_out": 124,
     "out_runs": [
-     {
-      "abs_pt": 75.4,
-      "dy": -75.4,
-      "size": 8.6,
-      "text": "cleared and absorbed into production."
-     },
-     {
-      "abs_pt": 75.3,
-      "dy": -75.3,
-      "size": 8.6,
-      "text": "consignment currently held at the port i"
-     },
-     {
-      "abs_pt": 75.2,
-      "dy": -75.2,
-      "size": 6.6,
-      "text": "THE QUARTER IN NUMBERS"
-     },
-     {
-      "abs_pt": 75.1,
-      "dy": -75.1,
-      "size": 8.6,
-      "text": "do not expect that to reverse until the "
-     },
-     {
-      "abs_pt": 75.0,
-      "dy": -75.0,
-      "size": 8.6,
-      "text": "Inventory, however, rose by four days, a"
-     },
-     {
-      "abs_pt": 74.8,
-      "dy": -74.8,
-      "size": 8.6,
-      "text": "6.2 crore after the credit control revie"
-     },
-     {
-      "abs_pt": 74.7,
-      "dy": -74.7,
-      "size": 8.6,
-      "text": "profile above ninety days fell from 9.8 "
-     },
-     {
-      "abs_pt": 74.5,
-      "dy": -74.5,
-      "size": 8.6,
-      "text": "largely on the receivables side. The age"
-     },
-     {
-      "abs_pt": 74.4,
-      "dy": -74.4,
-      "size": 8.6,
-      "text": "Working capital improved by eleven days,"
-     },
-     {
-      "abs_pt": 74.2,
-      "dy": -74.2,
-      "size": 8.6,
-      "text": "second shift has not yet been staffed."
-     },
-     {
-      "abs_pt": 74.1,
-      "dy": -74.1,
-      "size": 8.6,
-      "text": "dependent on the Chennai hub, where the"
-     },
-     {
-      "abs_pt": 73.9,
-      "dy": -73.9,
-      "size": 8.6,
-      "text": "regions that remain below target are bot"
-     },
-     {
-      "abs_pt": 73.8,
-      "dy": -73.8,
-      "size": 8.6,
-      "text": "time has fallen from 2.4 days to 1.6. Th"
-     },
-     {
-      "abs_pt": 73.6,
-      "dy": -73.6,
-      "size": 8.6,
-      "text": "from 38 per cent, and the average dispat"
-     },
-     {
-      "abs_pt": 73.5,
-      "dy": -73.5,
-      "size": 8.6,
-      "text": "handling 61 per cent of western dispatch"
-     },
-     {
-      "abs_pt": 73.3,
-      "dy": -73.3,
-      "size": 8.6,
-      "text": "was completed. The Bhiwandi facility is "
-     },
-     {
-      "abs_pt": 73.2,
-      "dy": -73.2,
-      "size": 8.6,
-      "text": "the quarter after the warehouse consolid"
-     },
-     {
-      "abs_pt": 73.0,
-      "dy": -73.0,
-      "size": 8.6,
-      "text": "Service levels recovered in the second h"
-     },
-     {
-      "abs_pt": 72.9,
-      "dy": -72.9,
-      "size": 8.6,
-      "text": "forecast."
-     },
-     {
-      "abs_pt": 72.7,
-      "dy": -72.7,
-      "size": 8.6,
-      "text": "material costs were broadly in line with"
-     },
-     {
-      "abs_pt": 72.6,
-      "dy": -72.6,
-      "size": 8.6,
-      "text": "benefit to appear from November. Raw"
-     },
      {
       "abs_pt": 72.5,
       "dy": -72.5,
       "size": 18.0,
       "text": "Q2 review: margin holds as freight costs"
-     },
-     {
-      "abs_pt": 72.4,
-      "dy": -72.4,
-      "size": 8.6,
-      "text": "two of the four contracts and expect the"
-     },
-     {
-      "abs_pt": 72.3,
-      "dy": -72.3,
-      "size": 8.6,
-      "text": "have not yet corrected. We have renegoti"
-     },
-     {
-      "abs_pt": 72.1,
-      "dy": -72.1,
-      "size": 8.6,
-      "text": "western corridor rose sharply in August "
-     },
-     {
-      "abs_pt": 72.0,
-      "dy": -72.0,
-      "size": 8.6,
-      "text": "concentrated in freight, where rates on "
-     },
-     {
-      "abs_pt": 71.8,
-      "dy": -71.8,
-      "size": 8.6,
-      "text": "forty basis points below plan. The short"
-     },
-     {
-      "abs_pt": 71.7,
-      "dy": -71.7,
-      "size": 8.6,
-      "text": "Operating margin came in at 14.2 per cen"
-     },
-     {
-      "abs_pt": 71.5,
-      "dy": -71.5,
-      "size": 8.6,
-      "text": "third quarter."
-     },
-     {
-      "abs_pt": 71.4,
-      "dy": -71.4,
-      "size": 8.6,
-      "text": "review and which we expect to persist in"
-     },
-     {
-      "abs_pt": 71.2,
-      "dy": -71.2,
-      "size": 8.6,
-      "text": "pricing pressure we flagged in the previ"
-     },
-     {
-      "abs_pt": 71.1,
-      "dy": -71.1,
-      "size": 8.6,
-      "text": "in realisation, which is consistent with"
-     },
-     {
-      "abs_pt": 70.9,
-      "dy": -70.9,
-      "size": 8.6,
-      "text": "cent was partly offset by a 2.4 per cent"
-     },
-     {
-      "abs_pt": 70.8,
-      "dy": -70.8,
-      "size": 8.6,
-      "text": "fasteners division. Volume growth of 8.1"
      },
      {
       "abs_pt": 70.6,
@@ -311,17 +113,215 @@
       "text": "398 crore; service levels recover after "
      },
      {
-      "abs_pt": 70.6,
-      "dy": -70.6,
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "have not yet corrected. We have renegoti"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "two of the four contracts and expect the"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "benefit to appear from November. Raw"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "material costs were broadly in line with"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "forecast."
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "Service levels recovered in the second h"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "the quarter after the warehouse consolid"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "was completed. The Bhiwandi facility is "
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "handling 61 per cent of western dispatch"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "from 38 per cent, and the average dispat"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "time has fallen from 2.4 days to 1.6. Th"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "regions that remain below target are bot"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "dependent on the Chennai hub, where the"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "second shift has not yet been staffed."
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "Working capital improved by eleven days,"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "largely on the receivables side. The age"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "profile above ninety days fell from 9.8 "
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "6.2 crore after the credit control revie"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "Inventory, however, rose by four days, a"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "do not expect that to reverse until the "
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "The quarter closed with revenue of 412 c"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "against a plan of 398 crore, a variance "
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
       "size": 8.6,
       "text": "per cent, driven almost entirely by the"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "fasteners division. Volume growth of 8.1"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "cent was partly offset by a 2.4 per cent"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "in realisation, which is consistent with"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "pricing pressure we flagged in the previ"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "review and which we expect to persist in"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "third quarter."
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "Operating margin came in at 14.2 per cen"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "forty basis points below plan. The short"
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "concentrated in freight, where rates on "
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "western corridor rose sharply in August "
+     },
+     {
+      "abs_pt": 70.2,
+      "dy": -70.2,
+      "size": 8.6,
+      "text": "consignment currently held at the port i"
      }
     ]
    }
   },
   "23_line_pitch": {
    "source": 12.0,
-   "render": 16.1,
+   "render": 16.2,
    "ok": true
   },
   "25_invisible_text": {
@@ -381,7 +381,7 @@
   },
   "36_underline_rules": {
    "source": 0,
-   "render": 1,
+   "render": 0,
    "ok": true
   },
   "37_super_subscript": {
@@ -517,6 +517,6 @@
  "document": "newsletter-3col-header-footer",
  "name": "newsletter-3col-header-footer",
  "source_file": "/scratch/work/p2w/corpus/newsletter-3col-header-footer.pdf",
- "render_file": "/scratch/tmp/lo-one-j135wiiw/newsletter-3col-header-footer.pdf",
- "docxml": "96a707f2bc149b2d603c0ee233beee5eac405bd30ca34db8cba8ec6a1ee5cd23"
+ "render_file": "/scratch/tmp/lo-one-5gb_tk11/newsletter-3col-header-footer.pdf",
+ "docxml": "9716048152a233add22bb28a71a5c17f2cf83b7e2ca88bb72caa8a0ac542ec08"
 }

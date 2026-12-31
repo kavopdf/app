@@ -1,13 +1,12 @@
 {
  "source": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
- "render": "/scratch/tmp/lo-one-vg6oiwt9/table-inside-two-column-page.pdf",
- "passed": 45,
+ "render": "/scratch/tmp/lo-one-3cyd6_ed/table-inside-two-column-page.pdf",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "23_line_pitch"
+  "18_displacement"
  ],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "7e2fef3ec862abd5",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -55,8 +54,8 @@
    "render": 1,
    "ok": false,
    "detail": {
-    "med_dy": -15.4,
-    "worst_dy": 38.1,
+    "med_dy": -14.4,
+    "worst_dy": 34.8,
     "med_dx": 0.1,
     "bad_pages": [
      0
@@ -66,39 +65,15 @@
      {
       "page": 1,
       "runs": 64,
-      "n_out": 61,
+      "n_out": 60,
       "budget": 4,
       "every_run_out": false,
-      "worst_pt": 38.15,
+      "worst_pt": 34.85,
       "worst_over_tolerance": 13.83
      }
     ],
-    "n_out": 61,
+    "n_out": 60,
     "out_runs": [
-     {
-      "abs_pt": 38.15,
-      "dy": -38.15,
-      "size": 8.9,
-      "text": "positive rate under three per cent on ou"
-     },
-     {
-      "abs_pt": 37.05,
-      "dy": -37.05,
-      "size": 8.9,
-      "text": "the full text width before it will cut a"
-     },
-     {
-      "abs_pt": 35.95,
-      "dy": -35.95,
-      "size": 8.9,
-      "text": "whitespace run of at least 2.4 times the"
-     },
-     {
-      "abs_pt": 34.85,
-      "dy": -34.85,
-      "size": 8.9,
-      "text": "have continued. In practice the detector"
-     },
      {
       "abs_pt": 34.85,
       "dy": -34.85,
@@ -106,94 +81,112 @@
       "text": "0.10"
      },
      {
-      "abs_pt": 33.75,
-      "dy": -33.75,
+      "abs_pt": 28.35,
+      "dy": -28.35,
+      "size": 8.9,
+      "text": "positive rate under three per cent on ou"
+     },
+     {
+      "abs_pt": 27.75,
+      "dy": -27.75,
+      "size": 8.9,
+      "text": "the full text width before it will cut a"
+     },
+     {
+      "abs_pt": 27.15,
+      "dy": -27.15,
+      "size": 8.9,
+      "text": "whitespace run of at least 2.4 times the"
+     },
+     {
+      "abs_pt": 26.55,
+      "dy": -26.55,
+      "size": 8.9,
+      "text": "have continued. In practice the detector"
+     },
+     {
+      "abs_pt": 25.95,
+      "dy": -25.95,
       "size": 8.9,
       "text": "detected reliably, and a false boundary "
      },
      {
-      "abs_pt": 32.65,
-      "dy": -32.65,
+      "abs_pt": 25.35,
+      "dy": -25.35,
       "size": 8.9,
       "text": "The approach has an obvious cost: band b"
      },
      {
-      "abs_pt": 31.25,
-      "dy": -31.25,
+      "abs_pt": 24.45,
+      "dy": -24.45,
       "size": 8.9,
       "text": "which defeats the separator detection en"
      },
      {
-      "abs_pt": 30.15,
-      "dy": -30.15,
+      "abs_pt": 23.85,
+      "dy": -23.85,
       "size": 8.9,
       "text": "whose rule was drawn as a long thin rect"
-     },
-     {
-      "abs_pt": 29.05,
-      "dy": -29.05,
-      "size": 8.9,
-      "text": "beside rather than below its figure. The"
-     },
-     {
-      "abs_pt": 27.95,
-      "dy": -27.95,
-      "size": 8.9,
-      "text": "distinguish from ordinary body text. The"
-     },
-     {
-      "abs_pt": 26.85,
-      "dy": -26.85,
-      "size": 8.9,
-      "text": "text objects, one per column, which no g"
-     },
-     {
-      "abs_pt": 25.75,
-      "dy": -25.75,
-      "size": 8.9,
-      "text": "that is visually centred across the page"
-     },
-     {
-      "abs_pt": 24.65,
-      "dy": -24.65,
-      "size": 8.9,
-      "text": "Error analysis shows three recurring pat"
      },
      {
       "abs_pt": 23.25,
       "dy": -23.25,
       "size": 8.9,
-      "text": "which is exactly how a human reader reso"
+      "text": "beside rather than below its figure. The"
      },
      {
-      "abs_pt": 22.15,
-      "dy": -22.15,
+      "abs_pt": 22.65,
+      "dy": -22.65,
       "size": 8.9,
-      "text": "element simply terminates the current ba"
+      "text": "distinguish from ordinary body text. The"
      },
      {
-      "abs_pt": 21.05,
-      "dy": -21.05,
+      "abs_pt": 22.05,
+      "dy": -22.05,
       "size": 8.9,
-      "text": "natural top-to-bottom order of the bands"
+      "text": "text objects, one per column, which no g"
+     },
+     {
+      "abs_pt": 21.45,
+      "dy": -21.45,
+      "size": 8.9,
+      "text": "that is visually centred across the page"
+     },
+     {
+      "abs_pt": 20.85,
+      "dy": -20.85,
+      "size": 8.9,
+      "text": "Error analysis shows three recurring pat"
      },
      {
       "abs_pt": 19.95,
       "dy": -19.95,
       "size": 8.9,
+      "text": "which is exactly how a human reader reso"
+     },
+     {
+      "abs_pt": 19.35,
+      "dy": -19.35,
+      "size": 8.9,
+      "text": "element simply terminates the current ba"
+     },
+     {
+      "abs_pt": 18.75,
+      "dy": -18.75,
+      "size": 8.9,
+      "text": "natural top-to-bottom order of the bands"
+     },
+     {
+      "abs_pt": 18.15,
+      "dy": -18.15,
+      "size": 8.9,
       "text": "detected independently; across bands, th"
      },
      {
-      "abs_pt": 18.85,
-      "dy": -18.85,
+      "abs_pt": 17.55,
+      "dy": -17.55,
       "size": 8.9,
       "text": "rather than a single column structure. W"
-     },
-     {
-      "abs_pt": 17.75,
-      "dy": -17.75,
-      "size": 8.9,
-      "text": "We therefore model the page as a sequenc"
      },
      {
       "abs_pt": 17.45,
@@ -214,10 +207,10 @@
       "text": "72.4"
      },
      {
-      "abs_pt": 16.65,
-      "dy": -16.65,
+      "abs_pt": 16.95,
+      "dy": -16.95,
       "size": 8.9,
-      "text": "document was converted incorrectly."
+      "text": "We therefore model the page as a sequenc"
      },
      {
       "abs_pt": 16.45,
@@ -236,18 +229,6 @@
       "dy": -16.45,
       "size": 7.2,
       "text": "95.5"
-     },
-     {
-      "abs_pt": 15.65,
-      "dy": -15.65,
-      "size": 6.8,
-      "text": "Weights sum to 1.00. Baseline is the bui"
-     },
-     {
-      "abs_pt": 15.55,
-      "dy": -15.55,
-      "size": 8.9,
-      "text": "in production systems where an operator "
      },
      {
       "abs_pt": 15.45,
@@ -274,10 +255,10 @@
       "text": "93.2"
      },
      {
-      "abs_pt": 14.45,
-      "dy": -14.45,
-      "size": 8.9,
-      "text": "inconsistent. This keeps the failure mod"
+      "abs_pt": 15.25,
+      "dy": -15.25,
+      "size": 6.8,
+      "text": "Weights sum to 1.00. Baseline is the bui"
      },
      {
       "abs_pt": 14.45,
@@ -304,24 +285,42 @@
       "text": "94.8"
      },
      {
-      "abs_pt": 13.35,
-      "dy": -13.35,
-      "size": 8.9,
-      "text": "exceptions can then be applied only wher"
+      "abs_pt": 13.05,
+      "dy": -13.05,
+      "size": 7.2,
+      "text": "Cell text exact"
      },
      {
       "abs_pt": 13.05,
       "dy": -13.05,
       "size": 7.2,
-      "text": "Cell text exact"
+      "text": "0.35"
+     },
+     {
+      "abs_pt": 13.05,
+      "dy": -13.05,
+      "size": 7.2,
+      "text": "96.4"
+     },
+     {
+      "abs_pt": 13.05,
+      "dy": -13.05,
+      "size": 7.2,
+      "text": "97.1"
+     },
+     {
+      "abs_pt": 12.45,
+      "dy": -12.45,
+      "size": 7.2,
+      "text": "Metric"
      }
     ]
    }
   },
   "23_line_pitch": {
    "source": 11.8,
-   "render": 10.7,
-   "ok": false
+   "render": 11.2,
+   "ok": true
   },
   "25_invisible_text": {
    "source": 0,
@@ -536,6 +535,6 @@
  "document": "table-inside-two-column-page",
  "name": "table-inside-two-column-page",
  "source_file": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
- "render_file": "/scratch/tmp/lo-one-vg6oiwt9/table-inside-two-column-page.pdf",
- "docxml": "8934bb06fdc447a4aa19a49af44d0cfc404bd21b4a77f193c20c2e5d28b6b6be"
+ "render_file": "/scratch/tmp/lo-one-3cyd6_ed/table-inside-two-column-page.pdf",
+ "docxml": "2df59ddb204fbe91cc4ff2157d7ad9203dbc5a1b78b8e5ffb409e27f95237e75"
 }

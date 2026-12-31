@@ -2,19 +2,18 @@
  "name": "table-inside-two-column-page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T11:58:44",
- "docxml": "8934bb06fdc447a4aa19a49af44d0cfc404bd21b4a77f193c20c2e5d28b6b6be",
- "passed": 45,
+ "at": "2026-12-31T06:59:17",
+ "docxml": "2df59ddb204fbe91cc4ff2157d7ad9203dbc5a1b78b8e5ffb409e27f95237e75",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "23_line_pitch"
+  "18_displacement"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 0.9,
-  "worst_dy": 16.4,
+  "med_dy": 2.5,
+  "worst_dy": 10.7,
   "med_dx": -0.5,
   "bad_pages": [
    0
@@ -24,134 +23,104 @@
    {
     "page": 1,
     "runs": 64,
-    "n_out": 44,
+    "n_out": 40,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 16.41,
-    "worst_over_tolerance": 5.27
+    "worst_pt": 10.73,
+    "worst_over_tolerance": 4.51
    }
   ],
-  "n_out": 44,
+  "n_out": 40,
   "out_runs": [
    {
-    "abs_pt": 16.41,
-    "dy": -16.41,
-    "size": 8.9,
-    "text": "document was converted incorrectly."
-   },
-   {
-    "abs_pt": 15.34,
-    "dy": -15.34,
-    "size": 8.9,
-    "text": "in production systems where an operator "
-   },
-   {
-    "abs_pt": 14.26,
-    "dy": -14.26,
-    "size": 8.9,
-    "text": "inconsistent. This keeps the failure mod"
-   },
-   {
-    "abs_pt": 13.19,
-    "dy": -13.19,
-    "size": 8.9,
-    "text": "exceptions can then be applied only wher"
-   },
-   {
-    "abs_pt": 12.11,
-    "dy": -12.11,
-    "size": 8.9,
-    "text": "for the large majority of pages, and a s"
-   },
-   {
-    "abs_pt": 11.75,
-    "dy": -11.75,
-    "size": 8.9,
-    "text": "positive rate under three per cent on ou"
-   },
-   {
-    "abs_pt": 11.03,
-    "dy": -11.03,
-    "size": 8.9,
-    "text": "competing. A geometric pass establishes "
-   },
-   {
-    "abs_pt": 10.67,
-    "dy": -10.67,
-    "size": 8.9,
-    "text": "the full text width before it will cut a"
-   },
-   {
-    "abs_pt": 10.38,
-    "dy": 10.38,
+    "abs_pt": 10.73,
+    "dy": 10.73,
     "size": 6.8,
     "text": "Weights sum to 1.00. Baseline is the bui"
    },
    {
-    "abs_pt": 9.96,
-    "dy": -9.96,
+    "abs_pt": 9.91,
+    "dy": -9.91,
     "size": 8.9,
-    "text": "We argue that the two families are compl"
+    "text": "document was converted incorrectly."
    },
    {
-    "abs_pt": 9.59,
-    "dy": -9.59,
+    "abs_pt": 9.34,
+    "dy": -9.34,
     "size": 8.9,
-    "text": "whitespace run of at least 2.4 times the"
+    "text": "in production systems where an operator "
    },
    {
-    "abs_pt": 8.58,
-    "dy": -8.58,
-    "size": 8.9,
-    "text": "enough to corrupt every downstream parag"
-   },
-   {
-    "abs_pt": 8.52,
-    "dy": -8.52,
-    "size": 8.9,
-    "text": "have continued. In practice the detector"
-   },
-   {
-    "abs_pt": 8.22,
-    "dy": 8.22,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 8.9,
     "text": "We therefore model the page as a sequenc"
    },
    {
-    "abs_pt": 7.51,
-    "dy": -7.51,
+    "abs_pt": 8.76,
+    "dy": -8.76,
     "size": 8.9,
-    "text": "emitted is still frequently wrong, and a"
+    "text": "inconsistent. This keeps the failure mod"
    },
    {
-    "abs_pt": 7.44,
-    "dy": -7.44,
-    "size": 8.9,
-    "text": "detected reliably, and a false boundary "
-   },
-   {
-    "abs_pt": 7.14,
-    "dy": 7.14,
+    "abs_pt": 8.49,
+    "dy": 8.49,
     "size": 8.9,
     "text": "rather than a single column structure. W"
    },
    {
-    "abs_pt": 6.43,
-    "dy": -6.43,
+    "abs_pt": 8.19,
+    "dy": -8.19,
     "size": 8.9,
-    "text": "reasonable accuracy, but the sequence in"
+    "text": "exceptions can then be applied only wher"
    },
    {
-    "abs_pt": 6.37,
-    "dy": -6.37,
-    "size": 8.9,
-    "text": "The approach has an obvious cost: band b"
-   },
-   {
-    "abs_pt": 6.07,
-    "dy": 6.07,
+    "abs_pt": 7.92,
+    "dy": 7.92,
     "size": 8.9,
     "text": "detected independently; across bands, th"
+   },
+   {
+    "abs_pt": 7.61,
+    "dy": -7.61,
+    "size": 8.9,
+    "text": "for the large majority of pages, and a s"
+   },
+   {
+    "abs_pt": 7.34,
+    "dy": 7.34,
+    "size": 8.9,
+    "text": "natural top-to-bottom order of the bands"
+   },
+   {
+    "abs_pt": 7.03,
+    "dy": -7.03,
+    "size": 8.9,
+    "text": "competing. A geometric pass establishes "
+   },
+   {
+    "abs_pt": 6.77,
+    "dy": 6.77,
+    "size": 8.9,
+    "text": "element simply terminates the current ba"
+   },
+   {
+    "abs_pt": 6.46,
+    "dy": -6.46,
+    "size": 8.9,
+    "text": "We argue that the two families are compl"
+   },
+   {
+    "abs_pt": 6.19,
+    "dy": 6.19,
+    "size": 8.9,
+    "text": "which is exactly how a human reader reso"
+   },
+   {
+    "abs_pt": 5.58,
+    "dy": -5.58,
+    "size": 8.9,
+    "text": "enough to corrupt every downstream parag"
    },
    {
     "abs_pt": 5.36,
@@ -160,22 +129,22 @@
     "text": "Measuring table fidelity in converted do"
    },
    {
-    "abs_pt": 5.35,
-    "dy": -5.35,
+    "abs_pt": 5.31,
+    "dy": 5.31,
     "size": 8.9,
-    "text": "Contemporary engines segment the page in"
+    "text": "Error analysis shows three recurring pat"
    },
    {
-    "abs_pt": 4.99,
-    "dy": -4.99,
+    "abs_pt": 5.01,
+    "dy": -5.01,
     "size": 8.9,
-    "text": "which defeats the separator detection en"
+    "text": "emitted is still frequently wrong, and a"
    },
    {
-    "abs_pt": 4.99,
-    "dy": 4.99,
+    "abs_pt": 4.74,
+    "dy": 4.74,
     "size": 8.9,
-    "text": "natural top-to-bottom order of the bands"
+    "text": "that is visually centred across the page"
    },
    {
     "abs_pt": 4.72,
@@ -190,28 +159,34 @@
     "text": "A note on the metrics used in the conver"
    },
    {
-    "abs_pt": 4.28,
-    "dy": -4.28,
+    "abs_pt": 4.43,
+    "dy": -4.43,
+    "size": 8.9,
+    "text": "reasonable accuracy, but the sequence in"
+   },
+   {
+    "abs_pt": 4.16,
+    "dy": 4.16,
+    "size": 8.9,
+    "text": "text objects, one per column, which no g"
+   },
+   {
+    "abs_pt": 3.85,
+    "dy": -3.85,
+    "size": 8.9,
+    "text": "Contemporary engines segment the page in"
+   },
+   {
+    "abs_pt": 3.59,
+    "dy": 3.59,
+    "size": 8.9,
+    "text": "distinguish from ordinary body text. The"
+   },
+   {
+    "abs_pt": 3.28,
+    "dy": -3.28,
     "size": 8.9,
     "text": "remains one of the least reliable steps "
-   },
-   {
-    "abs_pt": 3.92,
-    "dy": 3.92,
-    "size": 8.9,
-    "text": "element simply terminates the current ba"
-   },
-   {
-    "abs_pt": 3.92,
-    "dy": -3.92,
-    "size": 8.9,
-    "text": "whose rule was drawn as a long thin rect"
-   },
-   {
-    "abs_pt": 3.2,
-    "dy": -3.2,
-    "size": 8.9,
-    "text": "The extraction of reading order from mul"
    },
    {
     "abs_pt": 2.99,
@@ -272,9 +247,33 @@
     "dy": 2.72,
     "size": 7.2,
     "text": "97.1"
+   },
+   {
+    "abs_pt": 2.72,
+    "dy": 2.72,
+    "size": 7.2,
+    "text": "Cell position"
+   },
+   {
+    "abs_pt": 2.72,
+    "dy": 2.72,
+    "size": 7.2,
+    "text": "0.25"
+   },
+   {
+    "abs_pt": 2.72,
+    "dy": 2.72,
+    "size": 7.2,
+    "text": "91.2"
+   },
+   {
+    "abs_pt": 2.72,
+    "dy": 2.72,
+    "size": 7.2,
+    "text": "94.8"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "7e2fef3ec862abd5",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

@@ -2,8 +2,8 @@
  "name": "55_sidebar_box_beside_body",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T11:59:54",
- "docxml": "4f223ee380a478ee16de4046112e92974588fba78cfd3822c540760bf0b9c868",
+ "at": "2026-12-31T06:59:13",
+ "docxml": "bcdea5a57d0f5140de112af777814fb304b8b89c678631f827f5aedb1e68dcf6",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -13,8 +13,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": -7.3,
-  "worst_dy": 10.3,
+  "med_dy": -7.1,
+  "worst_dy": 10.2,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -27,15 +27,15 @@
     "n_out": 36,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 10.29,
+    "worst_pt": 10.24,
     "worst_over_tolerance": 3.49
    }
   ],
   "n_out": 36,
   "out_runs": [
    {
-    "abs_pt": 10.29,
-    "dy": -10.29,
+    "abs_pt": 10.24,
+    "dy": -10.24,
     "size": 9.5,
     "text": "register."
    },
@@ -46,22 +46,22 @@
     "text": "August 2026. The agency has been request"
    },
    {
-    "abs_pt": 9.69,
-    "dy": -9.69,
+    "abs_pt": 9.74,
+    "dy": -9.74,
     "size": 9.5,
     "text": "being released after the defect liabilit"
+   },
+   {
+    "abs_pt": 9.48,
+    "dy": -9.48,
+    "size": 9.5,
+    "text": "The final bill of the contractor has bee"
    },
    {
     "abs_pt": 9.43,
     "dy": -9.43,
     "size": 8.0,
     "text": "31 August 2025"
-   },
-   {
-    "abs_pt": 9.38,
-    "dy": -9.38,
-    "size": 9.5,
-    "text": "The final bill of the contractor has bee"
    },
    {
     "abs_pt": 9.17,
@@ -94,22 +94,28 @@
     "text": "9"
    },
    {
+    "abs_pt": 8.61,
+    "dy": -8.61,
+    "size": 9.0,
+    "text": "Bengaluru, 08 September 2025"
+   },
+   {
     "abs_pt": 8.52,
     "dy": -8.52,
     "size": 7.5,
     "text": "Villages benefited"
    },
    {
-    "abs_pt": 8.46,
-    "dy": -8.46,
-    "size": 9.0,
-    "text": "Bengaluru, 08 September 2025"
-   },
-   {
     "abs_pt": 8.45,
     "dy": -8.45,
     "size": 8.0,
     "text": "1,420 hectares"
+   },
+   {
+    "abs_pt": 8.26,
+    "dy": -8.26,
+    "size": 9.5,
+    "text": "Chief Engineer, KRUDA"
    },
    {
     "abs_pt": 8.19,
@@ -124,12 +130,6 @@
     "text": "Rs. 8,58,60,000"
    },
    {
-    "abs_pt": 8.11,
-    "dy": -8.11,
-    "size": 9.5,
-    "text": "Chief Engineer, KRUDA"
-   },
-   {
     "abs_pt": 7.87,
     "dy": -7.87,
     "size": 7.5,
@@ -142,68 +142,68 @@
     "text": "Rs. 8,42,00,000"
    },
    {
-    "abs_pt": 7.59,
-    "dy": -7.59,
-    "size": 9.5,
-    "text": "management programme."
-   },
-   {
     "abs_pt": 7.55,
     "dy": -7.55,
     "size": 9.5,
     "text": "restored under the project is one thousa"
    },
    {
-    "abs_pt": 7.29,
-    "dy": -7.29,
+    "abs_pt": 7.34,
+    "dy": -7.34,
     "size": 9.5,
-    "text": "maintenance of the distributary channels"
+    "text": "management programme."
    },
    {
-    "abs_pt": 7.28,
-    "dy": -7.28,
+    "abs_pt": 7.13,
+    "dy": -7.13,
     "size": 7.5,
     "text": "Note: this box is a sidebar beside the b"
    },
    {
-    "abs_pt": 6.99,
-    "dy": -6.99,
+    "abs_pt": 7.09,
+    "dy": -7.09,
+    "size": 9.5,
+    "text": "maintenance of the distributary channels"
+   },
+   {
+    "abs_pt": 6.84,
+    "dy": -6.84,
     "size": 9.5,
     "text": "recorded in the 2019 survey. The ayacutd"
    },
    {
-    "abs_pt": 6.69,
-    "dy": -6.69,
+    "abs_pt": 6.59,
+    "dy": -6.59,
     "size": 9.5,
     "text": "against an estimated capacity of thirty "
    },
    {
-    "abs_pt": 6.68,
-    "dy": -6.68,
+    "abs_pt": 6.58,
+    "dy": -6.58,
     "size": 8.0,
     "text": "NABARD loan assistance"
    },
    {
-    "abs_pt": 6.38,
-    "dy": -6.38,
+    "abs_pt": 6.33,
+    "dy": -6.33,
     "size": 9.5,
     "text": "The tank now holds twenty eight million "
    },
    {
-    "abs_pt": 6.27,
-    "dy": -6.27,
+    "abs_pt": 6.17,
+    "dy": -6.17,
     "size": 7.5,
     "text": "Funding"
    },
    {
-    "abs_pt": 6.06,
-    "dy": -6.06,
+    "abs_pt": 6.01,
+    "dy": -6.01,
     "size": 8.0,
     "text": "12 months"
    },
    {
-    "abs_pt": 5.65,
-    "dy": -5.65,
+    "abs_pt": 5.6,
+    "dy": -5.6,
     "size": 7.5,
     "text": "Defect liability"
    },
@@ -251,6 +251,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "7e2fef3ec862abd5",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

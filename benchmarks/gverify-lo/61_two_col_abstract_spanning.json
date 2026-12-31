@@ -1,12 +1,12 @@
 {
  "source": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
- "render": "/scratch/tmp/lo-one-uqlx61xy/61_two_col_abstract_spanning.pdf",
+ "render": "/scratch/tmp/lo-one-i5wj1y63/61_two_col_abstract_spanning.pdf",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "7e2fef3ec862abd5",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -54,8 +54,8 @@
    "render": 1,
    "ok": false,
    "detail": {
-    "med_dy": -4.5,
-    "worst_dy": 8.9,
+    "med_dy": -3.4,
+    "worst_dy": 3.7,
     "med_dx": 0.1,
     "bad_pages": [
      0
@@ -68,159 +68,159 @@
       "n_out": 26,
       "budget": 2,
       "every_run_out": false,
-      "worst_pt": 8.86,
-      "worst_over_tolerance": 2.88
+      "worst_pt": 3.66,
+      "worst_over_tolerance": 1.19
      }
     ],
     "n_out": 26,
     "out_runs": [
      {
-      "abs_pt": 8.86,
-      "dy": -8.86,
+      "abs_pt": 3.66,
+      "dy": -3.66,
       "size": 8.8,
       "text": "their mean return is not materially high"
      },
      {
-      "abs_pt": 8.54,
-      "dy": -8.54,
+      "abs_pt": 3.64,
+      "dy": -3.64,
       "size": 8.8,
       "text": "yields enough to make commercial crops a"
      },
      {
-      "abs_pt": 8.12,
-      "dy": -8.12,
+      "abs_pt": 3.62,
+      "dy": -3.62,
       "size": 8.8,
       "text": "household and argues that irrigation red"
      },
      {
-      "abs_pt": 7.8,
-      "dy": -7.8,
+      "abs_pt": 3.6,
+      "dy": -3.6,
       "size": 8.8,
       "text": "sufficient condition. The second emphasi"
      },
      {
-      "abs_pt": 7.38,
-      "dy": -7.38,
+      "abs_pt": 3.58,
+      "dy": -3.58,
       "size": 8.8,
       "text": "infrastructure, and treats irrigation as"
      },
      {
-      "abs_pt": 7.05,
-      "dy": -7.05,
+      "abs_pt": 3.55,
+      "dy": -3.55,
       "size": 8.8,
       "text": "emphasises price signals and the availab"
      },
      {
-      "abs_pt": 7.05,
-      "dy": -7.05,
+      "abs_pt": 3.55,
+      "dy": -3.55,
       "size": 8.8,
       "text": "design of irrigation subsidy in the dist"
      },
      {
-      "abs_pt": 6.63,
-      "dy": -6.63,
+      "abs_pt": 3.53,
+      "dy": -3.53,
       "size": 8.8,
       "text": "Existing literature offers two explanati"
      },
      {
-      "abs_pt": 6.63,
-      "dy": -6.63,
+      "abs_pt": 3.53,
+      "dy": -3.53,
       "size": 8.8,
       "text": "results, and section five concludes with"
      },
      {
-      "abs_pt": 6.31,
-      "dy": -6.31,
+      "abs_pt": 3.51,
+      "dy": -3.51,
       "size": 8.8,
       "text": "presents the descriptive statistics, sec"
      },
      {
-      "abs_pt": 6.29,
-      "dy": -6.29,
+      "abs_pt": 3.49,
+      "dy": -3.49,
       "size": 8.8,
       "text": "market for perishable produce, which is "
      },
      {
-      "abs_pt": 5.97,
-      "dy": -5.97,
-      "size": 8.8,
-      "text": "programme of 2009 and with the expansion"
-     },
-     {
-      "abs_pt": 5.89,
-      "dy": -5.89,
+      "abs_pt": 3.49,
+      "dy": -3.49,
       "size": 8.8,
       "text": "The survey design is described in sectio"
      },
      {
-      "abs_pt": 5.55,
-      "dy": -5.55,
+      "abs_pt": 3.47,
+      "dy": -3.47,
+      "size": 8.8,
+      "text": "programme of 2009 and with the expansion"
+     },
+     {
+      "abs_pt": 3.45,
+      "dy": -3.45,
       "size": 8.8,
       "text": "with the extension of the canal network "
      },
      {
-      "abs_pt": 5.55,
-      "dy": -5.55,
+      "abs_pt": 3.45,
+      "dy": -3.45,
       "size": 8.8,
       "text": "more weight for small holdings."
      },
      {
-      "abs_pt": 5.22,
-      "dy": -5.22,
+      "abs_pt": 3.42,
+      "dy": -3.42,
       "size": 8.8,
       "text": "from four per cent to nineteen per cent."
      },
      {
-      "abs_pt": 5.22,
-      "dy": -5.22,
+      "abs_pt": 3.42,
+      "dy": -3.42,
       "size": 8.8,
       "text": "the following section suggest that the s"
      },
      {
-      "abs_pt": 4.8,
-      "dy": -4.8,
+      "abs_pt": 3.4,
+      "dy": -3.4,
       "size": 8.8,
       "text": "2024, while the area under vegetables an"
      },
      {
-      "abs_pt": 4.8,
-      "dy": -4.8,
+      "abs_pt": 3.4,
+      "dy": -3.4,
       "size": 8.8,
       "text": "distance to the nearest regulated market"
      },
      {
-      "abs_pt": 4.48,
-      "dy": -4.48,
+      "abs_pt": 3.38,
+      "dy": -3.38,
       "size": 8.8,
       "text": "cropped area in 2001, accounted for only"
      },
      {
-      "abs_pt": 4.48,
-      "dy": -4.48,
+      "abs_pt": 3.38,
+      "dy": -3.38,
       "size": 8.8,
       "text": "input use and the realised price, and we"
      },
      {
-      "abs_pt": 4.06,
-      "dy": -4.06,
+      "abs_pt": 3.36,
+      "dy": -3.36,
       "size": 8.8,
       "text": "two decades. Ragi, which occupied sixty "
      },
      {
-      "abs_pt": 4.06,
-      "dy": -4.06,
+      "abs_pt": 3.36,
+      "dy": -3.36,
       "size": 8.8,
       "text": "We observe the irrigation status of each"
      },
      {
-      "abs_pt": 3.74,
-      "dy": -3.74,
+      "abs_pt": 3.34,
+      "dy": -3.34,
       "size": 8.8,
       "text": "The crop pattern of the taluk has change"
      },
      {
-      "abs_pt": 3.74,
-      "dy": -3.74,
+      "abs_pt": 3.34,
+      "dy": -3.34,
       "size": 8.8,
       "text": "Our data allow us to separate these expl"
      },
@@ -235,7 +235,7 @@
   },
   "23_line_pitch": {
    "source": 10.8,
-   "render": 10.5,
+   "render": 10.8,
    "ok": true
   },
   "25_invisible_text": {
@@ -426,6 +426,6 @@
  "document": "61_two_col_abstract_spanning",
  "name": "61_two_col_abstract_spanning",
  "source_file": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
- "render_file": "/scratch/tmp/lo-one-uqlx61xy/61_two_col_abstract_spanning.pdf",
- "docxml": "96d0d862f568561c1ad6a541b5601f749af5e1018a69d15249cc737b9d990b3f"
+ "render_file": "/scratch/tmp/lo-one-i5wj1y63/61_two_col_abstract_spanning.pdf",
+ "docxml": "474ffcc1f79eec5b737704c55b3b810523119cf4e04710bf71f927c15e1c7d5f"
 }

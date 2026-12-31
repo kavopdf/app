@@ -146,3 +146,7 @@
 {"key": "5ff7f3c58ff9ef82fb30bd6d07d926bdc2c9d92d7fd351e721d29c4f526ac014", "costs": false, "doc": "041122-Account_Opening_Form", "a": 99.02, "b": 99.02, "at": "2026-12-30T15:54:25"}
 {"key": "68bc2a9d0b0b493c46f85841ce551bf7e9029baa9a83ac125f045c8335ad43a8", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-30T15:54:25"}
 {"key": "1a126f886418b91a5afa7d481fb16fdf1f0f200d412e1ead0ae2edf2438d1427", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-31T00:10:13"}
+{"key": "954934d78bcf86e5d25d54bf03248efcac3f50bef084c7f7fc17268a7cef35cf", "costs": true, "doc": "one-page-rotated-180-degrees", "a": 20.68, "b": 54.53, "at": "2026-12-31T06:39:15"}
+{"key": "18cd99f8439edaab21aa2f0a3030d53555738cdbee27b6a394e6564b01613a21", "costs": true, "doc": "very-long-single-column-table", "a": 2.36, "b": 41.32, "at": "2026-12-31T06:39:20"}
+{"key": "fc3dac0a127c96714964a29f651d8aba9eb3e4719b22129da86cb14d0572db79", "costs": true, "doc": "table-across-page-break-repeated-header", "a": 0.58, "b": 29.83, "at": "2026-12-31T06:39:27"}
+{"key": "aaf484e9f06236c52bdab40eb1b29b1039232cc2fa23b4b585ec441ec4ba1a99", "costs": true, "doc": "one-page-rotated-180-degrees", "a": 20.68, "b": 52.06, "at": "2026-12-31T06:58:21"}

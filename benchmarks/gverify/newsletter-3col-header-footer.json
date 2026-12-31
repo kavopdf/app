@@ -2,8 +2,8 @@
  "name": "newsletter-3col-header-footer",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T18:00:15",
- "docxml": "96a707f2bc149b2d603c0ee233beee5eac405bd30ca34db8cba8ec6a1ee5cd23",
+ "at": "2026-12-31T06:59:38",
+ "docxml": "9716048152a233add22bb28a71a5c17f2cf83b7e2ca88bb72caa8a0ac542ec08",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -14,8 +14,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": -72.5,
-  "worst_dy": 80.3,
+  "med_dy": -70.4,
+  "worst_dy": 75.8,
   "med_dx": -0.2,
   "bad_pages": [
    0
@@ -28,254 +28,254 @@
     "n_out": 127,
     "budget": 7,
     "every_run_out": false,
-    "worst_pt": 80.27,
-    "worst_over_tolerance": 32.34
+    "worst_pt": 75.85,
+    "worst_over_tolerance": 30.0
    }
   ],
   "n_out": 127,
   "out_runs": [
    {
-    "abs_pt": 80.27,
-    "dy": -80.27,
-    "size": 8.6,
-    "text": "to accept."
-   },
-   {
-    "abs_pt": 80.14,
-    "dy": -80.14,
-    "size": 8.6,
-    "text": "utilisation and the mix of business we c"
-   },
-   {
-    "abs_pt": 80.0,
-    "dy": -80.0,
-    "size": 8.6,
-    "text": "unglamorous work on procurement, plant"
-   },
-   {
-    "abs_pt": 79.86,
-    "dy": -79.86,
-    "size": 8.6,
-    "text": "any single initiative but of four years "
-   },
-   {
-    "abs_pt": 79.72,
-    "dy": -79.72,
-    "size": 8.6,
-    "text": "company's history. This was not the resu"
-   },
-   {
-    "abs_pt": 79.58,
-    "dy": -79.58,
-    "size": 8.6,
-    "text": "points to 16.1 per cent, the highest in "
-   },
-   {
-    "abs_pt": 79.44,
-    "dy": -79.44,
-    "size": 8.6,
-    "text": "EBITDA margin expanded by 180 basis"
-   },
-   {
-    "abs_pt": 79.3,
-    "dy": -79.3,
+    "abs_pt": 75.85,
+    "dy": -75.85,
     "size": 8.6,
     "text": "Revenue rose 9.4 per cent to 1,684 crore"
    },
    {
-    "abs_pt": 78.26,
-    "dy": -78.26,
+    "abs_pt": 75.84,
+    "dy": -75.84,
+    "size": 8.6,
+    "text": "EBITDA margin expanded by 180 basis"
+   },
+   {
+    "abs_pt": 75.83,
+    "dy": -75.83,
+    "size": 8.6,
+    "text": "points to 16.1 per cent, the highest in "
+   },
+   {
+    "abs_pt": 75.82,
+    "dy": -75.82,
+    "size": 8.6,
+    "text": "company's history. This was not the resu"
+   },
+   {
+    "abs_pt": 75.81,
+    "dy": -75.81,
+    "size": 8.6,
+    "text": "any single initiative but of four years "
+   },
+   {
+    "abs_pt": 75.8,
+    "dy": -75.8,
+    "size": 8.6,
+    "text": "unglamorous work on procurement, plant"
+   },
+   {
+    "abs_pt": 75.79,
+    "dy": -75.79,
+    "size": 8.6,
+    "text": "utilisation and the mix of business we c"
+   },
+   {
+    "abs_pt": 75.77,
+    "dy": -75.77,
+    "size": 8.6,
+    "text": "to accept."
+   },
+   {
+    "abs_pt": 74.96,
+    "dy": -74.96,
     "size": 8.6,
     "text": "Headcount closed at 2,847, a net additio"
    },
    {
-    "abs_pt": 78.06,
-    "dy": -78.06,
-    "size": 8.6,
-    "text": "the reverse."
-   },
-   {
-    "abs_pt": 77.93,
-    "dy": -77.93,
-    "size": 8.6,
-    "text": "the beginning. I would rather report tha"
-   },
-   {
-    "abs_pt": 77.79,
-    "dy": -77.79,
-    "size": 8.6,
-    "text": "balance sheet is stronger at the end of "
-   },
-   {
-    "abs_pt": 77.69,
-    "dy": -77.69,
-    "size": 8.6,
-    "text": "days against a target of 45."
-   },
-   {
-    "abs_pt": 77.65,
-    "dy": -77.65,
-    "size": 8.6,
-    "text": "more profitably than we expected, and th"
-   },
-   {
-    "abs_pt": 77.55,
-    "dy": -77.55,
-    "size": 8.6,
-    "text": "market, with an average time to hire of "
-   },
-   {
-    "abs_pt": 77.51,
-    "dy": -77.51,
-    "size": 8.6,
-    "text": "slowly than we planned and considerably"
-   },
-   {
-    "abs_pt": 77.41,
-    "dy": -77.41,
-    "size": 8.6,
-    "text": "engineering function remains the tightes"
-   },
-   {
-    "abs_pt": 77.37,
-    "dy": -77.37,
-    "size": 8.6,
-    "text": "terms, a year of consolidation. We grew "
-   },
-   {
-    "abs_pt": 77.27,
-    "dy": -77.27,
-    "size": 8.6,
-    "text": "14.1 per cent in the same period last ye"
-   },
-   {
-    "abs_pt": 77.23,
-    "dy": -77.23,
+    "abs_pt": 74.83,
+    "dy": -74.83,
     "size": 8.6,
     "text": "The year under review was, in the plaine"
    },
    {
-    "abs_pt": 77.13,
-    "dy": -77.13,
+    "abs_pt": 74.82,
+    "dy": -74.82,
     "size": 8.6,
-    "text": "per cent on an annualised basis, down fr"
+    "text": "terms, a year of consolidation. We grew "
    },
    {
-    "abs_pt": 76.99,
-    "dy": -76.99,
+    "abs_pt": 74.81,
+    "dy": -74.81,
     "size": 8.6,
-    "text": "112. Attrition in the first six months w"
+    "text": "slowly than we planned and considerably"
    },
    {
-    "abs_pt": 76.18,
-    "dy": -76.18,
+    "abs_pt": 74.8,
+    "dy": -74.8,
+    "size": 8.6,
+    "text": "more profitably than we expected, and th"
+   },
+   {
+    "abs_pt": 74.79,
+    "dy": -74.79,
+    "size": 8.6,
+    "text": "balance sheet is stronger at the end of "
+   },
+   {
+    "abs_pt": 74.78,
+    "dy": -74.78,
+    "size": 8.6,
+    "text": "the beginning. I would rather report tha"
+   },
+   {
+    "abs_pt": 74.76,
+    "dy": -74.76,
+    "size": 8.6,
+    "text": "the reverse."
+   },
+   {
+    "abs_pt": 73.93,
+    "dy": -73.93,
     "size": 8.6,
     "text": "consecutive "
    },
    {
-    "abs_pt": 76.18,
-    "dy": -76.18,
+    "abs_pt": 73.93,
+    "dy": -73.93,
     "size": 8.6,
     "text": "quarter. "
    },
    {
-    "abs_pt": 76.18,
-    "dy": -76.18,
+    "abs_pt": 73.93,
+    "dy": -73.93,
     "size": 8.6,
     "text": "There "
    },
    {
-    "abs_pt": 76.18,
-    "dy": -76.18,
+    "abs_pt": 73.93,
+    "dy": -73.93,
     "size": 8.6,
     "text": "were "
    },
    {
-    "abs_pt": 76.18,
-    "dy": -76.18,
+    "abs_pt": 73.93,
+    "dy": -73.93,
     "size": 8.6,
     "text": "two"
    },
    {
-    "abs_pt": 75.61,
-    "dy": -75.61,
+    "abs_pt": 73.54,
+    "dy": -73.54,
     "size": 8.6,
-    "text": "September."
+    "text": "112. Attrition in the first six months w"
    },
    {
-    "abs_pt": 75.47,
-    "dy": -75.47,
+    "abs_pt": 73.53,
+    "dy": -73.53,
     "size": 8.6,
-    "text": "days without a lost-time incident on 12"
+    "text": "per cent on an annualised basis, down fr"
    },
    {
-    "abs_pt": 75.33,
-    "dy": -75.33,
+    "abs_pt": 73.52,
+    "dy": -73.52,
     "size": 8.6,
-    "text": "hours worked. The Pune plant completed 2"
+    "text": "14.1 per cent in the same period last ye"
    },
    {
-    "abs_pt": 75.19,
-    "dy": -75.19,
+    "abs_pt": 73.51,
+    "dy": -73.51,
     "size": 8.6,
-    "text": "lost-time injury rate is now 0.31 per mi"
+    "text": "engineering function remains the tightes"
    },
    {
-    "abs_pt": 75.07,
-    "dy": -75.07,
+    "abs_pt": 73.5,
+    "dy": -73.5,
+    "size": 8.6,
+    "text": "market, with an average time to hire of "
+   },
+   {
+    "abs_pt": 73.49,
+    "dy": -73.49,
+    "size": 8.6,
+    "text": "days against a target of 45."
+   },
+   {
+    "abs_pt": 73.34,
+    "dy": -73.34,
+    "size": 18.0,
+    "text": "Q2 review: margin holds as freight costs"
+   },
+   {
+    "abs_pt": 72.82,
+    "dy": -72.82,
     "size": 8.6,
     "text": "volumes stay flat."
    },
    {
-    "abs_pt": 75.05,
-    "dy": -75.05,
-    "size": 8.6,
-    "text": "against five in the same quarter last ye"
-   },
-   {
-    "abs_pt": 74.99,
-    "dy": -74.99,
-    "size": 8.6,
-    "text": "cleared and absorbed into production."
-   },
-   {
-    "abs_pt": 74.91,
-    "dy": -74.91,
+    "abs_pt": 72.51,
+    "dy": -72.51,
     "size": 8.6,
     "text": "recordable incidents in the period, both"
    },
    {
-    "abs_pt": 74.87,
-    "dy": -74.87,
+    "abs_pt": 72.5,
+    "dy": -72.5,
     "size": 8.6,
-    "text": "consignment currently held at the port i"
+    "text": "against five in the same quarter last ye"
    },
    {
-    "abs_pt": 74.74,
-    "dy": -74.74,
+    "abs_pt": 72.49,
+    "dy": -72.49,
     "size": 8.6,
-    "text": "do not expect that to reverse until the "
+    "text": "lost-time injury rate is now 0.31 per mi"
    },
    {
-    "abs_pt": 74.71,
-    "dy": -74.71,
-    "size": 6.6,
-    "text": "THE QUARTER IN NUMBERS"
+    "abs_pt": 72.48,
+    "dy": -72.48,
+    "size": 8.6,
+    "text": "hours worked. The Pune plant completed 2"
    },
    {
-    "abs_pt": 74.61,
-    "dy": -74.61,
+    "abs_pt": 72.47,
+    "dy": -72.47,
     "size": 8.6,
-    "text": "Inventory, however, rose by four days, a"
+    "text": "days without a lost-time incident on 12"
    },
    {
-    "abs_pt": 74.49,
-    "dy": -74.49,
+    "abs_pt": 72.46,
+    "dy": -72.46,
     "size": 8.6,
-    "text": "6.2 crore after the credit control revie"
+    "text": "September."
+   },
+   {
+    "abs_pt": 71.71,
+    "dy": -71.71,
+    "size": 8.6,
+    "text": "Safety performance improved for the four"
+   },
+   {
+    "abs_pt": 71.58,
+    "dy": -71.58,
+    "size": 8.6,
+    "text": "The order book at the end of the quarter"
+   },
+   {
+    "abs_pt": 71.57,
+    "dy": -71.57,
+    "size": 8.6,
+    "text": "at 214 crore, up 12 per cent on the same"
+   },
+   {
+    "abs_pt": 71.56,
+    "dy": -71.56,
+    "size": 8.6,
+    "text": "last year. The mix has shifted towards t"
+   },
+   {
+    "abs_pt": 71.55,
+    "dy": -71.55,
+    "size": 8.6,
+    "text": "higher-margin precision range, which now"
    }
   ]
  },
- "engine": "a4814b5246bc0114",
+ "engine": "7e2fef3ec862abd5",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

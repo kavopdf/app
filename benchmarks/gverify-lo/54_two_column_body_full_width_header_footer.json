@@ -1,10 +1,10 @@
 {
  "source": "/scratch/work/p2w/corpus/54_two_column_body_full_width_header_footer.pdf",
- "render": "/scratch/tmp/lo-one-iawaeqmq/54_two_column_body_full_width_header_footer.pdf",
+ "render": "/scratch/tmp/lo-one-acnsfp6e/54_two_column_body_full_width_header_footer.pdf",
  "passed": 42,
  "total": 42,
  "failed": [],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "7e2fef3ec862abd5",
  "ok": true,
  "checks": {
   "01_page_count": {
@@ -52,7 +52,7 @@
    "render": 0,
    "ok": true,
    "detail": {
-    "med_dy": -2.0,
+    "med_dy": -1.6,
     "worst_dy": 2.4,
     "med_dx": 0.1,
     "bad_pages": [],
@@ -255,6 +255,6 @@
  "document": "54_two_column_body_full_width_header_footer",
  "name": "54_two_column_body_full_width_header_footer",
  "source_file": "/scratch/work/p2w/corpus/54_two_column_body_full_width_header_footer.pdf",
- "render_file": "/scratch/tmp/lo-one-iawaeqmq/54_two_column_body_full_width_header_footer.pdf",
- "docxml": "9528a76d64a5a1986760727677babac591796fa9eba19d4b16bf82938a5ee07b"
+ "render_file": "/scratch/tmp/lo-one-acnsfp6e/54_two_column_body_full_width_header_footer.pdf",
+ "docxml": "48ea71c5b61d1a6813aa2aeab76470bb1dcb29d7fe8d85068da4addd273bffca"
 }

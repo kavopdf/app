@@ -2,8 +2,8 @@
  "name": "61_two_col_abstract_spanning",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:00:08",
- "docxml": "96d0d862f568561c1ad6a541b5601f749af5e1018a69d15249cc737b9d990b3f",
+ "at": "2026-12-31T07:00:03",
+ "docxml": "474ffcc1f79eec5b737704c55b3b810523119cf4e04710bf71f927c15e1c7d5f",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -12,8 +12,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": -4.4,
-  "worst_dy": 8.6,
+  "med_dy": -3.3,
+  "worst_dy": 3.4,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -26,161 +26,161 @@
     "n_out": 26,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 8.56,
-    "worst_over_tolerance": 2.78
+    "worst_pt": 3.38,
+    "worst_over_tolerance": 1.1
    }
   ],
   "n_out": 26,
   "out_runs": [
    {
-    "abs_pt": 8.56,
-    "dy": -8.56,
-    "size": 8.8,
-    "text": "their mean return is not materially high"
-   },
-   {
-    "abs_pt": 8.21,
-    "dy": -8.21,
-    "size": 8.8,
-    "text": "yields enough to make commercial crops a"
-   },
-   {
-    "abs_pt": 7.87,
-    "dy": -7.87,
-    "size": 8.8,
-    "text": "household and argues that irrigation red"
-   },
-   {
-    "abs_pt": 7.52,
-    "dy": -7.52,
-    "size": 8.8,
-    "text": "sufficient condition. The second emphasi"
-   },
-   {
-    "abs_pt": 7.17,
-    "dy": -7.17,
-    "size": 8.8,
-    "text": "infrastructure, and treats irrigation as"
-   },
-   {
-    "abs_pt": 6.82,
-    "dy": -6.82,
-    "size": 8.8,
-    "text": "emphasises price signals and the availab"
-   },
-   {
-    "abs_pt": 6.82,
-    "dy": -6.82,
-    "size": 8.8,
-    "text": "design of irrigation subsidy in the dist"
-   },
-   {
-    "abs_pt": 6.47,
-    "dy": -6.47,
-    "size": 8.8,
-    "text": "Existing literature offers two explanati"
-   },
-   {
-    "abs_pt": 6.47,
-    "dy": -6.47,
-    "size": 8.8,
-    "text": "results, and section five concludes with"
-   },
-   {
-    "abs_pt": 6.16,
-    "dy": -6.16,
-    "size": 8.8,
-    "text": "market for perishable produce, which is "
-   },
-   {
-    "abs_pt": 6.13,
-    "dy": -6.13,
-    "size": 8.8,
-    "text": "presents the descriptive statistics, sec"
-   },
-   {
-    "abs_pt": 5.81,
-    "dy": -5.81,
-    "size": 8.8,
-    "text": "programme of 2009 and with the expansion"
-   },
-   {
-    "abs_pt": 5.78,
-    "dy": -5.78,
-    "size": 8.8,
-    "text": "The survey design is described in sectio"
-   },
-   {
-    "abs_pt": 5.47,
-    "dy": -5.47,
-    "size": 8.8,
-    "text": "with the extension of the canal network "
-   },
-   {
-    "abs_pt": 5.47,
-    "dy": -5.47,
-    "size": 8.8,
-    "text": "more weight for small holdings."
-   },
-   {
-    "abs_pt": 5.11,
-    "dy": -5.11,
-    "size": 8.8,
-    "text": "from four per cent to nineteen per cent."
-   },
-   {
-    "abs_pt": 5.11,
-    "dy": -5.11,
-    "size": 8.8,
-    "text": "the following section suggest that the s"
-   },
-   {
-    "abs_pt": 4.76,
-    "dy": -4.76,
-    "size": 8.8,
-    "text": "2024, while the area under vegetables an"
-   },
-   {
-    "abs_pt": 4.76,
-    "dy": -4.76,
-    "size": 8.8,
-    "text": "distance to the nearest regulated market"
-   },
-   {
-    "abs_pt": 4.42,
-    "dy": -4.42,
-    "size": 8.8,
-    "text": "cropped area in 2001, accounted for only"
-   },
-   {
-    "abs_pt": 4.42,
-    "dy": -4.42,
-    "size": 8.8,
-    "text": "input use and the realised price, and we"
-   },
-   {
-    "abs_pt": 4.07,
-    "dy": -4.07,
-    "size": 8.8,
-    "text": "two decades. Ragi, which occupied sixty "
-   },
-   {
-    "abs_pt": 4.07,
-    "dy": -4.07,
-    "size": 8.8,
-    "text": "We observe the irrigation status of each"
-   },
-   {
-    "abs_pt": 3.73,
-    "dy": -3.73,
+    "abs_pt": 3.38,
+    "dy": -3.38,
     "size": 8.8,
     "text": "The crop pattern of the taluk has change"
    },
    {
-    "abs_pt": 3.73,
-    "dy": -3.73,
+    "abs_pt": 3.38,
+    "dy": -3.38,
     "size": 8.8,
     "text": "Our data allow us to separate these expl"
+   },
+   {
+    "abs_pt": 3.37,
+    "dy": -3.37,
+    "size": 8.8,
+    "text": "two decades. Ragi, which occupied sixty "
+   },
+   {
+    "abs_pt": 3.37,
+    "dy": -3.37,
+    "size": 8.8,
+    "text": "cropped area in 2001, accounted for only"
+   },
+   {
+    "abs_pt": 3.37,
+    "dy": -3.37,
+    "size": 8.8,
+    "text": "We observe the irrigation status of each"
+   },
+   {
+    "abs_pt": 3.37,
+    "dy": -3.37,
+    "size": 8.8,
+    "text": "input use and the realised price, and we"
+   },
+   {
+    "abs_pt": 3.37,
+    "dy": -3.37,
+    "size": 8.8,
+    "text": "with the extension of the canal network "
+   },
+   {
+    "abs_pt": 3.37,
+    "dy": -3.37,
+    "size": 8.8,
+    "text": "more weight for small holdings."
+   },
+   {
+    "abs_pt": 3.36,
+    "dy": -3.36,
+    "size": 8.8,
+    "text": "from four per cent to nineteen per cent."
+   },
+   {
+    "abs_pt": 3.36,
+    "dy": -3.36,
+    "size": 8.8,
+    "text": "the following section suggest that the s"
+   },
+   {
+    "abs_pt": 3.36,
+    "dy": -3.36,
+    "size": 8.8,
+    "text": "2024, while the area under vegetables an"
+   },
+   {
+    "abs_pt": 3.36,
+    "dy": -3.36,
+    "size": 8.8,
+    "text": "programme of 2009 and with the expansion"
+   },
+   {
+    "abs_pt": 3.36,
+    "dy": -3.36,
+    "size": 8.8,
+    "text": "market for perishable produce, which is "
+   },
+   {
+    "abs_pt": 3.36,
+    "dy": -3.36,
+    "size": 8.8,
+    "text": "distance to the nearest regulated market"
+   },
+   {
+    "abs_pt": 3.33,
+    "dy": -3.33,
+    "size": 8.8,
+    "text": "The survey design is described in sectio"
+   },
+   {
+    "abs_pt": 3.33,
+    "dy": -3.33,
+    "size": 8.8,
+    "text": "presents the descriptive statistics, sec"
+   },
+   {
+    "abs_pt": 3.32,
+    "dy": -3.32,
+    "size": 8.8,
+    "text": "emphasises price signals and the availab"
+   },
+   {
+    "abs_pt": 3.32,
+    "dy": -3.32,
+    "size": 8.8,
+    "text": "infrastructure, and treats irrigation as"
+   },
+   {
+    "abs_pt": 3.32,
+    "dy": -3.32,
+    "size": 8.8,
+    "text": "sufficient condition. The second emphasi"
+   },
+   {
+    "abs_pt": 3.32,
+    "dy": -3.32,
+    "size": 8.8,
+    "text": "design of irrigation subsidy in the dist"
+   },
+   {
+    "abs_pt": 3.32,
+    "dy": -3.32,
+    "size": 8.8,
+    "text": "Existing literature offers two explanati"
+   },
+   {
+    "abs_pt": 3.32,
+    "dy": -3.32,
+    "size": 8.8,
+    "text": "results, and section five concludes with"
+   },
+   {
+    "abs_pt": 3.32,
+    "dy": -3.32,
+    "size": 8.8,
+    "text": "household and argues that irrigation red"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": -3.31,
+    "size": 8.8,
+    "text": "their mean return is not materially high"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": -3.31,
+    "size": 8.8,
+    "text": "yields enough to make commercial crops a"
    },
    {
     "abs_pt": 3.29,
@@ -190,6 +190,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "7e2fef3ec862abd5",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

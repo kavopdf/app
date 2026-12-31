@@ -1,182 +1,24 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 60c37d6b5 attempt: 18_displacement -> reverted (0 of 244)
-date:   2026-12-28T18:03Z
+commit: 330c6bd10 fixer: attempt 95 txt gate PASS (244 compared, 2 improved) - ENGINE-STAMP + trace
+date:   2026-12-31T07:27Z
 
-  engine fingerprint : df0825348d59c254
+  engine fingerprint : 363b03d6954f9050
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on d18f7d0f42813e8d, the tree is 166db4d8d5a8bc38
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 2adf93eb9e144e04, the tree is 166db4d8d5a8bc38 - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 9a9320bcf5d05b07, the tree is 7e2fef3ec862abd5 - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
-  docx: NO BASELINE 041122-Account_Opening_Form        HEAD verdict is on engine d18f7d0f42813e8d / document.xml 1cc6039c, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 23_timetable_grid_txtpos           HEAD verdict is on engine dc5072e4a11656a6 / document.xml 23caa69b, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 300_prescription_rx                HEAD verdict is on engine dc5072e4a11656a6 / document.xml c83fd0d1, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 301_lab_report_panel               HEAD verdict is on engine dc5072e4a11656a6 / document.xml 766f829d, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 303_discharge_summary              HEAD verdict is on engine dc5072e4a11656a6 / document.xml 56321262, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 305_vaccination_certificate        HEAD verdict is on engine dc5072e4a11656a6 / document.xml 20d98240, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 306_clinical_protocol_synopsis     HEAD verdict is on engine dc5072e4a11656a6 / document.xml 7b3bbdfe, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 311_fir_police_form                HEAD verdict is on engine dc5072e4a11656a6 / document.xml 060e37c4, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 314_tender_rfp_boq                 HEAD verdict is on engine dc5072e4a11656a6 / document.xml 4994a6fb, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 316_contract_with_schedules        HEAD verdict is on engine dc5072e4a11656a6 / document.xml 2e5d3af6, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 318_court_summons_form             HEAD verdict is on engine dc5072e4a11656a6 / document.xml 2837ccf4, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 320_balance_sheet_statutory        HEAD verdict is on engine dc5072e4a11656a6 / document.xml bf70340e, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 322_mutual_fund_factsheet          HEAD verdict is on engine d18f7d0f42813e8d / document.xml 42503e77, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 323_credit_card_statement          HEAD verdict is on engine d18f7d0f42813e8d / document.xml 5801e0f1, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 324_loan_amortisation_schedule     HEAD verdict is on engine dc5072e4a11656a6 / document.xml 37f6f6a3, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 325_demat_holdings_statement       HEAD verdict is on engine dc5072e4a11656a6 / document.xml a41a806b, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 326_itr_computation                HEAD verdict is on engine dc5072e4a11656a6 / document.xml 99e7ace9, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 330_cad_drawing_sheet              HEAD verdict is on engine dc5072e4a11656a6 / document.xml e73e8613, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 332_bom_on_drawing                 HEAD verdict is on engine dc5072e4a11656a6 / document.xml ec9c1c63, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 333_datasheet_spec_tables          HEAD verdict is on engine dc5072e4a11656a6 / document.xml ccb75243, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 335_msds_safety_data_sheet         HEAD verdict is on engine dc5072e4a11656a6 / document.xml 0ae488e6, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 340_bill_of_lading                 HEAD verdict is on engine dc5072e4a11656a6 / document.xml a698d7b8, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 341_shipping_manifest              HEAD verdict is on engine dc5072e4a11656a6 / document.xml 54de640c, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 342_packing_list                   HEAD verdict is on engine dc5072e4a11656a6 / document.xml 183a2be9, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 343_air_waybill                    HEAD verdict is on engine dc5072e4a11656a6 / document.xml bd9e6997, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 344_customs_declaration            HEAD verdict is on engine dc5072e4a11656a6 / document.xml f6c5c5a9, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 353_admit_card                     HEAD verdict is on engine dc5072e4a11656a6 / document.xml df44fc86, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 370_offer_letter                   HEAD verdict is on engine dc5072e4a11656a6 / document.xml 41e83d4f, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 372_timesheet_grid                 HEAD verdict is on engine dc5072e4a11656a6 / document.xml d8dd5522, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 373_leave_application_form         HEAD verdict is on engine dc5072e4a11656a6 / document.xml ec5a16d4, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 375_attendance_register            HEAD verdict is on engine dc5072e4a11656a6 / document.xml d6f8e9ac, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 381_incident_report_timeline       HEAD verdict is on engine dc5072e4a11656a6 / document.xml 33c3938e, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 383_api_docs_page                  HEAD verdict is on engine dc5072e4a11656a6 / document.xml 120cc6b6, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 393_spectrum_peak_table            HEAD verdict is on engine dc5072e4a11656a6 / document.xml b2ba2161, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 404_sudoku_grid                    HEAD verdict is on engine dc5072e4a11656a6 / document.xml 075fe318, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 40_devanagari_shaping_font         HEAD verdict is on engine dc5072e4a11656a6 / document.xml c570c50d, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 600_reviewed_invoice_with_annotati HEAD verdict is on engine dc5072e4a11656a6 / document.xml a8bd1b28, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 75_merged_header_cell_three_column HEAD verdict is on engine dc5072e4a11656a6 / document.xml ad188dae, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE 76_devanagari_table                HEAD verdict is on engine dc5072e4a11656a6 / document.xml a0ea121c, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE Account_Opening_Form_Fillable_fill HEAD verdict is on engine d18f7d0f42813e8d / document.xml cb97ef80, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE Prakashan_Print_Fidelity_Handbook  HEAD verdict is on engine d18f7d0f42813e8d / document.xml 4976d9d0, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE academic-paper-ieee-2col-abstract  HEAD verdict is on engine d18f7d0f42813e8d / document.xml 0db0e339, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE admit-card                         HEAD verdict is on engine dc5072e4a11656a6 / document.xml 98feefb9, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE balance-sheet-and-profit-loss      HEAD verdict is on engine dc5072e4a11656a6 / document.xml 71ba5b5f, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE bank-statement-5-pages             HEAD verdict is on engine dc5072e4a11656a6 / document.xml fe674db3, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE boq-tender-bill-of-quantities      HEAD verdict is on engine dc5072e4a11656a6 / document.xml 9c7a21e3, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE delivery-challan                   HEAD verdict is on engine dc5072e4a11656a6 / document.xml 8f1d7b56, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE electricity-bill                   HEAD verdict is on engine dc5072e4a11656a6 / document.xml 244839f4, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE eway-bill                          HEAD verdict is on engine dc5072e4a11656a6 / document.xml 082d94c9, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE form16-part-b                      HEAD verdict is on engine dc5072e4a11656a6 / document.xml 17b111f5, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE gst-invoice-3line-items            HEAD verdict is on engine dc5072e4a11656a6 / document.xml 8d845cf3, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE gst-invoice-multipage-item-table   HEAD verdict is on engine dc5072e4a11656a6 / document.xml ef3ded3f, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE gst-invoice-with-qr-code           HEAD verdict is on engine dc5072e4a11656a6 / document.xml cf17305a, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE insurance-policy-schedule          HEAD verdict is on engine dc5072e4a11656a6 / document.xml 9541d6ae, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE invoice-line-items-qty-rate-amount HEAD verdict is on engine dc5072e4a11656a6 / document.xml bc0b2bc3, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE itr-computation-with-slab-table    HEAD verdict is on engine dc5072e4a11656a6 / document.xml a60b2d13, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE landscape-page-inside-portrait-doc HEAD verdict is on engine dc5072e4a11656a6 / document.xml 5be32574, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE legal-lineno-table-04              HEAD verdict is on engine dc5072e4a11656a6 / document.xml fc5d3d2d, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE marksheet-subject-left-marks-right HEAD verdict is on engine dc5072e4a11656a6 / document.xml 51a5cfc5, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE marksheet-university-consolidated  HEAD verdict is on engine dc5072e4a11656a6 / document.xml 9ca70250, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE mobile-bill                        HEAD verdict is on engine dc5072e4a11656a6 / document.xml 3c03fc90, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE mutual-fund-statement              HEAD verdict is on engine dc5072e4a11656a6 / document.xml 7d10be92, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE one-page-rotated-180-degrees       HEAD verdict is on engine dc5072e4a11656a6 / document.xml 1bba705b, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE property-tax-receipt               HEAD verdict is on engine dc5072e4a11656a6 / document.xml fa9aff8d, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE purchase-order                     HEAD verdict is on engine dc5072e4a11656a6 / document.xml 1dfe95e5, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE report-2col-table-spanning-both-co HEAD verdict is on engine dc5072e4a11656a6 / document.xml 9c87809d, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE salary-slip-corporate              HEAD verdict is on engine a4814b5246bc0114 / document.xml 12a52915, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE salary-slip-factory-wages          HEAD verdict is on engine dc5072e4a11656a6 / document.xml 488b64d6, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE script-devanagari-heavy-08         HEAD verdict is on engine dc5072e4a11656a6 / document.xml 58839853, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE script-gujarati-04                 HEAD verdict is on engine a4814b5246bc0114 / document.xml 032fe089, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE script-tamil-01                    HEAD verdict is on engine dc5072e4a11656a6 / document.xml 39b1cf94, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE table-across-page-break-repeated-h HEAD verdict is on engine dc5072e4a11656a6 / document.xml c3f232c5, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE table-inside-two-column-page       HEAD verdict is on engine dc5072e4a11656a6 / document.xml 8934bb06, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE table-with-merged-cells            HEAD verdict is on engine dc5072e4a11656a6 / document.xml 8a325c43, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE table-with-no-header-row           HEAD verdict is on engine dc5072e4a11656a6 / document.xml 83fca956, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE table-with-rotated-header          HEAD verdict is on engine dc5072e4a11656a6 / document.xml 27bfd126, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE text-held-twice-shadow-text        HEAD verdict is on engine dc5072e4a11656a6 / document.xml 6825ce64, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE two-tables-stacked-with-no-gap     HEAD verdict is on engine dc5072e4a11656a6 / document.xml b97ffc81, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE very-long-single-column-table      HEAD verdict is on engine dc5072e4a11656a6 / document.xml 8dbc9f5f, which this
-        build does not emit - the new number is the first true one, not a regression
-  google-leg : 184 of 244 results carry the engine in the tree, 60 do not
-  lo-leg     : 19 of 244 results carry the engine in the tree, 225 do not
-  docx: 4 document(s) newly fail Google check(s) the committed verdict passed:
-  314_tender_rfp_boq  newly fails 59_shape_anchor
-  320_balance_sheet_statutory  newly fails 25_invisible_text
-  325_demat_holdings_statement  newly fails 59_shape_anchor
-  381_incident_report_timeline  newly fails 25_invisible_text
-A check name is not a count: the check-count clause above cannot see a document that swaps one failing check for another, and it is blind to a document whose bytes did not move at all - a check-side change moves no byte. A document whose word/document.xml moved is still the case a before/after comparison is FOR. - cannot check
+  google-leg : all 244 results carry the engine in the tree
+  docx: no document got worse, and no new one joined the debt
+  docx: 175 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
+        baseline - frozen, not forgiven: the table may pay that debt down,
+        never up, and the freeze does not move when the table does
   txt : no document worse than baseline
-  debt ratchet: 171 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
-  debt ratchet: no document joined or deepened the debt
+  debt ratchet: 175 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
+  debt ratchet: 2 document(s) move the debt and are NOT justified in this commit
+    67_two_col_with_sidebar                  DEEPENED 24.75 -> 25.96
+    newsletter-3col-header-footer            DEEPENED 6.31 -> 6.85
+               A stamp may record a new engine. It may not record a new debt: a
+               document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
+               commit with the reason, and the level is frozen with --freeze-debt.
 
   google-safe : no construct Google ignores has spread
   REFUSED. This commit would land a regression or an unmeasured engine.

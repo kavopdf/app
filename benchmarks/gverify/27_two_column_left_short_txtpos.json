@@ -1,111 +1,24 @@
 {
  "name": "27_two_column_left_short_txtpos",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-27T12:02:22",
- "docxml": "c4e6a22f9b0159833e0c9e230e871248e9a63b86f57cc154177e9f0b663d671d",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-12-31T06:59:11",
+ "docxml": "2a3038fbeace4b007736bf859dfa1de7b07e43409917510b342569f8333fb7e1",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "18_displacement"
- ],
+ "failed": [],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": -2.5,
-  "worst_dy": 5.3,
+  "med_dy": -1.8,
+  "worst_dy": 2.9,
   "med_dx": 0.1,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 33,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 33,
-    "n_out": 12,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 5.3,
-    "worst_over_tolerance": 1.72
-   }
-  ],
-  "n_out": 12,
-  "out_runs": [
-   {
-    "abs_pt": 5.3,
-    "dy": -5.3,
-    "size": 8.8,
-    "text": "held before the pipeline alignment is fi"
-   },
-   {
-    "abs_pt": 4.94,
-    "dy": -4.94,
-    "size": 8.8,
-    "text": "months. The ward councillor said a publi"
-   },
-   {
-    "abs_pt": 4.6,
-    "dy": -4.6,
-    "size": 8.8,
-    "text": "the contractor has been asked to complet"
-   },
-   {
-    "abs_pt": 4.24,
-    "dy": -4.24,
-    "size": 8.8,
-    "text": "Officials said the tender process was co"
-   },
-   {
-    "abs_pt": 3.89,
-    "dy": -3.89,
-    "size": 8.8,
-    "text": "government school, for which land has al"
-   },
-   {
-    "abs_pt": 3.86,
-    "dy": -3.86,
-    "size": 8.8,
-    "text": "begin after the monsoon."
-   },
-   {
-    "abs_pt": 3.53,
-    "dy": -3.53,
-    "size": 8.8,
-    "text": "1.42 crore."
-   },
-   {
-    "abs_pt": 3.53,
-    "dy": -3.53,
-    "size": 8.8,
-    "text": "proposed an overhead tank of 2.5 lakh li"
-   },
-   {
-    "abs_pt": 3.5,
-    "dy": -3.5,
-    "size": 8.8,
-    "text": "project report before the end of Novembe"
-   },
-   {
-    "abs_pt": 3.18,
-    "dy": -3.18,
-    "size": 8.8,
-    "text": "sanctioned in 2023 under the Jal Jeevan "
-   },
-   {
-    "abs_pt": 3.18,
-    "dy": -3.18,
-    "size": 8.8,
-    "text": "day during the summer months. The pancha"
-   },
-   {
-    "abs_pt": 3.15,
-    "dy": -3.15,
-    "size": 8.8,
-    "text": "year. The panchayat has been asked to su"
-   }
-  ]
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "7e2fef3ec862abd5",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

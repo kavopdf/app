@@ -2,8 +2,8 @@
  "name": "07_stamp_over_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:06:36",
- "docxml": "36b7a78e1c75afd9a6ee1db692a63a5a0e748ccb1155cefd83bbfafffb9448c7",
+ "at": "2026-12-31T06:59:15",
+ "docxml": "359834a73baaa628a0165e0f4259a468128d8e3e5e34dea818d8caaf2cbc4694",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -16,6 +16,20 @@
  ],
  "want": 1,
  "pages": 1,
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 4,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 4,
+     "worst_pt": 144.5
+    }
+   ]
+  }
+ },
  "displacement": {
   "med_dy": 3.6,
   "worst_dy": 267.8,
@@ -31,15 +45,15 @@
     "n_out": 50,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 267.81,
-    "worst_over_tolerance": 95.65
+    "worst_pt": 267.76,
+    "worst_over_tolerance": 95.63
    }
   ],
   "n_out": 50,
   "out_runs": [
    {
-    "abs_pt": 267.81,
-    "dy": -267.81,
+    "abs_pt": 267.76,
+    "dy": -267.76,
     "size": 8.0,
     "text": "Page 1"
    },
@@ -50,26 +64,26 @@
     "text": "16,867.20"
    },
    {
-    "abs_pt": 62.61,
-    "dy": 62.61,
+    "abs_pt": 62.66,
+    "dy": 62.66,
     "size": 9.5,
     "text": "3,14,854.40"
    },
    {
-    "abs_pt": 51.79,
-    "dy": 51.79,
+    "abs_pt": 51.84,
+    "dy": 51.84,
     "size": 9.0,
     "text": "Grand Total"
    },
    {
-    "abs_pt": 48.96,
-    "dy": -48.96,
+    "abs_pt": 48.91,
+    "dy": -48.91,
     "size": 8.0,
     "text": "Kaveri Textiles  \u2022  Invoice KT/JW/2025/2"
    },
    {
-    "abs_pt": 36.08,
-    "dy": 36.08,
+    "abs_pt": 36.13,
+    "dy": 36.13,
     "size": 8.0,
     "text": "Partner"
    },
@@ -279,6 +293,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "7e2fef3ec862abd5",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

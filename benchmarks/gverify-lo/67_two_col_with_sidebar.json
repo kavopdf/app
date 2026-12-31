@@ -1,13 +1,13 @@
 {
  "source": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
- "render": "/scratch/tmp/lo-one-ai9quy2v/67_two_col_with_sidebar.pdf",
+ "render": "/scratch/tmp/lo-one-bvb2yi_h/67_two_col_with_sidebar.pdf",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "7e2fef3ec862abd5",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -55,8 +55,8 @@
    "render": 1,
    "ok": false,
    "detail": {
-    "med_dy": -2.2,
-    "worst_dy": 24.7,
+    "med_dy": -1.7,
+    "worst_dy": 22.2,
     "med_dx": 0.1,
     "bad_pages": [
      0
@@ -66,201 +66,207 @@
      {
       "page": 1,
       "runs": 47,
-      "n_out": 30,
+      "n_out": 31,
       "budget": 3,
       "every_run_out": false,
-      "worst_pt": 24.69,
-      "worst_over_tolerance": 9.0
+      "worst_pt": 22.19,
+      "worst_over_tolerance": 8.01
      }
     ],
-    "n_out": 30,
+    "n_out": 31,
     "out_runs": [
      {
-      "abs_pt": 24.69,
-      "dy": -24.69,
+      "abs_pt": 22.19,
+      "dy": -22.19,
       "size": 8.0,
       "text": "Dr. H. S. Prakash"
      },
      {
-      "abs_pt": 22.69,
-      "dy": -22.69,
+      "abs_pt": 20.19,
+      "dy": -20.19,
       "size": 7.2,
       "text": "Coordinator"
      },
      {
-      "abs_pt": 22.39,
-      "dy": -22.39,
+      "abs_pt": 20.09,
+      "dy": -20.09,
       "size": 8.0,
       "text": "Cormen, Leiserson, Rivest"
      },
      {
-      "abs_pt": 20.29,
-      "dy": -20.29,
+      "abs_pt": 18.09,
+      "dy": -18.09,
       "size": 7.2,
       "text": "Reference"
      },
      {
-      "abs_pt": 19.99,
-      "dy": -19.99,
+      "abs_pt": 17.99,
+      "dy": -17.99,
       "size": 8.0,
       "text": "Horowitz and Sahni"
      },
      {
-      "abs_pt": 17.99,
-      "dy": -17.99,
+      "abs_pt": 15.99,
+      "dy": -15.99,
       "size": 7.2,
       "text": "Text"
      },
      {
-      "abs_pt": 17.69,
-      "dy": -17.69,
+      "abs_pt": 15.89,
+      "dy": -15.89,
       "size": 8.0,
       "text": "40 in SEE, 40 aggregate"
      },
      {
-      "abs_pt": 15.59,
-      "dy": -15.59,
-      "size": 7.2,
-      "text": "Passing"
-     },
-     {
-      "abs_pt": 15.29,
-      "dy": -15.29,
-      "size": 8.0,
-      "text": "100"
-     },
-     {
-      "abs_pt": 13.91,
-      "dy": 13.91,
+      "abs_pt": 15.01,
+      "dy": 15.01,
       "size": 8.5,
       "text": "Module 5"
      },
      {
-      "abs_pt": 13.29,
-      "dy": -13.29,
-      "size": 7.2,
-      "text": "SEE marks"
-     },
-     {
-      "abs_pt": 13.21,
-      "dy": 13.21,
-      "size": 8.5,
-      "text": "Assessment"
-     },
-     {
-      "abs_pt": 12.99,
-      "dy": -12.99,
-      "size": 8.0,
-      "text": "50"
-     },
-     {
-      "abs_pt": 12.86,
-      "dy": 12.86,
+      "abs_pt": 14.26,
+      "dy": 14.26,
       "size": 8.8,
       "text": "Continuous internal evaluation carries f"
      },
      {
-      "abs_pt": 12.48,
-      "dy": 12.48,
-      "size": 8.8,
-      "text": "the best two, and a laboratory component"
+      "abs_pt": 14.21,
+      "dy": 14.21,
+      "size": 8.5,
+      "text": "Assessment"
      },
      {
-      "abs_pt": 12.11,
-      "dy": 12.11,
+      "abs_pt": 14.21,
+      "dy": 14.21,
       "size": 8.8,
       "text": "hundred marks and is conducted by the un"
      },
      {
-      "abs_pt": 10.89,
-      "dy": -10.89,
+      "abs_pt": 14.18,
+      "dy": 14.18,
+      "size": 8.8,
+      "text": "the best two, and a laboratory component"
+     },
+     {
+      "abs_pt": 13.89,
+      "dy": -13.89,
       "size": 7.2,
-      "text": "CIE marks"
+      "text": "Passing"
      },
      {
-      "abs_pt": 10.59,
-      "dy": -10.59,
+      "abs_pt": 13.79,
+      "dy": -13.79,
       "size": 8.0,
-      "text": "4 theory + 2 lab"
+      "text": "100"
      },
      {
-      "abs_pt": 10.41,
-      "dy": 10.41,
+      "abs_pt": 11.79,
+      "dy": -11.79,
+      "size": 7.2,
+      "text": "SEE marks"
+     },
+     {
+      "abs_pt": 11.69,
+      "dy": -11.69,
+      "size": 8.0,
+      "text": "50"
+     },
+     {
+      "abs_pt": 11.51,
+      "dy": 11.51,
       "size": 8.5,
       "text": "Module 4"
      },
      {
-      "abs_pt": 9.63,
-      "dy": 9.63,
+      "abs_pt": 10.73,
+      "dy": 10.73,
       "size": 8.5,
       "text": "Graphs: representations, traversal, span"
      },
      {
-      "abs_pt": 8.59,
-      "dy": -8.59,
+      "abs_pt": 9.69,
+      "dy": -9.69,
       "size": 7.2,
-      "text": "Hours a week"
+      "text": "CIE marks"
      },
      {
-      "abs_pt": 8.29,
-      "dy": -8.29,
+      "abs_pt": 9.59,
+      "dy": -9.59,
       "size": 8.0,
-      "text": "III"
+      "text": "4 theory + 2 lab"
      },
      {
-      "abs_pt": 6.91,
-      "dy": 6.91,
+      "abs_pt": 8.01,
+      "dy": 8.01,
       "size": 8.5,
       "text": "Module 3"
      },
      {
-      "abs_pt": 6.19,
-      "dy": -6.19,
+      "abs_pt": 7.59,
+      "dy": -7.59,
       "size": 7.2,
-      "text": "Semester"
+      "text": "Hours a week"
      },
      {
-      "abs_pt": 6.13,
-      "dy": 6.13,
+      "abs_pt": 7.49,
+      "dy": -7.49,
+      "size": 8.0,
+      "text": "III"
+     },
+     {
+      "abs_pt": 7.23,
+      "dy": 7.23,
       "size": 8.5,
       "text": "Trees: binary trees, traversals, binary "
      },
      {
-      "abs_pt": 5.89,
-      "dy": -5.89,
-      "size": 8.0,
-      "text": "4 (3:0:1)"
-     },
-     {
-      "abs_pt": 5.11,
-      "dy": 5.11,
+      "abs_pt": 6.11,
+      "dy": 6.11,
       "size": 8.5,
       "text": "Module 2"
      },
      {
-      "abs_pt": 3.89,
-      "dy": -3.89,
+      "abs_pt": 5.49,
+      "dy": -5.49,
+      "size": 7.2,
+      "text": "Semester"
+     },
+     {
+      "abs_pt": 5.39,
+      "dy": -5.39,
+      "size": 8.0,
+      "text": "4 (3:0:1)"
+     },
+     {
+      "abs_pt": 4.08,
+      "dy": 4.08,
+      "size": 8.5,
+      "text": "evaluation."
+     },
+     {
+      "abs_pt": 3.73,
+      "dy": 3.73,
+      "size": 8.5,
+      "text": "Linked lists: singly, doubly and circula"
+     },
+     {
+      "abs_pt": 3.39,
+      "dy": -3.39,
       "size": 7.2,
       "text": "Credits"
      },
      {
-      "abs_pt": 3.59,
-      "dy": -3.59,
+      "abs_pt": 3.29,
+      "dy": -3.29,
       "size": 8.0,
       "text": "CS403"
-     },
-     {
-      "abs_pt": 3.08,
-      "dy": 3.08,
-      "size": 8.5,
-      "text": "evaluation."
      }
     ]
    }
   },
   "23_line_pitch": {
    "source": 12.0,
-   "render": 11.7,
+   "render": 11.9,
    "ok": true
   },
   "25_invisible_text": {
@@ -426,7 +432,7 @@
   },
   "59_shape_anchor": {
    "source": 21,
-   "render": 2,
+   "render": 3,
    "ok": false
   },
   "60_text_column_right_edge": {
@@ -451,6 +457,6 @@
  "document": "67_two_col_with_sidebar",
  "name": "67_two_col_with_sidebar",
  "source_file": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
- "render_file": "/scratch/tmp/lo-one-ai9quy2v/67_two_col_with_sidebar.pdf",
- "docxml": "d20c0bfd70e0ebbb61a07b05fd3e9ed241aa8b1559c242793d0ff11c08ea870b"
+ "render_file": "/scratch/tmp/lo-one-bvb2yi_h/67_two_col_with_sidebar.pdf",
+ "docxml": "8be67841457064fe3f7990eecabda81320a27bfb80f22594f2dcf1ce3d5697d6"
 }

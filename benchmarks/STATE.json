@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-31T03:20:08",
- "engine": "d3d5ece23+08f4a3d772",
+ "ran_at": "2026-12-31T07:20:33",
+ "engine": "95de26cc5+1245e8f3e1",
  "layers": {
   "ground_truth": {
    "status": "pass",
@@ -10,7 +10,7 @@
    ]
   },
   "measurement": {
-   "status": "ok",
+   "status": "exit124",
    "docs_with_result": 243,
    "of": 243,
    "complete": true
@@ -32,19 +32,64 @@
    ]
   }
  },
- "signatures": [
-  "[03:21:44]   content-loss    23 docs  median share@1px  67.1%",
-  "[03:21:44]   displacement   106 docs  median share@1px  40.0%",
-  "[03:21:44]   clean           82 docs  median share@1px  20.7%"
- ],
  "round": 1,
  "ratchet": {
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [],
-  "within_noise": [],
+  "improvements": [
+   {
+    "document": "annual-review-2col-uneven-columns",
+    "was": 38.98,
+    "now": 13.72,
+    "delta": -25.26
+   },
+   {
+    "document": "one-page-rotated-180-degrees",
+    "was": 43.32,
+    "now": 20.68,
+    "delta": -22.64
+   },
+   {
+    "document": "27_two_column_left_short_txtpos",
+    "was": 12.55,
+    "now": 2.52,
+    "delta": -10.03
+   },
+   {
+    "document": "brochure-3col-with-sidebar-box",
+    "was": 21.73,
+    "now": 14.09,
+    "delta": -7.64
+   }
+  ],
+  "within_noise": [
+   {
+    "document": "61_two_col_abstract_spanning",
+    "was": 22.18,
+    "now": 18.27,
+    "delta": -3.91
+   },
+   {
+    "document": "product-catalogue-code-left-price-right",
+    "was": 70.44,
+    "now": 67.86,
+    "delta": -2.58
+   },
+   {
+    "document": "67_two_col_with_sidebar",
+    "was": 24.75,
+    "now": 25.96,
+    "delta": 1.21
+   },
+   {
+    "document": "newsletter-3col-header-footer",
+    "was": 6.31,
+    "now": 6.85,
+    "delta": 0.54
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []

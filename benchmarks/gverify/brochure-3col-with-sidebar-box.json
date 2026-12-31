@@ -2,8 +2,8 @@
  "name": "brochure-3col-with-sidebar-box",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:00:13",
- "docxml": "9890f0e1ff57bc9c94038150dfff58234700b9e6f8ca148844d3a0a6a6d3cb7f",
+ "at": "2026-12-31T06:59:35",
+ "docxml": "84b8ef05ff611e948c7a144eb9a413e6d17181b8a3a9c9b2a6b7a560d913f56b",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -14,8 +14,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": -7.6,
-  "worst_dy": 15.0,
+  "med_dy": -5.8,
+  "worst_dy": 7.8,
   "med_dx": -0.2,
   "bad_pages": [
    0
@@ -28,254 +28,254 @@
     "n_out": 83,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 14.97,
-    "worst_over_tolerance": 4.86
+    "worst_pt": 7.8,
+    "worst_over_tolerance": 2.51
    }
   ],
   "n_out": 83,
   "out_runs": [
    {
-    "abs_pt": 14.97,
-    "dy": -14.97,
-    "size": 8.8,
-    "text": "it, and we would rather not."
+    "abs_pt": 7.8,
+    "dy": -7.8,
+    "size": 19.0,
+    "text": "Thirty-two years, one workshop, one idea"
    },
    {
-    "abs_pt": 14.64,
-    "dy": -14.64,
-    "size": 8.8,
-    "text": "shops on the same street, we will hear a"
-   },
-   {
-    "abs_pt": 14.31,
-    "dy": -14.31,
-    "size": 8.8,
-    "text": "finds the same item at a different price"
-   },
-   {
-    "abs_pt": 13.99,
-    "dy": -13.99,
-    "size": 8.8,
-    "text": "channel-specific promotions. If a custom"
-   },
-   {
-    "abs_pt": 13.66,
-    "dy": -13.66,
-    "size": 8.8,
-    "text": "for all of them, and we do not run"
-   },
-   {
-    "abs_pt": 13.34,
-    "dy": -13.34,
-    "size": 8.8,
-    "text": "chains. We keep the same margin structur"
-   },
-   {
-    "abs_pt": 13.01,
-    "dy": -13.01,
-    "size": 8.8,
-    "text": "hardware shops in district towns to nati"
-   },
-   {
-    "abs_pt": 12.68,
-    "dy": -12.68,
-    "size": 8.8,
-    "text": "Our retail partners range from single-co"
-   },
-   {
-    "abs_pt": 12.36,
-    "dy": -12.36,
-    "size": 8.8,
-    "text": "bought them in the nineties."
-   },
-   {
-    "abs_pt": 12.17,
-    "dy": -12.17,
-    "size": 8.8,
-    "text": "to your regional representative."
-   },
-   {
-    "abs_pt": 12.03,
-    "dy": -12.03,
-    "size": 8.8,
-    "text": "is the reason the tools are still in kit"
-   },
-   {
-    "abs_pt": 11.85,
-    "dy": -11.85,
-    "size": 8.8,
-    "text": "units, or for custom packaging, please s"
-   },
-   {
-    "abs_pt": 11.71,
-    "dy": -11.71,
-    "size": 8.8,
-    "text": "is where a tool fails first. It costs us"
-   },
-   {
-    "abs_pt": 11.52,
-    "dy": -11.52,
-    "size": 8.8,
-    "text": "March 2027. For orders above five hundre"
-   },
-   {
-    "abs_pt": 11.38,
-    "dy": -11.38,
-    "size": 8.8,
-    "text": "pressed, not welded, because a welded jo"
-   },
-   {
-    "abs_pt": 11.2,
-    "dy": -11.2,
-    "size": 8.8,
-    "text": "exclusive of GST, and are valid until 31"
-   },
-   {
-    "abs_pt": 11.06,
-    "dy": -11.06,
-    "size": 8.8,
-    "text": "audited annually since 2011. The handles"
-   },
-   {
-    "abs_pt": 10.87,
-    "dy": -10.87,
-    "size": 8.8,
-    "text": "trade prices. Prices are ex-works Pune,"
-   },
-   {
-    "abs_pt": 10.87,
-    "dy": -10.87,
-    "size": 8.8,
-    "text": "to accept."
-   },
-   {
-    "abs_pt": 10.73,
-    "dy": -10.73,
+    "abs_pt": 7.58,
+    "dy": -7.58,
     "size": 8.8,
     "text": "mills in Gujarat, both of which we have"
    },
    {
-    "abs_pt": 10.54,
-    "dy": -10.54,
+    "abs_pt": 7.56,
+    "dy": -7.56,
     "size": 8.8,
-    "text": "This brochure lists the current range wi"
+    "text": "audited annually since 2011. The handles"
    },
    {
-    "abs_pt": 10.54,
-    "dy": -10.54,
+    "abs_pt": 7.53,
+    "dy": -7.53,
     "size": 8.8,
-    "text": "utilisation and the mix of business we c"
+    "text": "pressed, not welded, because a welded jo"
    },
    {
-    "abs_pt": 10.22,
-    "dy": -10.22,
+    "abs_pt": 7.51,
+    "dy": -7.51,
     "size": 8.8,
-    "text": "know how to do it honestly."
+    "text": "is where a tool fails first. It costs us"
    },
    {
-    "abs_pt": 10.22,
-    "dy": -10.22,
+    "abs_pt": 7.48,
+    "dy": -7.48,
     "size": 8.8,
-    "text": "unglamorous work on procurement, plant"
+    "text": "is the reason the tools are still in kit"
    },
    {
-    "abs_pt": 9.97,
-    "dy": -9.97,
+    "abs_pt": 7.46,
+    "dy": -7.46,
+    "size": 8.8,
+    "text": "bought them in the nineties."
+   },
+   {
+    "abs_pt": 7.43,
+    "dy": -7.43,
+    "size": 8.8,
+    "text": "Our retail partners range from single-co"
+   },
+   {
+    "abs_pt": 7.41,
+    "dy": -7.41,
+    "size": 8.8,
+    "text": "hardware shops in district towns to nati"
+   },
+   {
+    "abs_pt": 7.39,
+    "dy": -7.39,
+    "size": 8.8,
+    "text": "chains. We keep the same margin structur"
+   },
+   {
+    "abs_pt": 7.36,
+    "dy": -7.36,
+    "size": 8.8,
+    "text": "for all of them, and we do not run"
+   },
+   {
+    "abs_pt": 7.34,
+    "dy": -7.34,
+    "size": 8.8,
+    "text": "channel-specific promotions. If a custom"
+   },
+   {
+    "abs_pt": 7.31,
+    "dy": -7.31,
+    "size": 8.8,
+    "text": "finds the same item at a different price"
+   },
+   {
+    "abs_pt": 7.29,
+    "dy": -7.29,
+    "size": 8.8,
+    "text": "shops on the same street, we will hear a"
+   },
+   {
+    "abs_pt": 7.27,
+    "dy": -7.27,
+    "size": 8.8,
+    "text": "it, and we would rather not."
+   },
+   {
+    "abs_pt": 7.17,
+    "dy": -7.17,
     "size": 8.8,
     "text": "food-grade stainless steel sourced from "
    },
    {
-    "abs_pt": 9.89,
-    "dy": -9.89,
-    "size": 8.8,
-    "text": "build a company, and it is the only way "
+    "abs_pt": 6.09,
+    "dy": -6.09,
+    "size": 9.4,
+    "text": "The range, the material, and the warrant"
    },
    {
-    "abs_pt": 9.89,
-    "dy": -9.89,
+    "abs_pt": 5.96,
+    "dy": -5.96,
     "size": 8.8,
-    "text": "any single initiative but of four years "
+    "text": "Kastura began in a two-room workshop in"
    },
    {
-    "abs_pt": 9.57,
-    "dy": -9.57,
+    "abs_pt": 5.96,
+    "dy": -5.96,
     "size": 8.8,
-    "text": "the talking in the kitchen. It is a slow"
+    "text": "The warranty is ten years on the body an"
    },
    {
-    "abs_pt": 9.57,
-    "dy": -9.57,
+    "abs_pt": 5.96,
+    "dy": -5.96,
     "size": 8.8,
-    "text": "company's history. This was not the resu"
+    "text": "The year under review was, in the plaine"
    },
    {
-    "abs_pt": 9.24,
-    "dy": -9.24,
+    "abs_pt": 5.93,
+    "dy": -5.93,
     "size": 8.8,
-    "text": "on the tooling instead, and let the prod"
+    "text": "1994 with a single product and a stubbor"
    },
    {
-    "abs_pt": 9.24,
-    "dy": -9.24,
+    "abs_pt": 5.93,
+    "dy": -5.93,
     "size": 8.8,
-    "text": "points to 16.1 per cent, the highest in "
+    "text": "three on moving parts, and it is honoure"
    },
    {
-    "abs_pt": 8.91,
-    "dy": -8.91,
+    "abs_pt": 5.93,
+    "dy": -5.93,
     "size": 8.8,
-    "text": "spend what a television campaign would c"
+    "text": "terms, a year of consolidation. We grew "
    },
    {
-    "abs_pt": 8.91,
-    "dy": -8.91,
+    "abs_pt": 5.91,
+    "dy": -5.91,
     "size": 8.8,
-    "text": "EBITDA margin expanded by 180 basis"
+    "text": "belief that a kitchen tool should outlas"
    },
    {
-    "abs_pt": 8.59,
-    "dy": -8.59,
+    "abs_pt": 5.91,
+    "dy": -5.91,
     "size": 8.8,
-    "text": "Kastura does not advertise on television"
+    "text": "the point of purchase. No forms, no cour"
    },
    {
-    "abs_pt": 8.59,
-    "dy": -8.59,
+    "abs_pt": 5.91,
+    "dy": -5.91,
     "size": 8.8,
-    "text": "Revenue rose 9.4 per cent to 1,684 crore"
+    "text": "slowly than we planned and considerably"
    },
    {
-    "abs_pt": 8.26,
-    "dy": -8.26,
+    "abs_pt": 5.89,
+    "dy": -5.89,
     "size": 8.8,
-    "text": "and the belief has not changed."
+    "text": "person who bought it. Thirty-two years l"
    },
    {
-    "abs_pt": 8.26,
-    "dy": -8.26,
+    "abs_pt": 5.89,
+    "dy": -5.89,
     "size": 8.8,
-    "text": "which is 0.4 per cent of the units sold."
+    "text": "no proof of purchase required beyond wha"
    },
    {
-    "abs_pt": 8.26,
-    "dy": -8.26,
+    "abs_pt": 5.89,
+    "dy": -5.89,
     "size": 8.8,
-    "text": "than the reverse."
+    "text": "more profitably than we expected, and th"
    },
    {
-    "abs_pt": 7.94,
-    "dy": -7.94,
+    "abs_pt": 5.86,
+    "dy": -5.86,
+    "size": 8.8,
+    "text": "the workshop is a factory, the product l"
+   },
+   {
+    "abs_pt": 5.86,
+    "dy": -5.86,
+    "size": 8.8,
+    "text": "the shop already has. In the last financ"
+   },
+   {
+    "abs_pt": 5.86,
+    "dy": -5.86,
+    "size": 8.8,
+    "text": "balance sheet is stronger at the end of "
+   },
+   {
+    "abs_pt": 5.84,
+    "dy": -5.84,
     "size": 8.8,
     "text": "has grown to one hundred and forty items"
    },
    {
-    "abs_pt": 7.94,
-    "dy": -7.94,
+    "abs_pt": 5.84,
+    "dy": -5.84,
     "size": 8.8,
     "text": "we replaced 1,240 units under warranty,"
+   },
+   {
+    "abs_pt": 5.84,
+    "dy": -5.84,
+    "size": 8.8,
+    "text": "at the beginning. I would rather report "
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": -5.83,
+    "size": 7.4,
+    "text": "AT A GLANCE"
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": -5.83,
+    "size": 7.0,
+    "text": "Founded"
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": -5.83,
+    "size": 7.0,
+    "text": "1994, Pune"
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": -5.83,
+    "size": 7.0,
+    "text": "Range"
+   },
+   {
+    "abs_pt": 5.83,
+    "dy": -5.83,
+    "size": 7.0,
+    "text": "140 items"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "7e2fef3ec862abd5",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

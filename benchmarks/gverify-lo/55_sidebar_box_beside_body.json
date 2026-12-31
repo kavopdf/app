@@ -1,13 +1,13 @@
 {
  "source": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
- "render": "/scratch/tmp/lo-one-cpcdldbf/55_sidebar_box_beside_body.pdf",
+ "render": "/scratch/tmp/lo-one-m8_ozsq4/55_sidebar_box_beside_body.pdf",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "7e2fef3ec862abd5",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -56,7 +56,7 @@
    "ok": false,
    "detail": {
     "med_dy": -4.0,
-    "worst_dy": 6.8,
+    "worst_dy": 6.6,
     "med_dx": 0.1,
     "bad_pages": [
      0
@@ -69,33 +69,33 @@
       "n_out": 29,
       "budget": 3,
       "every_run_out": false,
-      "worst_pt": 6.79,
+      "worst_pt": 6.59,
       "worst_over_tolerance": 2.13
      }
     ],
     "n_out": 29,
     "out_runs": [
      {
-      "abs_pt": 6.79,
-      "dy": -6.79,
+      "abs_pt": 6.59,
+      "dy": -6.59,
       "size": 9.5,
       "text": "register."
      },
      {
-      "abs_pt": 6.51,
-      "dy": -6.51,
+      "abs_pt": 6.31,
+      "dy": -6.31,
       "size": 9.5,
       "text": "August 2026. The agency has been request"
      },
      {
-      "abs_pt": 6.24,
-      "dy": -6.24,
+      "abs_pt": 6.14,
+      "dy": -6.14,
       "size": 9.5,
       "text": "being released after the defect liabilit"
      },
      {
-      "abs_pt": 5.96,
-      "dy": -5.96,
+      "abs_pt": 5.86,
+      "dy": -5.86,
       "size": 9.5,
       "text": "The final bill of the contractor has bee"
      },
@@ -148,8 +148,8 @@
       "text": "Villages benefited"
      },
      {
-      "abs_pt": 4.89,
-      "dy": -4.89,
+      "abs_pt": 4.79,
+      "dy": -4.79,
       "size": 9.0,
       "text": "Bengaluru, 08 September 2025"
      },
@@ -172,8 +172,8 @@
       "text": "Command area"
      },
      {
-      "abs_pt": 4.59,
-      "dy": -4.59,
+      "abs_pt": 4.49,
+      "dy": -4.49,
       "size": 9.5,
       "text": "Chief Engineer, KRUDA"
      },
@@ -208,28 +208,16 @@
       "text": "eight crore forty two lakh rupees, was c"
      },
      {
-      "abs_pt": 3.86,
-      "dy": -3.86,
-      "size": 9.5,
-      "text": "management programme."
-     },
-     {
       "abs_pt": 3.76,
       "dy": -3.76,
       "size": 9.5,
       "text": "The rehabilitation of the Kunigal tank, "
      },
      {
-      "abs_pt": 3.59,
-      "dy": -3.59,
+      "abs_pt": 3.56,
+      "dy": -3.56,
       "size": 9.5,
-      "text": "maintenance of the distributary channels"
-     },
-     {
-      "abs_pt": 3.59,
-      "dy": -3.59,
-      "size": 7.5,
-      "text": "Note: this box is a sidebar beside the b"
+      "text": "management programme."
      },
      {
       "abs_pt": 3.49,
@@ -238,14 +226,26 @@
       "text": "Sanction order"
      },
      {
+      "abs_pt": 3.39,
+      "dy": -3.39,
+      "size": 9.5,
+      "text": "maintenance of the distributary channels"
+     },
+     {
+      "abs_pt": 3.39,
+      "dy": -3.39,
+      "size": 7.5,
+      "text": "Note: this box is a sidebar beside the b"
+     },
+     {
       "abs_pt": 3.19,
       "dy": -3.19,
       "size": 8.5,
       "text": "PROJECT AT A GLANCE"
      },
      {
-      "abs_pt": 2.99,
-      "dy": -2.99,
+      "abs_pt": 2.89,
+      "dy": -2.89,
       "size": 8.0,
       "text": "NABARD loan assistance"
      }
@@ -445,6 +445,6 @@
  "document": "55_sidebar_box_beside_body",
  "name": "55_sidebar_box_beside_body",
  "source_file": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
- "render_file": "/scratch/tmp/lo-one-cpcdldbf/55_sidebar_box_beside_body.pdf",
- "docxml": "4f223ee380a478ee16de4046112e92974588fba78cfd3822c540760bf0b9c868"
+ "render_file": "/scratch/tmp/lo-one-m8_ozsq4/55_sidebar_box_beside_body.pdf",
+ "docxml": "bcdea5a57d0f5140de112af777814fb304b8b89c678631f827f5aedb1e68dcf6"
 }

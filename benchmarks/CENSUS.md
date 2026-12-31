@@ -15,7 +15,7 @@ that cannot work.
 | rules-not-tables | 11 | 219.0% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 21 | 267.0% | 66_two_col_footnotes_bottom 65.6%@5 p1 |
 | annotations-present | 1 | 38.5% | 600_reviewed_invoice_with_annotati 38.5%@5 p1 |
-| none-identified | 127 | 2954.8% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 127 | 2884.3% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -32,8 +32,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | legal-indian-court-03 | 71.5 | 0.0 | -29.8 | 13.0 | 3.0% |
 | script-tamil-01 | 71.03 | 0.0 | -28.8 | 4.0 | 18.0% |
 | eq-mixed-06 | 70.74 | -1.9 | 9.6 | 4.0 | 15.0% |
-| product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
 | Prakashan_Print_Fidelity_Handbook | 68.16 | 51.3 | -59.7 | 0.0 | 19.0% |
+| product-catalogue-code-left-price- | 67.86 | 0.0 | -11.5 | 5.0 | 20.0% |
 | 78_mixed_english_devanagari_line | 67.32 | 0.0 | 79.2 | 4.0 | 17.0% |
 | 66_two_col_footnotes_bottom | 65.57 | 0.0 | 0.0 | 0.0 | 2.0% |
 | 312_affidavit_stamp_paper | 64.13 | 0.0 | 19.7 | 25.0 | 1.0% |
@@ -122,7 +122,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | legal-indian-court-03 | 71.5 | 1 | 0 | 0 | 2492 | 2410 | 6 | 0 |
 | script-tamil-01 | 71.03 | 1 | 0 | 0 | 944 | 892 | 21 | 20 |
 | eq-mixed-06 | 70.74 | 1 | 0 | 0 | 826 | 830 | 12 | 0 |
-| product-catalogue-code-left-price- | 70.44 | 1 | 0 | 0 | 2238 | 2234 | 21 | 2 |
+| product-catalogue-code-left-price- | 67.86 | 1 | 0 | 0 | 2238 | 2234 | 21 | 2 |
 | 78_mixed_english_devanagari_line | 67.32 | 1 | 0 | 0 | 814 | 756 | 0 | 0 |
 | 312_affidavit_stamp_paper | 64.13 | 1 | 0 | 0 | 1387 | 1297 | 4 | 0 |
 | legal-pleading-us-02 | 64.03 | 1 | 0 | 0 | 1758 | 1525 | 8 | 0 |

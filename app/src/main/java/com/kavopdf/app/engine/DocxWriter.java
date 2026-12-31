@@ -696,14 +696,40 @@ public final class DocxWriter {
         return 0f;
     }
 
+    /**
+     * ATTEMPT 95, 31 Dec: THE FACE'S MEASURED GOOGLE LINE BOX, FOR THE AUTO BRANCH'S BOX.
+     *
+     * <p>Google lays a {@code w:lineRule="auto"} line at {@code r_face * (the w:sz it was given)}.
+     * The auto branch takes {@code AUTO_LINE_EM * size} out of {@code w:before}, where {@code size}
+     * is the PDF's size and the run's {@code w:sz} is that size floored to half points
+     * ({@link #halfPointsDown}). The box the construct needs is therefore {@code r_face} of the
+     * WRITTEN size. The four faces here are the ones already measured on a Google render
+     * (boxExactExactEm's table): Arial/TNR 1.1499, Courier New 1.1328, DejaVuSerif 1.2002,
+     * DejaVuSans/Mono 1.215. Any other face returns 0 and the paragraph is written as HEAD writes it.
+     */
+    private static float autoBoxFaceEm(PdfToWord.Para p, float size) {
+        if (p == null) return 0f;
+        String f = tallestFace(p);
+        if (f == null) return 0f;
+        String fn = faceName(f);
+        if ("Arial".equals(fn)) return 1.1499f;
+        if ("Times New Roman".equals(fn)) return 1.1499f;
+        return 0f;
+    }
+
     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
                                   float boxExactEm) {
-        return spacing(beforeTw, lineTw, size, auto, pageFirst, boxExactEm, 0f);
+        return spacing(beforeTw, lineTw, size, auto, pageFirst, boxExactEm, 0f, 0f);
     }
 
     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
                                   float boxExactEm, float autoFaceEm) {
+        return spacing(beforeTw, lineTw, size, auto, pageFirst, boxExactEm, autoFaceEm, 0f);
+    }
+
+    private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
+                                  float boxExactEm, float autoFaceEm, float autoBoxFaceEm) {
         if (!auto) {
             // THE BOX-EXACT LINE BOX IN THE EXACT BRANCH (attempt 64). See boxExactExactEm().
             if (boxExactEm > 0f) {
@@ -738,6 +764,35 @@ public final class DocxWriter {
                     + "\" w:lineRule=\"exact\"/>";
         }
         int boxTw = (int) Math.round(AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT);
+        // ATTEMPT 95, 31 Dec: THE BOX IS THE FACE'S OWN GOOGLE LINE BOX AT THE SIZE THE RUN IS
+        // WRITTEN AT, AND THE FLOOR DECISION STAYS AT HEAD'S BOX.
+        //
+        // The auto construct writes w:before = before + line - boxTw and w:line="240" auto, so
+        // Google advances before' + r_face * (the w:sz it was given) while this writer took the
+        // box out at AUTO_LINE_EM * size - the PDF's size, unrounded. The run carries w:sz
+        // floored to half points (halfPointsDown: 8.8 -> 8.5), so on a TNR 8.8 pt paragraph the
+        // advance is 1.15*8.8 - 1.1499*8.5 = 0.346 pt short per line and the error accumulates
+        // down the page (attempt 93 measured this: 27 and 61 went CLEAN, n_out 12 -> 0 and
+        // 26 -> 0). Attempt 93 used AUTO_LINE_EM for the written size on every face and so cost
+        // 315_gazette_notification (DejaVuSerif: Google's box is 1.2002 em and HEAD's 1.15*6.8
+        // accidentally cancelled the half-point floor) and 70_magazine_drop_cap_photo_caption
+        // (one paragraph crossed the floor boundary and changed branch).
+        //
+        // So: boxTw = round(r_face * writtenSize * 20) with the face's measured Google box
+        // (DejaVuSerif 1.2002, DejaVuSans/Mono 1.215, Arial/TNR 1.1499, Courier New 1.1328 - the
+        // table boxExactExactEm already carries), and the floor branch is chosen on HEAD's box
+        // (b computed with headBoxTw; if HEAD floors the paragraph, HEAD's floor construct is
+        // written unchanged). A face with no measured box, or a paragraph the new box would
+        // push under zero, keeps HEAD's box.
+        final int headBoxTw = boxTw;
+        if (autoBoxFaceEm > 0f) {
+            float writtenSize = Math.max(1f, halfPointsDown(size) / 2f);
+            int nb = (int) Math.round(autoBoxFaceEm * writtenSize * TWIPS_PER_PT);
+            long bHead = (long) beforeTw + lineTw - headBoxTw;
+            if (pageFirst && !"0".equals(System.getProperty("p2w.autoFirst")) && autoScopeOk())
+                bHead += Math.round((1f - LINE_BASE) * (headBoxTw - lineTw));
+            if (bHead >= 0 && (long) beforeTw + lineTw - nb >= 0) boxTw = nb;
+        }
         if (boxExactEm > 0f && !widgetAuto()) {
             // see BOXEXACT_EM: Google lays its own r_g*size box, LibreOffice honours w:line
             int nb = (int) Math.round((beforeTw + lineTw)
@@ -7065,7 +7120,8 @@ public final class DocxWriter {
                         (autoFlowLines() || ctx.autoPage || arialAutoFace(p, size))
                                 ? boxExactAutoEm(p, size)
                                 : boxExactExactEm(p, size),
-                        autoFloorFaceEm(p, size)))
+                        autoFloorFaceEm(p, size),
+                        ctx.inColumn ? autoBoxFaceEm(p, size) : 0f))
                 // A row is laid out by its tab stops, so it must not also be centred or pushed
                 // right: justification would move the first field off the indent the stops are
                 // measured from.
@@ -8155,7 +8211,8 @@ public final class DocxWriter {
                         (autoFlowLines() || ctx.autoPage || arialAutoFace(p, b.size))
                                 ? boxExactAutoEm(p, b.size)
                                 : boxExactExactEm(p, b.size),
-                        autoFloorFaceEm(p, b.size)))
+                        autoFloorFaceEm(p, b.size),
+                        ctx.inColumn ? autoBoxFaceEm(p, b.size) : 0f))
                 .append("<w:ind w:left=\"").append(pIndentTw)
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
         if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
