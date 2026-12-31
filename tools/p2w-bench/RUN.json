@@ -1,21 +1,13 @@
 {
- "agents": [
-  "18_displacement 47-solo constant-vs-growing census",
-  "SPACER-KNEE-SCOPE-AUDIT"
- ],
- "attempts": 2,
+ "started_ts": 1798745384.5322692,
+ "started": "00:59",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "(never)",
- "ended_ts": 1798736856.7103705,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "21:58",
- "started_ts": 1798734498.5540814,
- "ended_source": "last heartbeat",
- "ended_how": "killed - cleared by a force release",
- "duration_min": 39.3,
- "produced_nothing": true,
- "why_nothing": "2 attempt(s), 0 document(s) improved"
+ "needs_human": 0
 }
