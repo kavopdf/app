@@ -1,28 +1,5 @@
 [
  {
-  "agents": [
-   "defeA-02",
-   "defeB-02",
-   "defeC-01",
-   "defeD-01"
-  ],
-  "attempts": 4,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798424804.599952,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "07:02",
-  "started_ts": 1798421542.6695335,
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - released by a later run",
-  "duration_min": 54.4,
-  "produced_nothing": true,
-  "why_nothing": "4 attempt(s), 0 document(s) improved"
- },
- {
   "started_ts": 1798439648.279336,
   "started": "12:04",
   "ended_ts": 1798441213.1776445,
@@ -1220,5 +1197,26 @@
   "duration_min": 97.7,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_displacement 47-solo constant-vs-growing census",
+   "SPACER-KNEE-SCOPE-AUDIT"
+  ],
+  "attempts": 2,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798736856.7103705,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "21:58",
+  "started_ts": 1798734498.5540814,
+  "ended_source": "last heartbeat",
+  "ended_how": "killed - cleared by a force release",
+  "duration_min": 39.3,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
