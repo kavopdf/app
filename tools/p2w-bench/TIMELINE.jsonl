@@ -13973,3 +13973,4 @@
 {"t": 1798716982.020288, "ist": "17:06:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798716988.904504, "ist": "17:06:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798717054.6176085, "ist": "17:07:34", "ev": "beat", "d": "reading state, planning attempt"}
+{"t": 1798717552.760066, "ist": "17:15:52", "ev": "beat", "d": "attempt 99: spacer exact-line dose (Google charges max(2.65pt, 2.29x) not 21.6%) - building"}
