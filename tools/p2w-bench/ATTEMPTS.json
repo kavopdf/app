@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 101,
+  "attempts": 102,
   "first_seen": null,
   "history": [
    {
@@ -1200,12 +1200,24 @@
     "outcome": "reverted",
     "reason": "attempt 102 (31 Dec, this run): THE FACE BOX GATED BY PITCH-EXACTNESS. Attempts 97/98 widened the attempt-95 face box (autoBoxFaceEm, Arial/TNR 1.1499, boxTw=round(1.1499*halfPointsDown(size)/2*20)) from ctx.inColumn to every paragraph (84 and 125 docxml moved) and cost 4 then 3 clean documents; the 31 Dec finding 18_dB-98-GAIN-LOSS-PREDICATE says the box is not the discriminating variable - whether the engine's own pitch model (beforeTw+lineTw) equals the pitch the page drew is. Change (DocxWriter.flowFromBox): pitchExact = |beforeTw+lineTw - round(pitch*20)| <= 2 tw after fitPage, face box passed where ctx.inColumn || pitchExact. Engine 5eb6ba511a2208ab, 244/244 converted, 70 of 244 word/document.xml moved, ALL 70 measured in Google (release p2w-att102-pitchexact-31dec, suffix att102pitchexact): 61_two_col_abstract_spanning 41/42 -> 42/42 CLEAN; 70_magazine_drop_cap_photo_caption LOST CLEAN (42/42 -> 41/42); balance-sheet-and-profit-loss 46/47 -> 45/47; 0 refused. Clean 45 -> 45, net zero, regress refuses the loss -> REVERTED: DocxWriter.java and both stores restored, engine 7e2fef3ec862abd5 rebuilt, 244/244 reconverted, gverify --report 244 verified / 45 clean / 0 refused. NEXT: the same arm with a document-level cap excluding a document whose tallest run is > 18 pt (70 is 34 pt, 61 is 13 pt) - not tried.",
     "total": 244
+   },
+   {
+    "at": "2026-12-31 23:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer: 18_displacement attempt 95 KEPT"
+    },
+    "completed": null,
+    "moved": 11,
+    "outcome": "reverted",
+    "reason": "attempt 103 (31 Dec, this run): THE PITCH-EXACT FACE BOX SCOPED THREE WAYS. Attempt 102 (pitchExact = |beforeTw+lineTw-round(pitch*20)| <= 2 tw after fitPage, face box where ctx.inColumn || pitchExact) moved 70 of 244: 61_two_col_abstract_spanning CLEAN, 70_magazine_drop_cap_photo_caption LOST CLEAN, balance-sheet-and-profit-loss 46/47 -> 45/47 (44_header_footer). This run added three document-level scopes, each measured on the whole corpus in Google (gcheck.py, releases p2w-att103-pitchexact18-31dec, p2w-att103c-shavescope-31dec, p2w-att103d-tablescope-31dec): (1) tallest SOURCE run <= 18 pt (WIDE_MAX_PT; 70 is 34 pt, 61 is 13 pt) -> 62 of 244 docxml moved, 61 CLEAN, 70 stays clean, balance-sheet-and-profit-loss still 45/47 - regress REFUSED (its page-1 foot row w:before 530 -> 3353 tw through the page shave); (2) + the document's page must not be shaved to fit at HEAD and the arm must not introduce a shave (new Ctx.shaveTw, counted at shaveToFit/shaveEvenly/shaveLastGap/shaveFootRow) -> 19 moved, balance-sheet back to 46/47, but 68_journal_wide_table_spanning lost fidelity (runs out 59 -> 60, worst 55.90 -> 56.30) - regress REFUSED; (3) + at most 1 table row in the source -> 11 moved, 61 CLEAN (41/42 -> 42/42), no Google check or fidelity loss anywhere, Google clean 45 -> 46; the LO table re-scored 243/243 on engine 3bd8fc3cd7889061 then read 39_small_caps_letter_spacing DEEPENED 57.37 -> 59.03 - regress REFUSED. REVERTED: DocxWriter.java, benchmarks and state restored to HEAD, engine 7e2fef3ec862abd5 rebuilt, 244/244 reconverted, gverify --report 244 verified / 45 clean Google / 79 LibreOffice / 0 refused, regress.py --check PASS. NEXT: the arm needs a scope that also excludes 39_small_caps_letter_spacing (max w:sz 15.0, tr=1, no shave); 61 is 13.0 / tr=1 - no principled docx-visible feature separates the two yet.",
+    "total": 244
    }
   ],
-  "last": "31 Dec 21:59",
-  "last_attempt": "2026-12-31T11:59Z",
+  "last": "31 Dec 23:45",
+  "last_attempt": "2026-12-31T18:15Z",
   "last_engine": "b129dfa83",
-  "last_moved": 70,
+  "last_moved": 11,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
@@ -1310,6 +1322,7 @@
    "reverted",
    "lead",
    "lead",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
@@ -1317,7 +1330,7 @@
   "pending_moved": 10,
   "ratchet_at": "29 Dec 20:34",
   "ratchet_docs": 0,
-  "reason": "attempt 102 (31 Dec, this run): THE FACE BOX GATED BY PITCH-EXACTNESS. Attempts 97/98 widened the attempt-95 face box (autoBoxFaceEm, Arial/TNR 1.1499, boxTw=round(1.1499*halfPointsDown(size)/2*20)) from ctx.inColumn to every paragraph (84 and 125 docxml moved) and cost 4 then 3 clean documents; the 31 Dec finding 18_dB-98-GAIN-LOSS-PREDICATE says the box is not the discriminating variable - whether the engine's own pitch model (beforeTw+lineTw) equals the pitch the page drew is. Change (DocxWriter.flowFromBox): pitchExact = |beforeTw+lineTw - round(pitch*20)| <= 2 tw after fitPage, face box passed where ctx.inColumn || pitchExact. Engine 5eb6ba511a2208ab, 244/244 converted, 70 of 244 word/document.xml moved, ALL 70 measured in Google (release p2w-att102-pitchexact-31dec, suffix att102pitchexact): 61_two_col_abstract_spanning 41/42 -> 42/42 CLEAN; 70_magazine_drop_cap_photo_caption LOST CLEAN (42/42 -> 41/42); balance-sheet-and-profit-loss 46/47 -> 45/47; 0 refused. Clean 45 -> 45, net zero, regress refuses the loss -> REVERTED: DocxWriter.java and both stores restored, engine 7e2fef3ec862abd5 rebuilt, 244/244 reconverted, gverify --report 244 verified / 45 clean / 0 refused. NEXT: the same arm with a document-level cap excluding a document whose tallest run is > 18 pt (70 is 34 pt, 61 is 13 pt) - not tried.",
+  "reason": "attempt 103 (31 Dec, this run): THE PITCH-EXACT FACE BOX SCOPED THREE WAYS. Attempt 102 (pitchExact = |beforeTw+lineTw-round(pitch*20)| <= 2 tw after fitPage, face box where ctx.inColumn || pitchExact) moved 70 of 244: 61_two_col_abstract_spanning CLEAN, 70_magazine_drop_cap_photo_caption LOST CLEAN, balance-sheet-and-profit-loss 46/47 -> 45/47 (44_header_footer). This run added three document-level scopes, each measured on the whole corpus in Google (gcheck.py, releases p2w-att103-pitchexact18-31dec, p2w-att103c-shavescope-31dec, p2w-att103d-tablescope-31dec): (1) tallest SOURCE run <= 18 pt (WIDE_MAX_PT; 70 is 34 pt, 61 is 13 pt) -> 62 of 244 docxml moved, 61 CLEAN, 70 stays clean, balance-sheet-and-profit-loss still 45/47 - regress REFUSED (its page-1 foot row w:before 530 -> 3353 tw through the page shave); (2) + the document's page must not be shaved to fit at HEAD and the arm must not introduce a shave (new Ctx.shaveTw, counted at shaveToFit/shaveEvenly/shaveLastGap/shaveFootRow) -> 19 moved, balance-sheet back to 46/47, but 68_journal_wide_table_spanning lost fidelity (runs out 59 -> 60, worst 55.90 -> 56.30) - regress REFUSED; (3) + at most 1 table row in the source -> 11 moved, 61 CLEAN (41/42 -> 42/42), no Google check or fidelity loss anywhere, Google clean 45 -> 46; the LO table re-scored 243/243 on engine 3bd8fc3cd7889061 then read 39_small_caps_letter_spacing DEEPENED 57.37 -> 59.03 - regress REFUSED. REVERTED: DocxWriter.java, benchmarks and state restored to HEAD, engine 7e2fef3ec862abd5 rebuilt, 244/244 reconverted, gverify --report 244 verified / 45 clean Google / 79 LibreOffice / 0 refused, regress.py --check PASS. NEXT: the arm needs a scope that also excludes 39_small_caps_letter_spacing (max w:sz 15.0, tr=1, no shave); 61 is 13.0 / tr=1 - no principled docx-visible feature separates the two yet.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1407,7 +1420,7 @@
   "skipped_at": "31 Dec 21:42",
   "state": "skipped",
   "status": "PARKED",
-  "why": "reached 10 attempts without closing (skip.py limit)"
+  "why": "attempt 103 (31 Dec, this run): THE PITCH-EXACT FACE BOX SCOPED THREE WAYS. Attempt 102 (pitchExact = |beforeTw+lineTw-round(pitch*20)| <= 2 tw after fitPage, face box where ctx.inColumn || pitchExact) moved 70 of 244: 61_two_col_abstract_spanning CLEAN, 70_magazine_drop_cap_photo_caption LOST CLEAN, balance-sheet-and-profit-loss 46/47 -> 45/47 (44_header_footer). This run added three document-level scopes, each measured on the whole corpus in Google (gcheck.py, releases p2w-att103-pitchexact18-31dec, p2w-att103c-shavescope-31dec, p2w-att103d-tablescope-31dec): (1) tallest SOURCE run <= 18 pt (WIDE_MAX_PT; 70 is 34 pt, 61 is 13 pt) -> 62 of 244 docxml moved, 61 CLEAN, 70 stays clean, balance-sheet-and-profit-loss still 45/47 - regress REFUSED (its page-1 foot row w:before 530 -> 3353 tw through the page shave); (2) + the document's page must not be shaved to fit at HEAD and the arm must not introduce a shave (new Ctx.shaveTw, counted at shaveToFit/shaveEvenly/shaveLastGap/shaveFootRow) -> 19 moved, balance-sheet back to 46/47, but 68_journal_wide_table_spanning lost fidelity (runs out 59 -> 60, worst 55.90 -> 56.30) - regress REFUSED; (3) + at most 1 table row in the source -> 11 moved, 61 CLEAN (41/42 -> 42/42), no Google check or fidelity loss anywhere, Google clean 45 -> 46; the LO table re-scored 243/243 on engine 3bd8fc3cd7889061 then read 39_small_caps_letter_spacing DEEPENED 57.37 -> 59.03 - regress REFUSED. REVERTED: DocxWriter.java, benchmarks and state restored to HEAD, engine 7e2fef3ec862abd5 rebuilt, 244/244 reconverted, gverify --report 244 verified / 45 clean Google / 79 LibreOffice / 0 refused, regress.py --check PASS. NEXT: the arm needs a scope that also excludes 39_small_caps_letter_spacing (max w:sz 15.0, tr=1, no shave); 61 is 13.0 / tr=1 - no principled docx-visible feature separates the two yet."
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
