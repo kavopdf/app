@@ -14722,3 +14722,4 @@
 {"t": 1798743412.6939867, "ist": "00:26:52", "ev": "beat", "d": "score-slice: scoring, 211 s in"}
 {"t": 1798743525.6373227, "ist": "00:28:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798743542.5602927, "ist": "00:29:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798743614.8967373, "ist": "00:30:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
