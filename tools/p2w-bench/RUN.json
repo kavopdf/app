@@ -2,14 +2,20 @@
  "agents": [
   "18_d300-residual-01"
  ],
- "attempts": 2,
+ "attempts": 3,
  "class": "18_displacement",
- "docs_improved": 0,
+ "docs_improved": 10,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "07:22",
- "started_ts": 1798681939.7763677
+ "started_ts": 1798681939.7763677,
+ "counted": [
+  [
+   "18_displacement",
+   10
+  ]
+ ]
 }
