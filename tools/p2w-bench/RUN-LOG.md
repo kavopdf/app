@@ -1,5 +1,3 @@
-| 25 Dec 11:58 | fixer | slot claimed - fixer running |
-- 25 Dec 14:10 fixer released with 0 agent(s), fewer than the two the brief requires.
 - 25 Dec 14:10 fixer released with 0 agent(s), fewer than the two the brief requires.
 | 25 Dec 17:03 | fixer | slot claimed - fixer running |
 | 25 Dec 19:02 | fixer | slot claimed - fixer running |
@@ -200,3 +198,4 @@
 | 31 Dec 22:35 | fixer | attempt 18_displacement -> reverted (19/244 moved) |
 
 - 31 Dec 23:20 IST fixer: cleared a PHANTOM fixer claim from ROUND.json. A sub-agent sandbox of the 21:58 fixer run executed `round.py --claim-fixer` inside its own sandbox (the sub-agent prompt tells it to clone the repo and it ran the documented setup), stamping fixer_started 16:47Z with its own sandbox marker. That sandbox was gone minutes later, but the claim could not be reaped: --release-dead-fixer refuses any claim under 45 min and the 21:58 run's own tool calls (corpus-slice beat, heartbeat) kept the record fresh. Cleared by the fixer run that owns the slot; the slot is re-claimed immediately after this commit.
+| 31 Dec 22:36 | fixer | slot claimed - fixer running |
