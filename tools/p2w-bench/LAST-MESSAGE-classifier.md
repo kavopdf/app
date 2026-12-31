@@ -51,3 +51,4 @@ The top class is `18\_displacement` at 200 documents. Take one class at a time a
 ## 31 Dec 12:49 IST - stood down: phase is fix. Nothing classified this run; classify_google.py --check says the Google table is current.
 ## 31 Dec 14:52 IST - stood down: phase is fix. Classify_google table was stale, so the Google capability table was regenerated and committed; nothing else classified this run.
 ## 31 Dec 22:52 IST - stood down: phase is fix. Nothing classified this run; classify_google.py --check says the Google table is current (35 rows).
+## 01 Jan 02:49 IST - stood down: phase is fix. Classify_google table was stale, so the Google capability table was regenerated and committed; nothing else classified this run.
