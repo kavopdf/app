@@ -1,27 +1,6 @@
 [
  {
   "agents": [
-   "defeA-01",
-   "defeB-01"
-  ],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "23:08",
-  "ended_ts": 1798393121.987382,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "22:16",
-  "started_ts": 1798389998.471795,
-  "ended_how": "released by a later run",
-  "ended_source": "its own release",
-  "duration_min": 52.1,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "fielfielC-01-01",
    "fontfontC-01-01"
   ],
@@ -1224,5 +1203,23 @@
   "duration_min": 5.7,
   "produced_nothing": true,
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "19:53",
+  "ended_ts": 1798726998.5937653,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "19:00",
+  "started_ts": 1798723813.9727306,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 53.1,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
