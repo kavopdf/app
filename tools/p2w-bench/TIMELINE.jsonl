@@ -13106,3 +13106,15 @@
 {"t": 1798679270.9207768, "ist": "06:37:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798679278.386665, "ist": "06:37:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798679295.6556594, "ist": "06:38:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798680747.6637545, "ist": "07:02:27", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 64 converted"}
+{"t": 1798680748.0247862, "ist": "07:02:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 64 converted"}
+{"t": 1798680748.0848763, "ist": "07:02:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 64 converted"}
+{"t": 1798680748.118255, "ist": "07:02:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 64 converted"}
+{"t": 1798680748.182157, "ist": "07:02:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 50 of 64 converted"}
+{"t": 1798680748.2457263, "ist": "07:02:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 60 of 64 converted"}
+{"t": 1798680748.277646, "ist": "07:02:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 64 of 64 converted"}
+{"t": 1798680754.553581, "ist": "07:02:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798680800.932441, "ist": "07:03:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798680827.0484395, "ist": "07:03:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798680829.473735, "ist": "07:03:49", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798680855.6907344, "ist": "07:04:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

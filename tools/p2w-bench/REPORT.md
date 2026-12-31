@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 05:22 → running IST · 1h 13m**
+**31 Dec 2026 · slot 05:22 → running IST · 1h 41m**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **43** |
 | **Clean - every check offered, derived by truthnow.py** | **43** of 244 |
 | Engine the count describes | 6ba4baa7553355bf |
-| Age of that measurement | 35 min |
+| Age of that measurement | 63 min |
 | Clean across **all** engines | **43** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,8 +32,8 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (85 h ago); gate watermark: 1 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (86 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.50%** — mean 6.71 → 14.67 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -49,6 +49,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 06:16 | **kept** | None/None | attempt 89 (31 Dec, this run): THE FRACTIONAL AUTO-FLOOR LINE - w:line in the floor branch is a fraction of the READER's line height, not a twip measure of the pitch. Google lays a w:lineRule=auto line at (w:line/240) x r_face x size (measured 31 Dec on a real Google render, release p2w-probe-line20 |
+| 07:02 | **reverted** | None/None | attempt 90 (31 Dec, this run): THE TABLE SPACER'S EXACT LINE IS CHARGED 1.49x BY GOOGLE, NOT 21.6%. Measured directly in Google on 303_discharge_summary (release p2w-att90-probe-31dec, suffix att90sp): before=158 line=1 rises the block under the spacer 7.90 pt (before 1:1), before=0 line=69 rises it |
 
 ## Why nothing moved, in this run's own words
 
@@ -56,6 +57,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -86,12 +89,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:22 → running · 1h 13m |
+| Slot window | 05:22 → running · 1h 41m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 62 |
+| Tool beats | 79 |
 | Longest silence | **36.3 min** — from 05:40:27, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **63 min of 70 = 90%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 8 |
+| Time with no tool call | **90 min of 100 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -99,9 +102,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `####` |
-| fix - diagnose and change the engine | **6 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **45 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `###` |
+| fix - diagnose and change the engine | **6 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 09m** | `#################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
@@ -115,9 +118,9 @@
 
 ## Next run
 
-**Live stage now: B - the frozen snapshot rows.** Google refused 0, LibreOffice refused 0 of 244, snapshot NOT CLEAR: 0 undecided, 1 open, pending 109 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
+**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 108 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 108 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

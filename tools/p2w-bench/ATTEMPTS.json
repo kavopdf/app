@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 87,
+  "attempts": 88,
   "first_seen": null,
   "history": [
    {
@@ -1189,10 +1189,15 @@
     "at": "2026-12-31 06:16",
     "outcome": "kept",
     "reason": "attempt 89 (31 Dec, this run): THE FRACTIONAL AUTO-FLOOR LINE - w:line in the floor branch is a fraction of the READER's line height, not a twip measure of the pitch. Google lays a w:lineRule=auto line at (w:line/240) x r_face x size (measured 31 Dec on a real Google render, release p2w-probe-line200-31dec: Arial and Times New Roman 10 pt at w:line=240 = 11.4995 pt = 1.1499 em; w:line=200 = 9.5825 pt, exactly (200/240) x 1.1499, linear in size). The floor branch (b<0) writes lineOut = pitchTw, which the reader reads as (pitchTw/240) x r_face x size = 0.958 x the pitch, so the error accumulates a line at a time. Fix: lineOut = round(240*pitchTw/(r_face*size*20)) for Arial and Times New Roman (both 1.1499 em in Google and 1.15 em in LibreOffice). SCOPED TWICE ON MEASUREMENT: (1) full corpus, 49 documents moved, all 49 rendered in Google (release p2w-att89-autoline-31dec): 8 documents gain a check (53_single_space_body_15_headings CLEAN, 67, 71, academic-paper-ieee-2col-abstract, delivery-challan, form16-part-b, gst-invoice-with-qr-code, product-catalogue-code-left-price-right), 3 WORSE (70_magazine_drop_cap_photo_caption 42/42 -> 41/42, newspaper-2col-fullwidth-headline +26_text_overlap, payslip-label-left-amount-right +47_margins) - so the pitch must be a real single-spaced line: 0.90 <= pitch/size <= 1.15 em; (2) 18 documents moved, 8 better, 2 WORSE (70_magazine 42/42 -> 41/42 at pitch 1.09 em; newspaper's 23 pt headline w:line=441 -> 200) - so the correction must be <= 20 twips (1 pt) a line and the type >= 10 pt (at 9.5 pt 55_sidebar_box_beside_body loses displacement, runs out 36 -> 38, worst 10.30 -> 11.00, and buys no check). FINAL SCOPE: 1 of 244 word/document.xml moved (53_single_space_body_15_headings); Google 41/42 -> 42/42 CLEAN, LibreOffice 41/42 -> 42/42 CLEAN. Google clean 42 -> 43 of 244, LibreOffice 76 -> 77, refused 0/0 both. docx table re-measured 243/243 on the tree engine, gate.py OK, regress.py --check PASS, txt gate PASS."
+   },
+   {
+    "at": "2026-12-31 07:02",
+    "outcome": "reverted",
+    "reason": "attempt 90 (31 Dec, this run): THE TABLE SPACER'S EXACT LINE IS CHARGED 1.49x BY GOOGLE, NOT 21.6%. Measured directly in Google on 303_discharge_summary (release p2w-att90-probe-31dec, suffix att90sp): before=158 line=1 rises the block under the spacer 7.90 pt (before 1:1), before=0 line=69 rises it 5.15 pt (1.49x its 3.45 pt declaration); additive 13.05. Folded the whole gap into w:before (line=1 hairline), before+line unchanged so LO moves 0.05 pt: 131 of 244 word/document.xml moved, all 131 measured in Google + LO (release p2w-att90-spacerfold-31dec, suffix att90spacerfold). 29_dot_leaders_txtpos became CLEAN (42->43 clean), 07_stamp_over_table gained 59_shape_anchor, but 306_clinical_protocol_synopsis LOST 59_shape_anchor (its med_dy 20.0->15.4 improved) -> regress.py --check REFUSED -> reverted, store restored, corpus reconverted, regress PASS. Finding FINDINGS/31DEC-18_DISPLACEMENT-ATT90-SPACER-EXACT-LINE-IS-1.49X-31DEC-fixer.md"
    }
   ],
   "last": "31 Dec 04:31",
-  "last_attempt": "2026-12-31T00:46Z",
+  "last_attempt": "2026-12-31T01:32Z",
   "last_engine": "625ab668d",
   "last_moved": 34,
   "last_moved_from": "proxy",
@@ -1285,7 +1290,8 @@
    "kept",
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
