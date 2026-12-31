@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-31 21:22
+# Fixer report - 2026-12-31 21:58
 
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 21:22 → running IST · 41 min**
+**31 Dec 2026 · slot 21:58 → running IST · 42 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **45** |
 | **Clean - every check offered, derived by truthnow.py** | **45** of 244 |
 | Engine the count describes | 7e2fef3ec862abd5 |
-| Age of that measurement | 574 min |
+| Age of that measurement | 611 min |
 | Clean across **all** engines | **45** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **79** on the engine in the tree, **79** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (101 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (102 h ago) |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-114.18%** — mean 6.71 → 14.38 |
@@ -42,15 +42,20 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 21:42 | **lead** | 0/None | attempt 102 (31 Dec, this run): THE FACE BOX GATED BY PITCH-EXACTNESS. Attempts 97/98 widened the attempt-95 face box (autoBoxFaceEm, Arial/TNR 1.1499, boxTw=round(1.1499*halfPointsDown(size)/2*20)) from ctx.inColumn to every paragraph and cost 4 then 3 clean documents; the 31 Dec finding 18_dB-98-G |
 | 21:59 | **reverted** | 70/244 | attempt 102 (31 Dec, this run): THE FACE BOX GATED BY PITCH-EXACTNESS. Attempts 97/98 widened the attempt-95 face box (autoBoxFaceEm, Arial/TNR 1.1499, boxTw=round(1.1499*halfPointsDown(size)/2*20)) from ctx.inColumn to every paragraph (84 and 125 docxml moved) and cost 4 then 3 clean documents; the |
+| 22:34 | **reverted** | 19/244 | attempt 103 (31 Dec, this run): THE PITCH-EXACT FACE BOX (attempt 102) UNDER A DOCUMENT SCOPE: tallest written w:sz <= 18 pt (WIDE_MAX_PT) AND auto-dominant (more w:lineRule=auto than exact paragraphs), both read off the first-pass bytes. Both losers of attempt 102 fall outside it: 70_magazine_drop_ |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # Why no document became clean this run
 >
@@ -80,27 +85,26 @@
 > ## What two sub-agents established (read-only)
 >
 > * **A** — no docx-visible predicate separates attempt 98's 2 winners from its 3 losers; every
->   structural separator found (`w:tbl == 1` and its variants) also admits documents attempt 98 hurt.
+> structural separator found (`w:tbl == 1` and its variants) also admits documents attempt 98 hurt.
 > * **B** — no narrow scope of `shaveToFit` or the squeeze puts 334_patent_document inside tolerance:
->   skipping the shave leaves it at -5.93 pt (2.42 x tolerance, still fails) because the shave's whole
->   contribution is 400 tw = 20.00 pt and the deficit is 21.03 pt; the remaining 155 tw is a page-level
->   squeeze scalar with no per-paragraph hook.
+> skipping the shave leaves it at -5.93 pt (2.42 x tolerance, still fails) because the shave's whole
+> contribution is 400 tw = 20.00 pt and the deficit is 21.03 pt; the remaining 155 tw is a page-level
+> squeeze scalar with no per-paragraph hook.
 >
 > ## What is left for the next run
 >
 > The same pitch-exact arm with a DOCUMENT-level cap excluding a document whose tallest run is far
 > above its body size — `70` is a 34 pt drop cap over 9 pt body, `61` is 13 pt throughout, and the
 > box-exact arm already carries `WIDE_MAX_PT = 18`. Not tried this run.
-
-### The run before this one said
-
+>
+>
 > # Why nothing moved: no document became clean this run
 >
 > **Stage C** (Google refused 0 of 244, LibreOffice refused 0 of 244, gate snapshot CLEAR: 68 frozen,
 > 0 still open, 107 deferred). No engine change was built this run: the slot went to measuring the one
 > document whose single failing run is a single number.
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 13% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -117,19 +121,19 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-09` | is there a docx-visible predicate separating attempt | 22:00 | 22:05 | 5 min |
-| `18_dB-04` | can the 400-tw shave or the squeeze be scoped so 334 | 22:01 | 22:05 | 4 min |
+| `18_displacement 47-solo constant-vs-growing census` | Explore | 22:38 | - | not recorded |
+| `SPACER-KNEE-SCOPE-AUDIT` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:22 → running · 41 min |
+| Slot window | 21:58 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
-| Longest silence | **13.5 min** — from 21:45:45, after `corpus-slice: 160 of 228 converted` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **24 min of 40 = 61%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 122 |
+| Longest silence | **9.2 min** — from 22:17:20, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **24 min of 39 = 63%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -137,10 +141,17 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **13 min** | `#######` |
-| build - compiling the engine | **2 min** | `##` |
-| fix - diagnose and change the engine | **24 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `########` |
+| fix - diagnose and change the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `##########` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **2 min** | `#` |
+
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+
+- `18_displacement -> reverted`
+- `fixer released`
+- `heartbeat from a run that does not hold fixer: attempt 103 reverted; writing finding and report`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
