@@ -5,11 +5,11 @@
 Every number here is read out of the store at generation time. `docs-rank.py --verify` re-derives all of it and compares this file against that derivation line by line.
 
     documents in the store   244
-    clean, every check       27
+    clean, every check       23
     failing at least one     143
     not scored (page count)  0
-    on another engine        74   <- their verdict is not this engine's
-    of which clean           17   <- no failing check on their own engine
+    on another engine        78   <- their verdict is not this engine's
+    of which clean           21   <- no failing check on their own engine
         29_dot_leaders_txtpos, 304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 315_gazette_notification, 317_rti_response, 321_auditors_report, 392_statistical_console_output, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask, 415_inline_images
     engine                   dc5072e4a11656a6
 
@@ -204,10 +204,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `hand-note-plain-02` |
 | `hand-note-ruled-01` |
 | `hand-note-stamp-04` |
-| `scan-form-clean-05` |
-| `scan-form-shadow-06` |
-| `scan-receipt-07` |
-| `scan-tilted-08` |
 
 ## On another engine — do not read as this engine's
 
@@ -284,6 +280,10 @@ A document with one check left is finished outright by one class fix. This is th
 | `price-list-2col-dense-right-aligned` | `a4814b5246bc0114` |
 | `price-list-right-aligned-amounts` | `a4814b5246bc0114` |
 | `salary-slip-corporate` | `a4814b5246bc0114` |
+| `scan-form-clean-05` | `9a9320bcf5d05b07` |
+| `scan-form-shadow-06` | `9a9320bcf5d05b07` |
+| `scan-receipt-07` | `9a9320bcf5d05b07` |
+| `scan-tilted-08` | `9a9320bcf5d05b07` |
 | `script-bengali-02` | `2adf93eb9e144e04` |
 | `script-gujarati-04` | `a4814b5246bc0114` |
 | `text-held-twice-shadow-text` | `9a9320bcf5d05b07` |
