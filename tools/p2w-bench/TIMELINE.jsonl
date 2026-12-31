@@ -14081,3 +14081,11 @@
 {"t": 1798724055.3899958, "ist": "19:04:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798724291.4773018, "ist": "19:08:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798724315.374322, "ist": "19:08:35", "ev": "beat", "d": "Stage C open; found handoff.py injects a stale PENDING FIRST lead (107 deferred rows) that contradicts the snapshot gate; fixing that, then attempt 100 on 18_displacement"}
+{"t": 1798724359.0864158, "ist": "19:09:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798724384.1946301, "ist": "19:09:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798724396.4561234, "ist": "19:09:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798724405.8045049, "ist": "19:10:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798724415.1486385, "ist": "19:10:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798726521.466559, "ist": "19:45:21", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798726521.5162132, "ist": "19:45:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798726528.6663778, "ist": "19:45:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
