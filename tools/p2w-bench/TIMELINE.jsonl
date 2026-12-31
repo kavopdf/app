@@ -14380,3 +14380,4 @@
 {"t": 1798737857.7915075, "ist": "22:54:17", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
 {"t": 1798737871.5616994, "ist": "22:54:31", "ev": "beat", "d": "p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
 {"t": 1798737883.4665186, "ist": "22:54:43", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
+{"t": 1798737897.0344718, "ist": "22:54:57", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
