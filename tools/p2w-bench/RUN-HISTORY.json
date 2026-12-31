@@ -1,27 +1,6 @@
 [
  {
   "agents": [
-   "font style-name census after attempt 6",
-   "field row attempt 4 - any untried narrow arm"
-  ],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798378367.6919644,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "18:58",
-  "started_ts": 1798378085.4876175,
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - released by a later run",
-  "duration_min": 4.7,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "gateA-01",
    "gateB-01"
   ],
@@ -1227,6 +1206,27 @@
   "ended_how": "released the slot itself",
   "ended_source": "its own release",
   "duration_min": 55.3,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-03",
+   "18_dB-07"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "17:37",
+  "ended_ts": 1798718824.3236706,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "17:00",
+  "started_ts": 1798716615.3648634,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 36.8,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
