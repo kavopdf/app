@@ -94,3 +94,39 @@ stay 0/0. The gain (LO +3) is on the secondary renderer and does not pay for a p
   apply where the page sum grows would be the next narrowing, and it was not tried.
 * Reproduce the Google side: `p2w-probe-autobox-01jan` holds the 41 arm .docx;
   `/scratch/work/exp/p303a.pdf` (HEAD) and `p303d.pdf` (arm) are the two renders of 303.
+
+## 6. Two sub-agents, and what they settled
+
+**Agent 1 - Google's line box per face and size (50 cells measured through Drive).**
+The em is a per-face CONSTANT with no size rounding, which corrects the size-varying numbers in §3
+of this file (those came from one probe where the paragraphs were not all single-run):
+
+| face (w:rFonts) | Google advance / size | what Google substitutes in the PDF |
+|---|---:|---|
+| DejaVuSans, DejaVuSansMono | **1.2153** | Verdana |
+| DejaVuSerif | **1.2000** | ArialMT |
+| Arial | 1.1499 | ArialMT |
+| Times New Roman | 1.1499 | TimesNewRomanPSMT |
+
+Measured at 6, 7, 8, 9, 10, 11, 12, 14, 16, 20 pt for every face, all 50 cells. So
+`AUTO_LINE_EM = 1.15` is right only for Arial/TNR and is 0.0500 em low on DejaVuSerif and 0.0653 em
+low on DejaVuSans - 0.65 pt a line at 10 pt, exactly the engine's own 1.2002 / 1.215 figures.
+
+**Agent 2 - where 303's residual is after the arm (line-by-line on both renders).**
+The arm cut the body slope from +0.688 to +0.373 pt/line (slope +0.0315 -> +0.0106 pt per pt of
+page) and out-of-tolerance lines from 17 to 10. The residual is NOT the body:
+
+* **+7.002 pt of the +9.530 pt worst dy sits at ONE step** - from `MEDICATION ON DISCHARGE` across
+  the empty spacer paragraph (para 16: `w:before=158 w:line=69 exact`, a 1 pt paragraph mark) into
+  the table's first cell row (para 17: `w:before=67 w:line=189 exact`). Declared 24.15 pt against
+  the source's 22.50 pt gap; Google lays 29.50 pt.
+* The arm never touched that step: both paragraphs are byte-identical in the two .docx.
+* The spacer's gap is **227 tw**, under `SPACER_FOLD_MIN_TW = 301` (:425), so attempt 91's spacer
+  fold does not reach it. That floor was set because the fold raised n_out on eq-fraction-03
+  (gap 301), form16-part-b (168) and **table-with-no-header-row (247)** - so lowering it below 247
+  is measured to cost a solo-18 document. The next run must discriminate, not lower the floor.
+* Two paragraphs escaped the arm on feasibility: para 03 (9.5 pt, pitch 220 tw < box 231 tw) and
+  para 05 (8.5 pt, under the 9.5 pt floor and nb = -4.55). Both are inside tolerance today.
+
+Recorded as attempts 109 (this run). Sub-agents: 2 deployed, both landed measurements, neither was
+an attempt.
