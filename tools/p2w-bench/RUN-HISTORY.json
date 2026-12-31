@@ -1,27 +1,6 @@
 [
  {
   "agents": [
-   "clas60page-01-01",
-   "clas326slab-01-01"
-  ],
-  "attempts": 2,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798361382.066862,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "13:31",
-  "started_ts": 1798358506.7556908,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 47.9,
-  "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "fontA-01",
    "coluB-02"
   ],
@@ -1240,5 +1219,21 @@
   "duration_min": 43.6,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798690692.5934048,
+  "started": "09:48",
+  "window_for_claim": 1798690692.5934048,
+  "ended_ts": 1798691483.6572125,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 13.2,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
 ]
