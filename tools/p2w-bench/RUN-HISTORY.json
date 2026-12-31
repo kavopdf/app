@@ -1206,8 +1206,8 @@
   "attempts": 1,
   "class": "18_displacement",
   "docs_improved": 0,
-  "ended": "20:18",
-  "ended_ts": 1798728491.8208678,
+  "ended": "21:07",
+  "ended_ts": 1798731442.2457952,
   "kept": 0,
   "needs_human": 0,
   "obstacles_cleared": 0,
@@ -1215,7 +1215,7 @@
   "started_ts": 1798727520.2959425,
   "ended_how": "released the slot itself",
   "ended_source": "its own release",
-  "duration_min": 16.2,
+  "duration_min": 65.4,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
