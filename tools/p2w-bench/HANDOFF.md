@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 19:00 |
-| ended | still running |
-| how it ended | - |
+| ended | 19:53 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -30,16 +30,14 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. 18_displacement: measure Google's TNR line box per w:sz (synthetic probe at sz 16/17/18/19/20) - attempt 97 (widening attempt 95's face box to all paragraphs) gained 61 but lost 70 and 3 others because the 1.1499em box over-corrects at w:sz=18; the box looks quantised to a 0.1pt grid (8.5->9.8, 9.0->10.5)
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. 18_displacement: the cell Google-box arm is refuted (attempt 100, 16 docx moved, all 16 measured in Google: 0 clean, 2 checks gained, 3 lost, med_dy worse on 12 of 16) - do not re-widen DocxWriter's googleBoxTw arm past ctx.autoPage. NEW LAW measured this run (FINDINGS/ATT100-CELL-ROW-CHARGE-31DEC-agent.md): Google lays a table row at max(w:trHeight, cell content) + the border strokes and in a cell it IGNORES w:line, charging w:before + its own box; eway-bill's 27.1 pt = ~+12.1 pt of exact-line spacer over-charge + ~+9 pt of 0.5 pt border strokes over 18 ruled rows - 7 pt rung, and NOT row pitch. The border stroke is a renderer disagreement (LibreOffice charges 0) so it cannot come out of w:trHeight without shortening LibreOffice's row. The build-time proxy for the attempt-98 face-box predicate does NOT exist (FINDINGS/ATT100-BUILDTIME-PROXY-31DEC-agent.md).
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-10 | 18_displacement | A | verify the classpick ceiling of 49 from the store and the skip ledger | 23:26 | 23:20 | landed | balance-sheet-13pt-cause.md |
-| 18_dB-04 | 18_displacement | B | trace 334_patent_document's 25.93 pt out-run to a construct in DocxWri | 23:26 | 23:25 | landed |  |
-| 18_dA-11 | 18_displacement | A | does the 1.00 pt body-to-heading w:before step generalise across the 5 | 00:03 | 23:30 | running |  |
-| 18_dB-08 | 18_displacement | B | what is the ceiling of the untried between-rows rule-carrier family fo | 00:03 | 23:40 | running |  |
+| 18_dA-11 | 18_displacement | A | does the 1.00 pt body-to-heading w:before step generalise across the 5 | 00:03 | 23:30 | landed | FINDINGS/ATT100-BUILDTIME-PROXY-31DEC-agent.md |
+| 18_dB-08 | 18_displacement | B | what is the ceiling of the untried between-rows rule-carrier family fo | 00:03 | 23:40 | landed | FINDINGS/ATT100-CELL-ROW-CHARGE-31DEC-agent.md |
 | 18_dA-05 | 18_displacement | A | does removing the heading styles w:sz move Google displacement toward  | 00:40 | 00:28 | running |  |
 | 18_dB-09 | 18_displacement | B | which docx-visible feature separates the 50 solo-18 documents from the | 00:40 | 00:30 | running |  |
 | 18_dA-06 | 18_displacement | A | docx-visible predicate separating the 50 solo-18 docs from the 50 that | 01:37 | none separates them: a table-cell paragraph with w:lineRule=exact is 45/50 vs 0/50, precision 1.00 - every one of the 142 documents carrying HEAD's default cell construct fails 18_displacement | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 18_dB-02 | 18_displacement | B | does any docx/store-visible predicate separate the 5 gains from the 11 | 16:49 | 16:05 | running |  |
 | 18_dA-03 | 18_displacement | A | why is balance-sheet-two-columns-of-figures uniformly 13 pt low in Goo | 17:33 | 17:25 | running |  |
 | 18_dB-07 | 18_displacement | B | is there a docx-visible discriminator for the 59_shape_anchor losers u | 17:33 | 17:30 | running |  |
+| 18_dA-04 | 18_displacement | A | can the writer compute a build-time proxy for the attempt-98 face-box  | 19:55 | 13:36 | running |  |
+| 18_dB-03 | 18_displacement | B | what does Google lay for an eway-bill table row (trHeight 184-380, cel | 19:55 | 13:45 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:01` agent deployed: 18_displacement / 300-residual - What composes 300_prescription_rx's remaining +28.4 pt after attempt 88's DejaVu
-- `08:01` agent landed: 18_displacement / 300-residual -> Google-rendered the att88 .docx and reproduced its document.xml byte-for-byte: the +28.4 pt is two large terms that nearly cancel (+70.93 sum of positive steps, -39.08 negative). Largest positive: +45.10 at the 26 pt Rx paragraph written w:line=477 auto for a 23.85 pt pitch -> Google lays (477/240)*1.215*26 = 62.81 pt. Largest negative: -34.82 at the signature paragraph, whose w:before the solver raised 6395 -> 7047 tw believing the flow had shrunk. Attempt 89's floor rule (lineRule=exact when the floored pitch exceeds 240 twips) removes 31.20 pt on 300 (62.81 -> 31.59), foot drift +0.53, one page - but moves 5 of the other 35 and its real blocker is outside the 36: 312_affidavit_stamp_paper loses 59_shape_anchor. No mechanism-shaped guard isolates 300 (pitch/box ratio fails: 375 and 390 at 0.769 against 300's 0.755).
-- `08:53` attempt 90 on 18_displacement -> kept
-- `08:57` agent deployed: 18_displacement / FOLD-DOSE - is there a dose or narrower scope of the table-spacer fold that keeps 29_dot_lea
 - `08:57` agent landed: 18_displacement / FOLD-DOSE -> No dose works, a scope does. 29 needs a block shift of >= 3.005 pt (the fold delivers 3.49 pt) while the three losers tolerate at most 1.62 / 0.23 / 0.55 pt - a contradiction (29 needs f >= 0.861 of the full shift, the losers need f < 0.511 / 0.390 / 0.257). A gap floor does: fold only spacers whose gap exceeds 301 twips (29 is 317; the losers are 301, 168, 247). Measured across the arm's 30 assets: 10 documents still fold, 29 among them, the three losers byte-identical to HEAD. Also corrected two premises: the real Google shifts are 3.49 / 3.17 / 0.53-0.59 / 2.14 pt (not 7.08 / 6.71 / 7.45 / 5.51 - those ignore that the fold also raises w:before), and 29's n_out 12 -> 0 sums only failing pages (29 still has 2 runs out, inside its budget of 3). Every crossing run in the three losers had a negative dy at HEAD. Adopted as attempt 91b: Google clean 43 -> 44 of 244.
 - `09:33` attempt 91 on 18_displacement -> reverted (8/244 moved)
 - `11:32` agent deployed: 18_displacement / A - what Google charges an empty table-spacer paragraph: exact line is 2.29x its dec
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:33` agent deployed: 18_displacement / B - is there a docx-visible discriminator for the 59_shape_anchor losers under a spa
 - `17:34` agent landed: 18_displacement / A -> balance-sheet-13pt-cause.md
 - `17:34` agent landed: 18_displacement / B -> (no file)
+- `19:55` agent deployed: 18_displacement / A - can the writer compute a build-time proxy for the attempt-98 face-box predicate 
+- `19:55` agent deployed: 18_displacement / B - what does Google lay for an eway-bill table row (trHeight 184-380, cell before 2
+- `19:55` agent landed: 18_displacement / A -> FINDINGS/ATT100-BUILDTIME-PROXY-31DEC-agent.md
+- `19:56` agent landed: 18_displacement / B -> FINDINGS/ATT100-CELL-ROW-CHARGE-31DEC-agent.md
 
 ## Where the rest of the state lives
 

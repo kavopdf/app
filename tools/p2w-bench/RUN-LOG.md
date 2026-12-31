@@ -1,4 +1,3 @@
-- 25 Dec 09:37 fixer released with 0 agent(s), fewer than the two the brief requires.
 | 25 Dec 09:58 | fixer | slot claimed - fixer running |
 - 25 Dec 10:39 fixer released with 0 agent(s), fewer than the two the brief requires.
 | 25 Dec 10:47 | fixer | slot FORCED released - no reason given |
@@ -198,3 +197,4 @@
 | 31 Dec 16:38 | fixer | attempt 18_displacement -> reverted (5/? moved) |
 | 31 Dec 17:00 | fixer | slot claimed - fixer running |
 | 31 Dec 19:00 | fixer | slot claimed - fixer running |
+- 31 Dec 19:52 fixer released with 0 agent(s), fewer than the two the brief requires.

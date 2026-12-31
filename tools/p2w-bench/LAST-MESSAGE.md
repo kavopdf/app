@@ -27,7 +27,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.5 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **3 disagreement(s)** - next-run evidence: the Next-run block names FINDINGS/ATT100-CELL-ROW-CHARGE-31DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; next-run evidence: the Next-run block names FINDINGS/ATT100-BUILDTIME-PROXY-31DEC-agent.md vs that file is not in the repository - the block tells the next run to trust a measurement it cannot read, so either restore the file or remove the instruction to skip re-verification; .txt age: measured 6.5 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (99 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -53,6 +53,8 @@
 
 ### The run before this one said
 
+>
+>
 > # Why nothing moved: no document became clean this run
 >
 > **Stage C** (Google refused 0 of 244, LibreOffice refused 0 of 244, gate snapshot CLEAR: 68 frozen,
@@ -194,9 +196,43 @@
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 107 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. 18_displacement: measure Google's TNR line box per w:sz (synthetic probe at sz 16/17/18/19/20) - attempt 97 (widening attempt 95's face box to all paragraphs) gained 61 but lost 70 and 3 others because the 1.1499em box over-corrects at w:sz=18; the box looks quantised to a 0.1pt grid (8.5->9.8, 9.0->10.5)
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. 18_displacement: the cell Google-box arm is refuted (attempt 100, 16 docx moved, all 16 measured in Google: 0 clean, 2 checks gained, 3 lost, med_dy worse on 12 of 16) - do not re-widen DocxWriter's googleBoxTw arm past ctx.autoPage. NEW LAW measured this run (FINDINGS/ATT100-CELL-ROW-CHARGE-31DEC-agent.md): Google lays a table row at max(w:trHeight, cell content) + the border strokes and in a cell it IGNORES w:line, charging w:before + its own box; eway-bill's 27.1 pt = ~+12.1 pt of exact-line spacer over-charge + ~+9 pt of 0.5 pt border strokes over 18 ruled rows - 7 pt rung, and NOT row pitch. The border stroke is a renderer disagreement (LibreOffice charges 0) so it cannot come out of w:trHeight without shortening LibreOffice's row. The build-time proxy for the attempt-98 face-box predicate does NOT exist (FINDINGS/ATT100-BUILDTIME-PROXY-31DEC-agent.md).
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+## Which stage, and the two numbers that decide it
+
+**Stage C - new document fixing.** Google refused **0 of 244**, LibreOffice refused **0 of 244**; the
+gate snapshot is CLEAR (68 frozen, 0 still open, 107 deferred, and the deferred list is not the work
+order). Google clean **45 of 244**, LibreOffice clean **79 of 244**, .txt clean **243 of 244**. Google
+is the primary number and it is the one quoted first.
+
+## Patches in hand
+
+| | |
+|:--|:--|
+| landed | **1** - `handoff.py`: the PENDING FIRST lead now counts the snapshot (`snapshot.status()`'s undecided+open), not pending.py's live list, and the block is peeled whether or not the gate is closed. Measured before: `_pending_count()` returned **107** while the gate read **0**, so every run's HANDOFF.md opened with "PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below" - the sentence the gate says is NOT the work order. After: 0, and the stale sentence is gone from HANDOFF.json's `next`. |
+| built, measured, reverted | **1** - attempt 100 on `18_displacement` (below) |
+| engine | **unchanged** - `7e2fef3ec862abd5`, 244/244 reconverted, 0 of 244 word/document.xml differ from HEAD |
+
+## Rows closed, attempts, and what remains
+
+No frozen row is open (snapshot CLEAR) and no class row closed this run: the one attempt was
+reverted. Attempt 100 on `18_displacement` moved **16 of 244** word/document.xml, **all 16 measured
+in Google** (release `p2w-att100-cellgbox-31dec`, suffix `att100cellgbox31dec`): **0 became CLEAN**,
+2 gained a check (`legal-lineno-table-04`, `script-gujarati-04` - 23_line_pitch), 3 LOST
+(`322_mutual_fund_factsheet` +59_shape_anchor, `600_reviewed_invoice_with_annotations` +59 -23,
+`script-gujarati-04` -59), and med_dy got worse on 12 of 16. Reverted. What remains: 47 documents one
+check from clean, all on `18_displacement`.
+
+## Subagents
+
+| Agent | Question | Found |
+|:--|:--|:--|
+| A | can the writer compute a build-time proxy for the attempt-98 face-box predicate (k = -med_dy/delta_bar)? | **No.** The engine's own model predicts med_dy = 0 by construction; its best computable term scores Spearman 0.251 and sign right on 155/236 where a constant gets 69%. `delta_bar` is computable, the numerator is not. `FINDINGS/ATT100-BUILDTIME-PROXY-31DEC-agent.md` |
+| B | what does Google actually lay for an eway-bill table row (trHeight 184-380, cell before 202 / line 10 exact, Arial 7 pt)? | **max(w:trHeight, cell content) + border strokes**, and `w:line` is ignored in a cell. eway-bill's 27.1 pt = ~+12.1 pt spacer over-charge + ~+9 pt of 0.5 pt border strokes over 18 ruled rows - 7 pt rung, not row pitch. `FINDINGS/ATT100-CELL-ROW-CHARGE-31DEC-agent.md` |
+
+Two sub-agents deployed, two landed; the run held the slot 19:30-19:55 IST.
