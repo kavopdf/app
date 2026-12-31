@@ -995,45 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 104,
+  "attempts": 105,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-31 02:44",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "31dec fixer: attempt 85 on 18_displacement LANDED - the Courier New face in the auto branc"
-    },
-    "completed": 1,
-    "moved": 2,
-    "outcome": "kept",
-    "reason": "attempt 85 (31 Dec, this run): THE COURIER NEW FACE IN THE AUTO BRANCH. DocxWriter.boxExactFace (boolean, DejaVuSerif only) became boxExactAutoEm: the auto branch's box-exact construct now also answers for Courier New (Google box 1.1328 em, measured 03 Dec) on the arm's widened document scope (boxExactWideOnly, no anchored text). The auto construct assumes AUTO_LINE_EM 1.15 em a line and writes w:before = before + line - 1.15*size; Google lays its own 1.1328 em for Courier New, 0.0172 em a line short, so the error accumulates down the page. Measured on legal-pleading-us-01: its 25 out-runs are the Courier New line numbers at 10 pt and regress on line number at -0.17190 pt/line, R2 = 0.999995, against -0.0172*10 = -0.1720. Probe (byte edit, gcheck --allow-foreign): w:before 250 -> 253, w:line 240 auto -> 229 exact, Google 41/42 -> 42/42. Engine f3653aef41a937d4, 244/244 converted, 2 of 244 word/document.xml moved (legal-pleading-us-01, 34_monospace_document), both measured in Google and LibreOffice (release p2w-att85-cn-auto-31dec, suffix att85cnauto31dec): legal-pleading-us-01 Google 41/42 -> 42/42 CLEAN (n_out 25 -> 0, med_dy -2.4 -> -1.7, worst 7.7 -> 3.4), LibreOffice 41/42 unchanged (same check 18_displacement, bad pages 2 -> 1, share5 44.10 -> 50.48 justified in DEBT-JUSTIFIED.json); 34_monospace_document Google 40/42 unchanged, LibreOffice 41/42 unchanged; 0 lost a Google check, 0 page-count refused. Google clean 41 -> 42 of 244. Table re-measured 243/243 on the tree engine, regress --stamp/--check PASS, txt gate PASS.",
-    "total": 244
-   },
-   {
-    "at": "2026-12-31 03:25",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "31dec fixer: attempt 85 on 18_displacement LANDED - the Courier New face in the auto branc"
-    },
-    "completed": 0,
-    "moved": 34,
-    "outcome": "reverted",
-    "reason": "attempt 86 (31 Dec, this run): THE DEJAVUSANS FACE IN THE AUTO BRANCH, FLOOR DROPPED, WIDENED SCOPE. DocxWriter.boxExactAutoEm now answers DejaVuSans/DejaVuSansMono at 1.215 em (the number the exact branch already uses) and the 9.5 pt floor is dropped for that face only. Measured in Google on all 36 documents the construct moved (release p2w-att86-dvs-auto-31dec, suffix att86dvsauto): med_dy improved on 28 of 36 (303 15.0->9.9 n_out 37->30, 394 -43.8->+5.6, 382 -55.8->-4.1, 350 -26.0->-15.6) and NO document became clean; the clean count stayed 42. REFUTED because it breaks two: 300_prescription_rx became a Google PAGE-COUNT REFUSAL (renders 2, source 1 - Stage A) and 334_patent_document lost 59_shape_anchor (41/42 -> 40/42). Engine reverted, corpus reconverted to f3653aef41a937d4, store restored, 0 of 244 document.xml moved, regress clean.",
-    "total": 244
-   },
-   {
-    "at": "2026-12-31 04:31",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "31dec fixer: attempt 85 on 18_displacement LANDED - the Courier New face in the auto branc"
-    },
-    "completed": null,
-    "moved": 34,
-    "outcome": "reverted",
-    "reason": "attempt 88 (31 Dec, this run): THE DEJAVUSANS AUTO-BRANCH BOX-EXACT WITH THE LO_BOX TERM DROPPED. DocxWriter: boxExactAutoEm answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope ahead of the 9.5 pt floor; in spacing()'s AUTO branch the (LO_BOX_EM - AUTO_LINE_EM) term is dropped for that face only, so w:line = r_g*size exact and w:before = pitch - r_g*size (the EXACT-branch construct of attempt 64/65). Built, corpus converted (244 in 1.8 min), 36 of 244 word/document.xml moved, all 36 rendered through Google (p2w-att88-dvs-nolo-31dec, suffix att88dvsnolo, 35 of 36 measured). Google clean 42 -> 42, 0 check-level gains and 0 losses, 29 of 35 med_dy better (303 15.0 -> 9.1, 382 -55.8 -> -4.4, 394 -43.8 -> +5.1), and 334_patent_document KEEPS every check (attempt 86 lost 59_shape_anchor there). BUT 300_prescription_rx is a page-count refusal again (2 pages for 1; the trailing 1 pt anchor paragraph that holds the signature picture is pushed to page 2 at y 815.4 of 842). Stage A: a refusal outranks every clean count. REVERTED, store restored, corpus reconverted to f3653aef41a937d4, regress.py --check PASS. Finding FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-TERM-ONE-REFUSAL-REVERTED-31DEC-fixer.md",
-    "total": 244
-   },
    {
     "at": "2026-12-31 06:16",
     "outcome": "kept",
@@ -1217,12 +1181,24 @@
     "at": "2027-01-01 00:30",
     "outcome": "kept",
     "reason": "attempt 104 (31 Dec, this run): THE PITCH-EXACT FACE BOX UNDER A DRIFT-CHAIN SCOPE. Attempt 103 read 61 CLEAN but regress refused it on two fidelity losses (55_sidebar_box_beside_body, table-of-contents-dot-leaders). Narrowed by two measured predicates: faceBoxShiftTw >= 4 twips and ctx.prevPitchExact (previous flow line pitch-exact); autoBoxFaceDocOk reset at the top of write() and cleared after every anchorBox (sub-agent B). Engine 0bb317f05f7da4c8, 244/244 converted, 4 of 244 word/document.xml moved, all 4 measured in Google and LibreOffice (release p2w-att104-facechain-31dec, suffix att104facechain): 61_two_col_abstract_spanning 41/42 -> 42/42 CLEAN in Google AND LibreOffice (n_out 26 -> 0); admission-form identical; journal-2col n_out 67 -> 66; question-paper n_out 17 -> 16; 0 checks lost, 0 refused. Google clean 45 -> 46 of 244, LibreOffice 79 -> 80, refused 0/0. docx table rescored 243/243 on the tree engine, rank.py published, regress.py --check PASS, txt gate PASS."
+   },
+   {
+    "at": "2027-01-01 01:24",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer: 18_displacement attempt 104 KEPT - the pitch-exact face box under a drift-chain sco"
+    },
+    "completed": 0,
+    "moved": 29,
+    "outcome": "reverted",
+    "reason": "attempt 105 (1 Jan, this run): THE AUTO-DOMINANCE CLAUSE DROPPED from the attempt-104 face-box document scope. Sub-agent A's census over the 46 documents that fail ONLY 18_displacement measured 37 of them excluded ONLY by autoDominant (40 of the 46 are exact-dominant), 16 of which would move at least one paragraph. Scope becomes tallestWrittenPt(documentXml) <= 18 alone; the 4-twip shift floor and the pitch-exact chain bit are unchanged. Engine 210a430af52a5fed, 244/244 converted, 29 of 244 word/document.xml moved, all 29 measured in Google AND LibreOffice (release p2w-att105-nodom-1jan, suffix att105nodom): Google clean 46 -> 46 (0 gained), and 2 documents LOST a check - balance-sheet-and-profit-loss 46/47 -> 45/47 and landscape-page-inside-portrait-document 46/47 -> 45/47, both 44_header_footer, both the documents whose face box flips a paragraph across a page boundary (sub-agent A measured w:before 4591 -> 1303 tw and -1116 tw). regress.py --check REFUSED. Reverted: DocxWriter and both gverify stores restored from git, engine 0bb317f05f7da4c8 rebuilt, 244/244 reconverted, gverify --report 244 verified / 46 clean / 0 refused. PROVES: the auto-dominance clause is not the lever - the newly admitted documents move only +5..+10 twips a paragraph and their 18_displacement residual is far larger (sub-agent B: 21 of the 46 are table-ROW displacement, 0.15-1.45 pt per row).",
+    "total": 244
    }
   ],
-  "last": "31 Dec 22:34",
+  "last": "01 Jan 01:24",
   "last_attempt": "2026-12-31T19:00Z",
-  "last_engine": "b129dfa83",
-  "last_moved": 19,
+  "last_engine": "71c1c17b4",
+  "last_moved": 29,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
@@ -1330,14 +1306,15 @@
    "reverted",
    "reverted",
    "kept",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "pending_moved": 10,
   "ratchet_at": "29 Dec 20:34",
   "ratchet_docs": 0,
-  "reason": "attempt 103 (31 Dec, this run): THE PITCH-EXACT FACE BOX (attempt 102) UNDER A DOCUMENT SCOPE: tallest written w:sz <= 18 pt (WIDE_MAX_PT) AND auto-dominant (more w:lineRule=auto than exact paragraphs), both read off the first-pass bytes. Both losers of attempt 102 fall outside it: 70_magazine_drop_cap_photo_caption (34 pt drop cap), balance-sheet-and-profit-loss (17 auto vs 191 exact). Engine cacb6e0542bea60e, 244/244 converted, 19 of 244 word/document.xml moved (attempt 102 moved 70), all 19 measured in Google (release p2w-att103-facescope-31dec, suffix att103facescope): 61_two_col_abstract_spanning 41/42 -> 42/42 CLEAN (clean 45 -> 46), 0 refused, 0 checks lost. BUT regress.py --check REFUSES: 2 documents lose Google fidelity without gaining a check - table-of-contents-dot-leaders runs out 17 -> 61, worst 5.80 -> 172.70 pt (two runs at -172.74, a page-level reflow), and 55_sidebar_box_beside_body runs out 36 -> 37, worst 10.20 -> 10.60 pt (a uniform 0.35 pt shift up). Reverted: DocxWriter.java and both stores restored, engine 7e2fef3ec862abd5 rebuilt, 244/244 reconverted, regress.py --check PASS. NEXT: a room/slack guard or a per-document total-shift cap on the face box, so the two damaged documents keep HEAD's bytes.",
+  "reason": "attempt 105 (1 Jan, this run): THE AUTO-DOMINANCE CLAUSE DROPPED from the attempt-104 face-box document scope. Sub-agent A's census over the 46 documents that fail ONLY 18_displacement measured 37 of them excluded ONLY by autoDominant (40 of the 46 are exact-dominant), 16 of which would move at least one paragraph. Scope becomes tallestWrittenPt(documentXml) <= 18 alone; the 4-twip shift floor and the pitch-exact chain bit are unchanged. Engine 210a430af52a5fed, 244/244 converted, 29 of 244 word/document.xml moved, all 29 measured in Google AND LibreOffice (release p2w-att105-nodom-1jan, suffix att105nodom): Google clean 46 -> 46 (0 gained), and 2 documents LOST a check - balance-sheet-and-profit-loss 46/47 -> 45/47 and landscape-page-inside-portrait-document 46/47 -> 45/47, both 44_header_footer, both the documents whose face box flips a paragraph across a page boundary (sub-agent A measured w:before 4591 -> 1303 tw and -1116 tw). regress.py --check REFUSED. Reverted: DocxWriter and both gverify stores restored from git, engine 0bb317f05f7da4c8 rebuilt, 244/244 reconverted, gverify --report 244 verified / 46 clean / 0 refused. PROVES: the auto-dominance clause is not the lever - the newly admitted documents move only +5..+10 twips a paragraph and their 18_displacement residual is far larger (sub-agent B: 21 of the 46 are table-ROW displacement, 0.15-1.45 pt per row).",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1421,7 +1398,8 @@
    "attempt 101 (31 Dec, this run): DIAGNOSIS ONLY - 334_patent_document's single failing run ('Dated this 18th day of March 2024.', 7 pt, dy -25.93) is a gap written 25.0 pt short: docx before+line 5178 tw = 258.9 pt against the source's 283.9 pt top-to-top, and BOTH renderers agree (LO lays it 39.4 pt high, Google 25.93). Measured by rendering the built .docx in LibreOffice and matching lines to the source; the other 11 of the 16 large-before documents are within 8 pt of their source gap, so 334 is an outlier, not a class. -Dp2w.debugFlow on 334: AUTOPAGE exact=15647 google=20584 extra=4937 budget=16836, squeeze f=0.97146 (before 5083 -> 4938, 7.25 pt of the 25), the remaining 17.75 pt is the engine's own placement. No engine change, nothing built, nothing converted.",
    "attempt 102 (31 Dec, this run): THE FACE BOX GATED BY PITCH-EXACTNESS. Attempts 97/98 widened the attempt-95 face box (autoBoxFaceEm, Arial/TNR 1.1499, boxTw=round(1.1499*halfPointsDown(size)/2*20)) from ctx.inColumn to every paragraph and cost 4 then 3 clean documents; the 31 Dec finding 18_dB-98-GAIN-LOSS-PREDICATE says the box is not the discriminating variable - whether the engine's own pitch model (beforeTw + lineTw) equals the pitch the page drew is, and the writer has that at solve time. Change: flowFromBox computes pitchExact = |beforeTw+lineTw - round(pitch*20)| <= 2 tw after fitPage, and the face box is passed where ctx.inColumn OR pitchExact. Built and measured next.",
    "attempt 102 (31 Dec, this run): THE FACE BOX GATED BY PITCH-EXACTNESS. Attempts 97/98 widened the attempt-95 face box (autoBoxFaceEm, Arial/TNR 1.1499, boxTw=round(1.1499*halfPointsDown(size)/2*20)) from ctx.inColumn to every paragraph (84 and 125 docxml moved) and cost 4 then 3 clean documents; the 31 Dec finding 18_dB-98-GAIN-LOSS-PREDICATE says the box is not the discriminating variable - whether the engine's own pitch model (beforeTw+lineTw) equals the pitch the page drew is. Change (DocxWriter.flowFromBox): pitchExact = |beforeTw+lineTw - round(pitch*20)| <= 2 tw after fitPage, face box passed where ctx.inColumn || pitchExact. Engine 5eb6ba511a2208ab, 244/244 converted, 70 of 244 word/document.xml moved, ALL 70 measured in Google (release p2w-att102-pitchexact-31dec, suffix att102pitchexact): 61_two_col_abstract_spanning 41/42 -> 42/42 CLEAN; 70_magazine_drop_cap_photo_caption LOST CLEAN (42/42 -> 41/42); balance-sheet-and-profit-loss 46/47 -> 45/47; 0 refused. Clean 45 -> 45, net zero, regress refuses the loss -> REVERTED: DocxWriter.java and both stores restored, engine 7e2fef3ec862abd5 rebuilt, 244/244 reconverted, gverify --report 244 verified / 45 clean / 0 refused. NEXT: the same arm with a document-level cap excluding a document whose tallest run is > 18 pt (70 is 34 pt, 61 is 13 pt) - not tried.",
-   "attempt 103 (31 Dec, this run): THE PITCH-EXACT FACE BOX (attempt 102) UNDER A DOCUMENT SCOPE: tallest written w:sz <= 18 pt (WIDE_MAX_PT) AND auto-dominant (more w:lineRule=auto than exact paragraphs), both read off the first-pass bytes. Both losers of attempt 102 fall outside it: 70_magazine_drop_cap_photo_caption (34 pt drop cap), balance-sheet-and-profit-loss (17 auto vs 191 exact). Engine cacb6e0542bea60e, 244/244 converted, 19 of 244 word/document.xml moved (attempt 102 moved 70), all 19 measured in Google (release p2w-att103-facescope-31dec, suffix att103facescope): 61_two_col_abstract_spanning 41/42 -> 42/42 CLEAN (clean 45 -> 46), 0 refused, 0 checks lost. BUT regress.py --check REFUSES: 2 documents lose Google fidelity without gaining a check - table-of-contents-dot-leaders runs out 17 -> 61, worst 5.80 -> 172.70 pt (two runs at -172.74, a page-level reflow), and 55_sidebar_box_beside_body runs out 36 -> 37, worst 10.20 -> 10.60 pt (a uniform 0.35 pt shift up). Reverted: DocxWriter.java and both stores restored, engine 7e2fef3ec862abd5 rebuilt, 244/244 reconverted, regress.py --check PASS. NEXT: a room/slack guard or a per-document total-shift cap on the face box, so the two damaged documents keep HEAD's bytes."
+   "attempt 103 (31 Dec, this run): THE PITCH-EXACT FACE BOX (attempt 102) UNDER A DOCUMENT SCOPE: tallest written w:sz <= 18 pt (WIDE_MAX_PT) AND auto-dominant (more w:lineRule=auto than exact paragraphs), both read off the first-pass bytes. Both losers of attempt 102 fall outside it: 70_magazine_drop_cap_photo_caption (34 pt drop cap), balance-sheet-and-profit-loss (17 auto vs 191 exact). Engine cacb6e0542bea60e, 244/244 converted, 19 of 244 word/document.xml moved (attempt 102 moved 70), all 19 measured in Google (release p2w-att103-facescope-31dec, suffix att103facescope): 61_two_col_abstract_spanning 41/42 -> 42/42 CLEAN (clean 45 -> 46), 0 refused, 0 checks lost. BUT regress.py --check REFUSES: 2 documents lose Google fidelity without gaining a check - table-of-contents-dot-leaders runs out 17 -> 61, worst 5.80 -> 172.70 pt (two runs at -172.74, a page-level reflow), and 55_sidebar_box_beside_body runs out 36 -> 37, worst 10.20 -> 10.60 pt (a uniform 0.35 pt shift up). Reverted: DocxWriter.java and both stores restored, engine 7e2fef3ec862abd5 rebuilt, 244/244 reconverted, regress.py --check PASS. NEXT: a room/slack guard or a per-document total-shift cap on the face box, so the two damaged documents keep HEAD's bytes.",
+   "attempt 105 (1 Jan, this run): THE AUTO-DOMINANCE CLAUSE DROPPED from the attempt-104 face-box document scope. Sub-agent A's census over the 46 documents that fail ONLY 18_displacement measured 37 of them excluded ONLY by autoDominant (40 of the 46 are exact-dominant), 16 of which would move at least one paragraph. Scope becomes tallestWrittenPt(documentXml) <= 18 alone; the 4-twip shift floor and the pitch-exact chain bit are unchanged. Engine 210a430af52a5fed, 244/244 converted, 29 of 244 word/document.xml moved, all 29 measured in Google AND LibreOffice (release p2w-att105-nodom-1jan, suffix att105nodom): Google clean 46 -> 46 (0 gained), and 2 documents LOST a check - balance-sheet-and-profit-loss 46/47 -> 45/47 and landscape-page-inside-portrait-document 46/47 -> 45/47, both 44_header_footer, both the documents whose face box flips a paragraph across a page boundary (sub-agent A measured w:before 4591 -> 1303 tw and -1116 tw). regress.py --check REFUSED. Reverted: DocxWriter and both gverify stores restored from git, engine 0bb317f05f7da4c8 rebuilt, 244/244 reconverted, gverify --report 244 verified / 46 clean / 0 refused. PROVES: the auto-dominance clause is not the lever - the newly admitted documents move only +5..+10 twips a paragraph and their 18_displacement residual is far larger (sub-agent B: 21 of the 46 are table-ROW displacement, 0.15-1.45 pt per row)."
   ],
   "requeues": 0,
   "reset_at": "2026-12-31T19:00Z",

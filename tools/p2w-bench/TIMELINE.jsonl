@@ -14776,3 +14776,7 @@
 {"t": 1798745539.1664977, "ist": "01:02:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798745546.141716, "ist": "01:02:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798746340.5305479, "ist": "01:15:40", "ev": "beat", "d": "attempt 105: dropping the auto-dominance clause from the face-box document scope"}
+{"t": 1798746879.8955655, "ist": "01:24:39", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798746883.0676444, "ist": "01:24:43", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798746883.1105404, "ist": "01:24:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798746890.2138114, "ist": "01:24:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
