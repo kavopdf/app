@@ -270,6 +270,11 @@
  "context": "30 Dec 12:xx fixer: the pipeline was UNCLAIMABLE at the start of this slot - regress.py --check refused every commit on main because ENGINE-STAMP.json said docx 6766bc0114fdab3b (a08bc71f1's build) while the tree hashes 5ff76e96bfc1f1db (d23f6d70a). Cause: a08bc71f1 edited PdfToWord.java and stamped docx WITHOUT re-measuring RANKING.csv; regress.py:_newer_than_engine compared commit times, and an uncommitted engine edit does not move that time. Fixed both: (1) re-measured the whole corpus on the tree engine (corpus-convert warm, measure-parallel -j3 x3 = 243/243, benchmarks/gate.py published RANKING.csv + STATE.json, regress.py --stamp --only docx) - 1 of 244 share5 moved, 392_statistical_console_output 1.68 -> 1.57 (better), no regressions; (2) regress.py:_newer_than_engine now returns False when any of the format's engine sources is modified/staged/untracked (STATE.json is the only evidence for a dirty engine). Commits 3467606a8 and ad4d59fad. Numbers after: Google clean 39 of 244, LibreOffice 76, refused 0/0 both, .txt 243 of 244 clean, snapshot CLEAR, gate PASS, measure_gate READY. No document became clean this run - the work was unblocking the gate.",
  "history": [
   {
+   "at": "02:35",
+   "how": "released",
+   "plan": ""
+  },
+  {
    "at": "04:44",
    "how": "released",
    "plan": ""
@@ -361,11 +366,6 @@
   },
   {
    "at": "04:43",
-   "how": "released",
-   "plan": ""
-  },
-  {
-   "at": "09:46",
    "how": "released",
    "plan": ""
   }
@@ -625,7 +625,7 @@
  "plan": "",
  "run": {
   "started": "09:04",
-  "ended": "09:46",
-  "ended_how": "released"
+  "ended": null,
+  "ended_how": null
  }
 }
