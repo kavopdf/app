@@ -383,10 +383,6 @@
  "notes": [
   {
    "at": "04:31",
-   "text": "agent deployed: 18_displacement / A - what is the still-untested mechanism behind the residual displacement and does a"
-  },
-  {
-   "at": "04:31",
    "text": "agent deployed: txt / A - why do Prakashan_Print_Fidelity_Handbook and eq-inline-01 fail t01_word_accuracy"
   },
   {
@@ -620,6 +616,10 @@
   {
    "at": "04:43",
    "text": "agent deployed: 18_displacement / B - is there a document-level predicate (page fullness, max font, anchors) separatin"
+  },
+  {
+   "at": "05:34",
+   "text": "attempt 87 on 18_displacement -> reverted (11/244 moved)"
   }
  ],
  "plan": "",

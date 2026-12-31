@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 04:00 |
-| ended | 04:43 |
-| how it ended | released |
+| started | 04:56 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:01` agent landed: 18_displacement / A -> FINDINGS/30DEC-SUBAGENTS-THE-50-SOLO-18-ARE-CURRENT-AND-43-CARRY-THE-TABLE-SPACER-30DEC-fixer.md
 - `20:01` agent landed: 18_displacement / B -> FINDINGS/30DEC-SPACER-CENSUS-50-SOLO-18.csv
 - `20:45` attempt 78 on 18_displacement -> reverted (1/244 moved)
 - `20:48` agent deployed: 18_displacement / A - shape of the 50 solo-18 documents: uniform offset or ramp, and by side of the fi
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:31` attempt 86 on 18_displacement -> reverted (34/244 moved)
 - `04:43` agent deployed: 18_displacement / A - is there a document-visible predicate separating attempt 86's two losers (300_pr
 - `04:43` agent deployed: 18_displacement / B - is there a document-level predicate (page fullness, max font, anchors) separatin
+- `05:34` attempt 87 on 18_displacement -> reverted (11/244 moved)
 
 ## Where the rest of the state lives
 
