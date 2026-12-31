@@ -1,11 +1,10 @@
-# Fixer report - 2026-12-31 07:22
+# Fixer report - 2026-12-31 09:02
 
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 07:22 → running IST · 1h 37m**
+**31 Dec 2026 · slot 09:02 → running IST · 42 min**
 
-> **10 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -14,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **44** |
 | **Clean - every check offered, derived by truthnow.py** | **44** of 244 |
 | Engine the count describes | 9a9320bcf5d05b07 |
-| Age of that measurement | 47 min |
+| Age of that measurement | 3 min |
 | Clean across **all** engines | **44** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -33,8 +32,8 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (88 h ago) |
-| Document-moves this run | **10** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (89 h ago) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.50%** — mean 6.71 → 14.67 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,10 +47,49 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:54 | **reverted** | 30/None | attempt 91 (31 Dec, this run): THE SPACER FOLD SCOPED TO DOCUMENTS WHOSE SHAPES ARE ALL HAIRLINES. Attempt 90's fold (spacer before = spacerTw-1, line = 1; Google charges the exact line at 1.49x, measured 31 Dec on 303) lost 59_shape_anchor on 306 because a fold moves flow text relative to a page-an |
-| 08:53 | **kept** | 10/None | attempt 91b (31 Dec, this run): THE SPACER FOLD SCOPED TO HAIRLINE-ONLY DOCUMENTS AND A GAP > 301 TWIPS. Attempt 90 measured that Google charges the table spacer's exact line at 1.49x its declaration; folding the whole gap into w:before moved 131 documents and cleared 29_dot_leaders_txtpos but lost  |
+| 09:33 | **reverted** | 8/244 | attempt 92 (31 Dec, this run): THE DEJAVU FACES ON THE FLOOR LINE. Attempt 89's fractional auto-floor line was scoped to Arial/Times New Roman (1.1499 em). autoFloorFaceEm widened to DejaVuSans 1.215 and DejaVuSerif 1.2002 (both measured Google boxes), same guards (pitch 0.90-1.15 em, size >= 10 pt) |
 
 ## Why nothing moved, in this run's own words
+
+> One attempt, on `18_displacement` (47 documents fail only that check in Google), and it was
+> refuted; one pipeline fix in Stage D; one store repair.
+>
+> **Attempt 92 (reverted).** Attempt 89 landed the fractional auto-floor line for Arial and Times New
+> Roman only (1.1499 em). Attempt 92 widened `autoFloorFaceEm` to the two DejaVu faces whose Google
+> line box is measured (DejaVuSans 1.215 em, DejaVuSerif 1.2002 em), same guards (pitch 0.90-1.15 em,
+> size >= 10 pt), with a correction bound relative to the pitch (25 %) because the Arial 20-twip bound
+> excludes every DejaVu line (the correction there is 12/(r*size) of the pitch: 24 % at 13 pt).
+>
+> 8 of 244 `word/document.xml` moved, all 8 rendered in Google and LibreOffice. `361_product_catalogue_grid`
+> went 40/42 -> 41/42 with `18_displacement` n_out 32 -> 0 — the whole displacement was that one floor
+> line — but it gained `27_text_off_page`; `375_attendance_register` 44/47 -> 43/47 and
+> `390_wide_data_appendix` 44/47 -> 42/47 also gained `27_text_off_page` (390 also `59_shape_anchor`).
+> `341` n_out 274 -> 284. Google clean 44 -> 44, refused 0/0. The 24 % shrink of the line box compresses
+> the page enough to push text past the paper. Reverted in full: engine `9a9320bcf5d05b07` rebuilt,
+> 244 reconverted, store restored, `regress.py --check` PASS.
+>
+> **Stage D (landed).** `round.py --claim-fixer` stood down on a FREE slot at 09:04 IST because origin
+> had moved ROUND.json (the release commit before it rewrote `fixer_started` and `fixer_last_beat`):
+> the retry's `git rebase origin/main` conflicted on ROUND.json and aborted, and the fallback
+> `pull --rebase` conflicted again. Fixed: abort the failed rebase, take origin's ROUND.json, put this
+> run's claim stamp back on top, reset onto origin/main, re-attach `main` (a detached HEAD made
+> `git push origin main` push the old branch), commit and push. Also fixed: `git add -- <list>` staged
+> nothing when one name was absent (PROGRESS.md is absent). Tested in a throwaway clone against a
+> local bare remote: claim now succeeds against a moved origin.
+>
+> **Store repair.** The `gverify` cron (c66db572c) stamped one docxml (2578c1fe) on all four `scan-*`
+> documents, which is not this tree's build; they dropped out of "verified" and Google clean read
+> 40 of 240. Re-measured through Google (release `p2w-att92-scanfix-31dec`): all four 41/41. Google
+> clean back to 44 of 244 verified.
+>
+> **Sub-agents (2).** `SPACER-FOLD-BELOW-301.md`: no docx-visible predicate separates
+> `29_dot_leaders_txtpos` from the three fold losers (eq-fraction-03, form16-part-b,
+> table-with-no-header-row) — the gap is the only cut with a mechanism, so the landed 301-twip floor
+> stands. `334-DATED-GAP-MECHANISM.md`: 334's gap solve is correct (5644 tw); the emitted 4938 tw is a
+> 400-tw `shaveToFit` payment plus the squeeze ladder, because the auto-rewritten page's ledger
+> over-reads by 1621 tw.
+
+### The run before this one said
 
 > One attempt landed and one was reverted, both on `18_displacement` (48 documents fail only that
 > check in Google).
@@ -78,9 +116,8 @@
 > Stage D: `classpick.py` sent every fourth slot to the `.txt` half after that half met its own goal
 > (243 of 244 clean). Fixed: a half at its goal is no longer suggested, and the rotation label says
 > so - classpick now suggests 18_displacement where it had suggested t18_structure (.txt).
-
-### The run before this one said
-
+>
+>
 > The run made one attempt, on `18_displacement`, and it was reverted by the gate.
 >
 > What it did: attempt 90 measured that Google charges the table spacer's exact line at 1.49x its
@@ -118,14 +155,16 @@
 >
 >
 > Accounts share 5% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 54% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
-Accounts share 54% of their significant words - **the same blocker, named twice** (the cut is 50%).
+Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-31 07:18** |
+| Measured | **2026-12-31 09:21** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -134,21 +173,18 @@ Accounts share 54% of their significant words - **the same blocker, named twice*
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_d300-residual-01` | What composes 300_prescription_rx's remaining +28.4  | 08:01 | 08:01 | not recorded |
-| `18_dFOLD-DOSE-01` | is there a dose or narrower scope of the table-space | 08:57 | 08:57 | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:22 → running · 1h 37m |
+| Slot window | 09:02 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 223 |
-| Longest silence | **21.3 min** — from 07:30:38, after `Stage C: reading state, planning 18_displacement spacer-fold scope` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **42 min of 95 = 45%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 41 |
+| Longest silence | **13.4 min** — from 09:08:30, after `attempt.py: recording an attempt` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **22 min of 29 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -156,17 +192,10 @@ Accounts share 54% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **17 min** | `####` |
-| fix - diagnose and change the engine | **26 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **48 min** | `###########` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 12 min, last heartbeat`
-- `18_displacement -> reverted`
-- `att91b built: spacer fold scoped to hairlines + gap>301tw; 29_dot_leaders clean; measuring the docx table (ste`
+| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
+| build - compiling the engine | **1 min** | `#` |
+| fix - diagnose and change the engine | **8 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `##########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
