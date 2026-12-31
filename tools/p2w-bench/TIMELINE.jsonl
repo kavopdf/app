@@ -14489,3 +14489,4 @@
 {"t": 1798740139.6592267, "ist": "23:32:19", "ev": "beat", "d": "p2w.py: scoring table-of-contents-dot-leader (6 in this pass)"}
 {"t": 1798740153.1100547, "ist": "23:32:33", "ev": "beat", "d": "p2w.py: scoring table-with-no-header-row (8 in this pass)"}
 {"t": 1798740230.3253474, "ist": "23:33:50", "ev": "beat", "d": "score-slice: scoring, 197 s in"}
+{"t": 1798740267.6125767, "ist": "23:34:27", "ev": "beat", "d": "score-slice: slice 1 starting, 27 to go"}
