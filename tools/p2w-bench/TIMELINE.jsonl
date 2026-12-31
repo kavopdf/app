@@ -13201,3 +13201,7 @@
 {"t": 1798682232.765555, "ist": "07:27:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798682348.867512, "ist": "07:29:08", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798682438.3337348, "ist": "07:30:38", "ev": "beat", "d": "Stage C: reading state, planning 18_displacement spacer-fold scope"}
+{"t": 1798683715.0532784, "ist": "07:51:55", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798683881.238003, "ist": "07:54:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798683881.2844715, "ist": "07:54:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798683888.2932448, "ist": "07:54:48", "ev": "beat", "d": "pending.py: reading the pending gate"}

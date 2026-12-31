@@ -995,38 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 88,
+  "attempts": 89,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-30 13:59",
-    "outcome": "kept",
-    "reason": "attempt 69 (30 Dec, this run): THE BOX-EXACT ARM'S DOCUMENT SCOPE WIDENED FROM no-wp:anchor TO no-wps:wsp (DocxWriter.java:2315). A picture anchor (pic:pic) encloses no text, so 59_shape_anchor cannot be broken by the arm's constant first-line shift, while a drawn shape (wps:wsp) can. 1 of 244 word/document.xml moved: 415_inline_images (2 pic anchors, no wsp). Measured in Google + LibreOffice (release p2w-wspscope-30dec, suffix wspscope30decA): 415_inline_images 41/42 -> 42/42 CLEAN in Google and 42/42 in LibreOffice. Google clean 39 -> 40 of 244, LO 76, refused 0/0. docx table re-measured 243/243 on the tree engine (7bea03028c7a2966), gate.py OK, regress.py --stamp + --check PASS, txt gate PASS. FIRST TRY WAS TOO WIDE AND WAS REFUSED: the same scope as no-w:txbxContent moved 9 docxml and gave 415 CLEAN + 405 +1 + 600 47_margins, but regress.py --check REFUSED it on 2 documents newly failing Google 59_shape_anchor (600, checkbox-blank-05) and checkbox-blank-05 lost 3 LO checks - both carry wps:wsp shapes; all 9 records were reverted and the store restored before the narrower scope was built."
-   },
-   {
-    "at": "2026-12-30 14:44",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "30dec fixer: 18_displacement attempt 69 KEPT - the box-exact line-box arm's DOCUMENT scope"
-    },
-    "completed": 0,
-    "moved": 6,
-    "outcome": "reverted",
-    "reason": "attempt 70 (30 Dec): widen the box-exact arm scope from no-anchored-shape to no-anchored-TEXT (228 of 244 carry a wp:anchor, all page-relative, only 52 carry anchored text). Build 1 (both arms): 9 docxml moved, LO checkbox-blank-05 42/42 -> 39/42 (Arial arm) -> Arial arm back to anchor-free. Build 2: 6 moved, LO unchanged, Google 405 37/42->38/42 (+46_text_crossing_rule), 316 n_out 30->19 worst 34.3->9.8, 370 26->24, but 360_restaurant_menu n_out 64->65 -> gate REFUSED. Build 3 (<=18pt cap both sites): 360 out, 364_event_ticket n_out 18->19 worst 14.4->38.1 -> REFUSED. Build 4 (+exclude w:txbxContent): 364/401 still move. All reverted; engine 5ff76e96bfc1f1db.",
-    "total": 244
-   },
-   {
-    "at": "2026-12-30 15:35",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "30dec fixer: 18_displacement attempt 71 KEPT - the box-exact arm's DOCUMENT scope widened "
-    },
-    "completed": 0,
-    "moved": 4,
-    "outcome": "kept",
-    "reason": "attempt 71 (30 Dec, this run): THE BOX-EXACT ARM'S DOCUMENT SCOPE WIDENED FROM no-wps:wsp TO no-anchored-text, CAPPED AT 18 PT FOR THE WIDENED SET ONLY (a document admitted at HEAD keeps its size range; the Arial auto-box arm stays anchor-free). 4 of 244 word/document.xml moved: 315_gazette_notification, 316_contract_with_schedules, 370_offer_letter, 405_sheet_music_lyrics. All 4 measured in Google + LibreOffice (release p2w-att71-widecap-30dec, suffix att71widecap30decA): 405 37/42 -> 38/42 (+46_text_crossing_rule), 316 n_out 30 -> 19 worst 34.3 -> 9.8, 370 26 -> 24 worst 15.8 -> 10.7, 315 stays CLEAN 42/42; 0 Google check lost, 0 page-count refused. LO checks unchanged on all 4; LO share5 rises 315 4.23 -> 5.21 and 370 6.14 -> 8.61 (the 0.2*(lineTw-r_g*size) baseline term attempt 65 justified), both named in DEBT-JUSTIFIED.json in this commit and the debt frozen. docx table re-measured 243/243 on tree engine 617f6a1e08ffe11c, measure_gate READY, regress.py --stamp/--check PASS, txt gate PASS. Google clean 40 of 244, LO 76, refused 0/0.",
-    "total": null
-   },
    {
     "at": "2026-12-30 16:41",
     "outcome": "reverted",
@@ -1194,11 +1165,23 @@
     "at": "2026-12-31 07:02",
     "outcome": "reverted",
     "reason": "attempt 90 (31 Dec, this run): THE TABLE SPACER'S EXACT LINE IS CHARGED 1.49x BY GOOGLE, NOT 21.6%. Measured directly in Google on 303_discharge_summary (release p2w-att90-probe-31dec, suffix att90sp): before=158 line=1 rises the block under the spacer 7.90 pt (before 1:1), before=0 line=69 rises it 5.15 pt (1.49x its 3.45 pt declaration); additive 13.05. Folded the whole gap into w:before (line=1 hairline), before+line unchanged so LO moves 0.05 pt: 131 of 244 word/document.xml moved, all 131 measured in Google + LO (release p2w-att90-spacerfold-31dec, suffix att90spacerfold). 29_dot_leaders_txtpos became CLEAN (42->43 clean), 07_stamp_over_table gained 59_shape_anchor, but 306_clinical_protocol_synopsis LOST 59_shape_anchor (its med_dy 20.0->15.4 improved) -> regress.py --check REFUSED -> reverted, store restored, corpus reconverted, regress PASS. Finding FINDINGS/31DEC-18_DISPLACEMENT-ATT90-SPACER-EXACT-LINE-IS-1.49X-31DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-31 07:54",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer: 18_displacement attempt 89 KEPT - the fractional auto-floor line. The floor branch "
+    },
+    "completed": 0,
+    "moved": 30,
+    "outcome": "reverted",
+    "reason": "attempt 91 (31 Dec, this run): THE SPACER FOLD SCOPED TO DOCUMENTS WHOSE SHAPES ARE ALL HAIRLINES. Attempt 90's fold (spacer before = spacerTw-1, line = 1; Google charges the exact line at 1.49x, measured 31 Dec on 303) lost 59_shape_anchor on 306 because a fold moves flow text relative to a page-anchored drawn box. A document whose every wp:extent is <= 2 pt has no shape that can enclose text, so 59 has no subject there: DocxWriter.write() reads hasTextBoxShape(first-pass xml) and rebuilds with the fold on; every other document is byte-identical to HEAD (-Dp2w.spacerfold=0 turns it off). Built, 244 converted, 30 of 244 word/document.xml moved, ALL 30 rendered in Google and LibreOffice (release p2w-att91-spacerfold-hairline-31dec, suffix att91hairfold). Google: 29_dot_leaders_txtpos 41/42 -> 42/42 CLEAN (clean 43 -> 44); 3 checks gained (74 +43_within_10pt_x, table-across-page-break-repeated-header +59_shape_anchor); 0 checks lost in Google or LO; 0 refused. regress.py --check REFUSED: 3 documents lose Google fidelity without gaining a check - eq-fraction-03 runs out 74->75, form16-part-b 98->99, table-with-no-header-row 196->200. No docx-visible predicate separates 29 (shift 7.08 pt, 1 spacer, 29 paras) from the three (6.71/7.45/5.51 pt, 1-2 spacers, 66-214 paras). Reverted: source and store restored, corpus reconverted to 6ba4baa7553355bf, gverify 43 clean / 0 refused, regress PASS.",
+    "total": null
    }
   ],
-  "last": "31 Dec 04:31",
+  "last": "31 Dec 07:54",
   "last_attempt": "2026-12-31T01:32Z",
-  "last_engine": "625ab668d",
+  "last_engine": "d3d5ece23",
   "last_moved": 34,
   "last_moved_from": "proxy",
   "last_total": 244,
@@ -1291,6 +1274,7 @@
    "reverted",
    "reverted",
    "kept",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
@@ -1298,7 +1282,7 @@
   "pending_moved": 20,
   "ratchet_at": "29 Dec 20:34",
   "ratchet_docs": 0,
-  "reason": "attempt 88 (31 Dec, this run): THE DEJAVUSANS AUTO-BRANCH BOX-EXACT WITH THE LO_BOX TERM DROPPED. DocxWriter: boxExactAutoEm answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope ahead of the 9.5 pt floor; in spacing()'s AUTO branch the (LO_BOX_EM - AUTO_LINE_EM) term is dropped for that face only, so w:line = r_g*size exact and w:before = pitch - r_g*size (the EXACT-branch construct of attempt 64/65). Built, corpus converted (244 in 1.8 min), 36 of 244 word/document.xml moved, all 36 rendered through Google (p2w-att88-dvs-nolo-31dec, suffix att88dvsnolo, 35 of 36 measured). Google clean 42 -> 42, 0 check-level gains and 0 losses, 29 of 35 med_dy better (303 15.0 -> 9.1, 382 -55.8 -> -4.4, 394 -43.8 -> +5.1), and 334_patent_document KEEPS every check (attempt 86 lost 59_shape_anchor there). BUT 300_prescription_rx is a page-count refusal again (2 pages for 1; the trailing 1 pt anchor paragraph that holds the signature picture is pushed to page 2 at y 815.4 of 842). Stage A: a refusal outranks every clean count. REVERTED, store restored, corpus reconverted to f3653aef41a937d4, regress.py --check PASS. Finding FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-TERM-ONE-REFUSAL-REVERTED-31DEC-fixer.md",
+  "reason": "attempt 91 (31 Dec, this run): THE SPACER FOLD SCOPED TO DOCUMENTS WHOSE SHAPES ARE ALL HAIRLINES. Attempt 90's fold (spacer before = spacerTw-1, line = 1; Google charges the exact line at 1.49x, measured 31 Dec on 303) lost 59_shape_anchor on 306 because a fold moves flow text relative to a page-anchored drawn box. A document whose every wp:extent is <= 2 pt has no shape that can enclose text, so 59 has no subject there: DocxWriter.write() reads hasTextBoxShape(first-pass xml) and rebuilds with the fold on; every other document is byte-identical to HEAD (-Dp2w.spacerfold=0 turns it off). Built, 244 converted, 30 of 244 word/document.xml moved, ALL 30 rendered in Google and LibreOffice (release p2w-att91-spacerfold-hairline-31dec, suffix att91hairfold). Google: 29_dot_leaders_txtpos 41/42 -> 42/42 CLEAN (clean 43 -> 44); 3 checks gained (74 +43_within_10pt_x, table-across-page-break-repeated-header +59_shape_anchor); 0 checks lost in Google or LO; 0 refused. regress.py --check REFUSED: 3 documents lose Google fidelity without gaining a check - eq-fraction-03 runs out 74->75, form16-part-b 98->99, table-with-no-header-row 196->200. No docx-visible predicate separates 29 (shift 7.08 pt, 1 spacer, 29 paras) from the three (6.71/7.45/5.51 pt, 1-2 spacers, 66-214 paras). Reverted: source and store restored, corpus reconverted to 6ba4baa7553355bf, gverify 43 clean / 0 refused, regress PASS.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1370,7 +1354,8 @@
    "attempt 82 (30 Dec, this run; measured on engine 617f6a1e08ffe11c, before the concurrent attempt 81 landed the flow face-table widening): THE SUBSTITUTED-FACE CELL WHITELIST SCOPED TO THE ONE-SHEET DOCUMENT. Attempt 67 widened boxExactCellEm's face whitelist to Arial/TNR/Courier/Georgia/Calibri/Helvetica (21 docs moved, 0 clean, 3 gained, 1 lost) and its record said no predicate separated its positive-drift winners from its negative-drift losers. Measured on the committed store: all five negative-drift losers are MULTI-PAGE (2,5,2,4,3 pages), every positive-drift winner is ONE page. So the widening was gated on docSourcePages == 1. Engine 118d92bc5a69bdce, 244/244 converted, 15 of 244 word/document.xml moved; release p2w-att81-cellsheet-30dec, suffix att81cellsheet30dec, gcheck --jobs 4; 13 of 15 measured in Google: 0 CLEAN, 0 checks gained, 0 lost (600 net 0: +23_line_pitch, -59_shape_anchor); displacement fell on 10 of 13 (purchase-order n_out 99->75, gst-invoice-with-qr-code 84->44, gst-invoice-3line-items 103->94, two-tables med 14.5->9.3) but no document crossed. The one-sheet scope removes the loss AND the gains: attempt 67's three gains were all multi-page. REVERTED: engine 617f6a1e08ffe11c restored, 244/244 reconverted, docx-moved 0/244, both stores restored from git. Also this run: gverify --lo-stale re-measured the 6 stale LibreOffice rows (238 -> 244 of 244 current, 0 verdict changes).",
    "attempt 85 (31 Dec, this run): THE COURIER NEW FACE IN THE AUTO BRANCH. DocxWriter.boxExactFace (boolean, DejaVuSerif only) became boxExactAutoEm: the auto branch's box-exact construct now also answers for Courier New (Google box 1.1328 em, measured 03 Dec) on the arm's widened document scope (boxExactWideOnly, no anchored text). The auto construct assumes AUTO_LINE_EM 1.15 em a line and writes w:before = before + line - 1.15*size; Google lays its own 1.1328 em for Courier New, 0.0172 em a line short, so the error accumulates down the page. Measured on legal-pleading-us-01: its 25 out-runs are the Courier New line numbers at 10 pt and regress on line number at -0.17190 pt/line, R2 = 0.999995, against -0.0172*10 = -0.1720. Probe (byte edit, gcheck --allow-foreign): w:before 250 -> 253, w:line 240 auto -> 229 exact, Google 41/42 -> 42/42. Engine f3653aef41a937d4, 244/244 converted, 2 of 244 word/document.xml moved (legal-pleading-us-01, 34_monospace_document), both measured in Google and LibreOffice (release p2w-att85-cn-auto-31dec, suffix att85cnauto31dec): legal-pleading-us-01 Google 41/42 -> 42/42 CLEAN (n_out 25 -> 0, med_dy -2.4 -> -1.7, worst 7.7 -> 3.4), LibreOffice 41/42 unchanged (same check 18_displacement, bad pages 2 -> 1, share5 44.10 -> 50.48 justified in DEBT-JUSTIFIED.json); 34_monospace_document Google 40/42 unchanged, LibreOffice 41/42 unchanged; 0 lost a Google check, 0 page-count refused. Google clean 41 -> 42 of 244. Table re-measured 243/243 on the tree engine, regress --stamp/--check PASS, txt gate PASS.",
    "attempt 86 (31 Dec, this run): THE DEJAVUSANS FACE IN THE AUTO BRANCH, FLOOR DROPPED, WIDENED SCOPE. DocxWriter.boxExactAutoEm now answers DejaVuSans/DejaVuSansMono at 1.215 em (the number the exact branch already uses) and the 9.5 pt floor is dropped for that face only. Measured in Google on all 36 documents the construct moved (release p2w-att86-dvs-auto-31dec, suffix att86dvsauto): med_dy improved on 28 of 36 (303 15.0->9.9 n_out 37->30, 394 -43.8->+5.6, 382 -55.8->-4.1, 350 -26.0->-15.6) and NO document became clean; the clean count stayed 42. REFUTED because it breaks two: 300_prescription_rx became a Google PAGE-COUNT REFUSAL (renders 2, source 1 - Stage A) and 334_patent_document lost 59_shape_anchor (41/42 -> 40/42). Engine reverted, corpus reconverted to f3653aef41a937d4, store restored, 0 of 244 document.xml moved, regress clean.",
-   "attempt 88 (31 Dec, this run): THE DEJAVUSANS AUTO-BRANCH BOX-EXACT WITH THE LO_BOX TERM DROPPED. DocxWriter: boxExactAutoEm answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope ahead of the 9.5 pt floor; in spacing()'s AUTO branch the (LO_BOX_EM - AUTO_LINE_EM) term is dropped for that face only, so w:line = r_g*size exact and w:before = pitch - r_g*size (the EXACT-branch construct of attempt 64/65). Built, corpus converted (244 in 1.8 min), 36 of 244 word/document.xml moved, all 36 rendered through Google (p2w-att88-dvs-nolo-31dec, suffix att88dvsnolo, 35 of 36 measured). Google clean 42 -> 42, 0 check-level gains and 0 losses, 29 of 35 med_dy better (303 15.0 -> 9.1, 382 -55.8 -> -4.4, 394 -43.8 -> +5.1), and 334_patent_document KEEPS every check (attempt 86 lost 59_shape_anchor there). BUT 300_prescription_rx is a page-count refusal again (2 pages for 1; the trailing 1 pt anchor paragraph that holds the signature picture is pushed to page 2 at y 815.4 of 842). Stage A: a refusal outranks every clean count. REVERTED, store restored, corpus reconverted to f3653aef41a937d4, regress.py --check PASS. Finding FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-TERM-ONE-REFUSAL-REVERTED-31DEC-fixer.md"
+   "attempt 88 (31 Dec, this run): THE DEJAVUSANS AUTO-BRANCH BOX-EXACT WITH THE LO_BOX TERM DROPPED. DocxWriter: boxExactAutoEm answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope ahead of the 9.5 pt floor; in spacing()'s AUTO branch the (LO_BOX_EM - AUTO_LINE_EM) term is dropped for that face only, so w:line = r_g*size exact and w:before = pitch - r_g*size (the EXACT-branch construct of attempt 64/65). Built, corpus converted (244 in 1.8 min), 36 of 244 word/document.xml moved, all 36 rendered through Google (p2w-att88-dvs-nolo-31dec, suffix att88dvsnolo, 35 of 36 measured). Google clean 42 -> 42, 0 check-level gains and 0 losses, 29 of 35 med_dy better (303 15.0 -> 9.1, 382 -55.8 -> -4.4, 394 -43.8 -> +5.1), and 334_patent_document KEEPS every check (attempt 86 lost 59_shape_anchor there). BUT 300_prescription_rx is a page-count refusal again (2 pages for 1; the trailing 1 pt anchor paragraph that holds the signature picture is pushed to page 2 at y 815.4 of 842). Stage A: a refusal outranks every clean count. REVERTED, store restored, corpus reconverted to f3653aef41a937d4, regress.py --check PASS. Finding FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-TERM-ONE-REFUSAL-REVERTED-31DEC-fixer.md",
+   "attempt 91 (31 Dec, this run): THE SPACER FOLD SCOPED TO DOCUMENTS WHOSE SHAPES ARE ALL HAIRLINES. Attempt 90's fold (spacer before = spacerTw-1, line = 1; Google charges the exact line at 1.49x, measured 31 Dec on 303) lost 59_shape_anchor on 306 because a fold moves flow text relative to a page-anchored drawn box. A document whose every wp:extent is <= 2 pt has no shape that can enclose text, so 59 has no subject there: DocxWriter.write() reads hasTextBoxShape(first-pass xml) and rebuilds with the fold on; every other document is byte-identical to HEAD (-Dp2w.spacerfold=0 turns it off). Built, 244 converted, 30 of 244 word/document.xml moved, ALL 30 rendered in Google and LibreOffice (release p2w-att91-spacerfold-hairline-31dec, suffix att91hairfold). Google: 29_dot_leaders_txtpos 41/42 -> 42/42 CLEAN (clean 43 -> 44); 3 checks gained (74 +43_within_10pt_x, table-across-page-break-repeated-header +59_shape_anchor); 0 checks lost in Google or LO; 0 refused. regress.py --check REFUSED: 3 documents lose Google fidelity without gaining a check - eq-fraction-03 runs out 74->75, form16-part-b 98->99, table-with-no-header-row 196->200. No docx-visible predicate separates 29 (shift 7.08 pt, 1 spacer, 29 paras) from the three (6.71/7.45/5.51 pt, 1-2 spacers, 66-214 paras). Reverted: source and store restored, corpus reconverted to 6ba4baa7553355bf, gverify 43 clean / 0 refused, regress PASS."
   ],
   "requeues": 0,
   "reset_at": "2026-12-30T16:54Z",
