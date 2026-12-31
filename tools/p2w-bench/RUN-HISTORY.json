@@ -1,27 +1,6 @@
 [
  {
   "agents": [
-   "defeA-07",
-   "defeB-07"
-  ],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798355255.6332638,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "11:57",
-  "started_ts": 1798352852.093383,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 40.1,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "clas60page-01-01",
    "clas326slab-01-01"
   ],
@@ -1243,5 +1222,23 @@
   "duration_min": 12.2,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "09:46",
+  "ended_ts": 1798690585.4755008,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "09:02",
+  "started_ts": 1798687969.8895788,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 43.6,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
