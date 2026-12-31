@@ -1,0 +1,48 @@
+doc,src_runs,matched,n_out,budget,med_dy,worst_dy,top40_unique,top40_dup,worst_unique_text,worst_unique_dy,worst_unique_ratio,worst_dup_text,worst_dup_dy,worst_dup_ratio,worst_dup_occ
+price-list-right-aligned-amounts,201,201,162,11,15.8,565.9,27,13,KAS-SG-01,34.75,13.42,₹,565.94,199.63,38
+table-with-no-header-row,215,215,196,11,11.1,371.7,11,29,Vehicle log sheet  ·  MH-12-KT-4471  ·  ,-191.47,85.48,Diesel,371.71,143.52,26
+341_shipping_manifest,304,304,274,16,20.8,328.3,17,23,This manifest is generated from the vess,-143.26,68.22,LKCMB,328.26,151.27,24
+mobile-bill,112,112,107,6,10.4,174.9,31,9,Vistara Telecom  ·  +91 98200 44112  ·  ,-174.87,78.07,—,47.64,18.9,9
+marksheet-university-consolidated,164,164,150,9,15.6,163.3,24,16,Page 1 of 1,-82.73,36.93,Pass,163.26,64.79,9
+eway-bill,129,129,124,7,27.1,162.1,29,11,Page 1 of 1,-162.07,72.35,18%,126.33,51.56,6
+320_balance_sheet_statutory,73,73,72,4,18.3,143.0,34,6,"Sd/-  CA R. Iyer, Partner (M.No. 214471)",-141.75,57.86,"30,48,715",53.26,20.29,2
+bus-timetable-station-left-times-right,177,177,169,9,4.8,119.4,11,29,Times are indicative. Services are subje,-119.39,51.68,MSRTC,6.28,2.8,33
+purchase-order,106,106,99,6,9.6,105.4,37,3,GST at 18 per cent,14.62,5.97,Nos,105.37,43.01,8
+306_clinical_protocol_synopsis,75,75,67,4,20.0,101.9,28,12,Adverse events,32.89,12.53,X,101.89,38.82,27
+gst-invoice-3line-items,106,106,103,6,23.7,98.3,27,13,Sunrise Industrial Fasteners Pvt. Ltd.  ,-56.42,25.19,Nos,98.28,42.55,5
+insurance-policy-schedule,107,107,97,6,19.0,93.8,34,6,Total,23.47,9.58,Reinstatement,93.82,38.29,4
+payslip-label-left-amount-right,117,117,97,6,7.3,91.4,28,12,This is a system generated pay slip and ,-91.4,38.4,₹,71.68,28.44,25
+marksheet-subject-left-marks-right,109,109,85,6,17.0,90.6,30,10,GP,33.08,13.5,A,90.63,33.2,6
+landscape-page-inside-portrait-document,124,124,92,5,6.3,80.0,32,8,Voltage drop is computed at full load on,-79.56,32.47,2,-80.0,30.89,2
+301_lab_report_panel,88,88,86,5,17.6,68.6,37,3,"H = above reference interval, L = below ",-30.72,13.5,%,68.59,24.5,5
+electricity-bill,125,125,118,7,11.5,65.2,34,6,"5,313.25",29.87,11.85,—,65.17,25.86,2
+381_incident_report_timeline,65,65,60,4,13.5,58.5,34,6,Due,19.7,7.5,R. Iyer,58.54,22.3,6
+374_org_chart,22,21,20,2,4.5,52.2,20,0,24 staff,47.06,24.45,,,,
+417_rotate180_and_mirrored,8,8,8,2,2.3,51.5,8,0,A converter that ignores /Rotate outputs,51.47,13.37,,,,
+two-tables-stacked-with-no-gap,72,72,67,4,14.5,50.5,34,6,Freight class,17.51,6.76,500,50.46,19.48,3
+salary-slip-corporate,155,155,150,8,10.8,49.6,13,27,7.5,23.23,9.48,₹,49.58,19.14,17
+325_demat_holdings_statement,84,84,82,5,12.1,48.6,29,11,"1,498.00",20.57,8.16,Settlement T+1,48.57,19.27,3
+25_signature_block_underscores_txtpos,39,39,26,2,9.8,47.4,22,4,Page 1,-47.36,16.91,Authorised Signatory,19.23,6.46,2
+balance-sheet-and-profit-loss,175,172,168,5,-11.9,40.0,34,6,Page 1 of 2,-35.82,15.99,19,-40.01,15.88,2
+22_invoice_four_columns_txtpos,71,71,59,4,11.8,38.9,39,1,"2,18,770.00",23.22,6.98,"19,689.30",38.85,11.68,2
+16_right_aligned_amounts_txtpos,64,64,53,4,8.2,32.7,39,1,Closing balance c/f,13.65,4.33,"1,47,264.95",32.65,10.37,2
+invoice-line-items-qty-rate-amount,87,87,82,5,8.0,30.9,36,4,"HSN/SAC summary: 7318 — 3,88,462.50  ·  ",12.42,5.07,"34,961.62",30.87,11.61,2
+334_patent_document,32,32,2,2,1.2,25.9,2,0,Dated this 18th day of March 2024.  Appl,-25.93,10.58,,,,
+302_radiology_report,33,33,30,2,12.6,21.0,30,0,This report is based on the images provi,20.97,9.22,,,,
+table-with-merged-cells,87,87,82,5,15.5,20.5,26,14,Transhipment hub,20.5,8.13,24,20.5,8.13,2
+342_packing_list,52,51,50,3,17.4,18.6,40,0,that the goods are of Indian origin. The,18.6,7.59,,,,
+402_calendar_month_grid,46,46,36,3,9.1,18.6,36,0,Board meeting,10.35,4.93,,,,
+365_recipe_card,45,45,17,3,1.2,17.4,17,0,minutes. Serve hot with naan.,17.42,5.86,,,,
+303_discharge_summary,45,45,37,3,15.0,15.6,37,0,Resident Medical Officer,15.65,6.39,,,,
+393_spectrum_peak_table,24,24,23,2,12.1,15.3,23,0,Baseline corrected against deionised wat,15.33,6.74,,,,
+41_coloured_headings_white_bg,36,36,29,2,10.0,15.0,29,0,"Turmeric powder, Salem variety, 250 g",14.97,4.28,,,,
+balance-sheet-two-columns-of-figures,96,94,90,5,13.0,13.6,35,5,Current assets,13.64,5.0,"1,677.68",13.44,4.92,2
+335_msds_safety_data_sheet,47,47,17,3,2.3,13.3,17,0,"9-16: physical properties, stability, to",13.35,5.87,,,,
+annual-review-2col-uneven-columns,44,44,42,3,-6.8,13.3,40,0,"people deciding, repeatedly, to do the d",-13.35,4.1,,,,
+370_offer_letter,37,36,24,2,9.1,10.7,24,0,Performance bonus (target),10.67,3.59,,,,
+316_contract_with_schedules,42,42,19,3,1.1,9.8,17,2,"1,250.00",9.75,3.48,per pallet,9.35,3.34,2
+61_two_col_abstract_spanning,39,39,26,2,-4.4,8.6,26,0,their mean return is not materially high,-8.56,2.78,,,,
+73_marksheet_subject_marks_grade,64,64,54,4,4.1,8.0,26,14,Result,8.04,2.55,100,5.09,1.62,5
+362_price_list_dense,258,258,255,13,4.4,7.9,28,12,SAFETY,7.89,3.22,Film 27,4.44,2.19,3
+27_two_column_left_short_txtpos,33,33,12,2,-2.5,5.3,12,0,held before the pipeline alignment is fi,-5.3,1.72,,,,
+report-2col-table-spanning-both-columns,90,90,19,5,1.7,5.1,19,0,"Table 1. Service levels by region, Q2 FY",-4.5,1.84,,,,
