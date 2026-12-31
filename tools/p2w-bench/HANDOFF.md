@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 19:00 |
-| ended | 19:53 |
-| how it ended | released |
+| started | 20:02 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:57` agent landed: 18_displacement / FOLD-DOSE -> No dose works, a scope does. 29 needs a block shift of >= 3.005 pt (the fold delivers 3.49 pt) while the three losers tolerate at most 1.62 / 0.23 / 0.55 pt - a contradiction (29 needs f >= 0.861 of the full shift, the losers need f < 0.511 / 0.390 / 0.257). A gap floor does: fold only spacers whose gap exceeds 301 twips (29 is 317; the losers are 301, 168, 247). Measured across the arm's 30 assets: 10 documents still fold, 29 among them, the three losers byte-identical to HEAD. Also corrected two premises: the real Google shifts are 3.49 / 3.17 / 0.53-0.59 / 2.14 pt (not 7.08 / 6.71 / 7.45 / 5.51 - those ignore that the fold also raises w:before), and 29's n_out 12 -> 0 sums only failing pages (29 still has 2 runs out, inside its budget of 3). Every crossing run in the three losers had a negative dy at HEAD. Adopted as attempt 91b: Google clean 43 -> 44 of 244.
 - `09:33` attempt 91 on 18_displacement -> reverted (8/244 moved)
 - `11:32` agent deployed: 18_displacement / A - what Google charges an empty table-spacer paragraph: exact line is 2.29x its dec
 - `11:32` agent deployed: 18_displacement / B - is there a docx-visible predicate that widens the spacer fold past hairline-and-
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `19:55` agent deployed: 18_displacement / B - what does Google lay for an eway-bill table row (trHeight 184-380, cell before 2
 - `19:55` agent landed: 18_displacement / A -> FINDINGS/ATT100-BUILDTIME-PROXY-31DEC-agent.md
 - `19:56` agent landed: 18_displacement / B -> FINDINGS/ATT100-CELL-ROW-CHARGE-31DEC-agent.md
+- `20:13` attempt 99 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 
