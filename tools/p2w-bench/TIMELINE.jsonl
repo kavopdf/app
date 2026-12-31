@@ -14383,3 +14383,4 @@
 {"t": 1798737897.0344718, "ist": "22:54:57", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
 {"t": 1798737908.8961432, "ist": "22:55:08", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
 {"t": 1798737922.070412, "ist": "22:55:22", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1798738033.113609, "ist": "22:57:13", "ev": "beat", "d": "score-slice: slice 1 starting, 219 to go"}
