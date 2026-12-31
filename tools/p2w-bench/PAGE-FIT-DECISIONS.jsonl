@@ -150,3 +150,8 @@
 {"key": "18cd99f8439edaab21aa2f0a3030d53555738cdbee27b6a394e6564b01613a21", "costs": true, "doc": "very-long-single-column-table", "a": 2.36, "b": 41.32, "at": "2026-12-31T06:39:20"}
 {"key": "fc3dac0a127c96714964a29f651d8aba9eb3e4719b22129da86cb14d0572db79", "costs": true, "doc": "table-across-page-break-repeated-header", "a": 0.58, "b": 29.83, "at": "2026-12-31T06:39:27"}
 {"key": "aaf484e9f06236c52bdab40eb1b29b1039232cc2fa23b4b585ec441ec4ba1a99", "costs": true, "doc": "one-page-rotated-180-degrees", "a": 20.68, "b": 52.06, "at": "2026-12-31T06:58:21"}
+{"key": "8f1c434b4492d047c6422215ce962f8e32f2d381ce44750a59562f90143e7137", "costs": true, "doc": "one-page-rotated-180-degrees", "a": 20.38, "b": 62.91, "at": "2026-12-31T10:44:52"}
+{"key": "aef53efb78be47c11615fd4e505fecef3a4edac64864b2584a77c45d3e5b5375", "costs": false, "doc": "table-across-page-break-repeated-header", "a": 1.18, "b": 1.18, "at": "2026-12-31T10:45:47"}
+{"key": "fd66d0b5ffaccf4da27e64719ef91899fdc6a37543f9dfbf5b6fee9c73c4fc19", "costs": true, "doc": "very-long-single-column-table", "a": 4.01, "b": 38.29, "at": "2026-12-31T10:45:48"}
+{"key": "fd66d0b5ffaccf4da27e64719ef91899fdc6a37543f9dfbf5b6fee9c73c4fc19", "costs": false, "doc": "very-long-single-column-table", "a": 38.29, "b": 4.01, "at": "2026-12-31T10:46:07"}
+{"key": "aef53efb78be47c11615fd4e505fecef3a4edac64864b2584a77c45d3e5b5375", "costs": true, "doc": "table-across-page-break-repeated-header", "a": 1.18, "b": 29.26, "at": "2026-12-31T10:46:08"}

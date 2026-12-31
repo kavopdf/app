@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:47` agent deployed: 18_displacement / A - does the Courier New auto-branch box account for legal-pleading-us-01's negative
 - `02:47` agent deployed: 18_displacement / B - what is the blast radius of widening the auto-branch box-exact face table
 - `03:25` attempt 85 on 18_displacement -> reverted (34/244 moved)
 - `04:31` attempt 86 on 18_displacement -> reverted (34/244 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:39` agent landed: 18_displacement / B -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
 - `15:40` agent landed: 18_dA-08 /  -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
 - `15:41` agent landed: 18_dB-06 /  -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
+- `16:38` attempt 96 on 18_displacement -> reverted
 
 ## Where the rest of the state lives
 

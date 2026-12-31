@@ -385,10 +385,6 @@
  "notes": [
   {
    "at": "15:51",
-   "text": "agent landed: 18_displacement / A -> FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md"
-  },
-  {
-   "at": "15:51",
    "text": "agent landed: 18_displacement / B -> FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md"
   },
   {
@@ -622,6 +618,10 @@
   {
    "at": "15:41",
    "text": "agent landed: 18_dB-06 /  -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md"
+  },
+  {
+   "at": "16:38",
+   "text": "attempt 96 on 18_displacement -> reverted"
   }
  ],
  "plan": "",
