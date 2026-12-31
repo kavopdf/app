@@ -1,10 +1,10 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 04:00 → 04:43 IST · 43 min**
+**31 Dec 2026 · slot 04:56 → running IST · 40 min**
 
 ## Stage
 
-**Stage C.** Both refusal counts read 0 — `gverify.py --report`: **google 0 of 244 refused, libreoffice 0 of 244 refused** — and `snapshot.py` reports the frozen snapshot CLEAR (68 frozen, 0 still open, 109 deferred), so the gate is open and new document work is legal. Class taken: `18_displacement` (49 documents one check from clean, all failing it alone).
+**Stage C.** Both refusal counts read 0 — `gverify.py --report`: **google 0 of 244 refused, libreoffice 0 of 244 refused** — and `snapshot.py` reports the frozen snapshot CLEAR (68 frozen, 0 still open, 109 deferred), so the gate is open and new document work is legal. Class taken: `18_displacement` (94.3% of the leverage, 49 documents one check from clean, all failing it alone).
 
 | | count |
 |---|---:|
@@ -14,29 +14,32 @@
 | LibreOffice refused (page count) | 0 of 244 |
 | .txt clean | 243 of 244 (1 failing: Prakashan_Print_Fidelity_Handbook, t01_word_accuracy) |
 
-`truthnow.py`: **clean 42 of 244**, engine `f3653aef41a937d4`, measured 129 min ago, CURRENT. `txt_gate.py`: 244 scored, 243 clean (99.6%), 1 failing.
+`truthnow.py`: **clean 42 of 244**, engine `f3653aef41a937d4`. `selfcheck.py`: 221 tools parse clean, 0 broken.
 
 ## Patches in hand
 
-**None landed.** One attempt was built, measured in Google on every document it moved, and **reverted**.
+**None landed.** One attempt was built, converted, measured in Google on every document it moved, and **reverted** — `regress.py --check` refused it.
 
-## The attempt: 18_displacement, attempt 88 (reverted)
+## The attempt: 18_displacement, attempt 89 (reverted)
 
-The DejaVuSans auto-branch box-exact construct with the `(LO_BOX_EM - AUTO_LINE_EM)` term dropped — the half attempt 86 named and never tried. `DocxWriter`: `boxExactAutoEm` answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope ahead of the 9.5 pt floor; in `spacing()`'s AUTO branch `w:line = r_g*size` exactly (the EXACT-branch construct of attempt 64/65), `w:before = pitch - r_g*size`.
+The AUTO branch's floor path (`DocxWriter.spacing()`, both the `widgetAuto` arm and the generic arm) writes the whole pitch into `w:line` and leaves `w:lineRule="auto"` when the pitch is shorter than the reader's box. Under `auto` that number is a MULTIPLE, not a length: both readers take it as 1/240ths of their own line height. `300_prescription_rx`'s 26 pt "Rx" heading is written `w:line="477" w:lineRule="auto"` for a 23.85 pt pitch and Google lays 62.79 pt for it (LibreOffice 59.2 pt).
 
-Built, corpus converted (244 in 1.8 min), **36 of 244 `word/document.xml` moved**, all 36 rendered through Google (`p2w-att88-dvs-nolo-31dec`, suffix `att88dvsnolo`, 35 of 36 measured).
+Change: when the floor fires and the pitch is longer than 240 twips, write `w:lineRule="exact"` with the same `w:line`.
+
+Built, corpus converted (244 in 1.9 min), **11 of 244 `word/document.xml` moved**, all 11 rendered through Google (`p2w-att89-floorrule-31dec`, suffix `att89floor`).
 
 | | before | after |
 |---|---:|---:|
-| clean, every check, Google | 42 | 42 |
-| Google page-count refused | 0 | **1** (`300_prescription_rx`, 2 pages for 1) |
-| failed-check sets changed | - | 0 improved, 0 worse |
-| med_dy better | - | 29 of 35 (303 15.0 → 9.1; 382 −55.8 → −4.4; 394 −43.8 → +5.1) |
-| med_dy worse | - | 6 of 35 |
+| clean, every check, Google | 42 | **42** |
+| clean, every check, LibreOffice | 76 | **79** (312, 361, 375) |
+| Google page-count refused | 0 | 0 |
+| Google checks gained | - | 1 (`361_product_catalogue_grid` +59_shape_anchor) |
+| Google checks lost | - | **1 (`312_affidavit_stamp_paper` -59_shape_anchor)** |
+| med_dy | - | 300 65.5→34.7, 312 28.8→8.5, 361 4.9→2.1, 381 13.5→10.5, 341 20.8→17.3; newspaper-2col -49.4→-135.3 |
 
-**It bought one real thing over attempt 86**: `334_patent_document` keeps every check (attempt 86 lost `59_shape_anchor` there). **It still fails on `300_prescription_rx`**: the trailing 1 pt paragraph that anchors the signature picture is pushed to page 2 (page 1's last text block at y 815.4 of 842). Stage A: a refusal outranks every clean count. **Reverted** — engine `git checkout`, store restored, corpus reconverted to `f3653aef41a937d4`, `regress.py --check` PASS, `gverify.py --report` 42 clean / 0 refused again.
+**Refuted by the gate.** `regress.py --check`: "312_affidavit_stamp_paper 4 -> 5 failing" in Google. Google is the primary renderer and there is no override, so the engine was reverted (`git checkout`), the corpus reconverted to `f3653aef41a937d4`, the store restored from git, `regress.py --check` PASS, `gverify.py --report` 42 clean / 0 refused.
 
-Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-TERM-ONE-REFUSAL-REVERTED-31DEC-fixer.md`. Recorded in `ATTEMPTS.json` (18_displacement → reverted, 34 of 244 moved).
+Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT89-FLOORED-AUTO-PITCH-IS-A-MULTIPLE-31DEC-fixer.md`. Recorded in `ATTEMPTS.json` (18_displacement → reverted, 11 of 244 moved).
 
 ## Rows closed
 
@@ -44,22 +47,20 @@ Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-T
 
 ## Sub-agents — 2 deployed, both answered
 
-1. **Agent A** — is there a document-visible predicate separating attempt 86's two losers (300, 334) from the other 34? Rebuilt the 36-document set by diffing the build, measured 25 features, swept 912 atomic threshold predicates plus all 2-term ANDs and ORs. **Verdict: no predicate**; the only zero-false-positive atom is `max w:sz >= 52 half-points`, which catches 300 alone.
-2. **Agent B** — is there a document-level predicate separating 300 from the other 35 that took attempt 88's construct? 47 features over source PDFs, the att88 .docx and a LibreOffice render; 751 threshold atoms swept. **Verdict: no mechanism-shaped predicate.** 300 has 39.4 pt of free paper below its last ink — 11th of 36 ascending, and 10 others have less and did not refuse. The trailing text-less 1 pt anchor paragraph is shared by 5 others (303, 315, 361, 363, 365). What differs is a render quantity: 300 has the largest HEAD Google med_dy of the 36 (65.5 pt) and the largest residual after the construct (+28.4 pt).
+1. **Agent A** — decomposed the +28.4 pt that attempt 88 left on `300_prescription_rx` from the att88 release asset, the source PDF and the stored HEAD record: the biggest term is the 26 pt "Rx" paragraph written `w:line="477" w:lineRule="auto"` (+31.2 pt at the foot of the page, +38.94 pt on the line), and named the floor-path rule as the edit. Report: `FINDINGS/300_RESIDUAL-ATT88-31DEC-agent.md`.
+2. **Agent B** — censused the repository's committed .docx for the construct (30 paragraphs, 12 documents), confirmed the `pitch > 240` boundary, and measured in LibreOffice that the auto form lays 59.2 pt where exact lays 23.8 pt on a 26 pt line. Report: `FINDINGS/FLOOR-RULE-RISK-ATT89-31DEC-agent.md`.
 
 ## What remains
 
-`18_displacement` is still the wall: 42 of 244 Google clean, 76 of 244 LibreOffice clean, 0 refused on both. The blocker for this arm is one document, one page, one trailing anchor (`300_prescription_rx`), and no static predicate separates it from the 34 that improve. The next two handles, both measured in the findings: the table spacer's Google over-charge (attempt 87: Google charges the spacer's `w:before` 1:1 on top of its own 8 pt box; the engine splits the gap 70/30) and the remaining +28 pt on 300. `selfcheck.py --save` exit 0 (no tool broken by this run's commits).
-
-
-
-
+`18_displacement` is still the wall: **42 of 244 Google clean, 76 of 244 LibreOffice clean, 0 refused on both.** The floor-path construct is real and large (med_dy halved on 300; three LibreOffice documents became clean), and its blocker is one Google check on one document — `59_shape_anchor` on `312_affidavit_stamp_paper`, a text-to-drawn-box relation, not a displacement. The next handle: a guard that excludes the shape-anchored paragraph, or landing the rule only where the pitch is at least the face's own box (`newspaper-2col`'s -135.3 pt says exact is wrong for a pitch longer than the box).
 
 ---
 
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 04:00 → 04:43 IST · 43 min**
+**31 Dec 2026 · slot 04:56 → running IST · 39 min**
 
 
 ## Clean count
@@ -69,7 +70,7 @@ Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-T
 | **Documents clean in Google (every applicable check)** | **42** |
 | **Clean - every check offered, derived by truthnow.py** | **42** of 244 |
 | Engine the count describes | f3653aef41a937d4 |
-| Age of that measurement | 141 min |
+| Age of that measurement | 192 min |
 | Clean across **all** engines | **42** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -103,7 +104,7 @@ Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-T
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:31 | **reverted** | 34/244 | attempt 88 (31 Dec, this run): THE DEJAVUSANS AUTO-BRANCH BOX-EXACT WITH THE LO_BOX TERM DROPPED. DocxWriter: boxExactAutoEm answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope ahead of the 9.5 pt floor; in spacing()'s AUTO branch the (LO_BOX_EM - AUTO_LINE_EM) term is dropped for tha |
+| 05:34 | **reverted** | 11/244 | attempt 89 (31 Dec, this run): THE FLOORED AUTO PITCH IS WRITTEN AS A MULTIPLE. DocxWriter.spacing(): when the AUTO branch floors w:before (pitch shorter than the reader box) it writes the whole pitch into w:line and leaves lineRule=auto; under auto both readers read w:line as 1/240ths of their own  |
 
 ## Why nothing moved, in this run's own words
 
@@ -111,6 +112,8 @@ Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-T
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -128,21 +131,18 @@ Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-T
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-12` | is there a document-visible predicate separating att | 04:43 | - | - |
-| `18_dB-11` | is there a document-level predicate (page fullness,  | 04:43 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:00 → 04:43 · 43 min |
+| Slot window | 04:56 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
-| Longest silence | **19.2 min** — from 04:12:14, after `Stage C: reading attempt 86/87 and preparing attempt 88 (auto-branch b` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **31 min of 43 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 46 |
+| Longest silence | **28.8 min** — from 05:02:51, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **31 min of 37 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -150,8 +150,8 @@ Finding: `FINDINGS/31DEC-18_DISPLACEMENT-ATT88-DEJAVUSANS-AUTO-BOX-EXACT-NO-LO-T
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **13 min** | `#########` |
-| fix - diagnose and change the engine | **19 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
+| fix - diagnose and change the engine | **31 min** | `##################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 

@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-31 04:00
+# Fixer report - 2026-12-31 04:56
 
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 04:00 → 04:43 IST · 43 min**
+**31 Dec 2026 · slot 04:56 → running IST · 40 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **42** |
 | **Clean - every check offered, derived by truthnow.py** | **42** of 244 |
 | Engine the count describes | f3653aef41a937d4 |
-| Age of that measurement | 142 min |
+| Age of that measurement | 193 min |
 | Clean across **all** engines | **42** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **76** on the engine in the tree, **76** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -47,7 +47,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:31 | **reverted** | 34/244 | attempt 88 (31 Dec, this run): THE DEJAVUSANS AUTO-BRANCH BOX-EXACT WITH THE LO_BOX TERM DROPPED. DocxWriter: boxExactAutoEm answers DejaVuSans/DejaVuSansMono at 1.215 em in the widened scope ahead of the 9.5 pt floor; in spacing()'s AUTO branch the (LO_BOX_EM - AUTO_LINE_EM) term is dropped for tha |
+| 05:34 | **reverted** | 11/244 | attempt 89 (31 Dec, this run): THE FLOORED AUTO PITCH IS WRITTEN AS A MULTIPLE. DocxWriter.spacing(): when the AUTO branch floors w:before (pitch shorter than the reader box) it writes the whole pitch into w:line and leaves lineRule=auto; under auto both readers read w:line as 1/240ths of their own  |
 
 ## Why nothing moved, in this run's own words
 
@@ -55,6 +55,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -72,21 +74,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-12` | is there a document-visible predicate separating att | 04:43 | - | - |
-| `18_dB-11` | is there a document-level predicate (page fullness,  | 04:43 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:00 → 04:43 · 43 min |
+| Slot window | 04:56 → running · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
-| Longest silence | **19.2 min** — from 04:12:14, after `Stage C: reading attempt 86/87 and preparing attempt 88 (auto-branch b` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **31 min of 43 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 46 |
+| Longest silence | **28.8 min** — from 05:02:51, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **31 min of 37 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -94,8 +93,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **13 min** | `#########` |
-| fix - diagnose and change the engine | **19 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
+| fix - diagnose and change the engine | **31 min** | `##################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
