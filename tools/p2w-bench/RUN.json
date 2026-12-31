@@ -1,13 +1,16 @@
 {
- "agents": [],
- "attempts": 1,
+ "agents": [
+  "18_displacement 47-solo constant-vs-growing census",
+  "SPACER-KNEE-SCOPE-AUDIT"
+ ],
+ "attempts": 2,
  "class": "",
  "docs_improved": 0,
- "ended": "23:55",
- "ended_ts": 1798741507.888881,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "22:17",
- "started_ts": 1798735643.9495714
+ "started": "21:58",
+ "started_ts": 1798734498.5540814
 }

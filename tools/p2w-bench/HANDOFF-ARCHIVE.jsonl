@@ -2493,3 +2493,4 @@
 {"_list": "agents", "_entry": {"id": "18_dB-08", "class": "18_displacement", "angle": "B", "question": "what is the ceiling of the untried between-rows rule-carrier family for the 50 solo-18 docs", "expected": "23:40", "deployed": "00:03", "status": "landed", "finding": "FINDINGS/ATT100-CELL-ROW-CHARGE-31DEC-agent.md", "deployed_at": "2026-12-31T00:03", "landed_at": "2026-12-31T19:56"}}
 {"_list": "notes", "_entry": {"at": "20:45", "text": "attempt 78 on 18_displacement -> reverted (1/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "20:48", "text": "agent deployed: 18_displacement / A - shape of the 50 solo-18 documents: uniform offset or ramp, and by side of the fi"}}
+{"_list": "notes", "_entry": {"at": "20:48", "text": "agent deployed: Stage D / B - is selfcheck.py a real detector or blind - import probe over all 221 tools"}}

@@ -1,7 +1,15 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 22:17 → running IST · 1h 34m**
+**31 Dec 2026 · slot 21:58 → running IST · 42 min**
 
+
+## Patches in hand
+
+| | |
+|:--|:--|
+| landed | **0** this run - attempt 103 (the attempt-102 pitch-exact face box under a document scope: tallest written w:sz <= 18 pt AND auto-dominant paragraphs) moved 19 of 244, all 19 measured in Google: 61_two_col_abstract_spanning 41/42 -> **42/42 CLEAN** (clean 45 -> 46), 0 checks lost, 0 refused - but `regress.py --check` REFUSED on two documents that lose Google fidelity without gaining a check (table-of-contents-dot-leaders runs out 17 -> 61, worst 5.80 -> 172.70 pt; 55_sidebar_box_beside_body 36 -> 37, worst 10.20 -> 10.60 pt). **Reverted**: engine 7e2fef3ec862abd5 rebuilt, 244/244 reconverted, both stores restored, regress.py --check PASS |
+| engine | **unchanged** - 7e2fef3ec862abd5 |
+| sub-agents | **2** deployed, both landed: `18_displacement 47-solo constant-vs-growing census` - 2 pure constant offsets (61 -3.36 pt, balance-sheet-two-columns-of-figures +13.44 pt), 5 constant+outliers, 5 ramps, 14 reflows, 21 scatter; **no docx-visible feature separates any group**; `SPACER-KNEE-SCOPE-AUDIT` - the 2.65 pt / 2.29x law was measured on the spacer's own empty sz=2 exact paragraph; 76 of 244 in the spacerFoldOk scope, 16 of the 47 solo-18; **59_shape_anchor has 17 subjects in scope** (table cell borders are anchors), so the scoped knee is not safe |
 
 ## Clean count
 
@@ -10,7 +18,7 @@
 | **Documents clean in Google (every applicable check)** | **45** |
 | **Clean - every check offered, derived by truthnow.py** | **45** of 244 |
 | Engine the count describes | 7e2fef3ec862abd5 |
-| Age of that measurement | 682 min |
+| Age of that measurement | 610 min |
 | Clean across **all** engines | **45** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **79** on the engine in the tree, **79** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -29,8 +37,8 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (103 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (102 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-114.18%** — mean 6.71 → 14.38 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -45,9 +53,14 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 23:45 | **reverted** | 11/244 | attempt 103 (31 Dec, this run): THE PITCH-EXACT FACE BOX SCOPED THREE WAYS. Attempt 102 (pitchExact = /beforeTw+lineTw-round(pitch*20)/ <= 2 tw after fitPage, face box where ctx.inColumn // pitchExact) moved 70 of 244: 61_two_col_abstract_spanning CLEAN, 70_magazine_drop_cap_photo_caption LOST CLEAN |
+| 21:59 | **reverted** | 70/244 | attempt 102 (31 Dec, this run): THE FACE BOX GATED BY PITCH-EXACTNESS. Attempts 97/98 widened the attempt-95 face box (autoBoxFaceEm, Arial/TNR 1.1499, boxTw=round(1.1499*halfPointsDown(size)/2*20)) from ctx.inColumn to every paragraph (84 and 125 docxml moved) and cost 4 then 3 clean documents; the |
+| 22:34 | **reverted** | 19/244 | attempt 103 (31 Dec, this run): THE PITCH-EXACT FACE BOX (attempt 102) UNDER A DOCUMENT SCOPE: tallest written w:sz <= 18 pt (WIDE_MAX_PT) AND auto-dominant (more w:lineRule=auto than exact paragraphs), both read off the first-pass bytes. Both losers of attempt 102 fall outside it: 70_magazine_drop_ |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # Why no document became clean this run
 >
@@ -56,36 +69,58 @@
 >
 > ## What the slot went to
 >
-> One real attempt, **attempt 103**, on `18_displacement` - the only class that can move the clean
-> count. It takes attempt 102's pitch-exact face box (`pitchExact = |beforeTw + lineTw - round(pitch*20)|
-> <= 2 tw` after the fit clamp in `flowFromBox`, the face box passed where `ctx.inColumn || pitchExact`)
-> and scopes it at the DOCUMENT level, one scope at a time, each built, converted (244/244) and
-> measured in Google on every document it moved:
+> One real attempt, **attempt 102**, on `18_displacement` — the only class that can move the clean
+> count (47 documents are one check from clean and every one of them fails `18_displacement` alone).
 >
-> 1. **tallest source run <= 18 pt** (`WIDE_MAX_PT`; 70 is a 34 pt drop cap, 61 is 13 pt) - 62 of 244
->    moved: `61_two_col_abstract_spanning` 41/42 -> **42/42 CLEAN**, 70 stays 42/42, but
->    `balance-sheet-and-profit-loss` 46/47 -> 45/47 (`44_header_footer`, its page-1 foot row's
->    `w:before` 530 -> 3353 tw through the page shave). regress REFUSED.
-> 2. **+ no page shaved to fit at HEAD, and the arm introduces no shave** (new `Ctx.shaveTw`, counted at
->    `shaveToFit` / `shaveEvenly` / `shaveLastGap` / `shaveFootRow`) - 19 of 244 moved, balance-sheet
->    back to 46/47, but `68_journal_wide_table_spanning` lost fidelity (runs out 59 -> 60, worst
->    55.90 -> 56.30 pt). regress REFUSED.
-> 3. **+ at most 1 table row in the source** - 11 of 244 moved, 61 CLEAN, no Google check or fidelity
->    loss anywhere, **Google clean 45 -> 46**. The LibreOffice table was then re-scored 243/243 on
->    engine `3bd8fc3cd7889061` and read `39_small_caps_letter_spacing` **DEEPENED 57.37 -> 59.03**.
->    regress REFUSED.
+> Attempts 97/98 widened the attempt-95 face box (`autoBoxFaceEm`) from the table-cell scope to every
+> paragraph and cost 4 then 3 clean documents. The 31 Dec finding `18_dB-98-GAIN-LOSS-PREDICATE` said
+> the discriminating variable is not the box but whether the engine's own pitch model
+> (`beforeTw + lineTw`) equals the pitch the page drew — a quantity the writer has at solve time.
 >
-> All three builds were reverted: `DocxWriter.java`, `benchmarks/` and state restored to HEAD, engine
+> So attempt 102 gated the face box on exactly that: `pitchExact = |beforeTw + lineTw - round(pitch*20)|
+> <= 2 tw` after `fitPage` in `flowFromBox`, and the face box passed where `ctx.inColumn || pitchExact`.
+>
+> **Measured in Google on all 70 documents it moved:** `61_two_col_abstract_spanning` 41/42 -> 42/42
+> **CLEAN**; `70_magazine_drop_cap_photo_caption` **LOST CLEAN** (42/42 -> 41/42);
+> `balance-sheet-and-profit-loss` 46/47 -> 45/47; 0 refused. Clean 45 -> 45 — a net zero that a
+> regression refuses, so the arm was reverted: `DocxWriter.java` and both stores restored, engine
 > `7e2fef3ec862abd5` rebuilt, 244/244 reconverted, `gverify.py --report` reads 244 verified / 45 clean
-> Google / 79 LibreOffice / 0 refused, `regress.py --check` PASS.
+> / 0 refused again, `regress.py --check` PASS.
+>
+> ## What two sub-agents established (read-only)
+>
+> * **A** — no docx-visible predicate separates attempt 98's 2 winners from its 3 losers; every
+> structural separator found (`w:tbl == 1` and its variants) also admits documents attempt 98 hurt.
+> * **B** — no narrow scope of `shaveToFit` or the squeeze puts 334_patent_document inside tolerance:
+> skipping the shave leaves it at -5.93 pt (2.42 x tolerance, still fails) because the shave's whole
+> contribution is 400 tw = 20.00 pt and the deficit is 21.03 pt; the remaining 155 tw is a page-level
+> squeeze scalar with no per-paragraph hook.
 >
 > ## What is left for the next run
 >
-> The arm is one document from landing: scope 3 gives Google clean 45 -> 46 with no Google regression
-> and is blocked only by `39_small_caps_letter_spacing` on the LibreOffice pixel table. 39 is max w:sz
-> 15.0, 1 table row, no shave; 61 is 13.0, 1 table row, no shave - no principled docx-visible feature
-> separates the two yet. Do not fit a fourth threshold to one document; the next question is what in
-> 39's own layout the face box moves.
+> The same pitch-exact arm with a DOCUMENT-level cap excluding a document whose tallest run is far
+> above its body size — `70` is a 34 pt drop cap over 9 pt body, `61` is 13 pt throughout, and the
+> box-exact arm already carries `WIDE_MAX_PT = 18`. Not tried this run.
+>
+>
+> # Why nothing moved: no document became clean this run
+>
+> **Stage C** (Google refused 0 of 244, LibreOffice refused 0 of 244, gate snapshot CLEAR: 68 frozen,
+> 0 still open, 107 deferred). No engine change was built this run: the slot went to measuring the one
+> document whose single failing run is a single number.
+>
+> Accounts share 13% of their significant words - a different account (the cut is 50%).
+
+## What remains
+
+* `18_displacement` still carries the 47 solo-18 documents. Attempt 103 proved the face box is right
+  on `61_two_col_abstract_spanning` and still unsafe on two documents: the next scope is a **room
+  guard** (do not spend the correction on a page whose ink is near the bottom - the 172 pt reflow of
+  table-of-contents-dot-leaders is a page-fit boundary) or a per-document total-shift cap.
+* The spacer knee (attempt 99) is not rescuable by the spacerFoldOk scope alone - the audit found
+  59_shape_anchor has 17 subjects inside it.
+* Pipeline: a sub-agent sandbox executed `round.py --claim-fixer` in its own sandbox and left a
+  phantom fixer claim that could not age out; cleared this run, logged in RUN-LOG.md, slot re-claimed.
 
 ## The txt
 
@@ -100,18 +135,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_displacement 47-solo constant-vs-growing census` | Explore | 22:38 | - | not recorded |
+| `SPACER-KNEE-SCOPE-AUDIT` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 22:17 → running · 1h 34m |
+| Slot window | 21:58 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 162 |
-| Longest silence | **30.9 min** — from 22:21:14, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **37 min of 90 = 41%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 122 |
+| Longest silence | **9.2 min** — from 22:17:20, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **24 min of 39 = 63%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -119,15 +157,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 17m** | `###################` |
-| other - not attributed to a tool | **8 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `########` |
+| fix - diagnose and change the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `##########` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **2 min** | `#` |
 
-The unattributed row is 12 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 219 to go`
-- `score-slice: slice 1 starting, 191 to go`
+- `18_displacement -> reverted`
+- `fixer released`
+- `heartbeat from a run that does not hold fixer: attempt 103 reverted; writing finding and report`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
