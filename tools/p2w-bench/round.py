@@ -1670,10 +1670,14 @@ def claim(name):
         # possible failure mode for this line: the next step for a relay that believes the slot is
         # taken is to stand down. The six files below are the ones the tools in this directory write;
         # they are state, they are never an engine change, and they belong in the claim commit.
-        _state = " ".join("tools/p2w-bench/" + f for f in (
+        # ONLY THE FILES THAT EXIST. `git add -- a b MISSING` stages NOTHING and exits non-zero, so
+        # one absent name in this list (PROGRESS.md is absent in this tree, measured 31 Dec) made
+        # the whole add a no-op and the commit that followed commit nothing. 2>/dev/null hid it.
+        _state = " ".join(p for p in ("tools/p2w-bench/" + f for f in (
             "ROUND.json", "RUN.json", "TIMELINE.jsonl", "TRACE.md", "RUN-LOG.md",
             "HANDOFF.json", "HANDOFF.md", "ATTEMPTS.json", "ATTEMPTS.json.bak",
             "CLASS-HISTORY.jsonl", "HANDOFF-ARCHIVE.jsonl", "PROGRESS.md", "BLOCKERS.md"))
+            if os.path.exists(p))
         sh("git add -- %s 2>/dev/null" % _state, timeout=60)
         sh("git -c user.email=320240581+Onyx-Node@users.noreply.github.com -c user.name=Onyx-Node "
            "commit -q -m 'claim: %s' 2>/dev/null" % name, timeout=90)
@@ -1686,6 +1690,38 @@ def claim(name):
         # CLASS-HISTORY.jsonl and HANDOFF-ARCHIVE.jsonl, none of which were on the list.
         r = sh("git -c rebase.autostash=true pull -q --rebase origin main && git push -q origin main",
                timeout=120)
+        if r[0] != 0:
+            # A REBASE OVER ORIGIN'S ROUND.json CONFLICTS WHENEVER ORIGIN MOVED IT, AND A RELEASE
+            # COMMIT ALWAYS MOVES IT. Measured 31 Dec 2026 09:04 IST, this slot: origin/main's tip
+            # was "release: fixer frees the slot" (it rewrote fixer_started and fixer_last_beat)
+            # and this claim's commit rewrote the same two lines. The first push was rejected, the
+            # retry's `git rebase origin/main` conflicted and aborted, and this block's
+            # `pull --rebase` conflicted again - so the run printed "the claim never reached
+            # origin ... Standing down" on a slot NOBODY HELD (origin said fixer_started 0). A
+            # release is the normal end of every fixer run, so the claim that follows one is the
+            # normal case, not an accident. So: take ORIGIN's ROUND.json as the base, put THIS
+            # run's claim stamp back on top of it, reset onto origin/main and push. The rival
+            # check above has already proved no other run holds the slot.
+            # The failed `pull --rebase` above leaves the rebase IN PROGRESS (UU ROUND.json), and
+            # a reset inside it does not do what it says - abort it first.
+            sh("git -c core.hooksPath=/dev/null rebase --abort >/dev/null 2>&1", timeout=60)
+            _o = _remote_json()
+            if _o and s.get(key):
+                _o[key] = s[key]
+                if name == "fixer" and isinstance(_o.get("fixer"), dict):
+                    _o["fixer"]["agents"] = list((s.get("fixer") or {}).get("agents") or [])
+                save(_o)
+                s = _o
+                sh("git fetch -q origin main && git reset -q --mixed origin/main", timeout=120)
+                # `reset origin/main` can leave HEAD detached (the failed rebase above does it),
+                # and `git push origin main` then pushes the OLD main branch, which is rejected
+                # with "Note about fast-forwards" - measured in a test clone, 31 Dec. So put
+                # HEAD on main at the reset commit first; the worktree is untouched.
+                sh("git checkout -q -B main HEAD", timeout=60)
+                sh("git add -- %s 2>/dev/null" % _state, timeout=60)
+                sh("git -c user.email=320240581+Onyx-Node@users.noreply.github.com "
+                   "-c user.name=Onyx-Node commit -q -m 'claim: %s' 2>/dev/null" % name, timeout=90)
+                r = sh("git push -q origin main", timeout=120)
         if r[0] != 0:
             print("%s - the claim never reached origin (%s). Standing down rather than working a "
                   "slot the other run cannot see." % (name, (r[1] or "").strip().splitlines()[-1][:160]

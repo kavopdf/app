@@ -1,5 +1,3 @@
-| 25 Dec 09:08 | fixer | slot claimed - fixer running |
-| 25 Dec 09:08 | fixer | slot claimed - fixer running |
 | 25 Dec 09:26 | fixer | slot claimed - fixer running |
 | 25 Dec 09:26 | fixer | slot claimed - fixer running |
 | 25 Dec 09:26 | fixer | slot claimed - fixer running |
@@ -198,3 +196,5 @@
 | 31 Dec 07:22 | fixer | slot claimed - fixer running |
 | 31 Dec 07:55 | fixer | attempt 18_displacement -> reverted (30/? moved) |
 | 31 Dec 08:53 | fixer | attempt 18_displacement -> kept (10/? moved) |
+| 31 Dec 09:04 | fixer | slot claimed - fixer running |
+| 31 Dec 09:33 | fixer | attempt 18_displacement -> reverted (8/244 moved) |
