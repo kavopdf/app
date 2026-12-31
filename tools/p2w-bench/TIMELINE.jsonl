@@ -14974,3 +14974,4 @@
 {"t": 1798752652.201921, "ist": "03:00:52", "ev": "beat", "d": "stage C open (google 46/244 clean, 0 refused both); reading 18_displacement solo-46 evidence"}
 {"t": 1798753952.5778003, "ist": "03:22:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798753984.5301533, "ist": "03:23:04", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798754105.1068525, "ist": "03:25:05", "ev": "beat", "d": "attempt 108 finding committed and pushed; running selfcheck revert leg"}
