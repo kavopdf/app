@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 04:56 |
-| ended | still running |
-| how it ended | - |
+| ended | 05:39 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-08 | 18_displacement | A | does dropping the 9.5pt floor in the AUTO branch of the box-exact arm  | 15:51 | 15:40 | landed | FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md |
-| 18_dB-06 | 18_displacement | B | audit the attempt 71 landing against the store and the gates | 15:51 | 15:40 | landed | FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md |
 | 18_dA-01 | 18_displacement | A | which face carries the out-of-tolerance runs of the 50 solo-18 documen | 16:45 | 16:23 | running |  |
 | 18_dB-01 | 18_displacement | B | why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch | 16:45 | 16:25 | running |  |
 | 18_dA-09 | 18_displacement | A | census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragrap | 17:49 | 17:35 | done | FINDINGS/18_dA-09-CENSUS-OF-THE-41-SOLO-18-DOCS-30DEC-agent.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dB-10 | 18_displacement | B | what is the blast radius of widening the auto-branch box-exact face ta | 02:47 | 02:05 | running |  |
 | 18_dA-12 | 18_displacement | A | is there a document-visible predicate separating attempt 86's two lose | 04:43 | 04:15 | running |  |
 | 18_dB-11 | 18_displacement | B | is there a document-level predicate (page fullness, max font, anchors) | 04:43 | 04:55 | running |  |
+| 18_dA-13 | 18_displacement | A | decompose 300_prescription_rx's remaining +28.4 pt after attempt 88 an | 05:40 | 05:10 | running |  |
+| 18_dB-05 | 18_displacement | B | risk check of writing lineRule=exact on the AUTO floor path (census, L | 05:40 | 05:20 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:01` agent landed: 18_displacement / B -> FINDINGS/30DEC-SPACER-CENSUS-50-SOLO-18.csv
-- `20:45` attempt 78 on 18_displacement -> reverted (1/244 moved)
 - `20:48` agent deployed: 18_displacement / A - shape of the 50 solo-18 documents: uniform offset or ramp, and by side of the fi
 - `20:48` agent deployed: Stage D / B - is selfcheck.py a real detector or blind - import probe over all 221 tools
 - `21:50` agent deployed: 18_displacement / A - what makes the floored auto line's advance cascade, and the coupled model fix
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:43` agent deployed: 18_displacement / A - is there a document-visible predicate separating attempt 86's two losers (300_pr
 - `04:43` agent deployed: 18_displacement / B - is there a document-level predicate (page fullness, max font, anchors) separatin
 - `05:34` attempt 87 on 18_displacement -> reverted (11/244 moved)
+- `05:40` agent deployed: 18_displacement / A - decompose 300_prescription_rx's remaining +28.4 pt after attempt 88 and name the
+- `05:40` agent deployed: 18_displacement / B - risk check of writing lineRule=exact on the AUTO floor path (census, LO auto vs 
 
 ## Where the rest of the state lives
 
