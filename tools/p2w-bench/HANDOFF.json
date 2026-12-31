@@ -276,11 +276,6 @@
  "context": "Stage C open (Google refused 0, LO refused 0, snapshot CLEAR). Google clean 45, LO 79, txt 243. Attempt 97: attempt-95 face-box construct widened from ctx.inColumn to all paragraphs -> 84 docxml moved, 84 measured in Google (release p2w-att96-scope-31dec, suffix att96scope): 61_two_col_abstract_spanning CLEAN, but 70 lost clean and balance-sheet-and-profit-loss, landscape-page-inside-portrait-document, newspaper-2col-fullwidth-headline each lost a check. Reverted; engine 7e2fef3ec862abd5. Next: probe Google's TNR line box per w:sz; the face table (DejaVuSerif 1.2002/DejaVuSans 1.215) is supported by out_runs slope on 301/302/303/342/374 but refuted on 316/370/365 - not yet landed.",
  "history": [
   {
-   "at": "03:08",
-   "how": "released",
-   "plan": ""
-  },
-  {
    "at": "04:33",
    "how": "released",
    "plan": ""
@@ -373,6 +368,11 @@
   {
    "at": "00:03",
    "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "03:33",
+   "how": "released",
    "plan": ""
   }
  ],
@@ -631,7 +631,7 @@
  "plan": "",
  "run": {
   "started": "02:00",
-  "ended": null,
-  "ended_how": null
+  "ended": "03:33",
+  "ended_how": "released"
  }
 }
