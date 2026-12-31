@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 92,
+  "attempts": 93,
   "first_seen": null,
   "history": [
    {
@@ -1184,10 +1184,15 @@
     "outcome": "reverted",
     "reason": "attempt 93 (31 Dec, this run): THE AUTO CONSTRUCT'S BOX IS THE SIZE THE RUN IS WRITTEN AT. spacing() auto branch charged boxTw = round(AUTO_LINE_EM*size*20) with the PDF's size while the run carries w:sz floored to half points (halfPointsDown: 8.8 -> 17 = 8.5 pt), so Google - which lays 1.1499 em of the w:sz it was given - advanced (1.15*size - 1.1499*written) short per line (0.346 pt at 8.8->8.5) and the deficit accumulated down the column. Change: boxTw = round(AUTO_LINE_EM*halfPointsDown(size)/2*20). Built (engine e31482fee13cbe04), 244 converted, 68 of 244 word/document.xml moved, ALL 68 measured in Google and LibreOffice (release p2w-att93-boxsz-31dec, suffix att93boxsz). RESULT: 27_two_column_left_short_txtpos n_out 12 -> 0 (worst 5.3 -> 2.9) and 61_two_col_abstract_spanning n_out 26 -> 0 (worst 8.6 -> 2.7) BOTH 41/42 -> 42/42 CLEAN; +23_line_pitch on 34_monospace_document, +26_text_overlap on academic-paper-ieee-2col-abstract, +23_line_pitch on table-inside-two-column-page. COSTS: 315_gazette_notification 42/42 -> 41/42 (med 0.6 -> 2.2, n_out 0 -> 15: its face is DejaVuSerif, Google box 1.2002 em, so HEAD's 1.15*6.8 accidentally equalled 1.2002*6.5 and the correction breaks it), 70_magazine_drop_cap_photo_caption 42/42 -> 41/42 (one paragraph crossed into the floor branch, w:line 208 -> 240), and 44_header_footer lost on balance-sheet-and-profit-loss and landscape-page-inside-portrait-document, 46_text_crossing_rule lost on newspaper-2col-fullwidth-headline. Clean 44 -> 44. 0 page-count refusals. Refuted as landable and reverted: the engine, the corpus and the store are back at HEAD 9a9320bcf5d05b07.",
     "total": 244
+   },
+   {
+    "at": "2026-12-31 11:29",
+    "outcome": "reverted",
+    "reason": "attempt 94 (31 Dec, this run): THE TABLE SPACER'S EXACT LINE IS CHARGED 2.29x ITS DECLARATION, NOT 21.6% - the model DocxWriter.java:10433 and SPACER_SPEND_FRAC are calibrated on. (a) One live Google render of a synthetic probe (release p2w-att94-spacerprobe-31dec, suffix att94spacer, export kept at /scratch/work/exp/spacerprobe__att94spacer.pdf, LibreOffice render beside it): w:before is charged 1:1 exactly (158 tw = 7.90 pt at both line values) and the exact-line box is max(2.65 pt, 2.29 x declared pt) - line 69 tw -> 7.59 pt, line 47 tw -> 5.17, line 1 tw -> 2.65, auto 240 -> 2.65, auto 200 -> 2.21. LibreOffice honours the declaration to the twip. The engine's formula predicts 0.744 pt at L=69 and 0.155 at L=1: 10.6x low, and right only for lineRule=auto. (b) Sub-agent 1 confirmed the same law on five real documents by moving the spacer gap into w:after of the preceding paragraph and rendering both arms: 303 declared 11.35 charged 15.79, 342 7.80 -> 10.83, 320 11.85 -> 16.48, 301 17.85 -> 24.81, 325 12.90 -> 17.93 - over-charge = 1.29 x the line the engine wrote (0.30 G). The w:after move removes the floor on all five and is LibreOffice-neutral (+0.00 pt), but 18_displacement clears on none (5.1-13.8 pt of median drift left) and 342_packing_list LOSES 59_shape_anchor -> not landable. (c) Sub-agent 2: no docx-visible or source-visible predicate separates the 6 documents that lose 59_shape_anchor under a spacer fold from the 73 that keep it - 26 numeric, 13 boolean and every pairwise threshold tested, 0 found; the loser depends on a per-run Google-render dy, not a byte. So the fold cannot be widened from the .docx and its gain is capped at the 10 documents attempt 91b already moves. (d) Also refuted by one live render: the 31 Dec sub-agent claim that Google adds the Heading1/2/3 STYLE w:spacing (300 tw = 303's exact 15.00 pt) on top of a direct before=0 after=0 - zeroing the three heading styles' w:before/w:after in word/styles.xml leaves 303's Google render identical (gdisp mean|dy| 8.19, median 12.77, max 13.98 on both, +0.00 pt). Nothing landed: engine 9a9320bcf5d05b07 unchanged, 0 of 244 word/document.xml moved, store untouched, Google clean 44 of 244, LibreOffice 77 of 244, refused 0/0. Finding FINDINGS/31DEC-18_DISPLACEMENT-ATT94-SPACER-EXACT-LINE-IS-2.29X-NOT-21.6PCT-31DEC-fixer.md"
    }
   ],
   "last": "31 Dec 10:38",
-  "last_attempt": "2026-12-31T01:32Z",
+  "last_attempt": "2026-12-31T05:59Z",
   "last_engine": "95de26cc5",
   "last_moved": 68,
   "last_moved_from": "google",
@@ -1284,6 +1289,7 @@
    "reverted",
    "reverted",
    "kept",
+   "reverted",
    "reverted",
    "reverted"
   ],
