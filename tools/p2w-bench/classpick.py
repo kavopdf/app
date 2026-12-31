@@ -1072,6 +1072,18 @@ def _pending():
     return len(act), dec, head
 
 
+TXT_GOAL_CLEAN = 243   # OWNERSHIP.md 0: 243 of 244 documents clean on the .txt checks
+
+
+def _txt_clean():
+    """(clean, scored) from txt/STATE-TXT.json, or (None, None) when it cannot be read."""
+    try:
+        d = load(os.path.join(HERE, "txt", "STATE-TXT.json"), {})
+        return int(d.get("clean")), int(d.get("scored"))
+    except Exception:
+        return None, None
+
+
 def decide():
     """Return (class, why, new_state). Alternates the two halves, run about.
 
@@ -1183,6 +1195,15 @@ def decide():
     fmt = rot.get("next") or "docx"
     if fmt not in ("docx", "txt"):
         fmt = "docx"
+    # THE .TXT HALF HAS ITS OWN GOAL AND IT IS MET. OWNERSHIP.md 0: 243 of 244 on each of the three
+    # measurements. Measured 31 Dec 2026: txt clean 243 of 244 (txt/STATE-TXT.json), and classpick
+    # still suggested t18_structure (2 documents, .txt) because the rotation spends every fourth
+    # slot on the .txt whatever its count - a quarter of the fixer's slots on a half that cannot
+    # move the goal, while the .docx stood at 43 of 244. A half at its goal is not work.
+    _tc, _ts = _txt_clean()
+    _txt_done = bool(_tc is not None and _ts and _tc >= TXT_GOAL_CLEAN)
+    if fmt == "txt" and _txt_done:
+        fmt = "docx"
 
     sub = rot.get(fmt) or {}
     cls, why, newsub = _pick(fmt, sub, dead)
@@ -1241,7 +1262,11 @@ def decide():
     state["exhausted"] = _rot_dead
     if cls:
         state[fmt] = {"class": cls, "since": (newsub or {}).get("since") or now_str()}
-        why = why + " | next run: the .%s half" % other
+        if _txt_done:
+            why = why + (" | next run: the .docx half - the .txt half is at its goal "
+                         "(%d of 244 clean)" % TXT_GOAL_CLEAN)
+        else:
+            why = why + " | next run: the .%s half" % other
     return cls, why, state
 
 

@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-31T00:40:53",
- "engine": "625ab668d+439bdf1a20",
+ "ran_at": "2026-12-31T03:20:08",
+ "engine": "d3d5ece23+08f4a3d772",
  "layers": {
   "ground_truth": {
    "status": "pass",
@@ -33,9 +33,9 @@
   }
  },
  "signatures": [
-  "[00:44:04]   content-loss    23 docs  median share@1px  67.1%",
-  "[00:44:04]   displacement   106 docs  median share@1px  40.0%",
-  "[00:44:04]   clean           82 docs  median share@1px  20.7%"
+  "[03:21:44]   content-loss    23 docs  median share@1px  67.1%",
+  "[03:21:44]   displacement   106 docs  median share@1px  40.0%",
+  "[03:21:44]   clean           82 docs  median share@1px  20.7%"
  ],
  "round": 1,
  "ratchet": {
@@ -43,14 +43,7 @@
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [
-   {
-    "document": "53_single_space_body_15_headings",
-    "was": 13.1,
-    "now": 0.0,
-    "delta": -13.1
-   }
-  ],
+  "improvements": [],
   "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],

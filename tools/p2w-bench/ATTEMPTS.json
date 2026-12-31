@@ -1177,6 +1177,14 @@
     "outcome": "reverted",
     "reason": "attempt 91 (31 Dec, this run): THE SPACER FOLD SCOPED TO DOCUMENTS WHOSE SHAPES ARE ALL HAIRLINES. Attempt 90's fold (spacer before = spacerTw-1, line = 1; Google charges the exact line at 1.49x, measured 31 Dec on 303) lost 59_shape_anchor on 306 because a fold moves flow text relative to a page-anchored drawn box. A document whose every wp:extent is <= 2 pt has no shape that can enclose text, so 59 has no subject there: DocxWriter.write() reads hasTextBoxShape(first-pass xml) and rebuilds with the fold on; every other document is byte-identical to HEAD (-Dp2w.spacerfold=0 turns it off). Built, 244 converted, 30 of 244 word/document.xml moved, ALL 30 rendered in Google and LibreOffice (release p2w-att91-spacerfold-hairline-31dec, suffix att91hairfold). Google: 29_dot_leaders_txtpos 41/42 -> 42/42 CLEAN (clean 43 -> 44); 3 checks gained (74 +43_within_10pt_x, table-across-page-break-repeated-header +59_shape_anchor); 0 checks lost in Google or LO; 0 refused. regress.py --check REFUSED: 3 documents lose Google fidelity without gaining a check - eq-fraction-03 runs out 74->75, form16-part-b 98->99, table-with-no-header-row 196->200. No docx-visible predicate separates 29 (shift 7.08 pt, 1 spacer, 29 paras) from the three (6.71/7.45/5.51 pt, 1-2 spacers, 66-214 paras). Reverted: source and store restored, corpus reconverted to 6ba4baa7553355bf, gverify 43 clean / 0 refused, regress PASS.",
     "total": null
+   },
+   {
+    "at": "31 Dec 08:53",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 10,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": null
    }
   ],
   "last": "31 Dec 07:54",
@@ -1279,7 +1287,7 @@
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
-  "pending_moved": 20,
+  "pending_moved": 10,
   "ratchet_at": "29 Dec 20:34",
   "ratchet_docs": 0,
   "reason": "attempt 91 (31 Dec, this run): THE SPACER FOLD SCOPED TO DOCUMENTS WHOSE SHAPES ARE ALL HAIRLINES. Attempt 90's fold (spacer before = spacerTw-1, line = 1; Google charges the exact line at 1.49x, measured 31 Dec on 303) lost 59_shape_anchor on 306 because a fold moves flow text relative to a page-anchored drawn box. A document whose every wp:extent is <= 2 pt has no shape that can enclose text, so 59 has no subject there: DocxWriter.write() reads hasTextBoxShape(first-pass xml) and rebuilds with the fold on; every other document is byte-identical to HEAD (-Dp2w.spacerfold=0 turns it off). Built, 244 converted, 30 of 244 word/document.xml moved, ALL 30 rendered in Google and LibreOffice (release p2w-att91-spacerfold-hairline-31dec, suffix att91hairfold). Google: 29_dot_leaders_txtpos 41/42 -> 42/42 CLEAN (clean 43 -> 44); 3 checks gained (74 +43_within_10pt_x, table-across-page-break-repeated-header +59_shape_anchor); 0 checks lost in Google or LO; 0 refused. regress.py --check REFUSED: 3 documents lose Google fidelity without gaining a check - eq-fraction-03 runs out 74->75, form16-part-b 98->99, table-with-no-header-row 196->200. No docx-visible predicate separates 29 (shift 7.08 pt, 1 spacer, 29 paras) from the three (6.71/7.45/5.51 pt, 1-2 spacers, 66-214 paras). Reverted: source and store restored, corpus reconverted to 6ba4baa7553355bf, gverify 43 clean / 0 refused, regress PASS.",

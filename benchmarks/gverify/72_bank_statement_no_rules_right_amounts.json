@@ -2,8 +2,8 @@
  "name": "72_bank_statement_no_rules_right_amounts",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:11:54",
- "docxml": "9b7ba2b49c3be85637a3f4a3d83ba4db3605c63c89c9737b1ea7d646d98bba38",
+ "at": "2026-12-31T02:42:50",
+ "docxml": "650da82d23f7bbe3760d5c538531ada38d8b035a4c4fb5f006e088755c292a4d",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -13,8 +13,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 21.5,
-  "worst_dy": 50.6,
+  "med_dy": 17.1,
+  "worst_dy": 46.2,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -27,254 +27,254 @@
     "n_out": 73,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 50.57,
-    "worst_over_tolerance": 16.8
+    "worst_pt": 46.18,
+    "worst_over_tolerance": 15.34
    }
   ],
   "n_out": 73,
   "out_runs": [
    {
-    "abs_pt": 50.57,
-    "dy": 50.57,
+    "abs_pt": 46.18,
+    "dy": 46.18,
     "size": 8.6,
     "text": "10,53,042.55"
    },
    {
-    "abs_pt": 33.57,
-    "dy": 33.57,
+    "abs_pt": 29.18,
+    "dy": 29.18,
     "size": 8.6,
     "text": "30-06-2025"
    },
    {
-    "abs_pt": 33.57,
-    "dy": 33.57,
+    "abs_pt": 29.18,
+    "dy": 29.18,
     "size": 8.6,
     "text": "Closing balance"
    },
    {
-    "abs_pt": 32.3,
-    "dy": 32.3,
+    "abs_pt": 27.91,
+    "dy": 27.91,
     "size": 8.6,
     "text": "25-06-2025"
    },
    {
-    "abs_pt": 32.3,
-    "dy": 32.3,
+    "abs_pt": 27.91,
+    "dy": 27.91,
     "size": 8.6,
     "text": "RTGS CR \u2014 Sree Balaji Electricals"
    },
    {
-    "abs_pt": 32.3,
-    "dy": 32.3,
+    "abs_pt": 27.91,
+    "dy": 27.91,
     "size": 8.6,
     "text": "1,42,000.00"
    },
    {
-    "abs_pt": 31.02,
-    "dy": 31.02,
+    "abs_pt": 26.63,
+    "dy": 26.63,
     "size": 8.6,
     "text": "18-06-2025"
    },
    {
-    "abs_pt": 31.02,
-    "dy": 31.02,
+    "abs_pt": 26.63,
+    "dy": 26.63,
     "size": 8.6,
     "text": "Processing fee \u2014 cheque return"
    },
    {
-    "abs_pt": 31.02,
-    "dy": 31.02,
+    "abs_pt": 26.63,
+    "dy": 26.63,
     "size": 8.6,
     "text": "590.00"
    },
    {
-    "abs_pt": 31.02,
-    "dy": 31.02,
+    "abs_pt": 26.63,
+    "dy": 26.63,
     "size": 8.6,
     "text": "9,11,042.55"
    },
    {
-    "abs_pt": 30.38,
-    "dy": 30.38,
+    "abs_pt": 25.99,
+    "dy": 25.99,
     "size": 8.0,
     "text": "Statement of account without drawn rules"
    },
    {
-    "abs_pt": 30.15,
-    "dy": 30.15,
+    "abs_pt": 25.75,
+    "dy": 25.75,
     "size": 8.6,
     "text": "Total debits: Rs. 7,32,410.00      Total"
    },
    {
-    "abs_pt": 29.75,
-    "dy": 29.75,
+    "abs_pt": 25.36,
+    "dy": 25.36,
     "size": 8.6,
     "text": "11-06-2025"
    },
    {
-    "abs_pt": 29.75,
-    "dy": 29.75,
+    "abs_pt": 25.36,
+    "dy": 25.36,
     "size": 8.6,
     "text": "Cheque 447107 \u2014 Anand Traders"
    },
    {
-    "abs_pt": 29.75,
-    "dy": 29.75,
+    "abs_pt": 25.36,
+    "dy": 25.36,
     "size": 8.6,
     "text": "88,240.00"
    },
    {
-    "abs_pt": 29.75,
-    "dy": 29.75,
+    "abs_pt": 25.36,
+    "dy": 25.36,
     "size": 8.6,
     "text": "9,11,632.55"
    },
    {
-    "abs_pt": 28.48,
-    "dy": 28.48,
+    "abs_pt": 24.08,
+    "dy": 24.08,
     "size": 8.6,
     "text": "04-06-2025"
    },
    {
-    "abs_pt": 28.48,
-    "dy": 28.48,
+    "abs_pt": 24.08,
+    "dy": 24.08,
     "size": 8.6,
     "text": "NEFT CR \u2014 Sri Lakshmi Fabrics"
    },
    {
-    "abs_pt": 28.48,
-    "dy": 28.48,
+    "abs_pt": 24.08,
+    "dy": 24.08,
     "size": 8.6,
     "text": "2,50,000.00"
    },
    {
-    "abs_pt": 28.48,
-    "dy": 28.48,
+    "abs_pt": 24.08,
+    "dy": 24.08,
     "size": 8.6,
     "text": "9,99,872.55"
    },
    {
-    "abs_pt": 27.2,
-    "dy": 27.2,
+    "abs_pt": 22.81,
+    "dy": 22.81,
     "size": 8.6,
     "text": "27-05-2025"
    },
    {
-    "abs_pt": 27.2,
-    "dy": 27.2,
+    "abs_pt": 22.81,
+    "dy": 22.81,
     "size": 8.6,
     "text": "Cheque 447106 \u2014 Karnataka Power Transmis"
    },
    {
-    "abs_pt": 27.2,
-    "dy": 27.2,
+    "abs_pt": 22.81,
+    "dy": 22.81,
     "size": 8.6,
     "text": "1,12,480.00"
    },
    {
-    "abs_pt": 27.2,
-    "dy": 27.2,
+    "abs_pt": 22.81,
+    "dy": 22.81,
     "size": 8.6,
     "text": "7,49,872.55"
    },
    {
-    "abs_pt": 25.93,
-    "dy": 25.93,
+    "abs_pt": 21.54,
+    "dy": 21.54,
     "size": 8.6,
     "text": "21-05-2025"
    },
    {
-    "abs_pt": 25.93,
-    "dy": 25.93,
+    "abs_pt": 21.54,
+    "dy": 21.54,
     "size": 8.6,
     "text": "RTGS CR \u2014 Kaveri Grameena Bank"
    },
    {
-    "abs_pt": 25.93,
-    "dy": 25.93,
+    "abs_pt": 21.54,
+    "dy": 21.54,
     "size": 8.6,
     "text": "1,00,000.00"
    },
    {
-    "abs_pt": 25.93,
-    "dy": 25.93,
+    "abs_pt": 21.54,
+    "dy": 21.54,
     "size": 8.6,
     "text": "8,62,352.55"
    },
    {
-    "abs_pt": 24.65,
-    "dy": 24.65,
+    "abs_pt": 20.26,
+    "dy": 20.26,
     "size": 8.6,
     "text": "14-05-2025"
    },
    {
-    "abs_pt": 24.65,
-    "dy": 24.65,
+    "abs_pt": 20.26,
+    "dy": 20.26,
     "size": 8.6,
     "text": "Cheque 447105 \u2014 Vijaya Prakash and Assoc"
    },
    {
-    "abs_pt": 24.65,
-    "dy": 24.65,
+    "abs_pt": 20.26,
+    "dy": 20.26,
     "size": 8.6,
     "text": "35,400.00"
    },
    {
-    "abs_pt": 24.65,
-    "dy": 24.65,
+    "abs_pt": 20.26,
+    "dy": 20.26,
     "size": 8.6,
     "text": "7,62,352.55"
    },
    {
-    "abs_pt": 23.38,
-    "dy": 23.38,
+    "abs_pt": 18.99,
+    "dy": 18.99,
     "size": 8.6,
     "text": "09-05-2025"
    },
    {
-    "abs_pt": 23.38,
-    "dy": 23.38,
+    "abs_pt": 18.99,
+    "dy": 18.99,
     "size": 8.6,
     "text": "Interest credit \u2014 OD account"
    },
    {
-    "abs_pt": 23.38,
-    "dy": 23.38,
+    "abs_pt": 18.99,
+    "dy": 18.99,
     "size": 8.6,
     "text": "6,842.00"
    },
    {
-    "abs_pt": 23.38,
-    "dy": 23.38,
+    "abs_pt": 18.99,
+    "dy": 18.99,
     "size": 8.6,
     "text": "7,97,752.55"
    },
    {
-    "abs_pt": 22.1,
-    "dy": 22.1,
+    "abs_pt": 17.71,
+    "dy": 17.71,
     "size": 8.6,
     "text": "02-05-2025"
    },
    {
-    "abs_pt": 22.1,
-    "dy": 22.1,
+    "abs_pt": 17.71,
+    "dy": 17.71,
     "size": 8.6,
     "text": "Cheque 447104 \u2014 Bharat Agencies"
    },
    {
-    "abs_pt": 22.1,
-    "dy": 22.1,
+    "abs_pt": 17.71,
+    "dy": 17.71,
     "size": 8.6,
     "text": "4,13,800.00"
    },
    {
-    "abs_pt": 22.1,
-    "dy": 22.1,
+    "abs_pt": 17.71,
+    "dy": 17.71,
     "size": 8.6,
     "text": "7,90,910.55"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "9a9320bcf5d05b07",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

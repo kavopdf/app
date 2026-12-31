@@ -2,8 +2,8 @@
  "name": "landscape-page-inside-portrait-document",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:09:20",
- "docxml": "5be325745599b775bf222275b492b45e5d686458b03d4c1ccfbe5a5f2b9dd9c8",
+ "at": "2026-12-31T02:43:10",
+ "docxml": "4b02d78b7b394cf8373092fe595b87c7e86cbb27f6ab77aeaa2aefaed0bfcbd8",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -12,8 +12,8 @@
  "want": 3,
  "pages": 3,
  "displacement": {
-  "med_dy": 9.7,
-  "worst_dy": 76.6,
+  "med_dy": 6.3,
+  "worst_dy": 80.0,
   "med_dx": 0.5,
   "bad_pages": [
    1,
@@ -27,8 +27,8 @@
     "n_out": 90,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 76.64,
-    "worst_over_tolerance": 31.1
+    "worst_pt": 80.0,
+    "worst_over_tolerance": 32.47
    },
    {
     "page": 3,
@@ -43,247 +43,247 @@
   "n_out": 92,
   "out_runs": [
    {
-    "abs_pt": 76.64,
-    "dy": -76.64,
+    "abs_pt": 80.0,
+    "dy": -80.0,
     "size": 7.4,
     "text": "2"
    },
    {
-    "abs_pt": 76.2,
-    "dy": -76.2,
+    "abs_pt": 79.56,
+    "dy": -79.56,
     "size": 7.0,
     "text": "Voltage drop is computed at full load on"
    },
    {
-    "abs_pt": 32.83,
-    "dy": 32.83,
+    "abs_pt": 29.47,
+    "dy": 29.47,
     "size": 7.4,
     "text": "Within limit"
    },
    {
-    "abs_pt": 14.43,
-    "dy": 14.43,
+    "abs_pt": 11.07,
+    "dy": 11.07,
     "size": 7.4,
     "text": "10"
    },
    {
-    "abs_pt": 14.43,
-    "dy": 14.43,
+    "abs_pt": 11.07,
+    "dy": 11.07,
     "size": 7.4,
     "text": "DG back-up to main panel"
    },
    {
-    "abs_pt": 14.43,
-    "dy": 14.43,
+    "abs_pt": 11.07,
+    "dy": 11.07,
     "size": 7.4,
     "text": "Incomer 2"
    },
    {
-    "abs_pt": 14.43,
-    "dy": 14.43,
+    "abs_pt": 11.07,
+    "dy": 11.07,
     "size": 7.4,
     "text": "4C x 120 sq mm"
    },
    {
-    "abs_pt": 14.43,
-    "dy": 14.43,
+    "abs_pt": 11.07,
+    "dy": 11.07,
     "size": 7.4,
     "text": "36"
    },
    {
-    "abs_pt": 14.43,
-    "dy": 14.43,
+    "abs_pt": 11.07,
+    "dy": 11.07,
     "size": 7.4,
     "text": "1.4"
    },
    {
-    "abs_pt": 14.43,
-    "dy": 14.43,
+    "abs_pt": 11.07,
+    "dy": 11.07,
     "size": 7.4,
     "text": "150"
    },
    {
-    "abs_pt": 13.68,
-    "dy": 13.68,
+    "abs_pt": 10.32,
+    "dy": 10.32,
     "size": 7.4,
     "text": "9"
    },
    {
-    "abs_pt": 13.68,
-    "dy": 13.68,
+    "abs_pt": 10.32,
+    "dy": 10.32,
     "size": 7.4,
     "text": "Fire pump circuit"
    },
    {
-    "abs_pt": 13.68,
-    "dy": 13.68,
+    "abs_pt": 10.32,
+    "dy": 10.32,
     "size": 7.4,
     "text": "Dedicated"
    },
    {
-    "abs_pt": 13.68,
-    "dy": 13.68,
+    "abs_pt": 10.32,
+    "dy": 10.32,
     "size": 7.4,
     "text": "4C x 25 sq mm"
    },
    {
-    "abs_pt": 13.68,
-    "dy": 13.68,
+    "abs_pt": 10.32,
+    "dy": 10.32,
     "size": 7.4,
     "text": "74"
    },
    {
-    "abs_pt": 13.68,
-    "dy": 13.68,
+    "abs_pt": 10.32,
+    "dy": 10.32,
     "size": 7.4,
     "text": "2.0"
    },
    {
-    "abs_pt": 13.68,
-    "dy": 13.68,
+    "abs_pt": 10.32,
+    "dy": 10.32,
     "size": 7.4,
     "text": "22"
    },
    {
-    "abs_pt": 12.93,
-    "dy": 12.93,
+    "abs_pt": 9.57,
+    "dy": 9.57,
     "size": 7.4,
     "text": "8"
    },
    {
-    "abs_pt": 12.93,
-    "dy": 12.93,
+    "abs_pt": 9.57,
+    "dy": 9.57,
     "size": 7.4,
     "text": "Yard lighting circuit"
    },
    {
-    "abs_pt": 12.93,
-    "dy": 12.93,
+    "abs_pt": 9.57,
+    "dy": 9.57,
     "size": 7.4,
     "text": "Feeder 5"
    },
    {
-    "abs_pt": 12.93,
-    "dy": 12.93,
+    "abs_pt": 9.57,
+    "dy": 9.57,
     "size": 7.4,
     "text": "3C x 10 sq mm"
    },
    {
-    "abs_pt": 12.93,
-    "dy": 12.93,
+    "abs_pt": 9.57,
+    "dy": 9.57,
     "size": 7.4,
     "text": "210"
    },
    {
-    "abs_pt": 12.93,
-    "dy": 12.93,
+    "abs_pt": 9.57,
+    "dy": 9.57,
     "size": 7.4,
     "text": "8.4"
    },
    {
-    "abs_pt": 12.93,
-    "dy": 12.93,
+    "abs_pt": 9.57,
+    "dy": 9.57,
     "size": 7.4,
     "text": "6"
    },
    {
-    "abs_pt": 12.93,
-    "dy": 12.93,
+    "abs_pt": 9.57,
+    "dy": 9.57,
     "size": 7.4,
     "text": "Replace cable"
    },
    {
-    "abs_pt": 12.43,
-    "dy": 12.43,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.4,
     "text": "7"
    },
    {
-    "abs_pt": 12.43,
-    "dy": 12.43,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.4,
     "text": "Admin block to canteen"
    },
    {
-    "abs_pt": 12.43,
-    "dy": 12.43,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.4,
     "text": "Sub-feeder 4A"
    },
    {
-    "abs_pt": 12.43,
-    "dy": 12.43,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.4,
     "text": "4C x 16 sq mm"
    },
    {
-    "abs_pt": 12.43,
-    "dy": 12.43,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.4,
     "text": "52"
    },
    {
-    "abs_pt": 12.43,
-    "dy": 12.43,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.4,
     "text": "2.6"
    },
    {
-    "abs_pt": 12.43,
-    "dy": 12.43,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.4,
     "text": "12"
    },
    {
-    "abs_pt": 12.43,
-    "dy": 12.43,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.4,
     "text": "Within limit"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 8.32,
+    "dy": 8.32,
     "size": 7.4,
     "text": "6"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 8.32,
+    "dy": 8.32,
     "size": 7.4,
     "text": "LT room to admin block"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 8.32,
+    "dy": 8.32,
     "size": 7.4,
     "text": "Feeder 4"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 8.32,
+    "dy": 8.32,
     "size": 7.4,
     "text": "4C x 35 sq mm"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 8.32,
+    "dy": 8.32,
     "size": 7.4,
     "text": "138"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 8.32,
+    "dy": 8.32,
     "size": 7.4,
     "text": "6.2"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 8.32,
+    "dy": 8.32,
     "size": 7.4,
     "text": "34"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "9a9320bcf5d05b07",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

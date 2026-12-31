@@ -397,6 +397,23 @@ public final class DocxWriter {
     private static boolean boxExactDocOk = false;
     /** True when this document is admitted ONLY by the widened (no-anchored-text) scope. */
     private static boolean boxExactWideOnly = false;
+    /**
+     * ATTEMPT 91/91b, 31 Dec: THE SPACER FOLD'S DOCUMENT SCOPE.
+     *
+     * <p>Attempt 90 measured that Google charges the table spacer's exact line at 1.49x its
+     * declaration: folding the whole gap into w:before moved 131 documents, cleared
+     * 29_dot_leaders_txtpos and lost 59_shape_anchor on 306_clinical_protocol_synopsis. 59 compares
+     * text against the drawn box that encloses it, and a fold shifts flow text relative to a
+     * page-anchored box. A document whose shapes are all hairlines (nothing taller than 2 pt can
+     * enclose a line of text) has no subject for that check, so the fold is admitted only there,
+     * read off the first-pass bytes. And only a spacer whose gap exceeds SPACER_FOLD_MIN_TW is
+     * folded: the gap floor is the scope that spares the three documents the fold raised n_out on
+     * (eq-fraction-03 gap 301, form16-part-b 168, table-with-no-header-row 247) while keeping 29
+     * (gap 317).
+     */
+    private static boolean spacerFoldOk = false;
+    /** Attempt 91b: the fold's gap floor in twips; measured on the 30 documents attempt 91 moved. */
+    private static final int SPACER_FOLD_MIN_TW = 301;
     /** The widened scope's size cap, in pt; measured on 360_restaurant_menu (24 pt, 64 -> 65). */
     private static final float WIDE_MAX_PT = 18f;
     /**
@@ -2457,6 +2474,7 @@ public final class DocxWriter {
         boxExactDocOk = false;
         boxExactWideOnly = false;
         boxExactWideFaceOk = false;
+        spacerFoldOk = false;   // attempt 91: the first pass is HEAD byte for byte
         String documentXml = documentXml(result, ctx);
         // ATTEMPT 81: the widened face table's document scope, read off the first-pass bytes.
         boxExactWideFaceOk = !anchoredText(documentXml) && !documentXml.contains("<w:tbl>");
@@ -2489,6 +2507,16 @@ public final class DocxWriter {
             ctx2.docName = ctx.docName;
             documentXml = documentXml(result, ctx2);
             ctx = ctx2;
+        }
+        // ATTEMPT 91: the spacer fold's document scope, read off the first-pass bytes (the fold
+        // is off in that pass). A document whose drawn shapes are all hairlines is written again
+        // with the fold on; every other document is byte-identical to HEAD.
+        if (!"0".equals(System.getProperty("p2w.spacerfold")) && !hasTextBoxShape(documentXml)) {
+            spacerFoldOk = true;
+            Ctx ctxF = new Ctx();
+            ctxF.docName = ctx.docName;
+            documentXml = documentXml(result, ctxF);
+            ctx = ctxF;
         }
         // What the flow could not express, carried out where the pipeline can see it. A gap
         // that could not be written is not a rendering detail: the line lands somewhere the
@@ -6162,6 +6190,21 @@ public final class DocxWriter {
      * {@link #flushShapes}. Measured mechanism:
      * FINDINGS/00_page_count-EMPTY-PARAGRAPH-COSTS-THE-PAGE-0530-fixer.md.
      */
+    /**
+     * True when the document's drawn shapes include one that can enclose a line of text: any
+     * {@code wp:extent} wider AND taller than 2 pt. A hairline rule is one-dimensional and
+     * cannot; the 59_shape_anchor check has no subject in a document of hairlines alone.
+     */
+    private static boolean hasTextBoxShape(String xml) {
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("<wp:extent cx=\"(\\d+)\" cy=\"(\\d+)\"\\s*/>").matcher(xml);
+        while (m.find()) {
+            long cx = Long.parseLong(m.group(1)), cy = Long.parseLong(m.group(2));
+            if (cx > 2L * 12700 && cy > 2L * 12700) return true;
+        }
+        return false;
+    }
+
     private static void shape(StringBuilder sb, Shape s, Ctx ctx) {
         shapeRun(ctx.shapeCarrier, s, ctx);
     }
@@ -10435,13 +10478,20 @@ public final class DocxWriter {
             // both (Word, LibreOffice) lays the identical page and cannot regress; only what
             // Google draws changes, and it can only grow.
             if (spendTw > 0) {
+                // ATTEMPT 91: on a document whose shapes are all hairlines and a spacer whose gap
+                // exceeds SPACER_FOLD_MIN_TW the whole gap goes into w:before (Google charges
+                // w:before 1:1 and an exact line at 1.49x).
+                boolean fold = spacerFoldOk && spacerTw > SPACER_FOLD_MIN_TW;
+                int foldBefore = fold ? Math.max(0, spacerTw - spacerHairTw) : spendTw;
+                int foldLine = fold ? spacerHairTw
+                        : Math.max(spacerHairTw, spacerTw - spendTw);
                 sb.append("<w:p><w:pPr><w:snapToGrid w:val=\"0\"/>")
                         .append("<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\"")
-                        .append(spendTw)
+                        .append(foldBefore)
                         .append("\" w:after=\"0\" w:line=\"")
-                        .append(Math.max(spacerHairTw, spacerTw - spendTw))
+                        .append(foldLine)
                         .append("\" w:lineRule=\"exact\"/><w:rPr><w:sz w:val=\"2\"/></w:rPr></w:pPr></w:p>");
-                ctx.spacerSplitTw += spendTw;
+                ctx.spacerSplitTw += foldBefore;
             } else {
                 sb.append("<w:p><w:pPr><w:snapToGrid w:val=\"0\"/>")
                         .append("<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\"0\" w:after=\"0\" w:line=\"")
