@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:39` agent landed: 18_displacement / A -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
-- `15:39` agent landed: 18_displacement / B -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
 - `15:40` agent landed: 18_dA-08 /  -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
 - `15:41` agent landed: 18_dB-06 /  -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
 - `16:38` attempt 96 on 18_displacement -> reverted
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `22:01` agent landed: 18_displacement / B -> no: shave skip leaves 334 at -5.93 pt (2.42 over tol, fails); squeeze is a page scalar with no per-paragraph hook; 49 of 244 docs have a top-level w:before > 2400 tw
 - `22:01` attempt 102 (31 Dec, this run): the attempt-95 face box gated by PITCH-EXACTNESS (pitchExact = |beforeTw+lineTw - round(pitch*20)| <= 2 tw in flowFromBox) moved 70 of 244, all 70 measured in Google: 61_two_col_abstract_spanning CLEAN, 70_magazine_drop_cap_photo_caption LOST CLEAN, balance-sheet-and-profit-loss 46/47 -> 45/47, 0 refused; clean 45 -> 45 net zero -> REVERTED, engine 7e2fef3ec862abd5, corpus reconverted, regress.py --check PASS. NEXT: the same arm with a DOCUMENT-level cap excluding a document whose tallest run is > 18 pt (70 is a 34 pt drop cap over 9 pt body, 61 is 13 pt throughout) - not tried. Sub-agents: (A) no docx-visible predicate separates attempt 98's 2 winners from its 3 losers (w:tbl==1 admits 88 docs incl. 6 clean); (B) no narrow shave/squeeze scope fixes 334 (skip-shave leaves -5.93 pt, 2.42x tolerance; squeeze is a page scalar), 49 of 244 have a top-level w:before > 2400 tw.
 - `22:35` attempt 102 on 18_displacement -> reverted (19/244 moved)
+- `01:25` attempt 105 on 18_displacement -> reverted (29/244 moved)
+- `01:40` attempt 106 on 18_displacement -> reverted (34/244 moved)
 
 ## Where the rest of the state lives
 
