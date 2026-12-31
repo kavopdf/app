@@ -1,23 +1,5 @@
 [
  {
-  "started_ts": 1798375711.178072,
-  "started": "18:18",
-  "ended_ts": 1798378161.9413123,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 40.8,
-  "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
- },
- {
   "agents": [
    "font style-name census after attempt 6",
    "field row attempt 4 - any untried narrow arm"
@@ -1224,6 +1206,27 @@
   "ended_how": "released the slot itself",
   "ended_source": "its own release",
   "duration_min": 46.3,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-02",
+   "18_dB-02"
+  ],
+  "attempts": 1,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "16:51",
+  "ended_ts": 1798716063.6288218,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "15:55",
+  "started_ts": 1798712747.6776145,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 55.3,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
