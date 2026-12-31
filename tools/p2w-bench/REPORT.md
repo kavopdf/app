@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 17:00 → running IST · 30 min**
+**31 Dec 2026 · slot 17:00 → running IST · 34 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **45** |
 | **Clean - every check offered, derived by truthnow.py** | **45** of 244 |
 | Engine the count describes | 7e2fef3ec862abd5 |
-| Age of that measurement | 301 min |
+| Age of that measurement | 305 min |
 | Clean across **all** engines | **45** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **79** on the engine in the tree, **79** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -52,10 +52,58 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why nothing moved: no document became clean this run
+>
+> **Stage C** (Google refused 0 of 244, LibreOffice refused 0 of 244, gate snapshot CLEAR: 68 frozen,
+> 0 still open, 107 deferred). One attempt, `18_displacement` attempt 99 — built, converted,
+> measured in Google on 20 of the 119 documents it moved, and **reverted** because two documents got
+> worse.
+>
+> ## What it was
+>
+> Attempt 94 (earlier today) rendered a synthetic probe in Google and measured the law the engine's
+> spacer model gets wrong: Google charges a spacer paragraph's exact line at
+> `max(2.65 pt, 2.29 x declared)`. `DocxWriter.java:10433` and `SPACER_SPEND_FRAC = 0.70` carry
+> `2.5873 * max(L/240, 0.06) pt` — 21.6 % of the declaration, 10x low. So today a spacer of gap G is
+> charged `0.7G + 2.29 x 0.3G = 1.387G`: 39 % over the gap the page drew, on every document with a
+> table spacer.
+>
+> The change capped the declared `w:line` at **23 twips** (1.15 pt, the largest declaration Google
+> still charges at its 2.65 pt floor) and moved the rest of the gap into `w:before`. `before + line`
+> still equals `spacerTw` to the twip, so LibreOffice and Word lay the byte-identical page.
+>
+> ## Why it did not land
+>
+> | document | before | after | delta |
+> |---|---:|---:|---|
+> | `68_journal_wide_table_spanning` | 40/42 | **42/42** | **CLEAN** (-18_displacement, -59_shape_anchor; med_dy 54.9 -> 1.0) |
+> | `390_wide_data_appendix` | 44/47 | 43/47 | **+59_shape_anchor** |
+> | `374_org_chart` | 41/42 | 40/42 | **+59_shape_anchor** |
+>
+> Two documents got worse, so `regress.py --check` would refuse. It is the same rock attempt 90 hit
+> on `306_clinical_protocol_synopsis`, and attempt 94's sub-agent searched 26 numeric and 13 boolean
+> features and found no docx-visible or source-visible predicate that separates the shape-anchor
+> losers from the keepers — the loser depends on a per-run Google dy, not on a byte.
+>
+> ## What the run bought
+>
+> * The **2.65 pt knee is the most accurate dose** in the spacer family: Google's over-charge falls
+>   from 0.387G to a constant +1.5 pt, and LibreOffice is untouched by construction. Attempt 90 tried
+>   1 twip; this tried 23.
+> * **68_journal_wide_table_spanning went CLEAN** from the spacer term alone (med_dy 54.9 -> 1.0,
+>   two checks cleared) — the first document in this family to do so.
+> * The blocker is now precisely named: not the dose, but `59_shape_anchor`, which no predicate
+>   predicts. A next run must not retry a spacer dose without a `59_shape_anchor` predicate.
+>
+> Sub-agent A added the second half of the flat-term picture: the ~13 pt uniform offset on
+> `balance-sheet-two-columns-of-figures` is two additive terms — the Heading1 style's `w:sz` 32
+> against the run's 24 (+4.73 pt) and the spacer's exact line charged 2.29x (+4.90 pt); sum 13.32
+> against the measured 13.49. Sub-agent B could not run (its sandbox had no repo and no corpus).
 
 ### The run before this one said
 
+>
+>
 > Stage C is open (Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR), so the slot
 > went to the class the gate ranks first: `18_displacement` (190 documents, 47 one check from clean).
 >
@@ -94,6 +142,8 @@
 > **Stage D.** `selfcheck.py`: 221 tools, 221 parse clean, 0 broken; nothing in the pipeline was
 > repaired because nothing was broken.
 
+Accounts share 20% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -107,18 +157,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-03` | why is balance-sheet-two-columns-of-figures uniforml | 17:33 | - | - |
+| `18_dB-07` | is there a docx-visible discriminator for the 59_sha | 17:33 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:00 → running · 30 min |
+| Slot window | 17:00 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 36 |
+| Tool beats | 46 |
 | Longest silence | **13.4 min** — from 17:15:52, after `attempt 99: spacer exact-line dose (Google charges max(2.65pt, 2.29x) ` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **23 min of 29 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **28 min of 34 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -126,7 +179,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `######` |
 | measure or build - a conversion, screen or compile writes no beacon | **21 min** | `################` |
 ## Best results this round
 

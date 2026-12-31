@@ -1,39 +1,16 @@
 {
  "agents": [
   {
-   "id": "18_dA-04",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "what makes the floored auto line's advance cascade, and the coupled model fix",
-   "expected": "21:30",
-   "deployed": "21:50",
-   "status": "landed",
-   "finding": "FINDINGS/18_dA-98-SCALED-PREV-LINE-LAW-31DEC-agent.md",
-   "deployed_at": "2026-12-30T21:50",
-   "landed_at": "2026-12-31T16:49"
-  },
-  {
-   "id": "18_dB-03",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "is the committed Google measurement store current against the tree build",
-   "expected": "21:35",
-   "deployed": "21:50",
-   "status": "landed",
-   "finding": "FINDINGS/18_dB-98-GAIN-LOSS-PREDICATE-31DEC-agent.md",
-   "deployed_at": "2026-12-30T21:50",
-   "landed_at": "2026-12-31T16:49"
-  },
-  {
    "id": "18_dA-10",
    "class": "18_displacement",
    "angle": "A",
    "question": "verify the classpick ceiling of 49 from the store and the skip ledger",
    "expected": "23:20",
    "deployed": "23:26",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-30T23:26"
+   "status": "landed",
+   "finding": "balance-sheet-13pt-cause.md",
+   "deployed_at": "2026-12-30T23:26",
+   "landed_at": "2026-12-31T17:34"
   },
   {
    "id": "18_dB-04",
@@ -42,9 +19,10 @@
    "question": "trace 334_patent_document's 25.93 pt out-run to a construct in DocxWriter",
    "expected": "23:25",
    "deployed": "23:26",
-   "status": "running",
+   "status": "landed",
    "finding": "",
-   "deployed_at": "2026-12-30T23:26"
+   "deployed_at": "2026-12-30T23:26",
+   "landed_at": "2026-12-31T17:34"
   },
   {
    "id": "18_dA-11",
@@ -269,6 +247,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-31T16:49"
+  },
+  {
+   "id": "18_dA-03",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "why is balance-sheet-two-columns-of-figures uniformly 13 pt low in Google and correct in LibreOffice",
+   "expected": "17:25",
+   "deployed": "17:33",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-31T17:33"
+  },
+  {
+   "id": "18_dB-07",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "is there a docx-visible discriminator for the 59_shape_anchor losers under a spacer shift",
+   "expected": "17:30",
+   "deployed": "17:33",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-31T17:33"
   }
  ],
  "context": "Stage C open (Google refused 0, LO refused 0, snapshot CLEAR). Google clean 45, LO 79, txt 243. Attempt 97: attempt-95 face-box construct widened from ctx.inColumn to all paragraphs -> 84 docxml moved, 84 measured in Google (release p2w-att96-scope-31dec, suffix att96scope): 61_two_col_abstract_spanning CLEAN, but 70 lost clean and balance-sheet-and-profit-loss, landscape-page-inside-portrait-document, newspaper-2col-fullwidth-headline each lost a check. Reverted; engine 7e2fef3ec862abd5. Next: probe Google's TNR line box per w:sz; the face table (DejaVuSerif 1.2002/DejaVuSans 1.215) is supported by out_runs slope on 301/302/303/342/374 but refuted on 316/370/365 - not yet landed.",
@@ -385,22 +385,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement: measure Google's TNR line box per w:sz (synthetic probe at sz 16/17/18/19/20) - attempt 97 (widening attempt 95's face box to all paragraphs) gained 61 but lost 70 and 3 others because the 1.1499em box over-corrects at w:sz=18; the box looks quantised to a 0.1pt grid (8.5->9.8, 9.0->10.5)",
  "next_class": "",
  "notes": [
-  {
-   "at": "16:45",
-   "text": "agent deployed: 18_displacement / B - why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch arm"
-  },
-  {
-   "at": "16:45",
-   "text": "agent landed: 18_displacement / A -> FINDINGS/30DEC-18_DISPLACEMENT-ATT72-FACE-TABLE-WIDENED-1-CLEAN-3-LOST-REFUSED-30DEC-fixer.md"
-  },
-  {
-   "at": "17:12",
-   "text": "attempt 72 on 18_displacement -> reverted (20/244 moved)"
-  },
-  {
-   "at": "17:47",
-   "text": "attempt 73 on 18_displacement -> reverted (35/244 moved)"
-  },
   {
    "at": "17:49",
    "text": "agent deployed: 18_displacement / A - census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragraph: 27 of 4"
@@ -624,6 +608,22 @@
   {
    "at": "16:49",
    "text": "agent landed: 18_displacement / B -> FINDINGS/18_dB-98-GAIN-LOSS-PREDICATE-31DEC-agent.md"
+  },
+  {
+   "at": "17:33",
+   "text": "agent deployed: 18_displacement / A - why is balance-sheet-two-columns-of-figures uniformly 13 pt low in Google and co"
+  },
+  {
+   "at": "17:33",
+   "text": "agent deployed: 18_displacement / B - is there a docx-visible discriminator for the 59_shape_anchor losers under a spa"
+  },
+  {
+   "at": "17:34",
+   "text": "agent landed: 18_displacement / A -> balance-sheet-13pt-cause.md"
+  },
+  {
+   "at": "17:34",
+   "text": "agent landed: 18_displacement / B -> (no file)"
   }
  ],
  "plan": "",

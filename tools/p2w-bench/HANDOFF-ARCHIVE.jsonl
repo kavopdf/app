@@ -2472,3 +2472,9 @@
 {"_list": "notes", "_entry": {"at": "15:52", "text": "agent landed: 18_dB-06 /  -> FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md"}}
 {"_list": "agents", "_entry": {"id": "StagB-01", "class": "Stage D", "angle": "B", "question": "is selfcheck.py a real detector or blind - import probe over all 221 tools", "expected": "20:40", "deployed": "20:48", "status": "running", "finding": "", "deployed_at": "2026-12-30T20:48"}}
 {"_list": "notes", "_entry": {"at": "16:45", "text": "agent deployed: 18_displacement / A - which face carries the out-of-tolerance runs of the 50 solo-18 documents"}}
+{"_list": "notes", "_entry": {"at": "16:45", "text": "agent deployed: 18_displacement / B - why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch arm"}}
+{"_list": "agents", "_entry": {"id": "18_dA-04", "class": "18_displacement", "angle": "A", "question": "what makes the floored auto line's advance cascade, and the coupled model fix", "expected": "21:30", "deployed": "21:50", "status": "landed", "finding": "FINDINGS/18_dA-98-SCALED-PREV-LINE-LAW-31DEC-agent.md", "deployed_at": "2026-12-30T21:50", "landed_at": "2026-12-31T16:49"}}
+{"_list": "notes", "_entry": {"at": "16:45", "text": "agent landed: 18_displacement / A -> FINDINGS/30DEC-18_DISPLACEMENT-ATT72-FACE-TABLE-WIDENED-1-CLEAN-3-LOST-REFUSED-30DEC-fixer.md"}}
+{"_list": "agents", "_entry": {"id": "18_dB-03", "class": "18_displacement", "angle": "B", "question": "is the committed Google measurement store current against the tree build", "expected": "21:35", "deployed": "21:50", "status": "landed", "finding": "FINDINGS/18_dB-98-GAIN-LOSS-PREDICATE-31DEC-agent.md", "deployed_at": "2026-12-30T21:50", "landed_at": "2026-12-31T16:49"}}
+{"_list": "notes", "_entry": {"at": "17:12", "text": "attempt 72 on 18_displacement -> reverted (20/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "17:47", "text": "attempt 73 on 18_displacement -> reverted (35/244 moved)"}}
