@@ -1,27 +1,6 @@
 [
  {
   "agents": [
-   "fontA-01",
-   "coluB-02"
-  ],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798366139.7802308,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "14:19",
-  "started_ts": 1798361371.4715571,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 79.5,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "coluB-03",
    "fielB-01"
   ],
@@ -1233,6 +1212,23 @@
   "ended_how": "released the slot itself",
   "ended_source": "its own release",
   "duration_min": 57.4,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798707207.384442,
+  "kept": 0,
+  "started": "14:01",
+  "started_ts": 1798705890.3620296,
+  "window_for_claim": 1798705890.3620296,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 22.0,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
