@@ -3178,3 +3178,49 @@ available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALT
 zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
 prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
 cron(action="resume", cron_id=...).
+
+
+## Watchdog pass, 31 Dec 18:05 IST — nothing stopped; ten closed fixer runs in a row produced nothing (03:03-17:37); slot free since 17:37 with no claim commit for the 17:50 fire; no cron tool
+
+**Clean count (STEP 0).** truthnow.py: clean 45 of 244 on engine 7e2fef3ec862abd5, newest measurement
+334 min old, CURRENT against the engine in the tree. No STALE line.
+
+**Stages (STEP 1).** health.py: measure-google done 244 of 244, 5.0 h; matrix done 244 of 244, 5.0 h
+(only 12 of 244 LIBREOFFICE results carry the engine in the tree); classify superseded, 3.2 h; fix
+moving, 3 attempt(s) in 3 h, 0.5 h; txt moving, 243 clean, 1 failing, 4.6 h. health.py --stalled:
+exit 0, nothing is stopped.
+
+**Trend (STEP 2).** progress.py appended nothing - today's 2026-12-31 row already exists (docx open
+161 of 243, txt failing 1 of 244, google 244, google clean 45). Against 2026-12-30: google clean
+42 -> 45 (+3); .docx open 162 -> 161 (-1); .txt failing 1 -> 1 (no change); google 244 -> 244 (no
+change). No past row was edited.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json: the last two closed fixer runs both carry
+produced_nothing true - 15:55 (released the slot itself, 55.3 min, attempts 1, docs improved 0) and
+17:00 (released the slot itself, 36.8 min, attempts 1, docs improved 0). Counting back, TEN closed
+runs in a row produced nothing: 03:03, 04:00, 04:56, 05:22, 09:02, 09:48, 14:01, 15:00, 15:55, 17:00
+(attempts 1, 1, 1, 2, 1, 1, 1, 1, 1, 1; docs improved 0 each; three of them killed without releasing
+the slot). The last run that improved anything in RUN-HISTORY is 01:55 (docs improved 2, kept 1).
+The 15:05 pass's noted gap - no RUN-HISTORY record after 10:45 - is closed: records exist for 14:01,
+15:00, 15:55 and 17:00. Attempt count beside the streak: 3 attempt(s) in 3 h (health.py).
+
+**Slot (STEP 4 D).** status.py: verdict IDLE - no fixer claim, the slot is free; the 17:00 run
+released it at 17:37 (release commit 12:06 UTC). So round.py --release-fixer --force was NOT run:
+nothing holds the slot. round.py --phase: fix. round.py --reopen does not apply (phase is not done).
+
+**No claim after the 17:50 fire.** The newest commit in the tree is 12:07 UTC (17:37 IST). The :50
+fixer was due at 17:50 and no claim commit has appeared by 18:05 IST; the :10 relay is due at 18:10.
+This watchdog has no cron tool, so the platform cannot be read to tell whether the :50 fire ran.
+Not treated as a stopped stage: health.py --stalled exits 0 and the stage age is 0.5 h. What would
+overturn it: no claim commit after the 18:10 relay fire either - then the fixer pair is not firing.
+
+**STEP 5.** Not triggered: google clean moved 42 -> 45 on today's row, under 24 h ago. What would
+overturn it: a day-long window with no kept attempt that moves a document.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned no cron operation, so STEP 3 and STEP 4 A/B
+did not run and could not. No cron was created, paused, resumed or deleted. The exact calls that are
+not available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a
+zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
+cron(action="resume", cron_id=...).
