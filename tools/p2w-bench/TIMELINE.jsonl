@@ -14400,3 +14400,4 @@
 {"t": 1798738251.3061545, "ist": "23:00:51", "ev": "beat", "d": "p2w.py: scoring 323_credit_card_statement (2 in this pass)"}
 {"t": 1798738263.2044127, "ist": "23:01:03", "ev": "beat", "d": "p2w.py: scoring 326_itr_computation (4 in this pass)"}
 {"t": 1798738362.0934825, "ist": "23:02:42", "ev": "beat", "d": "score-slice: slice 1 starting, 191 to go"}
+{"t": 1798738395.342247, "ist": "23:03:15", "ev": "beat", "d": "p2w.py: scoring 330_cad_drawing_sheet (2 in this pass)"}
