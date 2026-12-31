@@ -1,26 +1,5 @@
 [
  {
-  "agents": [
-   "04_cA-02",
-   "t01_A-01"
-  ],
-  "attempts": 1,
-  "class": "04_chars_missing",
-  "docs_improved": 0,
-  "ended": "13:43",
-  "ended_ts": 1798445636.212234,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "12:58",
-  "started_ts": 1798442914.1462476,
-  "ended_how": "released the slot itself",
-  "ended_source": "its own release",
-  "duration_min": 45.4,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
   "started_ts": 1798446440.271089,
   "started": "13:57",
   "ended_ts": 1798447479.408952,
@@ -1218,5 +1197,26 @@
   "duration_min": 40.8,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-06",
+   "18_dB-12"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "03:33",
+  "ended_ts": 1798754622.7602684,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "02:54",
+  "started_ts": 1798752290.8468153,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 38.9,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
