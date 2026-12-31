@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 14:01 → running IST · 25 min**
+**31 Dec 2026 · slot 15:00 → running IST · 42 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **45** |
 | **Clean - every check offered, derived by truthnow.py** | **45** of 244 |
 | Engine the count describes | 7e2fef3ec862abd5 |
-| Age of that measurement | 117 min |
+| Age of that measurement | 193 min |
 | Clean across **all** engines | **45** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **79** on the engine in the tree, **79** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,9 +27,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-08, 18_dB-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (93 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (95 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-114.18%** — mean 6.71 → 14.38 |
@@ -44,9 +44,45 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 14:23 | **reverted** | 0/244 | attempt 96: revert of b129dfa83 (attempt 95) - built and converted 244 on engine 9a9320bcf5d05b07, regress.py --check REFUSED it on the Google leg: 27_two_column_left_short_txtpos 0 -> 1 failing and table-inside-two-column-page 1 -> 2 failing, i.e. the revert itself makes 2 documents worse in Google |
+| 15:37 | **reverted** | 1/244 | attempt 97 (31 Dec, this run): the attempt-95 face-box construct (autoBoxFaceEm, Arial/TNR 1.1499, boxTw=round(1.1499*halfPointsDown(size)/2*20), floor decision at HEAD's box) widened from ctx.inColumn to every paragraph (DocxWriter.java:7124, :8215). Engine f780ecade76869e9, 244/244 converted, 84 o |
 
 ## Why nothing moved, in this run's own words
+
+> Stage C is open (Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR), so the
+> slot went to one attempt on the class the gate ranks first: `18_displacement`.
+>
+> **What was built.** Attempt 95 (b129dfa83) landed the face-box construct — in the auto branch the
+> box taken out of `w:before` is `round(1.1499 * halfPointsDown(size)/2 * 20)` for Arial/TNR, with the
+> floor decision kept at HEAD's box — but scoped it to `ctx.inColumn` (column-page table cells). This
+> run widened it to every paragraph: one line at each of the two call sites
+> (`DocxWriter.java:7124`, `:8215`). Engine f780ecade76869e9, 244/244 converted, 84 of 244
+> `word/document.xml` moved, all 84 measured in Google (release `p2w-att96-scope-31dec`, suffix
+> `att96scope`).
+>
+> **What it measured.** 1 gain, 4 losses. `61_two_col_abstract_spanning` went 41/42 -> **42/42 CLEAN**
+> (n_out 26 -> 0). But `70_magazine_drop_cap_photo_caption` **lost clean** (42/42 -> 41/42, n_out 0 ->
+> 16, med 0.7 -> 3.6), and `balance-sheet-and-profit-loss` 46/47 -> 45/47 (+44_header_footer, worst_dy
+> 40 -> 192), `landscape-page-inside-portrait-document` 46/47 -> 45/47 (+44_header_footer),
+> `newspaper-2col-fullwidth-headline` 39/42 -> 38/42 (+46_text_crossing_rule). Clean 45 -> 42 if
+> landed. Reverted; engine, corpus and store are back at HEAD 7e2fef3ec862abd5; `regress.py --check`
+> PASS.
+>
+> **Why.** The changed paragraphs are the half-point-floor ones (8.8 -> written 8.5, 9.2 -> written
+> 9.0). On 61 the +7 twips/line is exactly the deficit; on 70 the +5 twips/line over-corrects by about
+> 0.15 pt/line over ~24 lines. So Google's line box is not 1.1499 em at every `w:sz` — at TNR w:sz=18
+> HEAD's `1.15 * size` box was already exact. A box quantised to a 0.1 pt grid fits both (8.5 -> 9.8,
+> 9.0 -> 10.5) and is the next thing to measure with a synthetic probe before any further box arm.
+>
+> **Two sub-agents.** (A) scope census, built and diffed the real documents: 24 of the 47 solo-18
+> documents change under the widening (163 body paragraphs, Arial/TNR 6.0-15.0 pt). (B) face-box fit
+> from the store's own out_runs: the DejaVuSerif/DejaVuSans box (1.2002/1.215) reproduces the measured
+> per-line drift to <0.5% on 301/302/303/342/374, is refuted on 316/370/365, Courier New has no data —
+> so the face table was deliberately not widened.
+>
+> **Stage D.** `selfcheck.py`: 221 tools, 221 parse clean, 0 broken; nothing in the pipeline was
+> repaired because nothing was broken.
+
+### The run before this one said
 
 > The slot went to the gate. At the start of this run main failed `regress.py --check` on the debt
 > deepening left by attempt 95 (67_two_col_with_sidebar 24.75 -> 25.96, newsletter-3col-header-footer
@@ -61,9 +97,8 @@
 > revert itself makes two documents worse in Google, which non-negotiable 3 forbids. So the two levels
 > were frozen with a fresh justification in e5e0207a7 (debt count unchanged at 175), and
 > `regress.py --check` passes on main again. No document became clean this run.
-
-### The run before this one said
-
+>
+>
 > One attempt on `18_displacement` and it was refuted, but it replaced a number the whole class has
 > been reasoning from.
 >
@@ -106,8 +141,10 @@
 > revert leg is clean). Nothing in the pipeline was repaired this run because nothing was broken.
 >
 > Accounts share 15% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 11% of their significant words - a different account (the cut is 50%).
 
-Accounts share 11% of their significant words - a different account (the cut is 50%).
+Accounts share 21% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -122,18 +159,21 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-08` | scope census: how many of the 47 solo-18 documents c | 15:39 | 15:40 | 1 min |
+| `18_dB-06` | face-box drift fit on the 17 solo-18 documents with  | 15:39 | 15:41 | 2 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:01 → running · 25 min |
+| Slot window | 15:00 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
-| Longest silence | **6.7 min** — from 14:01:26, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **18 min of 22 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 51 |
+| Longest silence | **18.7 min** — from 15:18:58, after `18_displacement: built the scope-widened face-box arm, converting 244` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **33 min of 41 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -141,16 +181,10 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| build - compiling the engine | **2 min** | `##` |
-| fix - diagnose and change the engine | **5 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **12 min** | `############` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `Stage D repair landed (debt freeze, gate PASS on main); now Stage C classpick`
-- `18_displacement -> reverted`
+| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
+| fix - diagnose and change the engine | **18 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `########` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -165,37 +199,9 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 107 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. Stage D repair landed (e5e0207a7): main passes regress.py --check again - the debt levels of attempt 95 on 67_two_col_with_sidebar (25.96) and newsletter-3col-header-footer (6.85) are frozen with a fresh justification; a straight revert of b129dfa83 is REFUSED by the Google leg (27 0->1 failing, table-inside-two-column-page 1->2 failing), so do not retry it. Next: Stage C - classpick says 18_displacement, 47 documents one check from clean in Google; 334_patent_document is the only one with n_out <= 3 (2 out runs, worst -25.93 pt at 7.0 pt body text 'Dated this 18th day of March 2024...', no tables in the docx). Open work: a narrow form of attempt 95 that keeps 27 CLEAN without the two LO share5 rises.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement: measure Google's TNR line box per w:sz (synthetic probe at sz 16/17/18/19/20) - attempt 97 (widening attempt 95's face box to all paragraphs) gained 61 but lost 70 and 3 others because the 1.1499em box over-corrects at w:sz=18; the box looks quantised to a 0.1pt grid (8.5->9.8, 9.0->10.5)
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
----
-
-## This run, in my own words
-
-**Stage: C is open** - Google refused **0 of 244**, LibreOffice refused **0 of 244**, GATE-SNAPSHOT.json
-68 frozen / **0 still open**. Google clean **45 of 244**, LibreOffice clean **79 of 244** (side by
-side; Google first). No document became clean this run.
-
-**Patches in hand / landed: one landed - e5e0207a7 (Stage D pipeline repair).** Main was
-un-committable: attempt 95 (b129dfa83) deepened LibreOffice share5 on 67_two_col_with_sidebar
-(24.75 -> 25.96) and newsletter-3col-header-footer (6.31 -> 6.85) with a justification that commit
-spent, and never ran `regress.py --freeze-debt`; `regress.py --check` refused every commit after it
-and the claim could only land by `--no-verify` + `P2W_SKIP_PUSH_GATE=1`. Repair: fresh justification
-+ `--freeze-debt`; debt count unchanged at **175**; `regress.py --check` now PASS on main (also
-verified on a fresh clone). Commit 612b04f80 carries the finding and the handoff.
-
-**Attempts: 1 (attempt 94, 18_displacement, reverted).** Full revert of b129dfa83, engine rebuilt
-9a9320bcf5d05b07, 244 converted (42 s), measured: `regress.py --check` REFUSED the revert on the
-Google leg (27_two_column_left_short_txtpos 0 -> 1 failing, table-inside-two-column-page 1 -> 2
-failing). Rows closed: 0 (snapshot was already CLEAR).
-
-**Subagents: 2.** (1) debt-freeze audit on a fresh clone - PASS, all 175 snapshot levels >= RANKING,
-both justifications differ from HEAD~1; (2) near-clean census - 47 documents one check from clean in
-Google, exactly one with n_out <= 3: 334_patent_document (41/42, n_out 2, worst -25.93 pt, body
-text, no tables).
-
-**Time: about 70 minutes** wall-clock (claim 13:51 IST, report ~15:12 IST).

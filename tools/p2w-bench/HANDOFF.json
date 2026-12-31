@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-02",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "are the 50 solo-18 gverify records current against the engine in the tree",
-   "expected": "19:10",
-   "deployed": "20:00",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-30T20:00"
-  },
-  {
-   "id": "18_dB-02",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "census of the empty spacer paragraph before the first table across the 50 solo-18 docs",
-   "expected": "19:10",
-   "deployed": "20:01",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-30T20:01"
-  },
-  {
    "id": "18_dA-03",
    "class": "18_displacement",
    "angle": "A",
@@ -265,9 +243,33 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-31T11:32"
+  },
+  {
+   "id": "18_dA-08",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "scope census: how many of the 47 solo-18 documents change when the face-box construct is widened from ctx.inColumn to every paragraph",
+   "expected": "15:02",
+   "deployed": "15:39",
+   "status": "landed",
+   "finding": "FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md",
+   "deployed_at": "2026-12-31T15:39",
+   "landed_at": "2026-12-31T15:40"
+  },
+  {
+   "id": "18_dB-06",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "face-box drift fit on the 17 solo-18 documents with DejaVu faces, from the store's out_runs",
+   "expected": "15:05",
+   "deployed": "15:39",
+   "status": "landed",
+   "finding": "FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md",
+   "deployed_at": "2026-12-31T15:39",
+   "landed_at": "2026-12-31T15:41"
   }
  ],
- "context": "30 Dec 12:xx fixer: the pipeline was UNCLAIMABLE at the start of this slot - regress.py --check refused every commit on main because ENGINE-STAMP.json said docx 6766bc0114fdab3b (a08bc71f1's build) while the tree hashes 5ff76e96bfc1f1db (d23f6d70a). Cause: a08bc71f1 edited PdfToWord.java and stamped docx WITHOUT re-measuring RANKING.csv; regress.py:_newer_than_engine compared commit times, and an uncommitted engine edit does not move that time. Fixed both: (1) re-measured the whole corpus on the tree engine (corpus-convert warm, measure-parallel -j3 x3 = 243/243, benchmarks/gate.py published RANKING.csv + STATE.json, regress.py --stamp --only docx) - 1 of 244 share5 moved, 392_statistical_console_output 1.68 -> 1.57 (better), no regressions; (2) regress.py:_newer_than_engine now returns False when any of the format's engine sources is modified/staged/untracked (STATE.json is the only evidence for a dirty engine). Commits 3467606a8 and ad4d59fad. Numbers after: Google clean 39 of 244, LibreOffice 76, refused 0/0 both, .txt 243 of 244 clean, snapshot CLEAR, gate PASS, measure_gate READY. No document became clean this run - the work was unblocking the gate.",
+ "context": "Stage C open (Google refused 0, LO refused 0, snapshot CLEAR). Google clean 45, LO 79, txt 243. Attempt 97: attempt-95 face-box construct widened from ctx.inColumn to all paragraphs -> 84 docxml moved, 84 measured in Google (release p2w-att96-scope-31dec, suffix att96scope): 61_two_col_abstract_spanning CLEAN, but 70 lost clean and balance-sheet-and-profit-loss, landscape-page-inside-portrait-document, newspaper-2col-fullwidth-headline each lost a check. Reverted; engine 7e2fef3ec862abd5. Next: probe Google's TNR line box per w:sz; the face table (DejaVuSerif 1.2002/DejaVuSans 1.215) is supported by out_runs slope on 301/302/303/342/374 but refuted on 316/370/365 - not yet landed.",
  "history": [
   {
    "at": "04:44",
@@ -378,37 +380,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. Stage D repair landed (e5e0207a7): main passes regress.py --check again - the debt levels of attempt 95 on 67_two_col_with_sidebar (25.96) and newsletter-3col-header-footer (6.85) are frozen with a fresh justification; a straight revert of b129dfa83 is REFUSED by the Google leg (27 0->1 failing, table-inside-two-column-page 1->2 failing), so do not retry it. Next: Stage C - classpick says 18_displacement, 47 documents one check from clean in Google; 334_patent_document is the only one with n_out <= 3 (2 out runs, worst -25.93 pt at 7.0 pt body text 'Dated this 18th day of March 2024...', no tables in the docx). Open work: a narrow form of attempt 95 that keeps 27 CLEAN without the two LO share5 rises.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement: measure Google's TNR line box per w:sz (synthetic probe at sz 16/17/18/19/20) - attempt 97 (widening attempt 95's face box to all paragraphs) gained 61 but lost 70 and 3 others because the 1.1499em box over-corrects at w:sz=18; the box looks quantised to a 0.1pt grid (8.5->9.8, 9.0->10.5)",
  "next_class": "",
  "notes": [
-  {
-   "at": "11:30",
-   "text": "agent landed: 45_char_accuracy / B -> FINDINGS/30DEC-45-CHAR-ACCURACY-CAUSE-CENSUS-30DEC-agent.md"
-  },
-  {
-   "at": "12:56",
-   "text": "agent deployed: Stage D / A - audit of stale docx-stamp claims after the catch-up: measure_gate READY, regress"
-  },
-  {
-   "at": "12:56",
-   "text": "agent deployed: 18_displacement / B - read HYPOTHESES.md + recent FINDINGS for Stage C candidates: 18_displacement ins"
-  },
-  {
-   "at": "14:44",
-   "text": "attempt 69 on 18_displacement -> reverted (6/244 moved)"
-  },
-  {
-   "at": "15:35",
-   "text": "attempt 70 on 18_displacement -> kept"
-  },
-  {
-   "at": "15:51",
-   "text": "agent deployed: 18_displacement / A - does dropping the 9.5pt floor in the AUTO branch of the box-exact arm clear any "
-  },
-  {
-   "at": "15:51",
-   "text": "agent deployed: 18_displacement / B - audit the attempt 71 landing against the store and the gates"
-  },
   {
    "at": "15:51",
    "text": "agent landed: 18_displacement / A -> FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md"
@@ -620,6 +594,34 @@
   {
    "at": "14:23",
    "text": "attempt 94 on 18_displacement -> reverted (0/244 moved)"
+  },
+  {
+   "at": "15:38",
+   "text": "attempt 95 on 18_displacement -> reverted (1/244 moved)"
+  },
+  {
+   "at": "15:39",
+   "text": "agent deployed: 18_displacement / A - scope census: how many of the 47 solo-18 documents change when the face-box cons"
+  },
+  {
+   "at": "15:39",
+   "text": "agent deployed: 18_displacement / B - face-box drift fit on the 17 solo-18 documents with DejaVu faces, from the store"
+  },
+  {
+   "at": "15:39",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md"
+  },
+  {
+   "at": "15:39",
+   "text": "agent landed: 18_displacement / B -> FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md"
+  },
+  {
+   "at": "15:40",
+   "text": "agent landed: 18_dA-08 /  -> FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md"
+  },
+  {
+   "at": "15:41",
+   "text": "agent landed: 18_dB-06 /  -> FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md"
   }
  ],
  "plan": "",

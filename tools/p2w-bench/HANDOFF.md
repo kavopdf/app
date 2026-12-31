@@ -26,18 +26,16 @@ unfinished work, not as a result.
 
 ## The picture, in the words of the run that left it
 
-> 30 Dec 12:xx fixer: the pipeline was UNCLAIMABLE at the start of this slot - regress.py --check refused every commit on main because ENGINE-STAMP.json said docx 6766bc0114fdab3b (a08bc71f1's build) while the tree hashes 5ff76e96bfc1f1db (d23f6d70a). Cause: a08bc71f1 edited PdfToWord.java and stamped docx WITHOUT re-measuring RANKING.csv; regress.py:_newer_than_engine compared commit times, and an uncommitted engine edit does not move that time. Fixed both: (1) re-measured the whole corpus on the tree engine (corpus-convert warm, measure-parallel -j3 x3 = 243/243, benchmarks/gate.py published RANKING.csv + STATE.json, regress.py --stamp --only docx) - 1 of 244 share5 moved, 392_statistical_console_output 1.68 -> 1.57 (better), no regressions; (2) regress.py:_newer_than_engine now returns False when any of the format's engine sources is modified/staged/untracked (STATE.json is the only evidence for a dirty engine). Commits 3467606a8 and ad4d59fad. Numbers after: Google clean 39 of 244, LibreOffice 76, refused 0/0 both, .txt 243 of 244 clean, snapshot CLEAR, gate PASS, measure_gate READY. No document became clean this run - the work was unblocking the gate.
+> Stage C open (Google refused 0, LO refused 0, snapshot CLEAR). Google clean 45, LO 79, txt 243. Attempt 97: attempt-95 face-box construct widened from ctx.inColumn to all paragraphs -> 84 docxml moved, 84 measured in Google (release p2w-att96-scope-31dec, suffix att96scope): 61_two_col_abstract_spanning CLEAN, but 70 lost clean and balance-sheet-and-profit-loss, landscape-page-inside-portrait-document, newspaper-2col-fullwidth-headline each lost a check. Reverted; engine 7e2fef3ec862abd5. Next: probe Google's TNR line box per w:sz; the face table (DejaVuSerif 1.2002/DejaVuSans 1.215) is supported by out_runs slope on 301/302/303/342/374 but refuted on 316/370/365 - not yet landed.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. Stage D repair landed (e5e0207a7): main passes regress.py --check again - the debt levels of attempt 95 on 67_two_col_with_sidebar (25.96) and newsletter-3col-header-footer (6.85) are frozen with a fresh justification; a straight revert of b129dfa83 is REFUSED by the Google leg (27 0->1 failing, table-inside-two-column-page 1->2 failing), so do not retry it. Next: Stage C - classpick says 18_displacement, 47 documents one check from clean in Google; 334_patent_document is the only one with n_out <= 3 (2 out runs, worst -25.93 pt at 7.0 pt body text 'Dated this 18th day of March 2024...', no tables in the docx). Open work: a narrow form of attempt 95 that keeps 27 CLEAN without the two LO share5 rises.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement: measure Google's TNR line box per w:sz (synthetic probe at sz 16/17/18/19/20) - attempt 97 (widening attempt 95's face box to all paragraphs) gained 61 but lost 70 and 3 others because the 1.1499em box over-corrects at w:sz=18; the box looks quantised to a 0.1pt grid (8.5->9.8, 9.0->10.5)
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-02 | 18_displacement | A | are the 50 solo-18 gverify records current against the engine in the t | 20:00 | 19:10 | running |  |
-| 18_dB-02 | 18_displacement | B | census of the empty spacer paragraph before the first table across the | 20:01 | 19:10 | running |  |
 | 18_dA-03 | 18_displacement | A | shape of the 50 solo-18 documents: uniform offset or ramp, and by side | 20:48 | 20:35 | running |  |
 | StagB-01 | Stage D | B | is selfcheck.py a real detector or blind - import probe over all 221 t | 20:48 | 20:40 | running |  |
 | 18_dA-04 | 18_displacement | A | what makes the floored auto line's advance cascade, and the coupled mo | 21:50 | 21:30 | running |  |
@@ -60,19 +58,14 @@ unfinished work, not as a result.
 | 18_dFOLD-DOSE-01 | 18_displacement | FOLD-DOSE | is there a dose or narrower scope of the table-spacer fold that keeps  | 08:57 | a dose/scope answer with the out_run deltas, or 'none' | landed | No dose works, a scope does. 29 needs a block shift of >= 3.005 pt (the fold delivers 3.49 pt) while the three losers tolerate at most 1.62 / 0.23 / 0.55 pt - a contradiction (29 needs f >= 0.861 of the full shift, the losers need f < 0.511 / 0.390 / 0.257). A gap floor does: fold only spacers whose gap exceeds 301 twips (29 is 317; the losers are 301, 168, 247). Measured across the arm's 30 assets: 10 documents still fold, 29 among them, the three losers byte-identical to HEAD. Also corrected two premises: the real Google shifts are 3.49 / 3.17 / 0.53-0.59 / 2.14 pt (not 7.08 / 6.71 / 7.45 / 5.51 - those ignore that the fold also raises w:before), and 29's n_out 12 -> 0 sums only failing pages (29 still has 2 runs out, inside its budget of 3). Every crossing run in the three losers had a negative dy at HEAD. Adopted as attempt 91b: Google clean 43 -> 44 of 244. |
 | 18_dA-01 | 18_displacement | A | what Google charges an empty table-spacer paragraph: exact line is 2.2 | 11:32 | 11:55 | running |  |
 | 18_dB-01 | 18_displacement | B | is there a docx-visible predicate that widens the spacer fold past hai | 11:32 | 11:59 | running |  |
+| 18_dA-08 | 18_displacement | A | scope census: how many of the 47 solo-18 documents change when the fac | 15:39 | 15:02 | landed | FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md |
+| 18_dB-06 | 18_displacement | B | face-box drift fit on the 17 solo-18 documents with DejaVu faces, from | 15:39 | 15:05 | landed | FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:40` agent deployed: 18_displacement / A - does removing the heading styles w:sz move Google displacement toward zero and i
-- `00:40` agent deployed: 18_displacement / B - which docx-visible feature separates the 50 solo-18 documents from the 41 clean 
-- `00:40` agent landed: 18_displacement / A -> 148 of 244 carry a heading style w:sz larger than the run's with lineRule auto; 103 med_dy improve, 42 worsen, no predicate (best 82 pct)
-- `00:40` agent landed: 18_displacement / B -> discriminant is document type not a mechanism; displacement is page-wide same sign in/out of cells 34 of 34; exact-line lead refuted by measurement
-- `01:37` agent deployed: 18_displacement / A - docx-visible predicate separating the 50 solo-18 docs from the 50 that pass it
-- `01:37` agent deployed: txt / B - is the .txt ratchet gated or inert - RATCHET-TXT.json STALE MARKS
-- `02:45` attempt 84 on 18_displacement -> kept (2/244 moved)
 - `02:47` agent deployed: 18_displacement / A - does the Courier New auto-branch box account for legal-pleading-us-01's negative
 - `02:47` agent deployed: 18_displacement / B - what is the blast radius of widening the auto-branch box-exact face table
 - `03:25` attempt 85 on 18_displacement -> reverted (34/244 moved)
@@ -91,6 +84,13 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:32` agent deployed: 18_displacement / A - what Google charges an empty table-spacer paragraph: exact line is 2.29x its dec
 - `11:32` agent deployed: 18_displacement / B - is there a docx-visible predicate that widens the spacer fold past hairline-and-
 - `14:23` attempt 94 on 18_displacement -> reverted (0/244 moved)
+- `15:38` attempt 95 on 18_displacement -> reverted (1/244 moved)
+- `15:39` agent deployed: 18_displacement / A - scope census: how many of the 47 solo-18 documents change when the face-box cons
+- `15:39` agent deployed: 18_displacement / B - face-box drift fit on the 17 solo-18 documents with DejaVu faces, from the store
+- `15:39` agent landed: 18_displacement / A -> FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
+- `15:39` agent landed: 18_displacement / B -> FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
+- `15:40` agent landed: 18_dA-08 /  -> FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
+- `15:41` agent landed: 18_dB-06 /  -> FINDINGS/31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
 
 ## Where the rest of the state lives
 
