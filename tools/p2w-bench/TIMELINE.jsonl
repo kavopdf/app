@@ -13300,3 +13300,4 @@
 {"t": 1798685938.2467535, "ist": "08:28:58", "ev": "beat", "d": "p2w.py: scoring 403_crossword_puzzle (4 in this pass)"}
 {"t": 1798685950.9677446, "ist": "08:29:10", "ev": "beat", "d": "p2w.py: scoring 405_sheet_music_lyrics (6 in this pass)"}
 {"t": 1798685964.6235664, "ist": "08:29:24", "ev": "beat", "d": "p2w.py: scoring 407_id_card_front_back (8 in this pass)"}
+{"t": 1798685977.6570642, "ist": "08:29:37", "ev": "beat", "d": "p2w.py: scoring 410_form_xobject_reused (10 in this pass)"}
