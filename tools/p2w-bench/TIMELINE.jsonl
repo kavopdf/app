@@ -14451,3 +14451,4 @@
 {"t": 1798739334.94886, "ist": "23:18:54", "ev": "beat", "d": "p2w.py: scoring 75_merged_header_cell_three_ (4 in this pass)"}
 {"t": 1798739346.773411, "ist": "23:19:06", "ev": "beat", "d": "p2w.py: scoring 77_arabic_rtl_document (6 in this pass)"}
 {"t": 1798739359.9575405, "ist": "23:19:19", "ev": "beat", "d": "p2w.py: scoring 79_inr_indian_digit_grouping (8 in this pass)"}
+{"t": 1798739472.6743832, "ist": "23:21:12", "ev": "beat", "d": "score-slice: slice 1 starting, 95 to go"}
