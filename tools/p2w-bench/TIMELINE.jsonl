@@ -14386,3 +14386,4 @@
 {"t": 1798738033.113609, "ist": "22:57:13", "ev": "beat", "d": "score-slice: slice 1 starting, 219 to go"}
 {"t": 1798738066.1411004, "ist": "22:57:46", "ev": "beat", "d": "score-slice: slice 1 starting, 219 to go"}
 {"t": 1798738099.2859166, "ist": "22:58:19", "ev": "beat", "d": "p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
+{"t": 1798738112.8058941, "ist": "22:58:32", "ev": "beat", "d": "p2w.py: scoring 29_dot_leaders_txtpos (4 in this pass)"}
