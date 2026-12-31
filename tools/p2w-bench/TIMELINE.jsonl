@@ -14467,3 +14467,4 @@
 {"t": 1798739657.3442345, "ist": "23:24:17", "ev": "beat", "d": "p2w.py: scoring gst-invoice-with-qr-code (2 in this pass)"}
 {"t": 1798739669.6852376, "ist": "23:24:29", "ev": "beat", "d": "p2w.py: scoring hand-note-plain-02 (4 in this pass)"}
 {"t": 1798739756.9797974, "ist": "23:25:56", "ev": "beat", "d": "score-slice: slice 1 starting, 67 to go"}
+{"t": 1798739791.2337182, "ist": "23:26:31", "ev": "beat", "d": "p2w.py: scoring hand-note-stamp-04 (2 in this pass)"}
