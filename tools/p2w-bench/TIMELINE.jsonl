@@ -13689,3 +13689,13 @@
 {"t": 1798706405.7438722, "ist": "14:10:05", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
 {"t": 1798706429.0555937, "ist": "14:10:29", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
 {"t": 1798706793.5445318, "ist": "14:16:33", "ev": "beat", "d": "Stage D repair landed (debt freeze, gate PASS on main); now Stage C classpick"}
+{"t": 1798706823.9236438, "ist": "14:17:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798706833.1641097, "ist": "14:17:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798706840.1571307, "ist": "14:17:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798706849.416242, "ist": "14:17:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798706858.7140775, "ist": "14:17:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798706865.7516413, "ist": "14:17:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798706875.0163045, "ist": "14:17:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798706882.013933, "ist": "14:18:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798707191.544132, "ist": "14:23:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798707197.717963, "ist": "14:23:17", "ev": "beat", "d": "attempt.py: recording an attempt"}
