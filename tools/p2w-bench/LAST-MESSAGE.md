@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 09:02 → running IST · 41 min**
+**31 Dec 2026 · slot 09:02 → 09:46 IST · 43 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **44** |
 | **Clean - every check offered, derived by truthnow.py** | **44** of 244 |
 | Engine the count describes | 9a9320bcf5d05b07 |
-| Age of that measurement | 2 min |
+| Age of that measurement | 5 min |
 | Clean across **all** engines | **44** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -28,7 +28,7 @@
 documents moved and measured in Google and LibreOffice), one Stage D fix in `round.py` (the claim
 now survives a ROUND.json conflict with a moved origin — landed), one store repair (4 `scan-*`
 records re-measured — landed). **Rows closed:** 0 (Stage C; no frozen row was open).
-**Sub-agents:** 2 (`SPACER-FOLD-BELOW-301`, `334-DATED-GAP-MECHANISM`).
+**Sub-agents:** 2 (`334 dated-gap mechanism`, `spacer fold below 301`).
 
 ## Progress
 
@@ -39,7 +39,7 @@ records re-measured — landed). **Rows closed:** 0 (Stage C; no frozen row was 
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 334 dated-gap me, spacer fold belo - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (89 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -98,77 +98,6 @@ records re-measured — landed). **Rows closed:** 0 (Stage C; no frozen row was 
 > 400-tw `shaveToFit` payment plus the squeeze ladder, because the auto-rewritten page's ledger
 > over-reads by 1621 tw.
 
-### The run before this one said
-
-> One attempt landed and one was reverted, both on `18_displacement` (48 documents fail only that
-> check in Google).
->
-> Attempt 91 (reverted): attempt 90 measured that Google charges the table spacer's exact line at
-> 1.49x its declaration, and that folding the whole gap into `w:before` cleared
-> `29_dot_leaders_txtpos` but lost `59_shape_anchor` on `306_clinical_protocol_synopsis`. 91 kept
-> the fold and scoped it to documents whose every drawn shape is a hairline (nothing taller than
-> 2 pt can enclose text, so `59_shape_anchor` has no subject there). 30 of 244 documents moved, all
-> 30 rendered in Google and LibreOffice: `29_dot_leaders_txtpos` CLEAN (43 -> 44), 3 checks gained,
-> 0 lost, 0 refused - and `regress.py` REFUSED: three documents lose Google fidelity without gaining
-> a check (eq-fraction-03 runs out 74 -> 75, form16-part-b 98 -> 99, table-with-no-header-row
-> 196 -> 200). Reverted in full.
->
-> Attempt 91b (landed): a sub-agent measured the dose - 29 needs at least 86 % of the shift, the
-> three losers tolerate at most 51 % / 39 % / 26 %, so no dose clears one and spares the others; the
-> scope that does is the gap itself. Fold only a spacer whose gap exceeds 301 twips (29 is 317, the
-> three are 301 / 168 / 247). 10 of 244 word/document.xml moved, all 10 rendered in Google and
-> LibreOffice: `29_dot_leaders_txtpos` 41/42 -> 42/42 CLEAN, Google clean 43 -> 44 of 244,
-> LibreOffice 77, 0 checks lost, 0 refused; n_out 12 -> 0 on 29 and 58 -> 54 on 73; no document
-> worse. docx table re-measured 243/243 on the tree engine (gate.py OK), regress.py --check PASS,
-> txt gate PASS, selfcheck clean.
->
-> Stage D: `classpick.py` sent every fourth slot to the `.txt` half after that half met its own goal
-> (243 of 244 clean). Fixed: a half at its goal is no longer suggested, and the rotation label says
-> so - classpick now suggests 18_displacement where it had suggested t18_structure (.txt).
->
->
-> The run made one attempt, on `18_displacement`, and it was reverted by the gate.
->
-> What it did: attempt 90 measured that Google charges the table spacer's exact line at 1.49x its
-> declaration, and that folding the gap into `w:before` cleared `29_dot_leaders_txtpos` but lost
-> `59_shape_anchor` on `306_clinical_protocol_synopsis`. This run kept the fold and scoped it to
-> documents whose every drawn shape is a hairline (nothing taller than 2 pt can enclose text, so
-> `59_shape_anchor` has no subject there). 30 of 244 documents moved; all 30 were rendered in Google
-> and LibreOffice. `29_dot_leaders_txtpos` became CLEAN (Google 43 -> 44), 3 checks were gained, 0
-> lost on either renderer, 0 refused.
->
-> The gate refused it anyway: three documents lose Google fidelity without gaining a check -
-> `eq-fraction-03` runs out 74 -> 75, `form16-part-b` 98 -> 99, `table-with-no-header-row` 196 -> 200.
-> No docx-visible predicate separates 29 (shift 7.08 pt) from those three (6.71 / 7.45 / 5.51 pt).
->
-> Why nothing landed: the fold removes a real 1.49x overcharge and it is right on 29, but the same
-> shift pushes 1-4 runs out of budget on three documents that are already 74-196 runs out and gain no
-> check, and `regress.py`'s displacement rule refuses that trade. The change was reverted in full
-> (source, store, corpus reconverted to 6ba4baa7553355bf, 43 clean / 0 refused, regress PASS).
->
-> Stage D: `classpick.py` still sent every fourth slot to the `.txt` half after that half met its own
-> goal (243 of 244 clean). Fixed: a half at its goal is no longer suggested, and the rotation label
-> says so.
->
->
->
->
->
->
->
->
->
->
->
->
->
->
-> Accounts share 5% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 54% of their significant words - **the same blocker, named twice** (the cut is 50%).
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -182,18 +111,21 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `334 dated-gap mechanism` | Explore | 09:46 | - | not recorded |
+| `spacer fold below 301` | Explore | 09:46 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:02 → running · 41 min |
+| Slot window | 09:02 → 09:46 · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 41 |
+| Tool beats | 46 |
 | Longest silence | **13.4 min** — from 09:08:30, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **22 min of 29 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **34 min of 42 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -201,7 +133,7 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
 | build - compiling the engine | **1 min** | `#` |
 | fix - diagnose and change the engine | **8 min** | `#######` |
 | measure or build - a conversion, screen or compile writes no beacon | **13 min** | `##########` |
@@ -228,4 +160,4 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 
 ---
-*This run took 42 minutes — claimed 09:02 IST. One attempt (reverted), one Stage D claim-path fix, one 4-document store repair; Google clean 44 of 244, LibreOffice 77, refused 0/0 both.*
+*This run took 44 minutes — claimed 09:02 IST. One attempt (reverted), one Stage D claim-path fix, one 4-document store repair; Google clean 44 of 244, LibreOffice 77, refused 0/0 both.*
