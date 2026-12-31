@@ -13248,3 +13248,4 @@
 {"t": 1798684286.5566347, "ist": "08:01:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798684286.5847144, "ist": "08:01:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798685111.2282825, "ist": "08:15:11", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1798685124.7363555, "ist": "08:15:24", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
