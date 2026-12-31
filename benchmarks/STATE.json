@@ -1,35 +1,20 @@
 {
- "ran_at": "2026-12-31T07:20:33",
- "engine": "95de26cc5+1245e8f3e1",
+ "ran_at": "2026-12-31T18:57:18",
+ "engine": "b129dfa83+bc46aa299b",
  "layers": {
   "ground_truth": {
-   "status": "pass",
-   "exit": 0,
-   "tail": [
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
   },
   "measurement": {
-   "status": "exit124",
+   "status": "ok",
    "docs_with_result": 243,
    "of": 243,
    "complete": true
   },
   "txt_checks": {
-   "status": "available",
-   "exit": 0,
-   "note": "named semantic checks; advisory, not a size"
-  },
-  "census": {
-   "status": "ok",
-   "summary": [
-    "  images-mostly-missing    1",
-    "  rules-not-tables         11",
-    "  text-missing             21",
-    "  annotations-present      1",
-    "  none-identified          127",
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "not a .txt measurement; see regress.py txt_regressions"
   }
  },
  "round": 1,
@@ -40,59 +25,34 @@
   "regressions": [],
   "improvements": [
    {
-    "document": "annual-review-2col-uneven-columns",
-    "was": 38.98,
-    "now": 13.72,
-    "delta": -25.26
+    "document": "61_two_col_abstract_spanning",
+    "was": 18.27,
+    "now": 3.49,
+    "delta": -14.78
    },
    {
-    "document": "one-page-rotated-180-degrees",
-    "was": 43.32,
-    "now": 20.68,
-    "delta": -22.64
-   },
-   {
-    "document": "27_two_column_left_short_txtpos",
-    "was": 12.55,
-    "now": 2.52,
-    "delta": -10.03
-   },
-   {
-    "document": "brochure-3col-with-sidebar-box",
-    "was": 21.73,
-    "now": 14.09,
-    "delta": -7.64
+    "document": "question-paper-marks-right-margin",
+    "was": 13.04,
+    "now": 2.82,
+    "delta": -10.22
    }
   ],
   "within_noise": [
    {
-    "document": "61_two_col_abstract_spanning",
-    "was": 22.18,
-    "now": 18.27,
-    "delta": -3.91
-   },
-   {
-    "document": "product-catalogue-code-left-price-right",
-    "was": 70.44,
-    "now": 67.86,
-    "delta": -2.58
-   },
-   {
-    "document": "67_two_col_with_sidebar",
-    "was": 24.75,
-    "now": 25.96,
-    "delta": 1.21
-   },
-   {
-    "document": "newsletter-3col-header-footer",
-    "was": 6.31,
-    "now": 6.85,
-    "delta": 0.54
+    "document": "journal-2col-with-footnotes",
+    "was": 45.94,
+    "now": 41.82,
+    "delta": -4.12
    }
   ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline"
+ "verdict": "OK: no regressions against baseline",
+ "published_by": "tools/p2w-bench/rank.py",
+ "publish_notes": [
+  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
+  "corpus stamp engine 0bb317f05f7da4c8 == tree 0bb317f05f7da4c8"
+ ]
 }

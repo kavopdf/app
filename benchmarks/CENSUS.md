@@ -54,7 +54,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | bank-statement-horizontal-rules-on | 47.74 | 0.0 | 0.0 | 0.0 | 0.0% |
 | academic-paper-ieee-2col-abstract | 47.58 | -0.7 | -3.0 | 2.0 | 4.0% |
 | text-held-twice-shadow-text | 46.33 | 0.0 | -2.4 | 3.0 | 7.0% |
-| journal-2col-with-footnotes | 45.94 | 0.0 | -10.1 | 11.0 | 8.0% |
+| journal-2col-with-footnotes | 45.94 | 0.0 | -11.5 | 11.0 | 9.0% |
 
 
 ## images-mostly-missing (1 documents)
@@ -139,5 +139,5 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | legal-pleading-us-01 | 50.48 | 1 | 0 | 0 | 3303 | 3235 | 8 | 4 |
 | 34_monospace_document | 49.66 | 1 | 0 | 0 | 1657 | 1555 | 2 | 0 |
 | text-held-twice-shadow-text | 46.33 | 1 | 0 | 0 | 2165 | 2122 | 16 | 28 |
-| journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4311 | 2 | 0 |
+| journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4308 | 2 | 0 |
 | ... 102 more | | | | | | | | |

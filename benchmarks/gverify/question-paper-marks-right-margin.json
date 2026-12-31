@@ -2,8 +2,8 @@
  "name": "question-paper-marks-right-margin",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:02:20",
- "docxml": "ec4e2c9a5aba50c6ca435316c7a1abe27e89c2f4d0af2d7158de9a323ea4d4f9",
+ "at": "2026-12-31T17:51:46",
+ "docxml": "f3dfc00f5b93b3bec2e78dbb1b162e70c4569b390bcd5fac339ff6bd775ee9a9",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -13,8 +13,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 0.6,
-  "worst_dy": 48.9,
+  "med_dy": 2.0,
+  "worst_dy": 67.2,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -24,119 +24,113 @@
    {
     "page": 1,
     "runs": 63,
-    "n_out": 17,
+    "n_out": 16,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 48.92,
-    "worst_over_tolerance": 15.53
+    "worst_pt": 67.17,
+    "worst_over_tolerance": 21.32
    }
   ],
-  "n_out": 17,
+  "n_out": 16,
   "out_runs": [
    {
-    "abs_pt": 48.92,
-    "dy": 48.92,
+    "abs_pt": 67.17,
+    "dy": 67.17,
     "size": 9.0,
     "text": "(3)"
    },
    {
-    "abs_pt": 17.01,
-    "dy": 17.01,
+    "abs_pt": 18.36,
+    "dy": 18.36,
     "size": 9.0,
     "text": "(8)"
    },
    {
-    "abs_pt": 15.12,
-    "dy": 15.12,
+    "abs_pt": 16.47,
+    "dy": 16.47,
     "size": 9.0,
     "text": "(d) Six sigma in a machine shop"
    },
    {
-    "abs_pt": 13.22,
-    "dy": 13.22,
+    "abs_pt": 14.57,
+    "dy": 14.57,
     "size": 9.0,
     "text": "(c) Tool signature and its significance"
    },
    {
-    "abs_pt": 12.93,
-    "dy": 12.93,
+    "abs_pt": 14.28,
+    "dy": 14.28,
     "size": 9.0,
     "text": "consequences for work-in-progress invent"
    },
    {
-    "abs_pt": 12.46,
-    "dy": 12.46,
+    "abs_pt": 13.81,
+    "dy": 13.81,
     "size": 9.0,
     "text": "10."
    },
    {
-    "abs_pt": 12.46,
-    "dy": 12.46,
+    "abs_pt": 13.81,
+    "dy": 13.81,
     "size": 9.0,
     "text": "A batch of 500 components is to be produ"
    },
    {
-    "abs_pt": 12.46,
-    "dy": 12.46,
+    "abs_pt": 13.81,
+    "dy": 13.81,
     "size": 9.0,
     "text": "(7)"
    },
    {
-    "abs_pt": 12.46,
-    "dy": 12.46,
+    "abs_pt": 13.81,
+    "dy": 13.81,
     "size": 9.0,
     "text": "Calculate the total time and the time pe"
    },
    {
-    "abs_pt": 11.32,
-    "dy": 11.32,
+    "abs_pt": 12.67,
+    "dy": 12.67,
     "size": 9.0,
     "text": "(b) Electro-chemical honing"
    },
    {
-    "abs_pt": 9.42,
-    "dy": 9.42,
+    "abs_pt": 10.77,
+    "dy": 10.77,
     "size": 9.0,
     "text": "(a) Abrasive jet machining"
    },
    {
-    "abs_pt": 9.42,
-    "dy": 9.42,
-    "size": 9.0,
-    "text": "(3)"
-   },
-   {
-    "abs_pt": 7.52,
-    "dy": 7.52,
+    "abs_pt": 8.87,
+    "dy": 8.87,
     "size": 9.0,
     "text": "8."
    },
    {
-    "abs_pt": 7.52,
-    "dy": 7.52,
+    "abs_pt": 8.87,
+    "dy": 8.87,
     "size": 9.0,
     "text": "Write short notes on any three of the fo"
    },
    {
-    "abs_pt": 7.52,
-    "dy": 7.52,
+    "abs_pt": 8.87,
+    "dy": 8.87,
     "size": 9.0,
     "text": "(9)"
    },
    {
-    "abs_pt": 5.58,
-    "dy": -5.58,
+    "abs_pt": 6.13,
+    "dy": -6.13,
     "size": 9.0,
     "text": "(3)"
    },
    {
-    "abs_pt": 3.68,
-    "dy": -3.68,
+    "abs_pt": 4.23,
+    "dy": -4.23,
     "size": 9.0,
     "text": "(3)"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "10be193b706f4471",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

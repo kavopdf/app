@@ -2,8 +2,8 @@
  "name": "admission-form-labels-left-boxes-right",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:00:20",
- "docxml": "c87234d7dca75e4a68acd1d1a82adacee2344edfa63ea3fbc03ccbcc70430fc1",
+ "at": "2026-12-31T17:51:28",
+ "docxml": "b1bc9b9f4f4c3a129780ae0ddeb712b35910118ea4c2dfb6c6821080b1193171",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -14,7 +14,7 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": -28.1,
+  "med_dy": -29.6,
   "worst_dy": 74.6,
   "med_dx": -0.7,
   "bad_pages": [
@@ -28,218 +28,218 @@
     "n_out": 34,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 74.58,
-    "worst_over_tolerance": 33.29
+    "worst_pt": 74.55,
+    "worst_over_tolerance": 33.28
    }
   ],
   "n_out": 34,
   "out_runs": [
    {
-    "abs_pt": 74.58,
-    "dy": -74.58,
+    "abs_pt": 74.55,
+    "dy": -74.55,
     "size": 6.4,
     "text": "Signature of applicant"
    },
    {
-    "abs_pt": 74.58,
-    "dy": -74.58,
+    "abs_pt": 74.55,
+    "dy": -74.55,
     "size": 6.4,
     "text": "Signature of parent / guardian"
    },
    {
-    "abs_pt": 71.75,
-    "dy": -71.75,
+    "abs_pt": 71.63,
+    "dy": -71.63,
     "size": 6.8,
     "text": "Office use only: application received on"
    },
    {
-    "abs_pt": 69.99,
-    "dy": -69.99,
+    "abs_pt": 69.66,
+    "dy": -69.66,
     "size": 7.6,
     "text": "I declare that the particulars furnished"
    },
    {
-    "abs_pt": 69.17,
-    "dy": -69.17,
+    "abs_pt": 68.79,
+    "dy": -68.79,
     "size": 8.4,
     "text": "Declaration"
    },
    {
-    "abs_pt": 66.97,
-    "dy": -66.97,
+    "abs_pt": 66.44,
+    "dy": -66.44,
     "size": 8.2,
     "text": "22.  Name of guardian and contact number"
    },
    {
-    "abs_pt": 65.27,
-    "dy": -65.27,
+    "abs_pt": 64.64,
+    "dy": -64.64,
     "size": 8.2,
     "text": "21.  Hostel accommodation required  (Yes"
    },
    {
-    "abs_pt": 63.57,
-    "dy": -63.57,
+    "abs_pt": 62.84,
+    "dy": -62.84,
     "size": 8.2,
     "text": "20.  Choice of branch *"
    },
    {
-    "abs_pt": 61.87,
-    "dy": -61.87,
+    "abs_pt": 61.04,
+    "dy": -61.04,
     "size": 8.2,
     "text": "19.  Rank obtained"
    },
    {
-    "abs_pt": 60.16,
-    "dy": -60.16,
+    "abs_pt": 59.24,
+    "dy": -59.24,
     "size": 8.2,
     "text": "18.  Entrance examination  (KCET / COMED"
    },
    {
-    "abs_pt": 58.46,
-    "dy": -58.46,
+    "abs_pt": 57.44,
+    "dy": -57.44,
     "size": 8.2,
     "text": "17.  Physics / Chemistry / Mathematics m"
    },
    {
-    "abs_pt": 56.76,
-    "dy": -56.76,
+    "abs_pt": 55.64,
+    "dy": -55.64,
     "size": 8.2,
     "text": "16.  Aggregate percentage *"
    },
    {
-    "abs_pt": 55.06,
-    "dy": -55.06,
+    "abs_pt": 53.84,
+    "dy": -53.84,
     "size": 8.2,
     "text": "15.  Aggregate marks obtained *"
    },
    {
-    "abs_pt": 53.36,
-    "dy": -53.36,
+    "abs_pt": 52.04,
+    "dy": -52.04,
     "size": 8.2,
     "text": "14.  Year of passing *"
    },
    {
-    "abs_pt": 51.66,
-    "dy": -51.66,
+    "abs_pt": 50.24,
+    "dy": -50.24,
     "size": 8.2,
     "text": "13.  Board / university"
    },
    {
-    "abs_pt": 49.96,
-    "dy": -49.96,
+    "abs_pt": 48.43,
+    "dy": -48.43,
     "size": 8.2,
     "text": "12.  Qualifying examination *"
    },
    {
-    "abs_pt": 28.96,
-    "dy": -28.96,
+    "abs_pt": 30.48,
+    "dy": -30.48,
     "size": 8.2,
     "text": "11.  Permanent address *"
    },
    {
-    "abs_pt": 27.26,
-    "dy": -27.26,
+    "abs_pt": 28.68,
+    "dy": -28.68,
     "size": 8.2,
     "text": "10.  Mother\u2019s name *"
    },
    {
-    "abs_pt": 25.56,
-    "dy": -25.56,
+    "abs_pt": 26.88,
+    "dy": -26.88,
     "size": 8.2,
     "text": "9.  Father\u2019s name *"
    },
    {
-    "abs_pt": 23.86,
-    "dy": -23.86,
+    "abs_pt": 25.08,
+    "dy": -25.08,
     "size": 8.2,
     "text": "8.  E-mail address *"
    },
    {
-    "abs_pt": 22.16,
-    "dy": -22.16,
+    "abs_pt": 23.28,
+    "dy": -23.28,
     "size": 8.2,
     "text": "7.  Mobile number *"
    },
    {
-    "abs_pt": 20.46,
-    "dy": -20.46,
+    "abs_pt": 21.48,
+    "dy": -21.48,
     "size": 8.2,
     "text": "6.  Aadhaar number"
    },
    {
-    "abs_pt": 18.75,
-    "dy": -18.75,
+    "abs_pt": 19.68,
+    "dy": -19.68,
     "size": 8.2,
     "text": "5.  Nationality"
    },
    {
-    "abs_pt": 17.05,
-    "dy": -17.05,
+    "abs_pt": 17.88,
+    "dy": -17.88,
     "size": 8.2,
     "text": "4.  Category *  (GM / OBC / SC / ST)"
    },
    {
-    "abs_pt": 15.35,
-    "dy": -15.35,
+    "abs_pt": 16.08,
+    "dy": -16.08,
     "size": 8.2,
     "text": "3.  Gender *"
    },
    {
-    "abs_pt": 13.65,
-    "dy": -13.65,
+    "abs_pt": 14.28,
+    "dy": -14.28,
     "size": 8.2,
     "text": "2.  Date of birth *  (DD / MM / YYYY)"
    },
    {
-    "abs_pt": 11.95,
-    "dy": -11.95,
+    "abs_pt": 12.48,
+    "dy": -12.48,
     "size": 8.2,
     "text": "1.  Full name of the applicant *"
    },
    {
-    "abs_pt": 10.68,
-    "dy": -10.68,
+    "abs_pt": 11.11,
+    "dy": -11.11,
     "size": 14.0,
     "text": "Application for admission to the first y"
    },
    {
-    "abs_pt": 10.29,
-    "dy": -10.29,
+    "abs_pt": 10.76,
+    "dy": -10.76,
     "size": 7.4,
     "text": "Please write in block letters. Fields ma"
    },
    {
-    "abs_pt": 7.09,
-    "dy": -7.09,
+    "abs_pt": 7.41,
+    "dy": -7.41,
     "size": 7.0,
     "text": "Approved by AICTE  \u00b7  Affiliated to VTU "
    },
    {
-    "abs_pt": 7.09,
-    "dy": -7.09,
+    "abs_pt": 7.41,
+    "dy": -7.41,
     "size": 7.0,
     "text": "Academic year 2027-28"
    },
    {
-    "abs_pt": 5.5,
-    "dy": -5.5,
+    "abs_pt": 5.75,
+    "dy": -5.75,
     "size": 12.0,
     "text": "MERIDIAN INSTITUTE OF TECHNOLOGY"
    },
    {
-    "abs_pt": 5.5,
-    "dy": -5.5,
+    "abs_pt": 5.75,
+    "dy": -5.75,
     "size": 8.0,
     "text": "FORM ADM-01"
    },
    {
-    "abs_pt": 4.17,
-    "dy": -4.17,
+    "abs_pt": 4.45,
+    "dy": -4.45,
     "size": 8.6,
     "text": "MI"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "10be193b706f4471",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

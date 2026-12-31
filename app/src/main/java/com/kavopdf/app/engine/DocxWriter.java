@@ -398,6 +398,15 @@ public final class DocxWriter {
     /** True when this document is admitted ONLY by the widened (no-anchored-text) scope. */
     private static boolean boxExactWideOnly = false;
     /**
+     * ATTEMPT 104, 31 Dec: THE PITCH-EXACT FACE BOX'S DOCUMENT SCOPE, read off the first-pass
+     * bytes (see {@link #write}): the document's tallest written w:sz is at most WIDE_MAX_PT and
+     * its paragraphs are auto-dominant. Attempt 103 measured that this scope keeps
+     * 61_two_col_abstract_spanning's gain and drops both of attempt 102's losers
+     * (70_magazine_drop_cap_photo_caption, 34 pt drop cap; balance-sheet-and-profit-loss,
+     * 17 auto vs 191 exact).
+     */
+    private static boolean autoBoxFaceDocOk = false;
+    /**
      * ATTEMPT 91/91b, 31 Dec: THE SPACER FOLD'S DOCUMENT SCOPE.
      *
      * <p>Attempt 90 measured that Google charges the table spacer's exact line at 1.49x its
@@ -416,6 +425,14 @@ public final class DocxWriter {
     private static final int SPACER_FOLD_MIN_TW = 301;
     /** The widened scope's size cap, in pt; measured on 360_restaurant_menu (24 pt, 64 -> 65). */
     private static final float WIDE_MAX_PT = 18f;
+    /**
+     * ATTEMPT 104, 31 Dec: the smallest box difference (in twips) the pitch-exact face box
+     * spends. Below 4 twips the difference is the rounding of the 1.1499 em face constant
+     * against HEAD's 1.15 em guess (0.0001 em = 0.02 tw at 10 pt), not the half-point floor;
+     * 55_sidebar_box_beside_body's only corrections were 0/1 twip shifts and they cost it
+     * fidelity (36 -> 37 runs out, worst 10.20 -> 10.60 pt).
+     */
+    private static final int FACEBOX_MIN_SHIFT_TW = 4;
     /**
      * ATTEMPT 81, 30 Dec: THE WIDENED FACE TABLE'S OWN DOCUMENT SCOPE.
      *
@@ -460,6 +477,36 @@ public final class DocxWriter {
         return boxExactOn() && boxExactDocOk && LINE_MODE == 0;
     }
     /** The face of the paragraph's tallest run - the face whose line box the construct writes. */
+    /** ATTEMPT 104, 31 Dec: the tallest written w:sz in the document, in pt (0 if none). */
+    private static float tallestWrittenPt(String xml) {
+        int max = 0;
+        int i = 0;
+        String tag = "<w:sz w:val=\"";
+        while ((i = xml.indexOf(tag, i)) >= 0) {
+            int j = i + tag.length();
+            int k = j;
+            while (k < xml.length() && xml.charAt(k) >= '0' && xml.charAt(k) <= '9') k++;
+            if (k > j) {
+                try { max = Math.max(max, Integer.parseInt(xml.substring(j, k))); } catch (Exception ignored) {}
+            }
+            i = Math.max(k, j);
+        }
+        return max / 2f;
+    }
+
+    /** ATTEMPT 104, 31 Dec: more w:lineRule="auto" paragraphs than exact ones. */
+    private static boolean autoDominant(String xml) {
+        int a = 0, e = 0, i = 0;
+        String tag = "w:lineRule=\"";
+        while ((i = xml.indexOf(tag, i)) >= 0) {
+            int j = i + tag.length();
+            if (xml.startsWith("auto\"", j)) a++;
+            else if (xml.startsWith("exact\"", j)) e++;
+            i = j;
+        }
+        return a > e;
+    }
+
     private static String tallestFace(PdfToWord.Para p) {
         String f = null;
         float best = -1f;
@@ -715,6 +762,19 @@ public final class DocxWriter {
         if ("Arial".equals(fn)) return 1.1499f;
         if ("Times New Roman".equals(fn)) return 1.1499f;
         return 0f;
+    }
+
+    /**
+     * ATTEMPT 104, 31 Dec: the twips by which the face box moves this paragraph's w:before
+     * (HEAD's box round(AUTO_LINE_EM*size*20) minus the face's own box at the WRITTEN half-point
+     * size), or 0 when the face has no measured box.
+     */
+    private static int faceBoxShiftTw(PdfToWord.Para p, float size) {
+        float em = autoBoxFaceEm(p, size);
+        if (em <= 0f) return 0;
+        int head = (int) Math.round(AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT);
+        int nb = (int) Math.round(em * Math.max(1f, halfPointsDown(size) / 2f) * TWIPS_PER_PT);
+        return head - nb;
     }
 
     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
@@ -2529,8 +2589,17 @@ public final class DocxWriter {
         boxExactDocOk = false;
         boxExactWideOnly = false;
         boxExactWideFaceOk = false;
+        // ATTEMPT 104: a static read during the FIRST pass, so it must start false for every
+        // document - ConvertAll converts a folder in one JVM and a stale true would rewrite the
+        // first pass of the next document (sub-agent B measured 39 paragraphs of an out-of-scope
+        // document change without this line).
+        autoBoxFaceDocOk = false;
         spacerFoldOk = false;   // attempt 91: the first pass is HEAD byte for byte
         String documentXml = documentXml(result, ctx);
+        // ATTEMPT 104, 31 Dec: the pitch-exact face box's document scope, read off the first-pass
+        // bytes. The first pass is HEAD byte for byte (the arm is off), so its own bytes say
+        // whether the document is inside the scope.
+        autoBoxFaceDocOk = tallestWrittenPt(documentXml) <= WIDE_MAX_PT && autoDominant(documentXml);
         // ATTEMPT 81: the widened face table's document scope, read off the first-pass bytes.
         boxExactWideFaceOk = !anchoredText(documentXml) && !documentXml.contains("<w:tbl>");
         // THE BOX-EXACT ARM'S SCOPE: A DOCUMENT THAT CARRIES NO ANCHORED SHAPE.
@@ -2953,6 +3022,12 @@ public final class DocxWriter {
          * origin and nothing is subtracted.
          */
         boolean inColumn;
+        /**
+         * ATTEMPT 104, 31 Dec: the PREVIOUS flow line was pitch-exact (see flowFromBox). The
+         * face box repairs an accumulating drift and is applied only where the drift chain is
+         * real: a pitch-exact line that follows another one.
+         */
+        boolean prevPitchExact;
         /** The right edge of the current column cell, in points - the width an indent is from. */
         float cellRightPt;
         /**
@@ -6468,6 +6543,7 @@ public final class DocxWriter {
                 if (b.runs.isEmpty()) continue;
                 ctx.cenAnchorPos++;
                 anchorBox(sb, p, b, ctx);
+                ctx.prevPitchExact = false;
             }
             return;
         }
@@ -6483,6 +6559,7 @@ public final class DocxWriter {
                 // outline itself is drawn by shape() as it always was.
                 if (ctx.positioned || containerOf(ctx.curShapes, b) != null) {
                     anchorBox(sb, p, b, ctx);
+                ctx.prevPitchExact = false;
                     continue;
                 }
                 flowFromBox(sb, p, b, ctx);
@@ -6847,6 +6924,7 @@ public final class DocxWriter {
         for (PdfToWord.Box b : p.boxes) {
             if (b.runs.isEmpty() || b.text().trim().isEmpty()) continue;
             anchorBox(sb, p, b, ctx);
+                ctx.prevPitchExact = false;
         }
     }
 
@@ -6978,6 +7056,11 @@ public final class DocxWriter {
         }
         beforeTw = fit[0];
         lineTw = fit[1];
+        final boolean pitchExact = pitch > 0f
+                && Math.abs((long) beforeTw + lineTw - Math.round(pitch * TWIPS_PER_PT)) <= 2L;
+        final boolean faceBoxOn = autoBoxFaceDocOk && pitchExact && ctx.prevPitchExact
+                && faceBoxShiftTw(p, size) >= FACEBOX_MIN_SHIFT_TW;
+        ctx.prevPitchExact = pitchExact;
         if (ctx.newPage) ctx.pageTopGapTw = fit[0];
         // Same anchor rule as flowFromBox, for a row of fields: a row the flow cannot put on
         // its own baseline is anchored there, field by field at the x the page drew each one.
@@ -7121,7 +7204,7 @@ public final class DocxWriter {
                                 ? boxExactAutoEm(p, size)
                                 : boxExactExactEm(p, size),
                         autoFloorFaceEm(p, size),
-                        ctx.inColumn ? autoBoxFaceEm(p, size) : 0f))
+                        (ctx.inColumn || faceBoxOn) ? autoBoxFaceEm(p, size) : 0f))
                 // A row is laid out by its tab stops, so it must not also be centred or pushed
                 // right: justification would move the first field off the indent the stops are
                 // measured from.
@@ -7930,6 +8013,7 @@ public final class DocxWriter {
                 // cap allows instead put 62's running footer 246 pt above the foot of the page.
                 ctx.positioned = true;
                 anchorBox(sb, p, b, ctx);
+                ctx.prevPitchExact = false;
                 return;
             }
             beforeTw = (int) Math.max(0L, Math.round(edgeGap * TWIPS_PER_PT));
@@ -7964,6 +8048,7 @@ public final class DocxWriter {
                 if (!ctx.inColumn && extra * TWIPS_PER_PT > gapCapTw(ctx) && !inFootBand(ctx, b.y)) {
                     ctx.positioned = true;
                     anchorBox(sb, p, b, ctx);
+                ctx.prevPitchExact = false;
                     return;
                 }
                 beforeTw = (int) Math.round(extra * TWIPS_PER_PT);
@@ -8040,6 +8125,11 @@ public final class DocxWriter {
         }
         beforeTw = fit[0];
         lineTw = fit[1];
+        final boolean pitchExact = pitch > 0f
+                && Math.abs((long) beforeTw + lineTw - Math.round(pitch * TWIPS_PER_PT)) <= 2L;
+        final boolean faceBoxOn = autoBoxFaceDocOk && pitchExact && ctx.prevPitchExact
+                && faceBoxShiftTw(p, b.size) >= FACEBOX_MIN_SHIFT_TW;
+        ctx.prevPitchExact = pitchExact;
         if (ctx.newPage) ctx.pageTopGapTw = fit[0];
         // THE ANCHOR RULE, in the general form: a line the flow cannot put on its own y is
         // placed on its own y instead. The file already does this for a gap WIDER than the cap
@@ -8078,6 +8168,7 @@ public final class DocxWriter {
                 float hoistLastBaseline = ctx.lastBaseline;
                 float hoistLastLinePt = ctx.lastLinePt;
                 anchorBox(sb, p, b, ctx);
+                ctx.prevPitchExact = false;
                 if (ctx.inHoist) {
                     ctx.flowY = hoistFlowY;
                     ctx.lastBaseline = hoistLastBaseline;
@@ -8212,7 +8303,7 @@ public final class DocxWriter {
                                 ? boxExactAutoEm(p, b.size)
                                 : boxExactExactEm(p, b.size),
                         autoFloorFaceEm(p, b.size),
-                        ctx.inColumn ? autoBoxFaceEm(p, b.size) : 0f))
+                        (ctx.inColumn || faceBoxOn) ? autoBoxFaceEm(p, b.size) : 0f))
                 .append("<w:ind w:left=\"").append(pIndentTw)
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
         if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
