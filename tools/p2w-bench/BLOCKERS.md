@@ -3269,3 +3269,54 @@ are not available: cron(action="list"); cron(action="runs", cron_id=<fixer id fr
 for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>,
 schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
 cron(action="resume", cron_id=...).
+
+
+## Watchdog pass, 01 Jan 2027 00:04 IST — fixer slot held by a dead run (started 21:58, last beat 85 min ago); released with round.py --release-fixer --force; 16 closed fixer runs in a row produced nothing; no cron tool
+
+**Clean count (STEP 0).** truthnow.py: clean 45 of 244 on engine 7e2fef3ec862abd5, newest
+measurement 694 min old, CURRENT against the engine in the tree. No STALE line.
+
+**Stages (STEP 1).** health.py before the release: measure-google done 244 of 244, 11.0 h; matrix
+done 244 of 244, 3.8 h (only 13 of 244 LIBREOFFICE results carry the engine in the tree); classify
+superseded, 9.2 h; fix stopped, 4 attempt(s) in 3 h, 0.1 h - with the note that a run is still
+marked running but has not beaconed for 61 min; txt moving, 243 clean, 1 failing, 3.3 h.
+health.py --stalled: STOPPED: fix (exit 1). After the release: fix moving, 4 attempt(s) in 3 h,
+0.1 h; health.py --stalled exits 0, nothing is stopped.
+
+**Slot (STEP 4 D) - action taken.** RUN.json: the run started 21:58 IST, ended null, 2 attempts,
+0 documents improved; ROUND.json fixer_last_beat was 85 min old and the claim 61 min old against
+round.py's 45-minute stale window; status.py verdict LIKELY DEAD ("the run has not refreshed its
+claim for 61 min, past the 45-min stale window"). round.py --release-fixer --force was run:
+"fixer: releasing after 61 minute(s) with 3 attempt(s), FORCED past 0 frozen item(s) (107 in the
+list, 107 deferred) / fixer released (forced)". It committed "release: fixer frees the slot" and
+"run-history: record a killed - cleared by a force release slot" (ended_how: killed - cleared by
+a force release, attempts 2, docs_improved 0, produced_nothing true). status.py after: IDLE - no
+fixer claim, the slot is free for the next fire.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json: the last two closed fixer runs both carry
+produced_nothing true - 22:17 (released the slot itself, attempts 1, docs improved 0) and the
+21:58 run released by this pass (attempts 2, docs improved 0). Counting back, 16 closed runs in a
+row produced nothing (03:03 through 21:58; attempts 1, 1, 2, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2, 1, 2;
+four of them killed without releasing the slot). The last run that improved anything in
+RUN-HISTORY is 01:55 (docs improved 2). Attempt count beside the streak: 4 attempt(s) in 3 h
+(health.py).
+
+**Trend (STEP 2).** progress.py appended nothing - today's 2026-12-31 row already exists (docx
+open 161 of 243, txt failing 1 of 244, google 244, google clean 45). Against 2026-12-30: google
+clean 42 -> 45 (+3); .docx open 162 -> 161 (-1); .txt failing 1 -> 1 (no change); google 244 ->
+244 (no change). No past row was edited.
+
+**STEP 4 C.** round.py --phase: fix, so round.py --reopen does not apply.
+
+**STEP 5.** Not triggered: google clean moved 42 -> 45 on today's row and docx open fell 162 ->
+161, so the day moved. What would overturn it: a day-long window with no kept attempt that moves
+a document.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused, resumed
+or deleted. The exact calls that are not available: cron(action="list"); cron(action="runs",
+cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
+cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...). This matters here: the
+newest run is still marked running with ended_at null and the slot is now free - a zombie the
+watchdog can see but cannot clear without those calls.
