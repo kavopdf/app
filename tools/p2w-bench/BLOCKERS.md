@@ -3003,3 +3003,47 @@ available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALT
 zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
 prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
 cron(action="resume", cron_id=...).
+
+## Watchdog pass, 31 Dec 06:10 IST — three closed fixer runs in a row produced nothing (03:03, 04:00, 04:56), all class 18_displacement; clean 42 of 244 unchanged from yesterday's row; slot claimed 12 min ago so no release; no cron tool
+
+**Wasted slots (STEP 2b) - a stall.** RUN-HISTORY.json: the last three closed fixer runs all carry
+produced_nothing true, all class 18_displacement, each with attempts 1 and 0 documents improved:
+
+- started 03:03, ended "killed - never released the slot", 22.6 min, attempts 1, docs improved 0
+- started 04:00, released the slot itself, 43.0 min, attempts 1, docs improved 0
+- started 04:56, released the slot itself, 43.1 min, attempts 1, docs improved 0
+
+The run before them (started 01:55, 55.1 min) kept 1 attempt and improved 2 documents, and that is
+what moved Google clean 41 -> 42. Since it, 3 attempts and 108.7 min of slot have moved no document.
+status.py: 0.8 attempts/hour against about seven minutes per attempt. This is the stall STEP 2b says
+to record: the last two closed runs are the 04:00 and 04:56 pair, both produced_nothing. What would
+overturn it: a kept attempt in class 18_displacement that moves a document.
+
+**Trend (STEP 2).** progress.py appended the 2026-12-31 row - docx open 162/243, txt failing 1/244,
+google 244 (clean 42) - and against 2026-12-30 all four lines read no change. The last movement was
+google clean 38 -> 42 in the 2026-12-29 -> 2026-12-30 row, so the plateau is one day old.
+
+**Stages** (health.py): measure-google done 244 of 244, 3.4 h. matrix done 244 of 244, 3.4 h (2 of
+244 LIBREOFFICE results carry the engine in the tree). classify superseded, 3.3 h. fix moving, 3
+attempt(s) in 3 h, 0.6 h. txt moving, 243 clean, 1 failing, 1.5 h. health.py --stalled: nothing is
+stopped. documents table: up to date.
+
+**Slot (STEP 4 D).** status.py: claim 12 min old, last beacon 12 min ago, verdict SILENT, this run
+started 04:56 with 74 min elapsed, 1 attempt, 0 kept. ROUND.json fixer_started 05:58 IST with agents
+empty. A 12-minute-old claim is not a dead run, so round.py --release-fixer --force was NOT run. The
+04:56 run released the slot itself at 05:39 IST.
+
+**STEP 4 C.** round.py --phase: fix, round 1 of 3, 243 of 244 documents scored, 136 open classes.
+The phase is not done, so round.py --reopen does not apply.
+
+**STEP 5.** Not triggered: google clean moved 38 -> 42 in the 2026-12-30 row, under 24 h ago, and the
+empty-run streak is about 2 h old. What would overturn it: a day-long window with no kept attempt that
+moves a document, in class 18_displacement.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned no cron operation, so STEP 3 and STEP 4 A/B did
+not run and could not. No cron was created, paused, resumed or deleted. The exact calls that are not
+available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a
+zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
+cron(action="resume", cron_id=...).
