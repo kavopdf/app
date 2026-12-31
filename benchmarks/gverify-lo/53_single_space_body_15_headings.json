@@ -1,13 +1,11 @@
 {
  "source": "/scratch/work/p2w/corpus/53_single_space_body_15_headings.pdf",
- "render": "/scratch/tmp/lo-one-wft4yo8d/53_single_space_body_15_headings.pdf",
- "passed": 41,
+ "render": "/scratch/tmp/lo-one-bpl58wl7/53_single_space_body_15_headings.pdf",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "18_displacement"
- ],
- "engine": "5ff76e96bfc1f1db",
- "ok": false,
+ "failed": [],
+ "engine": "6ba4baa7553355bf",
+ "ok": true,
  "checks": {
   "01_page_count": {
    "source": 1,
@@ -51,84 +49,17 @@
   },
   "18_displacement": {
    "source": 0,
-   "render": 1,
-   "ok": false,
+   "render": 0,
+   "ok": true,
    "detail": {
-    "med_dy": -3.0,
-    "worst_dy": 5.7,
+    "med_dy": -1.7,
+    "worst_dy": 2.4,
     "med_dx": 0.1,
-    "bad_pages": [
-     0
-    ],
+    "bad_pages": [],
     "runs_matched": 23,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 23,
-      "n_out": 9,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 5.69,
-      "worst_over_tolerance": 1.78
-     }
-    ],
-    "n_out": 9,
-    "out_runs": [
-     {
-      "abs_pt": 5.69,
-      "dy": -5.69,
-      "size": 10.0,
-      "text": "The meeting concluded at 1:00 p.m. with "
-     },
-     {
-      "abs_pt": 5.59,
-      "dy": -5.59,
-      "size": 9.5,
-      "text": "Principal"
-     },
-     {
-      "abs_pt": 5.57,
-      "dy": -5.57,
-      "size": 10.0,
-      "text": "inspect the kitchen and to record their "
-     },
-     {
-      "abs_pt": 5.29,
-      "dy": -5.29,
-      "size": 8.5,
-      "text": "Note: headings above are set with 1.5 li"
-     },
-     {
-      "abs_pt": 5.09,
-      "dy": -5.09,
-      "size": 10.0,
-      "text": "of thirty five registrations. On the mid"
-     },
-     {
-      "abs_pt": 4.91,
-      "dy": -4.91,
-      "size": 10.0,
-      "text": "On transport, it was decided to add one "
-     },
-     {
-      "abs_pt": 4.73,
-      "dy": -4.73,
-      "size": 10.0,
-      "text": "teachers to review the assignments given"
-     },
-     {
-      "abs_pt": 4.35,
-      "dy": -4.35,
-      "size": 10.0,
-      "text": "school follows the CBSE circular limitin"
-     },
-     {
-      "abs_pt": 3.87,
-      "dy": -3.87,
-      "size": 10.0,
-      "text": "Hebbal and Sahakarnagar routes, and the "
-     }
-    ]
+    "pages": [],
+    "n_out": 0,
+    "out_runs": []
    }
   },
   "23_line_pitch": {
@@ -324,6 +255,6 @@
  "document": "53_single_space_body_15_headings",
  "name": "53_single_space_body_15_headings",
  "source_file": "/scratch/work/p2w/corpus/53_single_space_body_15_headings.pdf",
- "render_file": "/scratch/tmp/lo-one-wft4yo8d/53_single_space_body_15_headings.pdf",
- "docxml": "dad7be4b16a4b4b65e9c5fcee96a91207f484a071cf76a17e3bbdcb023c80fef"
+ "render_file": "/scratch/tmp/lo-one-bpl58wl7/53_single_space_body_15_headings.pdf",
+ "docxml": "1bcbbb4b3d989d7346145dff538915d7e0adeb660df56fb3eb5419176cf4404b"
 }

@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-30T21:08:21",
- "engine": "956a7a839+0cb9cf3b4e",
+ "ran_at": "2026-12-31T00:40:53",
+ "engine": "625ab668d+439bdf1a20",
  "layers": {
   "ground_truth": {
    "status": "pass",
@@ -10,7 +10,7 @@
    ]
   },
   "measurement": {
-   "status": "exit124",
+   "status": "ok",
    "docs_with_result": 243,
    "of": 243,
    "complete": true
@@ -27,32 +27,31 @@
     "  rules-not-tables         11",
     "  text-missing             21",
     "  annotations-present      1",
-    "  none-identified          128",
+    "  none-identified          127",
     "  warnings.warn("
    ]
   }
  },
+ "signatures": [
+  "[00:44:04]   content-loss    23 docs  median share@1px  67.1%",
+  "[00:44:04]   displacement   106 docs  median share@1px  40.0%",
+  "[00:44:04]   clean           82 docs  median share@1px  20.7%"
+ ],
  "round": 1,
  "ratchet": {
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [],
-  "within_noise": [
+  "improvements": [
    {
-    "document": "legal-pleading-us-01",
-    "was": 44.1,
-    "now": 50.48,
-    "delta": 6.38
-   },
-   {
-    "document": "34_monospace_document",
-    "was": 51.54,
-    "now": 49.66,
-    "delta": -1.88
+    "document": "53_single_space_body_15_headings",
+    "was": 13.1,
+    "now": 0.0,
+    "delta": -13.1
    }
   ],
+  "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []

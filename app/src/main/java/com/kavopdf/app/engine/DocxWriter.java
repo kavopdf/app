@@ -654,9 +654,39 @@ public final class DocxWriter {
         return f != null && arialFamily(faceName(f));
     }
 
+    /**
+     * ATTEMPT 89, 31 Dec: THE READER'S OWN SINGLE LINE HEIGHT, IN EM, FOR THE FACES WHOSE FLOOR
+     * LINE THIS WRITER MAY RE-SCALE. See the floor branch of {@link #spacing}.
+     *
+     * <p>Google Docs lays a {@code w:lineRule="auto"} line at (w:line/240) x its own line height,
+     * and that height is the FACE's, not the 1.2 em the floor branch below assumes. Measured 31 Dec
+     * on a real Google render of 53_single_space_body_15_headings and of a 56-paragraph probe:
+     * Arial 10 pt and Times New Roman 10 pt both lay w:line=240 auto at 11.4995 pt = 1.1499 em,
+     * and w:line=200 auto at 9.5825 pt = (200/240) x 1.1499 em, exactly and linearly in size.
+     *
+     * <p>Only the two faces whose Google box AND whose LibreOffice line height are both measured
+     * (1.1499 and 1.15 em) are answered here: for a face whose two readers disagree (DejaVuSerif
+     * 1.2002 against LibreOffice's 1.1641) re-scaling the line would move LibreOffice the wrong
+     * way. A face not named here returns 0 and the paragraph is written exactly as HEAD writes it.
+     */
+    private static float autoFloorFaceEm(PdfToWord.Para p, float size) {
+        if (p == null) return 0f;
+        String f = tallestFace(p);
+        if (f == null) return 0f;
+        String fn = faceName(f);
+        if ("Arial".equals(fn)) return 1.1499f;
+        if ("Times New Roman".equals(fn)) return 1.1499f;
+        return 0f;
+    }
+
     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
                                   float boxExactEm) {
+        return spacing(beforeTw, lineTw, size, auto, pageFirst, boxExactEm, 0f);
+    }
+
+    private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
+                                  float boxExactEm, float autoFaceEm) {
         if (!auto) {
             // THE BOX-EXACT LINE BOX IN THE EXACT BRANCH (attempt 64). See boxExactExactEm().
             if (boxExactEm > 0f) {
@@ -793,6 +823,51 @@ public final class DocxWriter {
             lineOut = (int) Math.max(1L, (long) beforeTw + lineTw);
             b = 0;
             autoFloorHits++;
+            // ATTEMPT 89, 31 Dec: THE FLOOR LINE'S w:line IS A FRACTION OF THE READER'S OWN LINE
+            // HEIGHT, NOT A TWIP MEASURE OF THE PITCH.
+            //
+            // When the pitch is under one box the branch above floors w:before at zero and writes
+            // the pitch itself as w:line with lineRule="auto". A reader then advances
+            // (w:line/240) x ITS line height - 1.2 em in this writer's model, 1.1499 em in Google
+            // for Arial and Times New Roman - so the line advances 0.958 x the pitch the page drew
+            // and the error accumulates one line after another. Measured on a real Google render
+            // (31 Dec, release p2w-probe-line200-31dec): 53_single_space_body_15_headings writes
+            // nine TNR 10 pt paragraphs w:before=0 w:line=200; the page draws 9.98 pt a line,
+            // Google lays 9.5825, and the 0.3975 pt/line ramp is its whole 18_displacement
+            // (worst 4.83 pt at a 3.5 pt tolerance, n_out 7, budget 2). Writing w:line=208 instead
+            // measured 42/42 in Google AND 42/42 in LibreOffice.
+            //
+            // So solve the multiple that makes the reader advance the pitch: w:line =
+            // 240 * pitchTw / (r_face * size * 20). Google then advances pitch to 0.01 pt and
+            // LibreOffice (1.15 em for both faces) advances 1.0001 x pitch - the same direction
+            // on both renderers.
+            // SCOPED TO A REAL SINGLE-SPACED LINE: the pitch must be 0.90-1.15 em of the type.
+            // Measured on the corpus (attempt 89, 49 documents moved, all 49 rendered in Google):
+            // the construct gains 8 documents and costs 3 - and the three losers all carry a
+            // paragraph whose "pitch" is a spacing device, not a line height (ratios 0.03, 0.08,
+            // 0.28, 0.43 on 70_magazine's drop cap and newspaper-2col's 31 pt headline; 0.79 on
+            // payslip-label-left-amount-right). Below 0.90 em the reader's line height is not what
+            // decides where the next line lands, so scaling it is not a correction. Inside the
+            // band the error is exactly the 1.2-em assumption and the construct is the fix.
+            double pitchEm = (beforeTw + lineTw) / (Math.max(1f, size) * TWIPS_PER_PT);
+            // AND THE TYPE MUST BE BODY TYPE (>= 10 pt). Measured on the corpus, attempt 89c: at
+            // 9.5 pt the same construct costs 55_sidebar_box_beside_body displacement (runs out
+            // 36 -> 38, worst 10.30 -> 11.00 pt) without buying a check. 10 pt is the smallest
+            // size at which it was measured to gain.
+            if (autoFaceEm > 0f && pitchEm >= 0.90 && size >= 10.0f) {
+                double k = 240.0 * (beforeTw + lineTw)
+                        / (autoFaceEm * Math.max(1f, size) * TWIPS_PER_PT);
+                // AND THE CORRECTION MUST STAY SMALL. Measured on the corpus, attempt 89b: a
+                // 23 pt headline paragraph written w:line=441 is corrected to 200 - the reader's
+                // advance falls from 48.6 pt to 22 pt a line and newspaper-2col-fullwidth-headline
+                // gains 26_text_overlap; a 9.2 pt line written 208 corrected to 236 (+1.4 pt a line)
+                // takes 70_magazine_drop_cap_photo_caption off clean. Both are corrections of more
+                // than 1 pt a line, where the pitch is not a line height this writer can trust.
+                // Inside 20 twips the correction is the 1.2-em scale error alone.
+                if (Math.abs(Math.round(k) - (beforeTw + lineTw)) <= 20) {
+                    lineOut = (int) Math.max(1L, Math.round(k));
+                }
+            }
         }
         return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
                 + b + "\" w:after=\"0\" w:line=\"" + lineOut + "\" w:lineRule=\"auto\"/>";
@@ -6946,7 +7021,8 @@ public final class DocxWriter {
                         autoFlowLines() || ctx.autoPage || arialAutoFace(p, size), ctx.newPage,
                         (autoFlowLines() || ctx.autoPage || arialAutoFace(p, size))
                                 ? boxExactAutoEm(p, size)
-                                : boxExactExactEm(p, size)))
+                                : boxExactExactEm(p, size),
+                        autoFloorFaceEm(p, size)))
                 // A row is laid out by its tab stops, so it must not also be centred or pushed
                 // right: justification would move the first field off the indent the stops are
                 // measured from.
@@ -8035,7 +8111,8 @@ public final class DocxWriter {
                         autoFlowLines() || ctx.autoPage || arialAutoFace(p, b.size), ctx.newPage,
                         (autoFlowLines() || ctx.autoPage || arialAutoFace(p, b.size))
                                 ? boxExactAutoEm(p, b.size)
-                                : boxExactExactEm(p, b.size)))
+                                : boxExactExactEm(p, b.size),
+                        autoFloorFaceEm(p, b.size)))
                 .append("<w:ind w:left=\"").append(pIndentTw)
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
         if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");

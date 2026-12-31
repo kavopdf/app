@@ -7,7 +7,7 @@ is unambiguous. `none-identified` means the counts do not point at one cause,
 and that is a real answer - a wrong mechanism sends the fixer after a patch
 that cannot work.
 
-**162 defective documents censused.**
+**161 defective documents censused.**
 
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
@@ -15,7 +15,7 @@ that cannot work.
 | rules-not-tables | 11 | 219.0% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 21 | 267.0% | 66_two_col_footnotes_bottom 65.6%@5 p1 |
 | annotations-present | 1 | 38.5% | 600_reviewed_invoice_with_annotati 38.5%@5 p1 |
-| none-identified | 128 | 2967.9% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 127 | 2954.8% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -111,7 +111,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | 600_reviewed_invoice_with_annotati | 38.53 | 1 | 0 | 0 | 776 | 722 | 23 | 50 |
 
-## none-identified (128 documents)
+## none-identified (127 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -140,4 +140,4 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 34_monospace_document | 49.66 | 1 | 0 | 0 | 1657 | 1555 | 2 | 0 |
 | text-held-twice-shadow-text | 46.33 | 1 | 0 | 0 | 2165 | 2122 | 16 | 28 |
 | journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4311 | 2 | 0 |
-| ... 103 more | | | | | | | | |
+| ... 102 more | | | | | | | | |
