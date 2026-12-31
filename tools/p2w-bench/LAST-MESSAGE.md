@@ -1,84 +1,58 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 09:48 → running IST · 55 min**
+**31 Dec 2026 · slot 11:01 → running IST · 33 min**
 
-## This run
+**Verdict: STAGE C, one attempt on `18_displacement`, refuted — and the number the whole class was
+reasoning from was wrong by 10x and is now replaced.**
 
-**Stage C — new document fixing.** Google refused **0** of 244, LibreOffice refused **0** of 244;
-`snapshot.py` CLEAR (68 frozen, 0 still open); `.txt` 243 of 244 (its own goal). Engine
-`9a9320bcf5d05b07` before and after.
+- **Stage C is open and this is where I worked.** Both refusal counts are **0** (Google 0 of 244,
+  LibreOffice 0 of 244) and `snapshot.py` says the frozen gate is **CLEAR** (68 frozen, 0 still
+  open, 108 deferred).
+- **The two numbers that decide it:** Google clean **44 of 244**; LibreOffice clean **77 of 244**;
+  refused 0 / 0. The .txt half is at its goal — 243 of 244.
+- **Class taken:** `18_displacement` (191 documents, 47 of them fail it and nothing else) — the
+  class `classpick.py` suggests, and the only check with any solo documents at all.
+- **Patches in hand: 0. Landed: 0.** Attempt 94 is a **finding**, not a success — stated plainly.
+- **Rows closed: 0. Attempts: 1** (attempt 94, on `18_displacement`), recorded in ATTEMPTS.json
+  with a measured number before and after.
+- **What remains:** 200 documents failing at least one check; 47 one check from clean.
+- **Time:** 33 min, claimed 11:01.
 
-**Patches in hand:** one attempt on `18_displacement` (attempt 93, measured in Google on all 68
-documents it moved, refuted as landable and reverted). **Rows closed:** 0 (Stage C; no frozen row
-was open). **Sub-agents:** 2 (`18_displacement` run-pairing audit; the two-column mechanism).
+## What attempt 94 established
 
-## What was tried
+| | measured | what the engine believes |
+|---|---:|---:|
+| Google's charge for an empty spacer paragraph's `w:line` exact, 69 tw (3.45 pt) | **7.59 pt** | 0.744 pt (`2.5873*max(L/240,0.06)`) |
+| the same at 47 tw (2.35 pt) | **5.17 pt** | 0.507 pt |
+| the same at 1 tw (0.05 pt) | **2.65 pt** (a floor) | 0.155 pt |
+| `w:before` 158 tw | **7.90 pt**, 1:1 | 7.90 pt (correct) |
 
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 10:20 | **reverted** | 68/244 | attempt 93: the auto construct's box charged at the size the run is written at (`halfPointsDown`). 27 and 61 went CLEAN (n_out 12 → 0, 26 → 0); 315 and 70 lost clean; 3 checks lost elsewhere |
+`DocxWriter.java:10433` is **10.6x low** for `lineRule="exact"` and right only for `auto`.
+`SPACER_SPEND_FRAC = 0.70` and the 1-twip hairline are calibrated on it. Confirmed on five corpus
+documents: the over-charge is exactly `1.29 x` the line the engine wrote (3.0–7.0 pt a spacer).
 
-**Attempt 93 (reverted).** `DocxWriter.spacing()`'s auto branch wrote `w:before = pitch − 1.15·size`
-with the **PDF's** size while the run carries `w:sz` floored to half points (`halfPointsDown`: 8.8 →
-8.5 pt). Google lays its line box at 1.1499 em of the `w:sz` it is given, so every line advanced
-0.346 pt short and the deficit accumulated down the column. Changed `boxTw` to
-`round(AUTO_LINE_EM · halfPointsDown(size)/2 · 20)`, built engine `e31482fee13cbe04`, 244 converted,
-68 of 244 `word/document.xml` moved, **all 68 rendered through Google and LibreOffice** (release
-`p2w-att93-boxsz-31dec`, suffix `att93boxsz`).
+**Why no patch.** Both arms the law implies are refuted: folding the gap into `w:before` lost
+`59_shape_anchor` on 6 documents (attempt 78); moving it into `w:after` of the preceding paragraph
+is LibreOffice-neutral to 0.00 pt and clears `18_displacement` on **none** of the five measured
+documents, losing `59_shape_anchor` on 342_packing_list. And a sub-agent proved no docx-visible or
+source-visible predicate widens the fold past its landed hairline-and-gap>301 scope (0 separating
+predicates out of 26 numeric, 13 boolean and every pairwise threshold on the 131 moved documents).
 
-Result: `27_two_column_left_short_txtpos` 41/42 → **42/42 CLEAN** (n_out 12 → 0, worst 5.3 → 2.9) and
-`61_two_col_abstract_spanning` 41/42 → **42/42 CLEAN** (n_out 26 → 0, worst 8.6 → 2.7); gains on
-`34_monospace_document` (+23_line_pitch), `academic-paper-ieee-2col-abstract` (+26_text_overlap),
-`table-inside-two-column-page` (+23_line_pitch). Costs: `315_gazette_notification` 42/42 → 41/42 (its
-face is DejaVuSerif, Google box 1.2002 em, so HEAD's 1.15·6.8 accidentally equalled 1.2002·6.5),
-`70_magazine_drop_cap_photo_caption` 42/42 → 41/42 (one paragraph crossed into the floor branch,
-w:line 208 → 240), and `44_header_footer` lost on `balance-sheet-and-profit-loss` and
-`landscape-page-inside-portrait-document`, `46_text_crossing_rule` on
-`newspaper-2col-fullwidth-headline`. Clean 44 → 44, 0 page-count refusals. Reverted: engine, corpus
-and store are back at HEAD; `regress.py --check` PASS.
+**Also refuted in one live render:** Google does not add the Heading1/2/3 style's `w:spacing` on
+top of a direct `before=0 after=0` — zeroing it leaves 303_discharge_summary's Google render
+identical (gdisp median 12.77 pt on both arms, +0.00 pt).
 
-## Subagents
+**Sub-agents: 2.** A — the spacer's Google charge, measured on 5 documents through `w:after`.
+B — whether the fold can be widened from the .docx: it cannot.
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_displacement run-pairing audit` | Explore | 10:43 | - | not recorded |
-| `two-column displacement mechanism` | Explore | 10:43 | - | not recorded |
+---
 
-The pairing audit: the exact-text matcher in `verify_google.py:6262` is not order-anchored and can
-mis-pair a repeated token, but **0 of the 47** solo-18 documents would pass if the pairing were
-correct — 45 fail on a run whose text occurs once on its page, the other 2 on more than budget
-unique-text out-runs. The two-column audit: the engine writes the two-column body as a borderless
-2-cell `w:tbl` and the per-column pitch error is the half-point floor on `w:sz` — the mechanism
-attempt 93 then measured.
+# Fixer report - 2026-12-31 11:01
 
-## Why nothing moved, in this run's own words
+```
+# P2W Fixer - Run Report
 
-> One attempt on `18_displacement`, and it was refuted. The mechanism is real and it cleared two
-> solo-18 documents in Google for the first time in a week — and it cost two documents that were
-> clean, because the class is a set of errors that cancel each other: 315's DejaVuSerif box is
-> 1.2002 em and the half-point floor was cancelling it exactly, and on 70 one paragraph crossed
-> into the floor branch. Two more terms (a per-face box, and the floor decision kept at HEAD's box)
-> are named in the finding as the shape a later run should build; neither was built here.
->
-> **Stage D:** `selfcheck.py` 221 tools, 5 start, **0 broken**; `selfcheck.py --save` exit 0 (the
-> revert leg is clean). Nothing in the pipeline was repaired this run because nothing was broken.
-
-## Next run
-
-**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot
-CLEAR, pending 108 (deferred, not blocking).
-
-`18_displacement` is the class. Read
-`FINDINGS/31DEC-18_DISPLACEMENT-ATT93-AUTO-BOX-WRITTEN-SIZE-31DEC-fixer.md` first: the auto
-construct's box must be the size the run is written at (`halfPointsDown(size)/2`), which is measured
-to clear `27_two_column_left_short_txtpos` and `61_two_col_abstract_spanning` outright. What stopped
-it landing is the face table (`boxExactExactEm`'s: DejaVuSerif 1.2002, DejaVuSans 1.215, Courier New
-1.1328, Arial/TNR 1.1499) and the floor branch. The next form to build is
-`boxTw = round(r_face(writtenSize) × writtenSize × 20)` with the floor decision taken at HEAD's box;
-`newspaper-2col-fullwidth-headline` (TNR 9.0, 51 auto paragraphs in one exact-height row) is the
-known casualty to check first.
-
-
+**31 Dec 2026 · slot 11:01 → running IST · 33 min**
 
 
 ## Clean count
@@ -88,7 +62,7 @@ known casualty to check first.
 | **Documents clean in Google (every applicable check)** | **44** |
 | **Clean - every check offered, derived by truthnow.py** | **44** of 244 |
 | Engine the count describes | 9a9320bcf5d05b07 |
-| Age of that measurement | 61 min |
+| Age of that measurement | 112 min |
 | Clean across **all** engines | **44** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **77** on the engine in the tree, **77** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -123,51 +97,53 @@ known casualty to check first.
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 10:38 | **reverted** | 68/244 | attempt 93 (31 Dec, this run): THE AUTO CONSTRUCT'S BOX IS THE SIZE THE RUN IS WRITTEN AT. spacing() auto branch charged boxTw = round(AUTO_LINE_EM*size*20) with the PDF's size while the run carries w:sz floored to half points (halfPointsDown: 8.8 -> 17 = 8.5 pt), so Google - which lays 1.1499 em of |
+| 11:29 | **reverted** | None/None | attempt 94 (31 Dec, this run): THE TABLE SPACER'S EXACT LINE IS CHARGED 2.29x ITS DECLARATION, NOT 21.6% - the model DocxWriter.java:10433 and SPACER_SPEND_FRAC are calibrated on. (a) One live Google render of a synthetic probe (release p2w-att94-spacerprobe-31dec, suffix att94spacer, export kept at |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> One attempt on `18_displacement` and it was refuted, but it replaced a number the whole class has
+> been reasoning from.
+>
+> **What was measured.** A synthetic probe rendered through Google Docs (one render, kept) says Google
+> charges an empty table-spacer paragraph `w:before` 1:1 and its `w:line` exact at
+> `max(2.65 pt, 2.29 x the declared line)` — 7.59 pt for a 69-twip line. `DocxWriter.java:10433` says
+> `2.5873 * max(L/240, 0.06)` pt, which is 0.744 pt there: **10.6x low**, and right only for
+> `lineRule="auto"`. `SPACER_SPEND_FRAC = 0.70` and the 1-twip hairline were both calibrated on it.
+> A sub-agent then confirmed the same law on five corpus documents: the over-charge is exactly
+> `1.29 x` the line the engine wrote, 3.0–7.0 pt per spacer.
+>
+> **Why it did not become a patch.** The two arms the law implies are already refuted. Folding the
+> whole gap into `w:before` (attempt 78, 131 documents) lost `59_shape_anchor` on 6 documents and
+> `25_invisible_text` on 2. Moving the gap into `w:after` of the preceding paragraph (measured this
+> run on five documents) removes the floor on all five and is LibreOffice-neutral to 0.00 pt — and
+> clears `18_displacement` on none of them, losing `59_shape_anchor` on 342_packing_list. A second
+> sub-agent then closed the question of whether the fold can be widened from the .docx: across 26
+> numeric properties, 13 booleans and every pairwise threshold conjunction on the 131 documents the
+> fold moves, **0 separating predicates** — the loser depends on a per-run Google-render dy, not a
+> byte. So this mechanism's gain is capped at the 10 documents attempt 91b already moves.
+>
+> **Also refuted, in one live render:** the 31 Dec sub-agent claim that Google adds the Heading1/2/3
+> STYLE's `w:spacing` (300 tw = 303's exact 15.00 pt) on top of a direct `before=0 after=0`. Zeroing
+> the three heading styles in `word/styles.xml` leaves 303's Google render byte-for-byte identical in
+> position (gdisp mean|dy| 8.19, median 12.77, max 13.98 on both arms, +0.00 pt).
+>
+> **Stage D:** `selfcheck.py` — 221 tools, 5 start, **0 broken**; `selfcheck.py --save` exit 0.
+> Nothing in the pipeline was broken, so nothing was repaired. The engine, the corpus and the store
+> are unchanged: 0 of 244 `word/document.xml` moved.
 
 ### The run before this one said
 
-> One attempt, on `18_displacement` (47 documents fail only that check in Google), and it was
-> refuted; one pipeline fix in Stage D; one store repair.
+> One attempt on `18_displacement`, and it was refuted. The mechanism is real and it cleared two
+> solo-18 documents in Google for the first time in a week — and it cost two documents that were
+> clean, because the class is a set of errors that cancel each other: 315's DejaVuSerif box is
+> 1.2002 em and the half-point floor was cancelling it exactly, and on 70 one paragraph crossed
+> into the floor branch. Two more terms (a per-face box, and the floor decision kept at HEAD's box)
+> are named in the finding as the shape a later run should build; neither was built here.
 >
-> **Attempt 92 (reverted).** Attempt 89 landed the fractional auto-floor line for Arial and Times New
-> Roman only (1.1499 em). Attempt 92 widened `autoFloorFaceEm` to the two DejaVu faces whose Google
-> line box is measured (DejaVuSans 1.215 em, DejaVuSerif 1.2002 em), same guards (pitch 0.90-1.15 em,
-> size >= 10 pt), with a correction bound relative to the pitch (25 %) because the Arial 20-twip bound
-> excludes every DejaVu line (the correction there is 12/(r*size) of the pitch: 24 % at 13 pt).
->
-> 8 of 244 `word/document.xml` moved, all 8 rendered in Google and LibreOffice. `361_product_catalogue_grid`
-> went 40/42 -> 41/42 with `18_displacement` n_out 32 -> 0 — the whole displacement was that one floor
-> line — but it gained `27_text_off_page`; `375_attendance_register` 44/47 -> 43/47 and
-> `390_wide_data_appendix` 44/47 -> 42/47 also gained `27_text_off_page` (390 also `59_shape_anchor`).
-> `341` n_out 274 -> 284. Google clean 44 -> 44, refused 0/0. The 24 % shrink of the line box compresses
-> the page enough to push text past the paper. Reverted in full: engine `9a9320bcf5d05b07` rebuilt,
-> 244 reconverted, store restored, `regress.py --check` PASS.
->
-> **Stage D (landed).** `round.py --claim-fixer` stood down on a FREE slot at 09:04 IST because origin
-> had moved ROUND.json (the release commit before it rewrote `fixer_started` and `fixer_last_beat`):
-> the retry's `git rebase origin/main` conflicted on ROUND.json and aborted, and the fallback
-> `pull --rebase` conflicted again. Fixed: abort the failed rebase, take origin's ROUND.json, put this
-> run's claim stamp back on top, reset onto origin/main, re-attach `main` (a detached HEAD made
-> `git push origin main` push the old branch), commit and push. Also fixed: `git add -- <list>` staged
-> nothing when one name was absent (PROGRESS.md is absent). Tested in a throwaway clone against a
-> local bare remote: claim now succeeds against a moved origin.
->
-> **Store repair.** The `gverify` cron (c66db572c) stamped one docxml (2578c1fe) on all four `scan-*`
-> documents, which is not this tree's build; they dropped out of "verified" and Google clean read
-> 40 of 240. Re-measured through Google (release `p2w-att92-scanfix-31dec`): all four 41/41. Google
-> clean back to 44 of 244 verified.
->
-> **Sub-agents (2).** `SPACER-FOLD-BELOW-301.md`: no docx-visible predicate separates
-> `29_dot_leaders_txtpos` from the three fold losers (eq-fraction-03, form16-part-b,
-> table-with-no-header-row) — the gap is the only cut with a mechanism, so the landed 301-twip floor
-> stands. `334-DATED-GAP-MECHANISM.md`: 334's gap solve is correct (5644 tw); the emitted 4938 tw is a
-> 400-tw `shaveToFit` payment plus the squeeze ladder, because the auto-rewritten page's ledger
-> over-reads by 1621 tw.
+> **Stage D:** `selfcheck.py` 221 tools, 5 start, **0 broken**; `selfcheck.py --save` exit 0 (the
+> revert leg is clean). Nothing in the pipeline was repaired this run because nothing was broken.
+
+Accounts share 15% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -182,18 +158,21 @@ known casualty to check first.
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-01` | what Google charges an empty table-spacer paragraph: | 11:32 | - | - |
+| `18_dB-01` | is there a docx-visible predicate that widens the sp | 11:32 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:48 → running · 55 min |
+| Slot window | 11:01 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
-| Longest silence | **47.7 min** — from 09:52:49, after `corpus-slice: 2 of 2 converted` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **47 min of 51 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 48 |
+| Longest silence | **18.8 min** — from 11:10:14, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **26 min of 31 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -201,8 +180,8 @@ known casualty to check first.
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **47 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -223,3 +202,9 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.

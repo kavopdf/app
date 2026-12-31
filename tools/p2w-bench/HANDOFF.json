@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-09",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragraph: 27 of 41 are FACE-blocked (Arial 682 runs, TNR 342, Courier New 35), 7 hairline-cell-blocked with ~0 pt/line error, 3 auto-floor-blocked, 1 auto-face-blocked; 82% of out-runs are in table cells, 76% exact branch. Top 5 by distance: price-list-right-aligned-amounts, 341_shipping_manifest, table-with-no-header-row, mobile-bill, eway-bill. Names the cell-arm face whitelist as the one untried refinement",
-   "expected": "17:35",
-   "deployed": "17:49",
-   "status": "done",
-   "finding": "FINDINGS/18_dA-09-CENSUS-OF-THE-41-SOLO-18-DOCS-30DEC-agent.md",
-   "deployed_at": "2026-12-30T17:49"
-  },
-  {
-   "id": "18_dB-07",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "found the auto-page line over-read: spacingTw reads w:line=240 lineRule=auto as 240 twips where the reader lays em*size; on 334_patent_document that is +1621 twips (81 pt) of phantom page height, a squeeze f=0.97146 and the last paragraph 21.5 pt too high. Patched and measured (attempt 74): 35 docs moved, 3 new page-count refusals",
-   "expected": "18:00",
-   "deployed": "17:50",
-   "status": "done",
-   "finding": "FINDINGS/18_dB-07-THE-AUTO-PAGE-LINE-OVER-READ-334-30DEC-agent.md",
-   "deployed_at": "2026-12-30T17:50"
-  },
-  {
    "id": "18_dA-02",
    "class": "18_displacement",
    "angle": "A",
@@ -265,6 +243,28 @@
    "finding": "No dose works, a scope does. 29 needs a block shift of >= 3.005 pt (the fold delivers 3.49 pt) while the three losers tolerate at most 1.62 / 0.23 / 0.55 pt - a contradiction (29 needs f >= 0.861 of the full shift, the losers need f < 0.511 / 0.390 / 0.257). A gap floor does: fold only spacers whose gap exceeds 301 twips (29 is 317; the losers are 301, 168, 247). Measured across the arm's 30 assets: 10 documents still fold, 29 among them, the three losers byte-identical to HEAD. Also corrected two premises: the real Google shifts are 3.49 / 3.17 / 0.53-0.59 / 2.14 pt (not 7.08 / 6.71 / 7.45 / 5.51 - those ignore that the fold also raises w:before), and 29's n_out 12 -> 0 sums only failing pages (29 still has 2 runs out, inside its budget of 3). Every crossing run in the three losers had a negative dy at HEAD. Adopted as attempt 91b: Google clean 43 -> 44 of 244.",
    "deployed_at": "2026-12-31T08:57",
    "landed_at": "2026-12-31T08:57"
+  },
+  {
+   "id": "18_dA-01",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "what Google charges an empty table-spacer paragraph: exact line is 2.29x its declaration (max(2.65pt, 2.29xL)), not the 21.6% the engine models; w:after move is LO-neutral but clears none and loses 59 on 342",
+   "expected": "11:55",
+   "deployed": "11:32",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-31T11:32"
+  },
+  {
+   "id": "18_dB-01",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "is there a docx-visible predicate that widens the spacer fold past hairline-and-gap>301: 0 of 26 numeric + 13 boolean + every pairwise threshold separate the 6 losers from 73 keepers",
+   "expected": "11:59",
+   "deployed": "11:32",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-31T11:32"
   }
  ],
  "context": "30 Dec 12:xx fixer: the pipeline was UNCLAIMABLE at the start of this slot - regress.py --check refused every commit on main because ENGINE-STAMP.json said docx 6766bc0114fdab3b (a08bc71f1's build) while the tree hashes 5ff76e96bfc1f1db (d23f6d70a). Cause: a08bc71f1 edited PdfToWord.java and stamped docx WITHOUT re-measuring RANKING.csv; regress.py:_newer_than_engine compared commit times, and an uncommitted engine edit does not move that time. Fixed both: (1) re-measured the whole corpus on the tree engine (corpus-convert warm, measure-parallel -j3 x3 = 243/243, benchmarks/gate.py published RANKING.csv + STATE.json, regress.py --stamp --only docx) - 1 of 244 share5 moved, 392_statistical_console_output 1.68 -> 1.57 (better), no regressions; (2) regress.py:_newer_than_engine now returns False when any of the format's engine sources is modified/staged/untracked (STATE.json is the only evidence for a dirty engine). Commits 3467606a8 and ad4d59fad. Numbers after: Google clean 39 of 244, LibreOffice 76, refused 0/0 both, .txt 243 of 244 clean, snapshot CLEAR, gate PASS, measure_gate READY. No document became clean this run - the work was unblocking the gate.",
@@ -381,14 +381,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 108 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.",
  "next_class": "",
  "notes": [
-  {
-   "at": "11:30",
-   "text": "agent deployed: 13_text_colours / A - what is the measured cause of 13_text_colours failing 32/244 in Google and 0 in "
-  },
-  {
-   "at": "11:30",
-   "text": "agent deployed: 45_char_accuracy / B - what is the measured cause of 45_char_accuracy failing 45/244 in Google and 2 in"
-  },
   {
    "at": "11:30",
    "text": "agent landed: 13_text_colours / A -> FINDINGS/30DEC-13-TEXT-COLOURS-CAUSE-CENSUS-30DEC-agent.md"
@@ -620,12 +612,20 @@
   {
    "at": "09:33",
    "text": "attempt 91 on 18_displacement -> reverted (8/244 moved)"
+  },
+  {
+   "at": "11:32",
+   "text": "agent deployed: 18_displacement / A - what Google charges an empty table-spacer paragraph: exact line is 2.29x its dec"
+  },
+  {
+   "at": "11:32",
+   "text": "agent deployed: 18_displacement / B - is there a docx-visible predicate that widens the spacer fold past hairline-and-"
   }
  ],
  "plan": "",
  "run": {
-  "started": "09:04",
-  "ended": "10:45",
-  "ended_how": "released"
+  "started": "11:01",
+  "ended": null,
+  "ended_how": null
  }
 }
