@@ -162,3 +162,7 @@
 {"key": "6c5f8cc061013b569b2f70d42566e1005427e0d54abb46e2d157a0ab204e628e", "costs": false, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 68.61, "b": 68.16, "at": "2026-12-31T11:50:14"}
 {"key": "135558d32102a31708166ae2c269ebbf4aee48587d2fef990e657d5dccbe4197", "costs": false, "doc": "041122-Account_Opening_Form", "a": 99.02, "b": 99.02, "at": "2026-12-31T11:50:56"}
 {"key": "b2c83c2a153ad549bbc6b6de7bec80117aabf9b26351e3ef0258e3a19fcc3597", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-31T11:50:57"}
+{"key": "41c49b909b6b78475692979c428e33e45c0f2434f3be8025b1b8d667fca20e7b", "costs": true, "doc": "gst-invoice-multipage-item-table", "a": 12.51, "b": 27.47, "at": "2026-12-31T20:50:26"}
+{"key": "e34a6f58932127e7fc545fa0b537888b03917094fc91e55b83913cb4dc1f04f1", "costs": false, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 91.81, "b": 91.81, "at": "2026-12-31T20:51:41"}
+{"key": "afb8bbbd572fbbb9aef53e702fb2111d68ea72215447b0fd800a055dffddf8cd", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 100.0, "b": 100.0, "at": "2026-12-31T20:52:31"}
+{"key": "f05eb60bf64b21068c66d3510871fce9fa524b9a4145e6811f229ef8a9329b24", "costs": false, "doc": "041122-Account_Opening_Form", "a": 100.0, "b": 100.0, "at": "2026-12-31T20:52:31"}
