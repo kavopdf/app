@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 17:00 → running IST · 34 min**
+**31 Dec 2026 · slot 19:00 → 19:53 IST · 53 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **45** |
 | **Clean - every check offered, derived by truthnow.py** | **45** of 244 |
 | Engine the count describes | 7e2fef3ec862abd5 |
-| Age of that measurement | 304 min |
+| Age of that measurement | 444 min |
 | Clean across **all** engines | **45** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **79** on the engine in the tree, **79** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,9 +27,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.5 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (96 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (99 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-114.18%** — mean 6.71 → 14.38 |
@@ -45,9 +45,13 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 17:29 | **reverted** | None/None | attempt 99 (31 Dec, this run): THE SPACER'S EXACT LINE IS DECLARED AT GOOGLE'S 2.65 PT FLOOR KNEE. Attempt 94 measured Google charging a spacer's exact line at max(2.65 pt, 2.29 x declared) - 10x the engine's 21.6 % model (SPACER_SPEND_FRAC 0.70, DocxWriter.java:10433), so today Google is charged 0. |
+| 19:45 | **reverted** | 16/None | attempt 100 (31 Dec, this run): THE GOOGLE CELL BOX, WIDENED FROM THE PAGE-REFUSAL SCOPE TO EVERY ROW. Two read-only agents this run (FINDINGS/ATT100-CELL-ROW-CHARGE-31DEC-agent.md) established from attempt 84's own measurement that Google lays a table row at max(w:trHeight, cell content) + the bord |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # Why nothing moved: no document became clean this run
 >
@@ -85,20 +89,19 @@
 > ## What the run bought
 >
 > * The **2.65 pt knee is the most accurate dose** in the spacer family: Google's over-charge falls
->   from 0.387G to a constant +1.5 pt, and LibreOffice is untouched by construction. Attempt 90 tried
->   1 twip; this tried 23.
+> from 0.387G to a constant +1.5 pt, and LibreOffice is untouched by construction. Attempt 90 tried
+> 1 twip; this tried 23.
 > * **68_journal_wide_table_spanning went CLEAN** from the spacer term alone (med_dy 54.9 -> 1.0,
->   two checks cleared) — the first document in this family to do so.
+> two checks cleared) — the first document in this family to do so.
 > * The blocker is now precisely named: not the dose, but `59_shape_anchor`, which no predicate
->   predicts. A next run must not retry a spacer dose without a `59_shape_anchor` predicate.
+> predicts. A next run must not retry a spacer dose without a `59_shape_anchor` predicate.
 >
 > Sub-agent A added the second half of the flat-term picture: the ~13 pt uniform offset on
 > `balance-sheet-two-columns-of-figures` is two additive terms — the Heading1 style's `w:sz` 32
 > against the run's 24 (+4.73 pt) and the spacer's exact line charged 2.29x (+4.90 pt); sum 13.32
 > against the measured 13.49. Sub-agent B could not run (its sandbox had no repo and no corpus).
-
-### The run before this one said
-
+>
+>
 >
 >
 > Stage C is open (Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR), so the slot
@@ -138,14 +141,14 @@
 >
 > **Stage D.** `selfcheck.py`: 221 tools, 221 parse clean, 0 broken; nothing in the pipeline was
 > repaired because nothing was broken.
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-31 13:26** |
+| Measured | **2026-12-31 13:26** - 6.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -154,21 +157,18 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-03` | why is balance-sheet-two-columns-of-figures uniforml | 17:33 | - | - |
-| `18_dB-07` | is there a docx-visible discriminator for the 59_sha | 17:33 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:00 → running · 34 min |
+| Slot window | 19:00 → 19:53 · 53 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 46 |
-| Longest silence | **13.4 min** — from 17:15:52, after `attempt 99: spacer exact-line dose (Google charges max(2.65pt, 2.29x) ` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **28 min of 34 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 47 |
+| Longest silence | **35.1 min** — from 19:10:15, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **46 min of 53 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -176,8 +176,10 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `####` |
+| fix - diagnose and change the engine | **35 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `###` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -192,7 +194,7 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 107 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement: measure Google's TNR line box per w:sz (synthetic probe at sz 16/17/18/19/20) - attempt 97 (widening attempt 95's face box to all paragraphs) gained 61 but lost 70 and 3 others because the 1.1499em box over-corrects at w:sz=18; the box looks quantised to a 0.1pt grid (8.5->9.8, 9.0->10.5)
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. 18_displacement: measure Google's TNR line box per w:sz (synthetic probe at sz 16/17/18/19/20) - attempt 97 (widening attempt 95's face box to all paragraphs) gained 61 but lost 70 and 3 others because the 1.1499em box over-corrects at w:sz=18; the box looks quantised to a 0.1pt grid (8.5->9.8, 9.0->10.5)
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
