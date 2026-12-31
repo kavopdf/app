@@ -13368,3 +13368,4 @@
 {"t": 1798687102.8330958, "ist": "08:48:22", "ev": "beat", "d": "p2w.py: scoring gst-invoice-multipage-item-t (10 in this pass)"}
 {"t": 1798687124.3690875, "ist": "08:48:44", "ev": "beat", "d": "p2w.py: scoring bank-statement-5-pages (12 in this pass)"}
 {"t": 1798687200.5151546, "ist": "08:50:00", "ev": "beat", "d": "p2w.py: scoring 041122-Account_Opening_Form (2 in this pass)"}
+{"t": 1798687232.4071555, "ist": "08:50:32", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)"}
