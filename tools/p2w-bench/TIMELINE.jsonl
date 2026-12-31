@@ -13345,3 +13345,4 @@
 {"t": 1798686644.2044935, "ist": "08:40:44", "ev": "beat", "d": "p2w.py: scoring payslip-label-left-amount-ri (2 in this pass)"}
 {"t": 1798686657.824503, "ist": "08:40:57", "ev": "beat", "d": "p2w.py: scoring price-list-2col-dense-right- (4 in this pass)"}
 {"t": 1798686669.6610425, "ist": "08:41:09", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (6 in this pass)"}
+{"t": 1798686683.2622082, "ist": "08:41:23", "ev": "beat", "d": "p2w.py: scoring purchase-order (8 in this pass)"}
