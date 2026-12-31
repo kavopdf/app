@@ -14483,3 +14483,4 @@
 {"t": 1798740062.8625216, "ist": "23:31:02", "ev": "beat", "d": "p2w.py: scoring scan-form-shadow-06 (6 in this pass)"}
 {"t": 1798740077.6459775, "ist": "23:31:17", "ev": "beat", "d": "p2w.py: scoring scan-tilted-08 (8 in this pass)"}
 {"t": 1798740089.9284332, "ist": "23:31:29", "ev": "beat", "d": "p2w.py: scoring script-devanagari-heavy-08 (10 in this pass)"}
+{"t": 1798740103.0776892, "ist": "23:31:43", "ev": "beat", "d": "p2w.py: scoring script-kannada-05 (12 in this pass)"}
