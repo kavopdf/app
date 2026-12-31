@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 15:55 |
-| ended | still running |
-| how it ended | - |
+| ended | 16:50 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,10 +36,8 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-03 | 18_displacement | A | shape of the 50 solo-18 documents: uniform offset or ramp, and by side | 20:48 | 20:35 | running |  |
-| StagB-01 | Stage D | B | is selfcheck.py a real detector or blind - import probe over all 221 t | 20:48 | 20:40 | running |  |
-| 18_dA-04 | 18_displacement | A | what makes the floored auto line's advance cascade, and the coupled mo | 21:50 | 21:30 | running |  |
-| 18_dB-03 | 18_displacement | B | is the committed Google measurement store current against the tree bui | 21:50 | 21:35 | running |  |
+| 18_dA-04 | 18_displacement | A | what makes the floored auto line's advance cascade, and the coupled mo | 21:50 | 21:30 | landed | FINDINGS/18_dA-98-SCALED-PREV-LINE-LAW-31DEC-agent.md |
+| 18_dB-03 | 18_displacement | B | is the committed Google measurement store current against the tree bui | 21:50 | 21:35 | landed | FINDINGS/18_dB-98-GAIN-LOSS-PREDICATE-31DEC-agent.md |
 | 18_dA-10 | 18_displacement | A | verify the classpick ceiling of 49 from the store and the skip ledger | 23:26 | 23:20 | running |  |
 | 18_dB-04 | 18_displacement | B | trace 334_patent_document's 25.93 pt out-run to a construct in DocxWri | 23:26 | 23:25 | running |  |
 | 18_dA-11 | 18_displacement | A | does the 1.00 pt body-to-heading w:before step generalise across the 5 | 00:03 | 23:30 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 18_dB-01 | 18_displacement | B | is there a docx-visible predicate that widens the spacer fold past hai | 11:32 | 11:59 | running |  |
 | 18_dA-08 | 18_displacement | A | scope census: how many of the 47 solo-18 documents change when the fac | 15:39 | 15:02 | landed | FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md |
 | 18_dB-06 | 18_displacement | B | face-box drift fit on the 17 solo-18 documents with DejaVu faces, from | 15:39 | 15:05 | landed | FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md |
+| 18_dA-02 | 18_displacement | A | does the 0.2*box_prev+0.8*box_this advance law hold when the previous  | 16:49 | 16:05 | running |  |
+| 18_dB-02 | 18_displacement | B | does any docx/store-visible predicate separate the 5 gains from the 11 | 16:49 | 16:05 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:47` agent deployed: 18_displacement / B - what is the blast radius of widening the auto-branch box-exact face table
-- `03:25` attempt 85 on 18_displacement -> reverted (34/244 moved)
-- `04:31` attempt 86 on 18_displacement -> reverted (34/244 moved)
-- `04:43` agent deployed: 18_displacement / A - is there a document-visible predicate separating attempt 86's two losers (300_pr
 - `04:43` agent deployed: 18_displacement / B - is there a document-level predicate (page fullness, max font, anchors) separatin
 - `06:32` agent deployed: 18_displacement / A - what line box does Google advance for a w:line=200 auto (fractional) line, and d
 - `06:32` agent deployed: 18_displacement / B - audit the attempt 89 landing against the committed stores and gates: clean count
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:40` agent landed: 18_dA-08 /  -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
 - `15:41` agent landed: 18_dB-06 /  -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md
 - `16:38` attempt 96 on 18_displacement -> reverted
+- `16:49` agent deployed: 18_displacement / A - does the 0.2*box_prev+0.8*box_this advance law hold when the previous paragraph'
+- `16:49` agent landed: 18_displacement / A -> FINDINGS/18_dA-98-SCALED-PREV-LINE-LAW-31DEC-agent.md
+- `16:49` agent deployed: 18_displacement / B - does any docx/store-visible predicate separate the 5 gains from the 11 losses of
+- `16:49` agent landed: 18_displacement / B -> FINDINGS/18_dB-98-GAIN-LOSS-PREDICATE-31DEC-agent.md
 
 ## Where the rest of the state lives
 

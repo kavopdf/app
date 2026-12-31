@@ -1,7 +1,24 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 15:00 → 15:46 IST · 46 min**
+**31 Dec 2026 · slot 15:55 → 16:51 IST · 55 min**
 
+
+## Stage
+
+| | |
+|:--|:--|
+| Stage | **C - new document fixing** (refusals zero on both renderers, gate snapshot CLEAR: 68 frozen, 0 still open, 107 deferred) |
+| Google refused (page count) | **0** of 244 |
+| LibreOffice refused (page count) | **0** of 244 |
+| Google clean, every applicable check | **45** of 244 |
+| LibreOffice clean | **79** of 244 |
+| .txt clean | **243** of 244 |
+| Patches in hand / landed | **0 / 0** - attempt 98 was built, converted (244/244), measured in Google on all 125 moved documents, and **reverted** (clean 45 -> 44 if landed) |
+| Rows closed | 0 frozen rows owed (snapshot CLEAR); 0 pending rows worked - the gate ranks `18_displacement` first |
+| Attempts this run | 1 - `18_displacement`, attempt 98, reverted, 125 of 244 moved, 2 completed (clean), 3 lost clean |
+| Sub-agents | 2 - A: scaled `w:line` advance law (fits 0.1842*box_prev + 0.8157*box_this, k=0.8157 not 0.8); B: gain/loss predicate (k = -med_dy/shortfall, 0<k<=42 separates 16/16) |
+| What remains | 199 documents not clean in Google; 47 one check from clean, all `18_displacement` |
+| Run took | 55 min (15:55 -> 16:51 IST) |
 
 ## Clean count
 
@@ -10,7 +27,7 @@
 | **Documents clean in Google (every applicable check)** | **45** |
 | **Clean - every check offered, derived by truthnow.py** | **45** of 244 |
 | Engine the count describes | 7e2fef3ec862abd5 |
-| Age of that measurement | 197 min |
+| Age of that measurement | 261 min |
 | Clean across **all** engines | **45** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **79** on the engine in the tree, **79** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -29,7 +46,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (95 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (96 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-114.18%** — mean 6.71 → 14.38 |
@@ -44,40 +61,44 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 15:37 | **reverted** | 1/244 | attempt 97 (31 Dec, this run): the attempt-95 face-box construct (autoBoxFaceEm, Arial/TNR 1.1499, boxTw=round(1.1499*halfPointsDown(size)/2*20), floor decision at HEAD's box) widened from ctx.inColumn to every paragraph (DocxWriter.java:7124, :8215). Engine f780ecade76869e9, 244/244 converted, 84 o |
+| 16:37 | **reverted** | 5/None | attempt 98 (31 Dec, this run): the attempt-95 face box widened to every paragraph WITH the previous line's Google box (0.2*box_prev + 0.8*box_this) - measured on a synthetic Google probe (release p2w-probe-linebox-31dec): the auto line box is exactly 1.1499 em of the written w:sz at every size 7-20  |
 
 ## Why nothing moved, in this run's own words
 
-> Stage C is open (Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR), so the
-> slot went to one attempt on the class the gate ranks first: `18_displacement`.
+> Stage C is open (Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR), so the slot
+> went to the class the gate ranks first: `18_displacement` (190 documents, 47 one check from clean).
 >
-> **What was built.** Attempt 95 (b129dfa83) landed the face-box construct — in the auto branch the
-> box taken out of `w:before` is `round(1.1499 * halfPointsDown(size)/2 * 20)` for Arial/TNR, with the
-> floor decision kept at HEAD's box — but scoped it to `ctx.inColumn` (column-page table cells). This
-> run widened it to every paragraph: one line at each of the two call sites
-> (`DocxWriter.java:7124`, `:8215`). Engine f780ecade76869e9, 244/244 converted, 84 of 244
-> `word/document.xml` moved, all 84 measured in Google (release `p2w-att96-scope-31dec`, suffix
-> `att96scope`).
+> **What was measured first.** A synthetic Google probe (release `p2w-probe-linebox-31dec`) settles the
+> question the 15:00 run left open. Google's `w:lineRule="auto"` line box is exactly **1.1499 em of the
+> written `w:sz`** at every size from 7 to 20 pt, for Times New Roman and Arial, linear, with no 0.1 pt
+> quantisation; `w:before` is additive. So the previous finding's "the box looks quantised to a 0.1 pt
+> grid" is REFUTED, and attempt 95's box constant is right. The same probe measures the advance from a
+> line of one size to the next: `0.2*box_prev + 0.8*box_this`, to 0.03 pt. (Sub-agent A then measured
+> the same law for scaled `w:line` values and fitted the true split at 0.1842/0.8157 — Google's
+> baseline sits at 0.8157 of its auto box, not 0.8.)
 >
-> **What it measured.** 1 gain, 4 losses. `61_two_col_abstract_spanning` went 41/42 -> **42/42 CLEAN**
-> (n_out 26 -> 0). But `70_magazine_drop_cap_photo_caption` **lost clean** (42/42 -> 41/42, n_out 0 ->
-> 16, med 0.7 -> 3.6), and `balance-sheet-and-profit-loss` 46/47 -> 45/47 (+44_header_footer, worst_dy
-> 40 -> 192), `landscape-page-inside-portrait-document` 46/47 -> 45/47 (+44_header_footer),
-> `newspaper-2col-fullwidth-headline` 39/42 -> 38/42 (+46_text_crossing_rule). Clean 45 -> 42 if
-> landed. Reverted; engine, corpus and store are back at HEAD 7e2fef3ec862abd5; `regress.py --check`
-> PASS.
+> **What was built.** Attempt 98: the attempt-95/97 face box widened to every paragraph AND weighted by
+> the previous line's Google box (`boxTw = round(0.2*prevBox + 0.8*boxThis)`), with `prevBox` carried
+> from the last auto paragraph written. Engine `b60dd8c7790a41cc`, 244/244 converted, **125 of 244
+> `word/document.xml` moved**, all 125 rendered in Google (release `p2w-att98-prevbox-31dec`, suffixes
+> `att98prev`..`att98h`).
 >
-> **Why.** The changed paragraphs are the half-point-floor ones (8.8 -> written 8.5, 9.2 -> written
-> 9.0). On 61 the +7 twips/line is exactly the deficit; on 70 the +5 twips/line over-corrects by about
-> 0.15 pt/line over ~24 lines. So Google's line box is not 1.1499 em at every `w:sz` — at TNR w:sz=18
-> HEAD's `1.15 * size` box was already exact. A box quantised to a 0.1 pt grid fits both (8.5 -> 9.8,
-> 9.0 -> 10.5) and is the next thing to measure with a synthetic probe before any further box arm.
+> **What it measured.** 5 improved, **2 gained CLEAN** (`61_two_col_abstract_spanning` 41->42,
+> `annual-review-2col-uneven-columns` 41->42) but **3 LOST CLEAN** (`70_magazine_drop_cap_photo_caption`
+> 42->41 with med_dy 0.7 -> 9.6, `checkbox-mixed-07`, `legal-pleading-us-01`) and 8 more lost a check.
+> Clean **45 -> 44** if landed. Reverted; engine, corpus and store are back at HEAD `7e2fef3ec862abd5`;
+> `regress.py --check` PASS.
 >
-> **Two sub-agents.** (A) scope census, built and diffed the real documents: 24 of the 47 solo-18
-> documents change under the widening (163 body paragraphs, Arial/TNR 6.0-15.0 pt). (B) face-box fit
-> from the store's own out_runs: the DejaVuSerif/DejaVuSans box (1.2002/1.215) reproduces the measured
-> per-line drift to <0.5% on 301/302/303/342/374, is refuted on 316/370/365, Courier New has no data —
-> so the face table was deliberately not widened.
+> **Why it fails.** The weighted term is an extrapolation: the probe measured 0.2/0.8 only for
+> `w:line=240` on both lines. In 70 the previous line is the 34 pt drop cap written `w:line="60"` and
+> the body follows a floored `w:line="208"` line; weighting by those scaled boxes moved the page +9.6 pt
+> where attempt 97 had moved it +3.6. And both attempts gain and lose the same kind of document: they
+> gain two-column abstracts whose engine pitch is exact at HEAD and whose Google advance is short by
+> the half-point floor, and lose documents whose HEAD advance already cancelled an engine pitch that
+> overshoots by the same amount. Sub-agent B tested that on the store: no docx-visible feature
+> separates them, but `k = -med_dy / (per-line shortfall)` does, 16/16 with the threshold between 41.8
+> and 51.5 lines. The box is not the discriminating variable; whether the engine's own pitch model
+> equals the page's pitch is.
 >
 > **Stage D.** `selfcheck.py`: 221 tools, 221 parse clean, 0 broken; nothing in the pipeline was
 > repaired because nothing was broken.
@@ -97,19 +118,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-08` | scope census: how many of the 47 solo-18 documents c | 15:39 | 15:40 | 1 min |
-| `18_dB-06` | face-box drift fit on the 17 solo-18 documents with  | 15:39 | 15:41 | 2 min |
+| `18_dA-02` | does the 0.2*box_prev+0.8*box_this advance law hold  | 16:49 | - | - |
+| `18_dB-02` | does any docx/store-visible predicate separate the 5 | 16:49 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:00 → 15:46 · 46 min |
+| Slot window | 15:55 → 16:51 · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
-| Longest silence | **18.7 min** — from 15:18:58, after `18_displacement: built the scope-widened face-box arm, converting 244` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **38 min of 46 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 93 |
+| Longest silence | **14.1 min** — from 16:16:48, after `corpus-slice: 73 of 73 converted` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **38 min of 55 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -117,10 +138,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
-| fix - diagnose and change the engine | **18 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
+| build - compiling the engine | **14 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **33 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -141,3 +161,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

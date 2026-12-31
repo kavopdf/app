@@ -1,37 +1,16 @@
 {
  "agents": [
   {
-   "id": "18_dA-03",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "shape of the 50 solo-18 documents: uniform offset or ramp, and by side of the first table",
-   "expected": "20:35",
-   "deployed": "20:48",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-30T20:48"
-  },
-  {
-   "id": "StagB-01",
-   "class": "Stage D",
-   "angle": "B",
-   "question": "is selfcheck.py a real detector or blind - import probe over all 221 tools",
-   "expected": "20:40",
-   "deployed": "20:48",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-30T20:48"
-  },
-  {
    "id": "18_dA-04",
    "class": "18_displacement",
    "angle": "A",
    "question": "what makes the floored auto line's advance cascade, and the coupled model fix",
    "expected": "21:30",
    "deployed": "21:50",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-30T21:50"
+   "status": "landed",
+   "finding": "FINDINGS/18_dA-98-SCALED-PREV-LINE-LAW-31DEC-agent.md",
+   "deployed_at": "2026-12-30T21:50",
+   "landed_at": "2026-12-31T16:49"
   },
   {
    "id": "18_dB-03",
@@ -40,9 +19,10 @@
    "question": "is the committed Google measurement store current against the tree build",
    "expected": "21:35",
    "deployed": "21:50",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-30T21:50"
+   "status": "landed",
+   "finding": "FINDINGS/18_dB-98-GAIN-LOSS-PREDICATE-31DEC-agent.md",
+   "deployed_at": "2026-12-30T21:50",
+   "landed_at": "2026-12-31T16:49"
   },
   {
    "id": "18_dA-10",
@@ -267,15 +247,32 @@
    "finding": "FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md",
    "deployed_at": "2026-12-31T15:39",
    "landed_at": "2026-12-31T15:41"
+  },
+  {
+   "id": "18_dA-02",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "does the 0.2*box_prev+0.8*box_this advance law hold when the previous paragraph's w:line is not 240 (12/60/120/208)?",
+   "expected": "16:05",
+   "deployed": "16:49",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-31T16:49"
+  },
+  {
+   "id": "18_dB-02",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "does any docx/store-visible predicate separate the 5 gains from the 11 losses of attempt 98?",
+   "expected": "16:05",
+   "deployed": "16:49",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-31T16:49"
   }
  ],
  "context": "Stage C open (Google refused 0, LO refused 0, snapshot CLEAR). Google clean 45, LO 79, txt 243. Attempt 97: attempt-95 face-box construct widened from ctx.inColumn to all paragraphs -> 84 docxml moved, 84 measured in Google (release p2w-att96-scope-31dec, suffix att96scope): 61_two_col_abstract_spanning CLEAN, but 70 lost clean and balance-sheet-and-profit-loss, landscape-page-inside-portrait-document, newspaper-2col-fullwidth-headline each lost a check. Reverted; engine 7e2fef3ec862abd5. Next: probe Google's TNR line box per w:sz; the face table (DejaVuSerif 1.2002/DejaVuSans 1.215) is supported by out_runs slope on 301/302/303/342/374 but refuted on 316/370/365 - not yet landed.",
  "history": [
-  {
-   "at": "05:22",
-   "how": "released",
-   "plan": ""
-  },
   {
    "at": "06:25",
    "how": "released",
@@ -370,6 +367,11 @@
    "at": "15:46",
    "how": "released",
    "plan": ""
+  },
+  {
+   "at": "16:50",
+   "how": "released",
+   "plan": ""
   }
  ],
  "needs_human": [
@@ -383,22 +385,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. 18_displacement: measure Google's TNR line box per w:sz (synthetic probe at sz 16/17/18/19/20) - attempt 97 (widening attempt 95's face box to all paragraphs) gained 61 but lost 70 and 3 others because the 1.1499em box over-corrects at w:sz=18; the box looks quantised to a 0.1pt grid (8.5->9.8, 9.0->10.5)",
  "next_class": "",
  "notes": [
-  {
-   "at": "15:51",
-   "text": "agent landed: 18_displacement / B -> FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md"
-  },
-  {
-   "at": "15:52",
-   "text": "agent landed: 18_dA-08 /  -> FINDINGS/30DEC-18DIS-AUTO-FLOOR-CENSUS-30DEC-agent.md"
-  },
-  {
-   "at": "15:52",
-   "text": "agent landed: 18_dB-06 /  -> FINDINGS/30DEC-ATT71-AUDIT-30DEC-agent.md"
-  },
-  {
-   "at": "16:45",
-   "text": "agent deployed: 18_displacement / A - which face carries the out-of-tolerance runs of the 50 solo-18 documents"
-  },
   {
    "at": "16:45",
    "text": "agent deployed: 18_displacement / B - why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch arm"
@@ -622,12 +608,28 @@
   {
    "at": "16:38",
    "text": "attempt 96 on 18_displacement -> reverted"
+  },
+  {
+   "at": "16:49",
+   "text": "agent deployed: 18_displacement / A - does the 0.2*box_prev+0.8*box_this advance law hold when the previous paragraph'"
+  },
+  {
+   "at": "16:49",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/18_dA-98-SCALED-PREV-LINE-LAW-31DEC-agent.md"
+  },
+  {
+   "at": "16:49",
+   "text": "agent deployed: 18_displacement / B - does any docx/store-visible predicate separate the 5 gains from the 11 losses of"
+  },
+  {
+   "at": "16:49",
+   "text": "agent landed: 18_displacement / B -> FINDINGS/18_dB-98-GAIN-LOSS-PREDICATE-31DEC-agent.md"
   }
  ],
  "plan": "",
  "run": {
   "started": "15:55",
-  "ended": null,
-  "ended_how": null
+  "ended": "16:50",
+  "ended_how": "released"
  }
 }
