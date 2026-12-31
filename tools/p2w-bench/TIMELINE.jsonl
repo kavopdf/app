@@ -14426,3 +14426,4 @@
 {"t": 1798738833.7862072, "ist": "23:10:33", "ev": "beat", "d": "p2w.py: scoring 401_trifold_brochure (6 in this pass)"}
 {"t": 1798738845.6306055, "ist": "23:10:45", "ev": "beat", "d": "p2w.py: scoring 403_crossword_puzzle (8 in this pass)"}
 {"t": 1798738858.9102056, "ist": "23:10:58", "ev": "beat", "d": "p2w.py: scoring 405_sheet_music_lyrics (10 in this pass)"}
+{"t": 1798738924.8308654, "ist": "23:12:04", "ev": "beat", "d": "score-slice: slice 1 starting, 141 to go"}
