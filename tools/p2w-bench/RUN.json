@@ -1,9 +1,12 @@
 {
- "agents": [],
+ "agents": [
+  "18_displacement run-pairing audit",
+  "two-column displacement mechanism"
+ ],
  "attempts": 1,
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "10:45",
+ "ended_ts": 1798694134.2845798,
  "kept": 0,
  "started": "09:48",
  "started_ts": 1798690692.5934048,

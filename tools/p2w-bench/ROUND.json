@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798690969.6532207,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "10:45",
+        "claim": 1798691474.4373558,
+        "result": "verify_google.py:6262 exact-text matcher is not order-anchored and can mis-pair a repeated token, but 0 of the 47 solo-18 documents would pass if the pairing were correct (45 fail on a unique-text run, 2 on more than budget)",
+        "role": "Explore",
+        "title": "18_displacement run-pairing audit"
+      },
+      {
+        "at": "10:45",
+        "claim": 1798691474.4373558,
+        "result": "the two-column body is a borderless 2-cell w:tbl; the per-column pitch error is the half-point floor on w:sz (8.8 -> 8.5 pt), slope -0.345 pt/line measured in the store - the mechanism attempt 93 then measured in Google",
+        "role": "Explore",
+        "title": "two-column displacement mechanism"
+      }
+    ],
     "agents_for_claim": 1798691474.4373558
   },
   "fixer_engine_at_claim": "95de26cc5",
