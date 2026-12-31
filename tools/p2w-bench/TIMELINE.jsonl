@@ -14462,3 +14462,4 @@
 {"t": 1798739593.5631325, "ist": "23:23:13", "ev": "beat", "d": "p2w.py: scoring electricity-bill (4 in this pass)"}
 {"t": 1798739606.974519, "ist": "23:23:26", "ev": "beat", "d": "p2w.py: scoring eq-fraction-03 (6 in this pass)"}
 {"t": 1798739618.8510623, "ist": "23:23:38", "ev": "beat", "d": "p2w.py: scoring eq-integral-04 (8 in this pass)"}
+{"t": 1798739632.030158, "ist": "23:23:52", "ev": "beat", "d": "p2w.py: scoring eq-mixed-06 (10 in this pass)"}
