@@ -3320,3 +3320,61 @@ cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale 
 cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...). This matters here: the
 newest run is still marked running with ended_at null and the slot is now free - a zombie the
 watchdog can see but cannot clear without those calls.
+
+
+## Watchdog pass, 01 Jan 2027 03:07 IST — nothing stopped; slot held by a LIVE fixer run; 17 closed runs in a row produced nothing; no cron tool
+
+**Clean count (STEP 0).** truthnow.py: clean 46 of 244 on engine 0bb317f05f7da4c8, newest
+measurement 227 min old, CURRENT against the engine in the tree. No STALE line.
+
+**Stages (STEP 1).** health.py: measure-google done 244 of 244, 2.7 h; matrix done 244 of 244,
+2.7 h (only 0 of 244 LIBREOFFICE results carry the engine in the tree); classify superseded,
+0.3 h; fix moving, 5 attempt(s) in 3 h, 0.6 h; txt moving, 243 clean, 1 failing, 2.5 h.
+health.py --stalled exits 0 - nothing is stopped. No stage action was available or needed.
+
+**Slot (STEP 4 D) - no action.** ROUND.json on origin: fixer_started 2026-12-31 21:24 UTC (15 min
+before this check), fixer_last_beat 20:10 UTC, beacon-fixer branch committed 21:30:52 UTC
+("beacon: fixer beat at 03:00"). RUN.json: the run started 01:59 IST, ended null, 1 attempt, 0
+kept, 70 min elapsed. status.py verdict SILENT ("no beacon for 15 min. Either it is inside one
+long step it did not announce, or it has wedged") - that is a live run that has not announced a
+step, not a dead claim, so round.py --release-fixer was NOT run. Releasing here would take the
+slot out from under live work.
+
+**Wasted slots (STEP 2b) - the stall signal.** RUN-HISTORY.json: the last two closed fixer runs
+both carry produced_nothing true - 19:29 UTC (killed - never released the slot, 2 attempts, 0
+documents improved, 40.8 min) and 16:28 UTC (killed - cleared by a force release, 2 attempts, 0
+documents improved, 39.3 min). Counting back, 17 closed runs in a row produced nothing (attempts
+1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2, 1, 2, 2; 6 of them killed). The last run recorded as
+improving anything is 2026-12-30 20:25 UTC (2 documents), 25.2 h before this pass. Attempt count
+beside the streak: 5 attempt(s) in 3 h (health.py).
+
+**One discrepancy, recorded not resolved.** The engine has a KEPT commit at 2026-12-31 19:00 UTC
+(71c1c17b4, 18_displacement attempt 104, pitch-exact face box under a drift-chain scope: 4 of 244
+moved, 0 checks lost) and today's PROGRESS row shows google clean 42 -> 46, yet RUN-HISTORY
+records docs_improved 0 for every run since 2026-12-30 20:25 UTC. So either docs_improved is not
+counting a kept attempt that did not make a whole document clean, or the run that made it was
+closed without its credit. The empty-slot streak of 17 therefore overstates how much the fixer
+achieved nothing: the engine did change today. Worth a look at how docs_improved is written on
+close; what would overturn this: a run record whose docs_improved is non-zero for 71c1c17b4.
+
+**Trend (STEP 2).** progress.py found today's 2026-12-31 row already written and disagreeing with
+the live tables (google_clean stored 45, live 46); progress.py --amend rewrote today's row (was
+google 1/45, docx 161, txt 244 -> now google 46, docx 161, txt 244). Against 2026-12-30: google
+clean 42 -> 46 (+4); .docx open 162 -> 161 (-1); .txt failing 1 -> 1 (no change); google 244 ->
+244 (no change). No past row was edited.
+
+**STEP 4 C.** round.py --phase: fix, round 1 of 3, 243 of 244 documents scored, 136 open classes -
+so round.py --reopen does not apply.
+
+**STEP 5.** Not triggered: the day moved (google clean 42 -> 46, .docx open 162 -> 161) and a KEPT
+engine commit landed at 19:00 UTC. The 17-run empty streak and the 25.2 h since the last recorded
+improvement are the thing to watch. What would overturn it: a day-long window with no kept
+attempt that moves a document, at which point the class is parked or the approach replaced.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned no cron operation, so STEP 3 and STEP 4 A/B
+did not run and could not. No cron was created, paused, resumed or deleted. The exact calls that
+are not available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>);
+for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
+cron(action="resume", cron_id=...). Nothing needed one this pass: the slot is held by a live run.

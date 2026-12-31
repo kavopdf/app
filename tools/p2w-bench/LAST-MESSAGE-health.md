@@ -1,33 +1,17 @@
-# P2W Watchdog - Run Report
+## Watchdog — 01 Jan 2027 03:07 IST: the pipeline is moving, nothing stopped, no action taken
 
-**01 Jan 2027 · 00:04 IST**
+**Clean count.** 46 of 244, on engine 0bb317f05f7da4c8, the newest measurement current against the engine in the tree. No STALE line.
 
-The fixer slot was held by a dead run and this pass released it. After the release nothing is stopped: health.py --stalled exits 0.
+**Stages (health.py).** measure-google done 244 of 244, 2.7 h. matrix done 244 of 244, 2.7 h. classify superseded, 0.3 h. fix moving, 5 attempt(s) in 3 h, 0.6 h. txt moving, 243 clean and 1 failing, 2.5 h. health.py --stalled exits 0: nothing is stopped.
 
-## Clean count
+**Trend.** progress.py amended today's 2026-12-31 row against the live tables: google clean 46 of 244. Against 2026-12-30: google clean 42 -> 46, +4. .docx open 162 -> 161, -1. .txt failing 1 -> 1, no change. No past row edited.
 
-truthnow.py: clean 45 of 244 on engine 7e2fef3ec862abd5, newest measurement 694.3 min old, CURRENT against the engine in the tree. No STALE line.
+**Phase.** round 1 of 3, phase fix, 243 of 244 documents scored, open classes still open. round.py --reopen does not apply.
 
-## Stages
+**Wasted slots.** RUN-HISTORY: the last two closed runs both produced nothing - 2 attempts and 0 documents improved in 40.8 min, and 2 attempts and 0 documents improved in 39.3 min. Every closed run back to the last productive one produced nothing; the last run recorded as improving anything is 25.2 h old.
 
-| stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 11.1 h |
-| matrix | done | 244 of 244 (13 on the engine in the tree) | 3.8 h |
-| classify | superseded |  | 9.2 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.1 h |
-| txt | moving | 243 clean, 1 failing | 3.3 h |
+**Slot.** Held by a live fixer run: claimed 21:24 UTC, beacon 21:30:52 UTC, started 01:59 IST, 1 attempt so far. Not a dead slot, so round.py --release-fixer was not run.
 
-Before the release health.py showed fix stopped, with a run still marked running that had not beaconed past the 45-minute window. After round.py --release-fixer --force the stage is moving and health.py --stalled exits 0.
+**One discrepancy, in BLOCKERS.md.** A KEPT engine commit at 19:00 UTC today and google clean 42 -> 46, yet RUN-HISTORY records 0 documents improved for every run since the last one that did.
 
-## Trend
-
-progress.py appended nothing - today's 2026-12-31 row already exists. Against 2026-12-30: google clean 42 -> 45 (+3); google measured 244 -> 244 (no change); .docx open 162 -> 161 (-1); .txt failing 1 -> 1 (no change).
-
-## What this pass did
-
-- health.py --stalled named fix stopped. status.py: LIKELY DEAD - the run started 21:58 had not refreshed its claim since its last beat, past the stale window.
-- Ran round.py --release-fixer --force: the slot was released (3 attempt(s) in the dead run, 0 documents improved). status.py after: IDLE, the slot is free for the next fire.
-- round.py --phase: fix. round.py --reopen does not apply.
-- Wasted slots: the last two closed fixer runs both carry produced_nothing, 0 documents improved each. Written into BLOCKERS.md with the attempts.
-- This watchdog has no cron tool: no cron was listed, paused, resumed, deleted or created, and the calls it would have made are recorded in BLOCKERS.md.
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. STEP 3 and STEP 4 A/B could not run. The exact call it would have made: cron(action="list"). No cron was created, paused, resumed or deleted.
