@@ -13761,3 +13761,4 @@
 {"t": 1798709598.489686, "ist": "15:03:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798709638.851806, "ist": "15:03:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798709658.9871664, "ist": "15:04:18", "ev": "beat", "d": "Stage C: reading 18_displacement attempt 95 and building the scope-widening arm"}
+{"t": 1798710538.2046173, "ist": "15:18:58", "ev": "beat", "d": "18_displacement: built the scope-widened face-box arm, converting 244"}
