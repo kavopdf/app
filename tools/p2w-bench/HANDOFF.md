@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-07 | 18_displacement | A | does the Courier New auto-branch box account for legal-pleading-us-01' | 02:47 | 02:05 | landed | FINDINGS/01JAN-18_DISPLACEMENT-RESIDUAL-CENSUS-46-SOLO-DOCS-01JAN-agent.md |
-| 18_dB-10 | 18_displacement | B | what is the blast radius of widening the auto-branch box-exact face ta | 02:47 | 02:05 | landed | FINDINGS/01JAN-REGRESS-GATE-AUDIT-ONE-REPORT-INTEGER-01JAN-agent.md |
 | 18_dA-12 | 18_displacement | A | is there a document-visible predicate separating attempt 86's two lose | 04:43 | 04:15 | running |  |
 | 18_dB-11 | 18_displacement | B | is there a document-level predicate (page fullness, max font, anchors) | 04:43 | 04:55 | running |  |
 | 18_dA-13 | 18_displacement | A | what line box does Google advance for a w:line=200 auto (fractional) l | 06:32 | 06:25 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 18_dB-08 | 18_displacement | B | residual cause of the 46 solo-18 documents from the gverify store: onl | 01:44 | 01:10 | running |  |
 | 18_dA-05 | 18_displacement | A | residual census of the 46 solo-18_displacement documents - which mecha | 02:33 | 02:10 | running |  |
 | 18_dB-09 | 18_displacement | B | regress.py gate audit - is the no-document-gets-worse test measuring w | 02:33 | 02:10 | running |  |
+| 18_dA-06 | 18_displacement | A | is 18_displacement really the only check id with a document that fails | 03:30 | 02:58 | landed | FINDINGS/01JAN-ONE-CHECK-CENSUS-CONFIRMED-18_DISPLACEMENT-ONLY-01JAN-agent.md |
+| 18_dB-12 | 18_displacement | B | what produces the constant vertical offset in the 6 single-constant so | 03:31 | 02:58 | landed | FINDINGS/01JAN-18_DISPLACEMENT-CONSTANT-OFFSET-NO-DOCX-QUANTITY-EXPLAINS-IT-01JAN-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:49` agent landed: 18_displacement / B -> FINDINGS/18_dB-98-GAIN-LOSS-PREDICATE-31DEC-agent.md
-- `17:33` agent deployed: 18_displacement / A - why is balance-sheet-two-columns-of-figures uniformly 13 pt low in Google and co
-- `17:33` agent deployed: 18_displacement / B - is there a docx-visible discriminator for the 59_shape_anchor losers under a spa
-- `17:34` agent landed: 18_displacement / A -> balance-sheet-13pt-cause.md
 - `17:34` agent landed: 18_displacement / B -> (no file)
 - `19:55` agent deployed: 18_displacement / A - can the writer compute a build-time proxy for the attempt-98 face-box predicate 
 - `19:55` agent deployed: 18_displacement / B - what does Google lay for an eway-bill table row (trHeight 184-380, cell before 2
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:33` agent deployed: 18_displacement / B - regress.py gate audit - is the no-document-gets-worse test measuring what its ru
 - `02:33` agent landed: 18_displacement / A -> FINDINGS/01JAN-18_DISPLACEMENT-RESIDUAL-CENSUS-46-SOLO-DOCS-01JAN-agent.md
 - `02:33` agent landed: 18_displacement / B -> FINDINGS/01JAN-REGRESS-GATE-AUDIT-ONE-REPORT-INTEGER-01JAN-agent.md
+- `03:30` agent deployed: 18_displacement / A - is 18_displacement really the only check id with a document that fails only it -
+- `03:31` agent deployed: 18_displacement / B - what produces the constant vertical offset in the 6 single-constant solo-18 docu
+- `03:31` agent landed: 18_dA-06 /  -> FINDINGS/01JAN-ONE-CHECK-CENSUS-CONFIRMED-18_DISPLACEMENT-ONLY-01JAN-agent.md
+- `03:31` agent landed: 18_dB-12 /  -> FINDINGS/01JAN-18_DISPLACEMENT-CONSTANT-OFFSET-NO-DOCX-QUANTITY-EXPLAINS-IT-01JAN-agent.md
 
 ## Where the rest of the state lives
 

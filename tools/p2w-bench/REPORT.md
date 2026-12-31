@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-01 01:59
+# Fixer report - 2027-01-01 02:54
 
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 01:59 → running IST · 34 min**
+**01 Jan 2027 · slot 02:54 → running IST · 37 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
 | Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 192 min |
+| Age of that measurement | 250 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dB-12 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (105 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (106 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
@@ -48,9 +48,13 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 02:30 | **reverted** | 33/None | attempt 107 (1 Jan, this run): THE AUTO-LINE OVER-READ, SCOPED TO THE PAGE WHOSE SQUEEZE IT ALONE DECIDES. spacingTw() reads w:line=240 as 240 tw whatever lineRule says; under lineRule=auto the reader lays AUTO_LINE_EM*size (6..8 pt -> 138..184 tw). New autoLineOverTw(pg)/autoLineOverOfParagraph sum |
+| 03:23 | **lead** | 0/46 | attempt 108 (1 Jan, this run): DIAGNOSIS ONLY - THE AUTOPAGE REWRITE'S EFFECT ON THE PAGE'S OWN SUM, over all 46 solo-18 documents. -Dp2w.debugFlow on each of the 46: the rewrite fires on 42, SHRINKS the writer's own page sum on 31 (57570 tw total, median 1604 tw = 80.2 pt, max 4094 tw = 204.7 pt on |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > One arm this run, on 18_displacement, measured on the whole corpus in Google, reverted.
 > Google clean 46 of 244 before and after, LibreOffice 80, refused 0/0.
@@ -94,9 +98,8 @@
 > no tolerance and one-sidedly, so a single extra out-run refuses even when the same document gained
 > a check. Three named false-refusal mechanisms exist and all three are latent today: 0 of 244.
 > Nothing was changed on the strength of it.
-
-### The run before this one said
-
+>
+>
 > Two arms on 18_displacement, both on the whole corpus, both in Google and in LibreOffice, both
 > reverted. Google clean 46 of 244 before and after.
 >
@@ -124,8 +127,8 @@
 > fail 18_displacement and nothing else, so the class is the whole of the next 46 documents - but the
 > residual inside it is at least five different causes, and the two constructs the class has been
 > worked with for a month reach only the 4 that are a line-pitch drift.
-
-Accounts share 18% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 18% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -142,19 +145,19 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-05` | residual census of the 46 solo-18_displacement docum | 02:33 | - | - |
-| `18_dB-09` | regress.py gate audit - is the no-document-gets-wors | 02:33 | - | - |
+| `18_dA-06` | is 18_displacement really the only check id with a d | 03:30 | 03:31 | 1 min |
+| `18_dB-12` | what produces the constant vertical offset in the 6  | 03:31 | 03:31 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:59 → running · 34 min |
+| Slot window | 02:54 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 48 |
-| Longest silence | **13.7 min** — from 02:16:39, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **25 min of 34 = 74%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 45 |
+| Longest silence | **21.7 min** — from 03:00:52, after `stage C open (google 46/244 clean, 0 refused both); reading 18_displac` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **29 min of 36 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -162,9 +165,10 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `#####` |
+| fix - diagnose and change the engine | **11 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#######` |
+| record - attempt, handoff, class rows | **2 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
