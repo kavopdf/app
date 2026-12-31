@@ -14402,3 +14402,4 @@
 {"t": 1798738362.0934825, "ist": "23:02:42", "ev": "beat", "d": "score-slice: slice 1 starting, 191 to go"}
 {"t": 1798738395.342247, "ist": "23:03:15", "ev": "beat", "d": "p2w.py: scoring 330_cad_drawing_sheet (2 in this pass)"}
 {"t": 1798738408.7382295, "ist": "23:03:28", "ev": "beat", "d": "p2w.py: scoring 332_bom_on_drawing (4 in this pass)"}
+{"t": 1798738420.5292614, "ist": "23:03:40", "ev": "beat", "d": "p2w.py: scoring 334_patent_document (6 in this pass)"}
