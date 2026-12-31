@@ -14477,3 +14477,4 @@
 {"t": 1798739881.115127, "ist": "23:28:01", "ev": "beat", "d": "p2w.py: scoring price-list-2col-dense-right- (4 in this pass)"}
 {"t": 1798739893.0002847, "ist": "23:28:13", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (6 in this pass)"}
 {"t": 1798739906.403835, "ist": "23:28:26", "ev": "beat", "d": "p2w.py: scoring purchase-order (8 in this pass)"}
+{"t": 1798740002.786623, "ist": "23:30:02", "ev": "beat", "d": "score-slice: slice 1 starting, 47 to go"}
