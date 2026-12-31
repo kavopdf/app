@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "09:46",
+        "claim": 1798687969.8895788,
+        "result": "334's gap solve is correct (5644 tw); the emitted 4938 is a 400-tw shaveToFit payment plus the squeeze ladder (the auto page ledger over-reads 1621 tw)",
+        "role": "Explore",
+        "title": "334 dated-gap mechanism"
+      },
+      {
+        "at": "09:46",
+        "claim": 1798687969.8895788,
+        "result": "no docx-visible predicate separates 29_dot_leaders from the three fold losers; the gap is the only cut with a mechanism - the landed 301-twip floor stands",
+        "role": "Explore",
+        "title": "spacer fold below 301"
+      }
+    ],
     "agents_for_claim": 1798687969.8895788
   },
   "fixer_engine_at_claim": "95de26cc5",
