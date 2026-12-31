@@ -30,13 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 108 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 109 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-01 | 18_displacement | A | which face carries the out-of-tolerance runs of the 50 solo-18 documen | 16:45 | 16:23 | running |  |
 | 18_dB-01 | 18_displacement | B | why 300_prescription_rx grew 1->2 pages under attempt 66's auto-branch | 16:45 | 16:25 | running |  |
 | 18_dA-09 | 18_displacement | A | census of the 41 solo-18 docs with no <9.5pt DejaVuSerif auto paragrap | 17:49 | 17:35 | done | FINDINGS/18_dA-09-CENSUS-OF-THE-41-SOLO-18-DOCS-30DEC-agent.md |
 | 18_dB-07 | 18_displacement | B | found the auto-page line over-read: spacingTw reads w:line=240 lineRul | 17:50 | 18:00 | done | FINDINGS/18_dB-07-THE-AUTO-PAGE-LINE-OVER-READ-334-30DEC-agent.md |
@@ -60,15 +59,13 @@ unfinished work, not as a result.
 | 18_dB-11 | 18_displacement | B | is there a document-level predicate (page fullness, max font, anchors) | 04:43 | 04:55 | running |  |
 | 18_dA-13 | 18_displacement | A | what line box does Google advance for a w:line=200 auto (fractional) l | 06:32 | 06:25 | running |  |
 | 18_dB-05 | 18_displacement | B | audit the attempt 89 landing against the committed stores and gates: c | 06:32 | 07:20 | running |  |
+| 18_d300-residual-01 | 18_displacement | 300-residual | What composes 300_prescription_rx's remaining +28.4 pt after attempt 8 | 08:01 | a block table + mechanism + a scoped construct, or 'none' | landed | Google-rendered the att88 .docx and reproduced its document.xml byte-for-byte: the +28.4 pt is two large terms that nearly cancel (+70.93 sum of positive steps, -39.08 negative). Largest positive: +45.10 at the 26 pt Rx paragraph written w:line=477 auto for a 23.85 pt pitch -> Google lays (477/240)*1.215*26 = 62.81 pt. Largest negative: -34.82 at the signature paragraph, whose w:before the solver raised 6395 -> 7047 tw believing the flow had shrunk. Attempt 89's floor rule (lineRule=exact when the floored pitch exceeds 240 twips) removes 31.20 pt on 300 (62.81 -> 31.59), foot drift +0.53, one page - but moves 5 of the other 35 and its real blocker is outside the 36: 312_affidavit_stamp_paper loses 59_shape_anchor. No mechanism-shaped guard isolates 300 (pitch/box ratio fails: 375 and 390 at 0.769 against 300's 0.755). |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:45` attempt 78 on 18_displacement -> reverted (1/244 moved)
-- `20:48` agent deployed: 18_displacement / A - shape of the 50 solo-18 documents: uniform offset or ramp, and by side of the fi
-- `20:48` agent deployed: Stage D / B - is selfcheck.py a real detector or blind - import probe over all 221 tools
 - `21:50` agent deployed: 18_displacement / A - what makes the floored auto line's advance cascade, and the coupled model fix
 - `21:50` agent deployed: 18_displacement / B - is the committed Google measurement store current against the tree build
 - `23:26` agent deployed: 18_displacement / A - verify the classpick ceiling of 49 from the store and the skip ledger
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:43` agent deployed: 18_displacement / B - is there a document-level predicate (page fullness, max font, anchors) separatin
 - `06:32` agent deployed: 18_displacement / A - what line box does Google advance for a w:line=200 auto (fractional) line, and d
 - `06:32` agent deployed: 18_displacement / B - audit the attempt 89 landing against the committed stores and gates: clean count
+- `07:55` attempt 89 on 18_displacement -> reverted
+- `08:01` agent deployed: 18_displacement / 300-residual - What composes 300_prescription_rx's remaining +28.4 pt after attempt 88's DejaVu
+- `08:01` agent landed: 18_displacement / 300-residual -> Google-rendered the att88 .docx and reproduced its document.xml byte-for-byte: the +28.4 pt is two large terms that nearly cancel (+70.93 sum of positive steps, -39.08 negative). Largest positive: +45.10 at the 26 pt Rx paragraph written w:line=477 auto for a 23.85 pt pitch -> Google lays (477/240)*1.215*26 = 62.81 pt. Largest negative: -34.82 at the signature paragraph, whose w:before the solver raised 6395 -> 7047 tw believing the flow had shrunk. Attempt 89's floor rule (lineRule=exact when the floored pitch exceeds 240 twips) removes 31.20 pt on 300 (62.81 -> 31.59), foot drift +0.53, one page - but moves 5 of the other 35 and its real blocker is outside the 36: 312_affidavit_stamp_paper loses 59_shape_anchor. No mechanism-shaped guard isolates 300 (pitch/box ratio fails: 375 and 390 at 0.769 against 300's 0.755).
 
 ## Where the rest of the state lives
 
