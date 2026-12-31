@@ -4,28 +4,13 @@
   "classifier_last_beat": 1798690969.6532207,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "09:46",
-        "claim": 1798687969.8895788,
-        "result": "334's gap solve is correct (5644 tw); the emitted 4938 is a 400-tw shaveToFit payment plus the squeeze ladder (the auto page ledger over-reads 1621 tw)",
-        "role": "Explore",
-        "title": "334 dated-gap mechanism"
-      },
-      {
-        "at": "09:46",
-        "claim": 1798687969.8895788,
-        "result": "no docx-visible predicate separates 29_dot_leaders from the three fold losers; the gap is the only cut with a mechanism - the landed 301-twip floor stands",
-        "role": "Explore",
-        "title": "spacer fold below 301"
-      }
-    ],
-    "agents_for_claim": 1798687969.8895788
+    "agents": [],
+    "agents_for_claim": 1798691474.4373558
   },
   "fixer_engine_at_claim": "95de26cc5",
   "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
   "fixer_last_beat": 1798689793.247935,
-  "fixer_started": 0,
+  "fixer_started": 1798691474.4373558,
   "history": [
     {
       "at": "2026-12-04 22:08",
