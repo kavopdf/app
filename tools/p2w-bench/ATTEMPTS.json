@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 106,
+  "attempts": 107,
   "first_seen": null,
   "history": [
    {
@@ -1200,10 +1200,15 @@
     "outcome": "reverted",
     "reason": "attempt 106 (1 Jan, this run): THE STAIRCASE RUNG - the w:trHeight declaration chosen so its LAID bucket is nearest the pitch the page drew, instead of the fixed 10-twip rung. DocxWriter.staircaseRungTw(rowHeightTw, pitchTw): laidTw(d) = (round(d/15)+1)*15 is the measured Google law, so a declaration is a member of a 15-twip bucket; a row the page drew at 280 tw (393_spectrum_peak_table) is declared 280 and LAID 300 - exactly the 1.00 pt per row the store measures (out-runs 11.14/12.14/13.14/14.14 pt, five cells a row) - and rungRepairs(280,280) is false so the fixed rung is withheld. k=ceil(pitch/15) gives the smallest laid bucket at or above the pitch, reached by d in [15k-22, 15k-8]; the largest such d is taken (280 -> 277, laid 300 -> 285, error 20 -> 5 tw a row). Fires only when the error STRICTLY falls and the laid height is never taken below the pitch. Engine f03ba16d9ab7e55b, 244/244 converted, 34 of 244 word/document.xml moved, all 34 measured in Google and LibreOffice (release p2w-att106-stairrung-1jan, suffix att106stair): Google clean 46 -> 46 (0 gained), 2 checks gained (bank-statement-5-pages +59_shape_anchor, table-across-page-break-repeated-header +59_shape_anchor) and 2 LOST (eway-bill -25_invisible_text, purchase-order -59_shape_anchor); LibreOffice clean 80 -> 78. regress.py --check would refuse. Reverted: DocxWriter and both stores restored from git, engine 0bb317f05f7da4c8 rebuilt, 244/244 reconverted, gverify --report 244 verified / 46 clean / 0 refused. PROVES: the laid staircase is real and the arithmetic moves the right documents, but a row declared into the bucket BELOW the pitch is a row whose text then sits inside its own rule - 25_invisible_text on eway-bill and 59_shape_anchor on purchase-order - so the staircase must not be taken without a per-document guard.",
     "total": 244
+   },
+   {
+    "at": "2027-01-01 02:30",
+    "outcome": "reverted",
+    "reason": "attempt 107 (1 Jan, this run): THE AUTO-LINE OVER-READ, SCOPED TO THE PAGE WHOSE SQUEEZE IT ALONE DECIDES. spacingTw() reads w:line=240 as 240 tw whatever lineRule says; under lineRule=auto the reader lays AUTO_LINE_EM*size (6..8 pt -> 138..184 tw). New autoLineOverTw(pg)/autoLineOverOfParagraph sums that over-read over top-level auto paragraphs (334 page 1 = 1622 tw, matching the writer's own auto-exact 1621). Taken at ONE site - the autoTw of the rewrite pass - and ONLY when autoTw > pageBudgetTw and autoTw - over <= pageBudgetTw, i.e. where the phantom height is the whole overrun and is what fires the squeeze ladder (attempt 74 applied the same correction at all ten spacingTw sites and was refuted). Engine a4c4f1ea2c592d12, 244/244 converted, 33 of 244 word/document.xml MOVED (scope far wider than the 2 predicted), all 33 measured in Google (release p2w-att107-autolineover-1jan, suffix att107autoline): Google clean 46 -> 46 (0 gained), 5 NEW PAGE-COUNT REFUSALS (041122-Account_Opening_Form, 332_bom_on_drawing, Account_Opening_Form_Fillable_filled, Prakashan_Print_Fidelity_Handbook, itr-computation-with-slab-table), 3 checks lost (334_patent_document 59_shape_anchor, 382_architecture_diagram 59_shape_anchor, journal-2col-with-footnotes 47_margins). 334 went 41/42 -> 40/42: the 25.93 pt gap was repaired but the page re-lay cost 59_shape_anchor. Two documents DID gain 18_displacement (boq-horizontal-rules-only, itr-computation-with-slab-table) - the correction is real and lands where it is aimed, but 5 refusals is fatal. regress.py --check would refuse. Reverted: DocxWriter.java and both gverify stores restored from git, engine 0bb317f05f7da4c8 rebuilt, 244/244 reconverted, gverify --report 244 verified / 46 clean / 0 refused, regress.py --check PASS, txt gate PASS."
    }
   ],
   "last": "01 Jan 01:40",
-  "last_attempt": "2026-12-31T19:00Z",
+  "last_attempt": "2026-12-31T21:00Z",
   "last_engine": "71c1c17b4",
   "last_moved": 34,
   "last_moved_from": "google",
@@ -1314,6 +1319,7 @@
    "reverted",
    "kept",
    "kept",
+   "reverted",
    "reverted",
    "reverted"
   ],
