@@ -6,11 +6,11 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       27
-    failing at least one     154
+    failing at least one     153
     not scored (page count)  0
-    on another engine        63   <- their verdict is not this engine's
-    of which clean           15   <- no failing check on their own engine
-        304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 315_gazette_notification, 317_rti_response, 321_auditors_report, 392_statistical_console_output, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask, 415_inline_images, 601_fillable_admission_form
+    on another engine        64   <- their verdict is not this engine's
+    of which clean           16   <- no failing check on their own engine
+        304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 315_gazette_notification, 317_rti_response, 321_auditors_report, 392_statistical_console_output, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask, 415_inline_images, 53_single_space_body_15_headings
     engine                   dc5072e4a11656a6
 
 ## Distance to clean
@@ -19,7 +19,7 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 39 |
+| 1 | 38 |
 | 2 | 43 |
 | 3 | 25 |
 | 4 | 16 |
@@ -51,7 +51,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `402_calendar_month_grid` | **1** | `18_displacement` |
 | `417_rotate180_and_mirrored` | **1** | `18_displacement` |
 | `41_coloured_headings_white_bg` | **1** | `18_displacement` |
-| `53_single_space_body_15_headings` | **1** | `18_displacement` |
 | `61_two_col_abstract_spanning` | **1** | `18_displacement` |
 | `73_marksheet_subject_marks_grade` | **1** | `18_displacement` |
 | `annual-review-2col-uneven-columns` | **1** | `18_displacement` |
@@ -261,6 +260,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `413_tagged_pdf_actualtext` | `3fd8de454c1d069e` |
 | `414_transparency_softmask` | `3fd8de454c1d069e` |
 | `415_inline_images` | `7bea03028c7a2966` |
+| `53_single_space_body_15_headings` | `6ba4baa7553355bf` |
 | `601_fillable_admission_form` | `04d72245eaacb503` |
 | `65_two_col_full_width_figure_caption` | `d18f7d0f42813e8d` |
 | `66_two_col_footnotes_bottom` | `d18f7d0f42813e8d` |
