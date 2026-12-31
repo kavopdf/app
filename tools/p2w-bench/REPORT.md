@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-31 15:55
+# Fixer report - 2026-12-31 17:00
 
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 15:55 → 16:51 IST · 55 min**
+**31 Dec 2026 · slot 17:00 → running IST · 30 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **45** |
 | **Clean - every check offered, derived by truthnow.py** | **45** of 244 |
 | Engine the count describes | 7e2fef3ec862abd5 |
-| Age of that measurement | 262 min |
+| Age of that measurement | 301 min |
 | Clean across **all** engines | **45** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **79** on the engine in the tree, **79** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -42,14 +42,19 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 16:37 | **reverted** | 5/None | attempt 98 (31 Dec, this run): the attempt-95 face box widened to every paragraph WITH the previous line's Google box (0.2*box_prev + 0.8*box_this) - measured on a synthetic Google probe (release p2w-probe-linebox-31dec): the auto line box is exactly 1.1499 em of the written w:sz at every size 7-20  |
+| 17:29 | **reverted** | None/None | attempt 99 (31 Dec, this run): THE SPACER'S EXACT LINE IS DECLARED AT GOOGLE'S 2.65 PT FLOOR KNEE. Attempt 94 measured Google charging a spacer's exact line at max(2.65 pt, 2.29 x declared) - 10x the engine's 21.6 % model (SPACER_SPEND_FRAC 0.70, DocxWriter.java:10433), so today Google is charged 0. |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Stage C is open (Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot CLEAR), so the slot
 > went to the class the gate ranks first: `18_displacement` (190 documents, 47 one check from clean).
@@ -102,21 +107,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-02` | does the 0.2*box_prev+0.8*box_this advance law hold  | 16:49 | - | - |
-| `18_dB-02` | does any docx/store-visible predicate separate the 5 | 16:49 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:55 → 16:51 · 55 min |
+| Slot window | 17:00 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 93 |
-| Longest silence | **14.1 min** — from 16:16:48, after `corpus-slice: 73 of 73 converted` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **38 min of 55 = 69%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 36 |
+| Longest silence | **13.4 min** — from 17:15:52, after `attempt 99: spacer exact-line dose (Google charges max(2.65pt, 2.29x) ` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **23 min of 29 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -124,9 +126,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
-| build - compiling the engine | **14 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **33 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

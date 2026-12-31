@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 96,
+  "attempts": 97,
   "first_seen": null,
   "history": [
    {
@@ -1184,10 +1184,15 @@
     "outcome": "reverted",
     "reason": "attempt 98 (31 Dec, this run): the attempt-95 face box widened to every paragraph WITH the previous line's Google box (0.2*box_prev + 0.8*box_this) - measured on a synthetic Google probe (release p2w-probe-linebox-31dec): the auto line box is exactly 1.1499 em of the written w:sz at every size 7-20 pt (TNR and Arial), linear, w:before additive, and a cross-size step is 0.2*box_prev + 0.8*box_this to 0.03 pt (the previous finding's 0.1 pt quantised box is REFUTED). Engine b60dd8c7790a41cc, 244/244 converted, 125 of 244 word/document.xml moved, all 125 measured in Google (release p2w-att98-prevbox-31dec, suffixes att98prev..att98h): 2 GAINED CLEAN (61_two_col_abstract_spanning 41->42, annual-review-2col-uneven-columns 41->42), brochure-3col-with-sidebar-box 39->41, form16-part-b 44->45, table-across-page-break-repeated-header 44->45; but 3 LOST CLEAN (70_magazine_drop_cap_photo_caption 42->41 med 0.7->9.6, checkbox-mixed-07 42->41, legal-pleading-us-01 42->41) and 8 more lost a check (12_stamp_across_page_break, 28_value_overflows_cell_txtpos, balance-sheet-and-profit-loss, journal-2col-with-footnotes, legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline, table-of-contents-dot-leaders). Clean 45 -> 44 if landed. Reverted; engine, corpus and store back at HEAD 7e2fef3ec862abd5; regress.py --check PASS.",
     "total": null
+   },
+   {
+    "at": "2026-12-31 17:29",
+    "outcome": "reverted",
+    "reason": "attempt 99 (31 Dec, this run): THE SPACER'S EXACT LINE IS DECLARED AT GOOGLE'S 2.65 PT FLOOR KNEE. Attempt 94 measured Google charging a spacer's exact line at max(2.65 pt, 2.29 x declared) - 10x the engine's 21.6 % model (SPACER_SPEND_FRAC 0.70, DocxWriter.java:10433), so today Google is charged 0.7G + 2.29*0.3G = 1.387G, 39 % over the gap the page drew. Change: cap the spacer's declared w:line at 23 tw (1.15 pt, the largest declaration Google still charges at the 2.65 pt floor) and put the rest of the gap in w:before; before+line still equals spacerTw to the twip, so LibreOffice and Word lay the page they always laid (LO-neutral by construction). Built engine a6f07d1f32c9e7ec, 244/244 converted, 119 of 244 word/document.xml moved. MEASURED IN GOOGLE on 20 of the 119 (release p2w-att99-spacerknee-31dec, suffixes att99knee1/att99knee2): 68_journal_wide_table_spanning 40/42 -> 42/42 CLEAN (-18_displacement, -59_shape_anchor, med_dy 54.9 -> 1.0); but 390_wide_data_appendix 44/47 -> 43/47 (+59_shape_anchor) and 374_org_chart 41/42 -> 40/42 (+59_shape_anchor) - the same rock attempt 90 hit on 306_clinical_protocol_synopsis, and attempt 94's sub-agent found no docx-visible predicate separating the shape-anchor losers from the keepers. 17 of the 20 unchanged (median dy fell on 8: 373 22.2->10.7, 36 9.2->5.6, 56 13.4->-1.3, 390 11.1->7.0, 80 33.0->28.6, 600 97.8->94.7, 30 1.3->0.7, boq 16.7->14.3). REFUTED as landable and REVERTED: a document gets worse, so regress.py --check would refuse. Engine, corpus and store back at HEAD 7e2fef3ec862abd5; Google clean 45 of 244, LO 79, refused 0/0."
    }
   ],
   "last": "31 Dec 16:37",
-  "last_attempt": "2026-12-31T05:59Z",
+  "last_attempt": "2026-12-31T11:59Z",
   "last_engine": "b129dfa83",
   "last_moved": 1,
   "last_moved_from": "google",
@@ -1284,6 +1289,7 @@
    "reverted",
    "reverted",
    "kept",
+   "reverted",
    "reverted",
    "reverted",
    "reverted",
