@@ -139,7 +139,7 @@
 "601_fillable_admission_form": "00437e48b74f2fb8fc7cf38028df80d42bf611f9c631574347a6a9a625ea35d8",
 "602_bookmarked_annual_report": "e66f0f688fe6ea957d622a1b7ce8a4d8c0225879aece404b01376871ee282749",
 "60_page_border": "83032e2078182c68e3bdacf5e783787b7f0332158fbe8b378219773047078887",
-"61_two_col_abstract_spanning": "474ffcc1f79eec5b737704c55b3b810523119cf4e04710bf71f927c15e1c7d5f",
+"61_two_col_abstract_spanning": "d7036cca26621d6fe50cbf555484e68c2c7fabebd65e13630c1578457097003e",
 "62_two_col_newsletter_pull_quote": "699534ec131c8f4af6f6e2e42e99b8889630ecd6306cc6fb36cfe9d2cb9cfe63",
 "63_three_column_brochure": "b4ef22e0784f0f46f15faa6645371f4968bd23fc5bbce5a165ae1cfc0bf3e9d6",
 "64_newspaper_uneven_columns_ad_boxes": "aefacbad4289adb137624c2d405d832cf99f3bb79d2d4272c1e9dff31282bc8e",
@@ -162,7 +162,7 @@
 "Account_Opening_Form_Fillable_filled": "75016485042ecc4a85f6a822588089e18280141967f6704fe54f6395076dda5e",
 "Prakashan_Print_Fidelity_Handbook": "4976d9d025788f43040ee11d6e9facdb518610058a5c0a80b484fc66205317bc",
 "academic-paper-ieee-2col-abstract": "0db0e339e19e071bd5fe8ab172f26050006b5a4c286054277b0084c375baa706",
-"admission-form-labels-left-boxes-right": "c87234d7dca75e4a68acd1d1a82adacee2344edfa63ea3fbc03ccbcc70430fc1",
+"admission-form-labels-left-boxes-right": "b1bc9b9f4f4c3a129780ae0ddeb712b35910118ea4c2dfb6c6821080b1193171",
 "admit-card": "98feefb925d65b722187a59e1b492666cd6944b5a85753545fcad4754f93da99",
 "annual-review-2col-uneven-columns": "46f56b70f7ab2c424414dcda17586616773855806065d62f2b541f7e47663575",
 "balance-sheet-and-profit-loss": "71ba5b5fe5e4e454c435a244531f887038c6b4cbab5046b3ef9cd0aae5302870",
@@ -198,7 +198,7 @@
 "insurance-policy-schedule": "9541d6ae347592b7ff0894b77adc72dbe95375e5181a81d8f4ff6fbc8fe1df6e",
 "invoice-line-items-qty-rate-amount": "bc0b2bc3f44452dbcebd741407664e0d70a0d70cab4c9f095ff9c45240a2a39d",
 "itr-computation-with-slab-table": "a60b2d13f4cdfe0a08ffc47810f46f5c715db87fd6a0342207c880f24c7946d2",
-"journal-2col-with-footnotes": "f81771d9eb6237a86e6eaaa3edf8da46cd8db5d3812697e3db61a150478902ba",
+"journal-2col-with-footnotes": "4ba418ed87bff923b7a006bf7f59a07a1029d6da89029798684f12d59f82f230",
 "landscape-page-inside-portrait-document": "4b02d78b7b394cf8373092fe595b87c7e86cbb27f6ab77aeaa2aefaed0bfcbd8",
 "legal-indian-court-03": "13c56186f155106c7bf6d09f47768373f32e019bda63b0c236ba6dfe4677aa55",
 "legal-lineno-table-04": "fc5d3d2dd35989cc7c035520073a7156a9257b824db2c252185f5d2559045b86",
@@ -219,7 +219,7 @@
 "product-catalogue-code-left-price-right": "b662507a0623bceb7c04a34742a20a33f8963cc1c1020191398023d5544e392f",
 "property-tax-receipt": "fa9aff8d3f7d005e7c5e0dff6dd4b924476c1827848ac7f75615c358914bc997",
 "purchase-order": "1dfe95e52583d3b7c82f2a6da84e98767b6c6b5d047c198ce35f951b3b604937",
-"question-paper-marks-right-margin": "ec4e2c9a5aba50c6ca435316c7a1abe27e89c2f4d0af2d7158de9a323ea4d4f9",
+"question-paper-marks-right-margin": "f3dfc00f5b93b3bec2e78dbb1b162e70c4569b390bcd5fac339ff6bd775ee9a9",
 "report-2col-table-spanning-both-columns": "9c87809d652b7f2504da116747ecff23fe52ffad64d4aaddd2da9d9ae2007592",
 "salary-slip-corporate": "12a5291564bb3050f8a3636511150929f02cba4d683646d4fc3c15f76c612174",
 "salary-slip-factory-wages": "488b64d679ba98e2b0d3aba8138b2105c9a4bb2f45cbd9922ca45d2d696e1336",
@@ -245,5 +245,5 @@
 "two-tables-stacked-with-no-gap": "b97ffc814bbde77057a110522399f9a5133aed3cccea1858e54cb51b576dd386",
 "very-long-single-column-table": "8dbc9f5fa13bd8fdf5b2b511b2c493c36fe060329b128c4cbccf4244bf06c94f"
 },
-"at": "2026-12-31T07:27:43"
+"at": "2026-12-31T19:00:41"
 }

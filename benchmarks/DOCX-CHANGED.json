@@ -1,34 +1,18 @@
 {
 "changed": [
-"07_stamp_over_table",
-"27_two_column_left_short_txtpos",
-"54_two_column_body_full_width_header_footer",
-"55_sidebar_box_beside_body",
 "61_two_col_abstract_spanning",
-"67_two_col_with_sidebar",
-"annual-review-2col-uneven-columns",
-"brochure-3col-with-sidebar-box",
-"newsletter-3col-header-footer",
-"one-page-rotated-180-degrees",
-"product-catalogue-code-left-price-right",
-"table-inside-two-column-page"
+"admission-form-labels-left-boxes-right",
+"journal-2col-with-footnotes",
+"question-paper-marks-right-margin"
 ],
 "unmeasured": [],
 "todo": [
-"07_stamp_over_table",
-"27_two_column_left_short_txtpos",
-"54_two_column_body_full_width_header_footer",
-"55_sidebar_box_beside_body",
 "61_two_col_abstract_spanning",
-"67_two_col_with_sidebar",
-"annual-review-2col-uneven-columns",
-"brochure-3col-with-sidebar-box",
-"newsletter-3col-header-footer",
-"one-page-rotated-180-degrees",
-"product-catalogue-code-left-price-right",
-"table-inside-two-column-page"
+"admission-form-labels-left-boxes-right",
+"journal-2col-with-footnotes",
+"question-paper-marks-right-margin"
 ],
 "of": 244,
-"at": "2026-12-31T07:27:43",
-"engine": "7e2fef3ec862abd5"
+"at": "2026-12-31T19:00:41",
+"engine": "0bb317f05f7da4c8"
 }
