@@ -1,13 +1,23 @@
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 20:02 -> running IST**
+**31 Dec 2026 · slot 21:22 -> running IST**
 
 ## Which stage, and the two numbers that decide it
 
 **Stage C - new document fixing.** Google refused **0 of 244**, LibreOffice refused **0 of 244**; the
-gate snapshot is CLEAR (68 frozen, 0 still open, 107 deferred - the deferred list is not the work
-order). Google clean **45 of 244**, LibreOffice clean **79 of 244**, .txt clean **243 of 244**.
-Google is the primary number and it is quoted first.
+gate snapshot is CLEAR (68 frozen, 0 still open, 107 deferred). Google clean **45 of 244**,
+LibreOffice clean **79 of 244**, .txt clean **243 of 244**. Google is the primary number, quoted first.
+
+## Patches in hand
+
+| | |
+|:--|:--|
+| landed | **0** this run - attempt 102 (the attempt-95 face box gated by pitch-exactness) moved 70 of 244, all 70 measured in Google: 61_two_col_abstract_spanning CLEAN, 70_magazine_drop_cap_photo_caption LOST CLEAN, balance-sheet-and-profit-loss 46/47 -> 45/47, 0 refused - clean 45 -> 45, net zero, so the arm was **reverted** (engine back at 7e2fef3ec862abd5, corpus 244/244 reconverted, regress.py --check PASS) |
+| engine | **unchanged** - 7e2fef3ec862abd5 |
+| sub-agents | **2** deployed, both landed: A - no docx-visible predicate separates attempt 98's 2 winners from its 3 losers; B - no narrow shave/squeeze scope fixes 334_patent_document (skip-shave leaves -5.93 pt, 2.42x tolerance; the squeeze is a page scalar) |
+
+**31 Dec 2026 · slot 21:22 → running IST · 41 min**
+
 
 ## Clean count
 
@@ -16,7 +26,7 @@ Google is the primary number and it is quoted first.
 | **Documents clean in Google (every applicable check)** | **45** |
 | **Clean - every check offered, derived by truthnow.py** | **45** of 244 |
 | Engine the count describes | 7e2fef3ec862abd5 |
-| Age of that measurement | 465 min |
+| Age of that measurement | 573 min |
 | Clean across **all** engines | **45** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **79** on the engine in the tree, **79** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -33,10 +43,10 @@ Google is the primary number and it is quoted first.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.8 h ago vs nothing re-measures it on a schedule |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (99 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (101 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-114.18%** — mean 6.71 → 14.38 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -46,105 +56,93 @@ Google is the primary number and it is quoted first.
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 
-## Patches in hand
-
-| | |
-|:--|:--|
-| landed | **0** this run. One pipeline fix: `HANDOFF.json`'s next-run block cited two `FINDINGS/ATT100-*.md` files that are not in the repository - the block told the next run to trust a measurement it could not read. The measurement is now quoted inline instead of cited by a missing file. report.py self-check: 3 disagreements -> 1 (the standing .txt age row). |
-| engine | **unchanged** - `7e2fef3ec862abd5`; nothing built, nothing converted, 0 of 244 `word/document.xml` moved |
-| built and measured | **0** - no engine arm was built this run |
-
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:12 | **lead** | 0/None | attempt 101 (31 Dec, this run): DIAGNOSIS ONLY - 334_patent_document's single failing run ('Dated this 18th day of March 2024.', 7 pt, dy -25.93) is a gap written 25.0 pt short: docx before+line 5178 tw = 258.9 pt against the source's 283.9 pt top-to-top, and BOTH renderers agree (LO lays it 39.4 pt |
+| 21:42 | **lead** | 0/None | attempt 102 (31 Dec, this run): THE FACE BOX GATED BY PITCH-EXACTNESS. Attempts 97/98 widened the attempt-95 face box (autoBoxFaceEm, Arial/TNR 1.1499, boxTw=round(1.1499*halfPointsDown(size)/2*20)) from ctx.inColumn to every paragraph and cost 4 then 3 clean documents; the 31 Dec finding 18_dB-98-G |
+| 21:59 | **reverted** | 70/244 | attempt 102 (31 Dec, this run): THE FACE BOX GATED BY PITCH-EXACTNESS. Attempts 97/98 widened the attempt-95 face box (autoBoxFaceEm, Arial/TNR 1.1499, boxTw=round(1.1499*halfPointsDown(size)/2*20)) from ctx.inColumn to every paragraph (84 and 125 docxml moved) and cost 4 then 3 clean documents; the |
 
-## Why nothing moved
+## Why nothing moved, in this run's own words
 
-# Why nothing moved: no document became clean this run
+> # Why no document became clean this run
+>
+> **Stage C** (Google refused 0 of 244, LibreOffice refused 0 of 244, gate snapshot CLEAR: 68 frozen,
+> 0 still open, 107 deferred). Google clean **45 of 244**, LibreOffice **79 of 244**, .txt **243 of 244**.
+>
+> ## What the slot went to
+>
+> One real attempt, **attempt 102**, on `18_displacement` — the only class that can move the clean
+> count (47 documents are one check from clean and every one of them fails `18_displacement` alone).
+>
+> Attempts 97/98 widened the attempt-95 face box (`autoBoxFaceEm`) from the table-cell scope to every
+> paragraph and cost 4 then 3 clean documents. The 31 Dec finding `18_dB-98-GAIN-LOSS-PREDICATE` said
+> the discriminating variable is not the box but whether the engine's own pitch model
+> (`beforeTw + lineTw`) equals the pitch the page drew — a quantity the writer has at solve time.
+>
+> So attempt 102 gated the face box on exactly that: `pitchExact = |beforeTw + lineTw - round(pitch*20)|
+> <= 2 tw` after `fitPage` in `flowFromBox`, and the face box passed where `ctx.inColumn || pitchExact`.
+>
+> **Measured in Google on all 70 documents it moved:** `61_two_col_abstract_spanning` 41/42 -> 42/42
+> **CLEAN**; `70_magazine_drop_cap_photo_caption` **LOST CLEAN** (42/42 -> 41/42);
+> `balance-sheet-and-profit-loss` 46/47 -> 45/47; 0 refused. Clean 45 -> 45 — a net zero that a
+> regression refuses, so the arm was reverted: `DocxWriter.java` and both stores restored, engine
+> `7e2fef3ec862abd5` rebuilt, 244/244 reconverted, `gverify.py --report` reads 244 verified / 45 clean
+> / 0 refused again, `regress.py --check` PASS.
+>
+> ## What two sub-agents established (read-only)
+>
+> * **A** — no docx-visible predicate separates attempt 98's 2 winners from its 3 losers; every
+>   structural separator found (`w:tbl == 1` and its variants) also admits documents attempt 98 hurt.
+> * **B** — no narrow scope of `shaveToFit` or the squeeze puts 334_patent_document inside tolerance:
+>   skipping the shave leaves it at -5.93 pt (2.42 x tolerance, still fails) because the shave's whole
+>   contribution is 400 tw = 20.00 pt and the deficit is 21.03 pt; the remaining 155 tw is a page-level
+>   squeeze scalar with no per-paragraph hook.
+>
+> ## What is left for the next run
+>
+> The same pitch-exact arm with a DOCUMENT-level cap excluding a document whose tallest run is far
+> above its body size — `70` is a 34 pt drop cap over 9 pt body, `61` is 13 pt throughout, and the
+> box-exact arm already carries `WIDE_MAX_PT = 18`. Not tried this run.
 
-**Stage C** (Google refused 0 of 244, LibreOffice refused 0 of 244, gate snapshot CLEAR: 68 frozen,
-0 still open, 107 deferred). No engine change was built this run: the slot went to measuring the one
-document whose single failing run is a single number.
+### The run before this one said
 
-## What was measured
+> # Why nothing moved: no document became clean this run
+>
+> **Stage C** (Google refused 0 of 244, LibreOffice refused 0 of 244, gate snapshot CLEAR: 68 frozen,
+> 0 still open, 107 deferred). No engine change was built this run: the slot went to measuring the one
+> document whose single failing run is a single number.
 
-`334_patent_document` is 41/42, failing only `18_displacement`. Its `n_out` is 2 against a budget of
-2, so the clause it fails is clause 3: ONE run, `Dated this 18th day of March 2024.` at 7 pt,
-dy **-25.93** pt (tolerance 2.45 pt).
+Accounts share 13% of their significant words - a different account (the cut is 50%).
 
-The paragraph is the last in the body and carries `w:before="4938" w:line="240" lineRule="auto"`:
-a pitch of 5178 twips = 258.9 pt. The source PDF draws that line 283.9 pt below the previous one.
-The docx is **25.0 pt short**.
-
-Both renderers agree, so this is the engine's gap, not a renderer disagreement: LibreOffice lays the
-line at 737.2 (39.4 pt above the source's 776.6) and Google at 750.7 (-25.93). LibreOffice also
-fails 18_displacement on this document (40/42, re-measured this run with `gverify.py --lo`).
-
-## What it is not
-
-Rendering all 16 of the 47 one-check documents that carry a `w:before` above 1500 twips and comparing
-each big gap with the source: 11 of the 16 are within 8 pt of the source's own gap
-(`25_signature...` -0.6, `393_spectrum` +0.4, `302_radiology` -2.4, `303_discharge` -3.1,
-`payslip-label` -3.7, `374_org_chart` -3.9, `marksheet-university` -4.2, `balance-sheet-and-profit`
--7.6). Only `334` (+25.0), `342_packing_list` (+15.4) and `301_lab_report_panel` (+12.5) are far out.
-There is no constant cap and no constant fraction: 334 is an outlier, not a class.
-
-`-Dp2w.debugFlow` on 334: `AUTOPAGE exact=15647 google=20584 extra=4937 budget=16836`, squeeze
-f = 0.97146, so `w:before` 5083 -> 4938 (7.25 pt of the 25). The remaining 17.75 pt is the engine's
-own placement of the two paragraphs and is not diagnosed yet.
-
-## Why no patch
-
-The diagnosis names a 25 pt gap but not its cause; a change built on a guess would have to be
-measured on the whole corpus in Google, and the run had no measurement to justify one. The finding is
-written up in `FINDINGS/31DEC-18_DISPLACEMENT-334-GAP-IS-25PT-SHORT-IN-BOTH-RENDERERS-31DEC-fixer.md`.
-
-## Pipeline
-
-`selfcheck.py`: 221 tools, 221 parse clean, 0 broken. One real defect fixed: `HANDOFF.json`'s next-run
-block cited two `FINDINGS/ATT100-*.md` files that are not in the repository, so report.py's
-self-check read 3 disagreements; after the edit it reads 1 (the standing .txt age row).
-
-
-## Rows closed, attempts, and what remains
-
-No frozen row is open (snapshot CLEAR) and no class row closed this run. One attempt recorded on
-`18_displacement`, outcome **lead**, moved 0: a diagnosis of `334_patent_document`'s single failing
-run - the `Dated this 18th day of March 2024.` line (7 pt, dy -25.93 pt, the only run out beyond twice
-its tolerance) sits on a `w:before="4938"` paragraph whose pitch, 258.9 pt, is **25.0 pt short** of the
-283.9 pt the source PDF draws; LibreOffice lays the line 39.4 pt above the source and Google 25.93 pt
-above, so it is the engine's gap and not a renderer disagreement. Of the 16 one-check documents that
-carry a `w:before` above 1500 twips, 11 are within 8 pt of their source gap and 334_patent_document is
-the worst outlier (+25.0, then 342_packing_list +15.4, 301_lab_report_panel +12.5): no cap, no
-constant fraction. `-Dp2w.debugFlow` on it: `AUTOPAGE exact=15647 google=20584 extra=4937
-budget=16836`, squeeze f=0.97146 (before 5083 -> 4938, 7.25 pt of the 25); the other 17.75 pt is the
-engine's own placement, not yet diagnosed.
-What remains: 47 documents one check from clean, all on `18_displacement`; .txt 243 of 244.
-
-## Subagents
-
-None deployed this run. The question the run needed answered (where the 17.75 pt of the 334_patent_document gap goes)
-was reached with `-Dp2w.debugFlow` instead.
+## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-31 13:26** - 6.8 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-31 20:40** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 1 documents |
 
+## Subagents
+
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-09` | is there a docx-visible predicate separating attempt | 22:00 | 22:05 | 5 min |
+| `18_dB-04` | can the 400-tw shave or the squeeze be scoped so 334 | 22:01 | 22:05 | 4 min |
+
+## Timing
+
 | | |
 |:--|:--|
-| Slot window | 20:02 → running · 13 min |
+| Slot window | 21:22 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
-| Longest silence | **4.6 min** — from 20:06:59, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **4 min of 11 = 41%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 74 |
+| Longest silence | **13.5 min** — from 21:45:45, after `corpus-slice: 160 of 228 converted` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **24 min of 40 = 61%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -152,5 +150,27 @@ was reached with `-Dp2w.debugFlow` instead.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `###################` |
-| record - attempt, handoff, class rows | **1 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `#######` |
+| build - compiling the engine | **2 min** | `##` |
+| fix - diagnose and change the engine | **24 min** | `#############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+## Best results this round
+
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.01 | -89.03 | **CLEAN** 42/42 - not a regression |
+| `one-page-rotated-180-degrees` | 81.64 | 20.68 | -60.96 | 42/47, failing 18_displacement, 43_within_10pt_x |
+| `checkbox-acroform-08` | 59.75 | 0.00 | -59.75 | **CLEAN** 42/42 - not a regression |
+| `601_fillable_admission_form` | 52.39 | 0.61 | -51.78 | **CLEAN** 42/42 - not a regression |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
+
+## Next run
+
+**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 107 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. 18_displacement: the cell Google-box arm is refuted (attempt 100, 16 docx moved, all 16 measured in Google: 0 clean, 2 checks gained, 3 lost, med_dy worse on 12 of 16) - do not re-widen DocxWriter's googleBoxTw arm past ctx.autoPage. NEW LAW measured by sub-agent B this round (its finding file is not in the repository; the measurement is quoted here): Google lays a table row at max(w:trHeight, cell content) + the border strokes and in a cell it IGNORES w:line, charging w:before + its own box; eway-bill's 27.1 pt = ~+12.1 pt of exact-line spacer over-charge + ~+9 pt of 0.5 pt border strokes over 18 ruled rows - 7 pt rung, and NOT row pitch. The border stroke is a renderer disagreement (LibreOffice charges 0) so it cannot come out of w:trHeight without shortening LibreOffice's row. The build-time proxy for the attempt-98 face-box predicate does NOT exist (sub-agent A, same round, no finding file in the repository).
+
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
