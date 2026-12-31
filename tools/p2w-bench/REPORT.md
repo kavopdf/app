@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**31 Dec 2026 · slot 15:00 → running IST · 42 min**
+**31 Dec 2026 · slot 15:00 → 15:46 IST · 46 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **45** |
 | **Clean - every check offered, derived by truthnow.py** | **45** of 244 |
 | Engine the count describes | 7e2fef3ec862abd5 |
-| Age of that measurement | 193 min |
+| Age of that measurement | 197 min |
 | Clean across **all** engines | **45** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **79** on the engine in the tree, **79** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-08, 18_dB-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (95 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -85,70 +85,6 @@
 > **Stage D.** `selfcheck.py`: 221 tools, 221 parse clean, 0 broken; nothing in the pipeline was
 > repaired because nothing was broken.
 
-### The run before this one said
-
-> The slot went to the gate. At the start of this run main failed `regress.py --check` on the debt
-> deepening left by attempt 95 (67_two_col_with_sidebar 24.75 -> 25.96, newsletter-3col-header-footer
-> 6.31 -> 6.85): that commit wrote the justification and spent it, and never ran
-> `regress.py --freeze-debt`, so every commit after it was refused and the claim could only land by
-> bypassing the pre-commit hook (`--no-verify` + `P2W_SKIP_PUSH_GATE=1`). No document row could be
-> worked until that was repaired.
->
-> The repair was attempted the strict way first: revert attempt 95. Built engine 9a9320bcf5d05b07,
-> converted 244 documents, measured: `regress.py --check` refused the revert on the Google leg
-> (27_two_column_left_short_txtpos 0 -> 1 failing, table-inside-two-column-page 1 -> 2 failing) - the
-> revert itself makes two documents worse in Google, which non-negotiable 3 forbids. So the two levels
-> were frozen with a fresh justification in e5e0207a7 (debt count unchanged at 175), and
-> `regress.py --check` passes on main again. No document became clean this run.
->
->
-> One attempt on `18_displacement` and it was refuted, but it replaced a number the whole class has
-> been reasoning from.
->
-> **What was measured.** A synthetic probe rendered through Google Docs (one render, kept) says Google
-> charges an empty table-spacer paragraph `w:before` 1:1 and its `w:line` exact at
-> `max(2.65 pt, 2.29 x the declared line)` — 7.59 pt for a 69-twip line. `DocxWriter.java:10433` says
-> `2.5873 * max(L/240, 0.06)` pt, which is 0.744 pt there: **10.6x low**, and right only for
-> `lineRule="auto"`. `SPACER_SPEND_FRAC = 0.70` and the 1-twip hairline were both calibrated on it.
-> A sub-agent then confirmed the same law on five corpus documents: the over-charge is exactly
-> `1.29 x` the line the engine wrote, 3.0–7.0 pt per spacer.
->
-> **Why it did not become a patch.** The two arms the law implies are already refuted. Folding the
-> whole gap into `w:before` (attempt 78, 131 documents) lost `59_shape_anchor` on 6 documents and
-> `25_invisible_text` on 2. Moving the gap into `w:after` of the preceding paragraph (measured this
-> run on five documents) removes the floor on all five and is LibreOffice-neutral to 0.00 pt — and
-> clears `18_displacement` on none of them, losing `59_shape_anchor` on 342_packing_list. A second
-> sub-agent then closed the question of whether the fold can be widened from the .docx: across 26
-> numeric properties, 13 booleans and every pairwise threshold conjunction on the 131 documents the
-> fold moves, **0 separating predicates** — the loser depends on a per-run Google-render dy, not a
-> byte. So this mechanism's gain is capped at the 10 documents attempt 91b already moves.
->
-> **Also refuted, in one live render:** the 31 Dec sub-agent claim that Google adds the Heading1/2/3
-> STYLE's `w:spacing` (300 tw = 303's exact 15.00 pt) on top of a direct `before=0 after=0`. Zeroing
-> the three heading styles in `word/styles.xml` leaves 303's Google render byte-for-byte identical in
-> position (gdisp mean|dy| 8.19, median 12.77, max 13.98 on both arms, +0.00 pt).
->
-> **Stage D:** `selfcheck.py` — 221 tools, 5 start, **0 broken**; `selfcheck.py --save` exit 0.
-> Nothing in the pipeline was broken, so nothing was repaired. The engine, the corpus and the store
-> are unchanged: 0 of 244 `word/document.xml` moved.
->
->
-> One attempt on `18_displacement`, and it was refuted. The mechanism is real and it cleared two
-> solo-18 documents in Google for the first time in a week — and it cost two documents that were
-> clean, because the class is a set of errors that cancel each other: 315's DejaVuSerif box is
-> 1.2002 em and the half-point floor was cancelling it exactly, and on 70 one paragraph crossed
-> into the floor branch. Two more terms (a per-face box, and the floor decision kept at HEAD's box)
-> are named in the finding as the shape a later run should build; neither was built here.
->
-> **Stage D:** `selfcheck.py` 221 tools, 5 start, **0 broken**; `selfcheck.py --save` exit 0 (the
-> revert leg is clean). Nothing in the pipeline was repaired this run because nothing was broken.
->
-> Accounts share 15% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 11% of their significant words - a different account (the cut is 50%).
-
-Accounts share 21% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -171,12 +107,12 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 15:00 → running · 42 min |
+| Slot window | 15:00 → 15:46 · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
+| Tool beats | 56 |
 | Longest silence | **18.7 min** — from 15:18:58, after `18_displacement: built the scope-widened face-box arm, converting 244` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **33 min of 41 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **38 min of 46 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -184,7 +120,7 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
 | fix - diagnose and change the engine | **18 min** | `##########` |
 | measure or build - a conversion, screen or compile writes no beacon | **14 min** | `########` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
