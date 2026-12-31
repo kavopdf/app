@@ -30,7 +30,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 108 item(s) you can close - run pending.py and take them in its order before the class below. Stage C. 47_margins: three of the four lead-tab guards (!ctx.inColumn, p.align==0, i==0 floor) are now MEASURED to exclude 0 of 244 docxml (FINDINGS/30DEC-47_MARGINS-THREE-OF-THE-FOUR-GUARDS-EXCLUDE-NOTHING-MEASURED-30DEC-fixer.md) - do not re-run them; the only unprobed guard is tickStopTw<0 (needs the tick stop and the lead tab merged into one w:tabs). 18_displacement: the insideH three-term arm (26 solo documents, FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS-51-DOCS-30DEC-agent.md). Do not retry trHeight tuning, footer parts, or the wrap-charge family.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order before the class below. Stage D repair landed (e5e0207a7): main passes regress.py --check again - the debt levels of attempt 95 on 67_two_col_with_sidebar (25.96) and newsletter-3col-header-footer (6.85) are frozen with a fresh justification; a straight revert of b129dfa83 is REFUSED by the Google leg (27 0->1 failing, table-inside-two-column-page 1->2 failing), so do not retry it. Next: Stage C - classpick says 18_displacement, 47 documents one check from clean in Google; 334_patent_document is the only one with n_out <= 3 (2 out runs, worst -25.93 pt at 7.0 pt body text 'Dated this 18th day of March 2024...', no tables in the docx). Open work: a narrow form of attempt 95 that keeps 27 CLEAN without the two LO share5 rises.
 
 ## Agents deployed and not yet accounted for
 
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:03` agent deployed: 18_displacement / B - what is the ceiling of the untried between-rows rule-carrier family for the 50 s
 - `00:40` agent deployed: 18_displacement / A - does removing the heading styles w:sz move Google displacement toward zero and i
 - `00:40` agent deployed: 18_displacement / B - which docx-visible feature separates the 50 solo-18 documents from the 41 clean 
 - `00:40` agent landed: 18_displacement / A -> 148 of 244 carry a heading style w:sz larger than the run's with lineRule auto; 103 med_dy improve, 42 worsen, no predicate (best 82 pct)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `09:33` attempt 91 on 18_displacement -> reverted (8/244 moved)
 - `11:32` agent deployed: 18_displacement / A - what Google charges an empty table-spacer paragraph: exact line is 2.29x its dec
 - `11:32` agent deployed: 18_displacement / B - is there a docx-visible predicate that widens the spacer fold past hairline-and-
+- `14:23` attempt 94 on 18_displacement -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 
