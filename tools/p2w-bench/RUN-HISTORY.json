@@ -1,21 +1,5 @@
 [
  {
-  "started_ts": 1798413807.9979389,
-  "started": "04:53",
-  "window_for_claim": 1798413807.9979389,
-  "ended_ts": 1798417524.2574081,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 61.9,
-  "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
- },
- {
   "agents": [
    "defeA-02",
    "defeB-02",
@@ -1218,5 +1202,23 @@
   "duration_min": 44.3,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "23:55",
+  "ended_ts": 1798741507.888881,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "22:17",
+  "started_ts": 1798735643.9495714,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 97.7,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
