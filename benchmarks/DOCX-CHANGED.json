@@ -1,12 +1,30 @@
 {
 "changed": [
-"53_single_space_body_15_headings"
+"25_signature_block_underscores_txtpos",
+"29_dot_leaders_txtpos",
+"362_price_list_dense",
+"40_devanagari_shaping_font",
+"72_bank_statement_no_rules_right_amounts",
+"73_marksheet_subject_marks_grade",
+"76_devanagari_table",
+"77_arabic_rtl_document",
+"landscape-page-inside-portrait-document",
+"text-held-twice-shadow-text"
 ],
 "unmeasured": [],
 "todo": [
-"53_single_space_body_15_headings"
+"25_signature_block_underscores_txtpos",
+"29_dot_leaders_txtpos",
+"362_price_list_dense",
+"40_devanagari_shaping_font",
+"72_bank_statement_no_rules_right_amounts",
+"73_marksheet_subject_marks_grade",
+"76_devanagari_table",
+"77_arabic_rtl_document",
+"landscape-page-inside-portrait-document",
+"text-held-twice-shadow-text"
 ],
 "of": 244,
-"at": "2026-12-31T01:02:29",
-"engine": "6ba4baa7553355bf"
+"at": "2026-12-31T03:24:19",
+"engine": "9a9320bcf5d05b07"
 }

@@ -1,9 +1,16 @@
 {
  "agents": [
-  "18_d300-residual-01"
+  "18_d300-residual-01",
+  "18_dFOLD-DOSE-01"
  ],
- "attempts": 3,
+ "attempts": 2,
  "class": "18_displacement",
+ "counted": [
+  [
+   "18_displacement",
+   10
+  ]
+ ],
  "docs_improved": 10,
  "ended": null,
  "ended_ts": null,
@@ -11,11 +18,5 @@
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "07:22",
- "started_ts": 1798681939.7763677,
- "counted": [
-  [
-   "18_displacement",
-   10
-  ]
- ]
+ "started_ts": 1798681939.7763677
 }
