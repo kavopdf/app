@@ -83,11 +83,36 @@ def _trim(d):
 
 
 def _pending_count():
-    """How many items pending.py lists that a run can close, or 0. Subprocess, like round.py does.
+    """How many rows the FROZEN backlog still owes, or 0. THE SNAPSHOT IS THE GATE.
 
-    A subprocess and not an import: pending.py is the single authority on what is outstanding, and a
-    second copy of its rules here is how two answers to one question start.
+    THIS READ THE LIVE LIST AND SAID "PENDING FIRST" WHILE THE GATE WAS ALREADY OPEN.
+
+    Measured 31 Dec 2026 on the tree: snapshot.py reads "68 frozen, 0 still open, 107 deferred" and
+    prints "the snapshot is CLEAR - the gate is open, new document work may start"; classpick.py's
+    own gate reads the same snapshot and suggests a class; and this function returned 107, so
+    HANDOFF.md - the first file every run reads - opened with
+
+        PENDING FIRST: 107 item(s) you can close - run pending.py and take them in its order
+        before the class below.
+
+    which is the exact sentence the prompt says is NOT the work order: "The live pending list is
+    NOT this stage's work order. It refills faster than it drains, which is why the snapshot was
+    frozen in the first place; its rows are deferred, real, and not blocking." Two readers of one
+    queue disagreeing is how the deadlock was rebuilt after the snapshot ended it: a run that obeys
+    this line works 107 deferred rows and never reaches Stage C, while classpick would have opened it.
+
+    So the count comes from the same authority classpick.py gates on - snapshot.status(), which is a
+    file read and cannot fail the way a fork fails. The live list is the fallback ONLY when there is
+    no snapshot: a watermark nobody took must not read as "nothing owed".
     """
+    try:
+        sys.path.insert(0, HERE)
+        import snapshot as _snap
+        _s = _snap.status()
+        if _s.get("available"):
+            return int(_s.get("undecided") or 0) + int(_s.get("open") or 0)
+    except Exception:
+        pass
     try:
         r = subprocess.run([sys.executable, os.path.join(HERE, "pending.py"), "--json"],
                            capture_output=True, text=True, timeout=90)
@@ -111,40 +136,51 @@ def save(d):
     # So the gate is prepended here. A run that reads only one file reads the right instruction first.
     try:
         _n = _pending_count()
-        if _n > 0:
-            _lead = ("PENDING FIRST: %d item(s) you can close - run pending.py and take them in its "
-                     "order before the class below. " % _n)
-            _cur = str(d.get("next") or "")
-            # PEEL WHAT A PREVIOUS RUN ADDED, THEN ADD ONE COPY.
-            #
-            # The three guards below test `startswith` on the whole string, but they prepend in the
-            # order READ_FIRST, CORPUS, PENDING, so the value a run reads back never starts with
-            # "PENDING FIRST" once a CORPUS block sits in front of it. Each run therefore added a
-            # whole new triple in front of the last one. Measured 27 Nov: HANDOFF.json's `next` held
-            # 89 copies of this block concatenated into a single 55,980-character line, and
-            # LAST-MESSAGE.md rendered it verbatim, so the report every run reads and writes was
-            # 62 KB of one unreadable line. Peeling first makes the append idempotent, which is what
-            # the guards were meant to be.
-            for _ in range(200):
-                _ch = False
-                for _p in (READ_FIRST, CORPUS):
-                    if _cur.startswith(_p):
-                        _cur = _cur[len(_p):].lstrip()
-                        _ch = True
-                _m = re.match(r"PENDING FIRST: \d+ item\(s\) you can close - run pending\.py and "
-                               r"take them in its order before the class below\.\s*", _cur)
-                if _m:
-                    _cur = _cur[_m.end():]
+        _lead = ("PENDING FIRST: %d frozen row(s) the snapshot still owes - run snapshot.py and "
+                 "take them in its order before the class below. " % _n)
+        # THE PEEL RUNS WHETHER OR NOT THE GATE IS CLOSED.
+        #
+        # It used to sit inside `if _n > 0`, so a PENDING FIRST sentence written while the gate was
+        # closed could never be taken out again: measured 31 Dec on the tree, the gate read 0 (the
+        # snapshot is CLEAR) and HANDOFF.json's `next` still opened with "PENDING FIRST: 107 item(s)
+        # you can close - run pending.py and take them in its order before the class below." Every
+        # run reads that sentence first and the gate it names is not the gate classpick.py obeys.
+        # Peeling unconditionally is what makes the block track the gate instead of outliving it.
+        _cur = str(d.get("next") or "")
+        # PEEL WHAT A PREVIOUS RUN ADDED, THEN ADD ONE COPY.
+        #
+        # The three guards below test `startswith` on the whole string, but they prepend in the
+        # order READ_FIRST, CORPUS, PENDING, so the value a run reads back never starts with
+        # "PENDING FIRST" once a CORPUS block sits in front of it. Each run therefore added a
+        # whole new triple in front of the last one. Measured 27 Nov: HANDOFF.json's `next` held
+        # 89 copies of this block concatenated into a single 55,980-character line, and
+        # LAST-MESSAGE.md rendered it verbatim, so the report every run reads and writes was
+        # 62 KB of one unreadable line. Peeling first makes the append idempotent, which is what
+        # the guards were meant to be.
+        for _ in range(200):
+            _ch = False
+            for _p in (READ_FIRST, CORPUS):
+                if _cur.startswith(_p):
+                    _cur = _cur[len(_p):].lstrip()
                     _ch = True
-                if not _ch:
-                    break
-            if not _cur.startswith("PENDING FIRST"):
-                _cur = _lead + _cur
-            if not _cur.startswith("CORPUS:"):
-                _cur = CORPUS + _cur
-            if not _cur.startswith("READ FIRST:"):
-                _cur = READ_FIRST + _cur
-            d["next"] = _cur
+            # BOTH WORDINGS ARE PEELED. The lead was rewritten this run to name the snapshot
+            # instead of the live list; a stored `next` still carries the old sentence, and a
+            # peel that knows only one form appends a second copy on every save - the 27 Nov
+            # 89-copy defect this loop exists to prevent.
+            _m = re.match(r"PENDING FIRST: \d+ (?:item\(s\) you can close|frozen row\(s\) the "
+                          r"snapshot still owes) - .*?before the class below\.\s*", _cur)
+            if _m:
+                _cur = _cur[_m.end():]
+                _ch = True
+            if not _ch:
+                break
+        if _n > 0 and not _cur.startswith("PENDING FIRST"):
+            _cur = _lead + _cur
+        if not _cur.startswith("CORPUS:"):
+            _cur = CORPUS + _cur
+        if not _cur.startswith("READ FIRST:"):
+            _cur = READ_FIRST + _cur
+        d["next"] = _cur
     except Exception:
         pass
     json.dump(_trim(d), open(JS, "w", encoding="utf-8"), indent=1)
