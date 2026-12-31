@@ -3047,3 +3047,45 @@ available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALT
 zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
 prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
 cron(action="resume", cron_id=...).
+
+## Watchdog pass, 31 Dec 09:07 IST — the empty-slot streak broke: a kept attempt landed and moved Google clean 42 -> 44; slot free; nothing stopped; no cron tool
+
+**Stall status (STEP 2b).** RUN-HISTORY.json's last two closed fixer runs still carry produced_nothing
+true: started 04:56 (released the slot itself, 43.1 min, attempts 1, docs improved 0) and started 05:22
+(killed - never released the slot, 12.2 min, attempts 2, docs improved 0). But the run after them is
+not a wasted slot: the fixer report commit 7ea002f6f (03:30 UTC / 08:30 IST) records attempt 91b KEPT
+on 18_displacement - the table-spacer fold scoped to hairline-only documents and gap > 301 twips -
+29_dot_leaders_txtpos CLEAN, Google clean 43 -> 44 of 244, LibreOffice 77, refused 0/0. Attempt 91 was
+reverted. Commit 04729a8c7 (03:31 UTC / 08:31 IST) "release: fixer frees the slot" followed. The open
+run has not yet been closed into RUN-HISTORY.json, so the recorded streak is 2 closed runs, but the
+movement is real: truthnow.py reads clean 44 of 244 on engine 9a9320bcf5d05b07, measured 51 min ago,
+CURRENT. No action taken; what would overturn it: a day-long window with no kept attempt that moves a
+document.
+
+**Trend (STEP 2).** progress.py found today's 2026-12-31 row disagreeing with the live tables (stored
+docx open 162, Google clean 42; live 161 and 44) and said to amend. progress.py --amend rewrote the
+2026-12-31 row from the live tables (Google clean 44, docx open 161, txt failing 1) and committed.
+Against 2026-12-30: Google clean 42 -> 44 (+2); .docx open 162 -> 161 (-1); .txt failing 1 -> 1; Google
+measured 244 -> 244.
+
+**Stages** (health.py): measure-google done 244 of 244, 0.2 h. matrix done 244 of 244, 0.2 h (10 of
+244 LIBREOFFICE results carry the engine in the tree). classify moving, 2.3 h. fix moving, 4 attempt(s)
+in 3 h, 0.2 h. txt moving, 243 clean, 1 failing, 7.7 h. health.py --stalled: nothing is stopped. The
+documents table read STALE and was rebuilt with docs-rank.py; health.py now reads it up to date.
+
+**Slot (STEP 4 D).** status.py: verdict IDLE - no fixer claim, the slot is free. round.py
+--release-fixer --force was NOT run. No dead run holds the slot.
+
+**STEP 4 C.** round.py --phase: fix; round 1 of 3, 243 of 244 documents scored, 136 open classes. The
+phase is not done, so round.py --reopen does not apply.
+
+**STEP 5.** Not triggered: Google clean moved 42 -> 44 in today's row. What would overturn it: a
+day-long window with no kept attempt that moves a document.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned no cron operation, so STEP 3 and STEP 4 A/B did
+not run and could not. No cron was created, paused, resumed or deleted. The exact calls that are not
+available: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a
+zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
+cron(action="resume", cron_id=...).
