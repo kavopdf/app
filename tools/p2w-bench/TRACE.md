@@ -6,20 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 31 Dec 11:58 | fixer | build-engine | started |
-| 31 Dec 11:58 | fixer | build-engine | engine unchanged, compile skipped |
-| 31 Dec 11:58 | fixer | build-engine | started |
-| 31 Dec 11:58 | fixer | build-engine | engine unchanged, compile skipped |
-| 31 Dec 12:06 | fixer | build-engine | started |
-| 31 Dec 12:06 | fixer | build-engine | engine built in 8s |
-| 31 Dec 12:07 | fixer | build-engine | started |
-| 31 Dec 12:07 | fixer | build-engine | engine unchanged, compile skipped |
-| 31 Dec 12:09 | fixer | build-engine | started |
-| 31 Dec 12:09 | fixer | build-engine | engine built in 9s |
-| 31 Dec 12:09 | fixer | build-engine | started |
-| 31 Dec 12:09 | fixer | build-engine | engine unchanged, compile skipped |
-| 31 Dec 12:26 | fixer | build-engine | started |
-| 31 Dec 12:26 | fixer | build-engine | engine built in 9s |
 | 31 Dec 12:26 | fixer | build-engine | started |
 | 31 Dec 12:26 | fixer | build-engine | engine unchanged, compile skipped |
 | 31 Dec 12:54 | fixer | build-engine | started |
@@ -406,3 +392,17 @@
 | 31 Dec 18:06 | fixer | build-engine | engine unchanged, compile skipped |
 | 31 Dec 18:06 | fixer | build-engine | started |
 | 31 Dec 18:06 | fixer | build-engine | engine unchanged, compile skipped |
+| 31 Dec 18:57 | fixer | build-engine | started |
+| 31 Dec 18:57 | fixer | build-engine | engine built in 7s |
+| 31 Dec 18:59 | fixer | build-engine | started |
+| 31 Dec 18:59 | fixer | build-engine | engine unchanged, compile skipped |
+| 31 Dec 19:00 | fixer | build-engine | started |
+| 31 Dec 19:00 | fixer | build-engine | engine unchanged, compile skipped |
+| 31 Dec 19:00 | fixer | build-engine | started |
+| 31 Dec 19:00 | fixer | build-engine | engine unchanged, compile skipped |
+| 31 Dec 19:00 | fixer | claim | fixer claimed the slot |
+| 31 Dec 19:00 | fixer | build-engine | started |
+| 31 Dec 19:00 | fixer | build-engine | engine unchanged, compile skipped |
+| 31 Dec 19:00 | fixer | build-engine | started |
+| 31 Dec 19:00 | fixer | build-engine | engine unchanged, compile skipped |
+| 31 Dec 19:00 | fixer | stale-claim | fixer slot was stale (53 min) - the previous run ended without releasing it |
