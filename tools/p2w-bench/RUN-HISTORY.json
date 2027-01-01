@@ -1,27 +1,6 @@
 [
  {
   "agents": [
-   "18_dA-02",
-   "18_dB-02"
-  ],
-  "attempts": 2,
-  "class": "18_displacement",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798549693.0855885,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "17:57",
-  "started_ts": 1798547277.7773325,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 40.3,
-  "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "18_dA-03",
    "18_dB-03"
   ],
@@ -1207,6 +1186,27 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 24.2,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dpage-foot trailing gap-01",
+   "18_dconstant page offset-01"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "04:36",
+  "ended_ts": 1798844798.3168423,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "03:52",
+  "started_ts": 1798842135.5585458,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 44.4,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
