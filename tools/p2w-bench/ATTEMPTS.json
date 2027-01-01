@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 117,
+  "attempts": 119,
   "first_seen": null,
   "history": [
    {
@@ -1197,10 +1197,20 @@
     "at": "2027-01-01 22:33",
     "outcome": "reverted",
     "reason": "attempt 123 (1 Jan, this run): DIAGNOSIS, two sub-agent readings, no engine change. (A) 342_packing_list's 11.28 pt offset at the table header row decomposed to 0.01 pt: six flow paragraphs above the table +7.47, the w:line=47 exact spacer +3.03, the header cell's own baseline offset inside the row +0.78, page top margin 0.00 - and the 5.66 pt step from the header row to row 1 is the 0.50 pt trHeight bucket (320 -> laid 330 tw) plus 5.16 pt because the bold 7 pt header run content-drives that row to 21.66 pt against the 16.5 pt the declaration lays. The face-box term (sum (r_face-1.15)*size over the six paragraphs) is 3.35 pt of the 7.47: the residual is a substituted-face LINE BOX of 1.2946 em per line with ascent 1.054 em against DejaVuSans's 0.943 em, not the 1.2153 em the face table carries. (B) the staircase rung's per-document guard exists as a docx-visible predicate: every w:tr hRule=atLeast must declare more than its own tallest w:tc content height (slack_min > 0) - 88 of 244 documents admitted, excludes BOTH attempt-106 losers (eway-bill, purchase-order, both slack 0) and keeps BOTH gainers (bank-statement-5-pages slack 156, table-across-page-break-repeated-header slack 116); 2956 candidate predicates swept, 21 features cannot separate at any cut. NOT LANDED: no engine change was built this run - the guard is a 2-positive/2-negative separation and attempt 106 gained 2 checks and 0 documents clean, so the arm needs its own full-corpus Google+LO measurement."
+   },
+   {
+    "at": "2027-01-01 23:50",
+    "outcome": "reverted",
+    "reason": "attempt 124 (1 Jan, this run): THE TWO-SIDED PITCH-EXACT FACE BOX. faceBoxOn's one-sided faceBoxShiftTw >= 4 can never admit a face whose Google box is larger than HEAD's 1.15 em (DejaVuSans 1.215, shift -11 tw at 8.5 pt); made it Math.abs(...) >= 4 at both call sites. Engine accb05f18911e9a9, 244/244 converted, 10 of 244 word/document.xml moved, all 10 measured in Google AND LibreOffice (release p2w-att124-facebox2sided-01jan, suffixes att124fb2/b/c) and the docx table rescored 243/243 on the tree engine: Google clean 47 -> 48 of 244 (334_patent_document 18_displacement cleared, n_out 2 -> 0), refused 0/0, no Google check lost. LO clean 81 -> 80 (302_radiology_report LOST its LO clean, [] -> ['18_displacement']; 363 gained it). The pixel table deepened on FOUR documents: 302 1.75 -> 6.44 (share5 0.00 -> 6.44, it was pixel-perfect), 315 5.71 -> 6.11, 340 27.67 -> 27.69, 350 58.84 -> 63.81, against gains 363 7.63 -> 2.37 and 391 17.98 -> 10.51; regress.py --stamp --only docx REFUSED on the debt ratchet. REVERTED under OWNERSHIP 4d: engine back to 84eaae32edcc7944, corpus reconverted, benchmarks restored from git, regress.py --check PASS. Cause: the box is pitch-exact for Google (1.215 em) and LO's own box is 1.1641 em, so every rewritten line rises 0.05 em in LO; no docx-visible predicate separates the 4 losers (wps:wsp 4/10/112/2) from the 2 big gainers (30/162). Finding: FINDINGS/01JAN-ATT124-TWO-SIDED-FACEBOX-CLEARS-334-AND-DEEPENS-FOUR-01JAN-fixer.md. Google clean 48? no - after revert 47 of 244, LibreOffice 81 of 244, refused 0/0."
+   },
+   {
+    "at": "2027-01-02 00:21",
+    "outcome": "kept",
+    "reason": "attempt 125 (1 Jan, this run): THE NEGATIVE-SHIFT FACE BOX UNDER A 9 PT SIZE CAP - LANDED. Attempt 124 (two-sided faceBoxShiftTw) cleared 334 in Google but deepened the pixel debt on 302/315/340/350 and was reverted. Sub-agent census of the 10 moved documents found one docx-visible bound that separates: tallest w:sz <= 9 pt admits 334 and excludes all four losers (their tallest are 12/14/11/10 pt), 9 of 244 documents, of which the arm moves three. So faceBoxNegOk = autoBoxFaceDocOk && tallestWrittenPt <= 9 pt, and faceBoxOn = ... && (shift >= 4 || (faceBoxNegOk && shift <= -4)) at both call sites; the positive-shift arm is unchanged. Engine 67b6838169db6e7a, 244/244 converted, 3 of 244 word/document.xml moved (334_patent_document, 382_architecture_diagram, 394_map_with_legend), all three measured in Google AND LibreOffice (release p2w-att125-faceboxneg9-01jan, suffix att125neg9): 334 18_displacement cleared, Google 42/42 CLEAN; 382 and 394 unchanged in checks. Google clean 47 -> 48 of 244, LibreOffice 81 -> 81, refused 0/0. docx table rescored 243/243 on the tree engine, rank.py published, regress.py --stamp --only docx stamped, regress.py --check PASS, txt gate PASS, debt ratchet no document joined or deepened."
    }
   ],
   "last": "01 Jan 20:29",
-  "last_attempt": "2027-01-01T17:03Z",
+  "last_attempt": "2027-01-01T18:51Z",
   "last_engine": "0b84696d0",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -1330,7 +1340,9 @@
    "reverted",
    "lead",
    "reverted",
-   "reverted"
+   "reverted",
+   "reverted",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
@@ -1436,12 +1448,12 @@
    "attempt 121 (1 Jan, this run): DIAGNOSIS ONLY, two sub-agent readings, no engine change. (A) 417_rotate180_and_mirrored is NOT a rotated/mirrored reading-frame defect: the docx emits both pages' lines in the source's reading order at the source's pitch (cumulative w:before+w:line 62.00/102.00/120.00/138.00 pt vs source baselines 61.89/101.89/119.89/137.89, a constant +0.11 pt); the 12.00 pt/line step is 1.1499x11 - 0.6485, Google ignoring w:line=13 exact and laying its own 1.1499 em Arial box per line, and the sign flip is Google dropping page 2's page-top w:before=1227 (61.35 pt exactly). The box-exact arm that repairs the box term was already measured on 417: Google 41/42 unchanged, LO share@5 5.50->13.06. No construct. (B) 334_patent_document's residue after attempt 111 is the SQUEEZE: solve 5644 tw, squeeze f 0.97146136 -> 5483 tw (161 tw = 8.05 pt), the auto box gives back 0.455 pt, page drift 1.38 pt -> -6.23 pt measured. No construct changes those 161 tw without the page-sum model attempt 74 refuted; the 041122 refusal IS avoidable by a docx-visible scope (source-sheet count 1, or over <= ~1000 tw) and the scope buys nothing because 334 stays at -6.23. Findings: FINDINGS/18_d417-frame-01-417-ROTATED-FRAME-IS-A-BOX-TERM-NOT-AN-ORDER-ERROR-01JAN-agent.md and FINDINGS/18_d334-residual-01-334-RESIDUAL-IS-THE-SQUEEZE-NO-CONSTRUCT-01JAN-agent.md. Google clean 47 of 244, LibreOffice 81 of 244, refused 0/0, snapshot CLEAR."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-31T19:00Z",
+  "reset_at": "2027-01-01T18:50Z",
   "skipped_at": "31 Dec 21:42",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
   "suspect": 8,
-  "why": "re-opened 2026-12-31T19:00Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T18:59Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2027-01-01T18:50Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2027-01-01T17:35Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T19:00Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T18:59Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

@@ -458,6 +458,20 @@ public final class DocxWriter {
      */
     private static final int FACEBOX_MIN_SHIFT_TW = 4;
     /**
+     * ATTEMPT 125, 1 Jan: THE NEGATIVE-SHIFT ARM'S SIZE CAP, in pt.
+     *
+     * <p>The two-sided face box (attempt 124) cleared 334_patent_document in Google (47 -> 48) and
+     * deepened the pixel debt on four documents (302 1.75 -> 6.44, 315 5.71 -> 6.11, 340 27.67 ->
+     * 27.69, 350 58.84 -> 63.81) - a face box exact for Google (1.215 em) is 0.0509 em per line too
+     * short in LibreOffice (1.1641 em). The 10 documents attempt 124 moved separate on one
+     * docx-visible size bound (sub-agent census, 01 Jan): the tallest w:sz in the document is at
+     * most 9 pt admits 334 and excludes all four losers (their tallest are 12, 14, 11 and 10 pt)
+     * and admits only 9 of 244 documents, of which the arm moves three (334, 382, 394).
+     */
+    private static final float FACEBOX_NEG_MAX_PT = 9f;
+    /** True when the document's tallest written w:sz is at most FACEBOX_NEG_MAX_PT; see write(). */
+    private static boolean faceBoxNegOk = false;
+    /**
      * ATTEMPT 81, 30 Dec: THE WIDENED FACE TABLE'S OWN DOCUMENT SCOPE.
      *
      * <p>Attempt 72 widened {@link #boxExactExactEm}'s face table to the three substituted faces
@@ -2629,6 +2643,7 @@ public final class DocxWriter {
         // first pass of the next document (sub-agent B measured 39 paragraphs of an out-of-scope
         // document change without this line).
         autoBoxFaceDocOk = false;
+        faceBoxNegOk = false;
         spacerFoldOk = false;   // attempt 91: the first pass is HEAD byte for byte
         spacerAutoOk = false;   // attempt 114: the first pass is HEAD byte for byte
         String documentXml = documentXml(result, ctx);
@@ -2636,6 +2651,8 @@ public final class DocxWriter {
         // bytes. The first pass is HEAD byte for byte (the arm is off), so its own bytes say
         // whether the document is inside the scope.
         autoBoxFaceDocOk = tallestWrittenPt(documentXml) <= WIDE_MAX_PT && autoDominant(documentXml);
+        // ATTEMPT 125: the negative-shift arm's own size cap, read off the same first-pass bytes.
+        faceBoxNegOk = autoBoxFaceDocOk && tallestWrittenPt(documentXml) <= FACEBOX_NEG_MAX_PT;
         // ATTEMPT 81: the widened face table's document scope, read off the first-pass bytes.
         boxExactWideFaceOk = !anchoredText(documentXml) && !documentXml.contains("<w:tbl>");
         // THE BOX-EXACT ARM'S SCOPE: A DOCUMENT THAT CARRIES NO ANCHORED SHAPE.
@@ -7100,7 +7117,8 @@ public final class DocxWriter {
         final boolean pitchExact = pitch > 0f
                 && Math.abs((long) beforeTw + lineTw - Math.round(pitch * TWIPS_PER_PT)) <= 2L;
         final boolean faceBoxOn = autoBoxFaceDocOk && pitchExact && ctx.prevPitchExact
-                && faceBoxShiftTw(p, size) >= FACEBOX_MIN_SHIFT_TW;
+                && (faceBoxShiftTw(p, size) >= FACEBOX_MIN_SHIFT_TW
+                    || (faceBoxNegOk && faceBoxShiftTw(p, size) <= -FACEBOX_MIN_SHIFT_TW));
         ctx.prevPitchExact = pitchExact;
         if (ctx.newPage) ctx.pageTopGapTw = fit[0];
         // Same anchor rule as flowFromBox, for a row of fields: a row the flow cannot put on
@@ -8169,7 +8187,8 @@ public final class DocxWriter {
         final boolean pitchExact = pitch > 0f
                 && Math.abs((long) beforeTw + lineTw - Math.round(pitch * TWIPS_PER_PT)) <= 2L;
         final boolean faceBoxOn = autoBoxFaceDocOk && pitchExact && ctx.prevPitchExact
-                && faceBoxShiftTw(p, b.size) >= FACEBOX_MIN_SHIFT_TW;
+                && (faceBoxShiftTw(p, b.size) >= FACEBOX_MIN_SHIFT_TW
+                    || (faceBoxNegOk && faceBoxShiftTw(p, b.size) <= -FACEBOX_MIN_SHIFT_TW));
         ctx.prevPitchExact = pitchExact;
         if (ctx.newPage) ctx.pageTopGapTw = fit[0];
         // THE ANCHOR RULE, in the general form: a line the flow cannot put on its own y is

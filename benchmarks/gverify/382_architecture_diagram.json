@@ -2,8 +2,8 @@
  "name": "382_architecture_diagram",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:03:11",
- "docxml": "608f7070627be7aeb9be026d09deb2fd8e747883a5709d475fee3240404d9e17",
+ "at": "2027-01-01T18:48:36",
+ "docxml": "bde02e72fb061abe91f50ccb49583a21643c7b6de322b66c42b9b0505cf15b3f",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -28,7 +28,7 @@
     "budget": 2,
     "every_run_out": false,
     "worst_pt": 72.3,
-    "worst_over_tolerance": 33.54
+    "worst_over_tolerance": 33.57
    }
   ],
   "n_out": 28,
@@ -46,163 +46,163 @@
     "text": "Latency: ingestion 15 min, transforms ho"
    },
    {
-    "abs_pt": 67.1,
-    "dy": -67.1,
+    "abs_pt": 67.15,
+    "dy": -67.15,
     "size": 6.0,
     "text": "Tableau"
    },
    {
-    "abs_pt": 67.1,
-    "dy": -67.1,
+    "abs_pt": 67.15,
+    "dy": -67.15,
     "size": 6.0,
     "text": "FastAPI"
    },
    {
-    "abs_pt": 64.57,
-    "dy": -64.57,
+    "abs_pt": 64.62,
+    "dy": -64.62,
     "size": 5.5,
     "text": "JSON"
    },
    {
-    "abs_pt": 63.32,
-    "dy": -63.32,
+    "abs_pt": 63.37,
+    "dy": -63.37,
     "size": 7.0,
     "text": "BI"
    },
    {
-    "abs_pt": 63.32,
-    "dy": -63.32,
+    "abs_pt": 63.37,
+    "dy": -63.37,
     "size": 7.0,
     "text": "API"
    },
    {
-    "abs_pt": 63.27,
-    "dy": -63.27,
+    "abs_pt": 63.32,
+    "dy": -63.32,
     "size": 5.5,
     "text": "query"
    },
    {
-    "abs_pt": 62.76,
-    "dy": -62.76,
+    "abs_pt": 62.81,
+    "dy": -62.81,
     "size": 6.0,
     "text": "SAP S/4HANA"
    },
    {
-    "abs_pt": 61.46,
-    "dy": -61.46,
+    "abs_pt": 61.51,
+    "dy": -61.51,
     "size": 6.0,
     "text": "Trino"
    },
    {
-    "abs_pt": 58.39,
-    "dy": -58.39,
+    "abs_pt": 58.44,
+    "dy": -58.44,
     "size": 7.0,
     "text": "ERP"
    },
    {
-    "abs_pt": 58.18,
-    "dy": -58.18,
+    "abs_pt": 58.23,
+    "dy": -58.23,
     "size": 7.0,
     "text": "SERVING"
    },
    {
-    "abs_pt": 58.02,
-    "dy": -58.02,
+    "abs_pt": 58.07,
+    "dy": -58.07,
     "size": 5.5,
     "text": "extract"
    },
    {
-    "abs_pt": 57.26,
-    "dy": -57.26,
+    "abs_pt": 57.31,
+    "dy": -57.31,
     "size": 6.0,
     "text": "PostgreSQL"
    },
    {
-    "abs_pt": 55.77,
-    "dy": -55.77,
+    "abs_pt": 55.82,
+    "dy": -55.82,
     "size": 6.0,
     "text": "Airflow 2.7"
    },
    {
-    "abs_pt": 55.77,
-    "dy": -55.77,
+    "abs_pt": 55.82,
+    "dy": -55.82,
     "size": 6.0,
     "text": "S3 + Iceberg"
    },
    {
-    "abs_pt": 53.86,
-    "dy": -53.86,
+    "abs_pt": 53.91,
+    "dy": -53.91,
     "size": 5.5,
     "text": "raw"
    },
    {
-    "abs_pt": 53.86,
-    "dy": -53.86,
+    "abs_pt": 53.91,
+    "dy": -53.91,
     "size": 5.5,
     "text": "models"
    },
    {
-    "abs_pt": 53.45,
-    "dy": -53.45,
+    "abs_pt": 53.5,
+    "dy": -53.5,
     "size": 5.5,
     "text": "batch"
    },
    {
-    "abs_pt": 52.86,
-    "dy": -52.86,
+    "abs_pt": 52.91,
+    "dy": -52.91,
     "size": 7.0,
     "text": "TMS"
    },
    {
-    "abs_pt": 52.64,
-    "dy": -52.64,
+    "abs_pt": 52.69,
+    "dy": -52.69,
     "size": 7.0,
     "text": "INGESTION"
    },
    {
-    "abs_pt": 52.64,
-    "dy": -52.64,
+    "abs_pt": 52.69,
+    "dy": -52.69,
     "size": 7.0,
     "text": "LAKE"
    },
    {
-    "abs_pt": 51.76,
-    "dy": -51.76,
+    "abs_pt": 51.81,
+    "dy": -51.81,
     "size": 5.5,
     "text": "clean"
    },
    {
-    "abs_pt": 50.19,
-    "dy": -50.19,
+    "abs_pt": 50.24,
+    "dy": -50.24,
     "size": 5.5,
     "text": "CDC"
    },
    {
-    "abs_pt": 49.54,
-    "dy": -49.54,
+    "abs_pt": 49.59,
+    "dy": -49.59,
     "size": 6.0,
     "text": "Oracle 19c"
    },
    {
-    "abs_pt": 48.24,
-    "dy": -48.24,
+    "abs_pt": 48.29,
+    "dy": -48.29,
     "size": 6.0,
     "text": "dbt 1.7"
    },
    {
-    "abs_pt": 45.17,
-    "dy": -45.17,
+    "abs_pt": 45.22,
+    "dy": -45.22,
     "size": 7.0,
     "text": "WMS"
    },
    {
-    "abs_pt": 44.95,
-    "dy": -44.95,
+    "abs_pt": 45.0,
+    "dy": -45.0,
     "size": 7.0,
     "text": "TRANSFORM"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "67b6838169db6e7a",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

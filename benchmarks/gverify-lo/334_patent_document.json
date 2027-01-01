@@ -1,13 +1,13 @@
 {
  "source": "/scratch/work/p2w/corpus/334_patent_document.pdf",
- "render": "/scratch/tmp/lo-one-tea7_kw5/334_patent_document.pdf",
+ "render": "/scratch/tmp/lo-one-h9lhizfz/334_patent_document.pdf",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "engine": "7e2fef3ec862abd5",
+ "engine": "67b6838169db6e7a",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -55,8 +55,8 @@
    "render": 1,
    "ok": false,
    "detail": {
-    "med_dy": -8.2,
-    "worst_dy": 39.1,
+    "med_dy": -7.7,
+    "worst_dy": 11.3,
     "med_dx": 0.1,
     "bad_pages": [
      0
@@ -66,206 +66,194 @@
      {
       "page": 1,
       "runs": 32,
-      "n_out": 32,
+      "n_out": 30,
       "budget": 2,
-      "every_run_out": true,
-      "worst_pt": 39.08,
-      "worst_over_tolerance": 15.95
+      "every_run_out": false,
+      "worst_pt": 11.27,
+      "worst_over_tolerance": 4.08
      }
     ],
-    "n_out": 32,
+    "n_out": 30,
     "out_runs": [
      {
-      "abs_pt": 39.08,
-      "dy": -39.08,
-      "size": 7.0,
-      "text": "Dated this 18th day of March 2024.  Appl"
-     },
-     {
-      "abs_pt": 11.77,
-      "dy": -11.77,
+      "abs_pt": 11.27,
+      "dy": -11.27,
       "size": 8.5,
       "text": "5. A system comprising a memory and a pr"
      },
      {
-      "abs_pt": 11.5,
-      "dy": -11.5,
+      "abs_pt": 11.0,
+      "dy": -11.0,
       "size": 8.5,
       "text": "twenty-four hours."
      },
      {
-      "abs_pt": 11.32,
-      "dy": -11.32,
+      "abs_pt": 10.82,
+      "dy": -10.82,
       "size": 8.5,
       "text": "4. The method of claim 2, wherein the we"
      },
      {
-      "abs_pt": 11.05,
-      "dy": -11.05,
+      "abs_pt": 10.55,
+      "dy": -10.55,
       "size": 8.5,
       "text": "3. The method of claim 1, wherein the al"
      },
      {
-      "abs_pt": 10.67,
-      "dy": -10.67,
+      "abs_pt": 10.27,
+      "dy": -10.27,
       "size": 8.5,
       "text": "occupancy."
      },
      {
-      "abs_pt": 10.6,
-      "dy": -10.6,
+      "abs_pt": 10.2,
+      "dy": -10.2,
       "size": 8.5,
       "text": "2. The method of claim 1, wherein the sc"
      },
      {
-      "abs_pt": 10.22,
-      "dy": -10.22,
+      "abs_pt": 9.92,
+      "dy": -9.92,
       "size": 8.5,
       "text": "positions; and allocating the consignmen"
      },
      {
-      "abs_pt": 10.15,
-      "dy": -10.15,
+      "abs_pt": 9.75,
+      "dy": -9.75,
       "size": 8.5,
       "text": "comprising a temperature class and a dwe"
      },
      {
-      "abs_pt": 9.97,
-      "dy": -9.97,
+      "abs_pt": 9.67,
+      "dy": -9.67,
       "size": 8.5,
       "text": "1. A method for allocating pallet positi"
      },
      {
-      "abs_pt": 9.57,
-      "dy": -9.57,
+      "abs_pt": 9.27,
+      "dy": -9.27,
       "size": 8.0,
       "text": "CLAIMS"
      },
      {
-      "abs_pt": 8.97,
-      "dy": -8.97,
+      "abs_pt": 8.57,
+      "dy": -8.57,
       "size": 6.0,
       "text": "10"
      },
      {
-      "abs_pt": 8.97,
-      "dy": -8.97,
+      "abs_pt": 8.57,
+      "dy": -8.57,
       "size": 6.0,
       "text": "12"
      },
      {
-      "abs_pt": 8.97,
-      "dy": -8.97,
+      "abs_pt": 8.57,
+      "dy": -8.57,
       "size": 6.0,
       "text": "14"
      },
      {
-      "abs_pt": 8.17,
-      "dy": -8.17,
+      "abs_pt": 7.77,
+      "dy": -7.77,
       "size": 6.0,
       "text": "PROFILE"
      },
      {
-      "abs_pt": 8.17,
-      "dy": -8.17,
+      "abs_pt": 7.77,
+      "dy": -7.77,
       "size": 6.0,
       "text": "SCORING"
      },
      {
-      "abs_pt": 8.17,
-      "dy": -8.17,
+      "abs_pt": 7.77,
+      "dy": -7.77,
       "size": 6.0,
       "text": "ALLOCATION"
      },
      {
-      "abs_pt": 7.87,
-      "dy": -7.87,
+      "abs_pt": 7.57,
+      "dy": -7.57,
       "size": 6.0,
       "text": "16"
      },
      {
-      "abs_pt": 6.17,
-      "dy": -6.17,
+      "abs_pt": 5.87,
+      "dy": -5.87,
       "size": 7.0,
       "text": "FIG. 1"
      },
      {
-      "abs_pt": 5.9,
-      "dy": -5.9,
+      "abs_pt": 5.6,
+      "dy": -5.6,
       "size": 8.5,
       "text": "consignment is preferentially reassigned"
      },
      {
-      "abs_pt": 5.72,
-      "dy": -5.72,
+      "abs_pt": 5.42,
+      "dy": -5.42,
       "size": 8.5,
       "text": "highest score. The allocation is re-eval"
      },
      {
-      "abs_pt": 5.65,
-      "dy": -5.65,
+      "abs_pt": 5.35,
+      "dy": -5.35,
       "size": 8.5,
       "text": "weighted function of travel distance, te"
      },
      {
-      "abs_pt": 5.47,
-      "dy": -5.47,
+      "abs_pt": 5.17,
+      "dy": -5.17,
       "size": 8.5,
       "text": "profile including a temperature class an"
      },
      {
-      "abs_pt": 5.4,
-      "dy": -5.4,
+      "abs_pt": 5.1,
+      "dy": -5.1,
       "size": 8.5,
       "text": "A system for allocating pallet positions"
      },
      {
-      "abs_pt": 4.9,
-      "dy": -4.9,
+      "abs_pt": 4.6,
+      "dy": -4.6,
       "size": 7.0,
       "text": "ABSTRACT"
      },
      {
-      "abs_pt": 4.8,
-      "dy": -4.8,
+      "abs_pt": 4.5,
+      "dy": -4.5,
       "size": 8.5,
       "text": "Shreeji Logistics Private Limited, Plot "
      },
      {
-      "abs_pt": 4.3,
-      "dy": -4.3,
+      "abs_pt": 4.1,
+      "dy": -4.1,
       "size": 9.0,
       "text": "A SYSTEM AND METHOD FOR DYNAMIC PALLET A"
      },
      {
-      "abs_pt": 4.3,
-      "dy": -4.3,
+      "abs_pt": 4.1,
+      "dy": -4.1,
       "size": 7.0,
       "text": "APPLICANT"
      },
      {
-      "abs_pt": 3.6,
-      "dy": -3.6,
-      "size": 7.0,
-      "text": "TITLE OF THE INVENTION"
-     },
-     {
-      "abs_pt": 3.5,
-      "dy": -3.5,
+      "abs_pt": 3.4,
+      "dy": -3.4,
       "size": 9.0,
       "text": "APPLICATION FOR GRANT OF PATENT"
      },
      {
-      "abs_pt": 3.0,
-      "dy": -3.0,
-      "size": 7.5,
-      "text": "THE PATENTS ACT, 1970 (39 of 1970)"
+      "abs_pt": 3.4,
+      "dy": -3.4,
+      "size": 7.0,
+      "text": "TITLE OF THE INVENTION"
      },
      {
-      "abs_pt": 2.8,
-      "dy": -2.8,
-      "size": 8.0,
-      "text": "FORM 1"
+      "abs_pt": 2.9,
+      "dy": -2.9,
+      "size": 7.5,
+      "text": "THE PATENTS ACT, 1970 (39 of 1970)"
      }
     ]
    }
@@ -463,6 +451,6 @@
  "document": "334_patent_document",
  "name": "334_patent_document",
  "source_file": "/scratch/work/p2w/corpus/334_patent_document.pdf",
- "render_file": "/scratch/tmp/lo-one-tea7_kw5/334_patent_document.pdf",
- "docxml": "e606dc5176ea614419bac38a7043e3df87d5dae8adb100825fe0367ba2d1704c"
+ "render_file": "/scratch/tmp/lo-one-h9lhizfz/334_patent_document.pdf",
+ "docxml": "eb4f4f5662bf2e9dd492db10a62cab30dd83e1d8ac5edd2ee52f99b1efb38697"
 }

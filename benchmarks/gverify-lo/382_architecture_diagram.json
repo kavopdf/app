@@ -1,6 +1,6 @@
 {
  "source": "/scratch/work/p2w/corpus/382_architecture_diagram.pdf",
- "render": "/scratch/tmp/lo-one-d9yzoa37/382_architecture_diagram.pdf",
+ "render": "/scratch/tmp/lo-one-yrjh6uc7/382_architecture_diagram.pdf",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -8,7 +8,7 @@
   "23_line_pitch",
   "59_shape_anchor"
  ],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "67b6838169db6e7a",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -71,7 +71,7 @@
       "budget": 2,
       "every_run_out": false,
       "worst_pt": 70.39,
-      "worst_over_tolerance": 32.15
+      "worst_over_tolerance": 32.2
      }
     ],
     "n_out": 28,
@@ -101,20 +101,20 @@
       "text": "FastAPI"
      },
      {
-      "abs_pt": 61.89,
-      "dy": -61.89,
+      "abs_pt": 61.99,
+      "dy": -61.99,
       "size": 5.5,
       "text": "JSON"
      },
      {
-      "abs_pt": 61.09,
-      "dy": -61.09,
+      "abs_pt": 61.19,
+      "dy": -61.19,
       "size": 7.0,
       "text": "BI"
      },
      {
-      "abs_pt": 61.09,
-      "dy": -61.09,
+      "abs_pt": 61.19,
+      "dy": -61.19,
       "size": 7.0,
       "text": "API"
      },
@@ -125,14 +125,14 @@
       "text": "query"
      },
      {
-      "abs_pt": 59.99,
-      "dy": -59.99,
+      "abs_pt": 60.09,
+      "dy": -60.09,
       "size": 6.0,
       "text": "SAP S/4HANA"
      },
      {
-      "abs_pt": 59.59,
-      "dy": -59.59,
+      "abs_pt": 59.69,
+      "dy": -59.69,
       "size": 6.0,
       "text": "Trino"
      },
@@ -143,14 +143,14 @@
       "text": "SERVING"
      },
      {
-      "abs_pt": 56.89,
-      "dy": -56.89,
+      "abs_pt": 56.99,
+      "dy": -56.99,
       "size": 5.5,
       "text": "extract"
      },
      {
-      "abs_pt": 56.59,
-      "dy": -56.59,
+      "abs_pt": 56.69,
+      "dy": -56.69,
       "size": 7.0,
       "text": "ERP"
      },
@@ -167,32 +167,32 @@
       "text": "models"
      },
      {
-      "abs_pt": 56.19,
-      "dy": -56.19,
+      "abs_pt": 56.29,
+      "dy": -56.29,
       "size": 7.0,
       "text": "INGESTION"
      },
      {
-      "abs_pt": 56.19,
-      "dy": -56.19,
+      "abs_pt": 56.29,
+      "dy": -56.29,
       "size": 7.0,
       "text": "LAKE"
      },
      {
-      "abs_pt": 55.99,
-      "dy": -55.99,
+      "abs_pt": 56.09,
+      "dy": -56.09,
       "size": 6.0,
       "text": "PostgreSQL"
      },
      {
-      "abs_pt": 55.49,
-      "dy": -55.49,
+      "abs_pt": 55.59,
+      "dy": -55.59,
       "size": 6.0,
       "text": "Airflow 2.7"
      },
      {
-      "abs_pt": 55.49,
-      "dy": -55.49,
+      "abs_pt": 55.59,
+      "dy": -55.59,
       "size": 6.0,
       "text": "S3 + Iceberg"
      },
@@ -215,20 +215,20 @@
       "text": "batch"
      },
      {
-      "abs_pt": 53.79,
-      "dy": -53.79,
+      "abs_pt": 53.89,
+      "dy": -53.89,
       "size": 5.5,
       "text": "CDC"
      },
      {
-      "abs_pt": 52.99,
-      "dy": -52.99,
+      "abs_pt": 53.09,
+      "dy": -53.09,
       "size": 6.0,
       "text": "Oracle 19c"
      },
      {
-      "abs_pt": 52.59,
-      "dy": -52.59,
+      "abs_pt": 52.69,
+      "dy": -52.69,
       "size": 6.0,
       "text": "dbt 1.7"
      },
@@ -239,8 +239,8 @@
       "text": "TRANSFORM"
      },
      {
-      "abs_pt": 49.59,
-      "dy": -49.59,
+      "abs_pt": 49.69,
+      "dy": -49.69,
       "size": 7.0,
       "text": "WMS"
      }
@@ -249,7 +249,7 @@
   },
   "23_line_pitch": {
    "source": 80.0,
-   "render": 74.2,
+   "render": 74.3,
    "ok": false
   },
   "25_invisible_text": {
@@ -440,6 +440,6 @@
  "document": "382_architecture_diagram",
  "name": "382_architecture_diagram",
  "source_file": "/scratch/work/p2w/corpus/382_architecture_diagram.pdf",
- "render_file": "/scratch/tmp/lo-one-d9yzoa37/382_architecture_diagram.pdf",
- "docxml": "608f7070627be7aeb9be026d09deb2fd8e747883a5709d475fee3240404d9e17"
+ "render_file": "/scratch/tmp/lo-one-yrjh6uc7/382_architecture_diagram.pdf",
+ "docxml": "bde02e72fb061abe91f50ccb49583a21643c7b6de322b66c42b9b0505cf15b3f"
 }

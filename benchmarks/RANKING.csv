@@ -29,7 +29,7 @@ rank,document,signature,problem,share1,share2,share3,share5,share10,median_pt,p9
 28,academic-paper-ieee-2col-abstract,mixed,content-partly-lost-and-displaced,85.11,72.7,64.02,47.58,30.24,2.88,21.6,71.04,100.0,0,2,2,,0,72.34,77.00,95.68,lo-7.4.7.2-c2cb43f9c758a342
 29,text-held-twice-shadow-text,content-loss,content-missing-partly-replaced,67.1,59.25,54.22,46.33,37.4,5.76,20.16,42.72,100.0,0,1,1,,0,62.74,87.47,100.00,lo-7.4.7.2-c2cb43f9c758a342
 30,delivery-challan,mixed,content-partly-lost-and-displaced,62.94,56.59,52.2,43.86,28.98,4.32,11.52,16.32,100.0,0,1,1,81.39,4342,70.62,85.93,100.00,lo-7.4.7.2-c2cb43f9c758a342
-31,334_patent_document,displacement,content-present-wholly-displaced,75.03,66.14,60.44,43.13,21.69,2.88,9.6,12.0,100.0,0,1,1,,0,58.86,99.66,100.00,lo-7.4.7.2-c2cb43f9c758a342
+31,334_patent_document,displacement,content-present-wholly-displaced,74.55,66.28,58.28,42.99,22.07,2.88,9.12,11.52,100.0,0,1,1,,0,59.23,99.66,100.00,lo-7.4.7.2-c2cb43f9c758a342
 32,report-2col-table-spanning-both-columns,displacement,content-present-wholly-displaced,73.64,62.07,54.8,42.37,24.21,3.36,18.24,43.2,100.0,0,1,1,8.37,645,68.48,78.65,100.00,lo-7.4.7.2-c2cb43f9c758a342
 33,journal-2col-with-footnotes,mixed,content-partly-lost-and-displaced,78.11,64.42,55.52,41.82,29.55,2.88,32.64,91.2,100.0,0,1,1,,0,66.01,81.30,100.00,lo-7.4.7.2-c2cb43f9c758a342
 34,gst-invoice-horizontal-rules-only,mixed,content-partly-lost-and-displaced,49.95,47.56,45.87,41.5,32.55,8.16,27.36,51.36,100.0,0,1,1,,0,73.47,75.20,100.00,lo-7.4.7.2-c2cb43f9c758a342

@@ -1,13 +1,13 @@
 {
  "source": "/scratch/work/p2w/corpus/394_map_with_legend.pdf",
- "render": "/scratch/tmp/lo-one-msg9n4kb/394_map_with_legend.pdf",
+ "render": "/scratch/tmp/lo-one-ajdnmavr/394_map_with_legend.pdf",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "67b6838169db6e7a",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -361,6 +361,6 @@
  "document": "394_map_with_legend",
  "name": "394_map_with_legend",
  "source_file": "/scratch/work/p2w/corpus/394_map_with_legend.pdf",
- "render_file": "/scratch/tmp/lo-one-msg9n4kb/394_map_with_legend.pdf",
- "docxml": "91fd15818e80329a66e6804da3b0936dfe249ce248f4d7654ec6cccda2beb6fc"
+ "render_file": "/scratch/tmp/lo-one-ajdnmavr/394_map_with_legend.pdf",
+ "docxml": "c347e7bb5365b0a97f46428f8ac142ba2476163aaf0343ce175f48c47a9bfe34"
 }
