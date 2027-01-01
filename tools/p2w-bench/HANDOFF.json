@@ -264,7 +264,7 @@
    "expected": "one line per term, the largest named",
    "deployed": "22:35",
    "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/01JAN-342-OFFSET-DECOMPOSITION-agent.md",
+   "finding": "tools/p2w-bench/FINDINGS/18_dA-342offset-01-342-OFFSET-DECOMPOSITION-agent.md",
    "deployed_at": "2027-01-01T22:35",
    "landed_at": "2027-01-01T22:35"
   },
@@ -276,23 +276,13 @@
    "expected": "a predicate with its admission count over 244, or a measured negative",
    "deployed": "22:35",
    "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/01JAN-STAIRCASE-RUNG-GUARD-PREDICATE-agent.md",
+   "finding": "tools/p2w-bench/FINDINGS/18_dB-stairguard-01-STAIRCASE-RUNG-GUARD-PREDICATE-agent.md",
    "deployed_at": "2027-01-01T22:35",
    "landed_at": "2027-01-01T22:35"
   }
  ],
  "context": "Stage C, class 18_displacement, Google clean 47 of 244 / LibreOffice 81, refused 0/0, snapshot CLEAR. Attempt 122 measured the pre-table spacer's AUTO line on three drawing-carrying solo-18 documents: med_dy fell 5.5/4.9/4.0 pt, exactly as the max(2.65 pt, 2.29 x declared) charge predicts, 0 documents gained a check and 342 lost 59_shape_anchor in Google and LO -> reverted. The residual after it is a staircase driven by the per-face line box (Google lays DejaVuSans at 1.2153 em, DejaVuSerif at 1.2000, the engine's auto construct writes before = pitch - 1.15 x size), regression slope 1.04-1.09, R2 0.974-0.992; no declared quantity in word/document.xml equals it. The engine already has the construct (autoBoxFaceEm / boxExactExactEm, DocxWriter.java:605-795) but it is out of scope on these documents (boxExactDocOk needs no wps:wsp) and returns 0 for DejaVuSerif.",
  "history": [
-  {
-   "at": "00:43",
-   "how": "released",
-   "plan": ""
-  },
-  {
-   "at": "01:39",
-   "how": "released",
-   "plan": ""
-  },
   {
    "at": "02:50",
    "how": "released",
@@ -380,6 +370,16 @@
   },
   {
    "at": "20:29",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "22:39",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "22:40",
    "how": "released",
    "plan": ""
   }
@@ -639,7 +639,7 @@
  "plan": "",
  "run": {
   "started": "21:59",
-  "ended": null,
-  "ended_how": null
+  "ended": "22:40",
+  "ended_how": "released"
  }
 }

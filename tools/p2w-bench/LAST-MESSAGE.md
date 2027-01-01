@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 21:59 → running IST · 37 min**
+**01 Jan 2027 · slot 21:59 → 22:40 IST · 40 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 683 min |
+| Age of that measurement | 687 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,9 +27,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 10.3 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-342offset-, 18_dB-stairguard - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 10.3 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (125 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (126 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.41%** — mean 6.71 → 14.26 |
@@ -83,24 +83,6 @@
 > honest about that. Building it is the next run's first job, and the guard is the part that has never
 > been tried.
 
-### The run before this one said
-
-> Attempt 122 changed one thing - the pre-table spacer's exact line to the AUTO line that attempts
-> 112/114 landed - on the three solo-18 documents that carry a w:drawing and therefore never take it.
-> Measured in Google on all three, it moved the page exactly as the charge law predicts (med_dy
-> 15.0 -> 9.5 and 12.6 -> 7.7 against a predicted -5.50 and -4.92 pt), and it cleared nothing:
-> 0 documents gained a check, 342_packing_list LOST 59_shape_anchor in Google and LibreOffice. So it
-> is reverted.
->
-> The reason it cannot land is arithmetic, not scope: the spacer is about 5 pt of a 12-15 pt
-> displacement. What is left after it is a staircase, one term per flow line - Google lays a line at
-> FACE_EM x size (DejaVuSans 1.2153, DejaVuSerif 1.2000) while the engine's auto construct writes
-> w:before = pitch - 1.15 x size - and no declared quantity in word/document.xml equals it. The
-> construct that removes it exists (autoBoxFaceEm / boxExactExactEm) but is out of scope on these
-> documents and returns 0 for DejaVuSerif. That is the next attempt, on 302 first.
-
-Accounts share 18% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -123,12 +105,12 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 21:59 → running · 37 min |
+| Slot window | 21:59 → 22:40 · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 49 |
+| Tool beats | 59 |
 | Longest silence | **27.6 min** — from 22:04:30, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **27 min of 36 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **30 min of 40 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -136,14 +118,15 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `################` |
 | other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 7 min, last heartbeat`
 - `two sub-agents landed; about to build the staircase-rung guard`
+- `fixer released`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
