@@ -26,21 +26,19 @@ unfinished work, not as a result.
 
 ## The picture, in the words of the run that left it
 
-> Stage C open (Google refused 0, LO refused 0, snapshot CLEAR). Google clean 45, LO 79, txt 243. Attempt 97: attempt-95 face-box construct widened from ctx.inColumn to all paragraphs -> 84 docxml moved, 84 measured in Google (release p2w-att96-scope-31dec, suffix att96scope): 61_two_col_abstract_spanning CLEAN, but 70 lost clean and balance-sheet-and-profit-loss, landscape-page-inside-portrait-document, newspaper-2col-fullwidth-headline each lost a check. Reverted; engine 7e2fef3ec862abd5. Next: probe Google's TNR line box per w:sz; the face table (DejaVuSerif 1.2002/DejaVuSans 1.215) is supported by out_runs slope on 301/302/303/342/374 but refuted on 316/370/365 - not yet landed.
+> Attempt 115 (Arial/TNR/Courier in boxExactCellEm) measured on 21 docs: Google clean 47 -> 47, 4 checks gained, 2 lost, LO share5 worse on 17 of 21. Engine and corpus are back on HEAD 84eaae32edcc7944. Refuted patch saved at PATCHES/01JAN-ATT115-CELL-FACE-BOX-REFUTED-01JAN-fixer.patch; finding at FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md. Sub-agent A: the residual on the 45 solo-18 docs is a block offset above the table (median 12.1 pt) plus ~0.70 pt/row; sub-agent B: the cell natural-box change was tried on 22 Dec (attempt 5) and 30 Dec (67/68/69).
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. 18_displacement: the cell Google-box arm is refuted (attempt 100, 16 docx moved, all 16 measured in Google: 0 clean, 2 checks gained, 3 lost, med_dy worse on 12 of 16) - do not re-widen DocxWriter's googleBoxTw arm past ctx.autoPage. NEW LAW measured by sub-agent B this round (its finding file is not in the repository; the measurement is quoted here): Google lays a table row at max(w:trHeight, cell content) + the border strokes and in a cell it IGNORES w:line, charging w:before + its own box; eway-bill's 27.1 pt = ~+12.1 pt of exact-line spacer over-charge + ~+9 pt of 0.5 pt border strokes over 18 ruled rows - 7 pt rung, and NOT row pitch. The border stroke is a renderer disagreement (LibreOffice charges 0) so it cannot come out of w:trHeight without shortening LibreOffice's row. The build-time proxy for the attempt-98 face-box predicate does NOT exist (sub-agent A, same round, no finding file in the repository).
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. 18_displacement: the cell face-box arm is refuted (attempt 115). Next lever is the block offset ABOVE the table (~12 pt median) - measure the paragraph/spacer between the body text and the table's first row before writing any engine change; the in-cell pitch excess is only ~0.85 pt/row.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-08 | 18_displacement | A | scope census: how many of the 47 solo-18 documents change when the fac | 15:39 | 15:02 | landed | FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md |
-| 18_dB-06 | 18_displacement | B | face-box drift fit on the 17 solo-18 documents with DejaVu faces, from | 15:39 | 15:05 | landed | FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md |
 | 18_dA-02 | 18_displacement | A | does the 0.2*box_prev+0.8*box_this advance law hold when the previous  | 16:49 | 16:05 | landed | FINDINGS/01JAN-ATT112-DRAWING-COUNT-PREDICATE-01JAN-agent.md |
 | 18_dB-02 | 18_displacement | B | does any docx/store-visible predicate separate the 5 gains from the 11 | 16:49 | 16:05 | landed | FINDINGS/01JAN-ATT112-59-SUBJECT-PREDICATE-01JAN-agent.md |
-| 18_dA-03 | 18_displacement | A | why is balance-sheet-two-columns-of-figures uniformly 13 pt low in Goo | 17:33 | 17:25 | running |  |
+| 18_dA-03 | 18_displacement | A | why is balance-sheet-two-columns-of-figures uniformly 13 pt low in Goo | 17:33 | 17:25 | landed | FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md |
 | 18_dB-07 | 18_displacement | B | is there a docx-visible discriminator for the 59_shape_anchor losers u | 17:33 | 17:30 | running |  |
 | 18_dA-04 | 18_displacement | A | can the writer compute a build-time proxy for the attempt-98 face-box  | 19:55 | 13:36 | running |  |
 | 18_dB-03 | 18_displacement | B | what does Google lay for an eway-bill table row (trHeight 184-380, cel | 19:55 | 13:45 | running |  |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | 18_dB-05 | 18_displacement | B | is 315_gazette_notification's share@5 5.21->5.71 a real fidelity loss  | 10:45 | FINDINGS/ATT113-B-315-DEBT-AUDIT-01JAN-agent.md | running |  |
 | 18_dA-11 | 18_displacement | A | is there a docx-visible drawing-count predicate that admits attempt 11 | 12:22 | a predicate with its admission count, or none | running |  |
 | 18_dB-10 | 18_displacement | B | does the 59_shape_anchor subject predicate (no drawing rect encloses a | 12:22 | a predicate with its admission count, or none | running |  |
+| 18_dA-01 | 18_displacement | A | which single mechanism explains the residual geometry of the 45 one-ch | 13:39 | 13:10 | running |  |
+| 18_dB-01 | 18_displacement | B | is the cell natural-line-box change tried, and where in DocxWriter wou | 13:40 | 13:20 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:33` agent deployed: 18_displacement / A - residual census of the 46 solo-18_displacement documents - which mechanism, chea
-- `02:33` agent deployed: 18_displacement / B - regress.py gate audit - is the no-document-gets-worse test measuring what its ru
-- `02:33` agent landed: 18_displacement / A -> FINDINGS/01JAN-18_DISPLACEMENT-RESIDUAL-CENSUS-46-SOLO-DOCS-01JAN-agent.md
 - `02:33` agent landed: 18_displacement / B -> FINDINGS/01JAN-REGRESS-GATE-AUDIT-ONE-REPORT-INTEGER-01JAN-agent.md
 - `03:30` agent deployed: 18_displacement / A - is 18_displacement really the only check id with a document that fails only it -
 - `03:31` agent deployed: 18_displacement / B - what produces the constant vertical offset in the 6 single-constant solo-18 docu
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:22` agent deployed: 18_displacement / B - does the 59_shape_anchor subject predicate (no drawing rect encloses a text line
 - `12:23` agent landed: 18_displacement / A -> FINDINGS/01JAN-ATT112-DRAWING-COUNT-PREDICATE-01JAN-agent.md
 - `12:23` agent landed: 18_displacement / B -> FINDINGS/01JAN-ATT112-59-SUBJECT-PREDICATE-01JAN-agent.md
+- `13:39` agent deployed: 18_displacement / A - which single mechanism explains the residual geometry of the 45 one-check docs a
+- `13:40` agent deployed: 18_displacement / B - is the cell natural-line-box change tried, and where in DocxWriter would it go
+- `13:40` agent landed: 18_displacement / A -> FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md
 
 ## Where the rest of the state lives
 

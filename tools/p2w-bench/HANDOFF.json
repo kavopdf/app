@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-08",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "scope census: how many of the 47 solo-18 documents change when the face-box construct is widened from ctx.inColumn to every paragraph",
-   "expected": "15:02",
-   "deployed": "15:39",
-   "status": "landed",
-   "finding": "FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md",
-   "deployed_at": "2026-12-31T15:39",
-   "landed_at": "2026-12-31T15:40"
-  },
-  {
-   "id": "18_dB-06",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "face-box drift fit on the 17 solo-18 documents with DejaVu faces, from the store's out_runs",
-   "expected": "15:05",
-   "deployed": "15:39",
-   "status": "landed",
-   "finding": "FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md",
-   "deployed_at": "2026-12-31T15:39",
-   "landed_at": "2026-12-31T15:41"
-  },
-  {
    "id": "18_dA-02",
    "class": "18_displacement",
    "angle": "A",
@@ -55,9 +31,10 @@
    "question": "why is balance-sheet-two-columns-of-figures uniformly 13 pt low in Google and correct in LibreOffice",
    "expected": "17:25",
    "deployed": "17:33",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-31T17:33"
+   "status": "landed",
+   "finding": "FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md",
+   "deployed_at": "2026-12-31T17:33",
+   "landed_at": "2027-01-01T13:40"
   },
   {
    "id": "18_dB-07",
@@ -275,9 +252,31 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2027-01-01T12:22"
+  },
+  {
+   "id": "18_dA-01",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "which single mechanism explains the residual geometry of the 45 one-check docs and how many it would flip",
+   "expected": "13:10",
+   "deployed": "13:39",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-01T13:39"
+  },
+  {
+   "id": "18_dB-01",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "is the cell natural-line-box change tried, and where in DocxWriter would it go",
+   "expected": "13:20",
+   "deployed": "13:40",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-01T13:40"
   }
  ],
- "context": "Stage C open (Google refused 0, LO refused 0, snapshot CLEAR). Google clean 45, LO 79, txt 243. Attempt 97: attempt-95 face-box construct widened from ctx.inColumn to all paragraphs -> 84 docxml moved, 84 measured in Google (release p2w-att96-scope-31dec, suffix att96scope): 61_two_col_abstract_spanning CLEAN, but 70 lost clean and balance-sheet-and-profit-loss, landscape-page-inside-portrait-document, newspaper-2col-fullwidth-headline each lost a check. Reverted; engine 7e2fef3ec862abd5. Next: probe Google's TNR line box per w:sz; the face table (DejaVuSerif 1.2002/DejaVuSans 1.215) is supported by out_runs slope on 301/302/303/342/374 but refuted on 316/370/365 - not yet landed.",
+ "context": "Attempt 115 (Arial/TNR/Courier in boxExactCellEm) measured on 21 docs: Google clean 47 -> 47, 4 checks gained, 2 lost, LO share5 worse on 17 of 21. Engine and corpus are back on HEAD 84eaae32edcc7944. Refuted patch saved at PATCHES/01JAN-ATT115-CELL-FACE-BOX-REFUTED-01JAN-fixer.patch; finding at FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md. Sub-agent A: the residual on the 45 solo-18 docs is a block offset above the table (median 12.1 pt) plus ~0.70 pt/row; sub-agent B: the cell natural-box change was tried on 22 Dec (attempt 5) and 30 Dec (67/68/69).",
  "history": [
   {
    "at": "14:51",
@@ -388,21 +387,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. 18_displacement: the cell Google-box arm is refuted (attempt 100, 16 docx moved, all 16 measured in Google: 0 clean, 2 checks gained, 3 lost, med_dy worse on 12 of 16) - do not re-widen DocxWriter's googleBoxTw arm past ctx.autoPage. NEW LAW measured by sub-agent B this round (its finding file is not in the repository; the measurement is quoted here): Google lays a table row at max(w:trHeight, cell content) + the border strokes and in a cell it IGNORES w:line, charging w:before + its own box; eway-bill's 27.1 pt = ~+12.1 pt of exact-line spacer over-charge + ~+9 pt of 0.5 pt border strokes over 18 ruled rows - 7 pt rung, and NOT row pitch. The border stroke is a renderer disagreement (LibreOffice charges 0) so it cannot come out of w:trHeight without shortening LibreOffice's row. The build-time proxy for the attempt-98 face-box predicate does NOT exist (sub-agent A, same round, no finding file in the repository).",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. 18_displacement: the cell face-box arm is refuted (attempt 115). Next lever is the block offset ABOVE the table (~12 pt median) - measure the paragraph/spacer between the body text and the table's first row before writing any engine change; the in-cell pitch excess is only ~0.85 pt/row.",
  "next_class": "",
  "notes": [
-  {
-   "at": "11:32",
-   "text": "agent deployed: 18_displacement / A - what Google charges an empty table-spacer paragraph: exact line is 2.29x its dec"
-  },
-  {
-   "at": "11:32",
-   "text": "agent deployed: 18_displacement / B - is there a docx-visible predicate that widens the spacer fold past hairline-and-"
-  },
-  {
-   "at": "14:23",
-   "text": "attempt 94 on 18_displacement -> reverted (0/244 moved)"
-  },
   {
    "at": "15:38",
    "text": "attempt 95 on 18_displacement -> reverted (1/244 moved)"
@@ -630,6 +617,18 @@
   {
    "at": "12:23",
    "text": "agent landed: 18_displacement / B -> FINDINGS/01JAN-ATT112-59-SUBJECT-PREDICATE-01JAN-agent.md"
+  },
+  {
+   "at": "13:39",
+   "text": "agent deployed: 18_displacement / A - which single mechanism explains the residual geometry of the 45 one-check docs a"
+  },
+  {
+   "at": "13:40",
+   "text": "agent deployed: 18_displacement / B - is the cell natural-line-box change tried, and where in DocxWriter would it go"
+  },
+  {
+   "at": "13:40",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md"
   }
  ],
  "plan": "",
