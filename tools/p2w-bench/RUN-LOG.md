@@ -1,4 +1,3 @@
-| 26 Dec 21:56 | fixer | slot claimed - fixer running |
 | 26 Dec 22:33 | fixer | slot FORCED released - no reason given |
 | 27 Dec 00:03 | fixer | slot claimed - fixer running |
 | 27 Dec 00:26 | fixer | slot FORCED released - no reason given |
