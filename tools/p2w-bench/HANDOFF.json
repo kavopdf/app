@@ -279,11 +279,6 @@
  "context": "Attempt 115 (Arial/TNR/Courier in boxExactCellEm) measured on 21 docs: Google clean 47 -> 47, 4 checks gained, 2 lost, LO share5 worse on 17 of 21. Engine and corpus are back on HEAD 84eaae32edcc7944. Refuted patch saved at PATCHES/01JAN-ATT115-CELL-FACE-BOX-REFUTED-01JAN-fixer.patch; finding at FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md. Sub-agent A: the residual on the 45 solo-18 docs is a block offset above the table (median 12.1 pt) plus ~0.70 pt/row; sub-agent B: the cell natural-box change was tried on 22 Dec (attempt 5) and 30 Dec (67/68/69).",
  "history": [
   {
-   "at": "14:51",
-   "how": "released",
-   "plan": "Stage C is open (refusals 0/0, snapshot CLEAR); take a Stage C class - the 47_margins lead-tab guards or the 18_displacement insideH three-term arm are the two evidence-backed candidates (see FINDINGS/30DEC-47_MARGINS-ATT3..., FINDINGS/30DEC-18_DISPLACEMENT-ONE-CHECK-AWAY-CENSUS...)"
-  },
-  {
    "at": "15:55",
    "how": "released",
    "plan": ""
@@ -375,6 +370,11 @@
   },
   {
    "at": "09:03",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "14:28",
    "how": "released",
    "plan": ""
   }
@@ -634,7 +634,7 @@
  "plan": "",
  "run": {
   "started": "13:57",
-  "ended": null,
-  "ended_how": null
+  "ended": "14:28",
+  "ended_how": "released"
  }
 }

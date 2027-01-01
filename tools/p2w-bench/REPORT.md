@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 13:56 → running IST · 28 min**
+**01 Jan 2027 · slot 13:56 → 14:28 IST · 32 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 192 min |
+| Age of that measurement | 196 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -74,72 +74,6 @@
 >
 > No document became clean this run. Google 47 of 244, LibreOffice 81 of 244, refused 0/0.
 
-### The run before this one said
-
-> Stage C, class `18_displacement`: Google 47 of 244 clean, LibreOffice 81 of 244, refused 0/0 on both,
-> the gate snapshot CLEAR, and 45 documents whose only failing check is `18_displacement`.
->
-> What was tried: attempt 115 — the cell face-box arm (attempt 69, DejaVu only, 9.5 pt cap, hairline
-> cells) widened to Arial, Times New Roman and Courier New at the em values `boxExactExactEm` already
-> uses (1.1499 / 1.1328). 21 of 244 `word/document.xml` moved, all 21 measured in Google and in
-> LibreOffice.
->
-> Why it did not land: Google clean 47 -> 47 (0 gained, 0 lost), refused 0 -> 0, 4 checks gained and 2
-> lost (600 lost 59_shape_anchor, balance-sheet-and-profit-loss lost 23_line_pitch and went 46/47 ->
-> 45/47), and LibreOffice share@5px got worse on 17 of the 21. `before + line == pitch` keeps the
-> advance but not the baseline inside the exact line box, so the arm is not LO-neutral.
->
-> What it proved: the in-cell line box is real (purchase-order med_dy 9.6 -> 3.1, table-with-rotated-
-> header 16.7 -> 9.2, two-tables-stacked 14.5 -> 9.3) but it is ~0.85 pt/row against a block offset
-> above the table of ~12 pt, so none of the nine one-check documents among the 21 went clean.
->
->
->
->
-> Stage C, class `18_displacement`. Refused 0/0 on both renderers, snapshot CLEAR, 45 documents still
-> fail this check and nothing else.
->
-> **What landed.** Attempt 114: the table spacer's remainder in an AUTO line, scoped to a document
-> that carries no drawing at all. Attempt 112 (08:57 today) had measured the construct on all 131
-> spacer documents - two documents became clean in Google, none lost, LibreOffice unchanged - and was refused for 22
-> documents that lost one check each, 21 of them `59_shape_anchor`. Every one of those losers carries
-> drawings (306 95, 314 79, 322 77, 325 74, 326 88, 342 37, 344 58, 374 24, 375 456, 390 400); the
-> two gainers carry 0 and 14. `59_shape_anchor` compares text against the drawn box that encloses it,
-> so a document with no drawing has no subject for that check. This run scoped the arm to the
-> document's first-pass bytes carrying no `w:drawing` and no `w:pict` (16 of 244, 2 of the 45
-> solo-18). The spacer is emitted `w:before = spacerTw - 27`, `w:line = 27`, `w:lineRule="auto"`:
-> Google charges an exact line `max(2.65 pt, 2.29 x declared)` and an auto line `(w:line/240) x 2.65`
-> with no floor - the 2.65 pt floor IS the excess - while LibreOffice lays the sz=2 paragraph's
-> natural 1.35 pt box either way and `before + line` still equals `spacerTw` to the twip, so the page
-> sum does not move.
->
-> **What it measured.** 2 of 244 `word/document.xml` moved (362_price_list_dense, 76_devanagari_table),
-> both rendered in Google and LibreOffice (release `p2w-att114-spacerauto-nodrawing-01jan`, suffix
-> att114): `362_price_list_dense` 41/42 -> **42/42 CLEAN in Google and 42/42 in LibreOffice**; Google
-> one document became clean (47 of 244 clean now); 76 unchanged at 45/47 in Google (med_dy 110.9 -> 107.2) and 46/47 in LO.
-> 0 checks lost, 0 refused. Engine 84eaae32edcc7944, 244/244 reconverted, docx table re-measured
-> 243/243 on the tree engine, `regress.py --stamp` / `--check` PASS, txt gate PASS.
->
-> **Why it cannot reach further, measured, not assumed.** Two sub-agents answered the two questions
-> that could have widened the scope, and both answered no: a DRAWING-COUNT threshold does not separate
-> the gainers from the losers (the full 22-loser list includes documents with 3, 3, 5, 8, 8 and 10
-> drawings, and `68_journal_wide_table_spanning`'s 14 are anchored `wps:wsp` shapes of the same kind),
-> and the check's own subject - "no drawing rectangle encloses the centre of any text line" - does not
-> separate either (`68_journal`'s shapes enclose 49 of its 74 text lines, so the predicate refuses a
-> gainer, and `bus-timetable-station-left-times-right` admits as a loser). The zero-drawing scope is
-> therefore the widest safe scope for this arm, and it is worth +1 document.
->
-> **What is left in the class.** 45 solo-18 documents. The residual census says 35 of them are a
-> contiguous suffix whose boundary is one table row, with a step of 2.8-33 pt and 0.05-0.65 pt/line on
-> top; 31 carry a table spacer with gap <= 301 tw, which is exactly where the spacer paragraph's floor
-> makes the gap impossible to place. The lever for those is the same construct without the
-> zero-drawing scope, and the measurement above says the blocker is the shape-anchor loss, not the
-> spacer.
->
-> Accounts share 16% of their significant words - a different account (the cut is 50%).
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -159,12 +93,12 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 13:56 → running · 28 min |
+| Slot window | 13:56 → 14:28 · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 54 |
+| Tool beats | 59 |
 | Longest silence | **13.1 min** — from 14:07:52, after `Stage C: 334 auto-pass instrumented; levers 107/111 refuted; next 417` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **16 min of 24 = 67%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **22 min of 31 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
