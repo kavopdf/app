@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-11",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "is there a docx-visible drawing-count predicate that admits attempt 112's gainers and excludes its 22 losers",
-   "expected": "a predicate with its admission count, or none",
-   "deployed": "12:22",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2027-01-01T12:22"
-  },
-  {
-   "id": "18_dB-10",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "does the 59_shape_anchor subject predicate (no drawing rect encloses a text line) separate the gainers from the 22 losers",
-   "expected": "a predicate with its admission count, or none",
-   "deployed": "12:22",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2027-01-01T12:22"
-  },
-  {
    "id": "18_dA-01",
    "class": "18_displacement",
    "angle": "A",
@@ -277,6 +255,30 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2027-01-02T02:31"
+  },
+  {
+   "id": "18_drowstair-01-01",
+   "class": "18_displacement",
+   "angle": "rowstair-01",
+   "question": "Independently quantify the Google laid-height staircase term on the 44 documents whose only failing Google check is 18_displacement, and the ceiling of a per-row bucket-tracking declaration",
+   "expected": "a number: documents cleared",
+   "deployed": "03:13",
+   "status": "landed",
+   "finding": "staircase excess 449.6pt over 648 rows across 43 docs, ~36% of mean |dy|, but per-row bucket tracking clears 0 of 44; Pearson(excess,med_dy)=0.12",
+   "deployed_at": "2027-01-02T03:13",
+   "landed_at": "2027-01-02T03:16"
+  },
+  {
+   "id": "18_dresid-02-01",
+   "class": "18_displacement",
+   "angle": "resid-02",
+   "question": "Find the dominant residual term on the 44 solo-18 docs after the staircase is removed: is the tail (worst runs 10-100pt) a page-level shift, a footer, or per-run scatter",
+   "expected": "the shape and the top mechanism",
+   "deployed": "03:17",
+   "status": "landed",
+   "finding": "residual = constant page offset +5.5pt median + page-foot block (-83 to -192pt); the huge tail is the greedy nearest _match pairing repeated cell text to the wrong row (dy wraps by whole row pitches: 328.3 = 29.3 + 23x13.0)",
+   "deployed_at": "2027-01-02T03:17",
+   "landed_at": "2027-01-02T03:24"
   }
  ],
  "context": "Stage C, class 18_displacement. Google clean 48 of 244, LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. This run: no engine change; two sub-agent measurements. (A) GOOGLE HONOURS w:line UNDER lineRule=auto - pitch = (w:line/240) x r_face x size, exact (ratio 1.00000 over 7 w:line values x 2 faces x 2 sizes); the engine's comment that Google ignores w:line under auto is WRONG (it ignores it only under exact). LibreOffice truncates the multiple to a whole percent: pitch = (floor(w:line*100/240)/100) x base. Consequence: the Google/LO box gap (1.2153 vs 1.1641) can NEVER be closed with w:line - (L/240)*r_g > pct*r_lo for every L - so attempt 124's refusal stands and the face box can only be made LO-cheaper, never LO-free. (B) On the 44 solo 18_displacement documents neither lever alone clears ONE of them: spacer charge alone 0/44, face-box drift alone 0/44, both together 2 (303_discharge_summary 15.0 = 7.90 spacer + 7.90 drift; 370_offer_letter 9.1 = 7.33 + 2.17). The drift is exactly zero on 32 of 44 (Arial/TNR/Courier body faces). The binding clause on most of the class is the tail (worst_here > 2.0), not the count.",
@@ -393,22 +395,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. Stage C, class 18_displacement. The exact-line lever family is now MEASURED TO ITS CEILING: removing all of it clears 1 of the 44 solo docs (303_discharge_summary). Do NOT build another spacer/cell-box/face-box arm - the ceiling is proved in FINDINGS/02JAN-EXACT-LINE-LEVER-CEILING-IS-1-OF-44-RESIDUAL-IS-TABLE-ROW-PITCH-02JAN-agent.md. The residual on the table documents is a Google TABLE-ROW-PITCH law: merged-cells advances 38.05 pt/row against a source pitch of 36.8 with trHeight 18 and content 11.9, and none of the three exact-line terms explains it. Measure that law with a probe before building anything.",
  "next_class": "",
  "notes": [
-  {
-   "at": "09:56",
-   "text": "agent landed: 18_dA-predicate-01 /  -> FINDINGS/01JAN-ATT107-LEVER-NO-DOCX-VISIBLE-PREDICATE-01JAN-agent.md"
-  },
-  {
-   "at": "09:56",
-   "text": "agent landed: pipeconvert-cache-01 /  -> FINDINGS/01JAN-CONVERT-CACHE-IS-KEYED-ON-THE-DOCX-SIZE-01JAN-agent.md"
-  },
-  {
-   "at": "10:43",
-   "text": "attempt 111 on 18_displacement -> kept"
-  },
-  {
-   "at": "10:44",
-   "text": "agent deployed: 18_displacement / A - which of the arm's four predicates excludes each of the 46 solo documents and wh"
-  },
   {
    "at": "10:45",
    "text": "agent deployed: 18_displacement / B - is 315_gazette_notification's share@5 5.21->5.71 a real fidelity loss or a sub-p"
@@ -632,6 +618,22 @@
   {
    "at": "02:31",
    "text": "agent deployed: 18_displacement / B - CEILING of the exact-line family over the 44 solo docs: removing all three terms"
+  },
+  {
+   "at": "03:13",
+   "text": "agent deployed: 18_displacement / rowstair-01 - Independently quantify the Google laid-height staircase term on the 44 documents"
+  },
+  {
+   "at": "03:16",
+   "text": "agent landed: 18_displacement / rowstair-01 -> staircase excess 449.6pt over 648 rows across 43 docs, ~36% of mean |dy|, but per-row bucket tracking clears 0 of 44; Pearson(excess,med_dy)=0.12"
+  },
+  {
+   "at": "03:17",
+   "text": "agent deployed: 18_displacement / resid-02 - Find the dominant residual term on the 44 solo-18 docs after the staircase is re"
+  },
+  {
+   "at": "03:24",
+   "text": "agent landed: 18_displacement / resid-02 -> residual = constant page offset +5.5pt median + page-foot block (-83 to -192pt); the huge tail is the greedy nearest _match pairing repeated cell text to the wrong row (dy wraps by whole row pitches: 328.3 = 29.3 + 23x13.0)"
   }
  ],
  "plan": "",

@@ -16903,3 +16903,15 @@
 {"t": 1798839658.0214694, "ist": "03:10:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798839665.1211045, "ist": "03:11:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798839782.166189, "ist": "03:13:02", "ev": "beat", "d": "Stage C: quantifying the Google laid-height staircase on the 44 solo-18 docs; ceiling 1 of 44; implementing a per-row bucket tracker"}
+{"t": 1798839788.5768695, "ist": "03:13:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798839788.607502, "ist": "03:13:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798840012.2110982, "ist": "03:16:52", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798840012.2432487, "ist": "03:16:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798840021.7648146, "ist": "03:17:01", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798840021.7944715, "ist": "03:17:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798840452.0611808, "ist": "03:24:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798840465.0970051, "ist": "03:24:25", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798840465.1301577, "ist": "03:24:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798840474.7871265, "ist": "03:24:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798840474.8342214, "ist": "03:24:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798840482.1238852, "ist": "03:24:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
