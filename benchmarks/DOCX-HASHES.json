@@ -43,7 +43,7 @@
 "312_affidavit_stamp_paper": "a01f0dcfb427464784485627c96bb65864aed46bbd628c73843cb006960b10ec",
 "313_power_of_attorney": "949ca18fc15fe708a40598624b082bbe8c351fe94b8874e64aab8ed5eae6eb4f",
 "314_tender_rfp_boq": "4994a6fb8c0cfb708b3ac3ac1b92f530833573c81b1be51d1404661bca169a5e",
-"315_gazette_notification": "8990baf3a5a9d3a50978139e5054efc53741ca956153d3100d81617462c04a51",
+"315_gazette_notification": "a70c270a29cfad55bcb7f8647106073502ebe0eeb3e2a72870a6ea9f33e2313f",
 "316_contract_with_schedules": "e7d7535098aa5cb0409d64e362c3ee969c976bc99c58327b96ae6dc6d21aadc8",
 "317_rti_response": "c6e155c07bf3159b5d774ff92a4379bd3646f5f4cf40990a52f9fd851f555313",
 "318_court_summons_form": "2837ccf485cce65df038f90ecfe059bc2ba1f73b9aeb481775c2b3264abf20ee",
@@ -75,9 +75,9 @@
 "353_admit_card": "df44fc8621348f183ed6a61e9a767f2a7cf1eeead84189fda5037001c4977b84",
 "35_four_typefaces_one_page": "10b2f9ecc018648bea729b7db98710ee16f0797e62b7990c2cd16db41e593abe",
 "360_restaurant_menu": "89ba1c215633e11fba178998dd93964fd9b7bfcb8935ce3cdc0ffd6130278073",
-"361_product_catalogue_grid": "5e240c234b862587cd7a2cccdd792d6749ecf6e0d865377fa8aca86d03bedf26",
+"361_product_catalogue_grid": "4d109461220af32e4f25ca3ad9cf4241ff93243ef9f8e59d5c2902676733b0e6",
 "362_price_list_dense": "c8fbbbd82eed05ebe907215560cfd610e7ce2ed09814c84314232a6abc8f50b4",
-"363_warranty_card": "b2704835dc6b2d510389343934b91352abd0ba8cfbbedb9bfb5ee3dff766c717",
+"363_warranty_card": "c71269be1ce30373d1fe769301300cf177e46cb7a02e58b1de77102d367faa95",
 "364_event_ticket": "0c47d2c9a467acef8a30d71ddc4c8f0aa96688543775ae8dd1700c65f53b3e5f",
 "365_recipe_card": "d090ff488826c3075b3c4c5453e25d6b68c619710e4ae0305d29a9d084b70645",
 "36_embedded_subset_font": "c709d0079d0b27af43f1b42364e9e0942e229f304fe776f33623787b605dc078",
@@ -245,5 +245,5 @@
 "two-tables-stacked-with-no-gap": "b97ffc814bbde77057a110522399f9a5133aed3cccea1858e54cb51b576dd386",
 "very-long-single-column-table": "8dbc9f5fa13bd8fdf5b2b511b2c493c36fe060329b128c4cbccf4244bf06c94f"
 },
-"at": "2026-12-31T19:00:41"
+"at": "2027-01-01T05:18:34"
 }
