@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 18:56 |
+| started | 19:56 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-10 | 18_displacement | A | auto-dominance census over the 46 solo-18 documents: 37 excluded only  | 01:44 | 01:10 | running |  |
-| 18_dB-08 | 18_displacement | B | residual cause of the 46 solo-18 documents from the gverify store: onl | 01:44 | 01:10 | running |  |
 | 18_dA-05 | 18_displacement | A | residual census of the 46 solo-18_displacement documents - which mecha | 02:33 | 02:10 | running |  |
 | 18_dB-09 | 18_displacement | B | regress.py gate audit - is the no-document-gets-worse test measuring w | 02:33 | 02:10 | running |  |
 | 18_dA-06 | 18_displacement | A | is 18_displacement really the only check id with a document that fails | 03:30 | 02:58 | landed | FINDINGS/01JAN-ONE-CHECK-CENSUS-CONFIRMED-18_DISPLACEMENT-ONLY-01JAN-agent.md |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 18_dB-blockshift-01 | 18_displacement | B-blockshift | what vertical quantity before the first text line accounts for the con | 17:54 | the construct and the number it predicts | landed | FINDINGS/01JAN-18_dB-blockshift-01-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md |
 | 18_dA-shapeanchor-01 | 18_displacement | A-shapeanchor | why does 59_shape_anchor flip when only text moves | 19:38 | 19:02 | landed | FINDINGS/01JAN-18_dA-shapeanchor-01-59_SHAPE_ANCHOR_PASSES_BY_SILENCE_ON_AN_UNJUDGED_PAGE-01JAN-agent.md |
 | 18_dB-lineboxscope-01 | 18_displacement | B-lineboxscope | can a paragraph-level docx predicate separate the pass gainers from it | 19:40 | 19:20 | landed | FINDINGS/01JAN-18_dB-lineboxscope-01-NO-DOCX-VISIBLE-SCOPE-SEPARATES-THE-PASS-GAINERS-FROM-ITS-LOSERS-01JAN-agent.md |
+| 18_d417-frame-01 | 18_displacement | 417-frame | is 417's 12.35pt/line drift a line-order or line-pitch error, and is a | 20:23 | one measured mechanism plus a construct or none | landed | tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md |
+| 18_d334-residual-01 | 18_displacement | 334-residual | what is the 6.23pt left on 334 after attempt 111, and can a docx-visib | 20:23 | the terms with twip numbers and a construct or none | landed | tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:23` agent landed: 18_displacement / A -> FINDINGS/01JAN-ATT112-DRAWING-COUNT-PREDICATE-01JAN-agent.md
-- `12:23` agent landed: 18_displacement / B -> FINDINGS/01JAN-ATT112-59-SUBJECT-PREDICATE-01JAN-agent.md
-- `13:39` agent deployed: 18_displacement / A - which single mechanism explains the residual geometry of the 45 one-check docs a
-- `13:40` agent deployed: 18_displacement / B - is the cell natural-line-box change tried, and where in DocxWriter would it go
 - `13:40` agent landed: 18_displacement / A -> FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md
 - `14:21` attempt 113 on 18_displacement -> reverted (0/244 moved)
 - `14:21` attempt 115: pStyle dropped on page-start headings, 11 docs moved, 0 gained, 0 lost, reverted
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `19:38` agent landed: 18_displacement / A-shapeanchor -> FINDINGS/01JAN-18_dA-shapeanchor-01-59_SHAPE_ANCHOR_PASSES_BY_SILENCE_ON_AN_UNJUDGED_PAGE-01JAN-agent.md
 - `19:40` agent deployed: 18_displacement / B-lineboxscope - can a paragraph-level docx predicate separate the pass gainers from its losers
 - `19:40` agent landed: 18_displacement / B-lineboxscope -> FINDINGS/01JAN-18_dB-lineboxscope-01-NO-DOCX-VISIBLE-SCOPE-SEPARATES-THE-PASS-GAINERS-FROM-ITS-LOSERS-01JAN-agent.md
+- `20:23` agent deployed: 18_displacement / 417-frame - is 417's 12.35pt/line drift a line-order or line-pitch error, and is a construct
+- `20:23` agent landed: 18_displacement / 417-frame -> tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md
+- `20:23` agent deployed: 18_displacement / 334-residual - what is the 6.23pt left on 334 after attempt 111, and can a docx-visible scope c
+- `20:23` agent landed: 18_displacement / 334-residual -> tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md
 
 ## Where the rest of the state lives
 
