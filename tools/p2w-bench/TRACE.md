@@ -6,12 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 01 Jan 08:02 | fixer | build-engine | started |
-| 01 Jan 08:02 | fixer | build-engine | engine unchanged, compile skipped |
-| 01 Jan 08:02 | fixer | claim | fixer claimed the slot |
-| 01 Jan 08:02 | fixer | build-engine | started |
-| 01 Jan 08:02 | fixer | build-engine | engine unchanged, compile skipped |
-| 01 Jan 08:02 | fixer | build-engine | started |
 | 01 Jan 08:02 | fixer | build-engine | engine unchanged, compile skipped |
 | 01 Jan 08:21 | fixer | build-engine | started |
 | 01 Jan 08:21 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +400,9 @@
 | 01 Jan 17:01 | fixer | attempt | 18_displacement -> reverted (9/? moved) |
 | 01 Jan 17:01 | fixer | build-engine | started |
 | 01 Jan 17:01 | fixer | build-engine | engine unchanged, compile skipped |
+| 01 Jan 17:04 | fixer | build-engine | started |
+| 01 Jan 17:04 | fixer | build-engine | engine unchanged, compile skipped |
+| 01 Jan 17:04 | fixer | build-engine | started |
+| 01 Jan 17:04 | fixer | build-engine | engine unchanged, compile skipped |
+| 01 Jan 17:04 | fixer | build-engine | started |
+| 01 Jan 17:04 | fixer | build-engine | engine unchanged, compile skipped |
