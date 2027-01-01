@@ -423,6 +423,30 @@ public final class DocxWriter {
     private static boolean spacerFoldOk = false;
     /** Attempt 91b: the fold's gap floor in twips; measured on the 30 documents attempt 91 moved. */
     private static final int SPACER_FOLD_MIN_TW = 301;
+    /**
+     * ATTEMPT 114, 1 Jan: THE TABLE SPACER'S REMAINDER IN AN AUTO LINE, SCOPED TO A DOCUMENT THAT
+     * CARRIES NO DRAWING AT ALL.
+     *
+     * <p>Attempt 112 measured the construct on the whole corpus (131 documents, 244 verified in
+     * Google): the spacer emitted w:before = spacerTw - 27, w:line = 27, w:lineRule="auto" is
+     * neutral in LibreOffice by construction (LO ignores w:line under auto and lays the sz=2
+     * paragraph's natural 1.35 pt box, so before + 1.35 = spacerTw to the twip, and before + line
+     * still equals spacerTw so spacingTw() and the page sum do not move), and in Google it turns
+     * an exact line charged max(2.65 pt, 2.29 x declared) into (27/240) x 2.65 = 0.30 pt with NO
+     * floor - the 2.65 pt floor IS the excess. Google clean 46 -> 48, 11 documents gained a check,
+     * 0 lost clean, refused 0 -> 0, LibreOffice 80 unchanged.
+     *
+     * <p>IT WAS REFUSED FOR 22 DOCUMENTS THAT LOST ONE CHECK EACH, 21 OF THEM 59_shape_anchor, and
+     * every one of those carries drawings (306 95, 314 79, 322 77, 325 74, 326 88, 342 37, 344 58,
+     * 374 24, 375 456, 390 400) while the two gainers carry 0 and 14. 59 compares text against the
+     * drawn box that encloses it, so a document with NO drawing has no subject for that check.
+     * The scope below is therefore the one the measurement supports: the document's first-pass
+     * bytes carry no w:drawing and no w:pict. 16 of 244 documents are in it and 2 of the 46
+     * solo-18_displacement documents are in it (362_price_list_dense, 417_rotate180_and_mirrored).
+     */
+    private static boolean spacerAutoOk = false;
+    /** Attempt 112: the auto spacer line, in twips - the sz=2 paragraph's own LibreOffice box. */
+    private static final int SPACER_AUTO_LINE_TW = 27;
     /** The widened scope's size cap, in pt; measured on 360_restaurant_menu (24 pt, 64 -> 65). */
     private static final float WIDE_MAX_PT = 18f;
     /**
@@ -2606,6 +2630,7 @@ public final class DocxWriter {
         // document change without this line).
         autoBoxFaceDocOk = false;
         spacerFoldOk = false;   // attempt 91: the first pass is HEAD byte for byte
+        spacerAutoOk = false;   // attempt 114: the first pass is HEAD byte for byte
         String documentXml = documentXml(result, ctx);
         // ATTEMPT 104, 31 Dec: the pitch-exact face box's document scope, read off the first-pass
         // bytes. The first pass is HEAD byte for byte (the arm is off), so its own bytes say
@@ -2648,6 +2673,11 @@ public final class DocxWriter {
         // with the fold on; every other document is byte-identical to HEAD.
         if (!"0".equals(System.getProperty("p2w.spacerfold")) && !hasTextBoxShape(documentXml)) {
             spacerFoldOk = true;
+            // ATTEMPT 114: the auto spacer line's own document scope, read off the same first-pass
+            // bytes: no drawing and no picture anywhere in the document, so 59_shape_anchor has no
+            // subject (attempt 112: all 22 losers carry drawings, the gainers carry 0 and 14).
+            spacerAutoOk = !"0".equals(System.getProperty("p2w.spacerauto", "1"))
+                    && !documentXml.contains("<w:drawing") && !documentXml.contains("<w:pict");
             Ctx ctxF = new Ctx();
             ctxF.docName = ctx.docName;
             documentXml = documentXml(result, ctxF);
@@ -10636,7 +10666,20 @@ public final class DocxWriter {
             // w:line. `before + line` still equals spacerTw to the twip, so a reader that honours
             // both (Word, LibreOffice) lays the identical page and cannot regress; only what
             // Google draws changes, and it can only grow.
-            if (spendTw > 0) {
+            if (spacerAutoOk && spacerTw > SPACER_AUTO_LINE_TW) {
+                // ATTEMPT 114: the remainder in an AUTO line, the whole rest in w:before. Google
+                // charges an exact line max(2.65 pt, 2.29 x declared) and an auto line
+                // (w:line/240) x 2.65 with no floor, so the 2.65 pt floor IS the excess; LO lays
+                // the sz=2 paragraph's natural 1.35 pt box either way. before + line = spacerTw.
+                int autoBefore = spacerTw - SPACER_AUTO_LINE_TW;
+                sb.append("<w:p><w:pPr><w:snapToGrid w:val=\"0\"/>")
+                        .append("<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\"")
+                        .append(autoBefore)
+                        .append("\" w:after=\"0\" w:line=\"")
+                        .append(SPACER_AUTO_LINE_TW)
+                        .append("\" w:lineRule=\"auto\"/><w:rPr><w:sz w:val=\"2\"/></w:rPr></w:pPr></w:p>");
+                ctx.spacerSplitTw += autoBefore;
+            } else if (spendTw > 0) {
                 // ATTEMPT 91: on a document whose shapes are all hairlines and a spacer whose gap
                 // exceeds SPACER_FOLD_MIN_TW the whole gap goes into w:before (Google charges
                 // w:before 1:1 and an exact line at 1.49x).

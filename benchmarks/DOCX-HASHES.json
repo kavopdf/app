@@ -76,7 +76,7 @@
 "35_four_typefaces_one_page": "10b2f9ecc018648bea729b7db98710ee16f0797e62b7990c2cd16db41e593abe",
 "360_restaurant_menu": "89ba1c215633e11fba178998dd93964fd9b7bfcb8935ce3cdc0ffd6130278073",
 "361_product_catalogue_grid": "4d109461220af32e4f25ca3ad9cf4241ff93243ef9f8e59d5c2902676733b0e6",
-"362_price_list_dense": "c8fbbbd82eed05ebe907215560cfd610e7ce2ed09814c84314232a6abc8f50b4",
+"362_price_list_dense": "153c038a6ec58977927a873bb6253da4a49859e8ead6732b3fd52ccd9a4ac954",
 "363_warranty_card": "c71269be1ce30373d1fe769301300cf177e46cb7a02e58b1de77102d367faa95",
 "364_event_ticket": "0c47d2c9a467acef8a30d71ddc4c8f0aa96688543775ae8dd1700c65f53b3e5f",
 "365_recipe_card": "d090ff488826c3075b3c4c5453e25d6b68c619710e4ae0305d29a9d084b70645",
@@ -154,7 +154,7 @@
 "73_marksheet_subject_marks_grade": "eb8fd8d61ee318b301b4bc3999f4f971cf8425c8f0f39eb2c9d2291e62f6c8d7",
 "74_balance_sheet_indented_subitems": "bc0f25d9b20deff252040e700cb65a0fe50dd6415833243db2de6c4c2d2ca58f",
 "75_merged_header_cell_three_columns": "ad188dae76ea171607d631acd73c8f5595fc9d9590e80b07c1153396902bb726",
-"76_devanagari_table": "8fb9381d033165a03562cc7c078c938aaf77595c06433bb3854d0dcbd353c082",
+"76_devanagari_table": "32f0e26c296bc1e0d5adb0327242d746ebfd79eceeaca0bbdc875d2308454975",
 "77_arabic_rtl_document": "fb7d11c542c30e64641df430996f4a7f9b93267f19dac3e3bfda74298ead3fc7",
 "78_mixed_english_devanagari_line": "16b26248690965bc53b15344c217bb4eb198b6c84e3de9d4934819a640bfce4e",
 "79_inr_indian_digit_grouping_table": "44c56701ba86ede25458278e561ce4ce3f36a651757e421157ff29254424dfc5",
@@ -245,5 +245,5 @@
 "two-tables-stacked-with-no-gap": "b97ffc814bbde77057a110522399f9a5133aed3cccea1858e54cb51b576dd386",
 "very-long-single-column-table": "8dbc9f5fa13bd8fdf5b2b511b2c493c36fe060329b128c4cbccf4244bf06c94f"
 },
-"at": "2027-01-01T05:18:34"
+"at": "2027-01-01T05:44:17"
 }

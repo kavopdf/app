@@ -12,10 +12,10 @@ that cannot work.
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
 | images-mostly-missing | 1 | 68.2% | Prakashan_Print_Fidelity_Handbook 68.2%@5 p9 |
-| rules-not-tables | 11 | 219.0% | boq-horizontal-rules-only 49.7%@5 p1 |
+| rules-not-tables | 11 | 218.7% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 21 | 267.0% | 66_two_col_footnotes_bottom 65.6%@5 p1 |
 | annotations-present | 1 | 38.5% | 600_reviewed_invoice_with_annotati 38.5%@5 p1 |
-| none-identified | 127 | 2884.3% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 127 | 2855.7% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -54,7 +54,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | bank-statement-horizontal-rules-on | 47.74 | 0.0 | 0.0 | 0.0 | 0.0% |
 | academic-paper-ieee-2col-abstract | 47.58 | -0.7 | -3.0 | 2.0 | 4.0% |
 | text-held-twice-shadow-text | 46.33 | 0.0 | -2.4 | 3.0 | 7.0% |
-| journal-2col-with-footnotes | 45.94 | 0.0 | -11.5 | 11.0 | 9.0% |
+| delivery-challan | 43.86 | 0.0 | -3.8 | 0.0 | 0.0% |
 
 
 ## images-mostly-missing (1 documents)
@@ -71,7 +71,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | bank-statement-horizontal-rules-on | 47.74 | 1 | 0 | 0 | 2903 | 2918 | 39 | 0 |
 | checkbox-ticked-06 | 34.88 | 1 | 0 | 0 | 632 | 625 | 30 | 0 |
 | 394_map_with_legend | 25.06 | 1 | 0 | 0 | 262 | 247 | 25 | 0 |
-| admission-form-labels-left-boxes-r | 20.96 | 1 | 0 | 0 | 1174 | 1146 | 26 | 0 |
+| admission-form-labels-left-boxes-r | 20.69 | 1 | 0 | 0 | 1174 | 1146 | 26 | 0 |
 | 391_survey_questionnaire_grid | 17.98 | 1 | 0 | 0 | 556 | 562 | 81 | 0 |
 | 382_architecture_diagram | 9.88 | 1 | 0 | 0 | 382 | 365 | 34 | 0 |
 | 46_chart_coloured_labels_body_text | 7.3 | 1 | 0 | 0 | 895 | 807 | 24 | 0 |
@@ -139,5 +139,5 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | legal-pleading-us-01 | 50.48 | 1 | 0 | 0 | 3303 | 3235 | 8 | 4 |
 | 34_monospace_document | 49.66 | 1 | 0 | 0 | 1657 | 1555 | 2 | 0 |
 | text-held-twice-shadow-text | 46.33 | 1 | 0 | 0 | 2165 | 2122 | 16 | 28 |
-| journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4308 | 2 | 0 |
+| delivery-challan | 43.86 | 1 | 0 | 0 | 1432 | 1256 | 26 | 56 |
 | ... 102 more | | | | | | | | |
