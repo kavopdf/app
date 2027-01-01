@@ -15809,3 +15809,4 @@
 {"t": 1798792549.6523304, "ist": "14:05:49", "ev": "beat", "d": "Stage C: instrumenting 334_patent_document auto-pass; 334 levers 107/111 refuted, looking at 417 next"}
 {"t": 1798792568.1040387, "ist": "14:06:08", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1798792591.7426612, "ist": "14:06:31", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1798792601.718744, "ist": "14:06:41", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
