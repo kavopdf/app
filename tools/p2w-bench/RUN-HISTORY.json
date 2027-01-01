@@ -1,27 +1,6 @@
 [
  {
   "agents": [
-   "18_dA-03",
-   "18_dB-03"
-  ],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "22:17",
-  "ended_ts": 1798476430.8811407,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "21:02",
-  "started_ts": 1798471930.1166284,
-  "ended_how": "released the slot itself",
-  "ended_source": "its own release",
-  "duration_min": 75.0,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "18_dA-04",
    "18_dB-04"
   ],
@@ -1201,5 +1180,31 @@
   "duration_min": 39.7,
   "produced_nothing": true,
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+ },
+ {
+  "agents": [
+   "18_dA-07",
+   "18_dB-05"
+  ],
+  "attempts": 1,
+  "class": "18_displacement",
+  "counted": [
+   [
+    "18_displacement",
+    3
+   ]
+  ],
+  "docs_improved": 3,
+  "ended": "(never)",
+  "ended_ts": 1798780393.0445974,
+  "kept": 1,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "10:03",
+  "started_ts": 1798777985.2549458,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 40.1,
+  "produced_nothing": false
  }
 ]
