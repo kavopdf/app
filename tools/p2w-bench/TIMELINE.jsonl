@@ -15146,3 +15146,4 @@
 {"t": 1798767691.713473, "ist": "07:11:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798767698.7304685, "ist": "07:11:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798767849.8053553, "ist": "07:14:09", "ev": "beat", "d": "attempt 111: DejaVuSans auto box, w:line<=240 ceiling; building"}
+{"t": 1798767875.7900167, "ist": "07:14:35", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
