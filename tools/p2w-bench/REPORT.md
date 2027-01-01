@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 19:55 → running IST · 29 min**
+**01 Jan 2027 · slot 19:55 → 20:30 IST · 34 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 552 min |
+| Age of that measurement | 557 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,10 +30,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.1 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (123 h ago) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.41%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -42,7 +42,12 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 20:29 | **lead** | 0/None | attempt 121 (1 Jan, this run): DIAGNOSIS ONLY, two sub-agent readings, no engine change. (A) 417_rotate180_and_mirrored is NOT a rotated/mirrored reading-frame defect: the docx emits both pages' lines in the source's reading order at the source's pitch (cumulative w:before+w:line 62.00/102.00/120.00 |
 
 ## Why nothing moved, in this run's own words
 
@@ -77,56 +82,11 @@
 > Google clean 47 of 244, LibreOffice clean 81 of 244, refused 0 and 0 on both renderers, the
 > Stage B snapshot CLEAR, `.txt` at 243 of 244.
 
-### The run before this one said
-
->
->
->
->
-> This run made **one attempt** on 18_displacement (attempt 119) and reverted it, because it moved
-> three documents the wrong way and none the right way.
->
-> **Attempt 119 - the auto spacer line for a hairline-shape document.** Attempt 114 landed the spacer
-> auto line (`before = spacerTw - 27`, `line = 27 auto`) on documents with no `w:drawing` at all
-> (16 of 244). The fold arm already runs on 29 more documents whose shapes are all hairlines, and it
-> pays Google's exact-line floor: `before = spacerTw - 1` plus an exact hairline charged
-> `max(2.65 pt, 2.29 x declared)` = `spacerTw + 1.65 pt`, where the auto form lays `spacerTw - 1.05 pt`
-> and is LO-neutral by construction. Change: `spacerAutoOk` drops the `!contains(w:drawing) &&
-> !contains(w:pict)` clause. Built (engine `00ffaae32d26f2cc`), 244/244 reconverted, **28 of 244
-> `word/document.xml` moved**, all 28 measured in Google (release
-> `p2w-att119-spacerauto-hairline-01jan`, suffix `att119`, 28/28 scored, 0 refused): **0 checks gained,
-> 3 documents lost a check** - `boq-tender-bill-of-quantities` 59_shape_anchor,
-> `bus-timetable-station-left-times-right` 46_text_crossing_rule, `two-tables-stacked-with-no-gap`
-> 59_shape_anchor. Google clean 47 -> 47. Reverted; engine, corpus and both stores back on HEAD
-> (84eaae32edcc7944), `regress.py --check` PASS.
->
-> What it refuted: the 2.65 pt exact-line floor is **not** what those 28 documents were failing. The
-> pre-table spacer construct is real (it predicts the block shift) but removing its floor clears
-> nothing and costs 59_shape_anchor on two documents.
->
-> Two sub-agent readings were taken before the attempt and closed two leads with numbers:
->
-> 1. **The handoff's lead - "make Google honour the page-top w:before" - cannot clear any of the 45
-> solo-18 documents.** The page's first paragraph carries **w:before = 0 in 42 of 45**; the three
-> non-zero ones (417 61.35 pt, balance-sheet-and-profit-loss 38.85 pt, landscape page 2 44.0 pt)
-> have med_dy of +2.3 / -11.9 / +6.3, nowhere near their gap. The first block is always a w:p
-> direct child of w:body, never a table. 11 of the 45 are block-shifted, 15 drift, 19 other.
-> 2. **The block shift is the pre-table spacer paragraph written `w:lineRule="exact"`** (Google lays
-> it at max(2.65 pt, 2.29 x declared)): predicted +11.1 pt against med_dy +13.0 on
-> balance-sheet-two-columns-of-figures; 342_packing_list first row +11.28 predicted +10.1. On
-> annual-review-2col-uneven-columns (no spacer above the table, med_dy -4.2) the term is the
-> writer's baseline-in-line-box assumption: predicted -4.16 against -4.2 measured.
->
-> No document became clean this run. Google clean 47 of 244, LibreOffice clean 81 of 244, refused
-> 0 and 0 on both renderers, Stage B snapshot CLEAR.
-
-Accounts share 22% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 12:21** - 8.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-01 12:21** - 8.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -144,12 +104,12 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 19:55 → running · 29 min |
+| Slot window | 19:55 → 20:30 · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 54 |
+| Tool beats | 68 |
 | Longest silence | **13.1 min** — from 20:03:58, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **19 min of 27 = 69%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **23 min of 34 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -157,8 +117,8 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -173,7 +133,7 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 106 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Stage C, 18_displacement. 115 and 116 refuted the break/heading side. The lead now: Google drops the w:before of a paragraph that starts a page AND is a direct child of w:body. Corpus-wide (244 docs): 20 documents have a body-level page-start paragraph with w:before>0 and ALL 20 fail 18_displacement in Google; 7 of the 20 pass in LO (so Google-only); 2 of the 20 fail ONLY 18_displacement (417_rotate180_and_mirrored, balance-sheet-and-profit-loss). 168 other docs fail 18 for other reasons. Next attempt: make Google honour the top-of-page offset - carry it in a zero-text spacer paragraph (w:line=before, exact) with the page-start paragraph's w:before=0, or a borderless 1-cell table - then measure the 20 in Google.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Stage C, 18_displacement (115 attempts, dead). This run closed the last two open leads with numbers: 417_rotate180_and_mirrored is NOT a reading-frame defect (lines are in source reading order at source pitch, +0.11 pt; the 12.00 pt/line step is Google laying its own 1.1499 em Arial box over w:line=13 exact, and the sign flip is Google dropping page 2's page-top w:before=1227 = 61.35 pt) and 334's residue after attempt 111 is the SQUEEZE (5644 -> 5483 tw, 161 tw = 8.05 pt, minus 0.455 pt box gain and 1.38 pt drift = -6.23 pt) with no construct in the tree that reaches it. Both are in FINDINGS/18_d417-frame-01-*.md and FINDINGS/18_d334-residual-01-*.md. What would reopen the class is a construct that changes what Google LAYS for a body paragraph whose w:line is declared below Google's own face box - the box-exact arm exists (attempt 117/118) and its document scope has been searched 20 predicates deep with no separator. Do not re-run: row-pitch staircase, table spacer exact/auto line, face box, cell box, heading style, insideH->pBdr, the exact-line-box pass.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

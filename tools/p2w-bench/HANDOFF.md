@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 19:56 |
-| ended | still running |
-| how it ended | - |
+| ended | 20:29 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:40` agent landed: 18_displacement / A -> FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md
 - `14:21` attempt 113 on 18_displacement -> reverted (0/244 moved)
 - `14:21` attempt 115: pStyle dropped on page-start headings, 11 docs moved, 0 gained, 0 lost, reverted
 - `15:18` Attempt 116: found the post-pass attempt 115 left open - merge-baseline-paragraphs.py (_merge_baselines) folded the engine's one-twip page-break carrier into the previous text paragraph (7 docs: 041122, 412, 416, 417, 602, Fillable, Prakashan). Added _has_page_break as a barrier; 244/244 reconverted, 7 docxml moved, all 7 measured in Google (att116) and LO: Google 47->47, LO 81->81, 0 gained, 0 lost, 0 refused; 417 still 41/42 failing 18_displacement. Reverted; corpus and both stores restored to HEAD; regress PASS. Finding: FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:23` agent landed: 18_displacement / 417-frame -> tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md
 - `20:23` agent deployed: 18_displacement / 334-residual - what is the 6.23pt left on 334 after attempt 111, and can a docx-visible scope c
 - `20:23` agent landed: 18_displacement / 334-residual -> tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md
+- `20:29` attempt 115 on 18_displacement -> lead
 
 ## Where the rest of the state lives
 
