@@ -1,0 +1,219 @@
+{
+ "name": "302_radiology_report",
+ "status": "ok",
+ "rc": 1,
+ "at": "2027-01-01T15:52:16",
+ "docxml": "7ad0d2a9f119ce91b48a809d74b6e789bf001c73cced5b70e4e80c69f46c3930",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
+ ],
+ "want": 1,
+ "pages": 1,
+ "displacement": {
+  "med_dy": 7.7,
+  "worst_dy": 16.1,
+  "med_dx": -0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 33,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 33,
+    "n_out": 30,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 16.06,
+    "worst_over_tolerance": 7.06
+   }
+  ],
+  "n_out": 30,
+  "out_runs": [
+   {
+    "abs_pt": 16.06,
+    "dy": 16.06,
+    "size": 6.5,
+    "text": "This report is based on the images provi"
+   },
+   {
+    "abs_pt": 15.61,
+    "dy": 15.61,
+    "size": 6.5,
+    "text": "Consultant Radiologist - Reg. KMC/28411/"
+   },
+   {
+    "abs_pt": 14.85,
+    "dy": 14.85,
+    "size": 8.0,
+    "text": "Dr. A. Bhat, MD, DNB (Radiodiagnosis)"
+   },
+   {
+    "abs_pt": 14.04,
+    "dy": 14.04,
+    "size": 7.0,
+    "text": "RECOMMENDATION"
+   },
+   {
+    "abs_pt": 13.97,
+    "dy": 13.97,
+    "size": 8.5,
+    "text": "Clinical correlation with ENT opinion fo"
+   },
+   {
+    "abs_pt": 13.27,
+    "dy": 13.27,
+    "size": 8.5,
+    "text": "3. Partially empty sella - incidental."
+   },
+   {
+    "abs_pt": 12.69,
+    "dy": 12.69,
+    "size": 8.5,
+    "text": "2. Left maxillary sinusitis."
+   },
+   {
+    "abs_pt": 12.11,
+    "dy": 12.11,
+    "size": 8.5,
+    "text": "1. No acute intracranial abnormality."
+   },
+   {
+    "abs_pt": 11.79,
+    "dy": 11.79,
+    "size": 7.0,
+    "text": "IMPRESSION"
+   },
+   {
+    "abs_pt": 10.79,
+    "dy": 10.79,
+    "size": 8.5,
+    "text": "in the left maxillary sinus."
+   },
+   {
+    "abs_pt": 10.32,
+    "dy": 10.32,
+    "size": 8.5,
+    "text": "cerebellum and brainstem are unremarkabl"
+   },
+   {
+    "abs_pt": 9.84,
+    "dy": 9.84,
+    "size": 8.5,
+    "text": "system is normal in size and configurati"
+   },
+   {
+    "abs_pt": 9.44,
+    "dy": 9.44,
+    "size": 7.0,
+    "text": "FINDINGS"
+   },
+   {
+    "abs_pt": 9.37,
+    "dy": 9.37,
+    "size": 8.5,
+    "text": "The cerebral parenchyma shows normal gre"
+   },
+   {
+    "abs_pt": 8.5,
+    "dy": 8.5,
+    "size": 7.0,
+    "text": "TECHNIQUE"
+   },
+   {
+    "abs_pt": 8.43,
+    "dy": 8.43,
+    "size": 8.5,
+    "text": "Multiplanar multisequential imaging of t"
+   },
+   {
+    "abs_pt": 7.73,
+    "dy": 7.73,
+    "size": 8.5,
+    "text": "Recurrent headache for three months, no "
+   },
+   {
+    "abs_pt": 7.41,
+    "dy": 7.41,
+    "size": 7.0,
+    "text": "CLINICAL INDICATION"
+   },
+   {
+    "abs_pt": 6.66,
+    "dy": 6.66,
+    "size": 8.5,
+    "text": "Dr. Meera Krishnan"
+   },
+   {
+    "abs_pt": 6.66,
+    "dy": 6.66,
+    "size": 8.5,
+    "text": "T1, T2, FLAIR, DWI"
+   },
+   {
+    "abs_pt": 6.13,
+    "dy": 6.13,
+    "size": 8.5,
+    "text": "ANANYA RAO"
+   },
+   {
+    "abs_pt": 6.13,
+    "dy": 6.13,
+    "size": 8.5,
+    "text": "34 / F"
+   },
+   {
+    "abs_pt": 6.13,
+    "dy": 6.13,
+    "size": 8.5,
+    "text": "18-03-2024"
+   },
+   {
+    "abs_pt": 6.13,
+    "dy": 6.13,
+    "size": 8.5,
+    "text": "RAD-2024-1187"
+   },
+   {
+    "abs_pt": 4.7,
+    "dy": 4.7,
+    "size": 7.0,
+    "text": "REFERRING DOCTOR"
+   },
+   {
+    "abs_pt": 4.7,
+    "dy": 4.7,
+    "size": 7.0,
+    "text": "SEQUENCE"
+   },
+   {
+    "abs_pt": 4.16,
+    "dy": 4.16,
+    "size": 7.0,
+    "text": "PATIENT NAME"
+   },
+   {
+    "abs_pt": 4.16,
+    "dy": 4.16,
+    "size": 7.0,
+    "text": "AGE / SEX"
+   },
+   {
+    "abs_pt": 4.16,
+    "dy": 4.16,
+    "size": 7.0,
+    "text": "STUDY DATE"
+   },
+   {
+    "abs_pt": 4.16,
+    "dy": 4.16,
+    "size": 7.0,
+    "text": "ACCESSION"
+   }
+  ]
+ },
+ "engine": "84eaae32edcc7944",
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
+}

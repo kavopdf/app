@@ -16373,3 +16373,6 @@
 {"t": 1798817841.140521, "ist": "21:07:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798817848.4074657, "ist": "21:07:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798817944.6138844, "ist": "21:09:04", "ev": "beat", "d": "Stage C: reading handoff, choosing the 18_displacement construct"}
+{"t": 1798819104.065208, "ist": "21:28:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798819120.2327156, "ist": "21:28:40", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798819120.2587564, "ist": "21:28:40", "ev": "beat", "d": "pending.py: reading the pending gate"}

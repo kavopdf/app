@@ -1,0 +1,261 @@
+{
+ "name": "303_discharge_summary",
+ "status": "ok",
+ "rc": 1,
+ "at": "2027-01-01T15:52:18",
+ "docxml": "9b78086b6d0be03a5dfc079e91f25e199bcabbfc05c51270a656483fa1f804f9",
+ "passed": 46,
+ "total": 47,
+ "failed": [
+  "18_displacement"
+ ],
+ "want": 1,
+ "pages": 1,
+ "displacement": {
+  "med_dy": 9.5,
+  "worst_dy": 10.2,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 45,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 45,
+    "n_out": 37,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 10.16,
+    "worst_over_tolerance": 4.15
+   }
+  ],
+  "n_out": 37,
+  "out_runs": [
+   {
+    "abs_pt": 10.16,
+    "dy": 10.16,
+    "size": 7.0,
+    "text": "Resident Medical Officer"
+   },
+   {
+    "abs_pt": 10.16,
+    "dy": 10.16,
+    "size": 7.0,
+    "text": "Dr. Meera Krishnan, Consultant"
+   },
+   {
+    "abs_pt": 9.51,
+    "dy": 9.51,
+    "size": 8.0,
+    "text": "WARNING SIGNS: return immediately if bre"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "Medicine"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "Dose"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "Frequency"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "Duration"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "Formoterol + Budesonide inhaler"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "6 mcg/200 mcg"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "2 puffs twice daily"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "30 days"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "Tab. Montelukast + Levocetirizine"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "10/5 mg"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "0-0-1"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "15 days"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "Tab. Azithromycin"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "500 mg"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "1-0-0"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "3 days"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "Tab. Prednisolone"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "20 mg"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "1-0-0 tapering"
+   },
+   {
+    "abs_pt": 9.47,
+    "dy": 9.47,
+    "size": 8.0,
+    "text": "5 days"
+   },
+   {
+    "abs_pt": 8.88,
+    "dy": 8.88,
+    "size": 8.5,
+    "text": "Review in chest medicine OPD on 25-03-20"
+   },
+   {
+    "abs_pt": 8.56,
+    "dy": 8.56,
+    "size": 7.0,
+    "text": "FOLLOW UP"
+   },
+   {
+    "abs_pt": 8.05,
+    "dy": 8.05,
+    "size": 7.0,
+    "text": "MEDICATION ON DISCHARGE"
+   },
+   {
+    "abs_pt": 7.11,
+    "dy": 7.11,
+    "size": 7.0,
+    "text": "CONDITION AT DISCHARGE"
+   },
+   {
+    "abs_pt": 7.04,
+    "dy": 7.04,
+    "size": 8.5,
+    "text": "Afebrile, saturation 98 per cent on room"
+   },
+   {
+    "abs_pt": 6.18,
+    "dy": 6.18,
+    "size": 7.0,
+    "text": "INVESTIGATIONS"
+   },
+   {
+    "abs_pt": 6.11,
+    "dy": 6.11,
+    "size": 8.5,
+    "text": "Chest X-ray: bilateral perihilar opaciti"
+   },
+   {
+    "abs_pt": 5.18,
+    "dy": 5.18,
+    "size": 8.5,
+    "text": "for the first 24 hours. Symptoms improve"
+   },
+   {
+    "abs_pt": 4.78,
+    "dy": 4.78,
+    "size": 7.0,
+    "text": "COURSE IN HOSPITAL"
+   },
+   {
+    "abs_pt": 4.71,
+    "dy": 4.71,
+    "size": 8.5,
+    "text": "Treated with nebulised salbutamol and ip"
+   },
+   {
+    "abs_pt": 3.84,
+    "dy": 3.84,
+    "size": 7.0,
+    "text": "PRESENTING COMPLAINTS"
+   },
+   {
+    "abs_pt": 3.77,
+    "dy": 3.77,
+    "size": 8.5,
+    "text": "Breathlessness and dry cough for four da"
+   },
+   {
+    "abs_pt": 3.07,
+    "dy": 3.07,
+    "size": 8.5,
+    "text": "Acute exacerbation of bronchial asthma w"
+   },
+   {
+    "abs_pt": 2.75,
+    "dy": 2.75,
+    "size": 7.0,
+    "text": "DIAGNOSIS"
+   }
+  ]
+ },
+ "engine": "84eaae32edcc7944",
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
+}

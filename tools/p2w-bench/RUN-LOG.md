@@ -1,4 +1,3 @@
-| 26 Dec 20:01 | fixer | slot claimed - fixer running |
 | 26 Dec 21:42 | fixer | slot FORCED released - 8 frozen rows still owed; one attempt this slot (chars-missing 9/10, reverted on 6 Google page-count refusals); the other 7 rows have no untried lever recorded; see BLOCKERS entry for the 15:26 UTC sl |
 | 26 Dec 21:56 | fixer | slot claimed - fixer running |
 | 26 Dec 22:33 | fixer | slot FORCED released - no reason given |

@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 115,
+  "attempts": 116,
   "first_seen": null,
   "history": [
    {
@@ -1187,10 +1187,15 @@
     "outcome": "lead",
     "reason": "attempt 121 (1 Jan, this run): DIAGNOSIS ONLY, two sub-agent readings, no engine change. (A) 417_rotate180_and_mirrored is NOT a rotated/mirrored reading-frame defect: the docx emits both pages' lines in the source's reading order at the source's pitch (cumulative w:before+w:line 62.00/102.00/120.00/138.00 pt vs source baselines 61.89/101.89/119.89/137.89, a constant +0.11 pt); the 12.00 pt/line step is 1.1499x11 - 0.6485, Google ignoring w:line=13 exact and laying its own 1.1499 em Arial box per line, and the sign flip is Google dropping page 2's page-top w:before=1227 (61.35 pt exactly). The box-exact arm that repairs the box term was already measured on 417: Google 41/42 unchanged, LO share@5 5.50->13.06. No construct. (B) 334_patent_document's residue after attempt 111 is the SQUEEZE: solve 5644 tw, squeeze f 0.97146136 -> 5483 tw (161 tw = 8.05 pt), the auto box gives back 0.455 pt, page drift 1.38 pt -> -6.23 pt measured. No construct changes those 161 tw without the page-sum model attempt 74 refuted; the 041122 refusal IS avoidable by a docx-visible scope (source-sheet count 1, or over <= ~1000 tw) and the scope buys nothing because 334 stays at -6.23. Findings: FINDINGS/18_d417-frame-01-417-ROTATED-FRAME-IS-A-BOX-TERM-NOT-AN-ORDER-ERROR-01JAN-agent.md and FINDINGS/18_d334-residual-01-334-RESIDUAL-IS-THE-SQUEEZE-NO-CONSTRUCT-01JAN-agent.md. Google clean 47 of 244, LibreOffice 81 of 244, refused 0/0, snapshot CLEAR.",
     "total": null
+   },
+   {
+    "at": "2027-01-01 21:28",
+    "outcome": "reverted",
+    "reason": "attempt 122 (1 Jan): THE PRE-TABLE SPACER'S AUTO LINE ON THREE DRAWING-CARRYING SOLO-18 DOCUMENTS. The landed spacer-auto form (attempt 112/114) is scoped !w:drawing && !w:pict, so 44 of the 45 solo-18 documents never take it. Applied the same form as a post-pass to 303, 302 and 342 and measured all three in Google (release p2w-att122-combo-01jan, suffix att122combo): med_dy 15.0->9.5 (303), 12.6->7.7 (302), 17.4->13.4 (342); the predicted drops 5.50 and 4.92 pt matched to 0.05 pt, confirming Google's exact-line charge max(2.65 pt, 2.29 x declared) on a corpus document. 0 documents gained a check, 342 LOST 59_shape_anchor in Google AND LibreOffice (46/47 -> 45/47). REVERTED - no document gets worse. The residual is a STAIRCASE (dy 2.75->10.16 on 303, slope 1.04-1.09 on the accumulated per-face line-box excess, R2 0.974-0.992): Google lays a line at FACE_EM x size while the engine's auto construct writes before = pitch - 1.15 x size. NEXT: the pitch-exact face box with BOTH DejaVu faces (1.2153 and 1.2000) under a scope that admits an anchored document - measure on 302 first. Also refuted: the in-cell empty exact paragraph (r -0.128 with med_dy) and the claim that 303/417 store hashes are not the tree's build (0 of 244 mismatch)."
    }
   ],
   "last": "01 Jan 20:29",
-  "last_attempt": "2027-01-01T13:54Z",
+  "last_attempt": "2027-01-01T15:58Z",
   "last_engine": "0b84696d0",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -1318,7 +1323,8 @@
    "reverted",
    "reverted",
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",

@@ -1,0 +1,280 @@
+{
+ "name": "342_packing_list",
+ "status": "ok",
+ "rc": 1,
+ "at": "2027-01-01T15:52:21",
+ "docxml": "bf659c53bc6b3d6d5670221b0816ea124b3d3e07b139ed0bfd9ff16af73a3012",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
+ ],
+ "want": 1,
+ "pages": 1,
+ "displacement": {
+  "med_dy": 13.4,
+  "worst_dy": 14.5,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 51,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 51,
+    "n_out": 50,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 14.54,
+    "worst_over_tolerance": 5.93
+   }
+  ],
+  "n_out": 50,
+  "out_runs": [
+   {
+    "abs_pt": 14.54,
+    "dy": 14.54,
+    "size": 7.0,
+    "text": "that the goods are of Indian origin. The"
+   },
+   {
+    "abs_pt": 14.37,
+    "dy": 14.37,
+    "size": 7.0,
+    "text": "97-108"
+   },
+   {
+    "abs_pt": 14.37,
+    "dy": 14.37,
+    "size": 7.0,
+    "text": "Pallet, wooden 1200x1000"
+   },
+   {
+    "abs_pt": 14.37,
+    "dy": 14.37,
+    "size": 7.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 14.37,
+    "dy": 14.37,
+    "size": 7.0,
+    "text": "12"
+   },
+   {
+    "abs_pt": 14.37,
+    "dy": 14.37,
+    "size": 7.0,
+    "text": "288.00"
+   },
+   {
+    "abs_pt": 14.37,
+    "dy": 14.37,
+    "size": 7.0,
+    "text": "300.00"
+   },
+   {
+    "abs_pt": 14.37,
+    "dy": 14.37,
+    "size": 7.0,
+    "text": "120x100x15"
+   },
+   {
+    "abs_pt": 14.33,
+    "dy": 14.33,
+    "size": 7.0,
+    "text": "SHJ/4471/1-108"
+   },
+   {
+    "abs_pt": 14.19,
+    "dy": 14.19,
+    "size": 7.0,
+    "text": "We hereby declare that the particulars g"
+   },
+   {
+    "abs_pt": 14.05,
+    "dy": 14.05,
+    "size": 7.0,
+    "text": "MARKS AND NUMBERS"
+   },
+   {
+    "abs_pt": 14.05,
+    "dy": 14.05,
+    "size": 7.0,
+    "text": "DECLARATION"
+   },
+   {
+    "abs_pt": 13.87,
+    "dy": 13.87,
+    "size": 7.0,
+    "text": "73-96"
+   },
+   {
+    "abs_pt": 13.87,
+    "dy": 13.87,
+    "size": 7.0,
+    "text": "Stretch film roll"
+   },
+   {
+    "abs_pt": 13.87,
+    "dy": 13.87,
+    "size": 7.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 13.87,
+    "dy": 13.87,
+    "size": 7.0,
+    "text": "144"
+   },
+   {
+    "abs_pt": 13.87,
+    "dy": 13.87,
+    "size": 7.0,
+    "text": "216.00"
+   },
+   {
+    "abs_pt": 13.87,
+    "dy": 13.87,
+    "size": 7.0,
+    "text": "228.00"
+   },
+   {
+    "abs_pt": 13.87,
+    "dy": 13.87,
+    "size": 7.0,
+    "text": "45x45x25"
+   },
+   {
+    "abs_pt": 13.38,
+    "dy": 13.38,
+    "size": 8.0,
+    "text": "Total: 108 cartons / 1,284 units / 1,080"
+   },
+   {
+    "abs_pt": 13.37,
+    "dy": 13.37,
+    "size": 7.0,
+    "text": "41-72"
+   },
+   {
+    "abs_pt": 13.37,
+    "dy": 13.37,
+    "size": 7.0,
+    "text": "Bubble wrap roll"
+   },
+   {
+    "abs_pt": 13.37,
+    "dy": 13.37,
+    "size": 7.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 13.37,
+    "dy": 13.37,
+    "size": 7.0,
+    "text": "128"
+   },
+   {
+    "abs_pt": 13.37,
+    "dy": 13.37,
+    "size": 7.0,
+    "text": "96.00"
+   },
+   {
+    "abs_pt": 13.37,
+    "dy": 13.37,
+    "size": 7.0,
+    "text": "104.00"
+   },
+   {
+    "abs_pt": 13.37,
+    "dy": 13.37,
+    "size": 7.0,
+    "text": "50x30x30"
+   },
+   {
+    "abs_pt": 12.87,
+    "dy": 12.87,
+    "size": 7.0,
+    "text": "1-40"
+   },
+   {
+    "abs_pt": 12.87,
+    "dy": 12.87,
+    "size": 7.0,
+    "text": "Corrugated carton 5-ply"
+   },
+   {
+    "abs_pt": 12.87,
+    "dy": 12.87,
+    "size": 7.0,
+    "text": "25"
+   },
+   {
+    "abs_pt": 12.87,
+    "dy": 12.87,
+    "size": 7.0,
+    "text": "1,000"
+   },
+   {
+    "abs_pt": 12.87,
+    "dy": 12.87,
+    "size": 7.0,
+    "text": "480.00"
+   },
+   {
+    "abs_pt": 12.87,
+    "dy": 12.87,
+    "size": 7.0,
+    "text": "512.00"
+   },
+   {
+    "abs_pt": 12.87,
+    "dy": 12.87,
+    "size": 7.0,
+    "text": "60x40x40"
+   },
+   {
+    "abs_pt": 12.73,
+    "dy": 12.73,
+    "size": 7.0,
+    "text": "material."
+   },
+   {
+    "abs_pt": 11.38,
+    "dy": 11.38,
+    "size": 6.5,
+    "text": "Authorised signatory"
+   },
+   {
+    "abs_pt": 10.72,
+    "dy": 10.72,
+    "size": 7.5,
+    "text": "For Shreeji Logistics Pvt Ltd"
+   },
+   {
+    "abs_pt": 10.48,
+    "dy": 10.48,
+    "size": 7.0,
+    "text": "PUNE -> BENGALURU"
+   },
+   {
+    "abs_pt": 10.34,
+    "dy": 10.34,
+    "size": 7.0,
+    "text": "MADE IN INDIA"
+   },
+   {
+    "abs_pt": 7.21,
+    "dy": 7.21,
+    "size": 7.0,
+    "text": "Carton nos."
+   }
+  ]
+ },
+ "engine": "84eaae32edcc7944",
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
+}
