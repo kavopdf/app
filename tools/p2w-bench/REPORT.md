@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-01 05:02
+# Fixer report - 2027-01-01 06:14
 
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 05:02 → 05:55 IST · 53 min**
+**01 Jan 2027 · slot 06:14 → running IST · 1h 03m**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
 | Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 395 min |
+| Age of that measurement | 476 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.7 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (109 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (110 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
@@ -48,7 +48,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:43 | **reverted** | None/None | attempt 110 (1 Jan, this run): THE PAGE'S OWN SUM CHARGES THE ADVANCE THE READER LAYS. spacingTw() charges w:before + w:line for every top-level paragraph; a paragraph written w:line=240 lineRule=auto is charged 240 tw whatever the face and the size, while the reader lays w:before + its own box (the |
+| 07:14 | **reverted** | 0/None | attempt 111 (1 Jan, this run): THE PAGE-FIT SHAVE PAID OUT OF A PHANTOM EXCESS - the auto-line over-read, corrected at the shave decision ONLY. spacingTw() charges a paragraph written w:line=240 w:lineRule=auto as 240 twips while the reader lays the face's own box (DejaVuSans 1.215 em, DejaVuSerif 1 |
 
 ## Why nothing moved, in this run's own words
 
@@ -57,12 +57,14 @@
 ### The run before this one said
 
 >
+>
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 00:38** |
+| Measured | **2027-01-01 00:38** - 6.7 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -71,21 +73,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_417-ROTATED-FRAME-01` | Explore | 05:56 | - | not recorded |
-| `18_334-SHAVE-SQUEEZE-CHAIN-01` | Explore | 05:56 | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:02 → 05:55 · 53 min |
+| Slot window | 06:14 → running · 1h 03m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
-| Longest silence | **2.2 min** — from 05:53:10, after `attempt 110 refuted and reverted; writing the report` |
+| Tool beats | 27 |
+| Longest silence | **53.2 min** — from 06:21:12, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **2 min of 2 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **53 min of 58 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -93,7 +92,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **4 min** | `##` |
+| fix - diagnose and change the engine | **53 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
