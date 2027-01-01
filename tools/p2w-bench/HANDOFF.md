@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:43` attempt 111 on 18_displacement -> kept
 - `10:44` agent deployed: 18_displacement / A - which of the arm's four predicates excludes each of the 46 solo documents and wh
 - `10:45` agent deployed: 18_displacement / B - is 315_gazette_notification's share@5 5.21->5.71 a real fidelity loss or a sub-p
 - `12:22` agent deployed: 18_displacement / A - is there a docx-visible drawing-count predicate that admits attempt 112's gainer
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:54` agent deployed: 18_displacement / B-blockshift - what vertical quantity before the first text line accounts for the constant bloc
 - `17:54` agent landed: 18_dA-topgap-01 /  -> FINDINGS/01JAN-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md
 - `17:55` agent landed: 18_dB-blockshift-01 /  -> FINDINGS/01JAN-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md
+- `18:10` attempt 114 on 18_displacement -> reverted (0/28 moved)
 
 ## Where the rest of the state lives
 
