@@ -1,23 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 1,
-  "class": "18_displacement",
-  "docs_improved": 0,
-  "ended": "04:45",
-  "ended_ts": 1798499702.6683433,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "04:15",
-  "started_ts": 1798497905.7821622,
-  "ended_how": "released the slot itself",
-  "ended_source": "its own release",
-  "duration_min": 29.9,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
   "agents": [
    "stagA-01",
    "18_dA-09"
@@ -1203,6 +1185,27 @@
   "ended_how": "released the slot itself",
   "ended_source": "its own release",
   "duration_min": 32.1,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-08",
+   "18_dB-06"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "15:27",
+  "ended_ts": 1798797467.5603495,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "14:54",
+  "started_ts": 1798795471.4491694,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 33.3,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
