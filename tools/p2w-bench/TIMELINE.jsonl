@@ -15318,3 +15318,4 @@
 {"t": 1798775630.517776, "ist": "09:23:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798775639.959196, "ist": "09:23:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798775647.1426678, "ist": "09:24:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798777403.8579216, "ist": "09:53:23", "ev": "beat", "d": "committed the corpus cache key fix; running selfcheck"}
