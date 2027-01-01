@@ -1,40 +1,45 @@
-# P2W Fixer - Run Report
+# P2W Fixer - Run Report - 02 Jan 2027 - slot 01:00 → running IST · 33 min
 
-**02 Jan 2027 · slot 23:00 → running IST · 1h 24m**
+> **Stage C. Google clean 48 of 244, LibreOffice 81 of 244, refused 0 of 244 on both renderers, snapshot CLEAR.**
+> No engine change this run: one diagnosis attempt (126, reverted, 0 of 44 moved) and two sub-agent
+> measurements, both committed under FINDINGS.
 
-> **Stage C. Google clean 47 → 48 of 244, LibreOffice 81 of 244, refused 0 of 244 on both renderers, snapshot CLEAR.**
-> Attempt 125 LANDED: the negative-shift pitch-exact face box under a 9 pt size cap — 334_patent_document is CLEAN in Google, 0 documents worse.
-
-## The stage and the two refusal counts that decide it
+## The stage, the two refusal counts, and the class
 
 | | |
 |---|---:|
-| Stage | **C** — new document fixing |
+| Stage | **C** - new document fixing |
 | Google refused (page count) | **0 of 244** |
 | LibreOffice refused (page count) | **0 of 244** |
-| Snapshot (the gate) | **CLEAR** — 68 frozen, 0 still open, 106 deferred |
-| Google clean | **48 of 244** (was 47) |
-| LibreOffice clean | **81 of 244** (was 81) |
-| Class | 18_displacement (reopened this run, since classpick named it the only class that can pass the 56 ceiling) |
+| Snapshot (the gate) | **CLEAR** - 68 frozen, 0 still open, 105 deferred |
+| Google clean | **48 of 244** (unchanged) |
+| LibreOffice clean | **81 of 244** (unchanged) |
+| Class worked | 18_displacement (classpick's suggestion; 187 documents, 44 one check from clean) |
+| Patches in hand / landed | none built / none landed |
+| Rows closed | none (no frozen row was open) |
+| Attempts | 1 - attempt 126 on 18_displacement, reverted, 0 of 44 moved |
+| Sub-agents | 2 (solo18-levers-01, wline-auto-01) - both reading, neither edited the engine |
 
-## Patches in hand, and which one landed
+## What the two sub-agents found
 
-| # | what | outcome |
-|---|---|---|
-| 124 | two-sided `faceBoxShiftTw` (`Math.abs(...) >= 4`) — the DejaVuSans direction | **measured, then REVERTED** |
-| 125 | the same, scoped: negative shift only when the document's tallest `w:sz` ≤ 9 pt | **LANDED** (commit c27ea517d, engine 67b6838169db6e7a) |
+**(A) Google HONOURS `w:line` under `w:lineRule="auto"`** - the engine's comment says it ignores it.
+Measured on a Google render over 7 `w:line` values x 2 faces x 2 sizes: `pitch = (w:line/240) x r_face x
+size`, ratio 1.00000 at every point (DejaVuSans 11 pt 13.3687 pt at 240, 14.0928 at 253; Arial 11 pt
+12.6489 -> 13.3341). What Google ignores is `w:line` under `exact`. LibreOffice: `pitch =
+(floor(w:line*100/240)/100) x base`. Consequence: the Google/LibreOffice box gap (1.2153 vs 1.1641 em)
+cannot be closed with `w:line` - `(L/240)*r_g > pct*r_lo` for every L - so attempt 124's refusal stands.
 
-**Attempt 124** (engine accb05f18911e9a9): 10 of 244 word/document.xml moved, all 10 measured in Google and LibreOffice. Google clean 47 → 48 (334 cleared, n_out 2 → 0) but the pixel table deepened the debt on four documents — 302_radiology_report 1.75 → 6.44 (share5 0.00 → 6.44, it was pixel-perfect), 315 5.71 → 6.11, 340 27.67 → 27.69, 350 58.84 → 63.81 — and 302 lost its LibreOffice clean. `regress.py --stamp --only docx` refused; reverted under OWNERSHIP 4d (engine, corpus and benchmarks restored, `regress.py --check` PASS).
+**(B) On the 44 solo `18_displacement` documents neither lever alone clears any of them** - spacer
+charge alone 0 of 44, face-box drift alone 0 of 44, both together 2 (`303_discharge_summary`, med_dy
+15.0 = 7.90 + 7.90; `370_offer_letter`, 9.1 = 7.33 + 2.17). The drift is exactly zero on 32 of 44.
+Both levers' measured scopes each exclude 303 (face box: tallest `w:sz` <= 9 pt, 303's is 13 pt; spacer
+auto line: no drawing, 303 carries one).
 
-**Attempt 125** (engine 67b6838169db6e7a): the sub-agent census of the 10 moved documents found one docx-visible bound that admits 334 and excludes all four losers — tallest written `w:sz` ≤ 9 pt (334: 9.0; losers 12/14/11/10). `faceBoxNegOk = autoBoxFaceDocOk && tallestWrittenPt ≤ 9 pt`; `faceBoxOn = … && (shift ≥ 4 || (faceBoxNegOk && shift ≤ −4))`. 3 of 244 word/document.xml moved: 334_patent_document, 382_architecture_diagram, 394_map_with_legend, all three measured in Google and LibreOffice (release p2w-att125-faceboxneg9-01jan, suffix att125neg9): 334 Google 42/42 CLEAN; 382 and 394 unchanged in checks and in share@5. docx table rescored 243/243 on the tree engine, rank.py published, `regress.py --stamp --only docx` — no document joined or deepened the debt, `regress.py --check` PASS, txt gate PASS.
+---
 
-## Rows closed, attempts, and what remains
+# P2W Fixer - Run Report
 
-- Attempts this run: **2** on `18_displacement` (124 reverted, 125 kept). No Stage B frozen row was open (snapshot CLEAR).
-- Documents moved: 13 word/document.xml builds measured (10 for 124, 3 for 125); one document became clean (334_patent_document).
-- Sub-agents: **2**, both reading questions, neither edited the engine. (A) the attempt-124 predicate census — 58 docx-visible features, 5090 admission sets; found the ≤9 pt bound and proved no predicate on the construct's own terms separates the losers (315 worse and 363 better received the identical change). (B) whether one `w:spacing` triple can be pitch-exact for both readers — no: under `auto` the charges are equal only at L=0, under `exact` only at 9.87654 pt (not a half point); the closest is `atLeast` with `w:line ≈ 230` at 10 pt, 0.006 pt/line short in Google instead of 0.0509 em.
-- Remains: 196 documents still fail at least one check in Google; 44 of them are one check from clean. The 9 pt cap is an empirical scope, not a proof — the next run should look for the structural reason 302 (0.00 → 6.44) and 350 pay the LO lift while 334 does not.
-
+**02 Jan 2027 · slot 01:00 → running IST · 33 min**
 
 
 ## Clean count
@@ -44,7 +49,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 6 min |
+| Age of that measurement | 75 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -61,10 +66,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 12.1 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_dB-lolift-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dlevers-01, 18_dwline-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (127 h ago) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (128 h ago) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -73,21 +78,40 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:21 | **kept** | None/None | attempt 125 (1 Jan, this run): THE NEGATIVE-SHIFT FACE BOX UNDER A 9 PT SIZE CAP - LANDED. Attempt 124 (two-sided faceBoxShiftTw) cleared 334 in Google but deepened the pixel debt on 302/315/340/350 and was reverted. Sub-agent census of the 10 moved documents found one docx-visible bound that separa |
-| 23:50 | **reverted** | None/None | attempt 124 (1 Jan, this run): THE TWO-SIDED PITCH-EXACT FACE BOX. faceBoxOn's one-sided faceBoxShiftTw >= 4 can never admit a face whose Google box is larger than HEAD's 1.15 em (DejaVuSans 1.215, shift -11 tw at 8.5 pt); made it Math.abs(...) >= 4 at both call sites. Engine accb05f18911e9a9, 244/2 |
+| 01:27 | **reverted** | 0/44 | attempt 126 (2 Jan, this run): DIAGNOSIS ONLY, two sub-agent measurements, no engine change. (A) GOOGLE HONOURS w:line UNDER lineRule=auto: measured on a Google render (Drive upload -> convert -> PDF export -> PyMuPDF baselines), pitch = (w:line/240) x r_face x size, ratio 1.00000 at 7 w:line values |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> No engine change was built this run. The two levers that could move the 44 solo `18_displacement`
+> documents were each measured this run and each is blocked by a measured wall:
+>
+> 1. **The pitch-exact face box** (the DejaVuSans/DejaVuSerif direction of `faceBoxShiftTw`) cannot be
+>    widened past the 9 pt size cap that attempt 125 landed: its Google gain is exact pitch, but
+>    LibreOffice's box is the smaller one (1.1641 em against Google's 1.2153), so every rewritten line
+>    rises in LibreOffice. This run measured that the gap CANNOT be closed with `w:line`: Google honours
+>    `w:line` under `lineRule="auto"` exactly and linearly (ratio 1.00000 at 7 values x 2 faces x 2
+>    sizes), and LibreOffice truncates the same multiple to a whole percent, so `(L/240)*r_g` is greater
+>    than `pct*r_lo` for every L. The construct can be made LO-cheaper, never LO-free.
+> 2. **The spacer charge** (an exact line is charged max(2.65 pt, 2.29 x declared)) is already an auto
+>    line on the 16 drawing-free documents (attempt 114, landed); widening it to drawing-carrying
+>    documents lost 59_shape_anchor on 22 documents in attempt 112 and the one docx-visible predicate
+>    proposed to separate them (the sub-agent of attempt 112) admits a known loser and refuses a known gainer.
+>
+> And on the 44 documents themselves the two levers were decomposed this run: spacer charge alone clears
+> 0 of 44, face-box drift alone clears 0 of 44, both together clear 2 (`303_discharge_summary`,
+> `370_offer_letter`) - and both levers' current scopes each exclude 303 (tallest w:sz 13 pt > 9 pt; the
+> document carries a drawing). So a single-lever arm cannot move this class at all, and the arm that
+> could (both levers, one scope) has no docx-visible predicate yet.
 
 ### The run before this one said
 
+>
+>
 > Stage C, class `18_displacement`. Google refused 0 of 244, LibreOffice refused 0 of 244, `snapshot.py`
 > CLEAR, Google clean 47 of 244 / LibreOffice 81. The gate hands out `18_displacement` - dead by the
 > ledger (117 recorded attempts) but the only class in the .docx half with a document its check alone
@@ -122,11 +146,13 @@
 > honest about that. Building it is the next run's first job, and the guard is the part that has never
 > been tried.
 
+Accounts share 16% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 12:21** - 12.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-02 01:22** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -137,19 +163,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-predicate-02` | does any docx-visible predicate separate attempt 124 | 00:23 | 00:24 | 1 min |
-| `18_dB-lolift-01` | is there a w:spacing triple that is pitch-exact for  | 00:24 | 00:24 | not recorded |
+| `18_dlevers-01` | which of the 44 solo 18_displacement documents each  | 01:32 | 01:33 | 1 min |
+| `18_dwline-01` | does Google honour w:line under lineRule=auto, and c | 01:32 | 01:33 | 1 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:00 → running · 1h 24m |
+| Slot window | 01:00 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 125 |
-| Longest silence | **21.9 min** — from 23:49:52, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **52 min of 83 = 63%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 66 |
+| Longest silence | **19.5 min** — from 01:07:16, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **22 min of 33 = 68%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -157,16 +183,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
-| build - compiling the engine | **17 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **53 min** | `###############` |
-| other - not attributed to a tool | **2 min** | `#` |
-
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
-
-- `stage C, reopening 18_displacement, prepping pod`
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 221 to go`
+| setup - claim, housekeeping, reading the gate | **11 min** | `########` |
+| fix - diagnose and change the engine | **19 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -181,9 +199,11 @@ The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 105 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Take the pitch-exact face box with BOTH DejaVu faces (1.2153 and 1.2000 - attempt 113 left DejaVuSerif out) under a scope that admits an anchored document, and measure it on 302_radiology_report FIRST (2 anchors, 30 of 33 runs out, worst/tol 7.06) - the cost to watch is that every paragraph top moves by (r_face - 1.15) x size against the anchored shapes, which is the 59_shape_anchor rock that killed attempts 112, 117 and 119. Do NOT re-run: the pre-table spacer auto line on drawing-carrying documents (this attempt, measured), the in-cell empty exact paragraph (r -0.128), the exact-line-box pass (linebox.py rewrites 0 paragraphs on 303/302/342 - their flow paragraphs are lineRule=auto).
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. An arm that moves this class must clear BOTH levers on the same document, and both current scopes exclude 303: the face box needs faceBoxNegOk (tallest w:sz <= 9 pt, 303's tallest is 13 pt) and the spacer auto line needs no drawing (303 carries one). 303 and 370 are the two documents the two levers together would clean - read FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md for the per-run model before building anything. Do NOT build a w:line compensation for the LO box (measured impossible, FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md); DO treat the widgetAuto() comment ('Google ignores w:line') as false - its Google error is measured at <= 1.15 pt per document on the 16 solo docs that use it, so it is not this class's lever.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

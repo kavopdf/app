@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-predicate-01",
-   "class": "18_displacement",
-   "angle": "A-predicate",
-   "question": "does a docx-visible predicate separate the winners of the attempt-107 auto-line over-read lever from its 5 refusing and 3 check-losing documents?",
-   "expected": "a boolean predicate with its admission count, or none",
-   "deployed": "09:55",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-ATT107-LEVER-NO-DOCX-VISIBLE-PREDICATE-01JAN-agent.md",
-   "deployed_at": "2027-01-01T09:55",
-   "landed_at": "2027-01-01T09:56"
-  },
-  {
-   "id": "pipeconvert-cache-01",
-   "class": "pipeline",
-   "angle": "convert-cache",
-   "question": "is the corpus conversion cache keyed on the .docx content, or can it serve a document this engine did not write?",
-   "expected": "real defect with the fix, or not a defect",
-   "deployed": "09:55",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-CONVERT-CACHE-IS-KEYED-ON-THE-DOCX-SIZE-01JAN-agent.md",
-   "deployed_at": "2027-01-01T09:55",
-   "landed_at": "2027-01-01T09:56"
-  },
-  {
    "id": "18_dA-07",
    "class": "18_displacement",
    "angle": "A",
@@ -279,6 +255,30 @@
    "finding": "FINDINGS/01JAN-ATT125-NEGATIVE-SHIFT-FACEBOX-UNDER-9PT-CAP-LANDED-01JAN-fixer.md",
    "deployed_at": "2027-01-02T00:24",
    "landed_at": "2027-01-02T00:24"
+  },
+  {
+   "id": "18_dlevers-01",
+   "class": "18_displacement",
+   "angle": "levers",
+   "question": "which of the 44 solo 18_displacement documents each lever (exact-line spacer charge / per-face line-box drift) alone can clean",
+   "expected": "20:20",
+   "deployed": "01:32",
+   "status": "landed",
+   "finding": "FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md",
+   "deployed_at": "2027-01-02T01:32",
+   "landed_at": "2027-01-02T01:33"
+  },
+  {
+   "id": "18_dwline-01",
+   "class": "18_displacement",
+   "angle": "wline",
+   "question": "does Google honour w:line under lineRule=auto, and can it close the Google/LibreOffice box gap",
+   "expected": "20:22",
+   "deployed": "01:32",
+   "status": "landed",
+   "finding": "FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md",
+   "deployed_at": "2027-01-02T01:32",
+   "landed_at": "2027-01-02T01:33"
   }
  ],
  "context": "Stage C, class 18_displacement. Google clean 48 of 244, LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. This run: no engine change; two sub-agent measurements. (A) GOOGLE HONOURS w:line UNDER lineRule=auto - pitch = (w:line/240) x r_face x size, exact (ratio 1.00000 over 7 w:line values x 2 faces x 2 sizes); the engine's comment that Google ignores w:line under auto is WRONG (it ignores it only under exact). LibreOffice truncates the multiple to a whole percent: pitch = (floor(w:line*100/240)/100) x base. Consequence: the Google/LO box gap (1.2153 vs 1.1641) can NEVER be closed with w:line - (L/240)*r_g > pct*r_lo for every L - so attempt 124's refusal stands and the face box can only be made LO-cheaper, never LO-free. (B) On the 44 solo 18_displacement documents neither lever alone clears ONE of them: spacer charge alone 0/44, face-box drift alone 0/44, both together 2 (303_discharge_summary 15.0 = 7.90 spacer + 7.90 drift; 370_offer_letter 9.1 = 7.33 + 2.17). The drift is exactly zero on 32 of 44 (Arial/TNR/Courier body faces). The binding clause on most of the class is the tail (worst_here > 2.0), not the count.",
@@ -395,22 +395,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. An arm that moves this class must clear BOTH levers on the same document, and both current scopes exclude 303: the face box needs faceBoxNegOk (tallest w:sz <= 9 pt, 303's tallest is 13 pt) and the spacer auto line needs no drawing (303 carries one). 303 and 370 are the two documents the two levers together would clean - read FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md for the per-run model before building anything. Do NOT build a w:line compensation for the LO box (measured impossible, FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md); DO treat the widgetAuto() comment ('Google ignores w:line') as false - its Google error is measured at <= 1.15 pt per document on the 16 solo docs that use it, so it is not this class's lever.",
  "next_class": "",
  "notes": [
-  {
-   "at": "04:35",
-   "text": "agent deployed: 18_displacement / linebox-em - what is Google's line box em per substituted face and size (50 cells, 6-20 pt)"
-  },
-  {
-   "at": "04:35",
-   "text": "agent deployed: 18_displacement / 303-residual - which lines still carry a vertical error in the arm render and why"
-  },
-  {
-   "at": "04:35",
-   "text": "agent landed: 18_displacement / linebox-em -> tools/p2w-bench/FINDINGS/01JAN-18_DISPLACEMENT-ATT109-AUTO-BOX-DEJAVUSANS-FLOOR-DROPPED-REFUTED-01JAN-fixer.md"
-  },
-  {
-   "at": "04:35",
-   "text": "agent landed: 18_displacement / 303-residual -> tools/p2w-bench/FINDINGS/01JAN-18_DISPLACEMENT-ATT109-AUTO-BOX-DEJAVUSANS-FLOOR-DROPPED-REFUTED-01JAN-fixer.md"
-  },
   {
    "at": "08:57",
    "text": "attempt 111 on 18_displacement -> reverted"
@@ -634,6 +618,22 @@
   {
    "at": "01:28",
    "text": "attempt 126: diagnosis only, two findings committed (Google honours w:line under auto; neither lever alone clears any of the 44 solo docs)"
+  },
+  {
+   "at": "01:32",
+   "text": "agent deployed: 18_displacement / levers - which of the 44 solo 18_displacement documents each lever (exact-line spacer cha"
+  },
+  {
+   "at": "01:32",
+   "text": "agent deployed: 18_displacement / wline - does Google honour w:line under lineRule=auto, and can it close the Google/Libre"
+  },
+  {
+   "at": "01:33",
+   "text": "agent landed: 18_dlevers-01 /  -> FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md"
+  },
+  {
+   "at": "01:33",
+   "text": "agent landed: 18_dwline-01 /  -> FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md"
   }
  ],
  "plan": "",
