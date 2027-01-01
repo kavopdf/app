@@ -284,11 +284,6 @@
  "context": "Stage C, class 18_displacement. Google clean 48 of 244, LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. This run: no engine change; two sub-agent measurements. (A) GOOGLE HONOURS w:line UNDER lineRule=auto - pitch = (w:line/240) x r_face x size, exact (ratio 1.00000 over 7 w:line values x 2 faces x 2 sizes); the engine's comment that Google ignores w:line under auto is WRONG (it ignores it only under exact). LibreOffice truncates the multiple to a whole percent: pitch = (floor(w:line*100/240)/100) x base. Consequence: the Google/LO box gap (1.2153 vs 1.1641) can NEVER be closed with w:line - (L/240)*r_g > pct*r_lo for every L - so attempt 124's refusal stands and the face box can only be made LO-cheaper, never LO-free. (B) On the 44 solo 18_displacement documents neither lever alone clears ONE of them: spacer charge alone 0/44, face-box drift alone 0/44, both together 2 (303_discharge_summary 15.0 = 7.90 spacer + 7.90 drift; 370_offer_letter 9.1 = 7.33 + 2.17). The drift is exactly zero on 32 of 44 (Arial/TNR/Courier body faces). The binding clause on most of the class is the tail (worst_here > 2.0), not the count.",
  "history": [
   {
-   "at": "04:43",
-   "how": "released",
-   "plan": ""
-  },
-  {
    "at": "10:45",
    "how": "released",
    "plan": ""
@@ -380,6 +375,11 @@
   },
   {
    "at": "00:28",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "01:37",
    "how": "released",
    "plan": ""
   }
@@ -639,7 +639,7 @@
  "plan": "",
  "run": {
   "started": "01:00",
-  "ended": null,
-  "ended_how": null
+  "ended": "01:37",
+  "ended_how": "released"
  }
 }
