@@ -16634,3 +16634,19 @@
 {"t": 1798829280.5652173, "ist": "00:18:00", "ev": "beat", "d": "corpus-slice: 8 of 8 converted"}
 {"t": 1798829436.185688, "ist": "00:20:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798829450.4163017, "ist": "00:20:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798829591.9097528, "ist": "00:23:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798829619.6490803, "ist": "00:23:39", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798829621.7146208, "ist": "00:23:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798829621.73713, "ist": "00:23:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798829635.4694302, "ist": "00:23:55", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798829635.5048437, "ist": "00:23:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798829645.1241739, "ist": "00:24:05", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798829645.1528594, "ist": "00:24:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798829656.825987, "ist": "00:24:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798829656.8557303, "ist": "00:24:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798829666.5711687, "ist": "00:24:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798829666.602429, "ist": "00:24:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798829682.269435, "ist": "00:24:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798829709.9320166, "ist": "00:25:09", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798829740.7366688, "ist": "00:25:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798829768.6667209, "ist": "00:26:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

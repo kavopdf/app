@@ -1,44 +1,44 @@
-# Fixer report - 2027-01-01 21:59
+# Fixer report - 2027-01-01 23:00
 
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 21:59 → 22:40 IST · 40 min**
+**02 Jan 2027 · slot 23:00 → running IST · 1h 24m**
 
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google (every applicable check)** | **47** |
-| **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
-| Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 687 min |
-| Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
+| **Documents clean in Google (every applicable check)** | **48** |
+| **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
+| Engine the count describes | 67b6838169db6e7a |
+| Age of that measurement | 7 min |
+| Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **45** documents - one class fix finishes each outright |
+| **1 check from clean** | **44** documents - one class fix finishes each outright |
 | 2 checks from clean | 50 documents |
 | 3 or more | 102 documents |
 
 ## Progress
 
-| Check-instances passing | **9924** of 10639 (93.3%) on 244 documents |
-| Check-instances still failing | **715** |
-| Kept attempts vs documents clean | **57** classes with a kept attempt, **47** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **47** of those 47 were scored on the check code in the tree (sha1:7f52ee3e2); the other 0 carry a verdict from an older check code |
+| Check-instances passing | **9925** of 10639 (93.3%) on 244 documents |
+| Check-instances still failing | **714** |
+| Kept attempts vs documents clean | **57** classes with a kept attempt, **48** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **48** of those 48 were scored on the check code in the tree (sha1:7f52ee3e2); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 10.3 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 12.1 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_dB-lolift-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (126 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (127 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-112.41%** — mean 6.71 → 14.26 |
+| Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **47** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **48** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
@@ -48,9 +48,14 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 22:33 | **reverted** | None/None | attempt 123 (1 Jan, this run): DIAGNOSIS, two sub-agent readings, no engine change. (A) 342_packing_list's 11.28 pt offset at the table header row decomposed to 0.01 pt: six flow paragraphs above the table +7.47, the w:line=47 exact spacer +3.03, the header cell's own baseline offset inside the row  |
+| 00:21 | **kept** | None/None | attempt 125 (1 Jan, this run): THE NEGATIVE-SHIFT FACE BOX UNDER A 9 PT SIZE CAP - LANDED. Attempt 124 (two-sided faceBoxShiftTw) cleared 334 in Google but deepened the pixel debt on 302/315/340/350 and was reverted. Sub-agent census of the 10 moved documents found one docx-visible bound that separa |
+| 23:50 | **reverted** | None/None | attempt 124 (1 Jan, this run): THE TWO-SIDED PITCH-EXACT FACE BOX. faceBoxOn's one-sided faceBoxShiftTw >= 4 can never admit a face whose Google box is larger than HEAD's 1.15 em (DejaVuSans 1.215, shift -11 tw at 8.5 pt); made it Math.abs(...) >= 4 at both call sites. Engine accb05f18911e9a9, 244/2 |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Stage C, class `18_displacement`. Google refused 0 of 244, LibreOffice refused 0 of 244, `snapshot.py`
 > CLEAR, Google clean 47 of 244 / LibreOffice 81. The gate hands out `18_displacement` - dead by the
@@ -90,7 +95,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 12:21** - 10.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-01 12:21** - 12.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -101,19 +106,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-342offset-01` | where does the 11.28 pt offset at 342_packing_list's | 22:35 | 22:35 | not recorded |
-| `18_dB-stairguard-01` | is there a docx-visible predicate that admits the st | 22:35 | 22:35 | not recorded |
+| `18_dA-predicate-02` | does any docx-visible predicate separate attempt 124 | 00:23 | 00:24 | 1 min |
+| `18_dB-lolift-01` | is there a w:spacing triple that is pitch-exact for  | 00:24 | 00:24 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:59 → 22:40 · 40 min |
+| Slot window | 23:00 → running · 1h 24m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 59 |
-| Longest silence | **27.6 min** — from 22:04:30, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **30 min of 40 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 125 |
+| Longest silence | **21.9 min** — from 23:49:52, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 7 |
+| Time with no tool call | **52 min of 83 = 63%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -121,15 +126,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `################` |
-| other - not attributed to a tool | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
+| build - compiling the engine | **17 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **53 min** | `###############` |
+| other - not attributed to a tool | **2 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
-- `fixer: dead claim cleared by a new claim - ran 7 min, last heartbeat`
-- `two sub-agents landed; about to build the staircase-rung guard`
-- `fixer released`
+- `stage C, reopening 18_displacement, prepping pod`
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 221 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -142,7 +148,7 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 106 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
+**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 105 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
 READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Take the pitch-exact face box with BOTH DejaVu faces (1.2153 and 1.2000 - attempt 113 left DejaVuSerif out) under a scope that admits an anchored document, and measure it on 302_radiology_report FIRST (2 anchors, 30 of 33 runs out, worst/tol 7.06) - the cost to watch is that every paragraph top moves by (r_face - 1.15) x size against the anchored shapes, which is the 59_shape_anchor rock that killed attempts 112, 117 and 119. Do NOT re-run: the pre-table spacer auto line on drawing-carrying documents (this attempt, measured), the in-cell empty exact paragraph (r -0.128), the exact-line-box pass (linebox.py rewrites 0 paragraphs on 303/302/342 - their flow paragraphs are lineRule=auto).
 
