@@ -16560,3 +16560,4 @@
 {"t": 1798825880.6602244, "ist": "23:21:20", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
 {"t": 1798825996.2564673, "ist": "23:23:16", "ev": "beat", "d": "score-slice: slice 1 starting, 221 to go"}
 {"t": 1798826030.0004048, "ist": "23:23:50", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (2 in this pass)"}
+{"t": 1798826043.3408208, "ist": "23:24:03", "ev": "beat", "d": "p2w.py: scoring 27_two_column_left_short_txt (4 in this pass)"}
