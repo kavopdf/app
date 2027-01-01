@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 119,
+  "attempts": 120,
   "first_seen": null,
   "history": [
    {
@@ -1176,10 +1176,15 @@
     "outcome": "lead",
     "reason": "attempt 128 (2 Jan, this run): DIAGNOSIS ONLY, two sub-agent measurements, no engine change. (A) THE GOOGLE ROW-STAIRCASE CEILING IS 0 OF 44 per-row: laidTw(d) excess is 449.6 pt over 648 rows (36% of mean |dy|) but removing it per row clears none (1 by whole-document subtraction, 3 sign-aware, all upper bounds); Pearson(excess,med_dy)=0.12. (B) THE RESIDUAL IS A CONSTANT PAGE OFFSET (+5.5 pt median) PLUS A PAGE-FOOT TRAILING BLOCK (-83 to -192 pt), AND THE HUGE TAIL IS A MATCHER ARTIFACT: verify_google.py _match pairs a source run to the NEAREST unused render run of the same text, greedily, so a cell value repeated every row reports dy wrapped by whole row pitches (341_shipping_manifest INNSA 328.3 = 29.3 + 23 x 13.00). The matcher artifact is real but NOT the cause of failure: 18_dA-93 (31 Dec) proved 47 of 47 solo docs fail regardless of pairing (unique-text runs carry the failure) - do not spend a run on the matcher. NEXT RUN: the residual left is a constant whole-page offset of +5.5 pt median (IQR 0.2-13.0) on top of the staircase, plus the page-foot trailing block (-83 to -192 pt).",
     "total": 244
+   },
+   {
+    "at": "2027-01-02 04:30",
+    "outcome": "reverted",
+    "reason": "attempt 129 (2 Jan, this run): DIAGNOSIS PLUS ONE MEASURED POST-PASS ARM, nothing landed. THE FIRST PER-RUN GOOGLE RENDER OF A SOLO-18 DOCUMENT. Uploaded the tree's own insurance-policy-schedule.docx to Drive (release p2w-att129-diag-02jan), converted to a Google Doc, exported the PDF, matched all 107 source spans to their render spans (PyMuPDF). RESULT: med_dy 19.77, min -2.41 at the title, max 23.52, foot 'Page 1 of 1' -0.96 (the FOOTERGAP shave is already right on this document). THE PAGE IS NOT SHIFTED AT THE TOP: dy_first -2.41 here, -2.2..-4.8 on all 44 (sub-agent). TWO TERMS: (1) a +10.7 pt STEP at the caption->table boundary (source 6.00 pt caption baseline to first rule, render 10.67) where the paragraph between them is an EMPTY w:lineRule=exact spacer (w:before 89, w:line 39, sz 2): declared 1.95 pt, Google lays max(2.65, 2.29x1.95) = 4.47, +2.52 pt of the excess is that one paragraph; (2) THE ROWS GROW ~0.6 pt EACH: table 2 laid 18.0/19.0/20.0/18.0/20.0/19.0/18.0/20.0/19.0/19.0/19.0 = 209.0 pt against the source's 202.4 (rules read with get_drawings), table 1 93.0 against 92.0. THE EMPTY EXACT SPACER IS THE MEDIAN RESIDUAL OVER ALL 44: sum of max(2.65, 2.29d)-d over every empty exact paragraph of the built .docx has MEDIAN 9.8 pt (balance-sheet-and-profit-loss 101.23 over 39 paras, purchase-order 74.37, 306 72.81, 320 46.74, balance-sheet-two-columns 41.30, 16_right_aligned 40.87, insurance-policy-schedule 18.31 over 6) and that matches the +10.11 pt median residual the sub-agent's layout walk could not explain (844 runs). THE ARM: the engine's own spacerAutoOk form (DocxWriter.java:10688, attempt 114) is gated at :2696 to documents with no <w:drawing and no <w:pict - 39 OF THE 44 CARRY ONE, so it never reaches them. Applied that form by post-pass to insurance-policy-schedule's 3 empty sz=2 exact spacers, rendered in Google, re-read all spans: med_dy 19.77 -> 8.05, max 23.52 -> 13.32, 107 of 107 matched, 1 page either way. -11.7 pt FROM THREE PARAGRAPHS and 0 documents cleared - at 8.05 pt the page is still out of a 2.5 pt tolerance. Reproduces attempt 122 at a larger magnitude: the form is right and it is not sufficient. ALSO REFUTED: a constant at the top of the page (w:pgMar/@w:top r=-0.018 with med_dy, dy_first r=-0.129) and the uniform-shift construct (optimistic ceiling 19 of 44 by |dy-c|<=tol over the stored out_runs, but no docx-visible quantity carries c); and the page-foot gap as a 44 lever - sub-agent compiled the inFootBand shave exemption, foot line -215.5 -> -1.01 pt, clears 1 of 6 in the LibreOffice leg, predicted 0 of 44 in Google because only 2-5 of those documents' 72-196 out-runs are negative. Two sub-agents deployed. Google clean 48 of 244, LibreOffice 81 of 244, refused 0/0, snapshot CLEAR."
    }
   ],
   "last": "02 Jan 03:24",
-  "last_attempt": "2027-01-01T18:51Z",
+  "last_attempt": "2027-01-01T23:00Z",
   "last_engine": "749a18cfc",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -1314,7 +1319,8 @@
    "kept",
    "reverted",
    "lead",
-   "lead"
+   "lead",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
