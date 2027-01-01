@@ -26,7 +26,7 @@ unfinished work, not as a result.
 
 ## The picture, in the words of the run that left it
 
-> Stage C, class 18_displacement. Google clean 48 of 244, LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. This run: no engine change; two sub-agent measurements. (A) GOOGLE HONOURS w:line UNDER lineRule=auto - pitch = (w:line/240) x r_face x size, exact (ratio 1.00000 over 7 w:line values x 2 faces x 2 sizes); the engine's comment that Google ignores w:line under auto is WRONG (it ignores it only under exact). LibreOffice truncates the multiple to a whole percent: pitch = (floor(w:line*100/240)/100) x base. Consequence: the Google/LO box gap (1.2153 vs 1.1641) can NEVER be closed with w:line - (L/240)*r_g > pct*r_lo for every L - so attempt 124's refusal stands and the face box can only be made LO-cheaper, never LO-free. (B) On the 44 solo 18_displacement documents neither lever alone clears ONE of them: spacer charge alone 0/44, face-box drift alone 0/44, both together 2 (303_discharge_summary 15.0 = 7.90 spacer + 7.90 drift; 370_offer_letter 9.1 = 7.33 + 2.17). The drift is exactly zero on 32 of 44 (Arial/TNR/Courier body faces). The binding clause on most of the class is the tail (worst_here > 2.0), not the count.
+> Stage C, class 18_displacement (Google 48/244 clean, LO 81/244, refused 0/0, snapshot CLEAR). THE ROW-PITCH LAW IS NOW MEASURED: Google lays a declared w:trHeight at laidTw(d)=(round(d/15)+1)*15 (one 0.75pt bucket above the declaration); the staircase excess is 449.6 pt over 648 rows across 43 of the 44 solo-18 docs, but removing it per row clears 0 of 44 (whole-doc subtraction 1, sign-aware 3 - all upper bounds). Do NOT build a row-pitch/staircase arm. The exact-line family ceiling is 1 of 44 (303_discharge_summary). What is left, measured: a constant whole-page offset of +5.5 pt median (IQR 0.2-13.0) on top of the staircase, and a page-foot trailing block (body paragraph after the last table, 89-97% of page height) at -83 to -192 pt. The huge single-run outliers (30-566 pt) are the verify_google _match greedy nearest pairing of repeated cell text (dy wraps by whole row pitches) - already proved NOT the cause of failure (18_dA-93, 31 Dec: 47 of 47 fail regardless of pairing). Findings: FINDINGS/18_drowstair-01-ROW-STAIRCASE-CEILING-IS-0-OF-44-PER-ROW-02JAN-agent.md and FINDINGS/18_dresid-02-01-THE-RESIDUAL-IS-A-CONSTANT-OFFSET-AND-A-PAGE-FOOT-BLOCK-THE-TAIL-MAY-BE-THE-MATCHER-02JAN-agent.md
 
 ## What the next run should do first
 
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-11 | 18_displacement | A | is there a docx-visible drawing-count predicate that admits attempt 11 | 12:22 | a predicate with its admission count, or none | running |  |
-| 18_dB-10 | 18_displacement | B | does the 59_shape_anchor subject predicate (no drawing rect encloses a | 12:22 | a predicate with its admission count, or none | running |  |
 | 18_dA-01 | 18_displacement | A | which single mechanism explains the residual geometry of the 45 one-ch | 13:39 | 13:10 | running |  |
 | 18_dB-01 | 18_displacement | B | is the cell natural-line-box change tried, and where in DocxWriter wou | 13:40 | 13:20 | running |  |
 | 18_dA-08 | 18_displacement | A | what property of the page-start paragraph discriminates the 18_displac | 15:20 | 16:05 | running |  |
@@ -60,17 +58,14 @@ unfinished work, not as a result.
 | 18_dwline-01 | 18_displacement | wline | does Google honour w:line under lineRule=auto, and can it close the Go | 01:32 | 20:22 | landed | FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md |
 | 18_dA-03 | 18_displacement | A | exact-line family decomposed on bs and table-with-merged-cells to 0.1  | 02:31 | 02:12 | running |  |
 | 18_dB-03 | 18_displacement | B | CEILING of the exact-line family over the 44 solo docs: removing all t | 02:31 | 02:22 | running |  |
+| 18_drowstair-01-01 | 18_displacement | rowstair-01 | Independently quantify the Google laid-height staircase term on the 44 | 03:13 | a number: documents cleared | landed | staircase excess 449.6pt over 648 rows across 43 docs, ~36% of mean |dy|, but per-row bucket tracking clears 0 of 44; Pearson(excess,med_dy)=0.12 |
+| 18_dresid-02-01 | 18_displacement | resid-02 | Find the dominant residual term on the 44 solo-18 docs after the stair | 03:17 | the shape and the top mechanism | landed | residual = constant page offset +5.5pt median + page-foot block (-83 to -192pt); the huge tail is the greedy nearest _match pairing repeated cell text to the wrong row (dy wraps by whole row pitches: 328.3 = 29.3 + 23x13.0) |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:23` agent landed: 18_displacement / 334-residual -> tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md
-- `20:29` attempt 115 on 18_displacement -> lead
-- `21:33` agent deployed: 18_displacement / A - which declared vertical charge in the docx explains the stored med_dy on the 45 
-- `21:33` agent deployed: 18_displacement / B - what accounts for the residual dy after the pre-table spacer is put in the auto 
-- `21:33` agent landed: 18_displacement / A -> FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md
 - `21:33` agent landed: 18_displacement / B -> FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md
 - `21:35` agent landed: 18_dA-02 /  -> FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md
 - `21:35` agent landed: 18_dB-02 /  -> FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md
@@ -91,6 +86,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:30` attempt 119 on 18_displacement -> lead
 - `02:31` agent deployed: 18_displacement / A - exact-line family decomposed on bs and table-with-merged-cells to 0.1 pt (spacer
 - `02:31` agent deployed: 18_displacement / B - CEILING of the exact-line family over the 44 solo docs: removing all three terms
+- `03:13` agent deployed: 18_displacement / rowstair-01 - Independently quantify the Google laid-height staircase term on the 44 documents
+- `03:16` agent landed: 18_displacement / rowstair-01 -> staircase excess 449.6pt over 648 rows across 43 docs, ~36% of mean |dy|, but per-row bucket tracking clears 0 of 44; Pearson(excess,med_dy)=0.12
+- `03:17` agent deployed: 18_displacement / resid-02 - Find the dominant residual term on the 44 solo-18 docs after the staircase is re
+- `03:24` agent landed: 18_displacement / resid-02 -> residual = constant page offset +5.5pt median + page-foot block (-83 to -192pt); the huge tail is the greedy nearest _match pairing repeated cell text to the wrong row (dy wraps by whole row pitches: 328.3 = 29.3 + 23x13.0)
+- `03:25` attempt 119 on 18_displacement -> lead (0/244 moved)
 
 ## Where the rest of the state lives
 

@@ -1,7 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 01:54 → running IST · 37 min**
-**Stage C - new document fixing.** Google refused 0 of 244, LibreOffice refused 0 of 244, `snapshot.py` CLEAR, so the gate is open. Google clean **48** of 244, LibreOffice clean **81** of 244, both read from `gverify.py --report` on the engine in the tree. Class worked: `18_displacement` (187 documents, 44 of them one check from clean). Patch in hand: **none** - no engine change was built this run; attempt 127 is a diagnosis (two sub-agents, both committed under FINDINGS). Rows closed: 0. Refusal count unchanged at 0/0.
+**02 Jan 2027 · slot 03:00 → running IST · 27 min**
 
 
 ## Clean count
@@ -11,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 133 min |
+| Age of that measurement | 189 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +29,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (129 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (130 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
@@ -45,9 +44,53 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 02:30 | **lead** | 0/None | attempt 127 (2 Jan, this run): DIAGNOSIS ONLY, two sub-agent measurements, no engine change. (A) THE EXACT-LINE FAMILY DECOMPOSED on the two uniform-offset solo-18 documents. Google ignores w:lineRule=exact: a paragraph WITH runs is laid at r_face x size (Arial 1.1499) and an EMPTY one at max(2.65,  |
+| 03:24 | **lead** | 0/244 | attempt 128 (2 Jan, this run): DIAGNOSIS ONLY, two sub-agent measurements, no engine change. (A) THE GOOGLE ROW-STAIRCASE CEILING IS 0 OF 44 per-row: laidTw(d) excess is 449.6 pt over 648 rows (36% of mean /dy/) but removing it per row clears none (1 by whole-document subtraction, 3 sign-aware, all  |
 
 ## Why nothing moved, in this run's own words
+
+> No engine change was built this run. Attempt 128 is a diagnosis: two sub-agents (2 of 2 used), both
+> landed, both committed under FINDINGS. What they measured closes the door the 01 Jan run left open,
+> and re-confirms a door already closed.
+>
+> **1. The Google row-staircase is not the lever — its ceiling is 0 of 44.**
+>
+> `laidTw(d) = (round(d/15)+1)*15` is the height Google lays a declared `w:trHeight` at, so every
+> table row is laid one 0.75 pt bucket above its declaration. Over the 44 documents whose only failing
+> Google check is `18_displacement` that excess is **449.6 pt across 648 rows** (mean 10.2 pt a
+> document, max 34.2), about **36 % of the mean |dy|**. But removing it per row — the physically right
+> model, each run credited only the rows above it — clears **0 of the 44**. Subtracting the whole
+> document's excess from every run clears 1 (`73_marksheet_subject_marks_grade`), sign-aware clears 3;
+> both are upper bounds because the stored `out_runs` are only the top 40 by |dy| and the dy of runs
+> inside tolerance is not stored. Pearson(excess, med_dy) = 0.12; the excess is a function of row
+> count (0.96), not of how far the page moved.
+>
+> **2. The residual is a constant whole-page offset, and the huge tail is not one mechanism.**
+>
+> Position-verified (each out_run matched to its source span, unique-text anchors only): **30 of 44 are
+> ramps** (the staircase, median 0.51 pt/row against the predicted 0.67), 6 uniform, 6 scatter. After
+> the staircase the dominant term is a **constant page offset of +5.5 pt median** (IQR 0.2-13.0).
+>
+> The very large outliers (30-566 pt) are the checker pairing a repeated cell value with a different
+> row — `341_shipping_manifest`'s `INNSA` 328.3 = 29.3 + 23 x 13.00 pt. That is a real defect in
+> `verify_google.py::_match` (nearest unused render run of the same normalised text, greedy, no
+> distance gate), but it is **not** the cause of failure: the 31 Dec finding `18_dA-93` proved 47 of 47
+> solo documents fail regardless of pairing, because the failure is carried by runs whose text occurs
+> exactly once on the page. So no run should be spent on the matcher.
+>
+> **3. The genuinely worst runs sit at the foot of the page.**
+>
+> Top 5 of the 10 largest `worst_dy`: 15 of 50 runs are a trailing body-paragraph block at 89-97 % of
+> page height, in the docx the body paragraph(s) after the last table, displaced **-82.7 to -191.5 pt**
+> (negative — the docx closes the page-foot gap). None is in a header or footer, none follows a page
+> break or a drawing. 30 are the duplicate-text matcher artifact; 5 are unique-text table runs at
+> +6.5 to +14.6 pt.
+>
+> So the class is now measured to two remaining terms, both small and neither a single construct: a
+> +5.5 pt whole-page offset and a page-foot block of -83 to -192 pt on the documents whose last element
+> is a table. No engine change was built because no construct in hand addresses either at the size the
+> tolerance needs.
+
+### The run before this one said
 
 > No engine change was built this run. Both sub-agent readings are committed under FINDINGS and both
 > close a door that the last ten attempts were still pushing on.
@@ -77,9 +120,8 @@
 >
 > Both sub-agents were used (2 of 2), both returned a number, and neither was a substitute for an
 > attempt: no change in the tree, so no before/after measurement of my own.
-
-### The run before this one said
-
+>
+>
 > No engine change was built this run. The two levers that could move the 44 solo `18_displacement`
 > documents were each measured this run and each is blocked by a measured wall:
 >
@@ -139,8 +181,10 @@
 > been tried.
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 20% of their significant words - a different account (the cut is 50%).
 
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+Accounts share 21% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -157,19 +201,19 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-03` | exact-line family decomposed on bs and table-with-me | 02:31 | - | - |
-| `18_dB-03` | CEILING of the exact-line family over the 44 solo do | 02:31 | - | - |
+| `18_drowstair-01-01` | Independently quantify the Google laid-height stairc | 03:13 | 03:16 | 3 min |
+| `18_dresid-02-01` | Find the dominant residual term on the 44 solo-18 do | 03:17 | 03:24 | 7 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:54 → running · 37 min |
+| Slot window | 03:00 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 46 |
-| Longest silence | **18.1 min** — from 01:59:32, after `pending.py: reading the pending gate` |
+| Tool beats | 64 |
+| Longest silence | **7.2 min** — from 03:17:01, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **30 min of 36 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 24 = 45%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -177,10 +221,8 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
-| fix - diagnose and change the engine | **11 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `###########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **16 min** | `###############` |
+| fix - diagnose and change the engine | **7 min** | `#######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
