@@ -1,27 +1,6 @@
 [
  {
   "agents": [
-   "18_dA-10",
-   "txtA-02"
-  ],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "06:25",
-  "ended_ts": 1798505726.2514052,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "05:57",
-  "started_ts": 1798504064.2671916,
-  "ended_how": "released the slot itself",
-  "ended_source": "its own release",
-  "duration_min": 27.7,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "18_dA-11",
    "18_dB-07"
   ],
@@ -1208,5 +1187,26 @@
   "duration_min": 57.2,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dA-topgap-01",
+   "18_dB-blockshift-01"
+  ],
+  "attempts": 1,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "18:15",
+  "ended_ts": 1798807505.0346925,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "17:19",
+  "started_ts": 1798804171.9992847,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 55.6,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
