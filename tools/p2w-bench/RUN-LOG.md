@@ -1,4 +1,3 @@
-| 27 Dec 00:26 | fixer | slot FORCED released - no reason given |
 | 27 Dec 00:56 | fixer | slot claimed - fixer running |
 | 27 Dec 01:34 | fixer | slot FORCED released - no reason given |
 | 27 Dec 01:54 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 01 Jan 23:01 | fixer | slot claimed - fixer running |
 | 02 Jan 01:00 | fixer | slot claimed - fixer running |
 | 02 Jan 01:27 | fixer | attempt 18_displacement -> reverted (0/44 moved) |
+| 02 Jan 01:55 | fixer | slot claimed - fixer running |

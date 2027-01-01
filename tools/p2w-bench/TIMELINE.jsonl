@@ -16783,3 +16783,33 @@
 {"t": 1798835050.3586862, "ist": "01:54:10", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1798835066.540866, "ist": "01:54:26", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
 {"t": 1798835067.5340147, "ist": "01:54:27", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
+{"t": 1798835100.6996665, "ist": "01:55:00", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798835100.742575, "ist": "01:55:00", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798835100.768223, "ist": "01:55:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835115.458748, "ist": "01:55:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835123.2354677, "ist": "01:55:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835132.8122156, "ist": "01:55:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835140.0054755, "ist": "01:55:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835149.4681547, "ist": "01:55:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835158.925418, "ist": "01:55:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835166.0012743, "ist": "01:56:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835175.3365302, "ist": "01:56:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835182.4028971, "ist": "01:56:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835189.8793902, "ist": "01:56:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835202.0226388, "ist": "01:56:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835211.3886063, "ist": "01:56:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835218.4875753, "ist": "01:56:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835227.9165862, "ist": "01:57:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835237.259277, "ist": "01:57:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835244.3848782, "ist": "01:57:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835253.8244684, "ist": "01:57:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835260.9316602, "ist": "01:57:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835313.9754415, "ist": "01:58:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835323.3354497, "ist": "01:58:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835330.4420176, "ist": "01:58:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835339.7993143, "ist": "01:58:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835349.1158333, "ist": "01:59:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835356.210684, "ist": "01:59:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835365.533172, "ist": "01:59:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798835372.625346, "ist": "01:59:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798836459.1939428, "ist": "02:17:39", "ev": "beat", "d": "sub-agent A returned: exact-line family is the dominant term; reading its decomposition"}
