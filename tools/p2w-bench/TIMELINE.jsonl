@@ -15471,3 +15471,4 @@
 {"t": 1798782317.137186, "ist": "11:15:17", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
 {"t": 1798782329.0079243, "ist": "11:15:29", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
 {"t": 1798782342.333529, "ist": "11:15:42", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1798782354.131807, "ist": "11:15:54", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
