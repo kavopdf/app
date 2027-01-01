@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 116,
+  "attempts": 117,
   "first_seen": null,
   "history": [
    {
@@ -1192,10 +1192,15 @@
     "at": "2027-01-01 21:28",
     "outcome": "reverted",
     "reason": "attempt 122 (1 Jan): THE PRE-TABLE SPACER'S AUTO LINE ON THREE DRAWING-CARRYING SOLO-18 DOCUMENTS. The landed spacer-auto form (attempt 112/114) is scoped !w:drawing && !w:pict, so 44 of the 45 solo-18 documents never take it. Applied the same form as a post-pass to 303, 302 and 342 and measured all three in Google (release p2w-att122-combo-01jan, suffix att122combo): med_dy 15.0->9.5 (303), 12.6->7.7 (302), 17.4->13.4 (342); the predicted drops 5.50 and 4.92 pt matched to 0.05 pt, confirming Google's exact-line charge max(2.65 pt, 2.29 x declared) on a corpus document. 0 documents gained a check, 342 LOST 59_shape_anchor in Google AND LibreOffice (46/47 -> 45/47). REVERTED - no document gets worse. The residual is a STAIRCASE (dy 2.75->10.16 on 303, slope 1.04-1.09 on the accumulated per-face line-box excess, R2 0.974-0.992): Google lays a line at FACE_EM x size while the engine's auto construct writes before = pitch - 1.15 x size. NEXT: the pitch-exact face box with BOTH DejaVu faces (1.2153 and 1.2000) under a scope that admits an anchored document - measure on 302 first. Also refuted: the in-cell empty exact paragraph (r -0.128 with med_dy) and the claim that 303/417 store hashes are not the tree's build (0 of 244 mismatch)."
+   },
+   {
+    "at": "2027-01-01 22:33",
+    "outcome": "reverted",
+    "reason": "attempt 123 (1 Jan, this run): DIAGNOSIS, two sub-agent readings, no engine change. (A) 342_packing_list's 11.28 pt offset at the table header row decomposed to 0.01 pt: six flow paragraphs above the table +7.47, the w:line=47 exact spacer +3.03, the header cell's own baseline offset inside the row +0.78, page top margin 0.00 - and the 5.66 pt step from the header row to row 1 is the 0.50 pt trHeight bucket (320 -> laid 330 tw) plus 5.16 pt because the bold 7 pt header run content-drives that row to 21.66 pt against the 16.5 pt the declaration lays. The face-box term (sum (r_face-1.15)*size over the six paragraphs) is 3.35 pt of the 7.47: the residual is a substituted-face LINE BOX of 1.2946 em per line with ascent 1.054 em against DejaVuSans's 0.943 em, not the 1.2153 em the face table carries. (B) the staircase rung's per-document guard exists as a docx-visible predicate: every w:tr hRule=atLeast must declare more than its own tallest w:tc content height (slack_min > 0) - 88 of 244 documents admitted, excludes BOTH attempt-106 losers (eway-bill, purchase-order, both slack 0) and keeps BOTH gainers (bank-statement-5-pages slack 156, table-across-page-break-repeated-header slack 116); 2956 candidate predicates swept, 21 features cannot separate at any cut. NOT LANDED: no engine change was built this run - the guard is a 2-positive/2-negative separation and attempt 106 gained 2 checks and 0 documents clean, so the arm needs its own full-corpus Google+LO measurement."
    }
   ],
   "last": "01 Jan 20:29",
-  "last_attempt": "2027-01-01T15:58Z",
+  "last_attempt": "2027-01-01T17:03Z",
   "last_engine": "0b84696d0",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -1324,6 +1329,7 @@
    "reverted",
    "reverted",
    "lead",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
@@ -1432,7 +1438,7 @@
   "requeues": 0,
   "reset_at": "2026-12-31T19:00Z",
   "skipped_at": "31 Dec 21:42",
-  "state": "open",
+  "state": "skipped",
   "status": "PARKED",
   "suspect": 8,
   "why": "re-opened 2026-12-31T19:00Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T18:59Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"

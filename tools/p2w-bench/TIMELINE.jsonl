@@ -16463,3 +16463,4 @@
 {"t": 1798821260.3456054, "ist": "22:04:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798821270.8913708, "ist": "22:04:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798822925.5712702, "ist": "22:32:05", "ev": "beat", "d": "two sub-agents landed; about to build the staircase-rung guard"}
+{"t": 1798822989.406451, "ist": "22:33:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
