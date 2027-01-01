@@ -488,7 +488,7 @@ def convert_one(args):
         _rowgap(_docx)
         _linebox(_docx, src)
         if _docx_ok(_docx):
-            write_key(name[:-4], engine_now(), pdf_sig(src), os.path.getsize(_docx))
+            write_key(name[:-4], engine_now(), pdf_sig(src), _docx_key(_docx))
         return (name, True, time.time() - t0, "")
     except subprocess.TimeoutExpired:
         return (name, False, time.time() - t0, "timed out after 300 s")
@@ -1046,6 +1046,21 @@ def _docx_sig(path):
         return None
 
 
+def _docx_key(path):
+    """What the cache key records about a converted .docx: its CONTENT, not its length.
+
+    MEASURED 1 JAN 2027 (fixer, Stage D): the three write_key() sites stored
+    os.path.getsize(docx) - an int - and doc_fresh() compares an int against the size, so a
+    cached .docx overwritten by a DIFFERENT document of the same byte count was called fresh.
+    Reproduced on this pod: 02_stamp_rotated_15deg_upleft and 03_stamp_vertical_90deg are both
+    8418 bytes; copying 03 over 02 left doc_fresh("02...") True and _docx_sig 5fad11d1a239c852
+    -> c971846503d6d7ac. The .docx a measurement reads must be the bytes this engine wrote.
+    Falls back to the size only when the zip cannot be read, so a key is never written null.
+    """
+    s = _docx_sig(path)
+    return s if s else os.path.getsize(path)
+
+
 def _key_path(stem):
     return os.path.join(KEYS, stem + ".json")
 
@@ -1136,7 +1151,7 @@ def adopt_legacy(stem, src, engine, prog, since):
     sig = pdf_sig(src)
     if not sig:
         return False
-    return write_key(stem, engine, sig, os.path.getsize(docx))
+    return write_key(stem, engine, sig, _docx_key(docx))
 
 
 def _read_progress():
@@ -1213,7 +1228,7 @@ def convert_shard(args):
                 _linebox(docx, src)
             good = _docx_ok(docx)
             if good:
-                write_key(name[:-4], eng, pdf_sig(src), os.path.getsize(docx))
+                write_key(name[:-4], eng, pdf_sig(src), _docx_key(docx))
             res.append((name, good, time.time() - t0,
                         "" if good else (msg or "no .docx written")))
         return res
@@ -1226,7 +1241,7 @@ def convert_shard(args):
         shutil.rmtree(shard, ignore_errors=True)
 
 
-def build(jobs, quiet=False, batch=10, force=False):
+def build(jobs, quiet=False, batch=10, force=False, rebuild=None):
     # THE BINARY BEFORE THE CORPUS. A .docx is only evidence about the engine that compiled it,
     # and doc_fresh() can only ask the SOURCE whether that engine is still the one in the tree.
     # See engine_classes_stale() for the 05 Dec measurement this guard is owed to.
@@ -1281,8 +1296,10 @@ def build(jobs, quiet=False, batch=10, force=False):
     def _txt_old(p):
         t = os.path.join(CACHE, os.path.basename(p)[:-4] + ".txt")
         return _txt_newest <= 0.0 or not os.path.exists(t) or os.path.getmtime(t) < _txt_newest
+    _rb = set(rebuild or ())
     todo = [p for p in pdfs
-            if (force and _txt_old(p)) or not doc_fresh(os.path.basename(p)[:-4], p, eng)]
+            if (force and _txt_old(p)) or not doc_fresh(os.path.basename(p)[:-4], p, eng)
+            or os.path.basename(p)[:-4] in _rb]
     _write_progress(eng)
     done = len(pdfs) - len(todo)
     if done and not quiet:
@@ -1467,7 +1484,13 @@ def ensure(jobs, quiet=False):
             if drift:
                 print("  rebuilding: %d of %d documents in the cache are not the bytes this cache "
                       "recorded it wrote (%s)" % (len(drift), want, ", ".join(drift[:4])))
-                return build(jobs, quiet, force=True)
+                # NAMED, NOT COUNTED. force=True alone rebuilds nothing here: build()'s todo is
+                # (force and _txt_old(p)) or not doc_fresh(...), and on a warm pod the .txt are
+                # newer than the engine source (so _txt_old is False) and the drifted .docx still
+                # pass doc_fresh (same engine, same size). Measured 1 Jan 2027 by the audit agent:
+                # --ensure printed "rebuilding: 1 of 244" and then "244 converted, nothing left to
+                # do", re-wrote the stamp from the drifted file and called the cache verified.
+                return build(jobs, quiet, force=True, rebuild=drift)
             v = verify_sample(VERIFY_SAMPLE, quiet)
             if v is False:
                 print("  rebuilding: the cache is stamped %s but its documents are not that "
