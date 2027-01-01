@@ -1,4 +1,3 @@
-| 26 Dec 01:55 | fixer | slot claimed - fixer running |
 | 26 Dec 02:18 | fixer | slot FORCED released - Stage B: 12 frozen rows open, none closable by measurement and none with an untried arm (two agent audits landed); field 51_field_values measured as displacement not lost values; 0 attempts recorded |
 | 26 Dec 04:00 | fixer | slot claimed - fixer running |
 | 26 Dec 07:21 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 01 Jan 02:49 | classifier | slot claimed - classifier running |
 | 01 Jan 03:59 | fixer | slot claimed - fixer running |
 | 01 Jan 04:22 | fixer | attempt 18_displacement -> reverted (0/46 moved) |
+- 01 Jan 05:55 fixer released with 0 agent(s), fewer than the two the brief requires.

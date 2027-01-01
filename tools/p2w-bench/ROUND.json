@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798690969.6532207,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "05:56",
+        "claim": 1798759970.3946924,
+        "result": "417's rotated/mirrored frame is NOT a frame defect: the writer emits plain flow paragraphs (no drawing/txbx/rotate, the frame is carried by w:ind); the drift is 12.0 pt/line from w:line=13 exact under Google's 1.1499 em box plus a 61.35 pt lost page-top gap; no docx-visible predicate isolates it",
+        "role": "Explore",
+        "title": "18_417-ROTATED-FRAME-01"
+      },
+      {
+        "at": "05:56",
+        "claim": 1798759970.3946924,
+        "result": "the 334 squeeze/shave chain is right in every twip (baseline pitch 282.7148, extra 5644 tw, squeeze 161 tw to 5483, spacing writes 5332, shave 394 to 4938, Google advances 255.405 -> dy -25.93); no narrower construct by editing the shave or the squeeze (shave alone leaves dy -6.23 = 2.54x the 2.45 pt tolerance); shaveToFit fires on 29 of 244 and only 3 are both shaved and max-at-last",
+        "role": "Explore",
+        "title": "18_334-SHAVE-SQUEEZE-CHAIN-01"
+      }
+    ],
     "agents_for_claim": 1798759970.3946924
   },
   "fixer_engine_at_claim": "71c1c17b4",
