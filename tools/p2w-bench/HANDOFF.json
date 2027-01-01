@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-09",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "is there a docx-visible predicate separating attempt 98's 2 winners from its 3 losers",
-   "expected": "21:30",
-   "deployed": "22:00",
-   "status": "landed",
-   "finding": "none: no docx-visible predicate separates attempt 98's 2 winners from its 3 losers (w:tbl==1 admits 88 docs, incl. 6 clean and newspaper-2col which att98 hurt)",
-   "deployed_at": "2026-12-31T22:00",
-   "landed_at": "2026-12-31T22:05"
-  },
-  {
-   "id": "18_dB-04",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "can the 400-tw shave or the squeeze be scoped so 334 keeps its gap without moving the other 243",
-   "expected": "21:35",
-   "deployed": "22:01",
-   "status": "landed",
-   "finding": "no: skipping the 400-tw shave leaves 334 at -5.93 pt (2.42x tol, still fails); the squeeze is a page scalar with no per-paragraph hook; 49 of 244 docs have a top-level w:before > 2400 tw",
-   "deployed_at": "2026-12-31T22:01",
-   "landed_at": "2026-12-31T22:05"
-  },
-  {
    "id": "18_dA-10",
    "class": "18_displacement",
    "angle": "A",
@@ -273,6 +249,30 @@
    "finding": "FINDINGS/01JAN-18_dB-blockshift-01-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md",
    "deployed_at": "2027-01-01T17:54",
    "landed_at": "2027-01-01T17:55"
+  },
+  {
+   "id": "18_dA-shapeanchor-01",
+   "class": "18_displacement",
+   "angle": "A-shapeanchor",
+   "question": "why does 59_shape_anchor flip when only text moves",
+   "expected": "19:02",
+   "deployed": "19:38",
+   "status": "landed",
+   "finding": "FINDINGS/01JAN-18_dA-shapeanchor-01-59_SHAPE_ANCHOR_PASSES_BY_SILENCE_ON_AN_UNJUDGED_PAGE-01JAN-agent.md",
+   "deployed_at": "2027-01-01T19:38",
+   "landed_at": "2027-01-01T19:38"
+  },
+  {
+   "id": "18_dB-lineboxscope-01",
+   "class": "18_displacement",
+   "angle": "B-lineboxscope",
+   "question": "can a paragraph-level docx predicate separate the pass gainers from its losers",
+   "expected": "19:20",
+   "deployed": "19:40",
+   "status": "landed",
+   "finding": "FINDINGS/01JAN-18_dB-lineboxscope-01-NO-DOCX-VISIBLE-SCOPE-SEPARATES-THE-PASS-GAINERS-FROM-ITS-LOSERS-01JAN-agent.md",
+   "deployed_at": "2027-01-01T19:40",
+   "landed_at": "2027-01-01T19:40"
   }
  ],
  "context": "Stage C, 18_displacement, 0 attempts this run. Two sub-agent readings closed two leads with numbers. (A) TOP-GAP IS DEAD for the 45 solo-18 documents: the page's first paragraph carries w:before=0 in 42 of 45 (only 417 61.35 pt, balance-sheet-and-profit-loss 38.85 pt, landscape p2 44.0 pt), the first block is always a w:p direct child of w:body, and no document's med_dy is within 2 pt of its top gap - so the handoff's 'make Google honour the top-of-page offset' lead cannot clear any of the 45. (B) The 11 block-shifted solo-18 docs are NOT a page-top effect: the shift starts at the first table, and on balance-sheet-two-columns-of-figures (+13.0) and 342_packing_list (+17.4) the construct is the engine's pre-table spacer paragraph written w:lineRule=exact, which Google lays at max(2.65 pt, 2.29 x declared) - predicted +11.1 vs measured +13.0 (342 first row +11.28); on annual-review-2col-uneven-columns (no spacer above the table, -4.2) the term is the baseline-in-line-box assumption (1.138 em vs Google's box_bottom - descent), predicted -4.16 vs -4.2 measured. Attempt 112 already built the spacer construct and it loses 59_shape_anchor on 21 documents; the drawing-count predicate (ATT112) admits 6 losers for every N>0 and the 'no drawing rect encloses a text line' predicate (ATT112) also fails, so no docx-visible scope widens it. Next: the 45 solo docs use only Arial/DejaVuSans/TNR/DejaVuSerif/CourierNew/DejaVuSansMono, all already in autoBoxFaceEm except DejaVuSerif (refused for LO debt) - no face-table gain. Open: the 15 drift docs (w:line=240 auto body pitch) and the 19 other docs.",
@@ -389,22 +389,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. Stage C, 18_displacement. 115 and 116 refuted the break/heading side. The lead now: Google drops the w:before of a paragraph that starts a page AND is a direct child of w:body. Corpus-wide (244 docs): 20 documents have a body-level page-start paragraph with w:before>0 and ALL 20 fail 18_displacement in Google; 7 of the 20 pass in LO (so Google-only); 2 of the 20 fail ONLY 18_displacement (417_rotate180_and_mirrored, balance-sheet-and-profit-loss). 168 other docs fail 18 for other reasons. Next attempt: make Google honour the top-of-page offset - carry it in a zero-text spacer paragraph (w:line=before, exact) with the page-start paragraph's w:before=0, or a borderless 1-cell table - then measure the 20 in Google.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "19:55",
-   "text": "agent deployed: 18_displacement / A - can the writer compute a build-time proxy for the attempt-98 face-box predicate "
-  },
-  {
-   "at": "19:55",
-   "text": "agent deployed: 18_displacement / B - what does Google lay for an eway-bill table row (trHeight 184-380, cell before 2"
-  },
-  {
-   "at": "19:55",
-   "text": "agent landed: 18_displacement / A -> FINDINGS/ATT100-BUILDTIME-PROXY-31DEC-agent.md"
-  },
-  {
-   "at": "19:56",
-   "text": "agent landed: 18_displacement / B -> FINDINGS/ATT100-CELL-ROW-CHARGE-31DEC-agent.md"
-  },
   {
    "at": "20:13",
    "text": "attempt 99 on 18_displacement -> lead"
@@ -628,6 +612,22 @@
   {
    "at": "18:10",
    "text": "attempt 114 on 18_displacement -> reverted (0/28 moved)"
+  },
+  {
+   "at": "19:38",
+   "text": "agent deployed: 18_displacement / A-shapeanchor - why does 59_shape_anchor flip when only text moves"
+  },
+  {
+   "at": "19:38",
+   "text": "agent landed: 18_displacement / A-shapeanchor -> FINDINGS/01JAN-18_dA-shapeanchor-01-59_SHAPE_ANCHOR_PASSES_BY_SILENCE_ON_AN_UNJUDGED_PAGE-01JAN-agent.md"
+  },
+  {
+   "at": "19:40",
+   "text": "agent deployed: 18_displacement / B-lineboxscope - can a paragraph-level docx predicate separate the pass gainers from its losers"
+  },
+  {
+   "at": "19:40",
+   "text": "agent landed: 18_displacement / B-lineboxscope -> FINDINGS/01JAN-18_dB-lineboxscope-01-NO-DOCX-VISIBLE-SCOPE-SEPARATES-THE-PASS-GAINERS-FROM-ITS-LOSERS-01JAN-agent.md"
   }
  ],
  "plan": "",

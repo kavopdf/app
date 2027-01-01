@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 18:55 → running IST · 3 min**
+**01 Jan 2027 · slot 18:55 → running IST · 46 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 466 min |
+| Age of that measurement | 509 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,10 +30,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.6 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 7.4 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (122 h ago) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (123 h ago) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.41%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -44,12 +44,20 @@
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 19:24 | **reverted** | None/None | attempt 120 (1 Jan): THE BODY-FLOW SCOPE ON THE EXACT-LINE-BOX PASS. tools/p2w-bench/linebox.py gains a third switch P2W_LINEBOX_NOTABLE=1 + _in_table_cell() (counts <w:tc> open/close before the paragraph's offset) so the pass skips any paragraph inside a w:tc. Construct: attempt 118 (P2W_LINEBOX_FA |
+
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+>
+>
 > This run made **one attempt** on 18_displacement (attempt 119) and reverted it, because it moved
 > three documents the wrong way and none the right way.
 >
@@ -91,7 +99,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 12:21** - 6.7 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-01 12:21** - 7.4 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -100,17 +108,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-shapeanchor-01` | why does 59_shape_anchor flip when only text moves | 19:38 | 19:38 | not recorded |
+| `18_dB-lineboxscope-01` | can a paragraph-level docx predicate separate the pa | 19:40 | 19:40 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:55 → running · 3 min |
+| Slot window | 18:55 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 21 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 2 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 44 |
+| Longest silence | **22.1 min** — from 19:02:23, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **38 min of 44 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,7 +130,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

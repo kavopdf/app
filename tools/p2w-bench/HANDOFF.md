@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-09 | 18_displacement | A | is there a docx-visible predicate separating attempt 98's 2 winners fr | 22:00 | 21:30 | landed | none: no docx-visible predicate separates attempt 98's 2 winners from its 3 losers (w:tbl==1 admits 88 docs, incl. 6 clean and newspaper-2col which att98 hurt) |
-| 18_dB-04 | 18_displacement | B | can the 400-tw shave or the squeeze be scoped so 334 keeps its gap wit | 22:01 | 21:35 | landed | no: skipping the 400-tw shave leaves 334 at -5.93 pt (2.42x tol, still fails); the squeeze is a page scalar with no per-paragraph hook; 49 of 244 docs have a top-level w:before > 2400 tw |
 | 18_dA-10 | 18_displacement | A | auto-dominance census over the 46 solo-18 documents: 37 excluded only  | 01:44 | 01:10 | running |  |
 | 18_dB-08 | 18_displacement | B | residual cause of the 46 solo-18 documents from the gverify store: onl | 01:44 | 01:10 | running |  |
 | 18_dA-05 | 18_displacement | A | residual census of the 46 solo-18_displacement documents - which mecha | 02:33 | 02:10 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | cons-01 | constant offset cause |  |  | 17:03 |  | running |  |
 | 18_dA-topgap-01 | 18_displacement | A-topgap | does the page-top w:before on the page's first paragraph equal med_dy  | 17:54 | a census table and the count within 2 pt | landed | FINDINGS/01JAN-18_dA-topgap-01-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md |
 | 18_dB-blockshift-01 | 18_displacement | B-blockshift | what vertical quantity before the first text line accounts for the con | 17:54 | the construct and the number it predicts | landed | FINDINGS/01JAN-18_dB-blockshift-01-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md |
+| 18_dA-shapeanchor-01 | 18_displacement | A-shapeanchor | why does 59_shape_anchor flip when only text moves | 19:38 | 19:02 | landed | FINDINGS/01JAN-18_dA-shapeanchor-01-59_SHAPE_ANCHOR_PASSES_BY_SILENCE_ON_AN_UNJUDGED_PAGE-01JAN-agent.md |
+| 18_dB-lineboxscope-01 | 18_displacement | B-lineboxscope | can a paragraph-level docx predicate separate the pass gainers from it | 19:40 | 19:20 | landed | FINDINGS/01JAN-18_dB-lineboxscope-01-NO-DOCX-VISIBLE-SCOPE-SEPARATES-THE-PASS-GAINERS-FROM-ITS-LOSERS-01JAN-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:44` agent deployed: 18_displacement / A - which of the arm's four predicates excludes each of the 46 solo documents and wh
-- `10:45` agent deployed: 18_displacement / B - is 315_gazette_notification's share@5 5.21->5.71 a real fidelity loss or a sub-p
-- `12:22` agent deployed: 18_displacement / A - is there a docx-visible drawing-count predicate that admits attempt 112's gainer
-- `12:22` agent deployed: 18_displacement / B - does the 59_shape_anchor subject predicate (no drawing rect encloses a text line
 - `12:23` agent landed: 18_displacement / A -> FINDINGS/01JAN-ATT112-DRAWING-COUNT-PREDICATE-01JAN-agent.md
 - `12:23` agent landed: 18_displacement / B -> FINDINGS/01JAN-ATT112-59-SUBJECT-PREDICATE-01JAN-agent.md
 - `13:39` agent deployed: 18_displacement / A - which single mechanism explains the residual geometry of the 45 one-check docs a
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:54` agent landed: 18_dA-topgap-01 /  -> FINDINGS/01JAN-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md
 - `17:55` agent landed: 18_dB-blockshift-01 /  -> FINDINGS/01JAN-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md
 - `18:10` attempt 114 on 18_displacement -> reverted (0/28 moved)
+- `19:38` agent deployed: 18_displacement / A-shapeanchor - why does 59_shape_anchor flip when only text moves
+- `19:38` agent landed: 18_displacement / A-shapeanchor -> FINDINGS/01JAN-18_dA-shapeanchor-01-59_SHAPE_ANCHOR_PASSES_BY_SILENCE_ON_AN_UNJUDGED_PAGE-01JAN-agent.md
+- `19:40` agent deployed: 18_displacement / B-lineboxscope - can a paragraph-level docx predicate separate the pass gainers from its losers
+- `19:40` agent landed: 18_displacement / B-lineboxscope -> FINDINGS/01JAN-18_dB-lineboxscope-01-NO-DOCX-VISIBLE-SCOPE-SEPARATES-THE-PASS-GAINERS-FROM-ITS-LOSERS-01JAN-agent.md
 
 ## Where the rest of the state lives
 
