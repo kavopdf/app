@@ -26,7 +26,7 @@ unfinished work, not as a result.
 
 ## The picture, in the words of the run that left it
 
-> Attempt 115 (Arial/TNR/Courier in boxExactCellEm) measured on 21 docs: Google clean 47 -> 47, 4 checks gained, 2 lost, LO share5 worse on 17 of 21. Engine and corpus are back on HEAD 84eaae32edcc7944. Refuted patch saved at PATCHES/01JAN-ATT115-CELL-FACE-BOX-REFUTED-01JAN-fixer.patch; finding at FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md. Sub-agent A: the residual on the 45 solo-18 docs is a block offset above the table (median 12.1 pt) plus ~0.70 pt/row; sub-agent B: the cell natural-box change was tried on 22 Dec (attempt 5) and 30 Dec (67/68/69).
+> Stage C, 18_displacement, 0 attempts this run. Two sub-agent readings closed two leads with numbers. (A) TOP-GAP IS DEAD for the 45 solo-18 documents: the page's first paragraph carries w:before=0 in 42 of 45 (only 417 61.35 pt, balance-sheet-and-profit-loss 38.85 pt, landscape p2 44.0 pt), the first block is always a w:p direct child of w:body, and no document's med_dy is within 2 pt of its top gap - so the handoff's 'make Google honour the top-of-page offset' lead cannot clear any of the 45. (B) The 11 block-shifted solo-18 docs are NOT a page-top effect: the shift starts at the first table, and on balance-sheet-two-columns-of-figures (+13.0) and 342_packing_list (+17.4) the construct is the engine's pre-table spacer paragraph written w:lineRule=exact, which Google lays at max(2.65 pt, 2.29 x declared) - predicted +11.1 vs measured +13.0 (342 first row +11.28); on annual-review-2col-uneven-columns (no spacer above the table, -4.2) the term is the baseline-in-line-box assumption (1.138 em vs Google's box_bottom - descent), predicted -4.16 vs -4.2 measured. Attempt 112 already built the spacer construct and it loses 59_shape_anchor on 21 documents; the drawing-count predicate (ATT112) admits 6 losers for every N>0 and the 'no drawing rect encloses a text line' predicate (ATT112) also fails, so no docx-visible scope widens it. Next: the 45 solo docs use only Arial/DejaVuSans/TNR/DejaVuSerif/CourierNew/DejaVuSansMono, all already in autoBoxFaceEm except DejaVuSerif (refused for LO debt) - no face-table gain. Open: the 15 drift docs (w:line=240 auto body pitch) and the 19 other docs.
 
 ## What the next run should do first
 
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-04 | 18_displacement | A | can the writer compute a build-time proxy for the attempt-98 face-box  | 19:55 | 13:36 | landed | FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md |
-| 18_dB-03 | 18_displacement | B | what does Google lay for an eway-bill table row (trHeight 184-380, cel | 19:55 | 13:45 | running |  |
 | 18_dA-09 | 18_displacement | A | is there a docx-visible predicate separating attempt 98's 2 winners fr | 22:00 | 21:30 | landed | none: no docx-visible predicate separates attempt 98's 2 winners from its 3 losers (w:tbl==1 admits 88 docs, incl. 6 clean and newspaper-2col which att98 hurt) |
 | 18_dB-04 | 18_displacement | B | can the 400-tw shave or the squeeze be scoped so 334 keeps its gap wit | 22:01 | 21:35 | landed | no: skipping the 400-tw shave leaves 334 at -5.93 pt (2.42x tol, still fails); the squeeze is a page scalar with no per-paragraph hook; 49 of 244 docs have a top-level w:before > 2400 tw |
 | 18_dA-10 | 18_displacement | A | auto-dominance census over the 46 solo-18 documents: 37 excluded only  | 01:44 | 01:10 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 18_dB-06 | 18_displacement | B | does the body-level page-start w:before>0 predictor hold corpus-wide a | 15:21 | 16:12 | running |  |
 | face-01 | face line-box em table |  |  | 17:01 |  | running |  |
 | cons-01 | constant offset cause |  |  | 17:03 |  | running |  |
+| 18_dA-topgap-01 | 18_displacement | A-topgap | does the page-top w:before on the page's first paragraph equal med_dy  | 17:54 | a census table and the count within 2 pt | landed | FINDINGS/01JAN-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md |
+| 18_dB-blockshift-01 | 18_displacement | B-blockshift | what vertical quantity before the first text line accounts for the con | 17:54 | the construct and the number it predicts | landed | FINDINGS/01JAN-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:55` agent deployed: 18_displacement / A-predicate - does a docx-visible predicate separate the winners of the attempt-107 auto-line 
-- `09:55` agent deployed: pipeline / convert-cache - is the corpus conversion cache keyed on the .docx content, or can it serve a doc
-- `09:56` agent landed: 18_dA-predicate-01 /  -> FINDINGS/01JAN-ATT107-LEVER-NO-DOCX-VISIBLE-PREDICATE-01JAN-agent.md
-- `09:56` agent landed: pipeconvert-cache-01 /  -> FINDINGS/01JAN-CONVERT-CACHE-IS-KEYED-ON-THE-DOCX-SIZE-01JAN-agent.md
 - `10:43` attempt 111 on 18_displacement -> kept
 - `10:44` agent deployed: 18_displacement / A - which of the arm's four predicates excludes each of the 46 solo documents and wh
 - `10:45` agent deployed: 18_displacement / B - is 315_gazette_notification's share@5 5.21->5.71 a real fidelity loss or a sub-p
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:01` attempt 114 on 18_displacement -> reverted
 - `17:01` agent deployed: face line-box em table /  - 
 - `17:03` agent deployed: constant offset cause /  - 
+- `17:54` agent deployed: 18_displacement / A-topgap - does the page-top w:before on the page's first paragraph equal med_dy on the 45 
+- `17:54` agent deployed: 18_displacement / B-blockshift - what vertical quantity before the first text line accounts for the constant bloc
+- `17:54` agent landed: 18_dA-topgap-01 /  -> FINDINGS/01JAN-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md
+- `17:55` agent landed: 18_dB-blockshift-01 /  -> FINDINGS/01JAN-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md
 
 ## Where the rest of the state lives
 
