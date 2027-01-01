@@ -1,6 +1,60 @@
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 09:13 → running IST · 43 min**
+**01 Jan 2027 · slot 09:13 → running IST · 45 min**
+
+
+> **Stage C is OPEN (Google refused 0, LibreOffice refused 0, snapshot CLEAR) and this run landed a Stage D pipeline fix, not a document.** Google clean **46** of 244, LibreOffice clean **80** of 244, .txt **243** of 244.
+
+## What landed
+
+**`tools/p2w-bench/corpus-convert.py` — the corpus cache key is the `.docx` CONTENT, not its size.**
+Commit `49f068c80`.
+
+The three `write_key()` sites stored `os.path.getsize(docx)`, an int, and `doc_fresh()` compared a
+byte count; `_docx_sig()` (sha256 over the zip entries) already existed for exactly this and its
+hash branch was dead. Reproduced on this pod: `02_stamp_rotated_15deg_upleft` and
+`03_stamp_vertical_90deg` are both 8418 bytes, and after `cp 03 02`, `doc_fresh()` returned **True**
+with the file holding a different document. Second half: `--ensure`'s drift branch called
+`build(force=True)`, whose todo is `(force and _txt_old(p)) or not doc_fresh(...)` — on a warm pod
+that rebuilds nothing, re-stamps the drifted file and prints "cache verified" (the audit agent
+measured that path on `041122-Account_Opening_Form`).
+
+Fix: `_docx_key()` stores the content hash; `build(..., rebuild=names)` and the drift branch passes
+the drifted names. Old int keys stay valid. After the fix a same-size swap reads `doc_fresh`
+**False** (was True). No engine file touched, no `.docx` moved, `regress.py --check` **PASS**,
+`selfcheck.py --save` exit 0 (no tool regressed).
+
+## Attempts on a class row — none, and why
+
+`classpick.py` suggests `18_displacement` (dead: 20 attempts, 218 moved lifetime) because it is the
+only check id in the .docx half with a document its check alone can finish: **46** documents fail it
+and nothing else. Both levers on the table are already measured:
+
+* **attempt 107** (auto-line over-read corrected in the page sum) repairs `334_patent_document`'s
+  25.93 pt clause-3 tail but adds 5 page-count refusals and loses `59_shape_anchor` on 334 and 382.
+  Sub-agent A rebuilt the lever, recovered all 33 moved documents and tested 20 docx-visible
+  quantities plus every two-term conjunction: **no predicate separates winners from losers**, and
+  334 and `itr-computation-with-slab-table` are on both sides.
+* **attempt 111** (the same over-read corrected in the shave) moves 334 from -25.93 to -6.23 pt
+  (still outside the 2.45 pt tolerance) and turns `041122-Account_Opening_Form` into a 9 → 13 page
+  refusal. 0 documents become clean.
+
+So the attempt this run could make is a fourth form of a lever whose own measurement says it cannot
+be scoped; the slot went to the pipeline defect instead (Stage D is not gated by Stage C).
+
+## Sub-agents — 2 deployed, 2 landed
+
+| id | question | what it found |
+|---|---|---|
+| `18_dA-predicate-01` | does a docx-visible predicate separate the winners of the attempt-107 lever from its refusing and check-losing documents? | **none.** 0 single-term separators; the tightest two-term conjunction admits 147 of 244 (40 of the 46 clean today); 334 and itr are on both sides |
+| `pipeconvert-cache-01` | is the corpus cache keyed on the `.docx` content, or can it serve a document this engine did not write? | **real defect**, reproduced; the fix above is its finding |
+
+## What remains
+
+Google 46 of 244, LibreOffice 80 of 244, .txt 243 of 244. The class is still `18_displacement`
+and `334_patent_document` is the closest document in it (one clause-3 tail). The untried construct
+is one that repairs the page-fit squeeze without moving the page-anchored shapes, or a guard that
+keeps `59_shape_anchor` when the page re-lays. Neither exists yet.
 
 
 ## Clean count
@@ -10,7 +64,7 @@
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
 | Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 635 min |
+| Age of that measurement | 638 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,7 +81,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 9.3 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-predicate-, pipeconvert-cach - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.4 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (113 h ago) |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -78,40 +132,11 @@
 > that repairs the squeeze without moving the page-anchored shapes, or a guard that keeps
 > `59_shape_anchor` when the page re-lays. Neither exists yet.
 
-### The run before this one said
-
->
->
->
->
-> Attempt 111 built the narrowing attempt 109's own finding named as untried - the DejaVuSans auto
-> box ceilinged at the written w:line HEAD already declares (240 twips, size <= 9.76 pt) - and the
-> ceiling did not close the refusal direction: Google refused 0 -> 1 on 300_prescription_rx while
-> clean stayed 46.
->
-> What the measurement proved: the refusal is not the page's declared height growing above 240. The
-> construct rewrites 300_prescription_rx's 25 auto paragraphs (w:line="240" auto) as w:before="79"
-> w:line="189" exact, so spacingTw reads 268 twips where HEAD read before'+240 - the sum MOVES in
-> either direction, and the squeeze that kept the sheet at one page stops firing. A scope that
-> holds the declared page sum FIXED (before + line as HEAD wrote it) is the untried one.
->
-> No document became clean in Google; LibreOffice went 80 -> 81 on the secondary renderer only,
-> which does not pay for a primary refusal.
->
->
->
->
->
->
-> Accounts share 6% of their significant words - a different account (the cut is 50%).
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 00:38** - 9.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-01 00:38** - 9.4 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -129,7 +154,7 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 09:13 → running · 43 min |
+| Slot window | 09:13 → running · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 59 |
 | Longest silence | **29.3 min** — from 09:24:07, after `pending.py: reading the pending gate` |
@@ -142,9 +167,9 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
 | build - compiling the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `################` |
 | other - not attributed to a tool | **1 min** | `#` |
 
 The unattributed row is 1 distinct beat(s) that matched no phase. They said:
@@ -170,3 +195,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 09:13 → running IST · 43 min**
+**01 Jan 2027 · slot 09:13 → running IST · 46 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
 | Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 635 min |
+| Age of that measurement | 638 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 9.3 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-predicate-, pipeconvert-cach - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.4 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (113 h ago) |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -81,40 +81,11 @@
 > that repairs the squeeze without moving the page-anchored shapes, or a guard that keeps
 > `59_shape_anchor` when the page re-lays. Neither exists yet.
 
-### The run before this one said
-
->
->
->
->
-> Attempt 111 built the narrowing attempt 109's own finding named as untried - the DejaVuSans auto
-> box ceilinged at the written w:line HEAD already declares (240 twips, size <= 9.76 pt) - and the
-> ceiling did not close the refusal direction: Google refused 0 -> 1 on 300_prescription_rx while
-> clean stayed 46.
->
-> What the measurement proved: the refusal is not the page's declared height growing above 240. The
-> construct rewrites 300_prescription_rx's 25 auto paragraphs (w:line="240" auto) as w:before="79"
-> w:line="189" exact, so spacingTw reads 268 twips where HEAD read before'+240 - the sum MOVES in
-> either direction, and the squeeze that kept the sheet at one page stops firing. A scope that
-> holds the declared page sum FIXED (before + line as HEAD wrote it) is the untried one.
->
-> No document became clean in Google; LibreOffice went 80 -> 81 on the secondary renderer only,
-> which does not pay for a primary refusal.
->
->
->
->
->
->
-> Accounts share 6% of their significant words - a different account (the cut is 50%).
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 00:38** - 9.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-01 00:38** - 9.4 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -132,7 +103,7 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 09:13 → running · 43 min |
+| Slot window | 09:13 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 59 |
 | Longest silence | **29.3 min** — from 09:24:07, after `pending.py: reading the pending gate` |
@@ -145,9 +116,9 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
 | build - compiling the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `################` |
 | other - not attributed to a tool | **1 min** | `#` |
 
 The unattributed row is 1 distinct beat(s) that matched no phase. They said:
