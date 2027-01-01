@@ -265,9 +265,10 @@
    "question": "whether the engine spends the page-foot gap before the trailing body paragraph after the last table, and what a minimal construct would be",
    "expected": "22:40",
    "deployed": "04:34",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2027-01-02T04:34"
+   "status": "landed",
+   "finding": "page-foot gap measured: gap is measured right then removed by the FOOTERGAP shave (3614-3672); suppressing it in the foot band moves the foot line -215.5 -> -1.01 pt and clears 1 of 6 in the LibreOffice leg, but only 2 of 196 Google out-runs are negative, so predicted Google clears 0 of 44",
+   "deployed_at": "2027-01-02T04:34",
+   "landed_at": "2027-01-02T04:36"
   },
   {
    "id": "18_dconstant page offset-01",
@@ -276,18 +277,14 @@
    "question": "where the per-document med_dy of +10..20 pt comes from and whether one docx-visible change removes it",
    "expected": "22:50",
    "deployed": "04:34",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2027-01-02T04:34"
+   "status": "landed",
+   "finding": "dy_first -2.2..-4.8 pt on all 44 so the offset is acquired below line 1; slope median +0.028 pt/pt; no docx-visible quantity carries it (r with med_dy: pgMar top -0.018, box excess +0.099, sum trHeight -0.190, dy_first -0.129); uniform-shift optimistic ceiling 19 of 44 but no construct",
+   "deployed_at": "2027-01-02T04:34",
+   "landed_at": "2027-01-02T04:36"
   }
  ],
  "context": "Stage C, class 18_displacement (Google 48/244 clean, LO 81/244, refused 0/0, snapshot CLEAR). THE ROW-PITCH LAW IS NOW MEASURED: Google lays a declared w:trHeight at laidTw(d)=(round(d/15)+1)*15 (one 0.75pt bucket above the declaration); the staircase excess is 449.6 pt over 648 rows across 43 of the 44 solo-18 docs, but removing it per row clears 0 of 44 (whole-doc subtraction 1, sign-aware 3 - all upper bounds). Do NOT build a row-pitch/staircase arm. The exact-line family ceiling is 1 of 44 (303_discharge_summary). What is left, measured: a constant whole-page offset of +5.5 pt median (IQR 0.2-13.0) on top of the staircase, and a page-foot trailing block (body paragraph after the last table, 89-97% of page height) at -83 to -192 pt. The huge single-run outliers (30-566 pt) are the verify_google _match greedy nearest pairing of repeated cell text (dy wraps by whole row pitches) - already proved NOT the cause of failure (18_dA-93, 31 Dec: 47 of 47 fail regardless of pairing). Findings: FINDINGS/18_drowstair-01-ROW-STAIRCASE-CEILING-IS-0-OF-44-PER-ROW-02JAN-agent.md and FINDINGS/18_dresid-02-01-THE-RESIDUAL-IS-A-CONSTANT-OFFSET-AND-A-PAGE-FOOT-BLOCK-THE-TAIL-MAY-BE-THE-MATCHER-02JAN-agent.md",
  "history": [
-  {
-   "at": "10:45",
-   "how": "released",
-   "plan": ""
-  },
   {
    "at": "15:46",
    "how": "released",
@@ -380,6 +377,11 @@
   },
   {
    "at": "01:37",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "04:36",
    "how": "released",
    "plan": ""
   }
@@ -639,7 +641,7 @@
  "plan": "",
  "run": {
   "started": "03:52",
-  "ended": null,
-  "ended_how": null
+  "ended": "04:36",
+  "ended_how": "released"
  }
 }

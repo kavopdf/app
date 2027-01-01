@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 03:52 → running IST · 42 min**
+**02 Jan 2027 · slot 03:52 → 04:36 IST · 44 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 256 min |
+| Age of that measurement | 260 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **78** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,9 +27,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dpage-foot tr, 18_dconstant pag - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (131 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (132 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
@@ -117,147 +117,6 @@
 > measured is the exact-line-box pass restricted to the cell paragraphs whose box actually **drives a
 > row** — the only place a hairline can move a run.
 
-### The run before this one said
-
-> No engine change was built this run. Attempt 128 is a diagnosis: two sub-agents (2 of 2 used), both
-> landed, both committed under FINDINGS. What they measured closes the door the 01 Jan run left open,
-> and re-confirms a door already closed.
->
-> **1. The Google row-staircase is not the lever — its ceiling is 0 of 44.**
->
-> `laidTw(d) = (round(d/15)+1)*15` is the height Google lays a declared `w:trHeight` at, so every
-> table row is laid one 0.75 pt bucket above its declaration. Over the 44 documents whose only failing
-> Google check is `18_displacement` that excess is **449.6 pt across 648 rows** (mean 10.2 pt a
-> document, max 34.2), about **36 % of the mean |dy|**. But removing it per row — the physically right
-> model, each run credited only the rows above it — clears **0 of the 44**. Subtracting the whole
-> document's excess from every run clears 1 (`73_marksheet_subject_marks_grade`), sign-aware clears 3;
-> both are upper bounds because the stored `out_runs` are only the top 40 by |dy| and the dy of runs
-> inside tolerance is not stored. Pearson(excess, med_dy) = 0.12; the excess is a function of row
-> count (0.96), not of how far the page moved.
->
-> **2. The residual is a constant whole-page offset, and the huge tail is not one mechanism.**
->
-> Position-verified (each out_run matched to its source span, unique-text anchors only): **30 of 44 are
-> ramps** (the staircase, median 0.51 pt/row against the predicted 0.67), 6 uniform, 6 scatter. After
-> the staircase the dominant term is a **constant page offset of +5.5 pt median** (IQR 0.2-13.0).
->
-> The very large outliers (30-566 pt) are the checker pairing a repeated cell value with a different
-> row — `341_shipping_manifest`'s `INNSA` 328.3 = 29.3 + 23 x 13.00 pt. That is a real defect in
-> `verify_google.py::_match` (nearest unused render run of the same normalised text, greedy, no
-> distance gate), but it is **not** the cause of failure: the 31 Dec finding `18_dA-93` proved 47 of 47
-> solo documents fail regardless of pairing, because the failure is carried by runs whose text occurs
-> exactly once on the page. So no run should be spent on the matcher.
->
-> **3. The genuinely worst runs sit at the foot of the page.**
->
-> Top 5 of the 10 largest `worst_dy`: 15 of 50 runs are a trailing body-paragraph block at 89-97 % of
-> page height, in the docx the body paragraph(s) after the last table, displaced **-82.7 to -191.5 pt**
-> (negative — the docx closes the page-foot gap). None is in a header or footer, none follows a page
-> break or a drawing. 30 are the duplicate-text matcher artifact; 5 are unique-text table runs at
-> +6.5 to +14.6 pt.
->
-> So the class is now measured to two remaining terms, both small and neither a single construct: a
-> +5.5 pt whole-page offset and a page-foot block of -83 to -192 pt on the documents whose last element
-> is a table. No engine change was built because no construct in hand addresses either at the size the
-> tolerance needs.
->
->
-> No engine change was built this run. Both sub-agent readings are committed under FINDINGS and both
-> close a door that the last ten attempts were still pushing on.
->
-> **1. The exact-line over-charge is real, and it is not a page-level shift.** Google ignores
-> `w:lineRule="exact"`: a paragraph that CARRIES runs is laid at `r_face x w:sz` (Arial/TNR 1.1499),
-> an EMPTY one at `max(2.65 pt, 2.29 x declared)`. On `balance-sheet-two-columns-of-figures` the
-> 13.44 pt uniform offset decomposes to: pre-table spacer `w:line="76" exact` (declared 3.80, Google
-> 8.95) **+5.15**, between-tables spacer `w:line="1"` **+2.60**, header-cell hairline **+0.96**,
-> data-cell hairlines **+1.17**, residual **+3.91** — and the four flow paragraphs above the table
-> are the four runs still INSIDE tolerance, so `w:pgMar/@w:top` and the flow `w:before`s are right.
-> On `table-with-merged-cells` the 15.50 pt is the hairline cell box (`w:line="10" exact` at 7.0 pt:
-> Google lays 8.05 pt, declared 0.50) **+7.56**, the spacer **+6.39**, the row border **+1.25**.
->
-> **2. That family is now measured to its ceiling, and the ceiling is one document.** Modelling all
-> three terms over the 44 documents whose only failing Google check is `18_displacement`, and
-> removing ALL of them, clears exactly **1** — `303_discharge_summary`, by 0.48 pt. The corpus total
-> of the three terms is 636.6 pt (empty spacers 328.9, exact paragraphs with runs 240.6, auto-line
-> face drift 67.2) against displacements that reach 100-566 pt; the residual `stored dy - charge` is
-> above tolerance on 32 of the 44. Nearest miss: `41_coloured_headings_white_bg` (3 runs left out
-> against a page budget of 2, three over-corrected to -4.5 pt).
->
-> **So no further spacer / cell-box / face-box arm can clear this class at scale.** What is left in
-> the residual on the table documents is a **Google table-row-pitch law nobody has measured**:
-> `table-with-merged-cells` advances 38.05 pt per row against a source pitch of 36.8 with
-> `trHeight` 18 pt and cell content 11.9 pt, and no one of the three terms accounts for it.
->
-> Both sub-agents were used (2 of 2), both returned a number, and neither was a substitute for an
-> attempt: no change in the tree, so no before/after measurement of my own.
->
->
-> No engine change was built this run. The two levers that could move the 44 solo `18_displacement`
-> documents were each measured this run and each is blocked by a measured wall:
->
-> 1. **The pitch-exact face box** (the DejaVuSans/DejaVuSerif direction of `faceBoxShiftTw`) cannot be
-> widened past the 9 pt size cap that attempt 125 landed: its Google gain is exact pitch, but
-> LibreOffice's box is the smaller one (1.1641 em against Google's 1.2153), so every rewritten line
-> rises in LibreOffice. This run measured that the gap CANNOT be closed with `w:line`: Google honours
-> `w:line` under `lineRule="auto"` exactly and linearly (ratio 1.00000 at 7 values x 2 faces x 2
-> sizes), and LibreOffice truncates the same multiple to a whole percent, so `(L/240)*r_g` is greater
-> than `pct*r_lo` for every L. The construct can be made LO-cheaper, never LO-free.
-> 2. **The spacer charge** (an exact line is charged max(2.65 pt, 2.29 x declared)) is already an auto
-> line on the 16 drawing-free documents (attempt 114, landed); widening it to drawing-carrying
-> documents lost 59_shape_anchor on 22 documents in attempt 112 and the one docx-visible predicate
-> proposed to separate them (the sub-agent of attempt 112) admits a known loser and refuses a known gainer.
->
-> And on the 44 documents themselves the two levers were decomposed this run: spacer charge alone clears
-> 0 of 44, face-box drift alone clears 0 of 44, both together clear 2 (`303_discharge_summary`,
-> `370_offer_letter`) - and both levers' current scopes each exclude 303 (tallest w:sz 13 pt > 9 pt; the
-> document carries a drawing). So a single-lever arm cannot move this class at all, and the arm that
-> could (both levers, one scope) has no docx-visible predicate yet.
->
->
->
->
-> Stage C, class `18_displacement`. Google refused 0 of 244, LibreOffice refused 0 of 244, `snapshot.py`
-> CLEAR, Google clean 47 of 244 / LibreOffice 81. The gate hands out `18_displacement` - dead by the
-> ledger (117 recorded attempts) but the only class in the .docx half with a document its check alone
-> can finish: 188 documents fail it, 45 fail nothing else.
->
-> **What this run did.** No engine change. Attempt 123 is a diagnosis: two sub-agents, both landed, both
-> committed under FINDINGS.
->
-> **What the sub-agents found.**
->
-> `342_packing_list`'s 11.28 pt offset at the table header row decomposes to 0.01 pt: the six flow
-> paragraphs above the table **+7.47**, the `w:line="47" w:lineRule="exact"` spacer **+3.03**, the
-> header cell's own baseline offset inside its row **+0.78**, page top margin **0.00**. The 5.66 pt step
-> from the header row to row 1 is **+0.50** (trHeight 320 tw -> laid 330 tw, the 15-twip bucket, the same
-> +0.50 every row carries) **plus 5.16 pt**, because the bold 7 pt header run content-drives that row to
-> 21.66 pt against the 16.5 pt its declaration lays. The face-box term the engine's table carries
-> (1.2153 em) is only 3.35 pt of the 7.47: the residual is a substituted-face **line box of 1.2946 em
-> per line with ascent 1.054 em**, against DejaVuSans's 0.943 em ascent - a number no table the writer
-> reads carries.
->
-> And a **docx-visible guard for the staircase rung exists**: every `w:tr` with `w:trHeight hRule="atLeast"`
-> must declare more than its own tallest `w:tc` cell content height (`slack_min > 0`). 88 of 244 documents
-> admitted; it excludes **both** attempt-106 losers (`eway-bill`, `purchase-order`, both slack 0) and
-> keeps **both** gainers (`bank-statement-5-pages` slack 156, `table-across-page-break-repeated-header`
-> slack 116). 2956 candidate predicates were swept and 21 features cannot separate at any cut - drawings
-> and anchors, `w:pict`, tallest `w:sz`, `lineRule` auto vs exact, the `w:trHeight` values, table and row
-> counts, `cantSplit`.
->
-> **Why it was not built.** The guard is a 2-positive / 2-negative separation and has never been measured
-> in Google; attempt 106 gained 2 checks and **0 documents clean** even with its two losses excluded. So
-> the arm buys progress inside a class and needs its own full-corpus Google + LibreOffice leg to be
-> honest about that. Building it is the next run's first job, and the guard is the part that has never
-> been tried.
->
-> Accounts share 16% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 20% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 21% of their significant words - a different account (the cut is 50%).
-
-Accounts share 26% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -273,19 +132,19 @@ Accounts share 26% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dpage-foot trailing gap-01` | whether the engine spends the page-foot gap before t | 04:34 | - | - |
-| `18_dconstant page offset-01` | where the per-document med_dy of +10..20 pt comes fr | 04:34 | - | - |
+| `18_dpage-foot trailing gap-01` | whether the engine spends the page-foot gap before t | 04:34 | 04:36 | 2 min |
+| `18_dconstant page offset-01` | where the per-document med_dy of +10..20 pt comes fr | 04:34 | 04:36 | 2 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:52 → running · 42 min |
+| Slot window | 03:52 → 04:36 · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 75 |
+| Tool beats | 80 |
 | Longest silence | **24.9 min** — from 04:02:33, after `corpus-slice: 228 of 228 converted` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **33 min of 42 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **33 min of 44 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
