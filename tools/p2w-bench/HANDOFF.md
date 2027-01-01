@@ -36,16 +36,14 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-05 | 18_displacement | A | residual census of the 46 solo-18_displacement documents - which mecha | 02:33 | 02:10 | running |  |
-| 18_dB-09 | 18_displacement | B | regress.py gate audit - is the no-document-gets-worse test measuring w | 02:33 | 02:10 | running |  |
 | 18_dA-06 | 18_displacement | A | is 18_displacement really the only check id with a document that fails | 03:30 | 02:58 | landed | FINDINGS/01JAN-ONE-CHECK-CENSUS-CONFIRMED-18_DISPLACEMENT-ONLY-01JAN-agent.md |
 | 18_dB-12 | 18_displacement | B | what produces the constant vertical offset in the 6 single-constant so | 03:31 | 02:58 | landed | FINDINGS/01JAN-18_DISPLACEMENT-CONSTANT-OFFSET-NO-DOCX-QUANTITY-EXPLAINS-IT-01JAN-agent.md |
 | 18_dlinebox-em-01 | 18_displacement | linebox-em | what is Google's line box em per substituted face and size (50 cells,  | 04:35 | 1 Jan 2027 04:45 | landed | tools/p2w-bench/FINDINGS/01JAN-18_DISPLACEMENT-ATT109-AUTO-BOX-DEJAVUSANS-FLOOR-DROPPED-REFUTED-01JAN-fixer.md |
 | 18_d303-residual-01 | 18_displacement | 303-residual | which lines still carry a vertical error in the arm render and why | 04:35 | 1 Jan 2027 04:55 | landed | tools/p2w-bench/FINDINGS/01JAN-18_DISPLACEMENT-ATT109-AUTO-BOX-DEJAVUSANS-FLOOR-DROPPED-REFUTED-01JAN-fixer.md |
 | 18_dA-predicate-01 | 18_displacement | A-predicate | does a docx-visible predicate separate the winners of the attempt-107  | 09:55 | a boolean predicate with its admission count, or none | landed | FINDINGS/01JAN-ATT107-LEVER-NO-DOCX-VISIBLE-PREDICATE-01JAN-agent.md |
 | pipeconvert-cache-01 | pipeline | convert-cache | is the corpus conversion cache keyed on the .docx content, or can it s | 09:55 | real defect with the fix, or not a defect | landed | FINDINGS/01JAN-CONVERT-CACHE-IS-KEYED-ON-THE-DOCX-SIZE-01JAN-agent.md |
-| 18_dA-07 | 18_displacement | A | which of the arm's four predicates excludes each of the 46 solo docume | 10:44 | FINDINGS/ATT113-A-PREDICATE-DECOMPOSITION-01JAN-agent.md | running |  |
-| 18_dB-05 | 18_displacement | B | is 315_gazette_notification's share@5 5.21->5.71 a real fidelity loss  | 10:45 | FINDINGS/ATT113-B-315-DEBT-AUDIT-01JAN-agent.md | running |  |
+| 18_dA-07 | 18_displacement | A | which of the arm's four predicates excludes each of the 46 solo docume | 10:44 | FINDINGS/ATT113-A-PREDICATE-DECOMPOSITION-01JAN-agent.md | landed | FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md |
+| 18_dB-05 | 18_displacement | B | is 315_gazette_notification's share@5 5.21->5.71 a real fidelity loss  | 10:45 | FINDINGS/ATT113-B-315-DEBT-AUDIT-01JAN-agent.md | landed | FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md |
 | 18_dA-11 | 18_displacement | A | is there a docx-visible drawing-count predicate that admits attempt 11 | 12:22 | a predicate with its admission count, or none | running |  |
 | 18_dB-10 | 18_displacement | B | does the 59_shape_anchor subject predicate (no drawing rect encloses a | 12:22 | a predicate with its admission count, or none | running |  |
 | 18_dA-01 | 18_displacement | A | which single mechanism explains the residual geometry of the 45 one-ch | 13:39 | 13:10 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 18_dB-lineboxscope-01 | 18_displacement | B-lineboxscope | can a paragraph-level docx predicate separate the pass gainers from it | 19:40 | 19:20 | landed | FINDINGS/01JAN-18_dB-lineboxscope-01-NO-DOCX-VISIBLE-SCOPE-SEPARATES-THE-PASS-GAINERS-FROM-ITS-LOSERS-01JAN-agent.md |
 | 18_d417-frame-01 | 18_displacement | 417-frame | is 417's 12.35pt/line drift a line-order or line-pitch error, and is a | 20:23 | one measured mechanism plus a construct or none | landed | tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md |
 | 18_d334-residual-01 | 18_displacement | 334-residual | what is the 6.23pt left on 334 after attempt 111, and can a docx-visib | 20:23 | the terms with twip numbers and a construct or none | landed | tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md |
+| 18_dA-02 | 18_displacement | A | which declared vertical charge in the docx explains the stored med_dy  | 21:33 | 21:15 | running |  |
+| 18_dB-02 | 18_displacement | B | what accounts for the residual dy after the pre-table spacer is put in | 21:33 | 21:25 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:21` attempt 113 on 18_displacement -> reverted (0/244 moved)
-- `14:21` attempt 115: pStyle dropped on page-start headings, 11 docs moved, 0 gained, 0 lost, reverted
-- `15:18` Attempt 116: found the post-pass attempt 115 left open - merge-baseline-paragraphs.py (_merge_baselines) folded the engine's one-twip page-break carrier into the previous text paragraph (7 docs: 041122, 412, 416, 417, 602, Fillable, Prakashan). Added _has_page_break as a barrier; 244/244 reconverted, 7 docxml moved, all 7 measured in Google (att116) and LO: Google 47->47, LO 81->81, 0 gained, 0 lost, 0 refused; 417 still 41/42 failing 18_displacement. Reverted; corpus and both stores restored to HEAD; regress PASS. Finding: FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md
-- `15:20` agent deployed: 18_displacement / A - what property of the page-start paragraph discriminates the 18_displacement w:be
 - `15:21` agent deployed: 18_displacement / B - does the body-level page-start w:before>0 predictor hold corpus-wide and which d
 - `15:21` agent landed: 18_displacement / A -> FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md
 - `15:21` agent landed: 18_displacement / B -> FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:23` agent deployed: 18_displacement / 334-residual - what is the 6.23pt left on 334 after attempt 111, and can a docx-visible scope c
 - `20:23` agent landed: 18_displacement / 334-residual -> tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md
 - `20:29` attempt 115 on 18_displacement -> lead
+- `21:33` agent deployed: 18_displacement / A - which declared vertical charge in the docx explains the stored med_dy on the 45 
+- `21:33` agent deployed: 18_displacement / B - what accounts for the residual dy after the pre-table spacer is put in the auto 
+- `21:33` agent landed: 18_displacement / A -> FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md
+- `21:33` agent landed: 18_displacement / B -> FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md
 
 ## Where the rest of the state lives
 
