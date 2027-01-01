@@ -15541,3 +15541,4 @@
 {"t": 1798783438.1713588, "ist": "11:33:58", "ev": "beat", "d": "p2w.py: scoring 66_two_col_footnotes_bottom (10 in this pass)"}
 {"t": 1798783450.030519, "ist": "11:34:10", "ev": "beat", "d": "p2w.py: scoring 68_journal_wide_table_spanni (12 in this pass)"}
 {"t": 1798783492.079034, "ist": "11:34:52", "ev": "beat", "d": "score-slice: slice 1 starting, 106 to go"}
+{"t": 1798783526.238373, "ist": "11:35:26", "ev": "beat", "d": "p2w.py: scoring 70_magazine_drop_cap_photo_c (2 in this pass)"}
