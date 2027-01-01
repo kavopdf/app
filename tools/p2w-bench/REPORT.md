@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-01 17:19
+# Fixer report - 2027-01-01 18:55
 
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 17:19 → 18:15 IST · 55 min**
+**01 Jan 2027 · slot 18:55 → running IST · 3 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 423 min |
+| Age of that measurement | 466 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,10 +30,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.6 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (121 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (122 h ago) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.41%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -42,14 +42,13 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 18:10 | **reverted** | 0/28 | attempt 119 (1 Jan, this run): THE AUTO SPACER LINE FOR A HAIRLINE-SHAPE DOCUMENT. Attempt 114's scope was 'no w:drawing and no w:pict' (16 of 244); the fold arm already runs on 29 more documents whose shapes are all hairlines (hasTextBoxShape false), and it pays Google's exact-line FLOOR: before =  |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > This run made **one attempt** on 18_displacement (attempt 119) and reverted it, because it moved
 > three documents the wrong way and none the right way.
@@ -75,15 +74,15 @@
 > Two sub-agent readings were taken before the attempt and closed two leads with numbers:
 >
 > 1. **The handoff's lead - "make Google honour the page-top w:before" - cannot clear any of the 45
->    solo-18 documents.** The page's first paragraph carries **w:before = 0 in 42 of 45**; the three
->    non-zero ones (417 61.35 pt, balance-sheet-and-profit-loss 38.85 pt, landscape page 2 44.0 pt)
->    have med_dy of +2.3 / -11.9 / +6.3, nowhere near their gap. The first block is always a w:p
->    direct child of w:body, never a table. 11 of the 45 are block-shifted, 15 drift, 19 other.
+> solo-18 documents.** The page's first paragraph carries **w:before = 0 in 42 of 45**; the three
+> non-zero ones (417 61.35 pt, balance-sheet-and-profit-loss 38.85 pt, landscape page 2 44.0 pt)
+> have med_dy of +2.3 / -11.9 / +6.3, nowhere near their gap. The first block is always a w:p
+> direct child of w:body, never a table. 11 of the 45 are block-shifted, 15 drift, 19 other.
 > 2. **The block shift is the pre-table spacer paragraph written `w:lineRule="exact"`** (Google lays
->    it at max(2.65 pt, 2.29 x declared)): predicted +11.1 pt against med_dy +13.0 on
->    balance-sheet-two-columns-of-figures; 342_packing_list first row +11.28 predicted +10.1. On
->    annual-review-2col-uneven-columns (no spacer above the table, med_dy -4.2) the term is the
->    writer's baseline-in-line-box assumption: predicted -4.16 against -4.2 measured.
+> it at max(2.65 pt, 2.29 x declared)): predicted +11.1 pt against med_dy +13.0 on
+> balance-sheet-two-columns-of-figures; 342_packing_list first row +11.28 predicted +10.1. On
+> annual-review-2col-uneven-columns (no spacer above the table, med_dy -4.2) the term is the
+> writer's baseline-in-line-box assumption: predicted -4.16 against -4.2 measured.
 >
 > No document became clean this run. Google clean 47 of 244, LibreOffice clean 81 of 244, refused
 > 0 and 0 on both renderers, Stage B snapshot CLEAR.
@@ -92,7 +91,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 12:21** |
+| Measured | **2027-01-01 12:21** - 6.7 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -101,21 +100,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-topgap-01` | does the page-top w:before on the page's first parag | 17:54 | 17:54 | not recorded |
-| `18_dB-blockshift-01` | what vertical quantity before the first text line ac | 17:54 | 17:55 | 1 min |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:19 → 18:15 · 55 min |
+| Slot window | 18:55 → running · 3 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 68 |
-| Longest silence | **24.0 min** — from 17:24:31, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **45 min of 55 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 21 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 2 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,10 +118,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `######` |
-| fix - diagnose and change the engine | **10 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `###########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

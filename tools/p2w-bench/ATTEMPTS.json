@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 114,
+  "attempts": 115,
   "first_seen": null,
   "history": [
    {
@@ -1194,10 +1194,15 @@
     "outcome": "reverted",
     "reason": "attempt 119 (1 Jan, this run): THE AUTO SPACER LINE FOR A HAIRLINE-SHAPE DOCUMENT. Attempt 114's scope was 'no w:drawing and no w:pict' (16 of 244); the fold arm already runs on 29 more documents whose shapes are all hairlines (hasTextBoxShape false), and it pays Google's exact-line FLOOR: before = spacerTw - 1 plus an exact hairline charged max(2.65 pt, 2.29 x declared) = spacerTw + 1.65 pt, where the auto form lays spacerTw - 1.05 pt (before = spacerTw - 27, line = 27 auto, 0.298 pt measured) and is LO-neutral by construction. Change: DocxWriter spacerAutoOk drops the !contains(w:drawing) && !contains(w:pict) clause, so it fires for every document in the fold block (before + line = spacerTw either way, LibreOffice unchanged). Built (engine 00ffaae32d26f2cc), 244/244 reconverted, 28 of 244 word/document.xml moved. All 28 measured in GOOGLE (release p2w-att119-spacerauto-hairline-01jan, suffix att119, 28/28 scored, 0 refused): 0 checks gained, 3 documents LOST a check - boq-tender-bill-of-quantities 59_shape_anchor, bus-timetable-station-left-times-right 46_text_crossing_rule, two-tables-stacked-with-no-gap 59_shape_anchor. Google clean 47 -> 47. WHY IT DID NOT LAND: NO DOCUMENT GETS WORSE - the 2.7 pt lift lands the spacer exactly where the source drew it but takes 59_shape_anchor and 46_text_crossing_rule with it on three documents, so the exact-line floor is not what those documents were failing. Reverted: DocxWriter, the corpus (244/244 reconverted to engine 84eaae32edcc7944) and both stores restored to HEAD; regress.py --check PASS.",
     "total": 28
+   },
+   {
+    "at": "2027-01-01 19:24",
+    "outcome": "reverted",
+    "reason": "attempt 120 (1 Jan): THE BODY-FLOW SCOPE ON THE EXACT-LINE-BOX PASS. tools/p2w-bench/linebox.py gains a third switch P2W_LINEBOX_NOTABLE=1 + _in_table_cell() (counts <w:tc> open/close before the paragraph's offset) so the pass skips any paragraph inside a w:tc. Construct: attempt 118 (P2W_LINEBOX_FACE=1, per-face floor) moved 108 of 244 and its 8 losses are 6 table-cell documents (404_sudoku_grid 59_shape_anchor, 600_reviewed_invoice_with_annotations 59_shape_anchor, legal-lineno-table-04 59_shape_anchor, 402_calendar_month_grid 59_shape_anchor, gst-invoice-multipage-item-table 14_filled_shapes, 76_devanagari_table 47_margins) because a w:tc paragraph's box decides the ROW height (404: 52.35 -> 44.00 pt) and the row is what 59_shape_anchor compares. Built on the HEAD corpus (244/244 at engine 84eaae32edcc7944): the per-face arm moves 108 documents, the per-face + body-flow arm moves 20. REFUTED LOCALLY, NO GOOGLE MEASUREMENT NEEDED: the scope deletes 88 of the 108 moved documents, and among attempt 117's 18 gainers 10 stop moving (only 20_numbered_list_separate_column_txtpos, 412_page_labels_roman, 416_many_tiny_pages, 602_bookmarked_annual_report, gst-invoice-horizontal-rules-only, table-across-page-break-repeated-header and the 2 docs that are both gainer and loser survive), while 5 of the 9 named losers STILL move (600, legal-lineno-table-04, 76_devanagari_table, script-devanagari-heavy-08, script-telugu-03). The engine emits most of the corpus's body text inside w:tc, so 'not in a table cell' is not a body-flow scope, it is a corpus-wide off switch. Reverted: linebox.py back to HEAD, corpus unchanged (0 docxml differ), no Google render taken."
    }
   ],
   "last": "01 Jan 18:10",
-  "last_attempt": "2027-01-01T09:46Z",
+  "last_attempt": "2027-01-01T13:54Z",
   "last_engine": "0b84696d0",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -1318,6 +1323,7 @@
    "reverted",
    "kept",
    "kept",
+   "reverted",
    "reverted",
    "reverted",
    "reverted",

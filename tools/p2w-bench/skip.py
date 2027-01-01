@@ -362,7 +362,7 @@ def attempts_since_kept(d, key):
     return n
 
 
-def cmd_attempt(d, key, reason='', outcome='reverted'):
+def cmd_attempt(d, key, reason='', outcome='reverted', gained=None, lost=None):
     # THE GATE IS ENFORCED HERE TOO, BECAUSE THIS IS THE RECORDER THE RUNS ACTUALLY USE.
     #
     # attempt.py refuses a name that is not in the queue, but a regression row is recorded through
@@ -479,6 +479,10 @@ def cmd_attempt(d, key, reason='', outcome='reverted'):
         # its numbers; it is not a free-text field and nothing reads it as one.
         'reason': (reason or '')[:4000],
     })
+    if gained:
+        e['history'][-1]['gained'] = list(gained)
+    if lost:
+        e['history'][-1]['lost'] = list(lost)
     # THE OUTCOME LIST AND THE HISTORY ARE ONE LEDGER, AND skip.py WROTE ONLY ONE OF THEM.
     #
     # Measured 26 Dec: skip.py --attempt --kept wrote history[-1].outcome = 'kept' and left
@@ -624,6 +628,29 @@ def main(argv):
         # 'reverted', which is what every refuted attempt is.
         _kept = '--kept' in argv
         _rest = [a for a in argv[3:] if a != '--kept']
+        # AN ATTEMPT'S PER-DOCUMENT RESULT IS PART OF THE ATTEMPT, AND THE LEDGER KEPT ONLY A COUNT.
+        #
+        # Measured 01 Jan 2027, by a sub-agent asked to find a scope predicate for the exact-line-box
+        # pass: attempt 118's record says "13 documents GAIN a check, 8 LOSE one" and NAMES five of
+        # the eight - the other three are nowhere in the repository, and the thirteen gainers are
+        # nowhere at all. `benchmarks/gverify/<stem>.json` is the HEAD store, so the arm's verdicts
+        # are gone the moment the arm is reverted. The sub-agent had to score against attempt 117's
+        # 18-name list instead and report its gainer count as an UPPER BOUND - a run that has to
+        # guess the population of the arm it is reading cannot falsify it.
+        #
+        # So: `--gained a,b,c` and `--lost x,y` record the two lists on the history line, where the
+        # count already lives. Optional, so every existing caller is byte-identical.
+        _lists = {}
+        _clean = []
+        _i = 0
+        while _i < len(_rest):
+            if _rest[_i] in ('--gained', '--lost') and _i + 1 < len(_rest):
+                _lists[_rest[_i][2:]] = [s.strip() for s in _rest[_i + 1].split(',') if s.strip()]
+                _i += 2
+                continue
+            _clean.append(_rest[_i])
+            _i += 1
+        _rest = _clean
         _why = _rest[0] if _rest else ''
         # A FLAG IN THE REASON SLOT IS NOT A REASON, AND IT IS RECORDED AS THE WHOLE ATTEMPT.
         #
@@ -638,7 +665,7 @@ def main(argv):
             print("           skip.py --attempt <id> [--kept] \"what was changed, what it measured\"")
             return 2
         return cmd_attempt(d, argv[2], _why,
-                           'kept' if _kept else 'reverted')
+                           'kept' if _kept else 'reverted', **_lists)
     if c == '--skip' and len(argv) >= 4:
         return cmd_skip(d, argv[2], argv[3])
     if c == '--reset' and len(argv) >= 3:

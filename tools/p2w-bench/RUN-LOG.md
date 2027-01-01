@@ -1,4 +1,3 @@
-| 26 Dec 18:26 | fixer | slot FORCED released - no reason given |
 | 26 Dec 18:56 | fixer | slot claimed - fixer running |
 | 26 Dec 19:26 | fixer | attempt defect-group-big:margin -> reverted (2/? moved) |
 | 26 Dec 20:01 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 01 Jan 17:01 | fixer | attempt 18_displacement -> reverted (9/? moved) |
 | 01 Jan 17:20 | fixer | slot claimed - fixer running |
 | 01 Jan 18:10 | fixer | attempt 18_displacement -> reverted (0/28 moved) |
+| 01 Jan 18:56 | fixer | slot claimed - fixer running |
