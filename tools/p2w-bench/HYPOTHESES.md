@@ -398,3 +398,40 @@ What would settle it: build one document whose rules are in a table row, give th
 `w:tcBorders` bottom border of the measured width and colour, and look at it in Google. If the rules
 appear, the class is winnable and the 18 attempts were aimed at the wrong construct. If they do not, the
 class is genuinely unwinnable with what the engine can emit and the exhaust reason becomes true.
+
+## 18_displacement - 02 Jan: GOOGLE HONOURS `w:line` UNDER `lineRule="auto"` (measured; the engine's comment is wrong)
+
+Measured on a Google render (sub-agent `wline-auto-01`, FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md):
+Google lays `pitch = (w:line/240) x r_face x size`, exactly and linearly (7-value ladder x 2 faces x 2 sizes,
+ratio 1.00000 at every point). What Google ignores is `w:line` under `lineRule="exact"`, not under `auto`.
+LibreOffice's law on the same probe: `pitch = (floor(w:line*100/240)/100) x base_face` - it truncates the
+multiple to a whole percent, and its base (1.1641 em DejaVuSans, 1.1500 LiberationSans) is the smaller one.
+
+**RULED OUT by it:** closing the Google/LibreOffice box gap with `w:line` (the proposal behind attempt 124's
+refusal). Google reads the same `w:line`, so raising it to compensate LO raises Google too (measured: Google
+advance 14.719 -> 14.743 pt against a 14.0 pt source pitch). Because LO truncates to whole percent and
+`r_lo < r_g` always, the Google factor `(L/240)*r_g` is ALWAYS larger than LO's `pct*r_lo` for any `w:line`:
+the pitch-exact face box can be made LO-cheaper (put the box in a small `w:line`) but never LO-free.
+
+**OPEN, and the only place the law pays today:** the `widgetAuto()` branch (one-sheet form documents) solves
+`w:line` against `WIDGET_LINE_EM = 1.14` believing Google ignores it. Under the true law Google's advance
+there is `pitch + (w:line/240) x (r_face - 1.14) x size`. Measured on the 44 solo `18_displacement` documents:
+16 of them carry auto paragraphs with `w:line != 240`, and the predicted Google error summed per document is
+at most **1.15 pt** (341_shipping_manifest 1.15, 381_incident_report_timeline 1.15, 342_packing_list 0.68,
+370_offer_letter 0.60, 316_contract_with_schedules 0.46, the other 11 <= 0.17). So the widget branch is NOT
+the lever for this class - but its comment is wrong and the next construct that assumes "Google ignores
+w:line under auto" must not be written.
+
+## 18_displacement - 02 Jan: on the 44 solo documents NEITHER LEVER ALONE CLEARS ANY OF THEM
+
+Sub-agent `solo18-levers-01` (FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md) modelled
+the stored per-run dy on the 44 documents whose only failing check is `18_displacement`:
+spacer charge (law A: exact line charged max(2.65 pt, 2.29 x declared)) alone clears **0 of 44**;
+per-face line-box drift alone clears **0 of 44**; both together clear **2** - `303_discharge_summary`
+(med_dy 15.0 = 7.90 spacer + 7.90 drift) and `370_offer_letter` (9.1 = 7.33 + 2.17). The drift is exactly
+zero on 32 of the 44 (Arial/TNR/Courier body faces, r_face <= 1.15). The binding clause on most of the class
+is not the count but the tail: `worst_here > 2.0` (a run more than twice its own clamped tolerance out) and
+`n_out == len(ds)`. What that says for the next attempt: a spacer-only or face-box-only arm cannot move this
+class at all - a document needs BOTH, and the two arms have separate, measured scopes that both exclude
+303 (the face box needs `faceBoxNegOk` tallest sz <= 9 pt, 303's tallest is 13 pt; the spacer auto line
+needs no drawing, 303 carries one).
