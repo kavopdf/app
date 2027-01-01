@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 05:02 → running IST · 51 min**
+**01 Jan 2027 · slot 05:02 → 05:55 IST · 53 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
 | Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 392 min |
+| Age of that measurement | 395 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 05:02 vs TIMELINE.jsonl records the claim at 03:58, so the window was reset and the duration is short |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (109 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -56,6 +56,7 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -70,18 +71,29 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_417-ROTATED-FRAME-01` | Explore | 05:56 | - | not recorded |
+| `18_334-SHAVE-SQUEEZE-CHAIN-01` | Explore | 05:56 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:02 → running · 51 min |
+| Slot window | 05:02 → 05:55 · 53 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 1 |
-| Silences over 2 min | 0 |
+| Tool beats | 6 |
+| Longest silence | **2.2 min** — from 05:53:10, after `attempt 110 refuted and reverted; writing the report` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **2 min of 2 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **0 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
