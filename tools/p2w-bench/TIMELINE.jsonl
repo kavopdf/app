@@ -15281,3 +15281,4 @@
 {"t": 1798775206.205839, "ist": "09:16:46", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
 {"t": 1798775216.2562318, "ist": "09:16:56", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
 {"t": 1798775224.7752934, "ist": "09:17:04", "ev": "beat", "d": "claimed, reading live numbers"}
+{"t": 1798775274.580434, "ist": "09:17:54", "ev": "beat", "d": "corpus-slice: 10 of 65 converted"}
