@@ -1,24 +1,24 @@
 # P2W Watchdog - Run Report
 
-**01 Jan 2027 · 15:11 IST**
+**01 Jan 2027 · 18:12 IST**
 
-> Nothing is stopped. The fixer slot was claimed 15 min ago and has not beaten yet; the last two closed fixer runs produced nothing.
+> Nothing is stopped. The fixer slot is held by a live run; the last two closed fixer runs produced nothing.
 
 ## Clean count
 
-truthnow.py: **clean 47 of 244** on engine 84eaae32edcc7944, newest measurement 238 min old, CURRENT against the engine in the tree - no STALE line.
+truthnow.py: clean 47 of 244 on engine 84eaae32edcc7944, newest measurement 417 min old, every row current against the engine in the tree - no STALE line.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 3.3 h |
-| matrix | done | 244 of 244 (2 on the engine in the tree) | 3.3 h |
-| classify | superseded |  | 2.3 h |
-| fix | moving | 2 attempt(s) in 3 h | 0.8 h |
-| txt | moving | 243 clean, 1 failing | 2.8 h |
+| measure-google | done | 244 of 244 | 6.2 h |
+| matrix | done | 244 of 244 (2 on the engine in the tree) | 6.2 h |
+| classify | superseded |  | 5.3 h |
+| fix | moving | 3 attempt(s) in 3 h | 1.1 h |
+| txt | moving | 243 clean, 1 failing | 5.8 h |
 
-health.py --stalled: nothing is stopped. The txt stop recorded at the 12:10 IST pass is cleared.
+health.py --stalled exits 0: nothing is stopped.
 
 ## Trend
 
@@ -29,17 +29,12 @@ health.py --stalled: nothing is stopped. The txt stop recorded at the 12:10 IST 
 | .docx open | 161 | **161** | no change |
 | .txt failing | 1 | **1** | no change |
 
-## Round, slot, wasted slots
-
-- round.py --phase: fix, round 1 of 3.
-- Slot: claim 15 min old, no beacon since the claim; status.py verdict SILENT. Inside the no-beat grace, so round.py --release-fixer --force was not called.
-- Wasted slots: the last two closed fixer runs both carry produced_nothing - 13:00 IST (killed - never released the slot, 1 attempt, 0 documents improved, 56.3 min) and 13:56 IST (released the slot itself, 1 attempt, 0 documents improved, 32.1 min). Recorded in BLOCKERS.md.
-
-## No cron tool
-
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. STEP 3 and STEP 4 A/B did not run. No cron was created, paused, resumed or deleted.
+The flat .docx open and .txt failing rows are the signal: neither moved from the previous row. The attempt count beside them (18\_displacement, from ATTEMPTS.json) is in BLOCKERS.md.
 
 ## What this pass did
 
-* Read truthnow.py, health.py, health.py --stalled, progress.py, round.py --phase, status.py, RUN-HISTORY.json and classpick.py.
-* Appended the flat trend rows and the wasted-slot stall to BLOCKERS.md; no force action was needed.
+* Wasted slots: five closed fixer runs in a row produced nothing. The last two: 14:54 IST (1 attempt, 0 documents improved, 33.3 min, released the slot itself) and 16:04 IST (2 attempts, 0 documents improved, 57.2 min, killed - never released the slot). Recorded in BLOCKERS.md with the attempts and the minutes.
+* Slot: claim 17:19 IST, last beat 17:48 IST, the run committed its report at 18:00 IST. status.py says SILENT inside the no-beat grace; the slot is held by a live run, so round.py --release-fixer --force was not called. The 16:04 killed run did not hold the slot - the 17:19 claim superseded it.
+* Phase: round.py --phase says fix, round 1 of 3. round.py --reopen does not apply.
+* STEP 5 not triggered: the stall is under a day old.
+* No cron tool: this watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. STEP 3 and STEP 4 A and B did not run and could not. No cron was created, paused, resumed or deleted. No stage is stopped and the slot is live, so no cron action was needed anyway.
