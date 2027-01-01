@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-01 11:02
+# Fixer report - 2027-01-01 13:00
 
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 11:02 → running IST · 1h 22m**
+**01 Jan 2027 · slot 13:00 → running IST · 5 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 71 min |
+| Age of that measurement | 112 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,8 +32,8 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (115 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (116 h ago) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.41%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -44,13 +44,11 @@
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 12:02 | **kept** | 2/244 | attempt 114 (1 Jan, this run): THE TABLE SPACER'S REMAINDER IN AN AUTO LINE, SCOPED TO A ZERO-DRAWING DOCUMENT. Attempt 112 measured the construct on all 131 spacer documents (Google clean 46 -> 48, 0 lost clean, LO 80 unchanged) and was refused for 22 documents that lost one check each, 21 of them  |
-
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Stage C, class `18_displacement`. Refused 0/0 on both renderers, snapshot CLEAR, 45 documents still
 > fail this check and nothing else.
@@ -96,7 +94,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 11:21** |
+| Measured | **2027-01-01 12:21** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -105,21 +103,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-11` | is there a docx-visible drawing-count predicate that | 12:22 | - | - |
-| `18_dB-10` | does the 59_shape_anchor subject predicate (no drawi | 12:22 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:02 → running · 1h 22m |
+| Slot window | 13:00 → running · 5 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 215 |
-| Longest silence | **20.2 min** — from 12:02:19, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **32 min of 81 = 41%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 33 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 4 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -127,16 +121,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| build - compiling the engine | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **45 min** | `################` |
-| other - not attributed to a tool | **6 min** | `##` |
-
-The unattributed row is 10 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 40 min, last heartbeat`
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 211 to go`
+| setup - claim, housekeeping, reading the gate | **5 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

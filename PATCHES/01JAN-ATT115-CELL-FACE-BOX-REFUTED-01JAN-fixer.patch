@@ -1,0 +1,20 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index f797b906e..ef3434007 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -667,6 +667,15 @@ public final class DocxWriter {
+         float rg;
+         if ("DejaVuSerif".equals(fn)) rg = BOXEXACT_EM;
+         else if ("DejaVuSans".equals(fn) || "DejaVuSansMono".equals(fn)) rg = 1.215f;
++        // ATTEMPT 115, 01 Jan: the three substituted faces, at the SAME 9.5 pt cap and the same
++        // hairline test the DejaVu arm has carried since attempt 68/69. The em values are the
++        // ones boxExactExactEm already uses for these faces (attempt 81): Google lays Arial and
++        // Times New Roman at 1.1499 em and Courier New at 1.1328 em of the declared size, and a
++        // cell that declares a hairline (w:line ~12 tw) is charged that box instead - the excess
++        // is 1.1499*size - line per cell paragraph and it accumulates down the table. The arm
++        // keeps before+line == pitch (cellBoxSpacing) so LibreOffice's advance is unmoved.
++        else if ("Arial".equals(fn) || "Times New Roman".equals(fn)) rg = 1.1499f;
++        else if ("Courier New".equals(fn)) rg = 1.1328f;
+         else return 0f;
+         double boxTw = rg * size * TWIPS_PER_PT;
+         if (lineTw > 0.5 * boxTw) return 0f;        // hairline cells only (attempt 68)
