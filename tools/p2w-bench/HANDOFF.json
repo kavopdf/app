@@ -258,7 +258,7 @@
    "expected": "a census table and the count within 2 pt",
    "deployed": "17:54",
    "status": "landed",
-   "finding": "FINDINGS/01JAN-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md",
+   "finding": "FINDINGS/01JAN-18_dA-topgap-01-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md",
    "deployed_at": "2027-01-01T17:54",
    "landed_at": "2027-01-01T17:54"
   },
@@ -270,7 +270,7 @@
    "expected": "the construct and the number it predicts",
    "deployed": "17:54",
    "status": "landed",
-   "finding": "FINDINGS/01JAN-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md",
+   "finding": "FINDINGS/01JAN-18_dB-blockshift-01-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md",
    "deployed_at": "2027-01-01T17:54",
    "landed_at": "2027-01-01T17:55"
   }
