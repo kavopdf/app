@@ -133,7 +133,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 97 | `304_package_insert_small_print` | content-present-partly-displaced | 2.54 | 12.96 | 1 | OPEN | - |
 | 98 | `brochure-3col-with-sidebar-box` | content-present-wholly-displaced | 14.09 | 24.00 | 1 | OPEN | - |
 | 99 | `salary-slip-corporate` | content-present-wholly-displaced | 8.87 | 8.16 | 1 | OPEN | - |
-| 100 | `315_gazette_notification` | content-present-partly-displaced | 5.21 | 8.64 | 1 | OPEN | - |
+| 100 | `315_gazette_notification` | content-present-partly-displaced | 5.71 | 8.64 | 1 | OPEN | - |
 | 101 | `30_mixed_font_sizes_one_baseline_txtpos` | content-present-partly-displaced | 7.13 | 4.80 | 1 | FIXED | no defect |
 | 102 | `65_two_col_full_width_figure_caption` | content-missing-partly-replaced | 12.16 | 36.96 | 1 | OPEN | - |
 | 103 | `78_mixed_english_devanagari_line` | content-missing-partly-replaced | 67.32 | 78.24 | 1 | OPEN | - |

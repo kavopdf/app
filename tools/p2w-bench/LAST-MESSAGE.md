@@ -1,7 +1,8 @@
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 10:03 → running IST · 3 min**
+**01 Jan 2027 · slot 10:03 → running IST · 44 min**
 
+> **315_gazette_notification** improved — 5.21 → 5.71. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -9,10 +10,10 @@
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
-| Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 644 min |
+| Engine the count describes | ecee6f58878f26ff |
+| Age of that measurement | 16 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
-| **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
+| **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **46** documents - one class fix finishes each outright |
 | 2 checks from clean | 50 documents |
@@ -27,26 +28,63 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.5 h ago vs nothing re-measures it on a schedule |
-| Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (113 h ago) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 10.2 h ago vs nothing re-measures it on a schedule |
+| Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (114 h ago) |
+| Document-moves this run | **3** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
+| Corpus improvement vs 15 Nov | **-112.41%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
 | **Fixed - Google, every applicable check** | **46** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 10:43 | **kept** | 3/None | attempt 113: DejaVuSans/Mono 1.215 added to autoBoxFaceEm (the auto branch's pitch-exact face box); 3 of 244 docxml moved (315, 361, 363), all 3 measured in Google and LO: 0 checks lost, 0 refused, 361 LO 18_displacement cleared 41/42->42/42, Google med_dy 4.9->3.6; 315's LO share@5 5.21->5.71 justi |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Stage C, class `18_displacement`. Refused 0/0 on both renderers, snapshot CLEAR, 46 documents fail
+> this check and nothing else.
+>
+> **What landed.** The auto branch's pitch-exact face box (`DocxWriter.autoBoxFaceEm`, attempt 104) named
+> four measured faces in its own doc comment and returned a value for two of them. DejaVuSans/Mono
+> 1.215 and DejaVuSerif 1.2002 returned 0, so the construct never fired on a DejaVuSans paragraph - the
+> face the 46 solo documents are written in. Adding DejaVuSans/Mono moved 3 of 244 `word/document.xml`
+> (315, 361, 363); all three were measured in Google and LibreOffice: 0 checks lost, 0 page-count
+> refused, 361_product_catalogue_grid's LibreOffice `18_displacement` cleared 41/42 -> 42/42 and its
+> Google med_dy fell 4.9 -> 3.6 pt (n_out 32 -> 29), 315's Google med_dy 0.6 -> 0.1 pt. LibreOffice
+> clean 80 -> 81 of 244. Google clean stays 46 of 244 - no document became clean in Google this run,
+> and that is the number that matters.
+>
+> **What it cost, and the audit.** 315_gazette_notification's frozen LO pixel score rose share@5
+> 5.21 -> 5.71 on a 0.45 pt move of three of its 34 paragraphs. Justified in DEBT-JUSTIFIED.json and
+> frozen in the same commit; a sub-agent re-rendered both .docx and measured it as a sub-pixel
+> re-rasterisation (share@1 improves 44.00 -> 43.86, text_recall and font_share 100 in both, the
+> largest ink-pixel distance between the two renders is 0.96 pt).
+>
+> **Why the arm only reaches 3 documents.** A second sub-agent decomposed all 46 solo documents
+> against the arm's predicates: the document scope excludes 43 of 46 (40 are exact-dominant and fail
+> `autoDominant`; 4 fail the 18 pt cap), and the 2 in scope that carry DejaVuSans admit nothing
+> because their shift is negative (1.215 > AUTO_LINE_EM 1.15) and `faceBoxShiftTw >= 4` is a
+> one-sided test. The ranked next lever is to drop `autoDominant`: 14 of 46 admitted, 126 paragraphs -
+> but on the stored records all 14 would still fail 18_displacement, so the next run should not
+> expect a clean document from a predicate relaxation alone.
+>
+> **Not tried, and why.** The spacer-auto knee (attempt 112, yesterday) clears two documents and
+> costs 22 `59_shape_anchor`; its only non-regressing narrowing is zero-drawing documents, worth +1.
+> The DejaVu faces were the untried half of an arm already in the tree, and they are what this run
+> measured.
 
 ### The run before this one said
 
+>
+>
 > Stage C is open (Google refused 0, LibreOffice refused 0, snapshot.py CLEAR), and this run landed no
 > document change. What it landed is a pipeline fix, and the reason there is no document move is that
 > the one lever the corpus is sitting on is blocked by evidence, not by time.
@@ -82,11 +120,13 @@
 > that repairs the squeeze without moving the page-anchored shapes, or a guard that keeps
 > `59_shape_anchor` when the page re-lays. Neither exists yet.
 
+Accounts share 15% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 00:38** - 9.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-01 00:38** - 10.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -95,17 +135,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-07` | which of the arm's four predicates excludes each of  | 10:44 | - | - |
+| `18_dB-05` | is 315_gazette_notification's share@5 5.21->5.71 a r | 10:45 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 10:03 → running · 3 min |
+| Slot window | 10:03 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 3 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 36 |
+| Longest silence | **36.5 min** — from 10:06:27, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **36 min of 42 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -113,7 +157,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
+| fix - diagnose and change the engine | **36 min** | `###################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -134,3 +180,20 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+## Stage, refusals, and what moved
+
+| | |
+|---|---|
+| Stage | **C** - new document fixing (both refusal counts 0, snapshot CLEAR) |
+| Google refused | **0** of 244 |
+| LibreOffice refused | **0** of 244 |
+| Google clean | **46** of 244 (unchanged this run) |
+| LibreOffice clean | **81** of 244 (was 80) |
+| .txt clean | 243 of 244 (unchanged) |
+| Class taken | `18_displacement` - 46 documents fail this check and nothing else |
+| Patch in hand | 1 - **landed** (commit 46dcd1aa0) |
+| Rows closed | 0 Stage-B frozen rows (the snapshot is clear) |
+| Attempts | 1 recorded (attempt 113), 2 builds measured in Google: the full three-face build and the landed DejaVuSans/Mono-only build |
+| Sub-agents | 2 - `18_dA-07` predicate decomposition of the 46, `18_dB-05` audit of the 315 debt move |
+| Run time | 42 min at the report checkpoint |

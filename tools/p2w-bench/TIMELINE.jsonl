@@ -15378,3 +15378,19 @@
 {"t": 1798778187.794382, "ist": "10:06:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798780378.956164, "ist": "10:42:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798780382.5282624, "ist": "10:43:02", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798780393.0444944, "ist": "10:43:13", "ev": "attempt", "d": "18_displacement -> kept"}
+{"t": 1798780393.0704246, "ist": "10:43:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798780393.0930734, "ist": "10:43:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798780402.5559103, "ist": "10:43:22", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798780481.1721487, "ist": "10:44:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798780481.1985312, "ist": "10:44:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798780496.084697, "ist": "10:44:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798780496.1221693, "ist": "10:44:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798780505.5684767, "ist": "10:45:05", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798780505.598443, "ist": "10:45:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798780559.0221748, "ist": "10:45:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798780586.4354355, "ist": "10:46:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798780616.93306, "ist": "10:46:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798780644.0335343, "ist": "10:47:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798780674.7994485, "ist": "10:47:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798780702.152766, "ist": "10:48:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
