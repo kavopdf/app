@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:13` attempt 99 on 18_displacement -> lead
 - `21:59` attempt 101 on 18_displacement -> reverted (70/244 moved)
 - `22:00` agent deployed: 18_displacement / A - is there a docx-visible predicate separating attempt 98's 2 winners from its 3 l
 - `22:00` agent landed: 18_displacement / A -> none: no docx-visible predicate separates them (w:tbl==1 admits 88 docs incl. 6 clean and newspaper-2col which att98 also hurt)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:35` agent deployed: 18_displacement / 303-residual - which lines still carry a vertical error in the arm render and why
 - `04:35` agent landed: 18_displacement / linebox-em -> tools/p2w-bench/FINDINGS/01JAN-18_DISPLACEMENT-ATT109-AUTO-BOX-DEJAVUSANS-FLOOR-DROPPED-REFUTED-01JAN-fixer.md
 - `04:35` agent landed: 18_displacement / 303-residual -> tools/p2w-bench/FINDINGS/01JAN-18_DISPLACEMENT-ATT109-AUTO-BOX-DEJAVUSANS-FLOOR-DROPPED-REFUTED-01JAN-fixer.md
+- `08:57` attempt 111 on 18_displacement -> reverted
 
 ## Where the rest of the state lives
 
