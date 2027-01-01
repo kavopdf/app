@@ -278,11 +278,6 @@
  "context": "Stage C, 18_displacement, 0 attempts this run. Two sub-agent readings closed two leads with numbers. (A) TOP-GAP IS DEAD for the 45 solo-18 documents: the page's first paragraph carries w:before=0 in 42 of 45 (only 417 61.35 pt, balance-sheet-and-profit-loss 38.85 pt, landscape p2 44.0 pt), the first block is always a w:p direct child of w:body, and no document's med_dy is within 2 pt of its top gap - so the handoff's 'make Google honour the top-of-page offset' lead cannot clear any of the 45. (B) The 11 block-shifted solo-18 docs are NOT a page-top effect: the shift starts at the first table, and on balance-sheet-two-columns-of-figures (+13.0) and 342_packing_list (+17.4) the construct is the engine's pre-table spacer paragraph written w:lineRule=exact, which Google lays at max(2.65 pt, 2.29 x declared) - predicted +11.1 vs measured +13.0 (342 first row +11.28); on annual-review-2col-uneven-columns (no spacer above the table, -4.2) the term is the baseline-in-line-box assumption (1.138 em vs Google's box_bottom - descent), predicted -4.16 vs -4.2 measured. Attempt 112 already built the spacer construct and it loses 59_shape_anchor on 21 documents; the drawing-count predicate (ATT112) admits 6 losers for every N>0 and the 'no drawing rect encloses a text line' predicate (ATT112) also fails, so no docx-visible scope widens it. Next: the 45 solo docs use only Arial/DejaVuSans/TNR/DejaVuSerif/CourierNew/DejaVuSansMono, all already in autoBoxFaceEm except DejaVuSerif (refused for LO debt) - no face-table gain. Open: the 15 drift docs (w:line=240 auto body pitch) and the 19 other docs.",
  "history": [
   {
-   "at": "17:59",
-   "how": "released",
-   "plan": ""
-  },
-  {
    "at": "20:00",
    "how": "released",
    "plan": ""
@@ -374,6 +369,11 @@
   },
   {
    "at": "15:27",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "18:14",
    "how": "released",
    "plan": ""
   }
@@ -633,7 +633,7 @@
  "plan": "",
  "run": {
   "started": "17:19",
-  "ended": null,
-  "ended_how": null
+  "ended": "18:14",
+  "ended_how": "released"
  }
 }
