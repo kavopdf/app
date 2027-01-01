@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 17:19 → running IST · 34 min**
+**01 Jan 2027 · slot 17:19 → running IST · 39 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 400 min |
+| Age of that measurement | 405 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-topgap-01, 18_dB-blockshift - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (121 h ago) |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -46,10 +46,43 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> This run made **no attempt** on 18_displacement, and that is the honest result: both candidate
+> constructs were refuted by measurement before a build was spent on them.
+>
+> 1. **The handoff's lead - "make Google honour the page-top w:before" - cannot clear any of the 45
+>    solo-18 documents.** A census of all 45 (sub-agent A, `FINDINGS/01JAN-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md`)
+>    read the built .docx: the page's first paragraph carries **w:before = 0 in 42 of 45**. The three
+>    non-zero ones (417 61.35 pt, balance-sheet-and-profit-loss 38.85 pt, landscape page 2 44.0 pt)
+>    have med_dy of +2.3 / -11.9 / +6.3, nowhere near their gap. The first block is always a w:p
+>    direct child of w:body, never a table. So there is no top gap to honour on these documents.
+>
+> 2. **The 11 block-shifted solo-18 documents are not a page-top effect at all** (sub-agent B,
+>    `FINDINGS/01JAN-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md`): the displacement
+>    starts at the first table, and the construct is the engine's **pre-table spacer paragraph written
+>    w:lineRule="exact"**, which Google lays at max(2.65 pt, 2.29 x declared). Predicted +11.1 pt
+>    against med_dy +13.0 on balance-sheet-two-columns-of-figures; 342_packing_list first row +11.28
+>    predicted +10.1. On annual-review-2col-uneven-columns (no spacer above the table, med_dy -4.2)
+>    the term is the writer's baseline-in-line-box assumption (1.138 em) against Google's
+>    box_bottom - descent: predicted -4.16 against -4.2 measured.
+>
+> 3. **The construct already exists and already cannot land.** Attempt 112 built it (spacer auto line,
+>    before = spacerTw - 27); attempt 114 landed it scoped to zero-drawing documents (2 of 244 moved,
+>    362_price_list_dense became clean, Google 46 -> 47). Attempt 112 on all 131 spacer documents lost
+>    59_shape_anchor on 21 documents. Two prior sub-agents proved no docx-visible predicate widens it:
+>    drawing-count admits 6 losers for every N > 0, the 59-subject predicate also fails, and this run's
+>    check of the anchor-reference predicate is dead too - **every drawing in all 45 solo-18 documents
+>    is positionV relativeFrom="page"**, so there is no "moves with the paragraph" group to admit.
+>    The 45 documents use only Arial, DejaVuSans, Times New Roman, DejaVuSerif, Courier New and
+>    DejaVuSansMono - all already in autoBoxFaceEm except DejaVuSerif, which attempt 113 refused for
+>    LibreOffice debt - so there is no face-table gain either.
+>
+> No document became clean. Google clean 47 of 244, LibreOffice clean 81 of 244, refused 0 and 0,
+> Stage B snapshot CLEAR.
 
 ### The run before this one said
 
+>
+>
 > This run made two full-corpus Google measurements of ONE construct, the exact-line-box post-pass
 > (`tools/p2w-bench/linebox.py`), and reverted both because each made documents worse.
 >
@@ -132,6 +165,8 @@
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
 
+Accounts share 18% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -145,18 +180,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-topgap-01` | does the page-top w:before on the page's first parag | 17:54 | 17:54 | not recorded |
+| `18_dB-blockshift-01` | what vertical quantity before the first text line ac | 17:54 | 17:55 | 1 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:19 → running · 34 min |
+| Slot window | 17:19 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 44 |
+| Tool beats | 56 |
 | Longest silence | **24.0 min** — from 17:24:31, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **24 min of 31 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **27 min of 35 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -164,8 +202,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

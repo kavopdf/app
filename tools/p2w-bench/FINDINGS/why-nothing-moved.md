@@ -1,34 +1,32 @@
-# Why nothing moved: every page-count arm on the map is now measured, and the one that looked cheapest did not exist
+This run made **no attempt** on 18_displacement, and that is the honest result: both candidate
+constructs were refuted by measurement before a build was spent on them.
 
-Three arms, all built, all converted on 244, all measured, all reverted. The answer is not an
-opinion.
+1. **The handoff's lead - "make Google honour the page-top w:before" - cannot clear any of the 45
+   solo-18 documents.** A census of all 45 (sub-agent A, `FINDINGS/01JAN-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md`)
+   read the built .docx: the page's first paragraph carries **w:before = 0 in 42 of 45**. The three
+   non-zero ones (417 61.35 pt, balance-sheet-and-profit-loss 38.85 pt, landscape page 2 44.0 pt)
+   have med_dy of +2.3 / -11.9 / +6.3, nowhere near their gap. The first block is always a w:p
+   direct child of w:body, never a table. So there is no top gap to honour on these documents.
 
-**The model is not wrong about these pages by a little, and it is not wrong in a way a shave can
-pay.** `-Dp2w.debugBudget=1` on the six documents the per-page rewrite fires on says the rewrite
-already lands five of them UNDER the sheet — 172, 158, 371, 162 and 649 twips of slack — and Google
-answers every one with a second sheet. `GOOGLE_UNDERCOUNT_TW` is 1531, so the rewrite's target is
-short by more than the slack it leaves. The 14 Dec band arm already measured what happens if you
-shave the rest: one document of seven cleared, ink moved on the other six.
+2. **The 11 block-shifted solo-18 documents are not a page-top effect at all** (sub-agent B,
+   `FINDINGS/01JAN-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md`): the displacement
+   starts at the first table, and the construct is the engine's **pre-table spacer paragraph written
+   w:lineRule="exact"**, which Google lays at max(2.65 pt, 2.29 x declared). Predicted +11.1 pt
+   against med_dy +13.0 on balance-sheet-two-columns-of-figures; 342_packing_list first row +11.28
+   predicted +10.1. On annual-review-2col-uneven-columns (no spacer above the table, med_dy -4.2)
+   the term is the writer's baseline-in-line-box assumption (1.138 em) against Google's
+   box_bottom - descent: predicted -4.16 against -4.2 measured.
 
-**Arm 1 was the one arm on the map that could not cost the pixel leg, and it moved nothing.** The
-cumulative spacer ledger keeps `before + line = spacerTw` to the twip, so LibreOffice lays the
-identical page — measured, `share5` identical to two decimals on all 19 changed documents. In Google
-it takes 68–95 twips out of each gap past the first, and no page boundary crosses. A construct that
-is free on one renderer and honest on the other still has to be bigger than the overrun to matter,
-and it is not.
+3. **The construct already exists and already cannot land.** Attempt 112 built it (spacer auto line,
+   before = spacerTw - 27); attempt 114 landed it scoped to zero-drawing documents (2 of 244 moved,
+   362_price_list_dense became clean, Google 46 -> 47). Attempt 112 on all 131 spacer documents lost
+   59_shape_anchor on 21 documents. Two prior sub-agents proved no docx-visible predicate widens it:
+   drawing-count admits 6 losers for every N > 0, the 59-subject predicate also fails, and this run's
+   check of the anchor-reference predicate is dead too - **every drawing in all 45 solo-18 documents
+   is positionV relativeFrom="page"**, so there is no "moves with the paragraph" group to admit.
+   The 45 documents use only Arial, DejaVuSans, Times New Roman, DejaVuSerif, Courier New and
+   DejaVuSansMono - all already in autoBoxFaceEm except DejaVuSerif, which attempt 113 refused for
+   LibreOffice debt - so there is no face-table gain either.
 
-**Arm 2 is why arm 1 was never going to work.** If reducing the split does nothing, ask whether the
-split is the lever at all. Setting it to 0 took `041122` 12→15, `Fillable` 12→16, `Prakashan` 13→20.
-The split is holding those pages together. Every shave arm on this class has been pushing against it,
-and that is now measured rather than suspected.
-
-**Arm 3 was the audit's gift and it was a mirage.** One page of 41 over the paper by one twip is
-exactly the shape of a cheap win, so it was built. Instrumented, the lowest anchored box on that page
-sits 50 pt inside the sheet: the twip was LibreOffice's stroke on a band drawn to the page edge. Zero
-of 244 documents changed. The audit's page table and its six mechanisms stand; its ranking does not,
-and the file now says so at the top.
-
-What is left is the thing the last run named and nobody has done: a change to the height model that
-moves no mark. The audit's page table is the input to it — 20 of 41 pages disagree with LibreOffice's
-own ink by more than a line box, and six emitters are named with the arithmetic. That is the next
-attempt, and it is a different kind of attempt from the twelve shaves that came before it.
+No document became clean. Google clean 47 of 244, LibreOffice clean 81 of 244, refused 0 and 0,
+Stage B snapshot CLEAR.
