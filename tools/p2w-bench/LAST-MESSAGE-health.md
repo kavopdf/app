@@ -1,24 +1,23 @@
 # P2W Watchdog - Run Report
 
-**01 Jan 2027 · 18:12 IST**
+**01 Jan 2027 · 21:11 IST**
 
-> Nothing is stopped. The fixer slot is held by a live run; the last two closed fixer runs produced nothing.
+> Nothing is stopped.
 
 ## Clean count
 
-truthnow.py: clean 47 of 244 on engine 84eaae32edcc7944, newest measurement 417 min old, every row current against the engine in the tree - no STALE line.
+truthnow.py: **clean 47 of 244** on engine 84eaae32edcc7944, newest measurement 11:13 IST.
 
 ## Stages
 
+
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 6.2 h |
-| matrix | done | 244 of 244 (2 on the engine in the tree) | 6.2 h |
-| classify | superseded |  | 5.3 h |
-| fix | moving | 3 attempt(s) in 3 h | 1.1 h |
-| txt | moving | 243 clean, 1 failing | 5.8 h |
-
-health.py --stalled exits 0: nothing is stopped.
+| measure-google | done | 244 of 244 | 9.3 h |
+| matrix | done | 244 of 244 (2 on the engine in the tree) | 9.3 h |
+| classify | superseded |  | 8.3 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.7 h |
+| txt | moving | 243 clean, 1 failing | 8.8 h |
 
 ## Trend
 
@@ -29,12 +28,36 @@ health.py --stalled exits 0: nothing is stopped.
 | .docx open | 161 | **161** | no change |
 | .txt failing | 1 | **1** | no change |
 
-The flat .docx open and .txt failing rows are the signal: neither moved from the previous row. The attempt count beside them (18\_displacement, from ATTEMPTS.json) is in BLOCKERS.md.
-
 ## What this pass did
 
-* Wasted slots: five closed fixer runs in a row produced nothing. The last two: 14:54 IST (1 attempt, 0 documents improved, 33.3 min, released the slot itself) and 16:04 IST (2 attempts, 0 documents improved, 57.2 min, killed - never released the slot). Recorded in BLOCKERS.md with the attempts and the minutes.
-* Slot: claim 17:19 IST, last beat 17:48 IST, the run committed its report at 18:00 IST. status.py says SILENT inside the no-beat grace; the slot is held by a live run, so round.py --release-fixer --force was not called. The 16:04 killed run did not hold the slot - the 17:19 claim superseded it.
-* Phase: round.py --phase says fix, round 1 of 3. round.py --reopen does not apply.
-* STEP 5 not triggered: the stall is under a day old.
-* No cron tool: this watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. STEP 3 and STEP 4 A and B did not run and could not. No cron was created, paused, resumed or deleted. No stage is stopped and the slot is live, so no cron action was needed anyway.
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* Nothing needed moving.
+
+
+## The slot
+
+Round 1 of 3, phase fix, 243 of 244 documents scored. The fixer claimed the slot at 21:02 IST
+(commit "claim: fixer takes the slot"); status.py verdict WORKING, beacon and claim both fresh,
+the run started at 20:55. The slot is held by a live run, so round.py --release-fixer --force was
+not called. round.py --reopen does not apply: the phase is fix and documents still fail.
+
+## Wasted slots
+
+RUN-HISTORY.json: the last two closed fixer runs both carry produced_nothing - 1 attempt and 2
+attempts, 0 documents improved each. Six closed fixer runs in a row produced nothing; the last
+kept attempt that improved a document was at 12:02 IST today (18_displacement, now past its
+hundredth attempt). The attempt count beside the fix stage is 2 attempt(s) in 3 h. Written up in
+BLOCKERS.md with attempts and minutes.
+
+## STEP 5
+
+Not triggered. The stall began at the last kept attempt at 12:02 IST today, under a day old. What
+would trigger it: a day in which no kept attempt moves a document.
+
+## No cron tool
+
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.
+tool_search returned no cron operation. No cron was listed, paused, resumed, created or deleted
+this pass, and none was needed because the slot is held by a live run. The calls that are not
+available: cron list, cron runs for the fixer id in HEALTH-BRIEF, pause and resume on a stale
+next_fire_at, delete and create on a zombie run.
