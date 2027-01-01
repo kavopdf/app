@@ -3529,3 +3529,48 @@ cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_i
 cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
 cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...). Nothing needed one this
 pass: the slot is held by a live fixer run and the txt feeder is the baseline cron.
+
+## Watchdog pass, 01 Jan 2027 15:15 IST — nothing stopped; fix slot claimed 15 min ago with no beacon yet (inside the grace); the last two closed fixer runs produced nothing; no cron tool
+
+**Clean count (STEP 0).** truthnow.py: clean 47 of 244 on engine 84eaae32edcc7944, newest
+measurement 238 min old, CURRENT against the engine in the tree - no STALE line.
+
+**Stages (STEP 1).** health.py: measure-google done 244 of 244, 3.3 h; matrix done 244 of 244,
+3.3 h (only 2 of 244 LibreOffice results carry the engine in the tree); classify superseded,
+2.3 h; fix moving, 2 attempt(s) in 3 h, 0.8 h; txt moving, 243 clean, 1 failing, 2.8 h.
+health.py --stalled exits 0: nothing is stopped. The txt stop recorded at the 12:10 IST pass is
+cleared - the baseline feeder refreshed the .txt table.
+
+**Trend (STEP 2).** progress.py: today's row was already written and agrees with the live tables.
+2026-12-31 -> 2027-01-01: Google clean 46 -> 47 (+1); Google measured 244 -> 244; .docx open
+161 -> 161 no change; .txt failing 1 -> 1 no change. The two flat rows are the signal: .docx open
+and .txt failing did not move from the previous row. Fixer attempt count beside them: class
+18_displacement is at 113 attempts in ATTEMPTS.json (classpick: 20 attempts since 2026-12-30
+18:32, 188 documents). The rotation state classpick.py rewrote while being read was restored, not
+committed - a watchdog read does not pick a class.
+
+**Wasted slots (STEP 2b).** The last two closed fixer runs both carry produced_nothing: 13:00 IST
+(killed - never released the slot, 1 attempt, 0 documents improved, 56.3 min) and 13:56 IST
+(released the slot itself, 1 attempt, 0 documents improved, 32.1 min). The 11:02 IST run before
+them also produced nothing (1 attempt, 0 documents improved, 59.8 min). Three closed runs in a
+row, one attempt each, no document improved - that is a stall, recorded here. Not yet 24 h old,
+so STEP 5 is not triggered.
+
+**Phase (STEP 4 C).** round.py --phase: fix (round 1 of 3). round.py --reopen does not apply.
+
+**Slot (STEP 4 D).** ROUND.json fixer_started is the claim commit "claim: fixer takes the slot"
+at 09:24 UTC (14:54 IST); fixer_last_beat is 08:51 UTC, the previous run's beat. status.py
+verdict SILENT - claim 15 min old, no beacon since the claim. That is inside the no-beat grace
+(CLAIM_NO_BEAT_GRACE_MIN), so the claim is not stale and round.py --release-fixer --force was NOT
+called. The next fire at :10 finds the claim still inside its grace unless a beacon lands.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. tool_call(name="cron",
+arguments={"action": "list"}) returned TOOL_NOT_FOUND: 'cron' is not available. The exact calls
+that would have been made: cron(action="list"); cron(action="runs", cron_id=<fixer id from
+HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
+cron_id=...) then cron(action="resume", cron_id=...). No cron was created, paused, resumed or
+deleted.
+
+**STEP 5.** Not triggered: Google clean moved 46 -> 47 today (kept attempt 114).
