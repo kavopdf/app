@@ -1,16 +1,16 @@
 # P2W truth - clean count
 
-Measured 2026-12-31 17:52 UTC. The numbers changed since the last run.
+Measured 2027-01-01 18:48 UTC. The numbers changed since the last run.
 
-TRUTH: 46 clean of 244 scored  (+1)
+TRUTH: 48 clean of 244 scored  (+1)
 
-Clean     46 of 244
-Failing   198
+Clean     48 of 244
+Failing   196
 Refused   0
 Engine    dc5072e4
-Measured  17:52 UTC (73 min ago)
+Measured  18:48 UTC (22 min ago)
 
-WARNING   the tree builds 0bb317f0
+WARNING   the tree builds 67b68381
           this store is from an older engine
 
 TXT
@@ -18,6 +18,6 @@ Clean     243 of 244 measured
 Failing   1
 
 Worst checks
-  18_displacement  189
+  18_displacement  187
   59_shape_anchor  73
   04_chars_missing  61
