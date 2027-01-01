@@ -1,8 +1,8 @@
-**Stage C - 18_displacement: no attempt this run. Two sub-agent readings closed the top-gap lead with numbers (42 of 45 solo-18 documents carry w:before=0) and named the block-shift construct (the pre-table exact spacer: +11.1 pt predicted against +13.0 measured). Google clean 47 of 244, LibreOffice 81 of 244, refused 0 / 0, snapshot CLEAR - unchanged, because nothing could land.**
+**Stage C - 18_displacement: attempt 119 (the auto spacer line widened to hairline-shape documents) built, 28 documents measured in Google, 0 checks gained and 3 documents lost one - reverted. Two sub-agent readings closed the top-gap lead (42 of 45 solo-18 documents carry w:before=0) and named the block shift as the pre-table exact spacer (+11.1 pt predicted against +13.0 measured). Google clean 47 of 244, LibreOffice 81 of 244, refused 0 / 0, snapshot CLEAR.**
 
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 17:19 → running IST · 38 min**
+**01 Jan 2027 · slot 17:19 → running IST · 52 min**
 
 
 ## Clean count
@@ -12,7 +12,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 404 min |
+| Age of that measurement | 418 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dA-topgap-01, 18_dB-blockshift - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (121 h ago) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.41%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -41,45 +41,88 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 18:10 | **reverted** | 0/28 | attempt 119 (1 Jan, this run): THE AUTO SPACER LINE FOR A HAIRLINE-SHAPE DOCUMENT. Attempt 114's scope was 'no w:drawing and no w:pict' (16 of 244); the fold arm already runs on 29 more documents whose shapes are all hairlines (hasTextBoxShape false), and it pays Google's exact-line FLOOR: before =  |
 
 ## Why nothing moved, in this run's own words
+
+> This run made **one attempt** on 18_displacement (attempt 119) and reverted it, because it moved
+> three documents the wrong way and none the right way.
+>
+> **Attempt 119 - the auto spacer line for a hairline-shape document.** Attempt 114 landed the spacer
+> auto line (`before = spacerTw - 27`, `line = 27 auto`) on documents with no `w:drawing` at all
+> (16 of 244). The fold arm already runs on 29 more documents whose shapes are all hairlines, and it
+> pays Google's exact-line floor: `before = spacerTw - 1` plus an exact hairline charged
+> `max(2.65 pt, 2.29 x declared)` = `spacerTw + 1.65 pt`, where the auto form lays `spacerTw - 1.05 pt`
+> and is LO-neutral by construction. Change: `spacerAutoOk` drops the `!contains(w:drawing) &&
+> !contains(w:pict)` clause. Built (engine `00ffaae32d26f2cc`), 244/244 reconverted, **28 of 244
+> `word/document.xml` moved**, all 28 measured in Google (release
+> `p2w-att119-spacerauto-hairline-01jan`, suffix `att119`, 28/28 scored, 0 refused): **0 checks gained,
+> 3 documents lost a check** - `boq-tender-bill-of-quantities` 59_shape_anchor,
+> `bus-timetable-station-left-times-right` 46_text_crossing_rule, `two-tables-stacked-with-no-gap`
+> 59_shape_anchor. Google clean 47 -> 47. Reverted; engine, corpus and both stores back on HEAD
+> (84eaae32edcc7944), `regress.py --check` PASS.
+>
+> What it refuted: the 2.65 pt exact-line floor is **not** what those 28 documents were failing. The
+> pre-table spacer construct is real (it predicts the block shift) but removing its floor clears
+> nothing and costs 59_shape_anchor on two documents.
+>
+> Two sub-agent readings were taken before the attempt and closed two leads with numbers:
+>
+> 1. **The handoff's lead - "make Google honour the page-top w:before" - cannot clear any of the 45
+>    solo-18 documents.** The page's first paragraph carries **w:before = 0 in 42 of 45**; the three
+>    non-zero ones (417 61.35 pt, balance-sheet-and-profit-loss 38.85 pt, landscape page 2 44.0 pt)
+>    have med_dy of +2.3 / -11.9 / +6.3, nowhere near their gap. The first block is always a w:p
+>    direct child of w:body, never a table. 11 of the 45 are block-shifted, 15 drift, 19 other.
+> 2. **The block shift is the pre-table spacer paragraph written `w:lineRule="exact"`** (Google lays
+>    it at max(2.65 pt, 2.29 x declared)): predicted +11.1 pt against med_dy +13.0 on
+>    balance-sheet-two-columns-of-figures; 342_packing_list first row +11.28 predicted +10.1. On
+>    annual-review-2col-uneven-columns (no spacer above the table, med_dy -4.2) the term is the
+>    writer's baseline-in-line-box assumption: predicted -4.16 against -4.2 measured.
+>
+> No document became clean this run. Google clean 47 of 244, LibreOffice clean 81 of 244, refused
+> 0 and 0 on both renderers, Stage B snapshot CLEAR.
+
+### The run before this one said
 
 > This run made **no attempt** on 18_displacement, and that is the honest result: both candidate
 > constructs were refuted by measurement before a build was spent on them.
 >
 > 1. **The handoff's lead - "make Google honour the page-top w:before" - cannot clear any of the 45
->    solo-18 documents.** A census of all 45 (sub-agent A, `FINDINGS/01JAN-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md`)
->    read the built .docx: the page's first paragraph carries **w:before = 0 in 42 of 45**. The three
->    non-zero ones (417 61.35 pt, balance-sheet-and-profit-loss 38.85 pt, landscape page 2 44.0 pt)
->    have med_dy of +2.3 / -11.9 / +6.3, nowhere near their gap. The first block is always a w:p
->    direct child of w:body, never a table. So there is no top gap to honour on these documents.
+> solo-18 documents.** A census of all 45 (sub-agent A, `FINDINGS/01JAN-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md`)
+> read the built .docx: the page's first paragraph carries **w:before = 0 in 42 of 45**. The three
+> non-zero ones (417 61.35 pt, balance-sheet-and-profit-loss 38.85 pt, landscape page 2 44.0 pt)
+> have med_dy of +2.3 / -11.9 / +6.3, nowhere near their gap. The first block is always a w:p
+> direct child of w:body, never a table. So there is no top gap to honour on these documents.
 >
 > 2. **The 11 block-shifted solo-18 documents are not a page-top effect at all** (sub-agent B,
->    `FINDINGS/01JAN-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md`): the displacement
->    starts at the first table, and the construct is the engine's **pre-table spacer paragraph written
->    w:lineRule="exact"**, which Google lays at max(2.65 pt, 2.29 x declared). Predicted +11.1 pt
->    against med_dy +13.0 on balance-sheet-two-columns-of-figures; 342_packing_list first row +11.28
->    predicted +10.1. On annual-review-2col-uneven-columns (no spacer above the table, med_dy -4.2)
->    the term is the writer's baseline-in-line-box assumption (1.138 em) against Google's
->    box_bottom - descent: predicted -4.16 against -4.2 measured.
+> `FINDINGS/01JAN-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md`): the displacement
+> starts at the first table, and the construct is the engine's **pre-table spacer paragraph written
+> w:lineRule="exact"**, which Google lays at max(2.65 pt, 2.29 x declared). Predicted +11.1 pt
+> against med_dy +13.0 on balance-sheet-two-columns-of-figures; 342_packing_list first row +11.28
+> predicted +10.1. On annual-review-2col-uneven-columns (no spacer above the table, med_dy -4.2)
+> the term is the writer's baseline-in-line-box assumption (1.138 em) against Google's
+> box_bottom - descent: predicted -4.16 against -4.2 measured.
 >
 > 3. **The construct already exists and already cannot land.** Attempt 112 built it (spacer auto line,
->    before = spacerTw - 27); attempt 114 landed it scoped to zero-drawing documents (2 of 244 moved,
->    362_price_list_dense became clean, Google 46 -> 47). Attempt 112 on all 131 spacer documents lost
->    59_shape_anchor on 21 documents. Two prior sub-agents proved no docx-visible predicate widens it:
->    drawing-count admits 6 losers for every N > 0, the 59-subject predicate also fails, and this run's
->    check of the anchor-reference predicate is dead too - **every drawing in all 45 solo-18 documents
->    is positionV relativeFrom="page"**, so there is no "moves with the paragraph" group to admit.
->    The 45 documents use only Arial, DejaVuSans, Times New Roman, DejaVuSerif, Courier New and
->    DejaVuSansMono - all already in autoBoxFaceEm except DejaVuSerif, which attempt 113 refused for
->    LibreOffice debt - so there is no face-table gain either.
+> before = spacerTw - 27); attempt 114 landed it scoped to zero-drawing documents (2 of 244 moved,
+> 362_price_list_dense became clean, Google 46 -> 47). Attempt 112 on all 131 spacer documents lost
+> 59_shape_anchor on 21 documents. Two prior sub-agents proved no docx-visible predicate widens it:
+> drawing-count admits 6 losers for every N > 0, the 59-subject predicate also fails, and this run's
+> check of the anchor-reference predicate is dead too - **every drawing in all 45 solo-18 documents
+> is positionV relativeFrom="page"**, so there is no "moves with the paragraph" group to admit.
+> The 45 documents use only Arial, DejaVuSans, Times New Roman, DejaVuSerif, Courier New and
+> DejaVuSansMono - all already in autoBoxFaceEm except DejaVuSerif, which attempt 113 refused for
+> LibreOffice debt - so there is no face-table gain either.
 >
 > No document became clean. Google clean 47 of 244, LibreOffice clean 81 of 244, refused 0 and 0,
 > Stage B snapshot CLEAR.
-
-### The run before this one said
-
+>
+>
 >
 >
 > This run made two full-corpus Google measurements of ONE construct, the exact-line-box post-pass
@@ -163,8 +206,10 @@
 > Accounts share 20% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 18% of their significant words - a different account (the cut is 50%).
 
-Accounts share 18% of their significant words - a different account (the cut is 50%).
+Accounts share 29% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -188,12 +233,12 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 17:19 → running · 38 min |
+| Slot window | 17:19 → running · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
+| Tool beats | 63 |
 | Longest silence | **24.0 min** — from 17:24:31, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **27 min of 35 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **42 min of 51 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -201,8 +246,10 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `######` |
+| fix - diagnose and change the engine | **10 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `###########` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
