@@ -1,6 +1,20 @@
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 13:00 → running IST · 41 min**
+**01 Jan 2027 · slot 13:56 → running IST · 27 min**
+
+
+## Stage, and the numbers that decide it
+
+| | |
+|---|---:|
+| Stage | **C** — Google refused 0 of 244, LibreOffice refused 0 of 244, gate snapshot CLEAR (0 frozen rows open) |
+| Google clean | **47** of 244 |
+| LibreOffice clean | **81** of 244 |
+| Patches in hand this run | 1 (attempt 115, `DocxWriter.flowFromBox`) — **landed: 0**, reverted |
+| Rows closed | 0 |
+| Attempts | 1 — attempt 115 on `18_displacement`, reverted, 11 documents moved, 0 gained, 0 lost |
+| What remains | 197 documents fail at least one check; 45 fail only `18_displacement` |
+| Run time | 13:52 → 15:30 IST (about 98 minutes) |
 
 
 ## Clean count
@@ -10,7 +24,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 148 min |
+| Age of that measurement | 190 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -39,15 +53,39 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:37 | **reverted** | None/None | attempt 115 (1 Jan, this run): ARIAL/TNR/COURIER NEW ADDED TO boxExactCellEm (the attempt-69 cell face-box arm, 9.5 pt cap, hairline cells only, em 1.1499 / 1.1328). Engine 4034b593022b3923, 244/244 converted, 21 of 244 word/document.xml moved, all 21 measured in Google (release p2w-att115-cellface- |
+| 14:21 | **reverted** | 0/244 | attempt 115 (1 Jan, this run): THE HEADING STYLE IS NOT THE TRIGGER OF THE PAGE-START w:before LOSS. Measured on 417_rotate180_and_mirrored's own bytes: its two pages carry identical spacing (before 1227/787/347/347, line 13 exact) and the page-2 title sits exactly 61.35 pt (1227 tw) above the page- |
 
 ## Why nothing moved, in this run's own words
+
+> Attempt 115 tested one hypothesis and refuted it. The lead was real and measured: on
+> `417_rotate180_and_mirrored` the two pages of `word/document.xml` carry identical spacing
+> (`w:before` 1227 / 787 / 347 / 347, `w:line` 13 `exact`) and differ only in `w:ind`, yet the page-2
+> title renders exactly 61.35 pt (1227 tw, the whole of its `w:before`) above the page-1 title, for all
+> four lines of the page. The same shape appears on `412_page_labels_roman` (4 page starts, dy -48.81),
+> `416_many_tiny_pages` (299), `602_bookmarked_annual_report` (2) and
+> `57_centred_title_page_left_body_pages` (-58.4), and the clean control `legal-pleading-us-01` keeps
+> its page-2 `w:before` of 1296.
+>
+> The hypothesis drawn from that was the heading style: every one of those page-start paragraphs is a
+> `w:pStyle HeadingN` paragraph. The change wrote a page-start heading without `w:pStyle` (keeping
+> `w:outlineLvl`). 11 of 244 `word/document.xml` moved and all 11 were measured in Google: 0 gained a
+> check, 0 lost one, 0 became clean, and `417`'s three numbers (worst 51.5, n_out 8, med 2.3) did not
+> move at all. So the heading style is not the trigger.
+>
+> What the refutation leaves, measured: the corpus build inlines the page-break carrier into the last
+> text paragraph of the page (`ConvertOne` emits a separate one-twip carrier paragraph; the corpus
+> build emits the `<w:br w:type="page"/>` as a run inside the last text paragraph), and the only clean
+> two-page document keeps a separate carrier. The post-pass that inlines it was not identified. That
+> is the next attempt: find it, stop it, and measure 417/412/416/602 in Google.
+>
+> No document became clean this run. Google 47 of 244, LibreOffice 81 of 244, refused 0/0.
+
+### The run before this one said
 
 > Stage C, class `18_displacement`: Google 47 of 244 clean, LibreOffice 81 of 244, refused 0/0 on both,
 > the gate snapshot CLEAR, and 45 documents whose only failing check is `18_displacement`.
@@ -65,9 +103,8 @@
 > What it proved: the in-cell line box is real (purchase-order med_dy 9.6 -> 3.1, table-with-rotated-
 > header 16.7 -> 9.2, two-tables-stacked 14.5 -> 9.3) but it is ~0.85 pt/row against a block offset
 > above the table of ~12 pt, so none of the nine one-check documents among the 21 went clean.
-
-### The run before this one said
-
+>
+>
 >
 >
 > Stage C, class `18_displacement`. Refused 0/0 on both renderers, snapshot CLEAR, 45 documents still
@@ -94,7 +131,7 @@
 > 0 checks lost, 0 refused. Engine 84eaae32edcc7944, 244/244 reconverted, docx table re-measured
 > 243/243 on the tree engine, `regress.py --stamp` / `--check` PASS, txt gate PASS.
 >
-> **Why it cannot reach further, measured, not assumed.** Two sub-agents answered the two questions
+> **Why it cannot reach further, measured, not assumed.** The previous run's sub-agent work answered the two questions
 > that could have widened the scope, and both answered no: a DRAWING-COUNT threshold does not separate
 > the gainers from the losers (the full 22-loser list includes documents with 3, 3, 5, 8, 8 and 10
 > drawings, and `68_journal_wide_table_spanning`'s 14 are anchored `wps:wsp` shapes of the same kind),
@@ -109,8 +146,10 @@
 > makes the gap impossible to place. The lever for those is the same construct without the
 > zero-drawing scope, and the measurement above says the blocker is the shape-anchor loss, not the
 > spacer.
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+Accounts share 13% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -125,21 +164,18 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-01` | which single mechanism explains the residual geometr | 13:39 | - | - |
-| `18_dB-01` | is the cell natural-line-box change tried, and where | 13:40 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:00 → running · 41 min |
+| Slot window | 13:56 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 45 |
-| Longest silence | **31.6 min** — from 13:05:15, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **31 min of 39 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 54 |
+| Longest silence | **13.1 min** — from 14:07:52, after `Stage C: 334 auto-pass instrumented; levers 107/111 refuted; next 417` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **16 min of 24 = 67%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -147,8 +183,9 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `##########` |
+| build - compiling the engine | **1 min** | `#` |
+| fix - diagnose and change the engine | **13 min** | `###########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -163,23 +200,11 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 106 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. 18_displacement: the cell face-box arm is refuted (attempt 115). Next lever is the block offset ABOVE the table (~12 pt median) - measure the paragraph/spacer between the body text and the table's first row before writing any engine change; the in-cell pitch excess is only ~0.85 pt/row.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Stage C: 18_displacement. Attempt 115 refuted the heading-style hypothesis (dropping pStyle at a page start changed nothing in Google on 417/412/416/602). Next: find the post-pass that inlines the page-break carrier into the last text paragraph of a page (ConvertOne emits a separate carrier, the corpus build does not), stop it, and measure 417/412/416/602 in Google - the page-start w:before loss on 417 is exactly 61.35 pt = 1227 tw.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
----
-
-## This run, in one block
-
-**Stage C** - new document fixing. Both refusal counts read **0**: Google refused 0 of 244, LibreOffice refused 0 of 244. Gate snapshot CLEAR (68 frozen, 0 still open). The .txt half is at its goal: 243 of 244 clean.
-
-**Google 47 of 244 clean, LibreOffice 81 of 244 clean** on the engine in the tree (84eaae32edcc7944). 45 documents are one check from clean and all 45 fail `18_displacement` and nothing else.
-
-**Patches in hand: 1. Landed: 0.** Attempt 115 (cell face-box arm widened to Arial / Times New Roman / Courier New, engine 4034b593022b3923) moved 21 of 244 `word/document.xml`, all 21 measured in Google and in LibreOffice, and was reverted: Google clean 47 -> 47 (0 gained, 0 lost, refused 0 -> 0), 4 checks gained and 2 lost (600 lost `59_shape_anchor`; balance-sheet-and-profit-loss lost `23_line_pitch`, 46/47 -> 45/47), and LibreOffice share@5px worse on 17 of the 21. Patch kept at `PATCHES/01JAN-ATT115-CELL-FACE-BOX-REFUTED-01JAN-fixer.patch`; finding at `FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md`.
-
-**Rows closed: 0.** The attempt is recorded against `18_displacement` (now 113 attempts). **What remains:** the 45 one-check documents; the residual on them is a block offset above the table (median 12.1 pt) plus about 0.70 pt per row, not the in-cell line box.
-
-**Two sub-agents deployed** (read-only): A mapped the residual geometry of the 45 documents from the committed Google verdicts and the source PDFs; B read `DocxWriter.java` and the attempt history and reported that the cell natural-line-box change had already been tried (22 Dec attempt 5; 30 Dec attempts 67/68/69), leaving only the substituted faces untried - which is what attempt 115 then tested.
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

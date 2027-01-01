@@ -387,17 +387,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. 18_displacement: the cell face-box arm is refuted (attempt 115). Next lever is the block offset ABOVE the table (~12 pt median) - measure the paragraph/spacer between the body text and the table's first row before writing any engine change; the in-cell pitch excess is only ~0.85 pt/row.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. Stage C: 18_displacement. Attempt 115 refuted the heading-style hypothesis (dropping pStyle at a page start changed nothing in Google on 417/412/416/602). Next: find the post-pass that inlines the page-break carrier into the last text paragraph of a page (ConvertOne emits a separate carrier, the corpus build does not), stop it, and measure 417/412/416/602 in Google - the page-start w:before loss on 417 is exactly 61.35 pt = 1227 tw.",
  "next_class": "",
  "notes": [
-  {
-   "at": "15:38",
-   "text": "attempt 95 on 18_displacement -> reverted (1/244 moved)"
-  },
-  {
-   "at": "15:39",
-   "text": "agent deployed: 18_displacement / A - scope census: how many of the 47 solo-18 documents change when the face-box cons"
-  },
   {
    "at": "15:39",
    "text": "agent deployed: 18_displacement / B - face-box drift fit on the 17 solo-18 documents with DejaVu faces, from the store"
@@ -629,6 +621,14 @@
   {
    "at": "13:40",
    "text": "agent landed: 18_displacement / A -> FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md"
+  },
+  {
+   "at": "14:21",
+   "text": "attempt 113 on 18_displacement -> reverted (0/244 moved)"
+  },
+  {
+   "at": "14:21",
+   "text": "attempt 115: pStyle dropped on page-start headings, 11 docs moved, 0 gained, 0 lost, reverted"
   }
  ],
  "plan": "",
