@@ -16000,3 +16000,4 @@
 {"t": 1798799855.5922568, "ist": "16:07:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798799863.0254145, "ist": "16:07:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798800948.318299, "ist": "16:25:48", "ev": "beat", "d": "att117 linebox pass: 10 of 90 measured in Google"}
+{"t": 1798800967.6522324, "ist": "16:26:07", "ev": "beat", "d": "corpus-slice: 10 of 90 converted"}

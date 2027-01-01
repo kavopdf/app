@@ -12,8 +12,6 @@
 | 01 Jan 05:56 | ? | build-engine | engine unchanged, compile skipped |
 | 01 Jan 05:56 | ? | build-engine | started |
 | 01 Jan 05:56 | ? | build-engine | engine unchanged, compile skipped |
-| 01 Jan 05:56 | ? | build-engine | started |
-| 01 Jan 05:56 | ? | build-engine | engine unchanged, compile skipped |
 | 01 Jan 07:00 | fixer | build-engine | started |
 | 01 Jan 07:00 | fixer | build-engine | engine built in 7s |
 | 01 Jan 07:02 | fixer | build-engine | started |
@@ -406,3 +404,5 @@
 | 01 Jan 16:04 | fixer | build-engine | started |
 | 01 Jan 16:04 | fixer | build-engine | engine unchanged, compile skipped |
 | 01 Jan 16:04 | fixer | claim | fixer claimed the slot |
+| 01 Jan 16:25 | fixer | build-engine | started |
+| 01 Jan 16:25 | fixer | build-engine | engine unchanged, compile skipped |
