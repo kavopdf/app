@@ -15561,3 +15561,4 @@
 {"t": 1798783748.329356, "ist": "11:39:08", "ev": "beat", "d": "p2w.py: scoring gst-invoice-horizontal-rules (12 in this pass)"}
 {"t": 1798783796.9936113, "ist": "11:39:56", "ev": "beat", "d": "score-slice: slice 1 starting, 70 to go"}
 {"t": 1798783834.4314158, "ist": "11:40:34", "ev": "beat", "d": "p2w.py: scoring hand-note-mixed-03 (2 in this pass)"}
+{"t": 1798783848.8049598, "ist": "11:40:48", "ev": "beat", "d": "p2w.py: scoring hand-note-ruled-01 (4 in this pass)"}
