@@ -1,17 +1,71 @@
-## Watchdog — 01 Jan 2027 03:07 IST: the pipeline is moving, nothing stopped, no action taken
+# P2W Watchdog - Run Report
 
-**Clean count.** 46 of 244, on engine 0bb317f05f7da4c8, the newest measurement current against the engine in the tree. No STALE line.
+**01 Jan 2027 · 09:06 IST**
 
-**Stages (health.py).** measure-google done 244 of 244, 2.7 h. matrix done 244 of 244, 2.7 h. classify superseded, 0.3 h. fix moving, 5 attempt(s) in 3 h, 0.6 h. txt moving, 243 clean and 1 failing, 2.5 h. health.py --stalled exits 0: nothing is stopped.
+> Nothing is stopped.
 
-**Trend.** progress.py amended today's 2026-12-31 row against the live tables: google clean 46 of 244. Against 2026-12-30: google clean 42 -> 46, +4. .docx open 162 -> 161, -1. .txt failing 1 -> 1, no change. No past row edited.
+## Clean count
 
-**Phase.** round 1 of 3, phase fix, 243 of 244 documents scored, open classes still open. round.py --reopen does not apply.
+truthnow.py: **clean 46 of 244** on engine 0bb317f05f7da4c8, newest measurement 23:22 IST.
 
-**Wasted slots.** RUN-HISTORY: the last two closed runs both produced nothing - 2 attempts and 0 documents improved in 40.8 min, and 2 attempts and 0 documents improved in 39.3 min. Every closed run back to the last productive one produced nothing; the last run recorded as improving anything is 25.2 h old.
+## Stages
 
-**Slot.** Held by a live fixer run: claimed 21:24 UTC, beacon 21:30:52 UTC, started 01:59 IST, 1 attempt so far. Not a dead slot, so round.py --release-fixer was not run.
 
-**One discrepancy, in BLOCKERS.md.** A KEPT engine commit at 19:00 UTC today and google clean 42 -> 46, yet RUN-HISTORY records 0 documents improved for every run since the last one that did.
+| stage | state | progress | age |
+|:--|:--|--:|--:|
+| measure-google | done | 244 of 244 | 8.6 h |
+| matrix | done | 244 of 244 (0 on the engine in the tree) | 8.6 h |
+| classify | superseded |  | 6.3 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.1 h |
+| txt | moving | 243 clean, 1 failing | 8.5 h |
 
-**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. STEP 3 and STEP 4 A/B could not run. The exact call it would have made: cron(action="list"). No cron was created, paused, resumed or deleted.
+## Trend
+
+| | 2026-12-31 | 2027-01-01 | |
+|:--|--:|--:|:--|
+| Google clean | 46 | **46** | no change |
+| Google measured | 244 | **244** | no change |
+| .docx open | 161 | **161** | no change |
+| .txt failing | 1 | **1** | no change |
+
+## What this pass did
+
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* Nothing needed moving.
+
+
+## The slot
+
+Round 1 of 3, phase fix. status.py verdict IDLE - the slot is free: the fixer run that started at
+08:02 released the slot itself at 09:03, with 1 attempt, 0 kept. Nothing to release, so
+round.py --release-fixer --force was not called. round.py --reopen does not apply: the phase is fix,
+not done.
+
+## Wasted slots
+
+RUN-HISTORY.json: the last two closed fixer runs both carry produced_nothing - 1 attempt each, 0
+documents improved (66.9 min and 60.9 min). The streak of produced-nothing closed runs is now 22;
+the last run recorded as improving a document closed on 31 Dec at 01:55, 31 h before this pass. The
+attempt count beside the fix stage is 2 attempt(s) in 3 h. Written up in BLOCKERS.md with attempts
+and minutes.
+
+## One discrepancy, recorded not resolved
+
+The engine in the tree is KEPT commit 71c1c17b4 (00:29 IST today) and google clean rose to 46 on
+it, yet RUN-HISTORY records 0 documents improved for every run since 31 Dec 01:55. The 22-run
+empty streak therefore overstates the emptiness: the engine did move the count. What would overturn
+this: a run record whose docs_improved is non-zero for 71c1c17b4.
+
+## STEP 5
+
+Not triggered. The engine in the tree last moved 8.6 h ago (google clean rose to 46 on 71c1c17b4)
+and the newest measurement is 8.6 h old. What would trigger it: a day in which no kept attempt
+moves a document, at which point the class is parked or the approach replaced.
+
+## No cron tool
+
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.
+tool_search returned no cron operation. No cron was listed, paused, resumed, created or deleted this
+pass, and none was needed because the slot is free. The calls that are not available: cron list,
+cron runs for the fixer id in HEALTH-BRIEF, pause and resume on a stale next_fire_at, delete and
+create on a zombie run.
