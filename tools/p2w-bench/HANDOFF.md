@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 03:52 |
-| ended | 04:36 |
-| how it ended | released |
+| started | 04:59 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -58,8 +58,8 @@ unfinished work, not as a result.
 | 18_dB-03 | 18_displacement | B | CEILING of the exact-line family over the 44 solo docs: removing all t | 02:31 | 02:22 | running |  |
 | 18_drowstair-01-01 | 18_displacement | rowstair-01 | Independently quantify the Google laid-height staircase term on the 44 | 03:13 | a number: documents cleared | landed | staircase excess 449.6pt over 648 rows across 43 docs, ~36% of mean |dy|, but per-row bucket tracking clears 0 of 44; Pearson(excess,med_dy)=0.12 |
 | 18_dresid-02-01 | 18_displacement | resid-02 | Find the dominant residual term on the 44 solo-18 docs after the stair | 03:17 | the shape and the top mechanism | landed | residual = constant page offset +5.5pt median + page-foot block (-83 to -192pt); the huge tail is the greedy nearest _match pairing repeated cell text to the wrong row (dy wraps by whole row pitches: 328.3 = 29.3 + 23x13.0) |
-| 18_dpage-foot trailing gap-01 | 18_displacement | page-foot trailing gap | whether the engine spends the page-foot gap before the trailing body p | 04:34 | 22:40 | running |  |
-| 18_dconstant page offset-01 | 18_displacement | constant page offset | where the per-document med_dy of +10..20 pt comes from and whether one | 04:34 | 22:50 | running |  |
+| 18_dpage-foot trailing gap-01 | 18_displacement | page-foot trailing gap | whether the engine spends the page-foot gap before the trailing body p | 04:34 | 22:40 | landed | page-foot gap measured: gap is measured right then removed by the FOOTERGAP shave (3614-3672); suppressing it in the foot band moves the foot line -215.5 -> -1.01 pt and clears 1 of 6 in the LibreOffice leg, but only 2 of 196 Google out-runs are negative, so predicted Google clears 0 of 44 |
+| 18_dconstant page offset-01 | 18_displacement | constant page offset | where the per-document med_dy of +10..20 pt comes from and whether one | 04:34 | 22:50 | landed | dy_first -2.2..-4.8 pt on all 44 so the offset is acquired below line 1; slope median +0.028 pt/pt; no docx-visible quantity carries it (r with med_dy: pgMar top -0.018, box excess +0.099, sum trHeight -0.190, dy_first -0.129); uniform-shift optimistic ceiling 19 of 44 but no construct |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.

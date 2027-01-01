@@ -1,16 +1,13 @@
 {
- "agents": [
-  "18_dpage-foot trailing gap-01",
-  "18_dconstant page offset-01"
- ],
- "attempts": 1,
+ "started_ts": 1798846170.4561408,
+ "started": "04:59",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "04:36",
- "ended_ts": 1798844798.3168423,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "03:52",
- "started_ts": 1798842135.5585458
+ "needs_human": 0
 }
