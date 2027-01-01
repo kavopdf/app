@@ -1,6 +1,6 @@
 # P2W Watchdog - Run Report
 
-**01 Jan 2027 · 21:11 IST**
+**02 Jan 2027 · 00:14 IST**
 
 > Nothing is stopped.
 
@@ -13,11 +13,11 @@ truthnow.py: **clean 47 of 244** on engine 84eaae32edcc7944, newest measurement 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 9.3 h |
-| matrix | done | 244 of 244 (2 on the engine in the tree) | 9.3 h |
-| classify | superseded |  | 8.3 h |
-| fix | moving | 2 attempt(s) in 3 h | 0.7 h |
-| txt | moving | 243 clean, 1 failing | 8.8 h |
+| measure-google | done | 244 of 244 | 12.3 h |
+| matrix | done | 244 of 244 (2 on the engine in the tree) | 12.3 h |
+| classify | superseded |  | 11.4 h |
+| fix | moving | 2 attempt(s) in 3 h | 1.7 h |
+| txt | moving | 243 clean, 1 failing | 11.9 h |
 
 ## Trend
 
@@ -30,34 +30,19 @@ truthnow.py: **clean 47 of 244** on engine 84eaae32edcc7944, newest measurement 
 
 ## What this pass did
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* Nothing needed moving.
+* Read health.py, health.py --stalled, progress.py, status.py and round.py --phase.
+* Fixed the instrument: status.py read only the committed ROUND.json, so the fix row read stopped while the run's own beacon showed it alive. health.py now reads fix moving.
 
+## The fix row and the instrument
 
-## The slot
+health.py first printed fix stopped: status.py took the claim's age from the committed ROUND.json, whose last beat predates the 23:00 claim. The run's own beacon on origin (beacon-fixer, the branch round.py --heartbeat pushes to) carries a beat after the claim, doing "corpus-slice: 9 of 9 converted". round.py's claim gate reads that branch and calls the run alive, so round.py --release-fixer --force was NOT called.
 
-Round 1 of 3, phase fix, 243 of 244 documents scored. The fixer claimed the slot at 21:02 IST
-(commit "claim: fixer takes the slot"); status.py verdict WORKING, beacon and claim both fresh,
-the run started at 20:55. The slot is held by a live run, so round.py --release-fixer --force was
-not called. round.py --reopen does not apply: the phase is fix and documents still fail.
+Fixed the instrument in status.py (commit 770c391d2): when the committed state reads stale it now reads the beacon branch, the same source round.py uses. No threshold moved. health.py now prints fix moving and health.py --stalled exits 0.
 
 ## Wasted slots
 
-RUN-HISTORY.json: the last two closed fixer runs both carry produced_nothing - 1 attempt and 2
-attempts, 0 documents improved each. Six closed fixer runs in a row produced nothing; the last
-kept attempt that improved a document was at 12:02 IST today (18_displacement, now past its
-hundredth attempt). The attempt count beside the fix stage is 2 attempt(s) in 3 h. Written up in
-BLOCKERS.md with attempts and minutes.
-
-## STEP 5
-
-Not triggered. The stall began at the last kept attempt at 12:02 IST today, under a day old. What
-would trigger it: a day in which no kept attempt moves a document.
+The last two closed fixer runs both produced nothing: 21:02 IST (1 attempt, 0 documents, 6.8 min, killed) and 21:59 IST (1 attempt, 0 documents, 40.8 min, released the slot itself). .docx open and .txt failing did not move from the previous row; 18_displacement carries the most attempts in ATTEMPTS.json, the last at 22:33 IST.
 
 ## No cron tool
 
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.
-tool_search returned no cron operation. No cron was listed, paused, resumed, created or deleted
-this pass, and none was needed because the slot is held by a live run. The calls that are not
-available: cron list, cron runs for the fixer id in HEALTH-BRIEF, pause and resume on a stale
-next_fire_at, delete and create on a zombie run.
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. The calls that would have been made: cron(action="list"), cron(action="runs", cron_id=...), and for a zombie cron(action="delete") then cron(action="create"), for a stale next_fire_at cron(action="pause") then cron(action="resume"). No cron was created, paused, resumed or deleted.
