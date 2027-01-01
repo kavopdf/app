@@ -58,16 +58,14 @@ unfinished work, not as a result.
 | 18_dB-lineboxscope-01 | 18_displacement | B-lineboxscope | can a paragraph-level docx predicate separate the pass gainers from it | 19:40 | 19:20 | landed | FINDINGS/01JAN-18_dB-lineboxscope-01-NO-DOCX-VISIBLE-SCOPE-SEPARATES-THE-PASS-GAINERS-FROM-ITS-LOSERS-01JAN-agent.md |
 | 18_d417-frame-01 | 18_displacement | 417-frame | is 417's 12.35pt/line drift a line-order or line-pitch error, and is a | 20:23 | one measured mechanism plus a construct or none | landed | tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md |
 | 18_d334-residual-01 | 18_displacement | 334-residual | what is the 6.23pt left on 334 after attempt 111, and can a docx-visib | 20:23 | the terms with twip numbers and a construct or none | landed | tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md |
-| 18_dA-02 | 18_displacement | A | which declared vertical charge in the docx explains the stored med_dy  | 21:33 | 21:15 | running |  |
-| 18_dB-02 | 18_displacement | B | what accounts for the residual dy after the pre-table spacer is put in | 21:33 | 21:25 | running |  |
+| 18_dA-02 | 18_displacement | A | which declared vertical charge in the docx explains the stored med_dy  | 21:33 | 21:15 | landed | FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md |
+| 18_dB-02 | 18_displacement | B | what accounts for the residual dy after the pre-table spacer is put in | 21:33 | 21:25 | landed | FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:21` agent deployed: 18_displacement / B - does the body-level page-start w:before>0 predictor hold corpus-wide and which d
-- `15:21` agent landed: 18_displacement / A -> FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md
 - `15:21` agent landed: 18_displacement / B -> FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md
 - `16:44` attempt 114 on 18_displacement -> reverted
 - `17:01` attempt 114 on 18_displacement -> reverted
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:33` agent deployed: 18_displacement / B - what accounts for the residual dy after the pre-table spacer is put in the auto 
 - `21:33` agent landed: 18_displacement / A -> FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md
 - `21:33` agent landed: 18_displacement / B -> FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md
+- `21:35` agent landed: 18_dA-02 /  -> FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md
+- `21:35` agent landed: 18_dB-02 /  -> FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md
 
 ## Where the rest of the state lives
 

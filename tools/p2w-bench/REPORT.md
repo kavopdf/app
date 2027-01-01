@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 21:02 → running IST · 32 min**
+**01 Jan 2027 · slot 21:02 → running IST · 34 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 620 min |
+| Age of that measurement | 623 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.2 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.3 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (124 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -66,46 +66,11 @@
 > construct that removes it exists (autoBoxFaceEm / boxExactExactEm) but is out of scope on these
 > documents and returns 0 for DejaVuSerif. That is the next attempt, on 302 first.
 
-### The run before this one said
-
-> Stage C, class `18_displacement`, 115 attempts, no engine change this run.
->
-> **What this run did.** Two sub-agents were deployed on the two leads HANDOFF.md still left open,
-> and both closed them with numbers:
->
-> 1. **417_rotate180_and_mirrored is not a reading-frame defect.** The docx emits each page's lines
-> in the source's own reading order at the source's own pitch (cumulative `w:before + w:line`
-> 62.00 / 102.00 / 120.00 / 138.00 pt against the source's 61.89 / 101.89 / 119.89 / 137.89 —
-> a constant +0.11 pt). The 12.00 pt step per line is `1.1499 x 11 - 0.6485`: all eight
-> paragraphs are written `w:line="13" w:lineRule="exact"` and Google ignores the hairline box,
-> laying its own 1.1499 em Arial box per line. The sign flip is a second term — Google drops
-> page 2's page-top `w:before="1227"` (61.35 pt). No construct: the box-exact arm was already
-> measured on 417 (Google 41/42 unchanged, LO share@5 5.50 -> 13.06) and the page-top gap is
-> unreachable in flow.
-> 2. **334_patent_document's residue is the squeeze.** After attempt 111's phantom-shave correction
-> it sits at -6.23 pt: solve 5644 tw, squeeze f 0.97146136 -> 5483 (161 tw = 8.05 pt), the auto
-> box gives back 0.455 pt, page drift 1.38 pt. No construct changes those 161 tw without the
-> page-sum model that attempt 74 refuted. The 041122 refusal is avoidable by a docx-visible
-> scope and the scope buys nothing — 334 stays at -6.23 pt.
->
-> **Why nothing landed.** No attempt was built, because neither reading produced a construct that
-> changes a number: the class is dead on every lever the ledger holds (row pitch staircase, table
-> spacer exact/auto line, face box, cell box, heading style, insideH->pBdr, the exact-line-box
-> pass), and the two open leads are now closed with the arithmetic above. What would reopen the
-> class is a construct that changes what **Google lays** for a body paragraph whose `w:line` is
-> declared below Google's own face box — the box-exact arm exists but its document scope has been
-> searched 20 predicates deep with no separator found.
->
-> Google clean 47 of 244, LibreOffice clean 81 of 244, refused 0 and 0 on both renderers, the
-> Stage B snapshot CLEAR, `.txt` at 243 of 244.
-
-Accounts share 17% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 12:21** - 9.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-01 12:21** - 9.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -116,19 +81,19 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-02` | which declared vertical charge in the docx explains  | 21:33 | - | - |
-| `18_dB-02` | what accounts for the residual dy after the pre-tabl | 21:33 | - | - |
+| `18_dA-02` | which declared vertical charge in the docx explains  | 21:33 | 21:35 | 2 min |
+| `18_dB-02` | what accounts for the residual dy after the pre-tabl | 21:33 | 21:35 | 2 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:02 → running · 32 min |
+| Slot window | 21:02 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 45 |
+| Tool beats | 49 |
 | Longest silence | **19.3 min** — from 21:09:04, after `Stage C: reading handoff, choosing the 18_displacement construct` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **21 min of 31 = 69%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **21 min of 33 = 65%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -136,8 +101,8 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

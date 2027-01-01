@@ -2584,3 +2584,5 @@
 {"_list": "agents", "_entry": {"id": "18_dB-09", "class": "18_displacement", "angle": "B", "question": "regress.py gate audit - is the no-document-gets-worse test measuring what its rule says", "expected": "02:10", "deployed": "02:33", "status": "running", "finding": "", "deployed_at": "2027-01-01T02:33"}}
 {"_list": "notes", "_entry": {"at": "22:35", "text": "attempt 102 on 18_displacement -> reverted (19/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "01:25", "text": "attempt 105 on 18_displacement -> reverted (29/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "01:40", "text": "attempt 106 on 18_displacement -> reverted (34/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "01:44", "text": "agent deployed: 18_displacement / A - auto-dominance census over the 46 solo-18 documents: 37 excluded only by autoDom"}}
