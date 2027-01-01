@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-01 08:02
+# Fixer report - 2027-01-01 09:13
 
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 08:02 → running IST · 59 min**
+**01 Jan 2027 · slot 09:13 → running IST · 41 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
 | Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 580 min |
+| Age of that measurement | 633 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,10 +30,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.4 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.3 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (112 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (113 h ago) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -42,12 +42,7 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 08:57 | **reverted** | 11/None | attempt 112 (1 Jan, this run): THE TABLE SPACER'S REMAINDER IN AN AUTO LINE, NOT AN EXACT ONE. Measured in Google first on a synthetic probe (release p2w-probe-spacerauto-01jan, tools/p2w-bench/probe-spacer-auto.py): an EXACT line is charged max(2.65 pt, 2.29 x declared) - the 2.65 pt floor IS the e |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
@@ -55,6 +50,8 @@
 
 ### The run before this one said
 
+>
+>
 > Attempt 111 built the narrowing attempt 109's own finding named as untried - the DejaVuSans auto
 > box ceilinged at the written w:line HEAD already declares (240 twips, size <= 9.76 pt) - and the
 > ceiling did not close the refusal direction: Google refused 0 -> 1 on 300_prescription_rx while
@@ -80,7 +77,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 00:38** - 8.4 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-01 00:38** - 9.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -95,12 +92,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 08:02 → running · 59 min |
+| Slot window | 09:13 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
-| Longest silence | **33.5 min** — from 08:21:10, after `Stage C open (0 refusals, snapshot clear). Diagnosing 18_displacement:` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **51 min of 55 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 49 |
+| Longest silence | **29.3 min** — from 09:24:07, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **29 min of 38 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -108,9 +105,14 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| fix - diagnose and change the engine | **36 min** | `##############` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
+| build - compiling the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `################` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `committed the corpus cache key fix; running selfcheck`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 08:02 → running IST · 58 min**
+**01 Jan 2027 · slot 09:13 → running IST · 41 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
 | Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 579 min |
+| Age of that measurement | 633 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,10 +27,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.4 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.3 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (112 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (113 h ago) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -39,12 +39,7 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 08:57 | **reverted** | 11/None | attempt 112 (1 Jan, this run): THE TABLE SPACER'S REMAINDER IN AN AUTO LINE, NOT AN EXACT ONE. Measured in Google first on a synthetic probe (release p2w-probe-spacerauto-01jan, tools/p2w-bench/probe-spacer-auto.py): an EXACT line is charged max(2.65 pt, 2.29 x declared) - the 2.65 pt floor IS the e |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
@@ -52,6 +47,8 @@
 
 ### The run before this one said
 
+>
+>
 > Attempt 111 built the narrowing attempt 109's own finding named as untried - the DejaVuSans auto
 > box ceilinged at the written w:line HEAD already declares (240 twips, size <= 9.76 pt) - and the
 > ceiling did not close the refusal direction: Google refused 0 -> 1 on 300_prescription_rx while
@@ -77,7 +74,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 00:38** - 8.4 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-01 00:38** - 9.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -92,12 +89,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 08:02 → running · 58 min |
+| Slot window | 09:13 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
-| Longest silence | **33.5 min** — from 08:21:10, after `Stage C open (0 refusals, snapshot clear). Diagnosing 18_displacement:` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **51 min of 55 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 49 |
+| Longest silence | **29.3 min** — from 09:24:07, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **29 min of 38 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -105,9 +102,14 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| fix - diagnose and change the engine | **36 min** | `##############` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
+| build - compiling the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `################` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `committed the corpus cache key fix; running selfcheck`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -128,96 +130,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-
----
-
-# WHAT THIS RUN DID
-
-## STAGE
-
-**STAGE C — new document fixing.** The two refusal counts that decide it read **Google refused 0 of
-244, LibreOffice refused 0 of 244**, and `snapshot.py` says the frozen queue is CLEAR (68 frozen,
-0 still open, 106 deferred). Stage A and Stage B are both done; the gate is open.
-
-| | count |
-|---|---|
-| Google clean (primary) | **46 of 244** |
-| LibreOffice clean (secondary) | **80 of 244** |
-| .txt clean | 243 of 244 |
-| Google refused (page count) | **0 of 244** |
-| LibreOffice refused (page count) | **0 of 244** |
-| snapshot (Stage B gate) | CLEAR — 0 of 68 frozen rows still open |
-
-Class taken: **18_displacement** (189 documents name it; 46 documents fail ONLY it). `classpick.py`
-suggested it and said it is the only class in the .docx half with a document its check alone can
-finish.
-
-## PATCHES IN HAND
-
-| # | construct | landed? |
-|---|---|---|
-| 112 | the table spacer's remainder in an AUTO `w:line` | **REFUTED, reverted** |
-
-**What attempt 112 did.** Measured in Google first, on a synthetic probe
-(`tools/p2w-bench/probe-spacer-auto.py`, release `p2w-probe-spacerauto-01jan`): an EXACT line is
-charged `max(2.65 pt, 2.29 x declared)` — the 2.65 pt **floor is the whole excess** — while an AUTO
-line is charged `(w:line/240) x 2.65 pt` with **no floor**. LibreOffice ignores `w:line` under
-`lineRule=auto` and lays the natural box, **1.35 pt** for the `sz=2` spacer paragraph. So the
-spacer is emitted `before = spacerTw - 27`, `line = 27`, `lineRule=auto`: LibreOffice lays
-`before + 1.35 = spacerTw` to the twip (neutral by construction), Google lays `spacerTw - 1.05`
-instead of `spacerTw + 2.54`, and `before + line` is still `spacerTw` so `spacingTw()` and the
-page's own sum do not move — the failure attempt 111 died on.
-
-**Measured on the whole corpus in Google** (engine b4d08bdae029e243, 131 of 244 `word/document.xml`
-moved, all 131 measured, release `p2w-att112-spacerauto-01jan`, suffix `att112spacer`):
-
-    Google clean    46 -> 48        refused 0 -> 0        LibreOffice 80 (unchanged)
-    GAINED clean    362_price_list_dense 41/42 -> 42/42,
-                    68_journal_wide_table_spanning 40/42 -> 42/42
-    LOST clean      0
-    22 documents lost ONE check (21 of them 59_shape_anchor)
-
-`regress.py --check` **REFUSED** it: "22 document(s) fail MORE of Google's 42 checks". Reverted —
-`DocxWriter.java` and both stores restored from git, engine 0bb317f05f7da4c8 rebuilt, 244/244
-reconverted, `gverify --report` 244 verified / 46 clean / 0 refused, `regress.py --check` PASS.
-
-**Why it fails.** The rock is the shape anchor. Every loser carries drawings (306 95, 314 79,
-322 77, 325 74, 326 88, 342 37, 344 58, 374 24, 375 456, 390 400); the gainers carry 0 and 14. Same
-rock attempts 90 and 99 hit from different constructs. The one narrowing the data supports is
-**zero drawings**, which keeps `362_price_list_dense` alone (+1 clean) — not built: one document for
-a full build/convert/measure cycle, and the class needs 240.
-
-Finding: `FINDINGS/01JAN-ATT112-SPACER-AUTO-LINE-REFUTED-ON-59_shape_anchor-01JAN-fixer.md`.
-
-## ROWS CLOSED
-
-Stage B is CLEAR, so no frozen row is owed. **0 frozen rows closed; 0 opened.**
-Attempt 112 recorded on `18_displacement` — `outcome reverted, moved 11, completed 2`.
-`18_displacement` now stands at 111 recorded attempts.
-
-## ATTEMPTS
-
-1 attempt this run, on **18_displacement** (attempt 112). One class, one construct, measured before
-and after on the full corpus in Google.
-
-## SUB-AGENTS — 2 deployed, both read-only
-
-| # | question | what it found |
-|---|---|---|
-| 1 | Where does the offset of the 46 solo-18 documents come from? | A **constant whole-page shift on 26 of 46**, accumulation down the page on 10. A model of Google's charge built from the .docx declarations reproduces the measured dy *gradient* (slope 1.000, R² = 1.00 on four documents, ≥ 0.90 on 17 of 42) but not the *level* (Pearson r = 0.30; the residual is not the chain above the first table, r = −0.07). Named the table spacer as the largest single term. → `ATT112-OFFSET-ORIGIN.md` |
-| 2 | Is the `18_displacement` check itself measuring the wrong thing? | **The check is sound, the offset is real.** dy is baseline-to-baseline, matching is a distance-ordered 1:1 assignment, the tolerance reads the SOURCE span size, and the same .docx rendered by LibreOffice passes on 13 of the 46. One named defect at `verify_google.py:6268` (the exact-text pass has no distance ceiling) which cannot drive these 46. → `ATT112-CHECK-AUDIT.md` |
-
-## WHAT REMAINS
-
-* 198 documents still fail at least one check in Google; 46 of them fail only `18_displacement`.
-* The class is blocked on **59_shape_anchor**, not on the offset: any construct that moves flow text
-  relative to page-anchored shapes costs a check on the 22 shape-carrying solo-18 documents. Further
-  `18_displacement` work must be scoped to documents with **zero drawings** or it dies there.
-* Two new instruments committed: `tools/p2w-bench/probe-spacer-auto.py` (the Google spacer charge
-  probe) and `tools/p2w-bench/gprobe.py` (a one-document Drive render that stamps no verdict).
-* `selfcheck.py` 221 tools, 0 raise; `selfcheck.py --save` after the revert — nothing to revert.
-
-## RUN
-
-About **95 minutes**, 07:58–09:32 IST. Beacons sent at start and mid-run. Slot released at the end.

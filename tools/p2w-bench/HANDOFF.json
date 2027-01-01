@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-13",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "what line box does Google advance for a w:line=200 auto (fractional) line, and does re-solving w:line close 53_single_space_body_15_headings",
-   "expected": "06:25",
-   "deployed": "06:32",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-31T06:32"
-  },
-  {
-   "id": "18_dB-05",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "audit the attempt 89 landing against the committed stores and gates: clean counts, docxml hashes, stale records from the superseded arms, regress exit",
-   "expected": "07:20",
-   "deployed": "06:32",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-31T06:32"
-  },
-  {
    "id": "18_d300-residual-01",
    "class": "18_displacement",
    "angle": "300-residual",
@@ -273,6 +251,30 @@
    "finding": "tools/p2w-bench/FINDINGS/01JAN-18_DISPLACEMENT-ATT109-AUTO-BOX-DEJAVUSANS-FLOOR-DROPPED-REFUTED-01JAN-fixer.md",
    "deployed_at": "2027-01-01T04:35",
    "landed_at": "2027-01-01T04:35"
+  },
+  {
+   "id": "18_dA-predicate-01",
+   "class": "18_displacement",
+   "angle": "A-predicate",
+   "question": "does a docx-visible predicate separate the winners of the attempt-107 auto-line over-read lever from its 5 refusing and 3 check-losing documents?",
+   "expected": "a boolean predicate with its admission count, or none",
+   "deployed": "09:55",
+   "status": "landed",
+   "finding": "FINDINGS/01JAN-ATT107-LEVER-NO-DOCX-VISIBLE-PREDICATE-01JAN-agent.md",
+   "deployed_at": "2027-01-01T09:55",
+   "landed_at": "2027-01-01T09:56"
+  },
+  {
+   "id": "pipeconvert-cache-01",
+   "class": "pipeline",
+   "angle": "convert-cache",
+   "question": "is the corpus conversion cache keyed on the .docx content, or can it serve a document this engine did not write?",
+   "expected": "real defect with the fix, or not a defect",
+   "deployed": "09:55",
+   "status": "landed",
+   "finding": "FINDINGS/01JAN-CONVERT-CACHE-IS-KEYED-ON-THE-DOCX-SIZE-01JAN-agent.md",
+   "deployed_at": "2027-01-01T09:55",
+   "landed_at": "2027-01-01T09:56"
   }
  ],
  "context": "Stage C open (Google refused 0, LO refused 0, snapshot CLEAR). Google clean 45, LO 79, txt 243. Attempt 97: attempt-95 face-box construct widened from ctx.inColumn to all paragraphs -> 84 docxml moved, 84 measured in Google (release p2w-att96-scope-31dec, suffix att96scope): 61_two_col_abstract_spanning CLEAN, but 70 lost clean and balance-sheet-and-profit-loss, landscape-page-inside-portrait-document, newspaper-2col-fullwidth-headline each lost a check. Reverted; engine 7e2fef3ec862abd5. Next: probe Google's TNR line box per w:sz; the face table (DejaVuSerif 1.2002/DejaVuSans 1.215) is supported by out_runs slope on 301/302/303/342/374 but refuted on 316/370/365 - not yet landed.",
@@ -389,22 +391,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. 18_displacement: the cell Google-box arm is refuted (attempt 100, 16 docx moved, all 16 measured in Google: 0 clean, 2 checks gained, 3 lost, med_dy worse on 12 of 16) - do not re-widen DocxWriter's googleBoxTw arm past ctx.autoPage. NEW LAW measured by sub-agent B this round (its finding file is not in the repository; the measurement is quoted here): Google lays a table row at max(w:trHeight, cell content) + the border strokes and in a cell it IGNORES w:line, charging w:before + its own box; eway-bill's 27.1 pt = ~+12.1 pt of exact-line spacer over-charge + ~+9 pt of 0.5 pt border strokes over 18 ruled rows - 7 pt rung, and NOT row pitch. The border stroke is a renderer disagreement (LibreOffice charges 0) so it cannot come out of w:trHeight without shortening LibreOffice's row. The build-time proxy for the attempt-98 face-box predicate does NOT exist (sub-agent A, same round, no finding file in the repository).",
  "next_class": "",
  "notes": [
-  {
-   "at": "04:43",
-   "text": "agent deployed: 18_displacement / A - is there a document-visible predicate separating attempt 86's two losers (300_pr"
-  },
-  {
-   "at": "04:43",
-   "text": "agent deployed: 18_displacement / B - is there a document-level predicate (page fullness, max font, anchors) separatin"
-  },
-  {
-   "at": "06:32",
-   "text": "agent deployed: 18_displacement / A - what line box does Google advance for a w:line=200 auto (fractional) line, and d"
-  },
-  {
-   "at": "06:32",
-   "text": "agent deployed: 18_displacement / B - audit the attempt 89 landing against the committed stores and gates: clean count"
-  },
   {
    "at": "07:55",
    "text": "attempt 89 on 18_displacement -> reverted"
@@ -628,6 +614,22 @@
   {
    "at": "08:57",
    "text": "attempt 111 on 18_displacement -> reverted"
+  },
+  {
+   "at": "09:55",
+   "text": "agent deployed: 18_displacement / A-predicate - does a docx-visible predicate separate the winners of the attempt-107 auto-line "
+  },
+  {
+   "at": "09:55",
+   "text": "agent deployed: pipeline / convert-cache - is the corpus conversion cache keyed on the .docx content, or can it serve a doc"
+  },
+  {
+   "at": "09:56",
+   "text": "agent landed: 18_dA-predicate-01 /  -> FINDINGS/01JAN-ATT107-LEVER-NO-DOCX-VISIBLE-PREDICATE-01JAN-agent.md"
+  },
+  {
+   "at": "09:56",
+   "text": "agent landed: pipeconvert-cache-01 /  -> FINDINGS/01JAN-CONVERT-CACHE-IS-KEYED-ON-THE-DOCX-SIZE-01JAN-agent.md"
   }
  ],
  "plan": "",

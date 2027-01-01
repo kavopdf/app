@@ -15319,3 +15319,13 @@
 {"t": 1798775639.959196, "ist": "09:23:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798775647.1426678, "ist": "09:24:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798777403.8579216, "ist": "09:53:23", "ev": "beat", "d": "committed the corpus cache key fix; running selfcheck"}
+{"t": 1798777518.9083068, "ist": "09:55:18", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798777518.9344513, "ist": "09:55:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798777540.0504081, "ist": "09:55:40", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798777540.0847723, "ist": "09:55:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798777549.525183, "ist": "09:55:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798777549.5544088, "ist": "09:55:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798777563.1487072, "ist": "09:56:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798777563.1792958, "ist": "09:56:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798777572.8084512, "ist": "09:56:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798777572.837385, "ist": "09:56:12", "ev": "beat", "d": "pending.py: reading the pending gate"}

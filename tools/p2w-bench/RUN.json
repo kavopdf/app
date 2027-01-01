@@ -6,6 +6,9 @@
  "ended": null,
  "attempts": 0,
  "kept": 0,
- "agents": [],
+ "agents": [
+  "18_dA-predicate-01",
+  "pipeconvert-cache-01"
+ ],
  "docs_improved": 0
 }
