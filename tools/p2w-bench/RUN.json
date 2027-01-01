@@ -1,14 +1,13 @@
 {
- "started_ts": 1798759970.3946924,
- "started": "05:02",
- "window_for_claim": 1798759970.3946924,
- "ended_ts": 1798763158.745704,
- "ended": "05:55",
- "attempts": 1,
+ "started_ts": 1798767145.645649,
+ "started": "07:02",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "agents": [
-  "18_417-ROTATED-FRAME-01",
-  "18_334-SHAVE-SQUEEZE-CHAIN-01"
- ],
- "docs_improved": 0
+ "docs_improved": 0,
+ "agents": [],
+ "obstacles_cleared": 0,
+ "needs_human": 0
 }
