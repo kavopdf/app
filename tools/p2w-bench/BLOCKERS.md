@@ -3668,3 +3668,58 @@ cron_id=...) then cron(action="resume", cron_id=...). No cron was created, pause
 deleted.
 
 **STEP 5.** Not triggered: the stall began at 12:02 IST today and is under 24 h old.
+
+## Watchdog pass, 02 Jan 2027 00:15 IST — fix read stopped on the committed state while the run's own beacon showed it alive; the instrument (status.py) was fixed; last two closed fixer runs produced nothing; no cron tool
+
+**Clean count (STEP 0).** truthnow.py: clean 47 of 244 on engine 84eaae32edcc7944, newest
+measurement 774 min old, CURRENT against the engine in the tree - no STALE line.
+
+**Stages (STEP 1, before the fix).** health.py: measure-google done 244 of 244, 12.2 h; matrix
+done 244 of 244, 12.2 h (2 of 244 on the engine in the tree); classify superseded, 11.3 h; fix
+stopped, 2 attempt(s) in 3 h, 1.6 h - "a run is still marked running but has not beaconed for 68
+min"; txt moving, 243 clean, 1 failing, 11.8 h. health.py --stalled exited 1: STOPPED: fix.
+
+**The fix row was the instrument lying, not a stop (STEP 5).** The committed ROUND.json on main
+carries fixer_started 23:00 IST (17:30 UTC) and fixer_last_beat 22:32 IST - a beat that PREDATES
+the claim. status.py read only that file, so claim_age was 68 min and its verdict was LIKELY DEAD.
+Origin's beacon-fixer branch (the branch round.py --heartbeat pushes to; the committed ROUND.json
+only moves when a run commits work) carries a beat at 23:49 IST, after the claim, with doing
+"corpus-slice: 9 of 9 converted" - 21 min old at the pass, inside the 45-min CLAIM_STALE_MIN.
+round.py's own claim() reads that branch ("a slot that looks stale in the committed state may
+still be beating on its beacon") and would answer busy, so the run is alive and the slot is held
+by a live run. **Decision: fixed the instrument** - status.py now consults origin's beacon branch
+when the committed state reads stale, and takes a beat at or after the claim as the run speaking
+for itself (commit 770c391d2). No threshold moved (SLOW_MIN is still read from round.py). After
+the fix health.py reads fix moving, 2 attempt(s) in 3 h, 1.6 h, and health.py --stalled exits 0.
+**What would overturn it:** the beacon branch's newest beat on this claim ageing past the 45-min
+window with no new beat (then the run is dead and STEP 4 D applies), or a fetch failure - the
+local committed state then decides as before.
+
+**Trend (STEP 2).** progress.py: today's row (2027-01-01) already exists and agrees with the live
+tables. 2026-12-31 -> 2027-01-01: Google clean 46 -> 47 (+1); Google measured 244 -> 244; .docx
+open 161 -> 161 no change; .txt failing 1 -> 1 no change. The two flat rows are the signal: .docx
+open and .txt failing did not move from the previous row. The fixer's attempt count beside them:
+18_displacement is at 117 attempts in ATTEMPTS.json, last attempt 22:33 IST.
+
+**Wasted slots (STEP 2b).** The last two closed fixer runs both carry produced_nothing: 21:02 IST
+(1 attempt, 0 documents, 6.8 min, killed - never released the slot) and 21:59 IST (1 attempt, 0
+documents, 40.8 min, released the slot itself). That is a stall and it is recorded here. The open
+run claimed at 23:00 IST. The stall began at the last kept attempt 114 at 12:02 IST and is under
+24 h old, so STEP 5 is not triggered.
+
+**Phase (STEP 4 C).** round.py --phase: fix, round 1 of 3, 243 of 244 documents scored, 136 open
+classes. round.py --reopen does not apply (phase is fix and documents still fail).
+
+**Slot (STEP 4 D).** The slot is held by a live run (beacon 21 min old, after the claim; see
+above), so round.py --release-fixer --force was NOT called. No force release, no reopen.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. tool_call(name="cron",
+arguments={"action": "list"}) is not available in this run's tool list. The exact calls that
+would have been made: cron(action="list"); cron(action="runs", cron_id=<fixer id from
+HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause",
+cron_id=...) then cron(action="resume", cron_id=...). No cron was created, paused, resumed or
+deleted.
+
+**STEP 5.** Not triggered for the stall (under 24 h old); the instrument fault above was fixed.
