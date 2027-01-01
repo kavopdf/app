@@ -36,12 +36,10 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-01 | 18_displacement | A | what Google charges an empty table-spacer paragraph: exact line is 2.2 | 11:32 | 11:55 | running |  |
-| 18_dB-01 | 18_displacement | B | is there a docx-visible predicate that widens the spacer fold past hai | 11:32 | 11:59 | running |  |
 | 18_dA-08 | 18_displacement | A | scope census: how many of the 47 solo-18 documents change when the fac | 15:39 | 15:02 | landed | FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md |
 | 18_dB-06 | 18_displacement | B | face-box drift fit on the 17 solo-18 documents with DejaVu faces, from | 15:39 | 15:05 | landed | FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md |
-| 18_dA-02 | 18_displacement | A | does the 0.2*box_prev+0.8*box_this advance law hold when the previous  | 16:49 | 16:05 | running |  |
-| 18_dB-02 | 18_displacement | B | does any docx/store-visible predicate separate the 5 gains from the 11 | 16:49 | 16:05 | running |  |
+| 18_dA-02 | 18_displacement | A | does the 0.2*box_prev+0.8*box_this advance law hold when the previous  | 16:49 | 16:05 | landed | FINDINGS/01JAN-ATT112-DRAWING-COUNT-PREDICATE-01JAN-agent.md |
+| 18_dB-02 | 18_displacement | B | does any docx/store-visible predicate separate the 5 gains from the 11 | 16:49 | 16:05 | landed | FINDINGS/01JAN-ATT112-59-SUBJECT-PREDICATE-01JAN-agent.md |
 | 18_dA-03 | 18_displacement | A | why is balance-sheet-two-columns-of-figures uniformly 13 pt low in Goo | 17:33 | 17:25 | running |  |
 | 18_dB-07 | 18_displacement | B | is there a docx-visible discriminator for the 59_shape_anchor losers u | 17:33 | 17:30 | running |  |
 | 18_dA-04 | 18_displacement | A | can the writer compute a build-time proxy for the attempt-98 face-box  | 19:55 | 13:36 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | pipeconvert-cache-01 | pipeline | convert-cache | is the corpus conversion cache keyed on the .docx content, or can it s | 09:55 | real defect with the fix, or not a defect | landed | FINDINGS/01JAN-CONVERT-CACHE-IS-KEYED-ON-THE-DOCX-SIZE-01JAN-agent.md |
 | 18_dA-07 | 18_displacement | A | which of the arm's four predicates excludes each of the 46 solo docume | 10:44 | FINDINGS/ATT113-A-PREDICATE-DECOMPOSITION-01JAN-agent.md | running |  |
 | 18_dB-05 | 18_displacement | B | is 315_gazette_notification's share@5 5.21->5.71 a real fidelity loss  | 10:45 | FINDINGS/ATT113-B-315-DEBT-AUDIT-01JAN-agent.md | running |  |
+| 18_dA-11 | 18_displacement | A | is there a docx-visible drawing-count predicate that admits attempt 11 | 12:22 | a predicate with its admission count, or none | running |  |
+| 18_dB-10 | 18_displacement | B | does the 59_shape_anchor subject predicate (no drawing rect encloses a | 12:22 | a predicate with its admission count, or none | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:25` attempt 105 on 18_displacement -> reverted (29/244 moved)
-- `01:40` attempt 106 on 18_displacement -> reverted (34/244 moved)
-- `01:44` agent deployed: 18_displacement / A - auto-dominance census over the 46 solo-18 documents: 37 excluded only by autoDom
-- `01:44` agent deployed: 18_displacement / B - residual cause of the 46 solo-18 documents from the gverify store: only 4 are a 
 - `02:33` agent deployed: 18_displacement / A - residual census of the 46 solo-18_displacement documents - which mechanism, chea
 - `02:33` agent deployed: 18_displacement / B - regress.py gate audit - is the no-document-gets-worse test measuring what its ru
 - `02:33` agent landed: 18_displacement / A -> FINDINGS/01JAN-18_DISPLACEMENT-RESIDUAL-CENSUS-46-SOLO-DOCS-01JAN-agent.md
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `10:43` attempt 111 on 18_displacement -> kept
 - `10:44` agent deployed: 18_displacement / A - which of the arm's four predicates excludes each of the 46 solo documents and wh
 - `10:45` agent deployed: 18_displacement / B - is 315_gazette_notification's share@5 5.21->5.71 a real fidelity loss or a sub-p
+- `12:22` agent deployed: 18_displacement / A - is there a docx-visible drawing-count predicate that admits attempt 112's gainer
+- `12:22` agent deployed: 18_displacement / B - does the 59_shape_anchor subject predicate (no drawing rect encloses a text line
+- `12:23` agent landed: 18_displacement / A -> FINDINGS/01JAN-ATT112-DRAWING-COUNT-PREDICATE-01JAN-agent.md
+- `12:23` agent landed: 18_displacement / B -> FINDINGS/01JAN-ATT112-59-SUBJECT-PREDICATE-01JAN-agent.md
 
 ## Where the rest of the state lives
 
