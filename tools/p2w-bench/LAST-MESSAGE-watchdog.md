@@ -1,57 +1,61 @@
 # P2W Watchdog - Run Report
 
-**24 Dec 2026 · 09:05 IST**
+**01 Jan 2027 · 06:04 IST**
 
-> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
+> Nothing is stopped.
 
 ## Clean count
 
-truthnow.py: **clean 28 of 244** on engine f909929be1cbc03c, newest measurement 07:33 IST.
+truthnow.py: **clean 46 of 244** on engine 0bb317f05f7da4c8, newest measurement 23:22 IST.
 
 ## Stages
 
+
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 212 of 244 | 1.5 h |
-| matrix | done | 244 of 244 | 1.5 h |
-| classify | waiting |  | 0.9 h |
-| fix | moving | 3 attempt(s) in 3 h | 0.8 h |
-| txt | moving | 240 clean, 4 failing | 0.4 h |
+| measure-google | done | 244 of 244 | 5.6 h |
+| matrix | done | 244 of 244 (0 on the engine in the tree) | 5.6 h |
+| classify | superseded |  | 3.2 h |
+| fix | moving | 3 attempt(s) in 3 h | 0.2 h |
+| txt | moving | 243 clean, 1 failing | 5.4 h |
 
 ## Trend
 
-| | 2026-12-23 | 2026-12-24 | |
+| | 2026-12-31 | 2027-01-01 | |
 |:--|--:|--:|:--|
-| Google clean | 28 | **28** | no change |
+| Google clean | 46 | **46** | no change |
 | Google measured | 244 | **244** | no change |
 | .docx open | 161 | **161** | no change |
-| .txt failing | 4 | **4** | no change |
+| .txt failing | 1 | **1** | no change |
+
+## What this pass did
+
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* Nothing needed moving.
 
 ## The slot
 
-Not released. ROUND.json holds a fixer claim made at 09:02 IST and the beacon ref on origin is
-stamped 03:32:52 UTC, so the claim is live: round.py --release-dead-fixer refused it as "0 min old and
-still beating", and round.py --release-fixer --force was not called because the slot is beating.
-round.py --reopen refused: the phase is fix, not done. Round 1 of 3, phase fix.
+Round 1 of 3, phase fix. status.py verdict IDLE - the slot is free: the fixer run that started at
+05:02 released the slot itself at 05:55, with 1 attempt, 0 kept. Nothing to release, so
+round.py --release-fixer --force was not called. round.py --reopen does not apply: the phase is fix,
+not done.
 
 ## Wasted slots
 
-RUN-HISTORY.json: the last twelve closed fixer runs all carry produced_nothing - 0 documents improved
-between them, 3 of them with 0 attempts. The last run that improved anything closed on 23 Dec. The
-fixer's own last message records its arm as refuted and reverted: "Patches in hand: 1. Landed: 0.
-Frozen rows closed: 0." The attempt count beside that is 3 attempt(s) in 3 h. Written up in
-BLOCKERS.md.
+RUN-HISTORY.json: the last two closed fixer runs both carry produced_nothing - 1 attempt each, 0
+documents improved. The streak of produced-nothing closed runs is unbroken; the last run recorded as
+improving a document closed on 30 Dec. The attempt count beside the fix stage is 3 attempt(s) in
+3 h. Written up in BLOCKERS.md with attempts and minutes.
 
-## STEP 5 decision
+## STEP 5
 
-The docx open column has read 161 on every row for the past six days while google clean rose and txt
-failing fell over the same rows. docx open is the LibreOffice proxy count and is not the movement
-signal: movement is read from google clean and txt failing. Recorded in BLOCKERS.md with what would
-overturn it.
+Not triggered. Yesterday's row moved - google clean rose 4 and .docx open fell 1 - and the newest
+measurement is hours old. What would trigger it: a day in which no kept attempt moves a document.
 
 ## No cron tool
 
-This watchdog has no cron tool - it is not in this run's tool list - so a paused or zombie cron cannot
-be moved by automation. The calls it would have made (cron list, cron runs for the fixer id in
-HEALTH-BRIEF, pause and resume on a stale next_fire_at, delete and create on a zombie run) are written
-out in BLOCKERS.md. None was made, and no cron was recreated.
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.
+tool_search returned no cron operation. No cron was listed, paused, resumed, created or deleted this
+pass, and none was needed because the slot is free. The calls that are not available: cron list,
+cron runs for the fixer id in HEALTH-BRIEF, pause and resume on a stale next_fire_at, delete and
+create on a zombie run.
