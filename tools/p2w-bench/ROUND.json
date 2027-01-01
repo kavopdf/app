@@ -4,28 +4,13 @@
   "classifier_last_beat": 1798690969.6532207,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "07:21",
-        "claim": 1798767145.645649,
-        "result": "0 of the 46 solo-18 documents would pass if runs were paired on text AND x, or ambiguous short/repeated tokens were dropped (control 46/46, xtol 46/46, drop 46/46, xtol+drop 46/46; n_out 3739->2260). The check charges a real geometric error.",
-        "role": "Research",
-        "title": "18_displacement pairing false positive"
-      },
-      {
-        "at": "07:21",
-        "claim": 1798767145.645649,
-        "result": "29 of 244 documents shave, 131102 twips, median 484, max 58181 (041122). 5 of the 29 are in the 46 solo-18 set. 20 of 29 phantom on the first shaving page. 18 of 29 have <=30 pt of room left - which is why removing the shave refuses 041122.",
-        "role": "Research",
-        "title": "SHAVE census over 244"
-      }
-    ],
-    "agents_for_claim": 1798767145.645649
+    "agents": [],
+    "agents_for_claim": 1798770754.3431814
   },
   "fixer_engine_at_claim": "71c1c17b4",
   "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
   "fixer_last_beat": 1798767993.8839176,
-  "fixer_started": 0,
+  "fixer_started": 1798770754.3431814,
   "history": [
     {
       "at": "2026-12-04 22:08",
