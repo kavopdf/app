@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 109,
+  "attempts": 110,
   "first_seen": null,
   "history": [
    {
@@ -1208,10 +1208,15 @@
     "outcome": "reverted",
     "reason": "attempt 109: the auto box for the DejaVuSans face with the 9.5pt floor dropped (boxExactAutoEm returns 1.215 for DejaVuSans/Mono). Built, 244 converted, 41 document.xml moved, all 41 measured on BOTH renderers (Google via release p2w-probe-autobox-01jan, LO via --lo-stale 41). Google clean 46 -> 46 (no gain), LibreOffice clean 80 -> 83, but Google page-count refused 0 -> 1 (300_prescription_rx 2 pages vs 1) and LO refused 0 -> 1 (350_question_paper). 303_discharge_summary worst dy 15.70 -> 8.56 pt, still fails 18. REFUTED: a primary refusal is a Stage A regression and it buys no clean document. Reverted.",
     "total": 46
+   },
+   {
+    "at": "2027-01-01 05:43",
+    "outcome": "reverted",
+    "reason": "attempt 110 (1 Jan, this run): THE PAGE'S OWN SUM CHARGES THE ADVANCE THE READER LAYS. spacingTw() charges w:before + w:line for every top-level paragraph; a paragraph written w:line=240 lineRule=auto is charged 240 tw whatever the face and the size, while the reader lays w:before + its own box (the auto construct writes before = before+line-box, so Google advances before+line). New spacingTwLaid() charges before + round(em(face)*size*20) for an auto paragraph (DejaVuSans 1.215, DejaVuSerif 1.2002, Arial/TNR 1.1499, Courier New 1.1328) and gates the squeeze (line 4014) and the shave (line 4187) on it. Engine 167f3f17cafb3885, 244/244 converted, 21 of 244 word/document.xml moved, all 21 measured in Google (release p2w-att110-laidpage-1jan, suffix att110laid): Google clean 46 -> 46 (0 gained), refused 0 -> 0; 334_patent_document 41/42 -> 40/42 (its 18_displacement dy -25.93 -> -15.7 but n_out 2 -> 31, med_dy 1.2 -> 10.2, and it LOST 59_shape_anchor) - the squeeze was right and removing it moved the whole page down 10 pt. 4 documents gained checks (boq-horizontal-rules-only 39 -> 41 clearing 18_displacement and 23_line_pitch, academic-paper-ieee-2col 39 -> 41, 34_monospace_document 40 -> 41, journal-2col 38 -> 39), 1 lost (admission-form 39 -> 40 but +25_invisible_text). LibreOffice clean 80 -> 83. REFUTED: the written sum's over-count of an auto line is not a defect - the squeeze it fires is what puts the page back where Google lays it; only the shave on top is wrong, and sub-agent 18_334-SHAVE-SQUEEZE-CHAIN-01 measured that removing the shave alone leaves 334 at dy -6.23 pt (2.54x its 2.45 pt tolerance). Reverted."
    }
   ],
   "last": "01 Jan 04:22",
-  "last_attempt": "2026-12-31T21:00Z",
+  "last_attempt": "2027-01-01T00:13Z",
   "last_engine": "71c1c17b4",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -1326,6 +1331,7 @@
    "reverted",
    "reverted",
    "lead",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
