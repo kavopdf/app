@@ -1,26 +1,5 @@
 [
  {
-  "started_ts": 1798516177.181606,
-  "started": "09:19",
-  "ended_ts": 1798516928.0134118,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [
-   "pendratchet-currency-audit-01",
-   "gatecold-pod-manifest-check-01"
-  ],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - released by a later run",
-  "duration_min": 12.5,
-  "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
- },
- {
   "started_ts": 1798526466.9354916,
   "started": "12:11",
   "ended_ts": 1798526915.0336227,
@@ -1203,5 +1182,26 @@
   "duration_min": 60.1,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_d417-frame-01",
+   "18_d334-residual-01"
+  ],
+  "attempts": 2,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "20:30",
+  "ended_ts": 1798815608.7685192,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "19:55",
+  "started_ts": 1798813551.0601308,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 34.3,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
