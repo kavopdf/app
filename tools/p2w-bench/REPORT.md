@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-01 09:13
+# Fixer report - 2027-01-01 10:03
 
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 09:13 → running IST · 46 min**
+**01 Jan 2027 · slot 10:03 → running IST · 3 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
 | Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 638 min |
+| Age of that measurement | 644 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.4 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.5 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (113 h ago) |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -46,6 +46,10 @@
 
 ## Why nothing moved, in this run's own words
 
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 > Stage C is open (Google refused 0, LibreOffice refused 0, snapshot.py CLEAR), and this run landed no
 > document change. What it landed is a pipeline fix, and the reason there is no document move is that
 > the one lever the corpus is sitting on is blocked by evidence, not by time.
@@ -56,16 +60,16 @@
 > are on the table from 1 Jan and both were measured, not reasoned about:
 >
 > * attempt 107 — correct the auto-line over-read in the page sum (`spacingTw` reads a rewritten
->   `w:line="240" auto` as 240 twips where the reader lays `AUTO_LINE_EM*size`). It REPAIRS
->   `334_patent_document`'s 25.93 pt clause-3 tail, but it also produces 5 new page-count refusals and
->   loses `59_shape_anchor` on 334 and 382. A sub-agent this run rebuilt the lever, recovered all 33
->   moved documents, and tested 20 docx-visible quantities and every two-term conjunction: **no
->   predicate separates the winners from the losers**, and 334 and `itr-computation-with-slab-table`
->   are on both sides, so no predicate over any quantity can work. That closes the lever's only route
->   to a landing.
+> `w:line="240" auto` as 240 twips where the reader lays `AUTO_LINE_EM*size`). It REPAIRS
+> `334_patent_document`'s 25.93 pt clause-3 tail, but it also produces 5 new page-count refusals and
+> loses `59_shape_anchor` on 334 and 382. A sub-agent this run rebuilt the lever, recovered all 33
+> moved documents, and tested 20 docx-visible quantities and every two-term conjunction: **no
+> predicate separates the winners from the losers**, and 334 and `itr-computation-with-slab-table`
+> are on both sides, so no predicate over any quantity can work. That closes the lever's only route
+> to a landing.
 > * attempt 111 — correct the same over-read in the shave. It moves 334 from -25.93 pt to -6.23 pt
->   (still failing, tolerance 2.45 pt) and turns `041122-Account_Opening_Form` into a 9 -> 13 page
->   refusal. 0 documents become clean.
+> (still failing, tolerance 2.45 pt) and turns `041122-Account_Opening_Form` into a 9 -> 13 page
+> refusal. 0 documents become clean.
 >
 > So the attempt this run would have made is a fourth form of a lever whose own measurement says it
 > cannot be scoped. I did not spend the slot re-deriving it.
@@ -85,7 +89,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 00:38** - 9.4 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-01 00:38** - 9.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -94,21 +98,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-predicate-01` | does a docx-visible predicate separate the winners o | 09:55 | 09:56 | 1 min |
-| `pipeconvert-cache-01` | is the corpus conversion cache keyed on the .docx co | 09:55 | 09:56 | 1 min |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:13 → running · 46 min |
+| Slot window | 10:03 → running · 3 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 59 |
-| Longest silence | **29.3 min** — from 09:24:07, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **29 min of 41 = 71%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 24 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 3 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -116,14 +116,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
-| build - compiling the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `################` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
-
-- `committed the corpus cache key fix; running selfcheck`
+| setup - claim, housekeeping, reading the gate | **3 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

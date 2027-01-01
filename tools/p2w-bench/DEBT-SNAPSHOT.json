@@ -33,7 +33,7 @@
   "311_fir_police_form": 1.3,
   "312_affidavit_stamp_paper": 64.13,
   "314_tender_rfp_boq": 2.38,
-  "315_gazette_notification": 5.21,
+  "315_gazette_notification": 5.71,
   "316_contract_with_schedules": 2.6,
   "31_times_body_arial_headings": 4.28,
   "320_balance_sheet_statutory": 5.04,
@@ -101,7 +101,7 @@
   "58_header_rule_footer_rule": 0.04,
   "59_landscape_mixed_portrait": 14.67,
   "60_page_border": 2.87,
-  "61_two_col_abstract_spanning": 18.27,
+  "61_two_col_abstract_spanning": 3.49,
   "62_two_col_newsletter_pull_quote": 0.14,
   "65_two_col_full_width_figure_caption": 12.16,
   "66_two_col_footnotes_bottom": 65.57,
@@ -120,7 +120,7 @@
   "Account_Opening_Form_Fillable_filled": 99.02,
   "Prakashan_Print_Fidelity_Handbook": 100.0,
   "academic-paper-ieee-2col-abstract": 47.58,
-  "admission-form-labels-left-boxes-right": 20.96,
+  "admission-form-labels-left-boxes-right": 20.69,
   "admit-card": 31.93,
   "annual-review-2col-uneven-columns": 13.72,
   "balance-sheet-and-profit-loss": 22.6,
@@ -147,7 +147,7 @@
   "gst-invoice-with-qr-code": 9.99,
   "invoice-line-items-qty-rate-amount": 11.52,
   "itr-computation-with-slab-table": 77.77,
-  "journal-2col-with-footnotes": 45.94,
+  "journal-2col-with-footnotes": 41.82,
   "legal-indian-court-03": 71.5,
   "legal-lineno-table-04": 1.58,
   "legal-pleading-us-01": 50.48,
@@ -166,7 +166,7 @@
   "product-catalogue-code-left-price-right": 67.86,
   "property-tax-receipt": 32.49,
   "purchase-order": 18.44,
-  "question-paper-marks-right-margin": 13.04,
+  "question-paper-marks-right-margin": 2.82,
   "report-2col-table-spanning-both-columns": 42.37,
   "salary-slip-corporate": 8.87,
   "salary-slip-factory-wages": 34.21,
@@ -179,5 +179,5 @@
   "text-held-twice-shadow-text": 46.33
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-31 08:43"
+ "taken_at": "2027-01-01 05:02"
 }

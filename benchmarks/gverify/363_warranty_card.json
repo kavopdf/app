@@ -1,12 +1,36 @@
 {
- "at": "2026-12-29T20:43:00",
- "checks_stamp": "sha1:7f52ee3e28ef4e46",
+ "name": "363_warranty_card",
+ "status": "ok",
+ "rc": 1,
+ "at": "2027-01-01T05:01:34",
+ "docxml": "c71269be1ce30373d1fe769301300cf177e46cb7a02e58b1de77102d367faa95",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 9.1,
+  "worst_dy": 16.1,
+  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.1,
-  "med_dy": 9.1,
+  "runs_matched": 30,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 30,
+    "n_out": 26,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 16.1,
+    "worst_over_tolerance": 6.13
+   }
+  ],
   "n_out": 26,
   "out_runs": [
    {
@@ -52,46 +76,46 @@
     "text": "TERMS AND CONDITIONS"
    },
    {
-    "abs_pt": 14.02,
-    "dy": 14.02,
-    "size": 6.5,
-    "text": "www.meridianappliances.example/register"
-   },
-   {
-    "abs_pt": 13.62,
-    "dy": 13.62,
-    "size": 6.5,
-    "text": "Registered office: Plot 14, Peenya Indus"
-   },
-   {
-    "abs_pt": 13.49,
-    "dy": 13.49,
-    "size": 6.0,
-    "text": "HERE"
-   },
-   {
-    "abs_pt": 13.46,
-    "dy": 13.46,
-    "size": 7.0,
-    "text": "activate the extended warranty."
-   },
-   {
-    "abs_pt": 13.17,
-    "dy": 13.17,
-    "size": 6.5,
-    "text": "Customer care: 1800-123-4471 (toll free)"
-   },
-   {
-    "abs_pt": 13.1,
-    "dy": 13.1,
+    "abs_pt": 12.7,
+    "dy": 12.7,
     "size": 6.0,
     "text": "AFFIX SERIAL NUMBER STICKER"
    },
    {
-    "abs_pt": 13.01,
-    "dy": 13.01,
+    "abs_pt": 12.69,
+    "dy": 12.69,
+    "size": 6.0,
+    "text": "HERE"
+   },
+   {
+    "abs_pt": 12.67,
+    "dy": 12.67,
+    "size": 6.5,
+    "text": "www.meridianappliances.example/register"
+   },
+   {
+    "abs_pt": 12.57,
+    "dy": 12.57,
+    "size": 6.5,
+    "text": "Customer care: 1800-123-4471 (toll free)"
+   },
+   {
+    "abs_pt": 12.57,
+    "dy": 12.57,
+    "size": 6.5,
+    "text": "Registered office: Plot 14, Peenya Indus"
+   },
+   {
+    "abs_pt": 12.56,
+    "dy": 12.56,
     "size": 7.0,
     "text": "Scan to register your product online and"
+   },
+   {
+    "abs_pt": 12.56,
+    "dy": 12.56,
+    "size": 7.0,
+    "text": "activate the extended warranty."
    },
    {
     "abs_pt": 9.07,
@@ -165,35 +189,8 @@
     "size": 7.0,
     "text": "DATE OF PURCHASE"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 26,
-    "page": 1,
-    "runs": 30,
-    "worst_over_tolerance": 6.42,
-    "worst_pt": 16.1
-   }
-  ],
-  "runs_matched": 30,
-  "worst_dy": 16.1
+  ]
  },
- "docxml": "b2704835dc6b2d510389343934b91352abd0ba8cfbbedb9bfb5ee3dff766c717",
- "engine": "6766bc0114fdab3b",
- "failed": [
-  "18_displacement",
-  "59_shape_anchor"
- ],
- "name": "363_warranty_card",
- "pages": 1,
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-30T00:06Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 748d29186d4dd1ee and 6766bc0114fdab3b, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "748d29186d4dd1ee",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "ecee6f58878f26ff",
+ "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

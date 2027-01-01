@@ -1,13 +1,13 @@
 {
  "source": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
- "render": "/scratch/tmp/lo-one-jcjrhp33/363_warranty_card.pdf",
+ "render": "/scratch/tmp/lo-one-n4ieo6l8/363_warranty_card.pdf",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "ecee6f58878f26ff",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -337,6 +337,6 @@
  "document": "363_warranty_card",
  "name": "363_warranty_card",
  "source_file": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
- "render_file": "/scratch/tmp/lo-one-jcjrhp33/363_warranty_card.pdf",
- "docxml": "b2704835dc6b2d510389343934b91352abd0ba8cfbbedb9bfb5ee3dff766c717"
+ "render_file": "/scratch/tmp/lo-one-n4ieo6l8/363_warranty_card.pdf",
+ "docxml": "c71269be1ce30373d1fe769301300cf177e46cb7a02e58b1de77102d367faa95"
 }

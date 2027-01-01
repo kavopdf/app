@@ -2,8 +2,8 @@
  "name": "361_product_catalogue_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:15:47",
- "docxml": "5e240c234b862587cd7a2cccdd792d6749ecf6e0d865377fa8aca86d03bedf26",
+ "at": "2027-01-01T05:01:37",
+ "docxml": "4d109461220af32e4f25ca3ad9cf4241ff93243ef9f8e59d5c2902676733b0e6",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -13,8 +13,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 4.9,
-  "worst_dy": 6.2,
+  "med_dy": 3.6,
+  "worst_dy": 4.4,
   "med_dx": 0.1,
   "bad_pages": [
    0
@@ -24,209 +24,191 @@
    {
     "page": 1,
     "runs": 33,
-    "n_out": 32,
+    "n_out": 29,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 6.2,
-    "worst_over_tolerance": 2.73
+    "worst_pt": 4.44,
+    "worst_over_tolerance": 1.95
    }
   ],
-  "n_out": 32,
+  "n_out": 29,
   "out_runs": [
    {
-    "abs_pt": 6.2,
-    "dy": 6.2,
-    "size": 6.5,
-    "text": "Min order: 10 units"
-   },
-   {
-    "abs_pt": 6.2,
-    "dy": 6.2,
-    "size": 6.5,
-    "text": "Min order: 10 units"
-   },
-   {
-    "abs_pt": 6.2,
-    "dy": 6.2,
-    "size": 6.5,
-    "text": "Min order: 10 units"
-   },
-   {
-    "abs_pt": 6.15,
-    "dy": 6.15,
-    "size": 6.5,
-    "text": "Min order: 10 units"
-   },
-   {
-    "abs_pt": 6.15,
-    "dy": 6.15,
-    "size": 6.5,
-    "text": "Min order: 10 units"
-   },
-   {
-    "abs_pt": 6.15,
-    "dy": 6.15,
-    "size": 6.5,
-    "text": "Min order: 10 units"
-   },
-   {
-    "abs_pt": 5.75,
-    "dy": 5.75,
-    "size": 6.5,
-    "text": "Code PT-4865"
-   },
-   {
-    "abs_pt": 5.75,
-    "dy": 5.75,
-    "size": 6.5,
-    "text": "Code WP-1210"
-   },
-   {
-    "abs_pt": 5.75,
-    "dy": 5.75,
-    "size": 6.5,
-    "text": "Code PC-1214"
-   },
-   {
-    "abs_pt": 5.7,
-    "dy": 5.7,
-    "size": 6.5,
-    "text": "Code BW-500"
-   },
-   {
-    "abs_pt": 5.7,
-    "dy": 5.7,
-    "size": 6.5,
-    "text": "Code SF-2300"
-   },
-   {
-    "abs_pt": 5.7,
-    "dy": 5.7,
-    "size": 6.5,
-    "text": "Code CC-5440"
-   },
-   {
-    "abs_pt": 4.93,
-    "dy": 4.93,
-    "size": 8.5,
-    "text": "MRP 38.00"
-   },
-   {
-    "abs_pt": 4.93,
-    "dy": 4.93,
-    "size": 8.5,
-    "text": "MRP 1,250.00"
-   },
-   {
-    "abs_pt": 4.93,
-    "dy": 4.93,
-    "size": 8.5,
-    "text": "MRP 210.00"
-   },
-   {
-    "abs_pt": 4.88,
-    "dy": 4.88,
-    "size": 8.5,
-    "text": "MRP 340.00"
-   },
-   {
-    "abs_pt": 4.88,
-    "dy": 4.88,
-    "size": 8.5,
-    "text": "MRP 620.00"
-   },
-   {
-    "abs_pt": 4.88,
-    "dy": 4.88,
-    "size": 8.5,
-    "text": "MRP 78.00"
-   },
-   {
-    "abs_pt": 4.61,
-    "dy": 4.61,
-    "size": 7.0,
-    "text": "48 mm x 65 m, clear"
-   },
-   {
-    "abs_pt": 4.61,
-    "dy": 4.61,
-    "size": 7.0,
-    "text": "1200 x 1000 mm, heat treated"
-   },
-   {
-    "abs_pt": 4.61,
-    "dy": 4.61,
-    "size": 7.0,
-    "text": "LDPE, 1200 x 1000 x 1400"
-   },
-   {
-    "abs_pt": 4.56,
-    "dy": 4.56,
-    "size": 7.0,
-    "text": "500 mm x 100 m"
-   },
-   {
-    "abs_pt": 4.56,
-    "dy": 4.56,
-    "size": 7.0,
-    "text": "500 mm x 300 m, 23 mic"
-   },
-   {
-    "abs_pt": 4.56,
-    "dy": 4.56,
-    "size": 7.0,
-    "text": "5-ply, 600x400x400 mm"
-   },
-   {
-    "abs_pt": 4.14,
-    "dy": 4.14,
+    "abs_pt": 4.44,
+    "dy": 4.44,
     "size": 6.5,
     "text": "Meridian Industrial Supplies Pvt Ltd | P"
    },
    {
-    "abs_pt": 3.73,
-    "dy": 3.73,
+    "abs_pt": 3.95,
+    "dy": 3.95,
+    "size": 6.5,
+    "text": "Code PT-4865"
+   },
+   {
+    "abs_pt": 3.95,
+    "dy": 3.95,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 3.95,
+    "dy": 3.95,
+    "size": 6.5,
+    "text": "Code WP-1210"
+   },
+   {
+    "abs_pt": 3.95,
+    "dy": 3.95,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 3.95,
+    "dy": 3.95,
+    "size": 6.5,
+    "text": "Code PC-1214"
+   },
+   {
+    "abs_pt": 3.95,
+    "dy": 3.95,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 3.86,
+    "dy": 3.86,
+    "size": 7.0,
+    "text": "48 mm x 65 m, clear"
+   },
+   {
+    "abs_pt": 3.86,
+    "dy": 3.86,
+    "size": 7.0,
+    "text": "1200 x 1000 mm, heat treated"
+   },
+   {
+    "abs_pt": 3.86,
+    "dy": 3.86,
+    "size": 7.0,
+    "text": "LDPE, 1200 x 1000 x 1400"
+   },
+   {
+    "abs_pt": 3.6,
+    "dy": 3.6,
+    "size": 6.5,
+    "text": "Code BW-500"
+   },
+   {
+    "abs_pt": 3.6,
+    "dy": 3.6,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 3.6,
+    "dy": 3.6,
+    "size": 6.5,
+    "text": "Code SF-2300"
+   },
+   {
+    "abs_pt": 3.6,
+    "dy": 3.6,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 3.6,
+    "dy": 3.6,
+    "size": 6.5,
+    "text": "Code CC-5440"
+   },
+   {
+    "abs_pt": 3.6,
+    "dy": 3.6,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 3.58,
+    "dy": 3.58,
+    "size": 8.5,
+    "text": "MRP 38.00"
+   },
+   {
+    "abs_pt": 3.58,
+    "dy": 3.58,
+    "size": 8.5,
+    "text": "MRP 1,250.00"
+   },
+   {
+    "abs_pt": 3.58,
+    "dy": 3.58,
+    "size": 8.5,
+    "text": "MRP 210.00"
+   },
+   {
+    "abs_pt": 3.51,
+    "dy": 3.51,
+    "size": 7.0,
+    "text": "500 mm x 100 m"
+   },
+   {
+    "abs_pt": 3.51,
+    "dy": 3.51,
+    "size": 7.0,
+    "text": "500 mm x 300 m, 23 mic"
+   },
+   {
+    "abs_pt": 3.51,
+    "dy": 3.51,
+    "size": 7.0,
+    "text": "5-ply, 600x400x400 mm"
+   },
+   {
+    "abs_pt": 3.43,
+    "dy": 3.43,
     "size": 9.0,
     "text": "Packing Tape"
    },
    {
-    "abs_pt": 3.73,
-    "dy": 3.73,
+    "abs_pt": 3.43,
+    "dy": 3.43,
     "size": 9.0,
     "text": "Wooden Pallet"
    },
    {
-    "abs_pt": 3.73,
-    "dy": 3.73,
+    "abs_pt": 3.43,
+    "dy": 3.43,
     "size": 9.0,
     "text": "Pallet Cover"
-   },
-   {
-    "abs_pt": 3.68,
-    "dy": 3.68,
-    "size": 9.0,
-    "text": "Bubble Wrap Roll"
-   },
-   {
-    "abs_pt": 3.68,
-    "dy": 3.68,
-    "size": 9.0,
-    "text": "Stretch Film"
-   },
-   {
-    "abs_pt": 3.68,
-    "dy": 3.68,
-    "size": 9.0,
-    "text": "Corrugated Carton"
    },
    {
     "abs_pt": 3.41,
     "dy": 3.41,
     "size": 7.5,
     "text": "Product catalogue - Q1 2024 | Prices exc"
+   },
+   {
+    "abs_pt": 3.23,
+    "dy": 3.23,
+    "size": 8.5,
+    "text": "MRP 340.00"
+   },
+   {
+    "abs_pt": 3.23,
+    "dy": 3.23,
+    "size": 8.5,
+    "text": "MRP 620.00"
+   },
+   {
+    "abs_pt": 3.23,
+    "dy": 3.23,
+    "size": 8.5,
+    "text": "MRP 78.00"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "ecee6f58878f26ff",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

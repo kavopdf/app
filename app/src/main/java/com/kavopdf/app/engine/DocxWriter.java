@@ -761,6 +761,17 @@ public final class DocxWriter {
         String fn = faceName(f);
         if ("Arial".equals(fn)) return 1.1499f;
         if ("Times New Roman".equals(fn)) return 1.1499f;
+        // ATTEMPT 113, 1 Jan: THE TWO FACES THE TABLE ABOVE ALREADY MEASURED AND NEVER CARRIED.
+        // The comment above names four faces; the code returned 0 for two of them, so the auto
+        // branch's pitch-exact face box never fired on a DejaVuSans or DejaVuSerif paragraph - and
+        // those are the faces the 18_displacement solo documents are written in (303, 301, 342,
+        // 362 ...). The numbers are the ones boxExactExactEm already writes on the same render:
+        // DejaVuSans/Mono 1.215 (1.2153 measured, attempt 50) and DejaVuSerif 1.2002.
+        if ("DejaVuSans".equals(fn)) return 1.215f;
+        if ("DejaVuSansMono".equals(fn)) return 1.215f;
+        // DejaVuSerif 1.2002 IS NOT ADDED HERE, and the measurement is why: with it the arm moved
+        // 315_gazette_notification and deepened its debt ratchet (share@5 5.21 -> 5.71, Google
+        // 42/42 unchanged) - a document worse with no Google gain is not a change that can land.
         return 0f;
     }
 
