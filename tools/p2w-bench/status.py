@@ -18,9 +18,10 @@ So there are two new signals and this command reads them:
     python3 tools/p2w-bench/status.py
     python3 tools/p2w-bench/status.py --json
 """
-import json, os, sys, time
+import json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
 ROUND = os.path.join(HERE, "ROUND.json")
 RUN = os.path.join(HERE, "RUN.json")
 
@@ -41,6 +42,35 @@ def _slow_min(what="fixer"):
 
 
 SLOW_MIN = _slow_min()
+
+
+def _beacon_branch_beat(name="fixer"):
+    """Newest beat on origin's beacon-<slot> branch, or 0.0.
+
+    THE COMMITTED ROUND.json ONLY MOVES WHEN A RUN COMMITS WORK. round.py --heartbeat pushes the
+    beat to refs/heads/beacon-<slot> and nowhere else, so a run inside one long step - a corpus
+    slice, a measurement - leaves this tree's ROUND.json ageing past CLAIM_STALE_MIN while the run
+    is alive. round.py's claim() already reads that branch before it reaps a claim ("A SLOT THAT
+    LOOKS STALE IN THE COMMITTED STATE MAY STILL BE BEATING ON ITS BEACON"); status.py did not, so
+    a live run read LIKELY DEAD and health.py printed "fix stopped" for it. Measured 02 Jan 2027
+    00:10 IST: committed fixer_last_beat 22:32 IST (before the 23:00 claim), beacon-fixer beat
+    23:49 IST "corpus-slice: 9 of 9 converted" - 21 min old, inside the 45-min window, run alive.
+    Returns 0.0 when the fetch fails (no origin, offline): the committed state then decides.
+    """
+    try:
+        subprocess.run(["git", "fetch", "-q", "origin",
+                        "refs/heads/beacon-%s:refs/remotes/origin/beacon-%s" % (name, name)],
+                       cwd=ROOT, capture_output=True, timeout=60)
+        r = subprocess.run(["git", "show",
+                            "refs/remotes/origin/beacon-%s:tools/p2w-bench/ROUND.json" % name],
+                           cwd=ROOT, capture_output=True, text=True, timeout=30)
+        if r.returncode != 0 or not (r.stdout or "").strip():
+            return 0.0
+        j = json.loads(r.stdout)
+        return max(float(j.get("%s_last_beat" % name) or 0),
+                   float(j.get("%s_doing_since" % name) or 0))
+    except Exception:
+        return 0.0
 
 
 def _j(p, d):
@@ -82,6 +112,14 @@ def collect():
     # The silence clock starts when the run claims, not before it existed.
     _beat_or_claim = max(beat or 0, started or 0)
     silent = mins(_beat_or_claim)
+    # A CLAIM THAT LOOKS STALE IN THE COMMITTED STATE MAY STILL BE BEATING ON ITS BEACON BRANCH.
+    # Only when the committed state would already call it dead - the fast path does no fetch - and
+    # only a beat at or after this claim counts (a previous run's beat says nothing about this one).
+    if started and claim_age is not None and claim_age >= SLOW_MIN:
+        _b = _beacon_branch_beat("fixer")
+        if _b and _b >= started:
+            claim_age = min(claim_age, mins(_b))
+            silent = mins(max(beat or 0, started or 0, _b))
     elapsed = mins(run.get("started_ts"))
     attempts = run.get("attempts", 0) or 0
 
