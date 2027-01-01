@@ -16994,3 +16994,17 @@
 {"t": 1798842753.1049325, "ist": "04:02:33", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
 {"t": 1798844244.1293437, "ist": "04:27:24", "ev": "beat", "d": "attempt 129: page-foot gap measured (0 of 44 in Google), constant-offset hypothesis refuted by sub-agent, looking at Google row-height law"}
 {"t": 1798844442.740453, "ist": "04:30:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798844517.5470853, "ist": "04:31:57", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798844545.4095871, "ist": "04:32:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798844617.1992111, "ist": "04:33:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798844644.4541903, "ist": "04:34:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798844646.3342764, "ist": "04:34:06", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798844646.3580837, "ist": "04:34:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798844659.1258898, "ist": "04:34:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798844659.1584213, "ist": "04:34:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798844668.6126306, "ist": "04:34:28", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798844668.6420844, "ist": "04:34:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798844679.288642, "ist": "04:34:39", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798844706.527392, "ist": "04:35:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798844736.3664136, "ist": "04:35:36", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798844763.7851162, "ist": "04:36:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

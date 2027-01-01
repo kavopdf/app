@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-01 | 18_displacement | A | which single mechanism explains the residual geometry of the 45 one-ch | 13:39 | 13:10 | running |  |
-| 18_dB-01 | 18_displacement | B | is the cell natural-line-box change tried, and where in DocxWriter wou | 13:40 | 13:20 | running |  |
 | 18_dA-08 | 18_displacement | A | what property of the page-start paragraph discriminates the 18_displac | 15:20 | 16:05 | running |  |
 | 18_dB-06 | 18_displacement | B | does the body-level page-start w:before>0 predictor hold corpus-wide a | 15:21 | 16:12 | running |  |
 | face-01 | face line-box em table |  |  | 17:01 |  | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dB-03 | 18_displacement | B | CEILING of the exact-line family over the 44 solo docs: removing all t | 02:31 | 02:22 | running |  |
 | 18_drowstair-01-01 | 18_displacement | rowstair-01 | Independently quantify the Google laid-height staircase term on the 44 | 03:13 | a number: documents cleared | landed | staircase excess 449.6pt over 648 rows across 43 docs, ~36% of mean |dy|, but per-row bucket tracking clears 0 of 44; Pearson(excess,med_dy)=0.12 |
 | 18_dresid-02-01 | 18_displacement | resid-02 | Find the dominant residual term on the 44 solo-18 docs after the stair | 03:17 | the shape and the top mechanism | landed | residual = constant page offset +5.5pt median + page-foot block (-83 to -192pt); the huge tail is the greedy nearest _match pairing repeated cell text to the wrong row (dy wraps by whole row pitches: 328.3 = 29.3 + 23x13.0) |
+| 18_dpage-foot trailing gap-01 | 18_displacement | page-foot trailing gap | whether the engine spends the page-foot gap before the trailing body p | 04:34 | 22:40 | running |  |
+| 18_dconstant page offset-01 | 18_displacement | constant page offset | where the per-document med_dy of +10..20 pt comes from and whether one | 04:34 | 22:50 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `21:33` agent landed: 18_displacement / B -> FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md
-- `21:35` agent landed: 18_dA-02 /  -> FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md
 - `21:35` agent landed: 18_dB-02 /  -> FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md
 - `22:35` agent deployed: 18_displacement / A-342offset - where does the 11.28 pt offset at 342_packing_list's table header row come from
 - `22:35` agent landed: 18_displacement / A-342offset -> tools/p2w-bench/FINDINGS/01JAN-342-OFFSET-DECOMPOSITION-agent.md
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:17` agent deployed: 18_displacement / resid-02 - Find the dominant residual term on the 44 solo-18 docs after the staircase is re
 - `03:24` agent landed: 18_displacement / resid-02 -> residual = constant page offset +5.5pt median + page-foot block (-83 to -192pt); the huge tail is the greedy nearest _match pairing repeated cell text to the wrong row (dy wraps by whole row pitches: 328.3 = 29.3 + 23x13.0)
 - `03:25` attempt 119 on 18_displacement -> lead (0/244 moved)
+- `04:34` agent deployed: 18_displacement / page-foot trailing gap - whether the engine spends the page-foot gap before the trailing body paragraph a
+- `04:34` agent deployed: 18_displacement / constant page offset - where the per-document med_dy of +10..20 pt comes from and whether one docx-visi
 
 ## Where the rest of the state lives
 

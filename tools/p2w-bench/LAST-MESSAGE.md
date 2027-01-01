@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 03:00 → running IST · 27 min**
+**02 Jan 2027 · slot 03:52 → running IST · 42 min**
 
 
 ## Clean count
@@ -10,9 +10,9 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 189 min |
+| Age of that measurement | 256 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
-| **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
+| **Documents clean in LibreOffice** | **78** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **44** documents - one class fix finishes each outright |
 | 2 checks from clean | 50 documents |
@@ -20,33 +20,104 @@
 
 ## Progress
 
-| Check-instances passing | **9925** of 10639 (93.3%) on 244 documents |
-| Check-instances still failing | **714** |
+| Check-instances passing | **9265** of 9912 (93.5%) on 228 documents |
+| Check-instances still failing | **647** |
 | Kept attempts vs documents clean | **57** classes with a kept attempt, **48** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **48** of those 48 were scored on the check code in the tree (sha1:7f52ee3e2); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dpage-foot tr, 18_dconstant pag - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (130 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (131 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **48** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **48** of the **228** re-measured on this engine - **16** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 16 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:24 | **lead** | 0/244 | attempt 128 (2 Jan, this run): DIAGNOSIS ONLY, two sub-agent measurements, no engine change. (A) THE GOOGLE ROW-STAIRCASE CEILING IS 0 OF 44 per-row: laidTw(d) excess is 449.6 pt over 648 rows (36% of mean /dy/) but removing it per row clears none (1 by whole-document subtraction, 3 sign-aware, all  |
+| 04:30 | **reverted** | None/None | attempt 129 (2 Jan, this run): DIAGNOSIS PLUS ONE MEASURED POST-PASS ARM, nothing landed. THE FIRST PER-RUN GOOGLE RENDER OF A SOLO-18 DOCUMENT. Uploaded the tree's own insurance-policy-schedule.docx to Drive (release p2w-att129-diag-02jan), converted to a Google Doc, exported the PDF, matched all 1 |
 
 ## Why nothing moved, in this run's own words
+
+> No engine patch landed this run, and that is the honest headline. One attempt (129) on
+> `18_displacement`, 44 documents still one check from clean, Google 48 of 244, LibreOffice 81 of 244,
+> refused 0/0, snapshot CLEAR.
+>
+> **What the run actually got, that no run before it had: the first per-run Google render of a
+> solo-18 document.** Attempts 126, 127 and 128 all ended with "the residual is a law nobody has
+> measured", because every Google number a fixer can read comes from `benchmarks/gverify/*.json`, which
+> stores only `med_dy`, `worst_dy`, the page budget and the top 40 `out_runs` — never the render's own
+> y. This run uploaded the tree's own `insurance-policy-schedule.docx` to Drive as a Google Doc,
+> exported the PDF, and matched all **107** source spans to their render spans with PyMuPDF.
+>
+> | measured on the real render | value |
+> |---|---:|
+> | `med_dy` | **19.77 pt** |
+> | min dy (title, page top) | **−2.41 pt** |
+> | max dy | **23.52 pt** |
+> | foot line `Page 1 of 1` | **−0.96 pt** |
+> | table 2 rows laid | 209.0 pt against the source's 202.4 pt |
+> | table 1 rows laid | 93.0 pt against the source's 92.0 pt |
+>
+> **1. The page is not shifted at the top.** `dy_first` is −2.41 on this document and −2.2 … −4.8 on
+> all 44 (sub-agent reading), so the offset is acquired below line 1 and a `w:pgMar/@w:top` construct
+> cannot remove it. Slope of dy against source y: median +0.028 pt/pt. No docx-visible quantity carries
+> it — r with `med_dy` is −0.018 for `w:pgMar/@w:top`, +0.099 for the summed box excess, −0.190 for
+> Σ`w:trHeight`, −0.129 for `dy_first`. A per-document uniform shift would optimistically clear **19 of
+> the 44** (`|dy − c| ≤ tol` over the stored out-runs, c ∈ [−7.4, +22.4]; 8 of 44 if every stored
+> out-run must be inside tolerance) — a ceiling with no construct behind it.
+>
+> **2. A +10.7 pt step sits at the caption → table boundary.** Source: caption baseline 184.52 → table
+> 2's first rule 190.52 = 6.00 pt. Render: 190.83 → 201.50 = 10.67 pt. The paragraph between them is an
+> **empty `w:lineRule="exact"` spacer** (`w:before="89" w:line="39"`, `w:sz 2`): declared 1.95 pt,
+> Google lays `max(2.65, 2.29 × 1.95) = 4.47 pt`. One paragraph, **+2.52 pt**.
+>
+> **3. That spacer is the median residual over the whole class.** Summing `max(2.65, 2.29d) − d` over
+> every empty exact paragraph of the built `.docx` gives a **median of 9.8 pt across the 44**
+> (balance-sheet-and-profit-loss 101.23 over 39 paragraphs, purchase-order 74.37, 306 72.81, 320 46.74,
+> insurance-policy-schedule 18.31 over 6) — the same size as the **+10.11 pt** median residual the
+> sub-agent's layout walk could not explain over 844 runs.
+>
+> **The arm, built and measured, not landed.** The engine already has this form (`spacerAutoOk`,
+> `DocxWriter.java:10688`, attempt 114) but gates it at `:2696` to documents with no `<w:drawing` and no
+> `<w:pict` — and **39 of the 44 solo-18 documents carry one**, so the form never reaches them. Applied
+> by post-pass to insurance-policy-schedule's 3 empty `w:sz 2` spacers, rendered in Google and read
+> again: **med_dy 19.77 → 8.05**, max 23.52 → 13.32, 107 of 107 spans matched, 1 page either way.
+> **−11.7 pt from three paragraphs and 0 documents cleared** — at 8.05 pt the page is still outside a
+> 2.5 pt tolerance. It reproduces attempt 122 at a larger magnitude: the form is right and it is not
+> sufficient. Committing it would have moved no document, so it was not committed.
+>
+> **Two sub-agents, 2 of 2, both read-only, both committed under FINDINGS.**
+>
+> - **Page-foot trailing gap.** Suppressing the FOOTERGAP shave inside `inFootBand` was compiled and
+>   rendered: the foot line moves **−215.5 → −1.01 pt** on 5 of 6 documents and **1 of 6 clears** in the
+>   LibreOffice leg (2 of 44). But the stored Google verdicts of those documents carry **72–196
+>   out-runs of which only 2–5 are negative** — the positive runs are the table rows growing — so the
+>   predicted Google clears are **0 of 44**. Not attempted, on the prompt's own test.
+> - **Constant page offset.** The decomposition above; it refutes the top-of-page constant and the
+>   uniform-shift construct.
+>
+> **What remains.** `18_displacement` is the only class in the .docx half with a document its check
+> alone can finish (44 alone → clean, share 88.8); every other class has alone → clean 0. No single term
+> clears it: the exact-line family's ceiling was measured at 1 of 44 (attempts 127/128), the row
+> staircase at 0 of 44, the page-foot gap at 0 of 44, and this run's spacer form at 0. The question
+> handed to the next run: the remaining 8.05 pt is the 95 run-bearing exact paragraphs (`w:sz 14`,
+> declared ≈0.5 pt, Google lays 8.05 pt) plus the ~0.6 pt/row staircase, and what has never been
+> measured is the exact-line-box pass restricted to the cell paragraphs whose box actually **drives a
+> row** — the only place a hairline can move a run.
+
+### The run before this one said
 
 > No engine change was built this run. Attempt 128 is a diagnosis: two sub-agents (2 of 2 used), both
 > landed, both committed under FINDINGS. What they measured closes the door the 01 Jan run left open,
@@ -89,9 +160,8 @@
 > +5.5 pt whole-page offset and a page-foot block of -83 to -192 pt on the documents whose last element
 > is a table. No engine change was built because no construct in hand addresses either at the size the
 > tolerance needs.
-
-### The run before this one said
-
+>
+>
 > No engine change was built this run. Both sub-agent readings are committed under FINDINGS and both
 > close a door that the last ten attempts were still pushing on.
 >
@@ -183,8 +253,10 @@
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 20% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 21% of their significant words - a different account (the cut is 50%).
 
-Accounts share 21% of their significant words - a different account (the cut is 50%).
+Accounts share 26% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -201,19 +273,19 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_drowstair-01-01` | Independently quantify the Google laid-height stairc | 03:13 | 03:16 | 3 min |
-| `18_dresid-02-01` | Find the dominant residual term on the 44 solo-18 do | 03:17 | 03:24 | 7 min |
+| `18_dpage-foot trailing gap-01` | whether the engine spends the page-foot gap before t | 04:34 | - | - |
+| `18_dconstant page offset-01` | where the per-document med_dy of +10..20 pt comes fr | 04:34 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:00 → running · 27 min |
+| Slot window | 03:52 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 64 |
-| Longest silence | **7.2 min** — from 03:17:01, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **10 min of 24 = 45%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 75 |
+| Longest silence | **24.9 min** — from 04:02:33, after `corpus-slice: 228 of 228 converted` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **33 min of 42 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -221,8 +293,9 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **16 min** | `###############` |
-| fix - diagnose and change the engine | **7 min** | `#######` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `######` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
