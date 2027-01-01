@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-02",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "does the 0.2*box_prev+0.8*box_this advance law hold when the previous paragraph's w:line is not 240 (12/60/120/208)?",
-   "expected": "16:05",
-   "deployed": "16:49",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-ATT112-DRAWING-COUNT-PREDICATE-01JAN-agent.md",
-   "deployed_at": "2026-12-31T16:49",
-   "landed_at": "2027-01-01T12:23"
-  },
-  {
-   "id": "18_dB-02",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "does any docx/store-visible predicate separate the 5 gains from the 11 losses of attempt 98?",
-   "expected": "16:05",
-   "deployed": "16:49",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-ATT112-59-SUBJECT-PREDICATE-01JAN-agent.md",
-   "deployed_at": "2026-12-31T16:49",
-   "landed_at": "2027-01-01T12:23"
-  },
-  {
    "id": "18_dA-03",
    "class": "18_displacement",
    "angle": "A",
@@ -43,9 +19,10 @@
    "question": "is there a docx-visible discriminator for the 59_shape_anchor losers under a spacer shift",
    "expected": "17:30",
    "deployed": "17:33",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-31T17:33"
+   "status": "landed",
+   "finding": "FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md",
+   "deployed_at": "2026-12-31T17:33",
+   "landed_at": "2027-01-01T15:21"
   },
   {
    "id": "18_dA-04",
@@ -54,9 +31,10 @@
    "question": "can the writer compute a build-time proxy for the attempt-98 face-box predicate k=-med_dy/delta_bar",
    "expected": "13:36",
    "deployed": "19:55",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-31T19:55"
+   "status": "landed",
+   "finding": "FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md",
+   "deployed_at": "2026-12-31T19:55",
+   "landed_at": "2027-01-01T15:21"
   },
   {
    "id": "18_dB-03",
@@ -274,6 +252,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2027-01-01T13:40"
+  },
+  {
+   "id": "18_dA-08",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "what property of the page-start paragraph discriminates the 18_displacement w:before-loss failures from the clean control legal-pleading-us-01",
+   "expected": "16:05",
+   "deployed": "15:20",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-01T15:20"
+  },
+  {
+   "id": "18_dB-06",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "does the body-level page-start w:before>0 predictor hold corpus-wide and which docs would become clean if this sub-class were fixed",
+   "expected": "16:12",
+   "deployed": "15:21",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-01T15:21"
   }
  ],
  "context": "Attempt 115 (Arial/TNR/Courier in boxExactCellEm) measured on 21 docs: Google clean 47 -> 47, 4 checks gained, 2 lost, LO share5 worse on 17 of 21. Engine and corpus are back on HEAD 84eaae32edcc7944. Refuted patch saved at PATCHES/01JAN-ATT115-CELL-FACE-BOX-REFUTED-01JAN-fixer.patch; finding at FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md. Sub-agent A: the residual on the 45 solo-18 docs is a block offset above the table (median 12.1 pt) plus ~0.70 pt/row; sub-agent B: the cell natural-box change was tried on 22 Dec (attempt 5) and 30 Dec (67/68/69).",
@@ -387,29 +387,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. Stage C: 18_displacement. Attempt 115 refuted the heading-style hypothesis (dropping pStyle at a page start changed nothing in Google on 417/412/416/602). Next: find the post-pass that inlines the page-break carrier into the last text paragraph of a page (ConvertOne emits a separate carrier, the corpus build does not), stop it, and measure 417/412/416/602 in Google - the page-start w:before loss on 417 is exactly 61.35 pt = 1227 tw.",
- "next_class": "",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. Stage C, 18_displacement. 115 and 116 refuted the break/heading side. The lead now: Google drops the w:before of a paragraph that starts a page AND is a direct child of w:body. Corpus-wide (244 docs): 20 documents have a body-level page-start paragraph with w:before>0 and ALL 20 fail 18_displacement in Google; 7 of the 20 pass in LO (so Google-only); 2 of the 20 fail ONLY 18_displacement (417_rotate180_and_mirrored, balance-sheet-and-profit-loss). 168 other docs fail 18 for other reasons. Next attempt: make Google honour the top-of-page offset - carry it in a zero-text spacer paragraph (w:line=before, exact) with the page-start paragraph's w:before=0, or a borderless 1-cell table - then measure the 20 in Google.",
+ "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "15:39",
-   "text": "agent deployed: 18_displacement / B - face-box drift fit on the 17 solo-18 documents with DejaVu faces, from the store"
-  },
-  {
-   "at": "15:39",
-   "text": "agent landed: 18_displacement / A -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md"
-  },
-  {
-   "at": "15:39",
-   "text": "agent landed: 18_displacement / B -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md"
-  },
-  {
-   "at": "15:40",
-   "text": "agent landed: 18_dA-08 /  -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md"
-  },
-  {
-   "at": "15:41",
-   "text": "agent landed: 18_dB-06 /  -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md"
-  },
   {
    "at": "16:38",
    "text": "attempt 96 on 18_displacement -> reverted"
@@ -629,12 +609,32 @@
   {
    "at": "14:21",
    "text": "attempt 115: pStyle dropped on page-start headings, 11 docs moved, 0 gained, 0 lost, reverted"
+  },
+  {
+   "at": "15:18",
+   "text": "Attempt 116: found the post-pass attempt 115 left open - merge-baseline-paragraphs.py (_merge_baselines) folded the engine's one-twip page-break carrier into the previous text paragraph (7 docs: 041122, 412, 416, 417, 602, Fillable, Prakashan). Added _has_page_break as a barrier; 244/244 reconverted, 7 docxml moved, all 7 measured in Google (att116) and LO: Google 47->47, LO 81->81, 0 gained, 0 lost, 0 refused; 417 still 41/42 failing 18_displacement. Reverted; corpus and both stores restored to HEAD; regress PASS. Finding: FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md"
+  },
+  {
+   "at": "15:20",
+   "text": "agent deployed: 18_displacement / A - what property of the page-start paragraph discriminates the 18_displacement w:be"
+  },
+  {
+   "at": "15:21",
+   "text": "agent deployed: 18_displacement / B - does the body-level page-start w:before>0 predictor hold corpus-wide and which d"
+  },
+  {
+   "at": "15:21",
+   "text": "agent landed: 18_displacement / A -> FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md"
+  },
+  {
+   "at": "15:21",
+   "text": "agent landed: 18_displacement / B -> FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md"
   }
  ],
  "plan": "",
  "run": {
-  "started": "13:57",
-  "ended": "14:28",
-  "ended_how": "released"
+  "started": "14:54",
+  "ended": null,
+  "ended_how": null
  }
 }

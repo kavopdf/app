@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 113,
+  "attempts": 114,
   "first_seen": null,
   "history": [
    {
@@ -1196,10 +1196,15 @@
     "outcome": "reverted",
     "reason": "attempt 115 (1 Jan, this run): THE HEADING STYLE IS NOT THE TRIGGER OF THE PAGE-START w:before LOSS. Measured on 417_rotate180_and_mirrored's own bytes: its two pages carry identical spacing (before 1227/787/347/347, line 13 exact) and the page-2 title sits exactly 61.35 pt (1227 tw) above the page-1 title - the whole of its w:before. Hypothesis: Google drops w:before on a heading-styled (w:pStyle HeadingN) paragraph that starts a page. Change: flowFromBox writes a page-start heading (ctx.newPage && pageNo>1) without w:pStyle and with w:outlineLvl instead (the runs already carry w:b and w:sz). Engine fcb675ddbcd045a5, 244/244 converted, 11 of 244 word/document.xml moved, all 11 measured in Google (release p2w-att115-headingpage-01jan, suffix att115, 11/11 scored): 0 documents gained a check, 0 lost, 0 became clean; 417 41/42 -> 41/42 with the SAME worst_dy 51.5 and n_out 8, 412 39/42 -> 39/42 identical (-48.81), 416, 602, 57, 323, 324 unchanged in failed-list; 59_landscape_mixed_portrait n_out 38 -> 32 and med 6.1 -> 4.9 (still failing 18+59); balance-sheet-and-profit-loss med -11.9 -> -17.4, worst 40.0 -> 45.6 and legal-indian-court-03 med -53.1 -> -55.3 (worse). Reverted: engine, corpus and both stores restored to HEAD 84eaae32edcc7944, regress.py --check PASS. What it proves: the heading style is NOT the discriminator. What is left: the two pages of 417 differ only in w:ind (1120 vs 7597) and in what precedes them (page 1 is the document's first paragraph; page 2 follows a break), and the corpus path inlines the break carrier into the last text paragraph (ConvertOne emits a separate carrier paragraph, the corpus build does not - that post-pass is still unidentified).",
     "total": 244
+   },
+   {
+    "at": "2027-01-01 15:16",
+    "outcome": "reverted",
+    "reason": "attempt 116 (1 Jan, this run): THE INLINED PAGE-BREAK CARRIER IS NOT THE TRIGGER OF THE PAGE-START w:before LOSS EITHER. Found the post-pass attempt 115 left unidentified: merge-baseline-paragraphs.py (_merge_baselines) folded the engine's one-twip page-break carrier paragraph into the previous text paragraph - its _collapsed_line/_continues gates pass for the carrier (line=1 < 0.5*natural=12, before+line=1 < 0.75*24), so the engine's separate <w:p>..<w:br w:type=\"page\"/></w:p> became a run inside the last text paragraph (raw ConvertAll output of 417 has the separate carrier; the corpus build has it inline; 7 of 244 documents: 041122, 412, 416, 417, 602, Account_Opening_Form_Fillable_filled, Prakashan). Change: _has_page_break(p) added to merge-baseline-paragraphs.py, a break paragraph is never merged and nothing merged into it (same rule as an anchor). 244/244 reconverted (3.6 min), 7 of 244 word/document.xml moved, all 7 measured in Google (release p2w-att116-breakcarrier-01jan, suffix att116, 7/7 scored) and in LibreOffice (gverify --lo, 7/7): GOOGLE 47 clean -> 47 clean, every one of the 7 identical pass count and identical failed list (417 41/42 still failing 18_displacement, 412 39/42, 416 39/42, 602 39/42, 041122 26/47, Fillable 24/47, Prakashan 30/47); LO identical too (417 42/42, 412 42/42, 416 42/42, 602 41/42, 041122 29/47, Fillable 28/47, Prakashan 31/47); 0 documents gained a check, 0 lost, 0 refused. regress.py --check PASS. Reverted: merge-baseline-paragraphs.py restored from git, corpus restored to HEAD bytes, both stores restored, regress.py --check PASS. What it proves: the inlined carrier is NOT why 417's page-2 title sits 61.35 pt (1227 tw) above page-1's - separating the carrier changes Google's render of 417 by nothing. Next: the remaining difference between the two pages of 417 is w:ind (1120 vs 7597) and what precedes them (page 1 is the document's first paragraph; page 2 follows the break), and legal-pleading-us-01 (clean) has a separate carrier yet keeps its w:before - so the carrier is not the discriminator either."
    }
   ],
   "last": "01 Jan 14:21",
-  "last_attempt": "2027-01-01T08:07Z",
+  "last_attempt": "2027-01-01T09:46Z",
   "last_engine": "0b84696d0",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -1320,6 +1325,7 @@
    "reverted",
    "kept",
    "kept",
+   "reverted",
    "reverted",
    "reverted"
   ],

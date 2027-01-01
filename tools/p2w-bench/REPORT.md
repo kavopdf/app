@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-01 13:56
+# Fixer report - 2027-01-01 14:54
 
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 13:56 → 14:28 IST · 32 min**
+**01 Jan 2027 · slot 14:54 → running IST · 30 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 196 min |
+| Age of that measurement | 251 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (117 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (118 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.41%** — mean 6.71 → 14.26 |
@@ -42,14 +42,41 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 14:21 | **reverted** | 0/244 | attempt 115 (1 Jan, this run): THE HEADING STYLE IS NOT THE TRIGGER OF THE PAGE-START w:before LOSS. Measured on 417_rotate180_and_mirrored's own bytes: its two pages carry identical spacing (before 1227/787/347/347, line 13 exact) and the page-2 title sits exactly 61.35 pt (1227 tw) above the page- |
+| 15:16 | **reverted** | None/None | attempt 116 (1 Jan, this run): THE INLINED PAGE-BREAK CARRIER IS NOT THE TRIGGER OF THE PAGE-START w:before LOSS EITHER. Found the post-pass attempt 115 left unidentified: merge-baseline-paragraphs.py (_merge_baselines) folded the engine's one-twip page-break carrier paragraph into the previous text |
 
 ## Why nothing moved, in this run's own words
+
+> This run made one attempt (116) on `18_displacement` and reverted it, because the change was
+> measured to move nothing.
+>
+> The attempt found the post-pass attempt 115 left unidentified: `merge-baseline-paragraphs.py`
+> (`_merge_baselines`) folded the engine's one-twip page-break carrier paragraph into the previous
+> text paragraph (its `_collapsed_line` / `_continues` gates pass for the carrier: `line=1 < 0.5×24`,
+> `before+line=1 < 0.75×24`), so the engine's separate `<w:p>…<w:br w:type="page"/></w:p>` became a
+> run inside the last text paragraph. Raw `ConvertAll` output of 417 carries the separate carrier; the
+> corpus build has it inline; 7 of 244 documents are affected.
+>
+> Change: `_has_page_break(p)` added, a break paragraph is a barrier like an anchor (never merged,
+> nothing merged into it). 244/244 reconverted, 7 of 244 `word/document.xml` moved, all 7 measured in
+> Google (release `p2w-att116-breakcarrier-01jan`, suffix `att116`, 7/7 scored) and in LibreOffice
+> (`gverify.py --lo`, 7/7): **Google clean 47 → 47, LO clean 81 → 81, 0 gained, 0 lost, 0 refused** —
+> every failed-check list identical document by document; 417 still 41/42 failing 18_displacement.
+>
+> So the inlined carrier is NOT why the paragraph after a break loses its `w:before` in Google.
+> Reverted: merge-baseline-paragraphs.py, the corpus and both stores restored to HEAD; regress PASS.
+>
+> What the two sub-agents added: the separator is that the page-start paragraph is a direct child of
+> `w:body` (20 documents have a body-level page-start paragraph with `w:before>0`, all 20 fail
+> `18_displacement` in Google, 7 of the 20 pass it in LibreOffice; 2 of the 20 fail only this check —
+> 417 and balance-sheet-and-profit-loss). That is the next attempt's lead.
+
+### The run before this one said
 
 > Attempt 115 tested one hypothesis and refuted it. The lead was real and measured: on
 > `417_rotate180_and_mirrored` the two pages of `word/document.xml` carry identical spacing
@@ -74,6 +101,8 @@
 >
 > No document became clean this run. Google 47 of 244, LibreOffice 81 of 244, refused 0/0.
 
+Accounts share 20% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -87,18 +116,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-08` | what property of the page-start paragraph discrimina | 15:20 | - | - |
+| `18_dB-06` | does the body-level page-start w:before>0 predictor  | 15:21 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:56 → 14:28 · 32 min |
+| Slot window | 14:54 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 59 |
-| Longest silence | **13.1 min** — from 14:07:52, after `Stage C: 334 auto-pass instrumented; levers 107/111 refuted; next 417` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **22 min of 31 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 60 |
+| Longest silence | **15.1 min** — from 15:01:38, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **17 min of 27 = 64%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -106,9 +138,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `##########` |
-| build - compiling the engine | **1 min** | `#` |
-| fix - diagnose and change the engine | **13 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `###########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -123,7 +154,7 @@
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 106 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Stage C: 18_displacement. Attempt 115 refuted the heading-style hypothesis (dropping pStyle at a page start changed nothing in Google on 417/412/416/602). Next: find the post-pass that inlines the page-break carrier into the last text paragraph of a page (ConvertOne emits a separate carrier, the corpus build does not), stop it, and measure 417/412/416/602 in Google - the page-start w:before loss on 417 is exactly 61.35 pt = 1227 tw.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Stage C, 18_displacement. 115 and 116 refuted the break/heading side. The lead now: Google drops the w:before of a paragraph that starts a page AND is a direct child of w:body. Corpus-wide (244 docs): 20 documents have a body-level page-start paragraph with w:before>0 and ALL 20 fail 18_displacement in Google; 7 of the 20 pass in LO (so Google-only); 2 of the 20 fail ONLY 18_displacement (417_rotate180_and_mirrored, balance-sheet-and-profit-loss). 168 other docs fail 18 for other reasons. Next attempt: make Google honour the top-of-page offset - carry it in a zero-text spacer paragraph (w:line=before, exact) with the page-start paragraph's w:before=0, or a borderless 1-cell table - then measure the 20 in Google.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
