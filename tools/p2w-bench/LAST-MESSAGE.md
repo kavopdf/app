@@ -1,9 +1,12 @@
-# Fixer report - 2027-01-01 05:02
+# Fixer report - 2027-01-01 09:10 IST
+
+```
+# Fixer report - 2027-01-01 07:02
 
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 05:02 → 05:55 IST · 53 min**
+**01 Jan 2027 · slot 07:02 → running IST · 27 min**
 
 
 ## Clean count
@@ -13,7 +16,7 @@
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
 | Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 394 min |
+| Age of that measurement | 488 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +33,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.9 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (109 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (110 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
@@ -48,21 +51,37 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:43 | **reverted** | None/None | attempt 110 (1 Jan, this run): THE PAGE'S OWN SUM CHARGES THE ADVANCE THE READER LAYS. spacingTw() charges w:before + w:line for every top-level paragraph; a paragraph written w:line=240 lineRule=auto is charged 240 tw whatever the face and the size, while the reader lays w:before + its own box (the |
+| 07:27 | **reverted** | None/None | attempt 111 (1 Jan, this run): THE DEJAVUSANS AUTO BOX CEILINGED AT THE WRITTEN w:line HEAD DECLARES. Attempt 109 returned 1.215 for DejaVuSans/Mono in boxExactAutoEm with the 9.5 pt floor dropped and was refused on two page-count refusals; its finding named the untried narrowing - the construct rew |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Attempt 111 built the narrowing attempt 109's own finding named as untried - the DejaVuSans auto
+> box ceilinged at the written w:line HEAD already declares (240 twips, size <= 9.76 pt) - and the
+> ceiling did not close the refusal direction: Google refused 0 -> 1 on 300_prescription_rx while
+> clean stayed 46.
+>
+> What the measurement proved: the refusal is not the page's declared height growing above 240. The
+> construct rewrites 300_prescription_rx's 25 auto paragraphs (w:line="240" auto) as w:before="79"
+> w:line="189" exact, so spacingTw reads 268 twips where HEAD read before'+240 - the sum MOVES in
+> either direction, and the squeeze that kept the sheet at one page stops firing. A scope that
+> holds the declared page sum FIXED (before + line as HEAD wrote it) is the untried one.
+>
+> No document became clean in Google; LibreOffice went 80 -> 81 on the secondary renderer only,
+> which does not pay for a primary refusal.
 
 ### The run before this one said
 
 >
+>
+>
+
+Accounts share 6% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 00:38** |
+| Measured | **2027-01-01 00:38** - 6.9 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -71,21 +90,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_417-ROTATED-FRAME-01` | Explore | 05:56 | - | not recorded |
-| `18_334-SHAVE-SQUEEZE-CHAIN-01` | Explore | 05:56 | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:02 → 05:55 · 53 min |
+| Slot window | 07:02 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
-| Longest silence | **2.2 min** — from 05:53:10, after `attempt 110 refuted and reverted; writing the report` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **2 min of 2 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 64 |
+| Longest silence | **10.7 min** — from 07:16:33, after `corpus-slice: 110 of 228 converted` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **13 min of 24 = 53%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -93,7 +109,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `###########` |
+| build - compiling the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -121,42 +139,60 @@ Written by report.py from committed files only. Every number above is read from
 ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
 and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
 
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+
 ## Stage
 
-**Stage C — new document fixing.** Google refused **0** of 244, LibreOffice refused **0** of 244,
+**Stage C - new document fixing.** Google refused **0** of 244, LibreOffice refused **0** of 244,
 `snapshot.py` **CLEAR** (68 frozen, 0 still open, 106 deferred), `classpick.py` exit 0 suggesting
 `18_displacement`.
 
-## Attempt 110 — the page's own sum charged at the reader's box — REFUTED and reverted
+| | |
+|---|---:|
+| Google clean | **46** of 244 |
+| LibreOffice clean | **80** of 244 |
+| .txt clean | **243** of 244 |
+| Refused, Google / LibreOffice | **0 / 0** |
 
-`spacingTw()` charges `w:before + w:line` for every top-level paragraph, so a paragraph written
-`w:line="240" lineRule="auto"` is charged 240 twips whatever its face and size, while the reader
-lays `w:before + its own box`. New `spacingTwLaid()` charges `before + round(em(face)*size*20)` for
-an auto paragraph (DejaVuSans 1.215, DejaVuSerif 1.2002, Arial/TNR 1.1499, Courier New 1.1328) and
-gates the squeeze and the shave on it. Engine `167f3f17cafb3885`, 244/244 converted, **21 of 244
-word/document.xml moved**, all 21 measured in Google (release `p2w-att110-laidpage-1jan`, suffix
-`att110laid`): **Google clean 46 -> 46 (0 gained), refused 0 -> 0, LibreOffice 80 -> 83**.
-`334_patent_document` 41/42 -> **40/42** (dy -25.93 -> -15.7 but n_out 2 -> 31, med_dy 1.2 -> 10.2,
-and it lost 59_shape_anchor) — the squeeze it removed was right. Four documents gained checks
-(boq-horizontal-rules-only 39 -> 41 clearing 18_displacement and 23_line_pitch,
-academic-paper-ieee-2col-abstract 39 -> 41, 34_monospace_document 40 -> 41,
-journal-2col-with-footnotes 38 -> 39); one lost (admission-form-labels-left-boxes-right 39 -> 40,
-+25_invisible_text). Reverted: DocxWriter restored, engine 0bb317f05f7da4c8 rebuilt, 244/244
-reconverted, regress.py --check PASS, txt gate PASS, gverify 244 verified / 46 clean / 80 LO /
-0 refused.
+## Attempt 111 - the DejaVuSans auto box ceilinged at the written w:line - REFUTED and reverted
 
-Why it failed: the written sum's over-count of an auto line is not a defect — the squeeze it fires
-is what puts the page back where Google lays it. Removing the shave alone leaves 334 at dy
--6.23 pt = 2.54x its 2.45 pt tolerance, so no narrower construct exists by editing the shave or
-the squeeze (sub-agent 18_334-SHAVE-SQUEEZE-CHAIN-01, measured).
+Attempt 109's finding named the untried narrowing in its own words: the construct rewrites
+`w:line` from 240 to `(r_g + (LO_BOX_EM - AUTO_LINE_EM))*size`, which changes `spacingTw`, and
+"a scope that refuses to apply where the page sum grows ... was not tried". This run built exactly
+that: `boxExactAutoEm` returns 1.215 for DejaVuSans/Mono only when the line it would write is
+<= 240 twips, the value HEAD declares (ceiling size <= 9.76 pt, the 9.5 pt floor dropped; the
+DejaVuSerif and Courier New branches keep their floor).
 
-## Sub-agents (2)
+Engine `07d6f033fe7ffe7e`, 244/244 converted, **36 of 244 word/document.xml moved**, all 36
+measured in Google (release `p2w-att111-dvlineceiling-01jan`, suffix `att111ceil`) and 35 in
+LibreOffice: **Google clean 46 -> 46 (0 gained), LibreOffice 80 -> 81, Google refused 0 -> 1**
+(`300_prescription_rx` renders 2 pages against a 1-page source); 2 checks lost
+(`334_patent_document` 41/42 -> 40/42, `382_architecture_diagram` 40/42 -> 39/42, both
+59_shape_anchor), 1 gained (`361_product_catalogue_grid` 40/42 -> 41/42).
 
-| id | question | what it found |
-|---|---|---|
-| 18_417-ROTATED-FRAME-01 | is the rotated/mirrored frame the untried lever on 417? | no — plain flow paragraphs, no drawing/txbx/rotate; the frame is carried by w:ind; the drift is 12.0 pt/line from w:line="13" exact under Google's 1.1499 em box plus a 61.35 pt lost page-top gap; no docx-visible predicate isolates it |
-| 18_334-SHAVE-SQUEEZE-CHAIN-01 | verify the 334 squeeze/shave chain; narrower construct? | chain right in every twip (baseline pitch 282.7148, squeeze 161 tw, code constant 1.215); no narrower construct; the box-exact arm does not fire on 334 (7 pt < its 9.5 pt floor) |
+Why it failed: the ceiling did not close the refusal direction, because the refusal is not the
+page's declared height growing above 240. The construct rewrites `300_prescription_rx`'s 25 auto
+paragraphs (`w:line="240"` auto) as `w:before="79" w:line="189"` exact, so `spacingTw` reads 268
+twips where HEAD read `before'+240` - the sum moves in EITHER direction and the squeeze that kept
+the sheet at one page stops firing. The untried scope is one that holds the declared page sum
+FIXED (before + line as HEAD wrote it).
+
+Reverted: `DocxWriter.java` and both gverify stores restored from git, engine `0bb317f05f7da4c8`
+rebuilt, 244/244 reconverted, `gverify.py --report` 244 verified / **46 clean / 80 LO / 0
+refused**, `regress.py --check` PASS.
 
 ## Rows closed
 
-0. `18_displacement` stays open at attempt 110 of its limit, streak 0.
+0. `18_displacement` stays open at attempt 111 of its limit, streak 7.
+
+## Sub-agents
+
+None deployed this run: the whole slot went to the one construct attempt 109's finding named.
+
+## What remains
+
+Google 46 of 244 (target 243), LibreOffice 80 of 244, .txt 243 of 244, refusals 0 / 0. 46
+documents fail `18_displacement` alone. Run time: 07:02 -> 09:10 IST, 128 min.

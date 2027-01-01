@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 110,
+  "attempts": 111,
   "first_seen": null,
   "history": [
    {
@@ -1213,10 +1213,15 @@
     "at": "2027-01-01 05:43",
     "outcome": "reverted",
     "reason": "attempt 110 (1 Jan, this run): THE PAGE'S OWN SUM CHARGES THE ADVANCE THE READER LAYS. spacingTw() charges w:before + w:line for every top-level paragraph; a paragraph written w:line=240 lineRule=auto is charged 240 tw whatever the face and the size, while the reader lays w:before + its own box (the auto construct writes before = before+line-box, so Google advances before+line). New spacingTwLaid() charges before + round(em(face)*size*20) for an auto paragraph (DejaVuSans 1.215, DejaVuSerif 1.2002, Arial/TNR 1.1499, Courier New 1.1328) and gates the squeeze (line 4014) and the shave (line 4187) on it. Engine 167f3f17cafb3885, 244/244 converted, 21 of 244 word/document.xml moved, all 21 measured in Google (release p2w-att110-laidpage-1jan, suffix att110laid): Google clean 46 -> 46 (0 gained), refused 0 -> 0; 334_patent_document 41/42 -> 40/42 (its 18_displacement dy -25.93 -> -15.7 but n_out 2 -> 31, med_dy 1.2 -> 10.2, and it LOST 59_shape_anchor) - the squeeze was right and removing it moved the whole page down 10 pt. 4 documents gained checks (boq-horizontal-rules-only 39 -> 41 clearing 18_displacement and 23_line_pitch, academic-paper-ieee-2col 39 -> 41, 34_monospace_document 40 -> 41, journal-2col 38 -> 39), 1 lost (admission-form 39 -> 40 but +25_invisible_text). LibreOffice clean 80 -> 83. REFUTED: the written sum's over-count of an auto line is not a defect - the squeeze it fires is what puts the page back where Google lays it; only the shave on top is wrong, and sub-agent 18_334-SHAVE-SQUEEZE-CHAIN-01 measured that removing the shave alone leaves 334 at dy -6.23 pt (2.54x its 2.45 pt tolerance). Reverted."
+   },
+   {
+    "at": "2027-01-01 07:27",
+    "outcome": "reverted",
+    "reason": "attempt 111 (1 Jan, this run): THE DEJAVUSANS AUTO BOX CEILINGED AT THE WRITTEN w:line HEAD DECLARES. Attempt 109 returned 1.215 for DejaVuSans/Mono in boxExactAutoEm with the 9.5 pt floor dropped and was refused on two page-count refusals; its finding named the untried narrowing - the construct rewrites w:line from 240 to (r_g + (LO_BOX_EM - AUTO_LINE_EM))*size, which changes spacingTw, so 'a scope that refuses to apply where the page sum grows' was the next scope. Implemented exactly that: apply only where the written w:line (r_g + 0.0141)*size*20 <= 240 tw, the value HEAD declares (ceiling size <= 9.76 pt, the 9.5 pt floor dropped). Engine 07d6f033fe7ffe7e, 244/244 converted, 36 of 244 word/document.xml moved, all 36 measured in Google (release p2w-att111-dvlineceiling-01jan, suffix att111ceil) and 35 in LibreOffice: Google clean 46 -> 46 (0 gained), LibreOffice 80 -> 81, and GOOGLE REFUSED 0 -> 1 (300_prescription_rx renders 2 pages against a 1-page source); 2 checks lost (334_patent_document and 382_architecture_diagram, both 59_shape_anchor), 1 gained (361_product_catalogue_grid 59_shape_anchor). REFUTED: the ceiling did not close the refusal direction. Why: the construct converts 300's 25 auto paragraphs (w:line=240 auto) into w:line=189 exact with before=79, so spacingTw reads 268 tw where HEAD read before'+240, the squeeze no longer fires and the page lays 2 sheets. Reverted: DocxWriter and both stores restored from git, engine 0bb317f05f7da4c8 rebuilt, 244/244 reconverted, gverify --report 244 verified / 46 clean / 0 refused, regress.py --check PASS."
    }
   ],
   "last": "01 Jan 04:22",
-  "last_attempt": "2027-01-01T00:13Z",
+  "last_attempt": "2027-01-01T01:57Z",
   "last_engine": "71c1c17b4",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -1331,6 +1336,7 @@
    "reverted",
    "reverted",
    "lead",
+   "reverted",
    "reverted",
    "reverted"
   ],
