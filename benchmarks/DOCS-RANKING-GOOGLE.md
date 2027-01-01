@@ -6,11 +6,11 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       22
-    failing at least one     129
+    failing at least one     126
     not scored (page count)  0
-    on another engine        93   <- their verdict is not this engine's
-    of which clean           25   <- no failing check on their own engine
-        27_two_column_left_short_txtpos, 29_dot_leaders_txtpos, 304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 315_gazette_notification, 317_rti_response, 321_auditors_report, 362_price_list_dense, 392_statistical_console_output, 410_form_xobject_reused, 413_tagged_pdf_actualtext
+    on another engine        96   <- their verdict is not this engine's
+    of which clean           26   <- no failing check on their own engine
+        27_two_column_left_short_txtpos, 29_dot_leaders_txtpos, 304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 315_gazette_notification, 317_rti_response, 321_auditors_report, 334_patent_document, 362_price_list_dense, 392_statistical_console_output, 410_form_xobject_reused
     engine                   dc5072e4a11656a6
 
 ## Distance to clean
@@ -19,8 +19,8 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 30 |
-| 2 | 36 |
+| 1 | 29 |
+| 2 | 34 |
 | 3 | 22 |
 | 4 | 13 |
 | 5 | 11 |
@@ -39,7 +39,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `303_discharge_summary` | **1** | `18_displacement` |
 | `320_balance_sheet_statutory` | **1** | `18_displacement` |
 | `325_demat_holdings_statement` | **1** | `18_displacement` |
-| `334_patent_document` | **1** | `18_displacement` |
 | `341_shipping_manifest` | **1** | `18_displacement` |
 | `342_packing_list` | **1** | `18_displacement` |
 | `365_recipe_card` | **1** | `18_displacement` |
@@ -77,8 +76,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `35_four_typefaces_one_page` | **2** | `18_displacement`, `59_shape_anchor` |
 | `36_embedded_subset_font` | **2** | `18_displacement`, `59_shape_anchor` |
 | `373_leave_application_form` | **2** | `18_displacement`, `59_shape_anchor` |
-| `382_architecture_diagram` | **2** | `18_displacement`, `23_line_pitch` |
-| `394_map_with_legend` | **2** | `18_displacement`, `59_shape_anchor` |
 | `403_crossword_puzzle` | **2** | `18_displacement`, `59_shape_anchor` |
 | `42_table_coloured_header_alternating_rows` | **2** | `18_displacement`, `59_shape_anchor` |
 | `46_chart_coloured_labels_body_text` | **2** | `17_matched_runs`, `18_displacement` |
@@ -214,6 +211,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `323_credit_card_statement` | `d18f7d0f42813e8d` |
 | `324_loan_amortisation_schedule` | `6766bc0114fdab3b` |
 | `331_pid_diagram` | `6766bc0114fdab3b` |
+| `334_patent_document` | `67b6838169db6e7a` |
 | `335_msds_safety_data_sheet` | `6766bc0114fdab3b` |
 | `34_monospace_document` | `f3653aef41a937d4` |
 | `360_restaurant_menu` | `6766bc0114fdab3b` |
@@ -225,9 +223,11 @@ A document with one check left is finished outright by one class fix. This is th
 | `372_timesheet_grid` | `6766bc0114fdab3b` |
 | `374_org_chart` | `6766bc0114fdab3b` |
 | `380_runbook_terminal_output` | `6766bc0114fdab3b` |
+| `382_architecture_diagram` | `67b6838169db6e7a` |
 | `383_api_docs_page` | `6766bc0114fdab3b` |
 | `392_statistical_console_output` | `6766bc0114fdab3b` |
 | `393_spectrum_peak_table` | `6766bc0114fdab3b` |
+| `394_map_with_legend` | `67b6838169db6e7a` |
 | `400_comic_page_speech_bubbles` | `6766bc0114fdab3b` |
 | `401_trifold_brochure` | `6766bc0114fdab3b` |
 | `404_sudoku_grid` | `6766bc0114fdab3b` |
