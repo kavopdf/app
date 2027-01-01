@@ -15245,3 +15245,7 @@
 {"t": 1798770928.8681686, "ist": "08:05:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798770976.0944767, "ist": "08:06:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798771870.09671, "ist": "08:21:10", "ev": "beat", "d": "Stage C open (0 refusals, snapshot clear). Diagnosing 18_displacement: the spacer paragraph's exact line is the largest single excess. Implementing the untried construct - fold the table spacer gap into row 0's cells."}
+{"t": 1798773881.2975647, "ist": "08:54:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798774034.8260791, "ist": "08:57:14", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798774034.8723848, "ist": "08:57:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798774042.0324166, "ist": "08:57:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
