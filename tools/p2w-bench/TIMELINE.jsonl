@@ -16546,3 +16546,4 @@
 {"t": 1798824881.925739, "ist": "23:04:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798824947.1269825, "ist": "23:05:47", "ev": "beat", "d": "stage C, reopening 18_displacement, prepping pod"}
 {"t": 1798825453.5198665, "ist": "23:14:13", "ev": "beat", "d": "corpus-slice: 8 of 8 converted"}
+{"t": 1798825700.5716867, "ist": "23:18:20", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
