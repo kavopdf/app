@@ -15584,3 +15584,4 @@
 {"t": 1798784199.0930939, "ist": "11:46:39", "ev": "beat", "d": "p2w.py: scoring table-with-merged-cells (10 in this pass)"}
 {"t": 1798784212.2165082, "ist": "11:46:52", "ev": "beat", "d": "p2w.py: scoring table-with-rotated-header (12 in this pass)"}
 {"t": 1798784224.0613275, "ist": "11:47:04", "ev": "beat", "d": "p2w.py: scoring two-tables-stacked-with-no-g (2 in this pass)"}
+{"t": 1798784238.885055, "ist": "11:47:18", "ev": "beat", "d": "p2w.py: scoring 417_rotate180_and_mirrored (4 in this pass)"}
