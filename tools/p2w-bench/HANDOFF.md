@@ -20,7 +20,7 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 03:58 |
-| ended | 05:55 |
+| ended | 07:21 |
 | how it ended | released |
 | plan | - |
 
