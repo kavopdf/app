@@ -9,8 +9,8 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
     failing at least one     129
     not scored (page count)  0
     on another engine        93   <- their verdict is not this engine's
-    of which clean           24   <- no failing check on their own engine
-        27_two_column_left_short_txtpos, 29_dot_leaders_txtpos, 304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 315_gazette_notification, 317_rti_response, 321_auditors_report, 392_statistical_console_output, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask
+    of which clean           25   <- no failing check on their own engine
+        27_two_column_left_short_txtpos, 29_dot_leaders_txtpos, 304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 315_gazette_notification, 317_rti_response, 321_auditors_report, 362_price_list_dense, 392_statistical_console_output, 410_form_xobject_reused, 413_tagged_pdf_actualtext
     engine                   dc5072e4a11656a6
 
 ## Distance to clean
@@ -218,7 +218,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `34_monospace_document` | `f3653aef41a937d4` |
 | `360_restaurant_menu` | `6766bc0114fdab3b` |
 | `361_product_catalogue_grid` | `ecee6f58878f26ff` |
-| `362_price_list_dense` | `9a9320bcf5d05b07` |
+| `362_price_list_dense` | `84eaae32edcc7944` |
 | `363_warranty_card` | `ecee6f58878f26ff` |
 | `364_event_ticket` | `6766bc0114fdab3b` |
 | `370_offer_letter` | `617f6a1e08ffe11c` |
@@ -249,7 +249,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `69_two_col_legal_numbered_clauses` | `d18f7d0f42813e8d` |
 | `72_bank_statement_no_rules_right_amounts` | `9a9320bcf5d05b07` |
 | `73_marksheet_subject_marks_grade` | `9a9320bcf5d05b07` |
-| `76_devanagari_table` | `9a9320bcf5d05b07` |
+| `76_devanagari_table` | `84eaae32edcc7944` |
 | `77_arabic_rtl_document` | `9a9320bcf5d05b07` |
 | `academic-paper-ieee-2col-abstract` | `d18f7d0f42813e8d` |
 | `Account_Opening_Form_Fillable_filled` | `6766bc0114fdab3b` |
