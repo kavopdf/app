@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-01 03:58
+# Fixer report - 2027-01-01 05:02
 
 ```
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 03:58 → running IST · 39 min**
+**01 Jan 2027 · slot 05:02 → running IST · 51 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **46** |
 | **Clean - every check offered, derived by truthnow.py** | **46** of 244 |
 | Engine the count describes | 0bb317f05f7da4c8 |
-| Age of that measurement | 316 min |
+| Age of that measurement | 392 min |
 | Clean across **all** engines | **46** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **80** on the engine in the tree, **80** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 05:02 vs TIMELINE.jsonl records the claim at 03:58, so the window was reset and the duration is short |
 | Restamp proof | 20 restamped row(s): 20 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (107 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (109 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
@@ -42,16 +42,20 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:22 | **reverted** | 0/46 | attempt 109: the auto box for the DejaVuSans face with the 9.5pt floor dropped (boxExactAutoEm returns 1.215 for DejaVuSans/Mono). Built, 244 converted, 41 document.xml moved, all 41 measured on BOTH renderers (Google via release p2w-probe-autobox-01jan, LO via --lo-stale 41). Google clean 46 -> 46  |
+| 05:43 | **reverted** | None/None | attempt 110 (1 Jan, this run): THE PAGE'S OWN SUM CHARGES THE ADVANCE THE READER LAYS. spacingTw() charges w:before + w:line for every top-level paragraph; a paragraph written w:line=240 lineRule=auto is charged 240 tw whatever the face and the size, while the reader lays w:before + its own box (the |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 
 ## The txt
 
@@ -66,30 +70,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dlinebox-em-01` | what is Google's line box em per substituted face an | 04:35 | 04:35 | not recorded |
-| `18_d303-residual-01` | which lines still carry a vertical error in the arm  | 04:35 | 04:35 | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:58 → running · 39 min |
+| Slot window | 05:02 → running · 51 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
-| Longest silence | **20.9 min** — from 04:01:04, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **33 min of 37 = 89%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 1 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#####` |
-| fix - diagnose and change the engine | **20 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
