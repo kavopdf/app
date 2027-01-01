@@ -16813,3 +16813,7 @@
 {"t": 1798835365.533172, "ist": "01:59:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798835372.625346, "ist": "01:59:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798836459.1939428, "ist": "02:17:39", "ev": "beat", "d": "sub-agent A returned: exact-line family is the dominant term; reading its decomposition"}
+{"t": 1798837171.0104508, "ist": "02:29:31", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798837189.5567427, "ist": "02:29:49", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798837189.6027687, "ist": "02:29:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798837196.7444904, "ist": "02:29:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
