@@ -1,29 +1,32 @@
 # P2W Watchdog - Run Report
 
-**01 Jan 2027 · 09:06 IST**
+**01 Jan 2027 · 12:10 IST**
 
-> Nothing is stopped.
+> **1 stage(s) stopped: txt**
+
+This pass found one stage stopped: txt. The .txt table was re-scored this morning on the engine in the tree, then the fixer's kept attempt moved DocxWriter.java and health.py refuses the stamp after it. The baseline cron is the feeder for that table and refreshed it earlier this hour; the fixer slot is held by a live run, so nothing was released and no cron could be touched. The trend row moved up one document in Google.
+
 
 ## Clean count
 
-truthnow.py: **clean 46 of 244** on engine 0bb317f05f7da4c8, newest measurement 23:22 IST.
+truthnow.py: **clean 47 of 244** on engine 84eaae32edcc7944, newest measurement 11:13 IST.
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 8.6 h |
-| matrix | done | 244 of 244 (0 on the engine in the tree) | 8.6 h |
-| classify | superseded |  | 6.3 h |
-| fix | moving | 2 attempt(s) in 3 h | 0.1 h |
-| txt | moving | 243 clean, 1 failing | 8.5 h |
+| measure-google | done | 244 of 244 | 0.3 h |
+| matrix | done | 244 of 244 (2 on the engine in the tree) | 0.3 h |
+| classify | moving |  | 1.4 h |
+| fix | moving | 1 attempt(s) in 3 h | 1.5 h |
+| txt | **stopped** | 243 clean, 1 failing | 34.8 h |
 
 ## Trend
 
 | | 2026-12-31 | 2027-01-01 | |
 |:--|--:|--:|:--|
-| Google clean | 46 | **46** | no change |
+| Google clean | 46 | **47** | +1 |
 | Google measured | 244 | **244** | no change |
 | .docx open | 161 | **161** | no change |
 | .txt failing | 1 | **1** | no change |
@@ -31,41 +34,31 @@ truthnow.py: **clean 46 of 244** on engine 0bb317f05f7da4c8, newest measurement 
 ## What this pass did
 
 * Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* Nothing needed moving.
+* **A stage is stopped** - see BLOCKERS.md.
 
 
 ## The slot
 
-Round 1 of 3, phase fix. status.py verdict IDLE - the slot is free: the fixer run that started at
-08:02 released the slot itself at 09:03, with 1 attempt, 0 kept. Nothing to release, so
-round.py --release-fixer --force was not called. round.py --reopen does not apply: the phase is fix,
-not done.
+Round 1 of 3, phase fix. status.py verdict WORKING - claim 8 min old, beacon 8 min ago, this run
+started at 11:02 IST. The slot is held by a live run, so round.py --release-fixer --force was not
+called. round.py --reopen does not apply: the phase is fix, not done.
 
 ## Wasted slots
 
-RUN-HISTORY.json: the last two closed fixer runs both carry produced_nothing - 1 attempt each, 0
-documents improved (66.9 min and 60.9 min). The streak of produced-nothing closed runs is now 22;
-the last run recorded as improving a document closed on 31 Dec at 01:55, 31 h before this pass. The
-attempt count beside the fix stage is 2 attempt(s) in 3 h. Written up in BLOCKERS.md with attempts
-and minutes.
+RUN-HISTORY.json: the last two closed fixer runs are 09:13 IST (killed - never released the slot,
+0 attempt(s), 0 documents improved, 39.7 min, produced_nothing true) and 10:03 IST (killed - never
+released the slot, 1 attempt, 3 documents improved, 40.1 min, produced_nothing false). The empty
+streak is broken by the 10:03 run. The attempt count beside the fix stage is 1 attempt(s) in 3 h.
 
-## One discrepancy, recorded not resolved
+## The txt stop
 
-The engine in the tree is KEPT commit 71c1c17b4 (00:29 IST today) and google clean rose to 46 on
-it, yet RUN-HISTORY records 0 documents improved for every run since 31 Dec 01:55. The 22-run
-empty streak therefore overstates the emptiness: the engine did move the count. What would overturn
-this: a run record whose docs_improved is non-zero for 71c1c17b4.
-
-## STEP 5
-
-Not triggered. The engine in the tree last moved 8.6 h ago (google clean rose to 46 on 71c1c17b4)
-and the newest measurement is 8.6 h old. What would trigger it: a day in which no kept attempt
-moves a document, at which point the class is parked or the approach replaced.
+health.py reads txt stopped at 34.8 h, 243 clean, 1 failing. The .txt table was re-scored at 11:21
+IST on the engine in the tree (STATE-TXT.json committed 05:51 UTC by the baseline cron); at 11:55
+IST the fixer's kept attempt changed DocxWriter.java, so the stamp is refused and the age falls
+back to the table's 30 Dec commit. The baseline cron refreshed the .txt half at 05:51 UTC and fires
+hourly at :00. No force action was taken. Written up in BLOCKERS.md.
 
 ## No cron tool
 
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.
-tool_search returned no cron operation. No cron was listed, paused, resumed, created or deleted this
-pass, and none was needed because the slot is free. The calls that are not available: cron list,
-cron runs for the fixer id in HEALTH-BRIEF, pause and resume on a stale next_fire_at, delete and
-create on a zombie run.
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. STEP 3
+and STEP 4 A/B did not run and could not. No cron was created, paused, resumed or deleted.

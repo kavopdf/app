@@ -3473,3 +3473,59 @@ for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=
 schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
 cron(action="resume", cron_id=...). Nothing needed one this pass: the slot is free and no stage is
 stopped.
+
+## Watchdog pass, 01 Jan 2027 12:10 IST — txt stopped (34.8 h): the .txt table was re-scored at 11:21 IST on the engine in the tree, then the fixer's kept attempt at 11:55 IST changed DocxWriter.java and the stamp is refused; fix slot live; trend moved google clean 46 -> 47; no cron tool
+
+**Clean count (STEP 0).** truthnow.py: clean 47 of 244 on engine 84eaae32edcc7944, newest
+measurement 55 min ago, CURRENT against the engine in the tree - no STALE line.
+
+**Stages (STEP 1).** health.py: measure-google done 244 of 244, 0.3 h; matrix done 244 of 244,
+0.3 h; classify moving, 1.4 h; fix moving, 1 attempt(s) in 3 h, 1.5 h; txt stopped, 243 clean,
+1 failing, 34.8 h. health.py --stalled exits 1: STOPPED: txt.
+
+**txt - what is stopped, since when, what was tried.**
+- RANKING-TXT.csv was last committed 30 Dec 19:55 UTC. STATE-TXT.json was committed 05:51 UTC
+  today (11:21 IST) by the baseline cron: 244 rows re-scored on engine e8a03dcfe268f70d, which is
+  the live `regress.engine_fingerprint("txt")` on this tree.
+- At 06:25 UTC (11:55 IST) the fixer's kept attempt 114 (0b84696d0) changed DocxWriter.java.
+  TXT_EXCLUDES leaves DocxWriter.java out of the .txt fingerprint, so the stamp still names the
+  live engine; health.py's `_txt_stamp()` also requires the stamp's commit to be at or after
+  ENGINE_DIR's last commit, so the stamp is refused and the age falls back to the CSV's 30 Dec
+  commit: 34.8 h, stopped.
+- Feeder: the baseline cron refreshes the .txt half when `stages.txt.current` is false
+  (BASELINE-BRIEF.md section 0). It fired at 05:39 UTC (claim e9c8cfc6b), refreshed the table at
+  05:51 UTC and released at 05:52 UTC; it fires hourly at :00, so the next fire is due before the
+  next watchdog pass. The fixer slot is live (status.py verdict WORKING, run started 11:02 IST,
+  beacon 8 min ago), so round.py --release-fixer --force was not called.
+- Decision: no force action. The stop is 12 min old in substance (engine commit 06:25 UTC against
+  this pass at 06:37 UTC) even though the age column reads 34.8 h. What would overturn it: the
+  next pass still reading txt stopped with no STATE-TXT.json or RANKING-TXT.csv commit after
+  06:25 UTC - then the baseline feeder has not fired and that pass must say so.
+
+**Trend (STEP 2).** progress.py found today's row already written but disagreeing with the live
+tables (google_clean stored 46 vs live 47); progress.py --amend rewrote today's row: google clean
+46 -> 47 (+1), google measured 244 -> 244, .docx open 161 -> 161, .txt failing 1 -> 1. No past row
+was edited.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json last two closed fixer runs: 09:13 IST (killed -
+never released the slot, 0 attempt(s), 0 documents improved, 39.7 min, produced_nothing true) and
+10:03 IST (killed - never released the slot, 1 attempt, 3 documents improved, 40.1 min,
+produced_nothing false). The empty streak is broken: the 10:03 run records 3 documents improved on
+the kept attempt 113.
+
+**Phase (STEP 4 C).** round.py --phase: fix. round.py --reopen does not apply.
+
+**Slot (STEP 4 D).** status.py verdict WORKING - claim 8 min old, beacon 8 min ago, this run
+started 11:02 IST. The slot is held by a live run, so round.py --release-fixer --force was not
+called.
+
+**STEP 5 - not triggered.** Movement happened within the hour: google clean 46 -> 47 on the
+2027-01-01 progress row (kept attempt 114).
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused, resumed
+or deleted. The exact calls that are not available: cron(action="list"); cron(action="runs",
+cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
+cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...). Nothing needed one this
+pass: the slot is held by a live fixer run and the txt feeder is the baseline cron.
