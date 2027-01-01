@@ -1,26 +1,5 @@
 [
  {
-  "started_ts": 1798446440.271089,
-  "started": "13:57",
-  "ended_ts": 1798447479.408952,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [
-   "skip-blindness audit of the other bench tools",
-   "audit the 13 bench self-tests for blind stubs"
-  ],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 17.3,
-  "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
- },
- {
   "agents": [
    "04_cA-03",
    "04_cB-01"
@@ -1216,6 +1195,22 @@
   "ended_how": "released the slot itself",
   "ended_source": "its own release",
   "duration_min": 38.9,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798759970.3946924,
+  "started": "05:02",
+  "window_for_claim": 1798759970.3946924,
+  "ended_ts": 1798763158.745704,
+  "ended": "05:55",
+  "attempts": 1,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 53.1,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
