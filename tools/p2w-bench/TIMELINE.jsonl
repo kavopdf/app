@@ -16568,3 +16568,4 @@
 {"t": 1798826104.1418295, "ist": "23:25:04", "ev": "beat", "d": "p2w.py: scoring 30_mixed_font_sizes_one_base (2 in this pass)"}
 {"t": 1798826116.0564215, "ist": "23:25:16", "ev": "beat", "d": "p2w.py: scoring 311_fir_police_form (4 in this pass)"}
 {"t": 1798826262.7645054, "ist": "23:27:42", "ev": "beat", "d": "attempt 124 in flight: two-sided face-box shift, 10 docs moved, Google 47->48, scoring corpus for the gate (38/243)"}
+{"t": 1798826293.2872484, "ist": "23:28:13", "ev": "beat", "d": "score-slice: slice 1 starting, 205 to go"}
