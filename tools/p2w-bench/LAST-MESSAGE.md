@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**01 Jan 2027 · slot 21:02 → running IST · 33 min**
+**01 Jan 2027 · slot 21:59 → running IST · 37 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **47** |
 | **Clean - every check offered, derived by truthnow.py** | **47** of 244 |
 | Engine the count describes | 84eaae32edcc7944 |
-| Age of that measurement | 622 min |
+| Age of that measurement | 683 min |
 | Clean across **all** engines | **47** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,9 +27,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.3 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 10.3 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_dA-342offset-, 18_dB-stairguard - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (124 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (125 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.41%** — mean 6.71 → 14.26 |
@@ -45,9 +45,45 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 21:28 | **reverted** | None/None | attempt 122 (1 Jan): THE PRE-TABLE SPACER'S AUTO LINE ON THREE DRAWING-CARRYING SOLO-18 DOCUMENTS. The landed spacer-auto form (attempt 112/114) is scoped !w:drawing && !w:pict, so 44 of the 45 solo-18 documents never take it. Applied the same form as a post-pass to 303, 302 and 342 and measured all |
+| 22:33 | **reverted** | None/None | attempt 123 (1 Jan, this run): DIAGNOSIS, two sub-agent readings, no engine change. (A) 342_packing_list's 11.28 pt offset at the table header row decomposed to 0.01 pt: six flow paragraphs above the table +7.47, the w:line=47 exact spacer +3.03, the header cell's own baseline offset inside the row  |
 
 ## Why nothing moved, in this run's own words
+
+> Stage C, class `18_displacement`. Google refused 0 of 244, LibreOffice refused 0 of 244, `snapshot.py`
+> CLEAR, Google clean 47 of 244 / LibreOffice 81. The gate hands out `18_displacement` - dead by the
+> ledger (117 recorded attempts) but the only class in the .docx half with a document its check alone
+> can finish: 188 documents fail it, 45 fail nothing else.
+>
+> **What this run did.** No engine change. Attempt 123 is a diagnosis: two sub-agents, both landed, both
+> committed under FINDINGS.
+>
+> **What the sub-agents found.**
+>
+> `342_packing_list`'s 11.28 pt offset at the table header row decomposes to 0.01 pt: the six flow
+> paragraphs above the table **+7.47**, the `w:line="47" w:lineRule="exact"` spacer **+3.03**, the
+> header cell's own baseline offset inside its row **+0.78**, page top margin **0.00**. The 5.66 pt step
+> from the header row to row 1 is **+0.50** (trHeight 320 tw -> laid 330 tw, the 15-twip bucket, the same
+> +0.50 every row carries) **plus 5.16 pt**, because the bold 7 pt header run content-drives that row to
+> 21.66 pt against the 16.5 pt its declaration lays. The face-box term the engine's table carries
+> (1.2153 em) is only 3.35 pt of the 7.47: the residual is a substituted-face **line box of 1.2946 em
+> per line with ascent 1.054 em**, against DejaVuSans's 0.943 em ascent - a number no table the writer
+> reads carries.
+>
+> And a **docx-visible guard for the staircase rung exists**: every `w:tr` with `w:trHeight hRule="atLeast"`
+> must declare more than its own tallest `w:tc` cell content height (`slack_min > 0`). 88 of 244 documents
+> admitted; it excludes **both** attempt-106 losers (`eway-bill`, `purchase-order`, both slack 0) and
+> keeps **both** gainers (`bank-statement-5-pages` slack 156, `table-across-page-break-repeated-header`
+> slack 116). 2956 candidate predicates were swept and 21 features cannot separate at any cut - drawings
+> and anchors, `w:pict`, tallest `w:sz`, `lineRule` auto vs exact, the `w:trHeight` values, table and row
+> counts, `cantSplit`.
+>
+> **Why it was not built.** The guard is a 2-positive / 2-negative separation and has never been measured
+> in Google; attempt 106 gained 2 checks and **0 documents clean** even with its two losses excluded. So
+> the arm buys progress inside a class and needs its own full-corpus Google + LibreOffice leg to be
+> honest about that. Building it is the next run's first job, and the guard is the part that has never
+> been tried.
+
+### The run before this one said
 
 > Attempt 122 changed one thing - the pre-table spacer's exact line to the AUTO line that attempts
 > 112/114 landed - on the three solo-18 documents that carry a w:drawing and therefore never take it.
@@ -63,11 +99,13 @@
 > construct that removes it exists (autoBoxFaceEm / boxExactExactEm) but is out of scope on these
 > documents and returns 0 for DejaVuSerif. That is the next attempt, on 302 first.
 
+Accounts share 18% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-01 12:21** - 9.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-01 12:21** - 10.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -78,19 +116,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-02` | which declared vertical charge in the docx explains  | 21:33 | 21:35 | 2 min |
-| `18_dB-02` | what accounts for the residual dy after the pre-tabl | 21:33 | 21:35 | 2 min |
+| `18_dA-342offset-01` | where does the 11.28 pt offset at 342_packing_list's | 22:35 | 22:35 | not recorded |
+| `18_dB-stairguard-01` | is there a docx-visible predicate that admits the st | 22:35 | 22:35 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:02 → running · 33 min |
+| Slot window | 21:59 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 49 |
-| Longest silence | **19.3 min** — from 21:09:04, after `Stage C: reading handoff, choosing the 18_displacement construct` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **21 min of 33 = 65%** - every minute outside a tool call; a run that is working calls tools |
+| Longest silence | **27.6 min** — from 22:04:30, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **27 min of 36 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -98,8 +136,14 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `#########` |
-| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `#################` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 7 min, last heartbeat`
+- `two sub-agents landed; about to build the staircase-rung guard`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -120,3 +164,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

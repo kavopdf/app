@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-06",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "is 18_displacement really the only check id with a document that fails only it - recompute the one-check-from-clean table from the 244 store records",
-   "expected": "02:58",
-   "deployed": "03:30",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-ONE-CHECK-CENSUS-CONFIRMED-18_DISPLACEMENT-ONLY-01JAN-agent.md",
-   "deployed_at": "2027-01-01T03:30",
-   "landed_at": "2027-01-01T03:31"
-  },
-  {
-   "id": "18_dB-12",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "what produces the constant vertical offset in the 6 single-constant solo-18 documents - docx declared advance against the source PDF's own gaps",
-   "expected": "02:58",
-   "deployed": "03:31",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-18_DISPLACEMENT-CONSTANT-OFFSET-NO-DOCX-QUANTITY-EXPLAINS-IT-01JAN-agent.md",
-   "deployed_at": "2027-01-01T03:31",
-   "landed_at": "2027-01-01T03:31"
-  },
-  {
    "id": "18_dlinebox-em-01",
    "class": "18_displacement",
    "angle": "linebox-em",
@@ -279,6 +255,30 @@
    "finding": "FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md",
    "deployed_at": "2027-01-01T21:33",
    "landed_at": "2027-01-01T21:35"
+  },
+  {
+   "id": "18_dA-342offset-01",
+   "class": "18_displacement",
+   "angle": "A-342offset",
+   "question": "where does the 11.28 pt offset at 342_packing_list's table header row come from",
+   "expected": "one line per term, the largest named",
+   "deployed": "22:35",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/01JAN-342-OFFSET-DECOMPOSITION-agent.md",
+   "deployed_at": "2027-01-01T22:35",
+   "landed_at": "2027-01-01T22:35"
+  },
+  {
+   "id": "18_dB-stairguard-01",
+   "class": "18_displacement",
+   "angle": "B-stairguard",
+   "question": "is there a docx-visible predicate that admits the staircase rung's gainers and excludes its two losers",
+   "expected": "a predicate with its admission count over 244, or a measured negative",
+   "deployed": "22:35",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/01JAN-STAIRCASE-RUNG-GUARD-PREDICATE-agent.md",
+   "deployed_at": "2027-01-01T22:35",
+   "landed_at": "2027-01-01T22:35"
   }
  ],
  "context": "Stage C, class 18_displacement, Google clean 47 of 244 / LibreOffice 81, refused 0/0, snapshot CLEAR. Attempt 122 measured the pre-table spacer's AUTO line on three drawing-carrying solo-18 documents: med_dy fell 5.5/4.9/4.0 pt, exactly as the max(2.65 pt, 2.29 x declared) charge predicts, 0 documents gained a check and 342 lost 59_shape_anchor in Google and LO -> reverted. The residual after it is a staircase driven by the per-face line box (Google lays DejaVuSans at 1.2153 em, DejaVuSerif at 1.2000, the engine's auto construct writes before = pitch - 1.15 x size), regression slope 1.04-1.09, R2 0.974-0.992; no declared quantity in word/document.xml equals it. The engine already has the construct (autoBoxFaceEm / boxExactExactEm, DocxWriter.java:605-795) but it is out of scope on these documents (boxExactDocOk needs no wps:wsp) and returns 0 for DejaVuSerif.",
@@ -395,22 +395,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. Take the pitch-exact face box with BOTH DejaVu faces (1.2153 and 1.2000 - attempt 113 left DejaVuSerif out) under a scope that admits an anchored document, and measure it on 302_radiology_report FIRST (2 anchors, 30 of 33 runs out, worst/tol 7.06) - the cost to watch is that every paragraph top moves by (r_face - 1.15) x size against the anchored shapes, which is the 59_shape_anchor rock that killed attempts 112, 117 and 119. Do NOT re-run: the pre-table spacer auto line on drawing-carrying documents (this attempt, measured), the in-cell empty exact paragraph (r -0.128), the exact-line-box pass (linebox.py rewrites 0 paragraphs on 303/302/342 - their flow paragraphs are lineRule=auto).",
  "next_class": "",
  "notes": [
-  {
-   "at": "01:44",
-   "text": "agent deployed: 18_displacement / B - residual cause of the 46 solo-18 documents from the gverify store: only 4 are a "
-  },
-  {
-   "at": "02:33",
-   "text": "agent deployed: 18_displacement / A - residual census of the 46 solo-18_displacement documents - which mechanism, chea"
-  },
-  {
-   "at": "02:33",
-   "text": "agent deployed: 18_displacement / B - regress.py gate audit - is the no-document-gets-worse test measuring what its ru"
-  },
-  {
-   "at": "02:33",
-   "text": "agent landed: 18_displacement / A -> FINDINGS/01JAN-18_DISPLACEMENT-RESIDUAL-CENSUS-46-SOLO-DOCS-01JAN-agent.md"
-  },
   {
    "at": "02:33",
    "text": "agent landed: 18_displacement / B -> FINDINGS/01JAN-REGRESS-GATE-AUDIT-ONE-REPORT-INTEGER-01JAN-agent.md"
@@ -634,6 +618,22 @@
   {
    "at": "21:35",
    "text": "agent landed: 18_dB-02 /  -> FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md"
+  },
+  {
+   "at": "22:35",
+   "text": "agent deployed: 18_displacement / A-342offset - where does the 11.28 pt offset at 342_packing_list's table header row come from"
+  },
+  {
+   "at": "22:35",
+   "text": "agent landed: 18_displacement / A-342offset -> tools/p2w-bench/FINDINGS/01JAN-342-OFFSET-DECOMPOSITION-agent.md"
+  },
+  {
+   "at": "22:35",
+   "text": "agent deployed: 18_displacement / B-stairguard - is there a docx-visible predicate that admits the staircase rung's gainers and e"
+  },
+  {
+   "at": "22:35",
+   "text": "agent landed: 18_displacement / B-stairguard -> tools/p2w-bench/FINDINGS/01JAN-STAIRCASE-RUNG-GUARD-PREDICATE-agent.md"
   }
  ],
  "plan": "",
