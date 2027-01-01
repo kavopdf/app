@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-07",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "which of the arm's four predicates excludes each of the 46 solo documents and which single relaxation admits the most",
-   "expected": "FINDINGS/ATT113-A-PREDICATE-DECOMPOSITION-01JAN-agent.md",
-   "deployed": "10:44",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md",
-   "deployed_at": "2027-01-01T10:44",
-   "landed_at": "2027-01-01T21:33"
-  },
-  {
-   "id": "18_dB-05",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "is 315_gazette_notification's share@5 5.21->5.71 a real fidelity loss or a sub-pixel artefact",
-   "expected": "FINDINGS/ATT113-B-315-DEBT-AUDIT-01JAN-agent.md",
-   "deployed": "10:45",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md",
-   "deployed_at": "2027-01-01T10:45",
-   "landed_at": "2027-01-01T21:33"
-  },
-  {
    "id": "18_dA-11",
    "class": "18_displacement",
    "angle": "A",
@@ -279,6 +255,28 @@
    "finding": "FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md",
    "deployed_at": "2027-01-02T01:32",
    "landed_at": "2027-01-02T01:33"
+  },
+  {
+   "id": "18_dA-03",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "exact-line family decomposed on bs and table-with-merged-cells to 0.1 pt (spacer 2.29x, hairline cell box r_face*size) - the over-charge is real and the page top is right",
+   "expected": "02:12",
+   "deployed": "02:31",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-02T02:31"
+  },
+  {
+   "id": "18_dB-03",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "CEILING of the exact-line family over the 44 solo docs: removing all three terms clears 1 (303_discharge_summary) - the residual is a Google table-row-pitch law nobody has measured",
+   "expected": "02:22",
+   "deployed": "02:31",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-02T02:31"
   }
  ],
  "context": "Stage C, class 18_displacement. Google clean 48 of 244, LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. This run: no engine change; two sub-agent measurements. (A) GOOGLE HONOURS w:line UNDER lineRule=auto - pitch = (w:line/240) x r_face x size, exact (ratio 1.00000 over 7 w:line values x 2 faces x 2 sizes); the engine's comment that Google ignores w:line under auto is WRONG (it ignores it only under exact). LibreOffice truncates the multiple to a whole percent: pitch = (floor(w:line*100/240)/100) x base. Consequence: the Google/LO box gap (1.2153 vs 1.1641) can NEVER be closed with w:line - (L/240)*r_g > pct*r_lo for every L - so attempt 124's refusal stands and the face box can only be made LO-cheaper, never LO-free. (B) On the 44 solo 18_displacement documents neither lever alone clears ONE of them: spacer charge alone 0/44, face-box drift alone 0/44, both together 2 (303_discharge_summary 15.0 = 7.90 spacer + 7.90 drift; 370_offer_letter 9.1 = 7.33 + 2.17). The drift is exactly zero on 32 of 44 (Arial/TNR/Courier body faces). The binding clause on most of the class is the tail (worst_here > 2.0), not the count.",
@@ -392,21 +390,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. An arm that moves this class must clear BOTH levers on the same document, and both current scopes exclude 303: the face box needs faceBoxNegOk (tallest w:sz <= 9 pt, 303's tallest is 13 pt) and the spacer auto line needs no drawing (303 carries one). 303 and 370 are the two documents the two levers together would clean - read FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md for the per-run model before building anything. Do NOT build a w:line compensation for the LO box (measured impossible, FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md); DO treat the widgetAuto() comment ('Google ignores w:line') as false - its Google error is measured at <= 1.15 pt per document on the 16 solo docs that use it, so it is not this class's lever.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. Stage C, class 18_displacement. The exact-line lever family is now MEASURED TO ITS CEILING: removing all of it clears 1 of the 44 solo docs (303_discharge_summary). Do NOT build another spacer/cell-box/face-box arm - the ceiling is proved in FINDINGS/02JAN-EXACT-LINE-LEVER-CEILING-IS-1-OF-44-RESIDUAL-IS-TABLE-ROW-PITCH-02JAN-agent.md. The residual on the table documents is a Google TABLE-ROW-PITCH law: merged-cells advances 38.05 pt/row against a source pitch of 36.8 with trHeight 18 and content 11.9, and none of the three exact-line terms explains it. Measure that law with a probe before building anything.",
  "next_class": "",
  "notes": [
-  {
-   "at": "08:57",
-   "text": "attempt 111 on 18_displacement -> reverted"
-  },
-  {
-   "at": "09:55",
-   "text": "agent deployed: 18_displacement / A-predicate - does a docx-visible predicate separate the winners of the attempt-107 auto-line "
-  },
-  {
-   "at": "09:55",
-   "text": "agent deployed: pipeline / convert-cache - is the corpus conversion cache keyed on the .docx content, or can it serve a doc"
-  },
   {
    "at": "09:56",
    "text": "agent landed: 18_dA-predicate-01 /  -> FINDINGS/01JAN-ATT107-LEVER-NO-DOCX-VISIBLE-PREDICATE-01JAN-agent.md"
@@ -634,6 +620,18 @@
   {
    "at": "01:33",
    "text": "agent landed: 18_dwline-01 /  -> FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md"
+  },
+  {
+   "at": "02:30",
+   "text": "attempt 119 on 18_displacement -> lead"
+  },
+  {
+   "at": "02:31",
+   "text": "agent deployed: 18_displacement / A - exact-line family decomposed on bs and table-with-merged-cells to 0.1 pt (spacer"
+  },
+  {
+   "at": "02:31",
+   "text": "agent deployed: 18_displacement / B - CEILING of the exact-line family over the 44 solo docs: removing all three terms"
   }
  ],
  "plan": "",
