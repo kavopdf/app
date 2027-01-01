@@ -1,45 +1,30 @@
 {
- "baseline_last_beat": 1798620781.2240942,
- "baseline_started": 0,
- "classifier_last_beat": 1798690969.6532207,
- "classifier_started": 0,
- "fixer": {
-  "agents": [
-   {
-    "at": "09:10",
-    "claim": 1798770754.3431814,
-    "result": "A constant whole-page shift on 26 of the 46 solo-18 documents, accumulation down the page on 10. A charge model built from the .docx declarations reproduces the measured dy gradient (slope 1.000, R2 1.00 on four documents, >=0.90 on 17 of 42) but not the level (Pearson r 0.30; residual not the chain above the first table, r -0.07). Named the table spacer as the largest single term - which is what attempt 112 then attacked.",
-    "role": "Research",
-    "title": "18_displacement offset origin"
-   },
-   {
-    "at": "09:15",
-    "claim": 1798770754.3431814,
-    "result": "The check is sound and the offset is real: dy is baseline-to-baseline, matching is a distance-ordered 1:1 assignment, the tolerance reads the SOURCE span size, and the same .docx rendered by LibreOffice passes on 13 of the 46. One named defect at verify_google.py:6268 (the exact-text pass has no distance ceiling) which cannot drive these 46.",
-    "role": "Research",
-    "title": "audit the 18_displacement check"
-   }
-  ],
-  "agents_for_claim": 1798770754.3431814
- },
- "fixer_engine_at_claim": "71c1c17b4",
- "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
- "fixer_last_beat": 1798774059.712432,
- "fixer_started": 0,
- "history": [
-  {
-   "at": "2026-12-04 22:08",
-   "phase": "measure",
-   "round": 1
+  "baseline_last_beat": 1798620781.2240942,
+  "baseline_started": 0,
+  "classifier_last_beat": 1798690969.6532207,
+  "classifier_started": 0,
+  "fixer": {
+    "agents": [],
+    "agents_for_claim": 1798775023.351973
   },
-  {
-   "at": "2026-12-04 23:13",
-   "phase": "classify",
-   "round": 1
-  }
- ],
- "phase": "fix",
- "round": 1,
- "rounds_total": 3,
- "started": 1796395645.3263934
+  "fixer_engine_at_claim": "71c1c17b4",
+  "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
+  "fixer_last_beat": 1798774059.712432,
+  "fixer_started": 1798775023.351973,
+  "history": [
+    {
+      "at": "2026-12-04 22:08",
+      "phase": "measure",
+      "round": 1
+    },
+    {
+      "at": "2026-12-04 23:13",
+      "phase": "classify",
+      "round": 1
+    }
+  ],
+  "phase": "fix",
+  "round": 1,
+  "rounds_total": 3,
+  "started": 1796395645.3263934
 }
