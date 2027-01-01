@@ -15807,3 +15807,4 @@
 {"t": 1798792338.072079, "ist": "14:02:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798792345.2139223, "ist": "14:02:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798792549.6523304, "ist": "14:05:49", "ev": "beat", "d": "Stage C: instrumenting 334_patent_document auto-pass; 334 levers 107/111 refuted, looking at 417 next"}
+{"t": 1798792568.1040387, "ist": "14:06:08", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
