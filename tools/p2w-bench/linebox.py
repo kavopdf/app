@@ -86,7 +86,46 @@ import zipfile
 # (253 twips) where the declaration was 13 twips. 1.15 * 11 * 20 = 253.
 F_FACTOR = 11.5
 
+# ATTEMPT 118, 1 Jan 2027: THE FLOOR IS A FACE PROPERTY, NOT A CONSTANT.
+#
+# Attempt 117 measured this pass at corpus scale on today's engine (90 of 244 documents, all 90 in
+# Google, release p2w-att117-linebox-01jan): 18 documents GAIN a check and 10 LOSE one. Five of the
+# ten losers are Indic - 76_devanagari_table (NotoSansDevanagari, 47_margins), script-telugu-03
+# (NotoSansTelugu, 34a_span_size_match), script-bengali-02 (NotoSerifBengali), script-devanagari-
+# heavy-08 (NotoSerifDevanagari, 25_invisible_text) and script-tamil-01 (NotoSerifTamil,
+# 25_invisible_text) - and the mechanism is arithmetic: Google lays those faces at 1.24-1.56 em,
+# NOT at the 1.15 the pass assumes, so the box is raised to 1.15 and the surplus is taken out of
+# w:before while Google still lays its own bigger box. The paragraph is moved UP by a surplus it
+# never needed.
+#
+# So the floor is per face, and a face with no measured Google box is left alone entirely - a
+# paragraph this pass cannot model is a paragraph it must not touch.
+#
+# Every number below is a Google measurement, quoted from
+# FINDINGS/18_dlinebox-em-01-GOOGLE-LINE-BOX-PER-FACE-AND-SIZE-50-CELLS-01JAN-agent.md and the
+# 17 Dec per-face probe. A face with no measurement is absent on purpose.
+FACE_EM = {
+    "Arial": 1.1499,              # Google 03 Dec, 17 Dec, 01 Jan (50 cells)
+    "Times New Roman": 1.1499,    # Google 03 Dec, 17 Dec, 13 Dec, 01 Jan
+    "Courier New": 1.1328,        # Google 03 Dec, 20 Dec on legal-pleading-us-01
+    "DejaVuSans": 1.2153,         # Google 01 Jan; Google substitutes Verdana
+    "DejaVuSansMono": 1.2153,     # same row
+    "DejaVu-Sans-Mono": 1.2153,   # the hyphenated name the handbook emits, unnormalised
+    "DejaVuSerif": 1.2000,        # Google 01 Jan, 13 Dec
+    "NotoSerifDevanagari": 1.5550,
+    "NotoSansDevanagari": 1.3040,
+    "NotoSans": 1.3620,
+    "NotoSansTelugu": 1.3520,
+    "NotoSansTamil": 1.2400,
+    "NotoSerifTamil": 1.5610,
+    "NotoSerif": 1.2000,          # Google substitutes ArialMT for this name
+    "CMR10": 1.2360,              # Google substitutes OldStandardTT-Regular
+}
+FACE_EM_ON = os.environ.get("P2W_LINEBOX_FACE", "0") == "1"
+
 P_RE = re.compile(r'<w:p>(?:(?!</w:p>).)*?</w:p>', re.S)
+RUN_RE = re.compile(r'<w:r[ >](?:(?!</w:r>).)*?</w:r>', re.S)
+RF_RE = re.compile(r'w:ascii="([^"]+)"')
 LN_RE = re.compile(r'w:line="(\d+)" w:lineRule="exact"')
 BEFORE_RE = re.compile(r'w:before="(\d+)"')
 SZ_RE = re.compile(r'<w:sz w:val="(\d+)"/>')
@@ -102,6 +141,37 @@ def enabled():
 def floor_tw(size_hp):
     """Google's floor for a line of this font size, in twips."""
     return int(round(F_FACTOR * size_hp))
+
+
+def face_of(paragraph_xml):
+    """The face of the paragraph's TALLEST run - the face whose box Google will lay.
+
+    The same rule the engine uses (`DocxWriter.tallestFace`): the paragraph is one line, but its
+    runs may carry different faces, and the box belongs to the tallest. Returns None when the
+    paragraph names no face at all, which the caller must treat as 'not measured'.
+    """
+    best, face = -1, None
+    for m in RUN_RE.finditer(paragraph_xml):
+        r = m.group(0)
+        szs = [int(s) for s in SZ_RE.findall(r)]
+        if not szs:
+            continue
+        sz = max(szs)
+        fm = RF_RE.search(r)
+        if sz > best and fm:
+            best, face = sz, fm.group(1)
+    if face is None:
+        fm = RF_RE.search(paragraph_xml)
+        face = fm.group(1) if fm else None
+    return face
+
+
+def floor_tw_face(face, size_hp):
+    """Google's floor for this face at this size, or None when the face is not measured."""
+    em = FACE_EM.get(face or "")
+    if em is None:
+        return None
+    return int(round(em * 10.0 * size_hp))
 
 
 def tier2_enabled():
@@ -175,7 +245,14 @@ def transform(xml, pages=None, tier2=None):
         szs = [int(s) for s in SZ_RE.findall(body)]
         if not szs:
             continue
-        F = floor_tw(max(szs))
+        if FACE_EM_ON:
+            F = floor_tw_face(face_of(body), max(szs))
+            if F is None:
+                # A face Google's box was never measured for is a paragraph this pass cannot
+                # model, and a paragraph it cannot model is one it must not touch.
+                continue
+        else:
+            F = floor_tw(max(szs))
         L = int(lm.group(1))
         if L >= F:
             continue

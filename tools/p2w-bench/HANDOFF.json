@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-03",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "why is balance-sheet-two-columns-of-figures uniformly 13 pt low in Google and correct in LibreOffice",
-   "expected": "17:25",
-   "deployed": "17:33",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md",
-   "deployed_at": "2026-12-31T17:33",
-   "landed_at": "2027-01-01T13:40"
-  },
-  {
-   "id": "18_dB-07",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "is there a docx-visible discriminator for the 59_shape_anchor losers under a spacer shift",
-   "expected": "17:30",
-   "deployed": "17:33",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md",
-   "deployed_at": "2026-12-31T17:33",
-   "landed_at": "2027-01-01T15:21"
-  },
-  {
    "id": "18_dA-04",
    "class": "18_displacement",
    "angle": "A",
@@ -274,6 +250,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2027-01-01T15:21"
+  },
+  {
+   "id": "face-01",
+   "class": "face line-box em table",
+   "angle": "",
+   "question": "",
+   "expected": "",
+   "deployed": "17:01",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-01T17:01"
+  },
+  {
+   "id": "cons-01",
+   "class": "constant offset cause",
+   "angle": "",
+   "question": "",
+   "expected": "",
+   "deployed": "17:03",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-01T17:03"
   }
  ],
  "context": "Attempt 115 (Arial/TNR/Courier in boxExactCellEm) measured on 21 docs: Google clean 47 -> 47, 4 checks gained, 2 lost, LO share5 worse on 17 of 21. Engine and corpus are back on HEAD 84eaae32edcc7944. Refuted patch saved at PATCHES/01JAN-ATT115-CELL-FACE-BOX-REFUTED-01JAN-fixer.patch; finding at FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md. Sub-agent A: the residual on the 45 solo-18 docs is a block offset above the table (median 12.1 pt) plus ~0.70 pt/row; sub-agent B: the cell natural-box change was tried on 22 Dec (attempt 5) and 30 Dec (67/68/69).",
@@ -390,18 +388,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. Stage C, 18_displacement. 115 and 116 refuted the break/heading side. The lead now: Google drops the w:before of a paragraph that starts a page AND is a direct child of w:body. Corpus-wide (244 docs): 20 documents have a body-level page-start paragraph with w:before>0 and ALL 20 fail 18_displacement in Google; 7 of the 20 pass in LO (so Google-only); 2 of the 20 fail ONLY 18_displacement (417_rotate180_and_mirrored, balance-sheet-and-profit-loss). 168 other docs fail 18 for other reasons. Next attempt: make Google honour the top-of-page offset - carry it in a zero-text spacer paragraph (w:line=before, exact) with the page-start paragraph's w:before=0, or a borderless 1-cell table - then measure the 20 in Google.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "16:49",
-   "text": "agent deployed: 18_displacement / A - does the 0.2*box_prev+0.8*box_this advance law hold when the previous paragraph'"
-  },
-  {
-   "at": "16:49",
-   "text": "agent landed: 18_displacement / A -> FINDINGS/18_dA-98-SCALED-PREV-LINE-LAW-31DEC-agent.md"
-  },
-  {
-   "at": "16:49",
-   "text": "agent deployed: 18_displacement / B - does any docx/store-visible predicate separate the 5 gains from the 11 losses of"
-  },
   {
    "at": "16:49",
    "text": "agent landed: 18_displacement / B -> FINDINGS/18_dB-98-GAIN-LOSS-PREDICATE-31DEC-agent.md"
@@ -629,6 +615,18 @@
   {
    "at": "16:44",
    "text": "attempt 114 on 18_displacement -> reverted"
+  },
+  {
+   "at": "17:01",
+   "text": "attempt 114 on 18_displacement -> reverted"
+  },
+  {
+   "at": "17:01",
+   "text": "agent deployed: face line-box em table /  - "
+  },
+  {
+   "at": "17:03",
+   "text": "agent deployed: constant offset cause /  - "
   }
  ],
  "plan": "",

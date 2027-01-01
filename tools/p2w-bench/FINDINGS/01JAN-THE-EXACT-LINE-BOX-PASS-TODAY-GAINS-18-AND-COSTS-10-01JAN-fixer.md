@@ -91,3 +91,49 @@ as 25 Dec. The two open questions it leaves:
 `/scratch/work/p2w/out`: the record's `docxml` is the arm's own hash and `_foreign_asset` compares
 the release asset against the arm's build, not against OUT. Measured this run: 90 documents,
 4 chunks, `--jobs 7`, ~20 s a document at worst and ~5 s when the Drive round trip is fast.
+
+---
+
+# ATTEMPT 118 - THE SAME PASS WITH A PER-FACE FLOOR. REFUSED TOO.
+
+The one lead attempt 117 left was arithmetic: five of its ten losers are Indic, and Google lays
+those faces at 1.24-1.56 em, not 1.15, so raising the box to 1.15 and paying the surplus out of
+`w:before` moves the paragraph UP by a surplus it never needed.
+
+Change: `linebox.py` gained `FACE_EM` (15 faces, every value a Google measurement), `face_of()`
+(the tallest run's `w:rFonts/@w:ascii`, the engine's own `tallestFace` rule) and `floor_tw_face()`;
+a face with **no** measured box is skipped entirely. Switch `P2W_LINEBOX_FACE=1`.
+
+* 108 of 244 `word/document.xml` moved, 5531 paragraphs (against 90 for the flat floor).
+* All 108 measured in Google, release `p2w-att118-lineboxface-01jan`, suffix `att118`,
+  108 of 108 scored, 0 refused.
+
+| | HEAD | flat floor (117) | per-face floor (118) |
+|---|---:|---:|---:|
+| documents gaining a check | - | 18 | **13** |
+| documents losing a check | - | 10 | **8** |
+| Google clean | 47 | 48 | 48 |
+
+**What it proved and what it refuted.**
+
+* It cleared 3 of attempt 117's 10 losers outright - `322_mutual_fund_factsheet`,
+  `script-bengali-02`, `script-tamil-01` no longer move at all (their paragraphs are above their
+  face's measured floor).
+* **It refuted the em hypothesis for the other two Indic losers.** `76_devanagari_table` still
+  loses `47_margins` and `script-telugu-03` still loses `34a_span_size_match` **at their measured
+  1.3040 / 1.3520 floor**. So the Indic loss is not the em value being wrong.
+* It cost two new losses: `402_calendar_month_grid` (`59_shape_anchor`) and
+  `gst-invoice-multipage-item-table` (`14_filled_shapes`).
+
+**REFUSED: no document gets worse, 8 documents lose a check on five different checks.**
+Reverted - store and corpus at HEAD, `gverify --report` 244 verified / 47 clean / 0 refused.
+`linebox.py` keeps `FACE_EM` and the switch, dormant (`P2W_LINEBOX_FACE` default 0), so no
+document's bytes move.
+
+## Where that leaves the class
+
+Two full-corpus Google measurements of the same construct, 18/10 and 13/8, and the remaining
+losses are not the floor value. The next question is not "what number" but "what does
+`59_shape_anchor` compare": four of the ten losses in 117 and three of the eight in 118 are
+`59_shape_anchor`, on documents whose text moved and whose shapes did not. Read that check's
+detail on `404_sudoku_grid` before and after (the store keeps it) before writing another floor.
