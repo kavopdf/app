@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:35` agent deployed: 18_displacement / 303-residual - which lines still carry a vertical error in the arm render and why
 - `04:35` agent landed: 18_displacement / linebox-em -> tools/p2w-bench/FINDINGS/01JAN-18_DISPLACEMENT-ATT109-AUTO-BOX-DEJAVUSANS-FLOOR-DROPPED-REFUTED-01JAN-fixer.md
 - `04:35` agent landed: 18_displacement / 303-residual -> tools/p2w-bench/FINDINGS/01JAN-18_DISPLACEMENT-ATT109-AUTO-BOX-DEJAVUSANS-FLOOR-DROPPED-REFUTED-01JAN-fixer.md
 - `08:57` attempt 111 on 18_displacement -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:21` agent deployed: 18_displacement / B - does the body-level page-start w:before>0 predictor hold corpus-wide and which d
 - `15:21` agent landed: 18_displacement / A -> FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md
 - `15:21` agent landed: 18_displacement / B -> FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md
+- `16:44` attempt 114 on 18_displacement -> reverted
 
 ## Where the rest of the state lives
 

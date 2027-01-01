@@ -391,10 +391,6 @@
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
   {
-   "at": "16:38",
-   "text": "attempt 96 on 18_displacement -> reverted"
-  },
-  {
    "at": "16:49",
    "text": "agent deployed: 18_displacement / A - does the 0.2*box_prev+0.8*box_this advance law hold when the previous paragraph'"
   },
@@ -629,6 +625,10 @@
   {
    "at": "15:21",
    "text": "agent landed: 18_displacement / B -> FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md"
+  },
+  {
+   "at": "16:44",
+   "text": "attempt 114 on 18_displacement -> reverted"
   }
  ],
  "plan": "",

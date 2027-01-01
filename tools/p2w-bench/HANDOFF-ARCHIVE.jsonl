@@ -2552,3 +2552,4 @@
 {"_list": "agents", "_entry": {"id": "18_dB-02", "class": "18_displacement", "angle": "B", "question": "does any docx/store-visible predicate separate the 5 gains from the 11 losses of attempt 98?", "expected": "16:05", "deployed": "16:49", "status": "landed", "finding": "FINDINGS/01JAN-ATT112-59-SUBJECT-PREDICATE-01JAN-agent.md", "deployed_at": "2026-12-31T16:49", "landed_at": "2027-01-01T12:23"}}
 {"_list": "notes", "_entry": {"at": "15:40", "text": "agent landed: 18_dA-08 /  -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md"}}
 {"_list": "notes", "_entry": {"at": "15:41", "text": "agent landed: 18_dB-06 /  -> FINDINGS/18_dA-08-18_dB-06-31DEC-18_DISPLACEMENT-ATT97-SCOPE-WIDENING-REFUTED-1-GAIN-4-LOSSES-31DEC-fixer.md"}}
+{"_list": "notes", "_entry": {"at": "16:38", "text": "attempt 96 on 18_displacement -> reverted"}}
