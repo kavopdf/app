@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       22
-    failing at least one     130
+    failing at least one     129
     not scored (page count)  0
-    on another engine        92   <- their verdict is not this engine's
+    on another engine        93   <- their verdict is not this engine's
     of which clean           24   <- no failing check on their own engine
         27_two_column_left_short_txtpos, 29_dot_leaders_txtpos, 304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 315_gazette_notification, 317_rti_response, 321_auditors_report, 392_statistical_console_output, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask
     engine                   dc5072e4a11656a6
@@ -20,7 +20,7 @@ A document with one check left is finished outright by one class fix. This is th
 | checks left | documents |
 |---:|---:|
 | 1 | 30 |
-| 2 | 37 |
+| 2 | 36 |
 | 3 | 22 |
 | 4 | 13 |
 | 5 | 11 |
@@ -75,7 +75,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `343_air_waybill` | **2** | `18_displacement`, `59_shape_anchor` |
 | `351_omr_answer_sheet` | **2** | `18_displacement`, `59_shape_anchor` |
 | `35_four_typefaces_one_page` | **2** | `18_displacement`, `59_shape_anchor` |
-| `361_product_catalogue_grid` | **2** | `18_displacement`, `59_shape_anchor` |
 | `36_embedded_subset_font` | **2** | `18_displacement`, `59_shape_anchor` |
 | `373_leave_application_form` | **2** | `18_displacement`, `59_shape_anchor` |
 | `382_architecture_diagram` | **2** | `18_displacement`, `23_line_pitch` |
@@ -207,7 +206,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `310_court_judgment` | `315bbe2480f682a8` |
 | `311_fir_police_form` | `6766bc0114fdab3b` |
 | `313_power_of_attorney` | `315bbe2480f682a8` |
-| `315_gazette_notification` | `617f6a1e08ffe11c` |
+| `315_gazette_notification` | `ecee6f58878f26ff` |
 | `316_contract_with_schedules` | `617f6a1e08ffe11c` |
 | `317_rti_response` | `6766bc0114fdab3b` |
 | `321_auditors_report` | `315bbe2480f682a8` |
@@ -218,8 +217,9 @@ A document with one check left is finished outright by one class fix. This is th
 | `335_msds_safety_data_sheet` | `6766bc0114fdab3b` |
 | `34_monospace_document` | `f3653aef41a937d4` |
 | `360_restaurant_menu` | `6766bc0114fdab3b` |
+| `361_product_catalogue_grid` | `ecee6f58878f26ff` |
 | `362_price_list_dense` | `9a9320bcf5d05b07` |
-| `363_warranty_card` | `6766bc0114fdab3b` |
+| `363_warranty_card` | `ecee6f58878f26ff` |
 | `364_event_ticket` | `6766bc0114fdab3b` |
 | `370_offer_letter` | `617f6a1e08ffe11c` |
 | `372_timesheet_grid` | `6766bc0114fdab3b` |
