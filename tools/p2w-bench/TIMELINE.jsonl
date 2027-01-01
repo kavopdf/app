@@ -16558,3 +16558,4 @@
 {"t": 1798825856.7318578, "ist": "23:20:56", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
 {"t": 1798825868.749511, "ist": "23:21:08", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
 {"t": 1798825880.6602244, "ist": "23:21:20", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
+{"t": 1798825996.2564673, "ist": "23:23:16", "ev": "beat", "d": "score-slice: slice 1 starting, 221 to go"}
