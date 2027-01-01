@@ -15508,3 +15508,4 @@
 {"t": 1798782932.4212081, "ist": "11:25:32", "ev": "beat", "d": "p2w.py: scoring 353_admit_card (2 in this pass)"}
 {"t": 1798782945.83568, "ist": "11:25:45", "ev": "beat", "d": "p2w.py: scoring 360_restaurant_menu (4 in this pass)"}
 {"t": 1798782957.7033994, "ist": "11:25:57", "ev": "beat", "d": "p2w.py: scoring 362_price_list_dense (6 in this pass)"}
+{"t": 1798782970.9255536, "ist": "11:26:10", "ev": "beat", "d": "p2w.py: scoring 364_event_ticket (8 in this pass)"}
