@@ -1,6 +1,36 @@
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 09:59 → running IST · 45 min**
+**02 Jan 2027 · slot 09:59 → running IST · 1h 53m**
+> **Stage C, class `18_displacement`. Attempt 137 REFUTED: 0 documents better, 2 newly page-count
+> refused. No patch landed. Google 48 / LibreOffice 81 of 244, refused 0/0, snapshot CLEAR.**
+
+## Which stage, and the two refusal counts
+
+**Stage C.** Google refused **0 of 244** and LibreOffice refused **0 of 244** - Stage A is closed.
+The gate snapshot is **CLEAR** (68 frozen, 0 still open) - Stage B is closed. `classpick.py` names
+`18_displacement` and the gate is open. The `.txt` half is at its goal, **243 of 244**.
+
+## Clean count, Google first
+
+**Google 48 of 244** (primary) - **LibreOffice 81 of 244** (secondary), refused 0 / 0. The 48 are
+carried by the word/document.xml byte proof on engine `8eaed717a7692fbb`.
+
+## Patch in hand
+
+**None landed.** Attempt 137 was built, converted, measured on all 33 moved documents in Google and
+LibreOffice, and reverted - it made 2 documents worse on the hard gate. Record:
+`FINDINGS/02JAN-ATT137-FOOTERGAP-SHAVE-IS-NOT-A-DOUBLE-COUNT-AND-THE-GATE-THAT-REMOVED-IT-REFUSED-TWO-02JAN-fixer.md`.
+
+## Rows closed, attempts, sub-agents
+
+- Attempts: **1** - attempt 137 on `18_displacement` (reverted). Rows closed: **0**.
+- Sub-agents: **2**, both landed.
+  - `18_dautotwundercount-01` - `autoTw` under-counts by the table row growth `spacingTw()` skips
+    inside `w:tbl`; 341 also spills to 2 pages without the shave.
+  - `18_dfshavedose-01` - 341's minimum safe shave is ~221 tw of the 3,450 taken; not
+    docx-computable.
+- What remains: 44 documents one class from clean, all `18_displacement`; 152 more fail two or more
+  checks.
 
 > **7 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
@@ -11,7 +41,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 8eaed717a7692fbb |
-| Age of that measurement | 25 min |
+| Age of that measurement | 94 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,8 +60,8 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (138 h ago) |
-| Document-moves this run | **7** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (139 h ago) |
+| Document-moves this run | **7** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -46,68 +76,37 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 10:21 | **kept** | 7/None | attempt 136 (2 Jan, this run): attempt 135's spacer-auto scope widening LANDED. Scope predicate: anchored shape count (wp:anchor) <= 2 AND spacer gap > 200 tw, on documents that carry a w:drawing (the 44 solo-18 documents all do, so attempt 112/114's !w:drawing scope never fired on the class). 7 of  |
+| 11:20 | **reverted** | None/None | attempt 137 (2 Jan, fixer 10:55): THE FOOTERGAP SHAVE IS DOUBLE-COUNTED AFTER THE SCOPED REWRITE - and the gate that removes it is REFUTED by page count. Measured on 341_shipping_manifest's live Google render: after the rewrite the page's own model autoTw is 11755 tw (587.75 pt) and the render puts  |
 
-## What this run did, in its own words
+## Why nothing moved, in this run's own words
 
-**Stage C. Google refused 0 of 244 and LibreOffice refused 0 of 244, the frozen snapshot is CLEAR
-(68 frozen, 0 still open, 104 deferred), and 44 documents fail `18_displacement` and nothing else.
-Google clean 48 of 244, LibreOffice clean 81 of 244; the .txt half is at its goal, 243 of 244.**
-
-**ONE PATCH IN HAND, AND IT LANDED: commit `bc6e13d05`.** The previous run measured attempt 135 -
-the landed spacer-auto construct's document scope widened by one docx-visible predicate, anchored
-shape count `wp:anchor <= 2` AND spacer gap `> 200 tw` - and could not commit it, because the gate
-refuses an engine change until the docx table is re-measured on the new engine and that run's pod
-was cold. This run paid that price and the change is on main:
-
-    build-engine.sh                                 engine rebuilt (7 s)
-    corpus-convert.py --ensure -j 6                 244 converted, 2.1 min, engine 8eaed717a7692fbb
-    measure-parallel.py -j 3 --budget 245  x3       243 of 243 measured, 0 errors
-    rank.py                                         RANKING.csv published, STATE.json 749a18cfc+82d64d4c09
-    regress.py --stamp --only docx                  stamped docx to engine b3c0ff8727cdb06a
-    gcheck.py --tag p2w-att135b-02jan
-             --suffix att135c-land --jobs 4          7 of 7 moved documents re-scored in GOOGLE
-    regress.py --check                              PASS
-    txt-gate/regress-txt-gate.sh                    PASS (2 improved, 0 worse)
-
-**`benchmarks/RANKING.csv` is byte-identical to HEAD after the re-measure.** That is not a failed
-measurement - the arm is LibreOffice-neutral by construction (LO lays the sz=2 paragraph's own
-1.35 pt box either way), so a 243/243 re-measure on a new engine reproducing the table to the byte
-is the confirmation that the measurement really ran on the new engine and not on a cache. The
-release assets used for the Google leg were checked byte-identical to this build's
-`word/document.xml` for all 7 documents before the run (sha256 prefix match).
-
-**Measured, both renderers, 7 of 244 `word/document.xml` moved, 0 checks lost, no document worse:**
-
-    73_marksheet_subject_marks_grade            Google 41/42  n_out 54 -> 6     LO 42/42
-    table-with-no-header-row                    Google 46/47  196 -> 180        LO 46/47
-    72_bank_statement_no_rules_right_amounts    Google 40/42  73 -> 68          LO 42/42
-    25_signature_block_underscores_txtpos       Google 41/42  26 -> 24          LO 41/42
-    itr-computation-with-slab-table             Google 44/47  114 -> 108        LO 44/47
-    text-held-twice-shadow-text                 Google 43/47  43 -> 43          LO 44/47
-    40_devanagari_shaping_font                  Google 45/47  50 -> 50          LO 45/47
-
-**Google clean 48 of 244 and LibreOffice clean 81 of 244 are UNCHANGED.** The arm improves
-displacement without taking any document across the line, and that is the honest headline: the
-patch landed, the class got better, no document became clean. `73_marksheet_subject_marks_grade`
-is now two runs out of tolerance in one check - the class's nearest document.
-
-**Two sub-agents, both measurement-only, both landed.** (1) The exact vertical charge of
-`73_marksheet`'s table header row: Google charges `w:before` 1:1 and ignores `w:line` inside a
-cell, laying its own 10.35 pt box for 9 pt Times New Roman; the header row is laid at 20.35 pt,
-set by the cell content, 0.10 pt above its 20.25 pt `trHeight` floor; lowering `w:before` from 200
-to 120 twips on the six header cells moves the baseline up exactly 4.000 pt in Google AND in
-LibreOffice and is predicted to take the document from 41/42 to 42/42. (2) The census that says
-whether that is a construct or a per-document value: over the 44 solo-18 documents the modal
-header-row cell `w:before` is 69 twips (3.45 pt), exactly 200 in ONE document, and the only
-docx-visible predicate that isolates it (`w:before >= 200` on every row-0 cell) admits 1 of 44
-and 11 of 244. No other solo-18 document is predicted to clear on this lever. **So the header-before
-arm is not a construct yet - it needs a scope that admits `73_marksheet` and is measured safe on
-the other 10 documents the predicate admits.**
-
-**Not attempted this run:** the header-before arm itself. The measurement that names it arrived
-after the landing was committed, and a scope that admits 11 documents of 244 needs its own
-full-corpus measurement - the same price this run just paid for the spacer-auto arm - and it is
-the next run's work, not this one's.
+> Stage C, class `18_displacement` (Google 48 of 244 clean, LibreOffice 81 of 244, refused 0/0,
+> snapshot CLEAR, .txt at 243 of 244). One attempt this run, attempt 137, and it was REFUTED.
+>
+> Attempt 133 measured the FOOTERGAP shave at 3,280.7 pt across the 44 solo-18 documents and proposed
+> gating it. This run built that gate: the scoped rewrite re-lays the page with autoCellBoxes(), so
+> the shave of `cellGrowTw` out of the footer's `w:before` looked like a second charge of the same
+> growth, and 341_shipping_manifest's live render agreed (autoTw 11,755 tw = the unshaved footer at
+> 11,886 tw less the baseline offset). Gated on the rewritten page's own overrun, built, corpus
+> converted 244/244, 33 word/document.xml moved, and all 33 measured in Google AND LibreOffice.
+>
+> 0 documents better, 31 unchanged, 2 newly PAGE-COUNT REFUSED (07_stamp_over_table 1 -> 2 pages,
+> 360_restaurant_menu 1 -> 2 pages). Reverted, engine back at 8eaed717a7692fbb.
+>
+> Two sub-agents answered the question the refutation opened. `18_dautotwundercount-01` rendered the
+> tree's own .docx in Google twice per document and named the term: `spacingTw()` charges a table by
+> w:trHeight and skips every w:before/w:line inside a w:tbl, so autoTw under-counts the row growth
+> Google lays (+716 tw on 07, +2,116 on 360, +398 on 341, +333 on 320, -74 on 390) and 341 also
+> spills to 2 pages without the shave (604.88 pt on a 595.28 pt sheet). The shave is therefore NOT a
+> double-count: it is paying a real overflow the model does not carry.
+> `18_dfshavedose-01` dosed the .docx directly: the dose is 1:1 in Google's flow, 341's minimum shave
+> is 190 < D <= 250 tw (about 221 tw) against the 3,450 the engine takes - 6.4% - and 320 and
+> mobile-bill need 0. The dose is not docx-computable: the docx sum answers "0 tw needed" on 27 of
+> the 29 shaved documents and is refuted by the render on 341.
+>
+> So the class is still 44 documents, and the family that looked like the largest term left in it
+> (3,280.7 pt, 5x the exact-line family) is closed to any change that does not know the render
+> measurement. Nothing landed this run.
 
 ## The txt
 
@@ -131,7 +130,7 @@ the next run's work, not this one's.
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → running · 45 min |
+| Slot window | 09:59 → running · 1h 53m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 44 |
 | Longest silence | **18.0 min** — from 10:03:15, after `Stage C open: reading 18_displacement evidence` |
@@ -164,7 +163,7 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 104 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
+**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 105 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
 READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Stage C, class 18_displacement. Google 48 / LibreOffice 81 of 244, refused 0/0, snapshot CLEAR, .txt at goal 243/244. LANDED THIS RUN: attempt 136 = attempt 135's spacer-auto scope widening (anchored shapes <= 2 AND spacer gap > 200 tw), engine 8eaed717a7692fbb, commit bc6e13d05 - 7 of 244 word/document.xml moved, 0 checks lost, no document worse; Google clean 48 (unchanged), LO 81 (unchanged). The docx table was re-measured 243/243 on the new engine (rank.py) and all 7 moved documents were re-scored in Google (gcheck release p2w-att135b-02jan, suffix att135c-land); regress.py --check PASS, txt gate PASS. NEXT CONSTRUCT, measured by two sub-agents this run: 73_marksheet_subject_marks_grade is 41/42 with 18_displacement n_out 6 against a budget of 4, all six out-runs in the table HEADER row at +4.3 pt; its header cells carry w:before=200 twips and w:before is charged 1:1 by BOTH renderers, so 200 -> 120 twips moves the header baseline up exactly 4.000 pt in Google and in LibreOffice and is predicted to take the document to 42/42 (FINDINGS/18_dmarksheetbefore-01). BUT the census says this is a per-document value, not a systematic error: modal header-row cell w:before over the 44 solo-18 is 69 twips (3.45 pt), exactly 200 in ONE document, and the only docx-visible predicate that isolates it (w:before >= 200 on every row-0 cell) admits 1 of 44 and 11 of 244; no other solo-18 document is predicted to clear on this lever (FINDINGS/18_dheaderbefore-01). So a header-before arm needs a scope that admits 73_marksheet and is measured safe on the other 10 documents the predicate admits. Do NOT redo: attempt 133's two negative measurements (declared layout at source; Google lays hRule=exact as atLeast), the row-staircase arm (0 of 44 per row), the exact-line family ceiling (1 of 44).
 
