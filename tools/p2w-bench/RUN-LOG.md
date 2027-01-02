@@ -1,3 +1,4 @@
+| 27 Dec 17:58 | fixer | slot FORCED released - no reason given |
 | 27 Dec 18:18 | fixer | slot claimed - fixer running |
 | 27 Dec 18:59 | fixer | slot claimed - fixer running |
 | 27 Dec 20:51 | classifier | slot claimed - classifier running |
@@ -197,4 +198,3 @@
 | 02 Jan 09:59 | fixer | slot claimed - fixer running |
 | 02 Jan 10:21 | fixer | attempt 18_displacement -> kept (7/? moved) |
 | 02 Jan 13:01 | fixer | slot claimed - fixer running |
-| 02 Jan 13:58 | fixer | attempt 18_displacement -> kept (3/? moved) |
