@@ -1,16 +1,24 @@
 {
 "changed": [
-"334_patent_document",
-"382_architecture_diagram",
-"394_map_with_legend"
+"25_signature_block_underscores_txtpos",
+"40_devanagari_shaping_font",
+"72_bank_statement_no_rules_right_amounts",
+"73_marksheet_subject_marks_grade",
+"itr-computation-with-slab-table",
+"table-with-no-header-row",
+"text-held-twice-shadow-text"
 ],
 "unmeasured": [],
 "todo": [
-"334_patent_document",
-"382_architecture_diagram",
-"394_map_with_legend"
+"25_signature_block_underscores_txtpos",
+"40_devanagari_shaping_font",
+"72_bank_statement_no_rules_right_amounts",
+"73_marksheet_subject_marks_grade",
+"itr-computation-with-slab-table",
+"table-with-no-header-row",
+"text-held-twice-shadow-text"
 ],
 "of": 244,
-"at": "2027-01-01T18:48:12",
-"engine": "67b6838169db6e7a"
+"at": "2027-01-02T05:10:25",
+"engine": "8eaed717a7692fbb"
 }
