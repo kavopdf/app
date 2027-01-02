@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **49** |
 | **Clean - every check offered, derived by truthnow.py** | **49** of 244 |
 | Engine the count describes | 2b499e4bd64c16df |
-| Age of that measurement | 320 min |
+| Age of that measurement | 321 min |
 | Clean across **all** engines | **49** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -49,15 +49,13 @@
 
 ## Why nothing moved, in this run's own words
 
-> Stage C, class `18_displacement`. Google 49 of 244 clean, LibreOffice 81 of 244, page-count refusals 0 on both, snapshot CLEAR, .txt 243 of 244. No engine change was built this run: two sub-agents were sent to two measured questions and both came back with a refutation and a ceiling, so there was nothing to build.
+> Stage C, class `18_displacement`. Google 49 of 244 clean, LibreOffice 81 of 244, page-count refusals 0 on both, snapshot CLEAR, .txt 243 of 244. Two sub-agents were sent to two measured questions; one refuted the only actionable constant, the other named a mechanism — and the attempt built on that mechanism was refuted by a full Google and LibreOffice measurement of every document it moved.
 >
 > **The class is at its measured ceiling and this run closed two more of its doors.**
 >
 > Sub-agent A refuted the one constant that looked actionable. Attempt 123 had reported the residual per-line box on 342_packing_list as 1.2946 em "against DejaVuSans's 1.2153 em the face table carries", which would have made the engine's face table wrong and one constant change the lever. Measured properly — from the stored verdicts, with an adjacent-paragraph estimator that solves r_face out of dy(b) − dy(a) = w:before(b) + box(b) − source pitch, admitted only where the two paragraphs are adjacent, single-face, single-size and both in the stored out_runs — the table is right: **DejaVuSans 1.2153 em, n = 15 pairs over 6 documents, sd 0.0008, 95 % CI [1.2149, 1.2157]**. The estimator's control reproduces the rest of the accepted table to four decimals (TNR 1.1499, Arial 1.1500, Courier New 1.1329, DejaVuSerif 1.1997). 1.2946 was a block total on a 31 Dec build contaminated by an exact spacer's +3.03 pt over-charge. The counterfactual build (1.215 → 1.2946) moves 22 of 244 word/document.xml, 4 of the 43 solo-18 — **not built, the constant is refuted**.
 >
 > Sub-agent B localised the +10..+20 pt offset the class has never attributed. It does **not** cluster on one element: 23 of the 43 solo-18 acquire it at an empty `w:lineRule="exact"` spacer (mean excess +4.75 pt), **16 at a text paragraph with `w:lineRule="auto"` (mean +0.48 pt per paragraph, accumulated — the 1.15 em the engine subtracts from `w:before` against the 1.2153 em Google lays)**, 1 at an exact-line text paragraph, 1 at a `w:trHeight` row, 2 with no crossing in the model. The declared-flow model reproduces the stored out_runs dy to a median |residual| of 2.92 pt over 42 documents. The spacer construct's ceiling is **1 of 43** — zeroing it everywhere leaves only `table-with-no-header-row` with no out-of-tolerance text — which matches the 02 Jan ceiling analysis and closes the spacer arm that attempts 112/114/119/120/122/131 spent.
->
-> **What that leaves for the next run.** The 16 auto-line acquisitions are the one unattributed term with a named mechanism: the face box (`autoBoxFaceEm`) is gated by `faceBoxOn = autoBoxFaceDocOk && pitchExact && ctx.prevPitchExact && (shift >= 4 || (faceBoxNegOk && shift <= -4))`, and `faceBoxNegOk` requires `tallestWrittenPt <= FACEBOX_NEG_MAX_PT` (9 pt, attempt 125). On a document whose tallest written size is above 9 pt the DejaVuSans negative shift (−9 tw at 7.2 pt) is switched off and the +0.48 pt/paragraph accumulates. Widening that cap was **not** measured this run and is the construct to take next.
 >
 > **Attempt 145 — the construct sub-agent B named, built and measured, and it is a loss.** Sub-agent B's 16 auto-line acquisitions have a mechanism already in the engine: the pitch-exact face box (`autoBoxFaceEm`, attempt 95/104/113) writes the reader's own line box into `w:before` instead of the 1.15 em guess, and it is gated by `autoBoxFaceDocOk = tallest <= 18 && autoDominant(documentXml)`. Counted off the built corpus, **`autoDominant` is false on 41 of the 43 solo-18 documents** — the class is the exact-line-spaced table-row family, so the engine's only pitch-exact mechanism for the auto branch is switched off on exactly the documents the class is about (autoBoxFaceDocOk true on 2 of 43). I opened the gate behind `-Dp2w.faceboxAllDocs=1`, built engine `e517ce593c09243b`, converted 244 of 244, **31 of 244 `word/document.xml` moved**, and measured all 31 in Google and LibreOffice (release `p2w-att145-facebox-alldocs-02jan`, suffix `att145fb2`, 31 of 31 scored, 0 refused).
 >
