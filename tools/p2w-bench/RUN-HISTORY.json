@@ -1192,7 +1192,7 @@
    "18_dmarksheetbefore-01",
    "18_dheaderbefore-01"
   ],
-  "attempts": 1,
+  "attempts": 2,
   "class": "18_displacement",
   "counted": [
    [
@@ -1201,16 +1201,16 @@
    ]
   ],
   "docs_improved": 7,
-  "ended": "(never)",
-  "ended_ts": 1798866648.2183151,
+  "ended": "11:55",
+  "ended_ts": 1798871120.884916,
   "kept": 1,
   "needs_human": 0,
   "obstacles_cleared": 0,
   "started": "09:59",
   "started_ts": 1798864171.1562164,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 41.3,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 115.8,
   "produced_nothing": false
  }
 ]
