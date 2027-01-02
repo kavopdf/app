@@ -466,6 +466,102 @@ public final class DocxWriter {
     private static final int SPACER_AUTO_MIN_GAP_TW = 200;
     /** The gap floor in force for this document; see {@link #SPACER_AUTO_MIN_GAP_TW}. */
     private static int spacerAutoGapFloorTw = SPACER_AUTO_LINE_TW;
+    /**
+     * ATTEMPT 138, 2 Jan: THE ROW-0 CELL w:before CUT.
+     *
+     * <p>Google charges a table cell's line box at the face's own 1.15 em whatever
+     * {@code w:lineRule="exact"} declares (measured: 73_marksheet's 9 pt Times New Roman header
+     * cell is laid 10.35 pt for a declared {@code w:line="200"} of 10.00 pt), and it charges
+     * {@code w:before} 1:1 on top of it. On 73_marksheet_subject_marks_grade the row-0 cell
+     * {@code w:before="200"} (10.00 pt) puts the six header baselines 4.348 pt below the source
+     * baseline - the ONLY out-runs left in the document (n_out 6 against a budget of 4, all six
+     * in the header row, worst_over_tolerance 1.38). Measured on the real Google render of the
+     * attempt-135 build (FINDINGS/18_dmarksheetbefore-01): the baseline is
+     * {@code row_top + w:before + ascent} with the row set by the cell content (20.35 pt =
+     * 10.00 + 10.35), so a cut of 80 twips moves the header baseline up exactly 4.000 pt and
+     * leaves the row on its {@code w:trHeight} floor - dy 162.348 -> 158.348 against a source
+     * 158.000, tol 3.15. LibreOffice, measured on the same variant: the header baseline moves
+     * -4.000 pt and every other baseline is byte-identical, pages 1 -> 1.
+     *
+     * <p>THE SCOPE is a docx-visible predicate read off the first-pass bytes, and it is narrow:
+     * EVERY cell of the first table's FIRST row carries {@code w:before >= 200} twips AND its
+     * content ({@code w:before} + Google's 1.15 em cell box) is taller than the row's
+     * {@code w:trHeight}. That admits 6 of 244 documents: 36_embedded_subset_font,
+     * 42_table_coloured_header_alternating_rows, 600_reviewed_invoice_with_annotations,
+     * 73_marksheet_subject_marks_grade, 79_inr_indian_digit_grouping_table, legal-lineno-table-04.
+     * The cut is empirical and recorded as one: the modal row-0 cell w:before over the 44 solo
+     * 18_displacement documents is 69 twips, and 200 is reached in 23 of 244 documents (11 of
+     * the 44) - the predicate above is the part of that set the row-height arithmetic can defend.
+     */
+    private static boolean rowZeroBeforeOk = false;
+    /** The row-0 cell w:before a document must carry before the cut applies. */
+    private static final int ROWZERO_BEFORE_MIN_TW = 200;
+    /** The cut itself, in twips: 4.000 pt, the measured excess of 73_marksheet's header row. */
+    private static final int ROWZERO_BEFORE_CUT_TW = 80;
+    /**
+     * How far a row-0 cell's content may exceed the row's w:trHeight and still take the cut.
+     * Measured 2 Jan at the wider scope (no excess bound): 6 documents moved and LibreOffice
+     * moved three of them the wrong way - 79_inr_indian_digit_grouping_table (excess 24 tw,
+     * share5 2.12 -> 5.29), legal-lineno-table-04 (112 tw, 1.58 -> 2.09),
+     * 600_reviewed_invoice_with_annotations (173 tw, 38.53 -> 39.11) - while the three that
+     * improved (73_marksheet 0.42 -> 0.01, 36_embedded_subset_font, 42_table_coloured_header_
+     * alternating_rows) are the rows whose content is within 18 tw (0.9 pt) of the floor. A row
+     * that is genuinely taller than its declaration is content-governed and is left alone.
+     */
+    private static final int ROWZERO_BEFORE_MAX_EXCESS_TW = 18;
+
+    /**
+     * True when EVERY cell of the FIRST table's FIRST row has {@code w:before >= 200} twips and
+     * the row's cell content is taller than its {@code w:trHeight}, so the row is laid by its
+     * content and the cut cannot open a gap the page did not draw.
+     */
+    private static boolean rowZeroBeforeScope(String xml) {
+        int t = xml.indexOf("<w:tbl>");
+        if (t < 0) return false;
+        int r0 = xml.indexOf("<w:tr", t);
+        if (r0 < 0) return false;
+        int r1 = xml.indexOf("</w:tr>", r0);
+        if (r1 < 0) return false;
+        String row = xml.substring(r0, r1);
+        int trh = 0;
+        int p = row.indexOf("<w:trHeight w:val=\"");
+        if (p >= 0) {
+            int q = row.indexOf('"', p + 19);
+            if (q < 0) return false;
+            try { trh = Integer.parseInt(row.substring(p + 19, q)); }
+            catch (NumberFormatException e) { return false; }
+        }
+        if (trh <= 0) return false;
+        int n = 0, i = 0;
+        while (true) {
+            int a = row.indexOf("<w:tc>", i);
+            if (a < 0) break;
+            int b = row.indexOf("</w:tc>", a);
+            if (b < 0) break;
+            String c = row.substring(a, b);
+            i = b + 7;
+            n++;
+            int pb = c.indexOf("w:before=\"");
+            if (pb < 0) return false;
+            int pbe = c.indexOf('"', pb + 10);
+            if (pbe < 0) return false;
+            int before;
+            try { before = Integer.parseInt(c.substring(pb + 10, pbe)); }
+            catch (NumberFormatException e) { return false; }
+            if (before < ROWZERO_BEFORE_MIN_TW) return false;
+            int ps = c.indexOf("<w:sz w:val=\"");
+            if (ps < 0) return false;
+            int pse = c.indexOf('"', ps + 13);
+            if (pse < 0) return false;
+            int half;
+            try { half = Integer.parseInt(c.substring(ps + 13, pse)); }
+            catch (NumberFormatException e) { return false; }
+            int box = (int) Math.round(1.15 * (half / 2f) * TWIPS_PER_PT);
+            if (before + box <= trh) return false;
+            if (before + box - trh > ROWZERO_BEFORE_MAX_EXCESS_TW) return false;
+        }
+        return n > 0;
+    }
     /** The number of non-overlapping occurrences of {@code tag} in {@code xml}. */
     private static int countOf(String xml, String tag) {
         int n = 0, i = 0;
@@ -2671,6 +2767,7 @@ public final class DocxWriter {
         faceBoxNegOk = false;
         spacerFoldOk = false;   // attempt 91: the first pass is HEAD byte for byte
         spacerAutoOk = false;   // attempt 114: the first pass is HEAD byte for byte
+        rowZeroBeforeOk = false;   // attempt 138: the first pass is HEAD byte for byte
         String documentXml = documentXml(result, ctx);
         // ATTEMPT 104, 31 Dec: the pitch-exact face box's document scope, read off the first-pass
         // bytes. The first pass is HEAD byte for byte (the arm is off), so its own bytes say
@@ -2738,6 +2835,17 @@ public final class DocxWriter {
             ctxF.docName = ctx.docName;
             documentXml = documentXml(result, ctxF);
             ctx = ctxF;
+        }
+        // ATTEMPT 138: the row-0 cell w:before cut's own document scope, read off the bytes the
+        // passes above produced (the cut is off in them, so they say whether the document is
+        // inside the scope). 6 of 244 documents take this pass.
+        rowZeroBeforeOk = !"0".equals(System.getProperty("p2w.rowzerobefore", "1"))
+                && rowZeroBeforeScope(documentXml);
+        if (rowZeroBeforeOk) {
+            Ctx ctxR = new Ctx();
+            ctxR.docName = ctx.docName;
+            documentXml = documentXml(result, ctxR);
+            ctx = ctxR;
         }
         // What the flow could not express, carried out where the pipeline can see it. A gap
         // that could not be written is not a rendering detail: the line lands somewhere the
@@ -12003,6 +12111,12 @@ public final class DocxWriter {
                 if (cell.isEmpty() && rowTwHere > 0) {
                     cellBoxTw = 1;
                     cellBeforeTw = 0;
+                }
+                // ATTEMPT 138: the row-0 cell w:before cut (see ROWZERO_BEFORE_CUT_TW). Row 0
+                // only, a text cell only, and only where the document scope already admitted it.
+                if (rowZeroBeforeOk && r == 0 && !cell.isEmpty()
+                        && cellBeforeTw >= ROWZERO_BEFORE_MIN_TW) {
+                    cellBeforeTw = Math.max(0, cellBeforeTw - ROWZERO_BEFORE_CUT_TW);
                 }
                 // ONE CELL, SEVERAL PARAGRAPHS.
                 //

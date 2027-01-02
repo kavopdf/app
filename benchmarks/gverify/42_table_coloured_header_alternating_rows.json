@@ -2,8 +2,8 @@
  "name": "42_table_coloured_header_alternating_rows",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:14:25",
- "docxml": "46e30d5d568d9674892ef6e05df703d9b3cc4d992764ccf2c00f524cc9c55766",
+ "at": "2027-01-02T08:26:29",
+ "docxml": "3826e9ac156f3b9c9cbb93fb8f59ee8e3186917029a836feb266f883646449e2",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -13,8 +13,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 8.6,
-  "worst_dy": 10.1,
+  "med_dy": 8.3,
+  "worst_dy": 10.0,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -27,254 +27,254 @@
     "n_out": 55,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 10.12,
-    "worst_over_tolerance": 3.21
+    "worst_pt": 10.02,
+    "worst_over_tolerance": 3.18
    }
   ],
   "n_out": 55,
   "out_runs": [
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 10.02,
+    "dy": 10.02,
     "size": 9.0,
     "text": "Oct 2025"
    },
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 10.02,
+    "dy": 10.02,
     "size": 9.0,
     "text": "388"
    },
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 10.02,
+    "dy": 10.02,
     "size": 9.0,
     "text": "130.00"
    },
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 10.02,
+    "dy": 10.02,
     "size": 9.0,
     "text": "2,677.20"
    },
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 10.02,
+    "dy": 10.02,
     "size": 9.0,
     "text": "139.90"
    },
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 10.02,
+    "dy": 10.02,
     "size": 9.0,
     "text": "2,947.10"
    },
    {
-    "abs_pt": 10.06,
-    "dy": 10.06,
-    "size": 9.0,
-    "text": "Month"
-   },
-   {
-    "abs_pt": 10.06,
-    "dy": 10.06,
-    "size": 9.0,
-    "text": "Units (kWh)"
-   },
-   {
-    "abs_pt": 10.06,
-    "dy": 10.06,
-    "size": 9.0,
-    "text": "Fixed charge"
-   },
-   {
-    "abs_pt": 10.06,
-    "dy": 10.06,
-    "size": 9.0,
-    "text": "Energy charge"
-   },
-   {
-    "abs_pt": 10.06,
-    "dy": 10.06,
-    "size": 9.0,
-    "text": "Tax"
-   },
-   {
-    "abs_pt": 10.06,
-    "dy": 10.06,
-    "size": 9.0,
-    "text": "Total (Rs.)"
-   },
-   {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 9.02,
+    "dy": 9.02,
     "size": 9.0,
     "text": "Sep 2025"
    },
    {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 9.02,
+    "dy": 9.02,
     "size": 9.0,
     "text": "402"
    },
    {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 9.02,
+    "dy": 9.02,
     "size": 9.0,
     "text": "130.00"
    },
    {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 9.02,
+    "dy": 9.02,
     "size": 9.0,
     "text": "2,773.80"
    },
    {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 9.02,
+    "dy": 9.02,
     "size": 9.0,
     "text": "145.04"
    },
    {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 9.02,
+    "dy": 9.02,
     "size": 9.0,
     "text": "3,048.84"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 8.77,
+    "dy": 8.77,
     "size": 9.0,
     "text": "Aug 2025"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 8.77,
+    "dy": 8.77,
     "size": 9.0,
     "text": "438"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 8.77,
+    "dy": 8.77,
     "size": 9.0,
     "text": "130.00"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 8.77,
+    "dy": 8.77,
     "size": 9.0,
     "text": "3,022.20"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 8.77,
+    "dy": 8.77,
     "size": 9.0,
     "text": "158.16"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 8.77,
+    "dy": 8.77,
     "size": 9.0,
     "text": "3,310.36"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 8.52,
+    "dy": 8.52,
     "size": 9.0,
     "text": "Jul 2025"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 8.52,
+    "dy": 8.52,
     "size": 9.0,
     "text": "471"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 8.52,
+    "dy": 8.52,
     "size": 9.0,
     "text": "130.00"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 8.52,
+    "dy": 8.52,
     "size": 9.0,
     "text": "3,249.90"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 8.52,
+    "dy": 8.52,
     "size": 9.0,
     "text": "169.79"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 8.52,
+    "dy": 8.52,
     "size": 9.0,
     "text": "3,549.69"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 8.52,
+    "dy": 8.52,
     "size": 9.0,
     "text": "Average monthly consumption for the peri"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 8.52,
+    "dy": 8.52,
     "size": 9.0,
     "text": "Average monthly bill for the period: Rs."
    },
    {
-    "abs_pt": 8.49,
-    "dy": 8.49,
+    "abs_pt": 8.39,
+    "dy": 8.39,
     "size": 9.0,
     "text": "For BESCOM"
    },
    {
-    "abs_pt": 8.49,
-    "dy": 8.49,
+    "abs_pt": 8.39,
+    "dy": 8.39,
     "size": 9.0,
     "text": "Assistant Executive Engineer, Jayanagar "
    },
    {
-    "abs_pt": 8.47,
-    "dy": 8.47,
+    "abs_pt": 8.37,
+    "dy": 8.37,
     "size": 9.5,
     "text": "Consumers are advised to pay the bill on"
    },
    {
-    "abs_pt": 8.44,
-    "dy": 8.44,
+    "abs_pt": 8.34,
+    "dy": 8.34,
     "size": 9.5,
     "text": "per cent per month. Payments may be made"
    },
    {
-    "abs_pt": 8.41,
-    "dy": 8.41,
+    "abs_pt": 8.31,
+    "dy": 8.31,
     "size": 9.5,
     "text": "UPI."
    },
    {
-    "abs_pt": 8.37,
-    "dy": 8.37,
+    "abs_pt": 8.27,
+    "dy": 8.27,
     "size": 9.0,
     "text": "Jun 2025"
    },
    {
-    "abs_pt": 8.37,
-    "dy": 8.37,
+    "abs_pt": 8.27,
+    "dy": 8.27,
     "size": 9.0,
     "text": "508"
    },
    {
-    "abs_pt": 8.37,
-    "dy": 8.37,
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 9.0,
+    "text": "130.00"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 9.0,
+    "text": "3,505.20"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 9.0,
+    "text": "183.18"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 9.0,
+    "text": "3,818.38"
+   },
+   {
+    "abs_pt": 8.02,
+    "dy": 8.02,
+    "size": 9.0,
+    "text": "May 2025"
+   },
+   {
+    "abs_pt": 8.02,
+    "dy": 8.02,
+    "size": 9.0,
+    "text": "486"
+   },
+   {
+    "abs_pt": 8.02,
+    "dy": 8.02,
     "size": 9.0,
     "text": "130.00"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "2b499e4bd64c16df",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

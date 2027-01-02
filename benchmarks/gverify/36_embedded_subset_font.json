@@ -2,8 +2,8 @@
  "name": "36_embedded_subset_font",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:13:53",
- "docxml": "c709d0079d0b27af43f1b42364e9e0942e229f304fe776f33623787b605dc078",
+ "at": "2027-01-02T08:26:27",
+ "docxml": "c65c2607c174fd3ecf212912a36afab5b92381288b728c32b957ba6be3e8d3a7",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -13,8 +13,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 9.2,
-  "worst_dy": 11.6,
+  "med_dy": 8.4,
+  "worst_dy": 10.9,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -27,146 +27,146 @@
     "n_out": 22,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 11.6,
-    "worst_over_tolerance": 3.49
+    "worst_pt": 10.93,
+    "worst_over_tolerance": 3.29
    }
   ],
   "n_out": 22,
   "out_runs": [
    {
-    "abs_pt": 11.6,
-    "dy": 11.6,
+    "abs_pt": 10.93,
+    "dy": 10.93,
     "size": 9.5,
     "text": "Estate of origin"
    },
    {
-    "abs_pt": 11.6,
-    "dy": 11.6,
+    "abs_pt": 10.93,
+    "dy": 10.93,
     "size": 9.5,
     "text": "Mallali and Kadamane estates, Sakleshpur"
    },
    {
-    "abs_pt": 10.82,
-    "dy": 10.82,
+    "abs_pt": 10.15,
+    "dy": 10.15,
     "size": 9.5,
     "text": "Invoice"
    },
    {
-    "abs_pt": 10.82,
-    "dy": 10.82,
+    "abs_pt": 10.15,
+    "dy": 10.15,
     "size": 9.5,
     "text": "ME/INV/2025/0884 dated 05-09-2025"
    },
    {
-    "abs_pt": 10.18,
-    "dy": 10.18,
-    "size": 9.5,
-    "text": "Description"
-   },
-   {
-    "abs_pt": 10.18,
-    "dy": 10.18,
-    "size": 9.5,
-    "text": "Arabica plantation coffee, washed, scree"
-   },
-   {
-    "abs_pt": 9.82,
-    "dy": 9.82,
+    "abs_pt": 9.15,
+    "dy": 9.15,
     "size": 9.5,
     "text": "Registration"
    },
    {
-    "abs_pt": 9.82,
-    "dy": 9.82,
+    "abs_pt": 9.15,
+    "dy": 9.15,
     "size": 9.5,
     "text": "Coffee Board Reg. No. CB/KA/4471/2019"
    },
    {
-    "abs_pt": 9.57,
-    "dy": 9.57,
+    "abs_pt": 8.9,
+    "dy": 8.9,
     "size": 9.5,
     "text": "Grower"
    },
    {
-    "abs_pt": 9.57,
-    "dy": 9.57,
+    "abs_pt": 8.9,
+    "dy": 8.9,
     "size": 9.5,
     "text": "Malnad Estates Private Limited"
    },
    {
-    "abs_pt": 9.36,
-    "dy": 9.36,
+    "abs_pt": 8.68,
+    "dy": 8.68,
     "size": 9.0,
     "text": "This document is set in DejaVu Serif, em"
    },
    {
-    "abs_pt": 9.35,
-    "dy": 9.35,
+    "abs_pt": 8.68,
+    "dy": 8.68,
     "size": 9.0,
     "text": "used on this page. A character outside t"
    },
    {
-    "abs_pt": 9.35,
-    "dy": 9.35,
+    "abs_pt": 8.68,
+    "dy": 8.68,
     "size": 9.0,
     "text": "which is the substitution case the tool "
    },
    {
-    "abs_pt": 9.25,
-    "dy": 9.25,
+    "abs_pt": 8.58,
+    "dy": 8.58,
     "size": 9.0,
     "text": "Sakleshpur, 08 September 2025"
    },
    {
-    "abs_pt": 9.22,
-    "dy": 9.22,
+    "abs_pt": 8.55,
+    "dy": 8.55,
     "size": 9.5,
     "text": "For MALNAD ESTATES PRIVATE LIMITED"
    },
    {
-    "abs_pt": 9.19,
-    "dy": 9.19,
+    "abs_pt": 8.52,
+    "dy": 8.52,
     "size": 9.5,
     "text": "K. R. Gowda, Managing Partner"
    },
    {
-    "abs_pt": 9.07,
-    "dy": 9.07,
+    "abs_pt": 8.4,
+    "dy": 8.4,
     "size": 10.5,
     "text": "and that it has not been blended with co"
    },
    {
-    "abs_pt": 9.05,
-    "dy": 9.05,
+    "abs_pt": 8.37,
+    "dy": 8.37,
     "size": 10.5,
     "text": "We hereby certify that the coffee descri"
    },
    {
-    "abs_pt": 8.4,
-    "dy": 8.4,
+    "abs_pt": 7.73,
+    "dy": 7.73,
     "size": 9.5,
     "text": "Quantity"
    },
    {
-    "abs_pt": 8.4,
-    "dy": 8.4,
+    "abs_pt": 7.73,
+    "dy": 7.73,
     "size": 9.5,
     "text": "1,240 bags of 60 kg each"
    },
    {
-    "abs_pt": 8.15,
-    "dy": 8.15,
+    "abs_pt": 7.48,
+    "dy": 7.48,
     "size": 9.5,
     "text": "Crop year"
    },
    {
-    "abs_pt": 8.15,
-    "dy": 8.15,
+    "abs_pt": 7.48,
+    "dy": 7.48,
     "size": 9.5,
     "text": "2024-25"
+   },
+   {
+    "abs_pt": 6.18,
+    "dy": 6.18,
+    "size": 9.5,
+    "text": "Description"
+   },
+   {
+    "abs_pt": 6.18,
+    "dy": 6.18,
+    "size": 9.5,
+    "text": "Arabica plantation coffee, washed, scree"
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "2b499e4bd64c16df",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

@@ -1,10 +1,10 @@
 {
  "source": "/scratch/work/p2w/corpus/36_embedded_subset_font.pdf",
- "render": "/scratch/tmp/lo-one-635pccgr/36_embedded_subset_font.pdf",
+ "render": "/scratch/tmp/lo-one-a_kusah_/36_embedded_subset_font.pdf",
  "passed": 42,
  "total": 42,
  "failed": [],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "2b499e4bd64c16df",
  "ok": true,
  "checks": {
   "01_page_count": {
@@ -52,7 +52,7 @@
    "render": 0,
    "ok": true,
    "detail": {
-    "med_dy": -1.2,
+    "med_dy": -1.3,
     "worst_dy": 2.6,
     "med_dx": 0.1,
     "bad_pages": [],
@@ -64,7 +64,7 @@
   },
   "23_line_pitch": {
    "source": 20.0,
-   "render": 20.0,
+   "render": 20.5,
    "ok": true
   },
   "25_invisible_text": {
@@ -119,7 +119,7 @@
   },
   "36_underline_rules": {
    "source": 0,
-   "render": 6,
+   "render": 4,
    "ok": true
   },
   "37_super_subscript": {
@@ -255,6 +255,6 @@
  "document": "36_embedded_subset_font",
  "name": "36_embedded_subset_font",
  "source_file": "/scratch/work/p2w/corpus/36_embedded_subset_font.pdf",
- "render_file": "/scratch/tmp/lo-one-635pccgr/36_embedded_subset_font.pdf",
- "docxml": "c709d0079d0b27af43f1b42364e9e0942e229f304fe776f33623787b605dc078"
+ "render_file": "/scratch/tmp/lo-one-a_kusah_/36_embedded_subset_font.pdf",
+ "docxml": "c65c2607c174fd3ecf212912a36afab5b92381288b728c32b957ba6be3e8d3a7"
 }

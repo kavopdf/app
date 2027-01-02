@@ -1,10 +1,10 @@
 {
  "source": "/scratch/work/p2w/corpus/42_table_coloured_header_alternating_rows.pdf",
- "render": "/scratch/tmp/lo-one-9hsw4vfi/42_table_coloured_header_alternating_rows.pdf",
+ "render": "/scratch/tmp/lo-one-ijrg4lgm/42_table_coloured_header_alternating_rows.pdf",
  "passed": 42,
  "total": 42,
  "failed": [],
- "engine": "5ff76e96bfc1f1db",
+ "engine": "2b499e4bd64c16df",
  "ok": true,
  "checks": {
   "01_page_count": {
@@ -255,6 +255,6 @@
  "document": "42_table_coloured_header_alternating_rows",
  "name": "42_table_coloured_header_alternating_rows",
  "source_file": "/scratch/work/p2w/corpus/42_table_coloured_header_alternating_rows.pdf",
- "render_file": "/scratch/tmp/lo-one-9hsw4vfi/42_table_coloured_header_alternating_rows.pdf",
- "docxml": "46e30d5d568d9674892ef6e05df703d9b3cc4d992764ccf2c00f524cc9c55766"
+ "render_file": "/scratch/tmp/lo-one-ijrg4lgm/42_table_coloured_header_alternating_rows.pdf",
+ "docxml": "3826e9ac156f3b9c9cbb93fb8f59ee8e3186917029a836feb266f883646449e2"
 }
