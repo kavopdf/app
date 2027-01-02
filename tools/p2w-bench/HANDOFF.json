@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-08",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "what property of the page-start paragraph discriminates the 18_displacement w:before-loss failures from the clean control legal-pleading-us-01",
-   "expected": "16:05",
-   "deployed": "15:20",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2027-01-01T15:20"
-  },
-  {
-   "id": "18_dB-06",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "does the body-level page-start w:before>0 predictor hold corpus-wide and which docs would become clean if this sub-class were fixed",
-   "expected": "16:12",
-   "deployed": "15:21",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2027-01-01T15:21"
-  },
-  {
    "id": "face-01",
    "class": "face line-box em table",
    "angle": "",
@@ -281,6 +259,30 @@
    "finding": "dy_first -2.2..-4.8 pt on all 44 so the offset is acquired below line 1; slope median +0.028 pt/pt; no docx-visible quantity carries it (r with med_dy: pgMar top -0.018, box excess +0.099, sum trHeight -0.190, dy_first -0.129); uniform-shift optimistic ceiling 19 of 44 but no construct",
    "deployed_at": "2027-01-02T04:34",
    "landed_at": "2027-01-02T04:36"
+  },
+  {
+   "id": "18_dd365-render-01",
+   "class": "18_displacement",
+   "angle": "d365-render",
+   "question": "measure the REAL Google render of 365_recipe_card and name the term behind its +4.18 pt/step METHOD ramp",
+   "expected": "05:20",
+   "deployed": "05:35",
+   "status": "landed",
+   "finding": "FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md",
+   "deployed_at": "2027-01-02T05:35",
+   "landed_at": "2027-01-02T05:35"
+  },
+  {
+   "id": "18_ddbefore-trheight-01",
+   "class": "18_displacement",
+   "angle": "dbefore-trheight",
+   "question": "synthetic Google probes: is w:before honoured 1:1, and does w:trHeight bind when the cell content is smaller",
+   "expected": "05:30",
+   "deployed": "05:35",
+   "status": "landed",
+   "finding": "FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md",
+   "deployed_at": "2027-01-02T05:35",
+   "landed_at": "2027-01-02T05:35"
   }
  ],
  "context": "Stage C, class 18_displacement (Google 48/244 clean, LO 81/244, refused 0/0, snapshot CLEAR). THE ROW-PITCH LAW IS NOW MEASURED: Google lays a declared w:trHeight at laidTw(d)=(round(d/15)+1)*15 (one 0.75pt bucket above the declaration); the staircase excess is 449.6 pt over 648 rows across 43 of the 44 solo-18 docs, but removing it per row clears 0 of 44 (whole-doc subtraction 1, sign-aware 3 - all upper bounds). Do NOT build a row-pitch/staircase arm. The exact-line family ceiling is 1 of 44 (303_discharge_summary). What is left, measured: a constant whole-page offset of +5.5 pt median (IQR 0.2-13.0) on top of the staircase, and a page-foot trailing block (body paragraph after the last table, 89-97% of page height) at -83 to -192 pt. The huge single-run outliers (30-566 pt) are the verify_google _match greedy nearest pairing of repeated cell text (dy wraps by whole row pitches) - already proved NOT the cause of failure (18_dA-93, 31 Dec: 47 of 47 fail regardless of pairing). Findings: FINDINGS/18_drowstair-01-ROW-STAIRCASE-CEILING-IS-0-OF-44-PER-ROW-02JAN-agent.md and FINDINGS/18_dresid-02-01-THE-RESIDUAL-IS-A-CONSTANT-OFFSET-AND-A-PAGE-FOOT-BLOCK-THE-TAIL-MAY-BE-THE-MATCHER-02JAN-agent.md",
@@ -397,26 +399,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. Stage C, class 18_displacement. The exact-line lever family is now MEASURED TO ITS CEILING: removing all of it clears 1 of the 44 solo docs (303_discharge_summary). Do NOT build another spacer/cell-box/face-box arm - the ceiling is proved in FINDINGS/02JAN-EXACT-LINE-LEVER-CEILING-IS-1-OF-44-RESIDUAL-IS-TABLE-ROW-PITCH-02JAN-agent.md. The residual on the table documents is a Google TABLE-ROW-PITCH law: merged-cells advances 38.05 pt/row against a source pitch of 36.8 with trHeight 18 and content 11.9, and none of the three exact-line terms explains it. Measure that law with a probe before building anything.",
  "next_class": "",
  "notes": [
-  {
-   "at": "12:23",
-   "text": "agent landed: 18_displacement / A -> FINDINGS/01JAN-ATT112-DRAWING-COUNT-PREDICATE-01JAN-agent.md"
-  },
-  {
-   "at": "12:23",
-   "text": "agent landed: 18_displacement / B -> FINDINGS/01JAN-ATT112-59-SUBJECT-PREDICATE-01JAN-agent.md"
-  },
-  {
-   "at": "13:39",
-   "text": "agent deployed: 18_displacement / A - which single mechanism explains the residual geometry of the 45 one-check docs a"
-  },
-  {
-   "at": "13:40",
-   "text": "agent deployed: 18_displacement / B - is the cell natural-line-box change tried, and where in DocxWriter would it go"
-  },
-  {
-   "at": "13:40",
-   "text": "agent landed: 18_displacement / A -> FINDINGS/01JAN-ATT115-CELL-FACE-BOX-REFUTED-0-CLEAN-17-LO-WORSE-01JAN-fixer.md"
-  },
   {
    "at": "14:21",
    "text": "attempt 113 on 18_displacement -> reverted (0/244 moved)"
@@ -636,6 +618,26 @@
   {
    "at": "04:34",
    "text": "agent deployed: 18_displacement / constant page offset - where the per-document med_dy of +10..20 pt comes from and whether one docx-visi"
+  },
+  {
+   "at": "05:32",
+   "text": "attempt 120 on 18_displacement -> reverted"
+  },
+  {
+   "at": "05:35",
+   "text": "agent deployed: 18_displacement / d365-render - measure the REAL Google render of 365_recipe_card and name the term behind its +"
+  },
+  {
+   "at": "05:35",
+   "text": "agent deployed: 18_displacement / dbefore-trheight - synthetic Google probes: is w:before honoured 1:1, and does w:trHeight bind when"
+  },
+  {
+   "at": "05:35",
+   "text": "agent landed: 18_displacement / d365-render -> FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md"
+  },
+  {
+   "at": "05:35",
+   "text": "agent landed: 18_displacement / dbefore-trheight -> FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md"
   }
  ],
  "plan": "",

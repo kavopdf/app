@@ -2,7 +2,7 @@
  "name": "365_recipe_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T12:01:32",
+ "at": "2027-01-02T00:02:03",
  "docxml": "d090ff488826c3075b3c4c5453e25d6b68c619710e4ae0305d29a9d084b70645",
  "passed": 41,
  "total": 42,
@@ -136,6 +136,6 @@
    }
   ]
  },
- "engine": "dc5072e4a11656a6",
+ "engine": "67b6838169db6e7a",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }
