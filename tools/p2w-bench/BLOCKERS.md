@@ -3769,3 +3769,44 @@ schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", c
 cron(action="resume", cron_id=...). No cron was created, paused, resumed or deleted.
 
 **STEP 5.** Not triggered: the stall is under 24 h old.
+
+## Watchdog pass, 02 Jan 2027 06:00 IST — nothing stopped; five fixer runs in a row produced nothing; the trend row did not move; no cron tool
+
+**Clean count (STEP 0).** truthnow.py: clean 48 of 244 on engine 67b6838169db6e7a, newest
+measurement 32 min old, CURRENT against the engine in the tree - no STALE line.
+
+**Stages (STEP 1).** health.py: measure-google done 244 of 244, 0.4 h; matrix done 244 of 244 (5 on
+the engine in the tree), 0.4 h; classify superseded, 5.2 h; fix moving, 3 attempt(s) in 3 h, 0.4 h;
+txt moving, 243 clean, 1 failing, 0.4 h. health.py --stalled exits 0: nothing is stopped.
+
+**Trend (STEP 2).** progress.py appended the 2027-01-02 row. 2027-01-01 -> 2027-01-02: docx open
+161 -> 161 no change; txt failing 1 -> 1 no change; google 244 -> 244 no change; google clean
+48 -> 48 no change. All four flat. docx open has read 161 for three consecutive rows (12-31, 01-01,
+01-02) and txt failing has read 1 for four (12-30, 12-31, 01-01, 01-02). The fixer's attempt count
+beside them: ATTEMPTS.json 18_displacement 120 attempts, status PARKED, last attempt 02 Jan 05:32,
+last moved 0. The last thing that moved was google clean 47 -> 48 on the 2027-01-01 row, which is
+under 24 h old, so STEP 5 is not triggered.
+
+**Wasted slots (STEP 2b).** The last five closed fixer runs in RUN-HISTORY.json all carry
+produced_nothing, each with attempts 1 and docs_improved 0: 01:00 (released the slot itself,
+36.7 min), 01:54 (killed - never released the slot, 35.7 min), 03:00 (killed - never released the
+slot, 24.2 min), 03:52 (released the slot itself, 44.4 min), 04:59 (released the slot itself,
+40.4 min). That is five consecutive wasted slots, not two. Recorded here as a stall.
+
+**Phase (STEP 4 C).** round.py --phase: fix. Documents still fail, so round.py --reopen does not
+apply (the phase is not done).
+
+**Slot (STEP 4 D).** The 04:59 run released the slot itself at 05:39. A fresh fixer claimed it at
+05:55 IST (commit 0ea0b23f5 "claim: fixer takes the slot"), a live run about 6 min old, so
+round.py --release-fixer --force was NOT called. No force release, no reopen.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. tool_call(name="cron",
+arguments={"action": "list"}) is not available in this run's tool list. The exact calls that would
+have been made: cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for
+a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
+cron(action="resume", cron_id=...). No cron was created, paused, resumed or deleted.
+
+**STEP 5.** Not triggered: the last movement (google clean 47 -> 48, 2027-01-01 row) is under 24 h
+old.
