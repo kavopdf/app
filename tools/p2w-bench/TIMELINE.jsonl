@@ -17711,3 +17711,48 @@
 {"t": 1798882848.0726733, "ist": "15:10:48", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798882864.0229266, "ist": "15:11:04", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798882864.0638587, "ist": "15:11:04", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798879574.4184155, "ist": "14:16:14", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798879574.4688528, "ist": "14:16:14", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 58 min, last heartbeat"}
+{"t": 1798879574.4987924, "ist": "14:16:14", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798879574.5255916, "ist": "14:16:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879593.9593372, "ist": "14:16:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879603.6438136, "ist": "14:16:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879611.635342, "ist": "14:16:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879621.4067705, "ist": "14:17:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879628.9225283, "ist": "14:17:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879638.8572545, "ist": "14:17:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879648.6730473, "ist": "14:17:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879656.019113, "ist": "14:17:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879665.6333637, "ist": "14:17:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879672.9762995, "ist": "14:17:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879683.422205, "ist": "14:18:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879692.9763784, "ist": "14:18:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879700.1225054, "ist": "14:18:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879709.5699744, "ist": "14:18:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879718.9306793, "ist": "14:18:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879726.0085576, "ist": "14:18:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879735.436406, "ist": "14:18:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879742.4921246, "ist": "14:19:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879781.2791004, "ist": "14:19:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879790.8294008, "ist": "14:19:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879798.0324695, "ist": "14:19:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879807.5228097, "ist": "14:20:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879816.9304035, "ist": "14:20:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879824.1442995, "ist": "14:20:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879833.7512686, "ist": "14:20:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798879841.0494301, "ist": "14:20:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798880358.3188465, "ist": "14:29:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798880368.104902, "ist": "14:29:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798880375.4865608, "ist": "14:29:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798880385.5225108, "ist": "14:29:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798880395.1704323, "ist": "14:29:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798880402.5692112, "ist": "14:30:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798880412.330624, "ist": "14:30:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798880421.92078, "ist": "14:30:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798880429.1996818, "ist": "14:30:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798880438.8222284, "ist": "14:30:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798880446.1630087, "ist": "14:30:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798882444.155102, "ist": "15:04:04", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798882624.0033429, "ist": "15:07:04", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798882624.0416036, "ist": "15:07:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798882631.5663378, "ist": "15:07:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
