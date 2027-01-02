@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dlevers-01 | 18_displacement | levers | which of the 44 solo 18_displacement documents each lever (exact-line  | 01:32 | 20:20 | landed | FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md |
-| 18_dwline-01 | 18_displacement | wline | does Google honour w:line under lineRule=auto, and can it close the Go | 01:32 | 20:22 | landed | FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md |
 | 18_dA-03 | 18_displacement | A | exact-line family decomposed on bs and table-with-merged-cells to 0.1  | 02:31 | 02:12 | landed | the 8 image-only scan docs pass 41/41 BY SILENCE: source has no text layer, s_runs empty, 18_displacement loop never iterates; 33 of 41 checks have no subject; honest count 41 measured + 8 unjudged |
 | 18_dB-03 | 18_displacement | B | CEILING of the exact-line family over the 44 solo docs: removing all t | 02:31 | 02:22 | landed | its pod had no tessdata/tesserocr; corrected on the fixer pod: tesserocr imports, tessdata exists, all 8 have .ocr.json sidecars and the built docx carries 336-494 chars - the silence is the source, not the build |
 | 18_drowstair-01-01 | 18_displacement | rowstair-01 | Independently quantify the Google laid-height staircase term on the 44 | 03:13 | a number: documents cleared | landed | staircase excess 449.6pt over 648 rows across 43 docs, ~36% of mean |dy|, but per-row bucket tracking clears 0 of 44; Pearson(excess,med_dy)=0.12 |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dSTAMPFAMILY-01-01 | 18_displacement | STAMPFAMILY-01 | the mechanism behind the documents that fail a Google check without 18 | 15:13 | 14:40 | landed | FINDINGS/STAMPFAMILY-01-THE-9-DOCS-WITHOUT-18-DISPLACEMENT-02JAN-agent.md |
 | 18_dA-01 | 18_displacement | A | are the 8 image-only scan documents a genuine 41/41 clean or do they p | 15:39 | verdict + numbers | running |  |
 | 18_dB-01 | 18_displacement | B | why does the scan build carry 0 characters when the pipeline's OCR pat | 15:40 | the missing gate | running |  |
+| 18_dA-02 | 18_displacement | A | is there a docx-visible lever for the declared table row pitch, and ho | 16:33 | 16:52 | running |  |
+| 18_dB-02 | 18_displacement | B | does the engine's 10-twip row rung explain the page-wide offset that f | 16:33 | 17:05 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:20` agent deployed: 18_displacement / clean-vs-solo18 - what separates the 48 clean documents from the 44 solo-18 in the emitted docx
-- `07:28` attempt 120 on 18_displacement -> reverted
 - `07:29` agent deployed: 18_displacement / topgap-reserve - is the page-top ascent reserve (pgMar top vs source first baseline) a construct 
 - `07:30` agent deployed: 18_displacement / norpr-inherit - does a run with no w:rPr in an auto-line paragraph (inherits 11pt docDefaults) o
 - `08:19` attempt 120 on 18_displacement -> reverted (0/244 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:40` agent deployed: 18_displacement / B - why does the scan build carry 0 characters when the pipeline's OCR path emits 51
 - `15:40` agent landed: 18_displacement / A -> the 8 image-only scan docs pass 41/41 BY SILENCE: source has no text layer, s_runs empty, 18_displacement loop never iterates; 33 of 41 checks have no subject; honest count 41 measured + 8 unjudged
 - `15:40` agent landed: 18_displacement / B -> its pod had no tessdata/tesserocr; corrected on the fixer pod: tesserocr imports, tessdata exists, all 8 have .ocr.json sidecars and the built docx carries 336-494 chars - the silence is the source, not the build
+- `16:33` agent deployed: 18_displacement / A - is there a docx-visible lever for the declared table row pitch, and how far is i
+- `16:33` agent deployed: 18_displacement / B - does the engine's 10-twip row rung explain the page-wide offset that fails 18_di
 
 ## Where the rest of the state lives
 

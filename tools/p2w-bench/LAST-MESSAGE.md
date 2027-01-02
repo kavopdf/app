@@ -1,6 +1,12 @@
-# P2W Fixer - Run Report
+# P2W Fixer - 02 Jan 2027 - STAGE C
 
-**02 Jan 2027 · slot 15:01 → running IST · 40 min**
+**Stage C. Refused (page count): Google 0 of 244, LibreOffice 0 of 244. Snapshot CLEAR.**
+**Google clean 49 of 244 · LibreOffice clean 81 of 244 · .txt 243 of 244.**
+**Patches in hand: none landed this run. 1 attempt (140) on `18_displacement` — REFUTED, reverted.
+Rows closed: 0. Sub-agents: 2, both negative (row-pitch census; is the 10-twip rung the page offset).**
+**Run: claimed 16:00 IST, 33 min at the report.**
+
+**02 Jan 2027 · slot 16:00 → running IST · 33 min**
 
 
 ## Clean count
@@ -10,7 +16,7 @@
 | **Documents clean in Google (every applicable check)** | **49** |
 | **Clean - every check offered, derived by truthnow.py** | **49** of 244 |
 | Engine the count describes | 2b499e4bd64c16df |
-| Age of that measurement | 13 min |
+| Age of that measurement | 64 min |
 | Clean across **all** engines | **49** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +36,7 @@
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (143 h ago) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
 | Regressions | **147** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -45,15 +51,65 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 15:07 | **reverted** | 30/43 | rungRepairs() asked of every table + only where the runged bucket is nearer the pitch (DocxWriter.java:132, :11516): 30 of 244 docx moved, LibreOffice 2 documents improved and 0 worse (insurance-policy-schedule 46/47 -> 47/47, gst-invoice-with-qr-code 43/47 -> 44/47), Google 0 improved and 1 worse ( |
-| 15:22 | **reverted** | 0/244 | attempt 139 (2 Jan): THE ROW-DRIVING SUBSET OF THE EXACT-LINE-BOX PASS - attempt 129's open question, measured. Restricted the pass (L'=F, before'=before-(F-L), before+line conserved so LibreOffice is untouched) to cell paragraphs whose CELL CONTENT exceeds the row's declared w:trHeight: the only pl |
+| 16:12 | **reverted** | None/None | attempt 140 (2 Jan): THE TURNED / STAMP TEXT-BOX HOIST. Google's importer drops the text of a wps:txbx; the hoist that answers it is scoped rotDeg==0 && vert==null (DocxWriter.java:10049) and the stamp path sets ctx.inHoist=true around its anchor write (DocxWriter.java:9792). Added hoistRotOn() (-Dp |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Stage C, class `18_displacement` (Google 49 of 244 clean, LibreOffice 81 of 244, refused 0/0 on both,
+> snapshot CLEAR, .txt 243 of 244). One attempt this run, attempt 140, and it was REFUTED; nothing landed.
+>
+> **The attempt.** Google's importer drops the text of a `wps:txbx` anchored text box. The hoist that
+> answers it (`hoistTxbx`) is scoped `rotDeg == 0f && vert == null` (`DocxWriter.java:10049`) and the stamp
+> path sets `ctx.inHoist = true` around its own anchor write (`DocxWriter.java:9792`), so every box whose
+> text is drawn at an angle keeps its text in a box Google cannot read. Measured from the tree's
+> `word/document.xml` first: 25 of 244 documents carry at least one ROTATED `wps:wsp` with non-empty text
+> (60_page_border 45 chars, 05_round_company_seal 60, 305 44, 318 28, 352 25, 371 25, 312 24, 401 116,
+> 09 17, 11 44, 43 32, 15 20, ...) and all 25 fail `04_chars_missing`. Five of them (09, 43, 11, 60, 05)
+> fail nothing else a dropped box could explain.
+>
+> Change: `hoistRotOn()` (`-Dp2w.hoistRot=1`, default off) added, and both gates made conditional on it.
+> Built (7 s), converted the five cheapest with the flag on.
+>
+> **What it measured.** 09, 43 and 11 came out BYTE-IDENTICAL to HEAD — `-Dp2w.hoistDbg=1` shows the hoist
+> does fire (`HOIST x=228.96 y=483.84 sz=17.0 [FY 2024-25AUDITED]` on 09) and then the page-fit rule
+> rewrites the page with `ctx.hoistOff`: `-Dp2w.debugFlow=1` on 09 reads `writtenTw=16232 googleExtra=4098`
+> against a `16836` budget, 20330 > 16836, so one hoisted 17 pt line is refused. 60 and 05 move (60 grew
+> 94268 → 104204 bytes) and keep all 47 / 63 `w:txbxContent`.
+>
+> **Why it failed — two deliberate walls, not a bug.** (1) the stamp guard, added 28 Dec because without
+> `ctx.inHoist = true` the 07 Dec port made five stamp documents worse; (2) the page-fit rule, added
+> 28 Dec because the hoist without it put five page-count-clean documents onto a second sheet in Google.
+> No Google render was taken: the arm changes nothing on the three documents it was aimed at, and a render
+> of bytes identical to HEAD measures HEAD. Reverted; 244/244 at engine `2b499e4bd64c16df`, `regress.py
+> --check` PASS.
+>
+> **Two sub-agents, both negative.** `18_drowpitch-01` censused the declared table row pitch against the
+> source pitch over the 43 solo-18 documents (562 measurable row-gaps, 70 tables): 283 right, **126 short
+> by exactly 0.50 pt (10 twips) in 20 of the 43**, 85 other short, 68 long; the shortfall is exactly 10
+> twips at source pitches 18.40, 15.00 and 18.00. The engine's own encoding is a staircase —
+> `trHeight` alternates P−8 / P+12 with the cell's `w:before` at +8 / −12 — and on 18.40 pt it writes
+> either 360/380 (declared 368) or 350/370 (declared 358). No independent docx predicate separates them
+> (border, hRule, cell count, font size, row index all sit at the 0.4–0.5 base rate); the only thing that
+> names the short rows is `w:trHeight` itself, i.e. the wrong quantity. LibreOffice fails 18_displacement
+> on 32 of the 43, 26 of them on nothing else — the LO side of the same fault.
+> `18_drungcause-01` then asked whether the engine's 10-twip rung explains the page-wide offset C that
+> fails the class: it does not — C is 1.7–27.1 pt (median 13.0) and the rung accounts for 0 of it on the
+> 21 documents whose built .docx it could match by hash. Its own signature test was too narrow (it looked
+> for two trHeights 10 twips apart in one table; the staircase alternates 350/370) and the current build
+> does carry 77×350 and 38×370 in 19 of the 43, so its "zero runged rows" is the weaker half of the pair.
+> Note for the next run: sub-agent A read `tools/engine-verify/--help/*.docx`, of which only 21 of the 43
+> match the tree's build by `docxml` sha256 — the census wants re-running on `/scratch/work/p2w/out`.
+>
+> **Where the class stands.** The 43 solo-18 documents each carry a constant page-wide offset of 4–33 pt
+> whose boundary is one table row; every lever on that shape has now been refuted (row height, staircase
+> rung, spacer exact line, face box, cell box, the turned text-box hoist). The one lever with a measured
+> LibreOffice effect — the 0.50 pt declared-pitch shortfall — is a Google-bucket trade already refused by
+> attempt 123 for script-tamil-01's `25_invisible_text`.
 
 ### The run before this one said
 
+>
+>
 > **The attempt was real and it moved 30 documents — in the right direction in LibreOffice and the
 > wrong direction on one document in Google.**
 >
@@ -121,6 +177,8 @@
 >
 > Accounts share 11% of their significant words - a different account (the cut is 50%).
 
+Accounts share 23% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -136,19 +194,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-01` | are the 8 image-only scan documents a genuine 41/41  | 15:39 | - | - |
-| `18_dB-01` | why does the scan build carry 0 characters when the  | 15:40 | - | - |
+| `18_dA-02` | is there a docx-visible lever for the declared table | 16:33 | - | - |
+| `18_dB-02` | does the engine's 10-twip row rung explain the page- | 16:33 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:01 → running · 40 min |
+| Slot window | 16:00 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 38 |
-| Longest silence | **11.1 min** — from 15:20:10, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **32 min of 36 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 31 |
+| Longest silence | **19.0 min** — from 16:13:56, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **26 min of 32 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -156,9 +214,14 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `#####` |
-| fix - diagnose and change the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `#################` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 30 min, last heartbeat`
+- `attempt 140: rotated/stamp text-box hoist, measuring`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -181,39 +244,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
-
----
-
-## The run in its own words — fixer 02 Jan 2027
-
-**Stage C.** Both refusal counts read **0** (google 0 of 244, libreoffice 0 of 244) and the gate
-snapshot is CLEAR (68 frozen on 07 Dec, 0 still open, 104 deferred). Google **49** of 244 clean,
-LibreOffice **81** of 244 — unchanged this run, refused 0/0.
-
-**One attempt, REFUTED, nothing landed.** Attempt 139 on `18_displacement` answered attempt 129's own
-open question: the exact-line-box pass restricted to the paragraphs whose box actually drives a row
-(a cell paragraph whose cell content exceeds the row's declared `w:trHeight`). New dormant mode
-`P2W_LINEBOX_ROWD=1` in `linebox.py` (`L'=F`, `before'=before-(F-L)`, `before+line` conserved to the
-twip so LibreOffice does not move). Built: **45 of 244 documents, 250 paragraphs** (the unrestricted
-pass is 112 documents, 7345). All 45 measured in Google (release `p2w-att139-rowdrive-02jan`, suffix
-`att139rd`, 45 of 45 scored, 0 refused): Google clean **49 -> 49**, 2 documents gain a check, **1
-loses one** (`Account_Opening_Form_Fillable_filled`, `46_text_crossing_rule`), 42 unchanged, and
-**`18_displacement`'s verdict moved on none of them**. `med_dy` fell on 12 documents and `n_out` came
-inside its budget nowhere. Refused by NO DOCUMENT GETS WORSE; store and corpus restored to HEAD.
-A `>=200 tw` floor would keep the two gainers and drop the loser — measured, not landed: no document
-becomes clean. Rows closed: none.
-
-**A store defect corrected.** After another run's re-measure, 7 of the 8 scan/hand-note records carried
-`docxml 2578c1fe0dd6…`, no corpus document's `word/document.xml`, and `--report` read 236 verified /
-41 pass. All 8 re-measured in Google against the tree's build (release `p2w-att140-scan8-02jan`,
-suffix `att140scan8`, 8 of 8 scored): **244 verified | 49 pass | 195 fail | 0 refused**.
-
-**Two sub-agents.** `scan8-pass-by-silence`: the 8 image-only scans score 41/41 **by silence** — the
-source has no text layer, so the 18_displacement page loop never iterates and 33 of the 41 checks have
-no subject; the honest count is **41 measured + 8 unjudged**. `scan8-ocr-why-zero`: its own pod lacked
-tesserocr/tessdata; corrected here — the built .docx carries 336-494 chars of OCR text, the silence is
-the source, not the build.
-
-**How long**: claimed 09:31 UTC, reported 10:20 UTC — about 40 minutes (re-claimed 10:03 after
-another fixer released the slot).
