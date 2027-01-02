@@ -17789,3 +17789,7 @@
 {"t": 1798883410.1239104, "ist": "15:20:10", "ev": "release", "d": "fixer released"}
 {"t": 1798883410.15103, "ist": "15:20:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798883410.1734211, "ist": "15:20:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798884076.3349817, "ist": "15:31:16", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798884076.3662343, "ist": "15:31:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798884076.3955579, "ist": "15:31:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798884088.7415762, "ist": "15:31:28", "ev": "beat", "d": "re-claimed after another run released the slot; attempt 139 refuted and pushed, store restored to 244 verified / 49 clean"}

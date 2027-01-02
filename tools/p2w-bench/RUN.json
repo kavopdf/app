@@ -1,16 +1,13 @@
 {
- "agents": [
-  "18_dLO18-01-01",
-  "18_dSTAMPFAMILY-01-01"
- ],
- "attempts": 1,
- "class": "18_displacement",
- "docs_improved": 0,
- "ended": "15:20",
- "ended_ts": 1798883419.8078434,
+ "started_ts": 1798882315.8694592,
+ "started": "15:01",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "14:16",
- "started_ts": 1798879572.2558806
+ "needs_human": 0
 }
