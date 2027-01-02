@@ -376,3 +376,152 @@ if __name__ == "__main__":
         n = apply(p)
         print("%-50s paragraphs rewritten: %d" % (os.path.basename(p), n))
     sys.exit(rc)
+
+
+# ---------------------------------------------------------------------------
+# ATTEMPT 139, 2 Jan 2027 - THE ROW-DRIVING SUBSET OF THE EXACT-LINE-BOX PASS.
+#
+# Attempt 129 closed with this as the question it left: the pass measured at corpus scale
+# (attempts 117/118) is +18 checks / -10 documents, and the reason it is not landable is the
+# blast radius - it rewrites every text paragraph whose box sits below Google's floor, in 112
+# of 244 documents, including paragraphs whose box never touches anything.  What has never
+# been measured is the pass RESTRICTED TO THE PARAGRAPHS WHOSE BOX ACTUALLY DRIVES A ROW:
+#
+#   a table cell paragraph whose cell content (sum of before + max(line, floor)) is TALLER
+#   than the row's declared w:trHeight.
+#
+# That is the only place a hairline line box can move a run: a row is laid at
+# max(trHeight, tallest cell content), so a cell whose content is under the declaration can
+# grow its own box and move nothing, and a cell whose content is over it sets the row height
+# and moves everything below.  The transform is the same one (L' = F, before' = before -
+# (F - L), so before + line is carried to the twip and no renderer that honours w:line moves),
+# with ONE more guard: the paragraph must be able to pay its own surplus out of its own
+# w:before.  Tier 2 is never used here - the debt is not touched.
+#
+# DORMANT BY DEFAULT: P2W_LINEBOX_ROWD=1.  Unset, this file rewrites nothing.
+# ---------------------------------------------------------------------------
+
+ROWD_ENABLED = os.environ.get("P2W_LINEBOX_ROWD", "0") == "1"
+TR_OPEN_RE = re.compile(r'<w:tr[ >]|</w:tr>')
+TRH_RE = re.compile(r'<w:trHeight w:val="(\d+)"')
+TC_RE = re.compile(r'<w:tc>.*?</w:tc>', re.S)
+
+
+def rowd_enabled():
+    return os.environ.get("P2W_LINEBOX_ROWD", "0") == "1"
+
+
+def _tr_spans(xml):
+    """Balanced <w:tr>...</w:tr> spans, outermost only (a nested table's rows stay inside
+    their outer row and are skipped by the caller's guard)."""
+    out = []
+    depth = 0
+    start = None
+    for m in TR_OPEN_RE.finditer(xml):
+        if m.group(0) == "</w:tr>":
+            depth -= 1
+            if depth == 0 and start is not None:
+                out.append((start, m.end()))
+                start = None
+        else:
+            if depth == 0:
+                start = m.start()
+            depth += 1
+    return out
+
+
+def rowdrive_edits(xml):
+    """(start, end, new_paragraph_xml) for every cell paragraph whose box drives its row."""
+    edits = []
+    for ts, te in _tr_spans(xml):
+        tr = xml[ts:te]
+        hm = TRH_RE.search(tr)
+        if not hm:
+            continue
+        if "<w:tbl>" in tr:
+            # A nested table: the cell content model this pass reasons about is not the
+            # one the file carries here.  Left alone.
+            continue
+        trh = int(hm.group(1))
+        best_g = -1
+        best = []
+        for cm in TC_RE.finditer(tr):
+            tc = cm.group(0)
+            g = 0
+            plist = []
+            for pm in P_RE.finditer(tc):
+                body = pm.group(0)
+                lm = LN_RE.search(body)
+                if not lm:
+                    continue
+                if not TEXT_RE.search(body):
+                    continue
+                szs = [int(s) for s in SZ_RE.findall(body)]
+                if not szs:
+                    continue
+                F = floor_tw_face(face_of(body), max(szs))
+                if F is None:
+                    F = floor_tw(max(szs))
+                L = int(lm.group(1))
+                bm = BEFORE_RE.search(body)
+                before = int(bm.group(1)) if bm else 0
+                g += before + max(L, F)
+                if F > L:
+                    plist.append((ts + cm.start() + pm.start(), body, L, F, before))
+            if g > best_g:
+                best_g = g
+                best = plist
+        if best_g <= trh:
+            continue
+        for off, body, L, F, before in best:
+            surplus = F - L
+            if before < surplus:
+                continue
+            lm = LN_RE.search(body)
+            new = body[:lm.start(1)] + str(F) + body[lm.end(1):]
+            bm2 = BEFORE_RE.search(new)
+            if not bm2:
+                continue
+            new = new[:bm2.start(1)] + str(before - surplus) + new[bm2.end(1):]
+            edits.append((off, off + len(body), new))
+    return edits
+
+
+def transform_rowdrive(xml):
+    """Returns (new_xml, n_changed)."""
+    edits = rowdrive_edits(xml)
+    if not edits:
+        return xml, 0
+    edits.sort()
+    out = []
+    pos = 0
+    for s, e, new in edits:
+        if s < pos:            # overlapping edit: skip, never corrupt the XML
+            continue
+        out.append(xml[pos:s])
+        out.append(new)
+        pos = e
+    out.append(xml[pos:])
+    return "".join(out), len(edits)
+
+
+def apply_rowdrive(docx_path):
+    """Post-pass entry point for the row-driving subset.  Returns paragraphs rewritten."""
+    if not rowd_enabled():
+        return 0
+    try:
+        with open(docx_path, "rb") as f:
+            items = read_docx(f.read())
+        key = "word/document.xml"
+        if key not in items:
+            return 0
+        new, n = transform_rowdrive(items[key].decode("utf-8"))
+        if n:
+            items[key] = new.encode("utf-8")
+            write_docx(docx_path, items)
+        return n
+    except Exception as e:  # noqa: BLE001
+        import sys
+        sys.stderr.write("linebox rowdrive pass failed on %s: %s: %s\n"
+                         % (os.path.basename(docx_path), type(e).__name__, e))
+        return 0

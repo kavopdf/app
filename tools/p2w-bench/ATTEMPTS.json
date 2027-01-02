@@ -1174,6 +1174,18 @@
     "outcome": "reverted",
     "reason": "rungRepairs() asked of every table + only where the runged bucket is nearer the pitch (DocxWriter.java:132, :11516): 30 of 244 docx moved, LibreOffice 2 documents improved and 0 worse (insurance-policy-schedule 46/47 -> 47/47, gst-invoice-with-qr-code 43/47 -> 44/47), Google 0 improved and 1 worse (script-tamil-01 40/47 -> 39/47, gained 25_invisible_text) - refused, reverted",
     "total": 43
+   },
+   {
+    "at": "2027-01-02 15:22",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "attempt 138 (18_displacement): row-0 cell w:before cut (>=200 tw, content within 18 tw of "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 139 (2 Jan): THE ROW-DRIVING SUBSET OF THE EXACT-LINE-BOX PASS - attempt 129's open question, measured. Restricted the pass (L'=F, before'=before-(F-L), before+line conserved so LibreOffice is untouched) to cell paragraphs whose CELL CONTENT exceeds the row's declared w:trHeight: the only place a hairline box can drive a row. Predicate census on the tree's build: 45 of 244 documents, 250 paragraphs. Built as a post-pass (linebox.py P2W_LINEBOX_ROWD=1, apply_rowdrive), all 45 .docx published as release p2w-att139-rowdrive-02jan, measured in GOOGLE through gcheck.py --build-from /scratch/work/att139 (45 of 45 scored, 0 refused, suffix att139rd), XML well-formed on all 45 and sum(before+line) conserved to the twip. RESULT: Google clean 49 -> 49 (no document becomes clean), 2 documents GAIN a check (20_numbered_list_separate_column_txtpos 36->37 of 42, 23_line_pitch; script-gujarati-04 37->38 of 47, 59_shape_anchor) and 1 LOSES one (Account_Opening_Form_Fillable_filled 24->23 of 47, 46_text_crossing_rule). 42 of 45 unchanged. med_dy fell on 12 documents (price-list-right-aligned-amounts 15.8->10.3, 404_sudoku_grid 71.9->63.6, 41_coloured_headings 10.0->8.7, 80_gstin 33.0->27.8, 600_reviewed 96.4, 25_signature 9.8->7.9, legal-lineno 128.2->125.4) but n_out did NOT come inside its budget anywhere and 18_displacement's VERDICT DID NOT MOVE ON ANY DOCUMENT - the two check gains are other checks. WHY IT DID NOT LAND: NO DOCUMENT GETS WORSE (Account_Opening_Form), and it clears nothing. Store and corpus restored to HEAD: 244 verified, 49 clean, refused 0/0. The pass is dormant in linebox.py (P2W_LINEBOX_ROWD default 0). A floor of >=200 tw of surplus saved would drop the one loser and keep both gainers (17 documents, 2 checks gained, 0 lost) - measured but NOT landed: it advances no document to clean and changes 17 documents' bytes for no clean count.",
+    "total": 244
    }
   ],
   "last": "02 Jan 15:07",
@@ -1181,6 +1193,7 @@
   "last_engine": "66af696a8",
   "last_moved": 30,
   "last_moved_from": "proxy",
+  "last_reason": null,
   "last_total": 43,
   "outcomes": [
    "lead",
@@ -1442,8 +1455,7 @@
   "state": "open",
   "status": "PARKED",
   "suspect": 17,
-  "why": "re-opened 2027-01-01T18:50Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2027-01-01T17:35Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T19:00Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T18:59Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)",
-  "last_reason": null
+  "why": "re-opened 2027-01-01T18:50Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2027-01-01T17:35Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T19:00Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T18:59Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
