@@ -1,32 +1,6 @@
 [
  {
   "agents": [
-   "18_dA-04",
-   "18_dB-04"
-  ],
-  "attempts": 2,
-  "class": "18_displacement",
-  "counted": [
-   [
-    "18_displacement",
-    18
-   ]
-  ],
-  "docs_improved": 18,
-  "ended": "(never)",
-  "ended_ts": 1798567443.1006064,
-  "kept": 1,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "22:59",
-  "started_ts": 1798565349.9314504,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 34.9,
-  "produced_nothing": false
- },
- {
-  "agents": [
    "364A-01",
    "364B-01"
   ],
@@ -1210,6 +1184,27 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 20.0,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_dtopgap-reserve-01",
+   "18_dnorpr-inherit-01"
+  ],
+  "attempts": 1,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "07:36",
+  "ended_ts": 1798855602.9434783,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "07:00",
+  "started_ts": 1798853424.1237023,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 36.3,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
