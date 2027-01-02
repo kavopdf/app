@@ -1,22 +1,13 @@
 {
- "agents": [
-  "18_dmarksheetbefore-01",
-  "18_dheaderbefore-01"
- ],
- "attempts": 2,
- "class": "18_displacement",
- "counted": [
-  [
-   "18_displacement",
-   7
-  ]
- ],
- "docs_improved": 7,
- "ended": "11:55",
- "ended_ts": 1798871120.884916,
- "kept": 1,
- "needs_human": 0,
+ "started_ts": 1798875051.628589,
+ "started": "13:00",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "09:59",
- "started_ts": 1798864171.1562164
+ "needs_human": 0
 }
