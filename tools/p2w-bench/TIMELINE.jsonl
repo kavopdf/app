@@ -17281,3 +17281,19 @@
 {"t": 1798853743.77448, "ist": "07:05:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798855051.2284622, "ist": "07:27:31", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798855082.5990822, "ist": "07:28:02", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798855092.837018, "ist": "07:28:12", "ev": "attempt", "d": "18_displacement -> reverted"}
+{"t": 1798855092.8616414, "ist": "07:28:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798855092.883748, "ist": "07:28:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798855102.3108373, "ist": "07:28:22", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798855182.7934666, "ist": "07:29:42", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798855182.8167086, "ist": "07:29:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798855196.6135862, "ist": "07:29:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798855196.6470273, "ist": "07:29:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798855206.2033634, "ist": "07:30:06", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798855206.2365768, "ist": "07:30:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798855321.2381449, "ist": "07:32:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798855348.626774, "ist": "07:32:28", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798855444.0965197, "ist": "07:34:04", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798855471.3025448, "ist": "07:34:31", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798855476.722305, "ist": "07:34:36", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798855503.7098942, "ist": "07:35:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

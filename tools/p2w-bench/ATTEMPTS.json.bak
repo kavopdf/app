@@ -999,18 +999,6 @@
   "first_seen": null,
   "history": [
    {
-    "at": "2027-01-01 08:57",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "fixer: 18_displacement attempt 104 KEPT - the pitch-exact face box under a drift-chain sco"
-    },
-    "completed": 2,
-    "moved": 11,
-    "outcome": "reverted",
-    "reason": "attempt 112 (1 Jan, this run): THE TABLE SPACER'S REMAINDER IN AN AUTO LINE, NOT AN EXACT ONE. Measured in Google first on a synthetic probe (release p2w-probe-spacerauto-01jan, tools/p2w-bench/probe-spacer-auto.py): an EXACT line is charged max(2.65 pt, 2.29 x declared) - the 2.65 pt floor IS the excess - and an AUTO line is charged (w:line/240) x 2.65 pt with NO floor (w:line=21 -> 0.22 pt measured, 0.232 predicted). LibreOffice ignores w:line under lineRule=auto and lays the natural box, 1.35 pt for the sz=2 spacer paragraph (measured on the probe and on 362_price_list_dense's own spacer). So the spacer is emitted w:before = spacerTw - 27, w:line = 27, w:lineRule=auto: LO lays before+1.35 = spacerTw to the twip (neutral by construction) and Google lays spacerTw - 1.05 instead of spacerTw + 2.54, with before+line still = spacerTw so spacingTw() and the page sum do not move (the failure attempt 111 died on). Engine b4d08bdae029e243, 244/244 converted, 131 of 244 word/document.xml moved, ALL 131 measured in Google (release p2w-att112-spacerauto-01jan, suffix att112spacer, 4 chunks, 244/244 verified): Google clean 46 -> 48, refused 0 -> 0, LibreOffice 80 unchanged. GAINED 362_price_list_dense 41/42 -> 42/42 and 68_journal_wide_table_spanning 40/42 -> 42/42; 11 documents gained a check; 0 lost clean. BUT 22 documents lost ONE check - 21 of them 59_shape_anchor - and regress.py --check REFUSED it. The rock is the shape anchor: every loser carries drawings (306 95, 314 79, 322 77, 325 74, 326 88, 342 37, 344 58, 374 24, 375 456, 390 400), the gainers carry 0 and 14; this is the same rock attempts 90 and 99 hit from a different construct. The one narrowing the data supports is zero drawings, which keeps 362_price_list_dense alone (+1 clean) - not built, one document for a full cycle. Reverted: DocxWriter.java and both stores restored from git, engine 0bb317f05f7da4c8 rebuilt, 244/244 reconverted, gverify --report 244 verified / 46 clean / 0 refused, regress.py --check PASS.",
-    "total": null
-   },
-   {
     "at": "2027-01-01 10:43",
     "changed": {
      "files": [],
@@ -1183,14 +1171,26 @@
     "outcome": "reverted",
     "reason": "attempt 130 (2 Jan, this run): the laidTw law corrected to the border-aware nearest bucket (laidTw(d,rule)=round(d/15)*15+2*rule; the +1 bucket is the table's insideH sz=3 rule, refuted by a borderless probe table and by 41_coloured_headings' stored dy falling 0.70 pt/row). Built, corpus converted 244/244, 63 word/document.xml moved (12 of the 44 solo-18). MEASURED IN GOOGLE on two real renders, before and after: 365_recipe_card 18_displacement med_dy 1.2->6.1 n_out 17->40 worst 17.4->25.0; 41_coloured_headings_white_bg med_dy 10.0->19.8 worst 15.0->33.5 and GAINED 23_line_pitch. Both worse, 0 cleared. regress.py --check REFUSED (63 unmeasured + 50_invoice_coloured_total_row w:before-any 53 vs 52). REVERTED; corpus reconverted on 67b6838169db6e7a and both documents re-rendered and re-collected on the reverted bytes (365 1.2/17, 41 10.0/29). WHY: the rung's 0.75 pt/row was COMPENSATING the unattributed +10..+20 pt offset; making the row law exact without fixing the offset moved both documents the wrong way.",
     "total": null
+   },
+   {
+    "at": "2027-01-02 06:14",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer 01 Jan: attempt 125 KEPT - the negative-shift pitch-exact face box under a 9 pt size"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "attempt 131: the empty exact-line table spacer laid as an auto line, hand-applied to 303_discharge_summary (before=200/line=27 auto) and rendered in Google (release p2w-sp303-02jan, Drive copy 13XyiUOOgNwkOOeBNtyNLvZNQ-frYZDb2NchbAoSlhAY): med_dy 15.0 -> 9.5, worst_dy 15.65 -> 10.2, n_out 37 -> 37, 18_displacement still FAIL, 46/47 checks pass, no check lost. NOT LANDED: no clean gain on 303, and the unscoped arm costs 22 documents 59_shape_anchor (attempt 112).",
+    "total": 44
    }
   ],
-  "last": "02 Jan 05:32",
+  "last": "02 Jan 06:14",
   "last_attempt": "2027-01-01T23:00Z",
   "last_engine": "749a18cfc",
-  "last_moved": 0,
-  "last_moved_from": "proxy",
-  "last_total": 244,
+  "last_moved": 1,
+  "last_moved_from": "google",
+  "last_total": 44,
   "outcomes": [
    "lead",
    "error",
@@ -1323,6 +1323,7 @@
    "lead",
    "lead",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
@@ -1330,7 +1331,7 @@
   "pending_moved": 10,
   "ratchet_at": "29 Dec 20:34",
   "ratchet_docs": 0,
-  "reason": "attempt 130 (2 Jan, this run): the laidTw law corrected to the border-aware nearest bucket (laidTw(d,rule)=round(d/15)*15+2*rule; the +1 bucket is the table's insideH sz=3 rule, refuted by a borderless probe table and by 41_coloured_headings' stored dy falling 0.70 pt/row). Built, corpus converted 244/244, 63 word/document.xml moved (12 of the 44 solo-18). MEASURED IN GOOGLE on two real renders, before and after: 365_recipe_card 18_displacement med_dy 1.2->6.1 n_out 17->40 worst 17.4->25.0; 41_coloured_headings_white_bg med_dy 10.0->19.8 worst 15.0->33.5 and GAINED 23_line_pitch. Both worse, 0 cleared. regress.py --check REFUSED (63 unmeasured + 50_invoice_coloured_total_row w:before-any 53 vs 52). REVERTED; corpus reconverted on 67b6838169db6e7a and both documents re-rendered and re-collected on the reverted bytes (365 1.2/17, 41 10.0/29). WHY: the rung's 0.75 pt/row was COMPENSATING the unattributed +10..+20 pt offset; making the row law exact without fixing the offset moved both documents the wrong way.",
+  "reason": "attempt 131: the empty exact-line table spacer laid as an auto line, hand-applied to 303_discharge_summary (before=200/line=27 auto) and rendered in Google (release p2w-sp303-02jan, Drive copy 13XyiUOOgNwkOOeBNtyNLvZNQ-frYZDb2NchbAoSlhAY): med_dy 15.0 -> 9.5, worst_dy 15.65 -> 10.2, n_out 37 -> 37, 18_displacement still FAIL, 46/47 checks pass, no check lost. NOT LANDED: no clean gain on 303, and the unscoped arm costs 22 documents 59_shape_anchor (attempt 112).",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1430,14 +1431,15 @@
    "attempt 126 (2 Jan, this run): DIAGNOSIS ONLY, two sub-agent measurements, no engine change. (A) GOOGLE HONOURS w:line UNDER lineRule=auto: measured on a Google render (Drive upload -> convert -> PDF export -> PyMuPDF baselines), pitch = (w:line/240) x r_face x size, ratio 1.00000 at 7 w:line values x 2 faces x 2 sizes (DejaVuSans->Verdana 11 pt: 13.3687 pt at 240 -> 14.0928 at 253; Arial 12.6489 -> 13.3341). The engine comment 'Google IGNORES w:line' is true only under lineRule=exact. LibreOffice: pitch = (floor(w:line*100/240)/100) x base. Consequence: the Google(1.2153)/LO(1.1641) box gap CANNOT be closed with w:line - (L/240)*r_g > pct*r_lo for every L, so the pitch-exact face box can be LO-cheaper but never LO-free; the attempt-124 refusal stands. (B) On the 44 solo 18_displacement documents, spacer charge alone clears 0 of 44, face-box drift alone clears 0 of 44, both together clear 2 (303_discharge_summary 15.0 = 7.90+7.90; 370_offer_letter 9.1 = 7.33+2.17); the drift is exactly zero on 32 of 44 (Arial/TNR/Courier). Both levers have separate measured scopes that each exclude 303 (face box: tallest sz <= 9 pt; spacer auto line: no drawing). NOT LANDED: no engine change was built this run. Findings: FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md, FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md",
    "attempt 127 (2 Jan, this run): DIAGNOSIS ONLY, two sub-agent measurements, no engine change. (A) THE EXACT-LINE FAMILY DECOMPOSED on the two uniform-offset solo-18 documents. Google ignores w:lineRule=exact: a paragraph WITH runs is laid at r_face x size (Arial 1.1499) and an EMPTY one at max(2.65, 2.29 x declared). balance-sheet-two-columns-of-figures 13.44 pt = pre-table spacer w:line=76 exact (declared 3.80, Google 8.95) +5.15, between-tables spacer w:line=1 +2.60, header-cell hairline +0.96, data-cell hairlines +1.17, residual +3.91; the four flow paragraphs above the table are the four runs still INSIDE tolerance, so the page top and the flow before's are right. table-with-merged-cells 15.50 pt = hairline cell box w:line=10 exact at 7.0 pt (Google lays 8.05 vs declared 0.50) +7.56, spacer +6.39, row border +1.25. (B) THE CEILING OF THE WHOLE FAMILY over the 44 solo-18 documents: modelling all three terms (empty exact spacer, exact paragraph with runs, auto-line face drift) and removing ALL of them clears exactly 1 - 303_discharge_summary, by 0.48 pt. Corpus total of the three terms 636.6 pt (a 328.9, b 240.6, c 67.2) against displacements of 100-566 pt; the residual stored-dy-minus-charge is above tolerance on 32 of the 44. Nearest miss 41_coloured_headings_white_bg (3 runs left out against a budget of 2, three over-corrected to -4.5 pt). So no further spacer/cell-box/face-box arm can clear this class at scale: the residual is a Google TABLE-ROW-PITCH law nobody has measured (merged-cells advances 38.05 pt/row at a source pitch of 36.8 with trHeight 18 and content 11.9 - not one of the three terms). NOT LANDED: no engine change was built this run. Findings: FINDINGS/02JAN-EXACT-LINE-FAMILY-IS-THE-OVERCHARGE-UNIFORM-OFFSET-DECOMPOSED-02JAN-agent.md, FINDINGS/02JAN-EXACT-LINE-LEVER-CEILING-IS-1-OF-44-RESIDUAL-IS-TABLE-ROW-PITCH-02JAN-agent.md",
    "attempt 128 (2 Jan, this run): DIAGNOSIS ONLY, two sub-agent measurements, no engine change. (A) THE GOOGLE ROW-STAIRCASE CEILING IS 0 OF 44 per-row: laidTw(d) excess is 449.6 pt over 648 rows (36% of mean |dy|) but removing it per row clears none (1 by whole-document subtraction, 3 sign-aware, all upper bounds); Pearson(excess,med_dy)=0.12. (B) THE RESIDUAL IS A CONSTANT PAGE OFFSET (+5.5 pt median) PLUS A PAGE-FOOT TRAILING BLOCK (-83 to -192 pt), AND THE HUGE TAIL IS A MATCHER ARTIFACT: verify_google.py _match pairs a source run to the NEAREST unused render run of the same text, greedily, so a cell value repeated every row reports dy wrapped by whole row pitches (341_shipping_manifest INNSA 328.3 = 29.3 + 23 x 13.00). NEXT RUN: test a monotone y-ordered optimal assignment in _match on these documents.",
-   "attempt 130 (2 Jan, this run): the laidTw law corrected to the border-aware nearest bucket (laidTw(d,rule)=round(d/15)*15+2*rule; the +1 bucket is the table's insideH sz=3 rule, refuted by a borderless probe table and by 41_coloured_headings' stored dy falling 0.70 pt/row). Built, corpus converted 244/244, 63 word/document.xml moved (12 of the 44 solo-18). MEASURED IN GOOGLE on two real renders, before and after: 365_recipe_card 18_displacement med_dy 1.2->6.1 n_out 17->40 worst 17.4->25.0; 41_coloured_headings_white_bg med_dy 10.0->19.8 worst 15.0->33.5 and GAINED 23_line_pitch. Both worse, 0 cleared. regress.py --check REFUSED (63 unmeasured + 50_invoice_coloured_total_row w:before-any 53 vs 52). REVERTED; corpus reconverted on 67b6838169db6e7a and both documents re-rendered and re-collected on the reverted bytes (365 1.2/17, 41 10.0/29). WHY: the rung's 0.75 pt/row was COMPENSATING the unattributed +10..+20 pt offset; making the row law exact without fixing the offset moved both documents the wrong way."
+   "attempt 130 (2 Jan, this run): the laidTw law corrected to the border-aware nearest bucket (laidTw(d,rule)=round(d/15)*15+2*rule; the +1 bucket is the table's insideH sz=3 rule, refuted by a borderless probe table and by 41_coloured_headings' stored dy falling 0.70 pt/row). Built, corpus converted 244/244, 63 word/document.xml moved (12 of the 44 solo-18). MEASURED IN GOOGLE on two real renders, before and after: 365_recipe_card 18_displacement med_dy 1.2->6.1 n_out 17->40 worst 17.4->25.0; 41_coloured_headings_white_bg med_dy 10.0->19.8 worst 15.0->33.5 and GAINED 23_line_pitch. Both worse, 0 cleared. regress.py --check REFUSED (63 unmeasured + 50_invoice_coloured_total_row w:before-any 53 vs 52). REVERTED; corpus reconverted on 67b6838169db6e7a and both documents re-rendered and re-collected on the reverted bytes (365 1.2/17, 41 10.0/29). WHY: the rung's 0.75 pt/row was COMPENSATING the unattributed +10..+20 pt offset; making the row law exact without fixing the offset moved both documents the wrong way.",
+   "attempt 131: the empty exact-line table spacer laid as an auto line, hand-applied to 303_discharge_summary (before=200/line=27 auto) and rendered in Google (release p2w-sp303-02jan, Drive copy 13XyiUOOgNwkOOeBNtyNLvZNQ-frYZDb2NchbAoSlhAY): med_dy 15.0 -> 9.5, worst_dy 15.65 -> 10.2, n_out 37 -> 37, 18_displacement still FAIL, 46/47 checks pass, no check lost. NOT LANDED: no clean gain on 303, and the unscoped arm costs 22 documents 59_shape_anchor (attempt 112)."
   ],
   "requeues": 0,
   "reset_at": "2027-01-01T18:50Z",
   "skipped_at": "31 Dec 21:42",
   "state": "open",
   "status": "PARKED",
-  "suspect": 12,
+  "suspect": 13,
   "why": "re-opened 2027-01-01T18:50Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2027-01-01T17:35Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T19:00Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T18:59Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {

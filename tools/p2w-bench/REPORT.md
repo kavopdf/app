@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-02 05:54
+# Fixer report - 2027-01-02 07:00
 
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 05:54 → running IST · 26 min**
+**02 Jan 2027 · slot 07:00 → running IST · 34 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 49 min |
+| Age of that measurement | 122 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_d303-decomp-0, 18_dclean-vs-sol - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (133 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (134 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
@@ -47,9 +47,48 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 06:14 | **reverted** | 1/44 | attempt 131: the empty exact-line table spacer laid as an auto line, hand-applied to 303_discharge_summary (before=200/line=27 auto) and rendered in Google (release p2w-sp303-02jan, Drive copy 13XyiUOOgNwkOOeBNtyNLvZNQ-frYZDb2NchbAoSlhAY): med_dy 15.0 -> 9.5, worst_dy 15.65 -> 10.2, n_out 37 -> 37,  |
+| 07:28 | **reverted** | 0/None | attempt 132 (2 Jan, this run): TWO NEW CONSTRUCTS PROPOSED AND BOTH REFUTED BY MEASUREMENT, no engine change built. (A) THE PAGE-TOP ASCENT RESERVE: I read report-2col-table-spanning-both-columns' Google render (stored dy -5.09 on a 20 pt title) as Google placing the first baseline 0.773 em below th |
 
 ## Why nothing moved, in this run's own words
+
+> Stage C, class `18_displacement`. Google refused 0 of 244 and LibreOffice refused 0 of 244, the
+> snapshot is CLEAR, and 44 documents fail `18_displacement` and nothing else. Google clean 48 of 244,
+> LibreOffice clean 81 of 244.
+>
+> **Nothing landed, and that is the honest headline.** One attempt was recorded (attempt 132) and it
+> landed no patch, because the two constructs I proposed were refuted by measurement before any engine
+> change was built. Reading code is not an attempt, and building a patch the measurement already
+> refutes is not work.
+>
+> **Construct A — the page-top ascent reserve, refuted.** I read `report-2col-table-spanning-both-columns`'s
+> stored Google displacement (a 20 pt title at dy −5.09, first-paragraph sz 12 pt, pgMar top 38.15 pt)
+> as Google placing the first baseline 0.773 em below the pgMar top while the engine reserves a full
+> 1.15 em auto line box. That model cleared 2 of 44. The sub-agent measured the reserve over 84
+> documents (44 solo + 40 clean): the source's first baseline sits 1.138–1.143 em below pgMar top on
+> both sides, the engine's own 1.15 em reproduces the source baseline to within 0.4 pt on 33 of 44
+> solo and 29 of 40 clean documents, and 0.773 was that one document's own 5.09 pt displacement
+> restated as a font metric. Shifting down by delta clears 0 of 44 and puts 15 of 40 measurable clean
+> documents at risk. Not built.
+>
+> **Construct B — the rPr-less run in an auto-line paragraph, a wash.** `365_recipe_card`'s
+> numbered-list METHOD paragraphs carry a run with no `w:rPr`, so it inherits `docDefaults w:sz 22`
+> (11 pt) while the paragraph is sz 17 (8.5 pt); Google lays the line at 11 × 1.1499 = 12.65 pt
+> against the engine's 9.77 (measured 12.66 pt/line against a source 11.47 on the real render). The
+> sub-agent censused it at 30 of 244 documents / 55 paragraphs, of which only 15 paragraphs in 9
+> documents carry text (the rest are floating anchors that lay no line box). Recomputing the stored
+> verdicts: 0 of 244 verdicts change, `365_recipe_card` goes 17 → 6 out against a budget of 3 and
+> still fails, the one touched clean document stays clean, and the repair over-corrects the other way
+> (the engine's `w:before` was solved against the 9.77 box it thought it had). A wash. Not built.
+>
+> **What is left on the class.** The exact-line family ceiling is 1 of 44 (attempt 127), the row
+> staircase ceiling is 0 of 44 per row (attempt 128), the w:trHeight law correction was refuted in
+> Google (attempt 130), the auto table spacer clears nothing (attempt 131), and this run's two new
+> constructs are refuted above. The two terms still open and unattributed are the +10..+20 pt
+> whole-page offset acquired below line 1 and Google's table-row pitch law. The stored `out_runs`
+> list is capped at 40 runs, which is why 30 of the 44 cannot be decided from the store at all —
+> lifting that cap for the 44 is the cheapest unblock available to the next run.
+
+### The run before this one said
 
 > No engine patch landed this run, and that is the honest headline. Google 48 of 244, LibreOffice 81 of
 > 244, refused 0 of 244 on both renderers, snapshot CLEAR, 44 documents still one check from clean.
@@ -86,6 +125,8 @@
 > 303 shift from a real render (finding committed), one separated the clean 48 from the solo-18 44 on
 > docx-visible features (finding committed).
 
+Accounts share 20% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -101,19 +142,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_d303-decomp-01` | where is the +15 pt shift on 303_discharge_summary a | 06:20 | - | - |
-| `18_dclean-vs-solo18-01` | what separates the 48 clean documents from the 44 so | 06:20 | - | - |
+| `18_dtopgap-reserve-01` | is the page-top ascent reserve (pgMar top vs source  | 07:29 | - | - |
+| `18_dnorpr-inherit-01` | does a run with no w:rPr in an auto-line paragraph ( | 07:30 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:54 → running · 26 min |
+| Slot window | 07:00 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 38 |
-| Longest silence | **13.5 min** — from 05:58:12, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **19 min of 25 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 46 |
+| Longest silence | **21.8 min** — from 07:05:43, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **21 min of 29 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -121,10 +162,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#####` |
-| fix - diagnose and change the engine | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **12 min** | `############` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `#####` |
+| fix - diagnose and change the engine | **21 min** | `###############` |
+| record - attempt, handoff, class rows | **2 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
