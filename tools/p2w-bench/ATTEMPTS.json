@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 121,
+  "attempts": 122,
   "first_seen": null,
   "history": [
    {
@@ -1188,10 +1188,15 @@
     "at": "2027-01-02 08:41",
     "outcome": "reverted",
     "reason": "attempt 133 (2 Jan, fixer run 08:16): DIAGNOSIS ONLY, two sub-agent measurements, no engine change built - BOTH NEGATIVE. (A) THE ENGINE'S DECLARED LAYOUT IS ALREADY AT THE SOURCE POSITION: walked word/document.xml of all 44 solo-18 documents (42 of 44 docxml hashes equal the stored verdict's), declared baseline y (pgMar top + w:before + exact box w:line/20 baseline 0.8xbox, auto box w:line/240*1.15*size baseline 0.936*size, row height max(w:trHeight, tallest cell)) against the source PDF span origin[1], 3368 matched runs: pooled median (declared - source) = -1.72 pt, IQR -3.05..0.00, 24 of 44 within +-2 pt, corr with the stored Google med_dy +0.18, against Google's stored med_dy median +10.95 pt on the same 44. So the ~+11 pt displacement is GOOGLE-ONLY - a docx-side pitch fix would move the wrong thing. One exception: table-with-merged-cells, declared +14.28 pt (Google +15.5). (B) GOOGLE DOES NOT HONOUR w:trHeight hRule=exact: synthetic probe rendered through Drive (2 docs, 32 rows, bordered and borderless): laid pt = max(round(trHeight_tw/15)*15/20, content_pt) + 0.75 if the row carries borders, IDENTICAL for exact and atLeast at every value (to 0.0001 pt); a Google Doc round-tripped back to .docx shows Google rewriting all 16 w:hRule=exact to atLeast - its model has no exact-row state; a row declared below its content is not clipped. So the hRule=exact arm the 27 Nov note points at is not available and the +0.75 pt border charge is unavoidable in Google. It also CONFIRMS the engine's laidTw(d)=(round(d/15)+1)*15 for bordered rows - attempt 130's border-aware correction went the wrong way, which explains 365_recipe_card 1.2->6.1. 0 of 44 would clear on either. Findings: FINDINGS/18_ddeclared-vs-source-01-DECLARED-LAYOUT-IS-AT-THE-SOURCE-THE-DRIFT-IS-GOOGLE-ONLY-02JAN-agent.md and FINDINGS/18_dtrheight-exact-01-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md. Google clean 48 of 244, LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. Two sub-agents deployed."
+   },
+   {
+    "at": "2027-01-02 09:43",
+    "outcome": "reverted",
+    "reason": "attempt 135 (2 Jan): the spacer-auto construct's document scope widened from 'no drawing' to 'anchored shapes <= 2 AND spacer gap > 200 tw' - the 44 solo-18 documents all carry a w:drawing, so the landed arm never fired on the class. 7 of 244 word/document.xml moved (25_signature_block, 40_devanagari, 72_bank_statement, 73_marksheet, itr-computation, table-with-no-header-row, text-held-twice), measured in Google AND LibreOffice via gone.py (release p2w-att135b-02jan, suffix att135b): 73_marksheet n_out 54 -> 6 (budget 4, two runs from CLEAN, med_dy 4.1 -> 0.3), table-with-no-header-row 196 -> 180, 72_bank 73 -> 68, itr 114 -> 108, 25_signature 26 -> 24, text-held 43 -> 43, 40_devanagari 50 -> 50; 0 checks lost, gate says 'docx: no document got worse'. A first build without the gap floor cost 74_balance_sheet (44 -> 45) and report-2col (19 -> 38) - that is what set the 200 tw floor. NOT LANDED: regress.py --check refuses an engine change until the docx table is re-measured on the new engine (rank.py needs the full-corpus LO render, dist2 empty on this cold pod); patch saved at PATCHES/ATT135-SPACER-AUTO-WIDENED-ANCHORS-LE2-GAP200-02JAN.patch, tree reverted to HEAD. Finding: FINDINGS/02JAN-ATT135-SPACER-AUTO-SCOPE-WIDENED-5-DOCS-IMPROVE-73-NOUT-54-TO-6-GATE-NEEDS-FULL-REMEASURE-02JAN-fixer.md"
    }
   ],
   "last": "02 Jan 07:28",
-  "last_attempt": "2027-01-02T03:11Z",
+  "last_attempt": "2027-01-02T04:13Z",
   "last_engine": "749a18cfc",
   "last_moved": 1,
   "last_moved_from": "google",
@@ -1327,6 +1332,7 @@
    "reverted",
    "lead",
    "lead",
+   "reverted",
    "reverted",
    "reverted",
    "reverted",

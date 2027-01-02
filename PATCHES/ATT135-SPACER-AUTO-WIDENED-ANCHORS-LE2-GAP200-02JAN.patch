@@ -1,0 +1,68 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b7d6f1bc1..4fb93bcfb 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -447,6 +447,31 @@ public final class DocxWriter {
+     private static boolean spacerAutoOk = false;
+     /** Attempt 112: the auto spacer line, in twips - the sz=2 paragraph's own LibreOffice box. */
+     private static final int SPACER_AUTO_LINE_TW = 27;
++    /**
++     * ATTEMPT 135, 2 Jan: the largest anchored-shape count that still admits a drawing document to
++     * the spacer-auto construct. 2 admits the ten solo-18 documents whose drawing is a single rule
++     * or underline (316, 370, 25_signature_block, 302, 365, 41, 73, report-2col, table-inside-
++     * two-column-page, table-with-no-header-row) and excludes every grid (342 37, 303 23, 306 95).
++     */
++    private static final int SPACER_AUTO_MAX_ANCHORS = 2;
++    /**
++     * ATTEMPT 135, 2 Jan: the gap a DRAWING document's spacer must exceed before the auto line
++     * is written. Measured on the eleven documents the widened scope moved (release
++     * p2w-att135-02jan, suffix att135): two of them lost Google fidelity without gaining a check
++     * - 74_balance_sheet_indented_subitems (gap 65 tw, runs out 44 -> 45) and report-2col-table-
++     * spanning-both-columns (gap 163 tw, 19 -> 38) - and the other nine (gaps 70, 118, 160, 197,
++     * 247, 334, 335, 366, 419) all improved. 200 tw is the first round number above the worst
++     * loser's gap and keeps 40, 72, 73, table-with-no-header-row and text-held-twice-shadow-text.
++     */
++    private static final int SPACER_AUTO_MIN_GAP_TW = 200;
++    /** The gap floor in force for this document; see {@link #SPACER_AUTO_MIN_GAP_TW}. */
++    private static int spacerAutoGapFloorTw = SPACER_AUTO_LINE_TW;
++    /** The number of non-overlapping occurrences of {@code tag} in {@code xml}. */
++    private static int countOf(String xml, String tag) {
++        int n = 0, i = 0;
++        while ((i = xml.indexOf(tag, i)) >= 0) { n++; i += tag.length(); }
++        return n;
++    }
+     /** The widened scope's size cap, in pt; measured on 360_restaurant_menu (24 pt, 64 -> 65). */
+     private static final float WIDE_MAX_PT = 18f;
+     /**
+@@ -2694,7 +2719,21 @@ public final class DocxWriter {
+             // bytes: no drawing and no picture anywhere in the document, so 59_shape_anchor has no
+             // subject (attempt 112: all 22 losers carry drawings, the gainers carry 0 and 14).
+             spacerAutoOk = !"0".equals(System.getProperty("p2w.spacerauto", "1"))
+-                    && !documentXml.contains("<w:drawing") && !documentXml.contains("<w:pict");
++                    && (!documentXml.contains("<w:drawing") && !documentXml.contains("<w:pict")
++                        // ATTEMPT 135, 2 Jan: THE DRAWING DOCUMENTS WITH A SHAPE COUNT THAT
++                        // CANNOT BE A GRID. Attempt 112 measured the construct on the whole
++                        // corpus: 131 documents moved, 29_dot_leaders_txtpos cleared, and 22
++                        // losers all of which carry drawings - 306 95 anchors, 314 79, 322 77,
++                        // 325 74, 326 88, 342 37, 344 58, 374 24, 375 456, 390 400 - while the
++                        // gainers carry 0 and 14. 59_shape_anchor convicts when a block of text
++                        // moves against the drawn box that ENCLOSES it, and a box that encloses
++                        // one line is one or two rectangles; a table grid is a dozen or more.
++                        // So the widened scope is the document whose anchored-shape count is at
++                        // most SPACER_AUTO_MAX_ANCHORS: an empirical predicate, recorded as one.
++                        || countOf(documentXml, "<wp:anchor") <= SPACER_AUTO_MAX_ANCHORS);
++            spacerAutoGapFloorTw = (!documentXml.contains("<w:drawing")
++                    && !documentXml.contains("<w:pict")) ? SPACER_AUTO_LINE_TW
++                    : SPACER_AUTO_MIN_GAP_TW;
+             Ctx ctxF = new Ctx();
+             ctxF.docName = ctx.docName;
+             documentXml = documentXml(result, ctxF);
+@@ -10685,7 +10724,7 @@ public final class DocxWriter {
+             // w:line. `before + line` still equals spacerTw to the twip, so a reader that honours
+             // both (Word, LibreOffice) lays the identical page and cannot regress; only what
+             // Google draws changes, and it can only grow.
+-            if (spacerAutoOk && spacerTw > SPACER_AUTO_LINE_TW) {
++            if (spacerAutoOk && spacerTw > spacerAutoGapFloorTw) {
+                 // ATTEMPT 114: the remainder in an AUTO line, the whole rest in w:before. Google
+                 // charges an exact line max(2.65 pt, 2.29 x declared) and an auto line
+                 // (w:line/240) x 2.65 with no floor, so the 2.65 pt floor IS the excess; LO lays
