@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 04:59 → running IST · 37 min**
+**02 Jan 2027 · slot 04:59 → 05:39 IST · 40 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 5 min |
+| Age of that measurement | 8 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,9 +27,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dd365-render-, 18_ddbefore-trhe - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (132 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (133 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
@@ -119,12 +119,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:59 → running · 37 min |
+| Slot window | 04:59 → 05:39 · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 84 |
+| Tool beats | 91 |
 | Longest silence | **11.1 min** — from 05:06:35, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **22 min of 36 = 62%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 6 |
+| Time with no tool call | **25 min of 40 = 63%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -132,10 +132,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
 | build - compiling the engine | **15 min** | `#########` |
 | fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `######` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
@@ -149,9 +149,9 @@
 
 ## Next run
 
-**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 105 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
+**Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 104 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Stage C, class 18_displacement. The exact-line lever family is now MEASURED TO ITS CEILING: removing all of it clears 1 of the 44 solo docs (303_discharge_summary). Do NOT build another spacer/cell-box/face-box arm - the ceiling is proved in FINDINGS/02JAN-EXACT-LINE-LEVER-CEILING-IS-1-OF-44-RESIDUAL-IS-TABLE-ROW-PITCH-02JAN-agent.md. The residual on the table documents is a Google TABLE-ROW-PITCH law: merged-cells advances 38.05 pt/row against a source pitch of 36.8 with trHeight 18 and content 11.9, and none of the three exact-line terms explains it. Measure that law with a probe before building anything.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Stage C, class 18_displacement. Google 48 / LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. THE w:trHeight LAW IS NOW MEASURED AND THE ENGINE'S IS WRONG: Google lays round(d/15)*15 (nearest), the +1 bucket the engine's laidTw() carries is the table's insideH sz=3 rule (15 tw). Correcting it was attempt 130 - built, 63 docx moved, 12 of the 44 solo-18 - and REFUTED in Google on two real renders (365_recipe_card med_dy 1.2->6.1 n_out 17->40; 41_coloured_headings_white_bg med_dy 10.0->19.8 worst 15.0->33.5 and gained 23_line_pitch). The rung's 0.75 pt/row was COMPENSATING an unattributed offset - do NOT retry the row law alone. w:before IS honoured 1:1 at every value 1..300 tw (synthetic probe), so 365_recipe_card's 35-tw before that the real render did not apply has another cause and is still open. The real render of 365_recipe_card is fully decomposed in FINDINGS/18_d365-render-01: +4.18 pt/step = 2x(11pt space run x 1.1499) + 7.808 (155 tw before); the ingredient block is the engine's own declaration 14.0 against a 15.0 source pitch. Next: name and fix the +10..+20 pt offset (constant-offset decomposition could not attribute it to any docx-visible quantity) BEFORE any further row/spacer arm.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

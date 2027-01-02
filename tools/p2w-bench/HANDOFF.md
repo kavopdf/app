@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 05:38 |
-| ended | still running |
-| how it ended | - |
+| ended | 05:39 |
+| how it ended | released |
 | plan | measure the unattributed +10..+20 pt offset on the 44 solo-18 docs with a real per-run Google render, not a model |
 
 ## The picture, in the words of the run that left it
