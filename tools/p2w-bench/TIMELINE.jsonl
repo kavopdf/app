@@ -17538,3 +17538,4 @@
 {"t": 1798864340.7963514, "ist": "10:02:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798864348.1072369, "ist": "10:02:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798864395.8396938, "ist": "10:03:15", "ev": "beat", "d": "Stage C open: reading 18_displacement evidence"}
+{"t": 1798865476.071172, "ist": "10:21:16", "ev": "beat", "d": "attempt 135 landed; reading new clean count"}
