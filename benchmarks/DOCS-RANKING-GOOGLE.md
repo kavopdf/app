@@ -5,11 +5,11 @@
 Every number here is read out of the store at generation time. `docs-rank.py --verify` re-derives all of it and compares this file against that derivation line by line.
 
     documents in the store   244
-    clean, every check       22
+    clean, every check       18
     failing at least one     119
     not scored (page count)  0
-    on another engine        103   <- their verdict is not this engine's
-    of which clean           27   <- no failing check on their own engine
+    on another engine        107   <- their verdict is not this engine's
+    of which clean           31   <- no failing check on their own engine
         27_two_column_left_short_txtpos, 29_dot_leaders_txtpos, 304_package_insert_small_print, 310_court_judgment, 313_power_of_attorney, 315_gazette_notification, 317_rti_response, 321_auditors_report, 334_patent_document, 362_price_list_dense, 392_statistical_console_output, 410_form_xobject_reused
     engine                   dc5072e4a11656a6
 
@@ -175,10 +175,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `63_three_column_brochure` |
 | `70_magazine_drop_cap_photo_caption` |
 | `checkbox-mixed-07` |
-| `hand-note-mixed-03` |
-| `hand-note-plain-02` |
-| `hand-note-ruled-01` |
-| `hand-note-stamp-04` |
 
 ## On another engine — do not read as this engine's
 
@@ -263,6 +259,10 @@ A document with one check left is finished outright by one class fix. This is th
 | `eq-matrix-05` | `a4814b5246bc0114` |
 | `eq-mixed-06` | `60fe837710dee002` |
 | `gst-invoice-horizontal-rules-only` | `d18f7d0f42813e8d` |
+| `hand-note-mixed-03` | `2b499e4bd64c16df` |
+| `hand-note-plain-02` | `2b499e4bd64c16df` |
+| `hand-note-ruled-01` | `2b499e4bd64c16df` |
+| `hand-note-stamp-04` | `2b499e4bd64c16df` |
 | `itr-computation-with-slab-table` | `8eaed717a7692fbb` |
 | `journal-2col-with-footnotes` | `10be193b706f4471` |
 | `landscape-page-inside-portrait-document` | `9a9320bcf5d05b07` |
@@ -278,10 +278,10 @@ A document with one check left is finished outright by one class fix. This is th
 | `product-catalogue-code-left-price-right` | `7e2fef3ec862abd5` |
 | `question-paper-marks-right-margin` | `10be193b706f4471` |
 | `salary-slip-corporate` | `a4814b5246bc0114` |
-| `scan-form-clean-05` | `9a9320bcf5d05b07` |
-| `scan-form-shadow-06` | `9a9320bcf5d05b07` |
-| `scan-receipt-07` | `9a9320bcf5d05b07` |
-| `scan-tilted-08` | `9a9320bcf5d05b07` |
+| `scan-form-clean-05` | `2b499e4bd64c16df` |
+| `scan-form-shadow-06` | `2b499e4bd64c16df` |
+| `scan-receipt-07` | `2b499e4bd64c16df` |
+| `scan-tilted-08` | `2b499e4bd64c16df` |
 | `script-bengali-02` | `2adf93eb9e144e04` |
 | `script-gujarati-04` | `a4814b5246bc0114` |
 | `table-inside-two-column-page` | `7e2fef3ec862abd5` |

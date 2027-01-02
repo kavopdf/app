@@ -3918,3 +3918,65 @@ No cron was created, paused, resumed or deleted.
 
 **STEP 5.** Not triggered: google clean moved today (48 -> 49, committed 01 Jan 18:37 UTC =
 14:07 IST), well under 24 h old.
+
+## Watchdog pass, 02 Jan 2027 18:10 IST — moving; clean 49 of 244; three closed slots in a row produced nothing; slot live; no cron tool
+
+**Clean count (STEP 0).** truthnow.py: clean 49 of 244, engine 2b499e4bd64c16df, newest
+measurement 161 min old, CURRENT against the engine in the tree - no STALE line.
+
+**Stages (STEP 1).** health.py: measure-google done 244 of 244, 2.7 h; matrix done 244 of 244
+(11 of 244 on the engine in the tree), 2.7 h; classify superseded, 3.3 h; fix moving, 2 attempts
+in 3 h, 1.6 h; txt moving, 243 clean / 1 failing, 3.8 h. health.py --stalled exits 0: nothing
+is stopped.
+
+**Trend (STEP 2).** progress.py appended nothing - today's row (49 clean) was written by the
+15:04 IST pass and no warning was raised. 2027-01-01 -> 2027-01-02: docx open 161 -> 161 no
+change; txt failing 1 -> 1 no change; google 244 -> 244 no change; google clean 48 -> 49, +1.
+
+A row that does not move: docx open has read 161 for three consecutive rows (12-31, 01-01,
+01-02) and txt failing 1 for four (12-30 through 01-02). Fixer attempts beside them:
+ATTEMPTS.json 18_displacement 124 attempts, status PARKED, last_attempt 2027-01-02T10:42Z,
+last_moved 30 (the 15:07 IST attempt 140 reverted at 30 of 43 moved).
+
+**Wasted slots - STALL RECORDED (STEP 2b).** The last three closed RUN-HISTORY.json records
+all carry produced_nothing true, and the last two in a row is the stall condition:
+13:00 killed - never released the slot, 1 attempt, 0 documents improved, 57.8 min;
+14:16 released the slot itself, 1 attempt, 0 documents improved, 64.1 min;
+15:01 killed - never released the slot, 2 attempts, 0 documents improved, 29.5 min.
+So two consecutive closed slots (14:16 and 15:01) and three counting back to 13:00 produced
+no document, against 1 document kept in the 09:59 slot (attempt 138, google clean 48 -> 49).
+The fixer is still claiming the slot, so this is a yield stall, not a stopped pipeline:
+health.py reports fix moving on the attempt count in the last 3 h, not on documents improved.
+Attempts are running on 18_displacement, which ATTEMPTS.json marks PARKED after 124 attempts.
+
+**Slot (STEP 4 D).** ROUND.json fixer claim at 12:25 UTC (17:55 IST, commit a38aa8e1b "claim:
+fixer takes the slot"), minutes before this pass started; fixer_last_beat 10:41 UTC is the
+previous beacon. The slot is held by a live run, so round.py --release-fixer --force was NOT
+called.
+
+**Instrument.** health.py reported the documents table STALE (docs-rank.py --check). Ran
+docs-rank.py: rewrote benchmarks/DOCS-RANKING-GOOGLE.md from the Google store (119 failing,
+18 clean, 0 refused, 107 stale); health.py now prints "documents table: up to date".
+Committed with this pass.
+
+**Unrecorded claim - instrument gap, not repaired here.** The 11:26 UTC (16:56 IST) fixer
+claim (commit ed3578025) left no release, no beat and no RUN-HISTORY record; the 12:25 UTC
+claim took the slot. The same gap was recorded at 15:04 IST for the 13:01 slot. Effect: a slot
+that claimed and died with nothing is invisible to the wasted-slot accounting, so a later pass
+reading "N produced_nothing in a row" off RUN-HISTORY.json must also read the claim commits.
+Not written by this pass: a record for a run it did not observe would be invented evidence.
+
+**Phase (STEP 4 C).** round.py --phase: fix, round 1 of 3. Documents still fail, so
+round.py --reopen does not apply.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved
+by automation. STEP 3 and STEP 4 A/B did not run and could not: describe_tools on "cron"
+returned TOOL_NOT_FOUND and tool_search for cron list/pause/resume returned no cron
+operation. The exact calls that would have been made: cron(action="list");
+cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
+cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a
+stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+No cron was created, paused, resumed or deleted.
+
+**STEP 5.** Not triggered: google clean moved today (48 -> 49, attempt 138 landed 14:07 IST),
+under 24 h old.
