@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 07:00 → running IST · 33 min**
+**02 Jan 2027 · slot 07:59 → 08:20 IST · 21 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 122 min |
+| Age of that measurement | 6 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -29,7 +29,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (134 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (135 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
@@ -40,121 +40,57 @@
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 
-## Stage and patches in hand
-
-| | |
-|---|---|
-| **Stage** | **C** - new document fixing |
-| Google refused (page count) | **0** of 244 |
-| LibreOffice refused (page count) | **0** of 244 |
-| Snapshot (the Stage B gate) | **CLEAR** - 68 frozen, 0 still open, 104 deferred |
-| classpick.py | exit 0, gate open, `suggest: 18_displacement` |
-| **Patches in hand** | **0** |
-| **Patches that landed** | **0** - engine unchanged at 67b6838169db6e7a |
-| **Rows closed** | **0** |
-| Attempts recorded this run | **1** - attempt 132 on `18_displacement`, `reverted`, moved 0 of 44 |
-| Sub-agents deployed | **2** of a cap of 2, both recorded in HANDOFF with their findings |
-
-Stage A is clear (0 / 0 refusals) and Stage B is clear (snapshot 0 open), so the gate is open and
-Stage C is the work. `18_displacement` is the only class with a document its check alone can finish:
-44 documents fail it and nothing else.
-
-## What remains
-
-The two terms still open and unattributed on `18_displacement` are the **+10..+20 pt whole-page
-offset acquired below line 1** (the 11 block-group documents carry a uniform displacement of
-4.1-23.7 pt, IQR <= 0.02 on the tightest) and **Google's table-row pitch law** (the laid row height
-is not the declared `w:trHeight`). Every other lever measured on this class is refuted: the
-exact-line family ceiling is 1 of 44 (attempt 127), the row-staircase ceiling 0 of 44 per row
-(attempt 128), the w:trHeight law correction refuted in Google (attempt 130), the auto table spacer
-clears nothing (attempt 131), and this run's two new constructs are refuted in FINDINGS. The stored
-`out_runs` list is capped at 40 runs, which is why 30 of the 44 cannot be decided from the store at
-all; a diagnostic that lifts that cap for those documents is the cheapest unblock for the next run.
-
-
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:28 | **reverted** | 0/None | attempt 132 (2 Jan, this run): TWO NEW CONSTRUCTS PROPOSED AND BOTH REFUTED BY MEASUREMENT, no engine change built. (A) THE PAGE-TOP ASCENT RESERVE: I read report-2col-table-spanning-both-columns' Google render (stored dy -5.09 on a 20 pt title) as Google placing the first baseline 0.773 em below th |
+| 08:18 | **reverted** | 0/244 | attempt 133 (2 Jan, this run): THE FOOTERGAP SHAVE IS THE CLASS'S BLOCK SHIFT - measured on two real Google renders of the tree's own docx bytes (docxml hash == the stored verdict's), and counted over all 44 solo-18 documents. 341_shipping_manifest: source leaves 200.7 pt between the last table row  |
 
 ## Why nothing moved, in this run's own words
 
-> Stage C, class `18_displacement`. Google refused 0 of 244 and LibreOffice refused 0 of 244, the
-> snapshot is CLEAR, and 44 documents fail `18_displacement` and nothing else. Google clean 48 of 244,
-> LibreOffice clean 81 of 244.
->
-> **Nothing landed, and that is the honest headline.** One attempt was recorded (attempt 132) and it
-> landed no patch, because the two constructs I proposed were refuted by measurement before any engine
-> change was built. Reading code is not an attempt, and building a patch the measurement already
-> refutes is not work.
->
-> **Construct A — the page-top ascent reserve, refuted.** I read `report-2col-table-spanning-both-columns`'s
-> stored Google displacement (a 20 pt title at dy −5.09, first-paragraph sz 12 pt, pgMar top 38.15 pt)
-> as Google placing the first baseline 0.773 em below the pgMar top while the engine reserves a full
-> 1.15 em auto line box. That model cleared 2 of 44. The sub-agent measured the reserve over 84
-> documents (44 solo + 40 clean): the source's first baseline sits 1.138–1.143 em below pgMar top on
-> both sides, the engine's own 1.15 em reproduces the source baseline to within 0.4 pt on 33 of 44
-> solo and 29 of 40 clean documents, and 0.773 was that one document's own 5.09 pt displacement
-> restated as a font metric. Shifting down by delta clears 0 of 44 and puts 15 of 40 measurable clean
-> documents at risk. Not built.
->
-> **Construct B — the rPr-less run in an auto-line paragraph, a wash.** `365_recipe_card`'s
-> numbered-list METHOD paragraphs carry a run with no `w:rPr`, so it inherits `docDefaults w:sz 22`
-> (11 pt) while the paragraph is sz 17 (8.5 pt); Google lays the line at 11 × 1.1499 = 12.65 pt
-> against the engine's 9.77 (measured 12.66 pt/line against a source 11.47 on the real render). The
-> sub-agent censused it at 30 of 244 documents / 55 paragraphs, of which only 15 paragraphs in 9
-> documents carry text (the rest are floating anchors that lay no line box). Recomputing the stored
-> verdicts: 0 of 244 verdicts change, `365_recipe_card` goes 17 → 6 out against a budget of 3 and
-> still fails, the one touched clean document stays clean, and the repair over-corrects the other way
-> (the engine's `w:before` was solved against the 9.77 box it thought it had). A wash. Not built.
->
-> **What is left on the class.** The exact-line family ceiling is 1 of 44 (attempt 127), the row
-> staircase ceiling is 0 of 44 per row (attempt 128), the w:trHeight law correction was refuted in
-> Google (attempt 130), the auto table spacer clears nothing (attempt 131), and this run's two new
-> constructs are refuted above. The two terms still open and unattributed are the +10..+20 pt
-> whole-page offset acquired below line 1 and Google's table-row pitch law. The stored `out_runs`
-> list is capped at 40 runs, which is why 30 of the 44 cannot be decided from the store at all —
-> lifting that cap for the 44 is the cheapest unblock available to the next run.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
+### Why nothing moved, in this run's own words
 
-> No engine patch landed this run, and that is the honest headline. Google 48 of 244, LibreOffice 81 of
-> 244, refused 0 of 244 on both renderers, snapshot CLEAR, 44 documents still one check from clean.
-> One attempt on `18_displacement`, measured in Google and not landed, because it cleared nothing.
->
-> **What the run settled: the +15 pt shift on 303_discharge_summary is one paragraph, and the
-> attempt-114 auto spacer is not enough to clear it.** A real Google render (upload → copy → export →
-> `verify_google.py`) put the whole shift in a single **+6.909 pt jump** at the body-level empty spacer
-> immediately before the `w:tbl`, and three probe renders put Google's exact-line charge at **2.348x**
-> the declared `w:line` (8.100 pt for 3.450; 28.100 for 12.000). Applying the auto-spacer construct by
-> hand moved `med_dy` 15.0 → **9.5** and `worst_dy` 15.65 → 10.2, and left `n_out` at **37 of 45** -
-> the document still fails `18_displacement` with 46 of 47 checks passing and no check lost.
->
-> **Why it is not landed.** The unscoped arm was already measured and refused (attempt 112: +2 clean,
-> 22 documents lose 59_shape_anchor, 21 of them for a drawing). A scope that admits 303 and excludes
-> the losers was looked for and does not exist: a drawing-size predicate (no drawing ≥ 20×4 pt) admits
-> 65 documents and excludes 303, whose bands are 595×40 and 510×15 pt; a drawing-count cap would be
-> fitted to the 23-vs-24 gap between 303 and the smallest loser - a threshold, not a mechanism.
->
-> **What is left on 303 is a ramp, not a constant.** After the spacer the dy runs −1.21 pt at source
-> y 22 to +10.21 pt at y 734 (slope 0.016 pt/pt), so the remaining term is the per-line pitch and the
-> only docx-visible lever on it is the face box. `faceBoxNegOk` caps that arm at `tallestWrittenPt ≤
-> 9 pt`; 303's tallest written size is 13 pt, and raising the cap re-admits the four debt-deepeners
-> attempt 124 measured (302 1.75→6.44, 315 5.71→6.11, 340 27.67→27.69, 350 58.84→63.81). A body-size
-> predicate was measured and rejected: it admits 55 of 244 documents and 303's own body max is 9.5 pt.
->
-> **The class signature, measured on the 40 documents whose .docx hash matches the stored verdict:**
-> 22 of 22 solo-18 documents carry `w:lineRule="exact"` on ≥ 50 % of their paragraphs (median 0.92) and
-> 0 of 18 clean documents do (max 0.04); 22 of 22 solo-18 are tables with `w:trHeight` on 100 % of
-> rows against 2 of 18 clean. Convicted by the budget clause 44 of 44, by the 2x-tolerance clause alone
-> 0 of 44; median `n_out/runs_matched` 0.913 - a whole-page drift, not a few far-out runs.
->
-> **Two sub-agents deployed**, both on questions this run could not answer alone: one decomposed the
-> 303 shift from a real render (finding committed), one separated the clean 48 from the solo-18 44 on
-> docx-visible features (finding committed).
+Stage C. Google refused 0 of 244 and LibreOffice refused 0 of 244, the snapshot is CLEAR, and 44
+documents fail `18_displacement` and nothing else. Google clean 48 of 244, LibreOffice clean 81 of
+244.
 
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+**Nothing landed, and that is the honest headline.** One attempt was recorded (attempt 133) and it
+built no engine change, because the measurement it produced has to be checked against the page count
+before anything is gated on it.
+
+**The finding: the FOOTERGAP shave is the class's block shift, and it is 3,280.7 pt over 29 of the 44.**
+Two real Google renders of the tree's own `.docx` bytes (`gone.py`, docxml hash == the stored
+verdict's) put the largest term on the class in plain view. On `341_shipping_manifest` the source
+leaves 200.7 pt between the last table row and the foot, Google lays 27.6 pt, and the footer reads
+**dy -143.45**. Instrumenting `flowFromBox` (`-Dp2w.debugGap`, debug only, reverted) shows the engine
+computes the right gap - `beforeTw=3918` (195.9 pt) - and then `shaveLastGap()` gives **3450 tw** of
+it back (`FOOTERGAP grow=3450 gave=3450`), so the document carries `w:before="317"`. That arm was
+built to clear a **page-count** refusal, and the page count is now 0 refused on both renderers.
+`ConvertAll -Dp2w.debugFlow=1` over all 44 solo-18 PDFs: **29 of 44 documents are shaved, 65,613 tw
+= 3,280.7 pt in total**, median ~130 pt a document, against **636.6 pt** for the whole exact-line
+family the class has been worked on for 20 attempts. This term had never been counted.
+
+The other two terms on 341 are smaller and already known: row pitch 13.5 against a source 13.0
+(+0.5 a row, 25 rows = 12.5 pt), and a head block accumulating +1.53 -> +17.62. And
+`annual-review-2col-uneven-columns` is a constant **-4.17 pt** over all 44 runs with the pitch
+exact, created in its four-line head block - a block shift, not a drift.
+
+Two instrument facts came out of the same renders. Google's conversion is deterministic (two
+exports of the same bytes give identical baseline lists) and a verdict re-collected from the fresh
+export reproduces the stored numbers exactly, so the store is not noise. And `gdisp.py` reads max
+146.59 pt over 254 matched where the check reads `worst_dy 328.26` over 304 - one of the extra
+split-span/inside-run pairs is 328 pt out on a page whose largest real displacement is 146.59, and
+`worst_here > 2.0` can be set by a mispairing alone.
+
+**Next run, and it is one scoped gate:** gate the FOOTERGAP shave on the page fitting without it
+(`autoTw + cellGrowTw <= pageBudgetTw`), then measure the 29 in Google for **page count first** - a
+page-count refusal is a hard regression and `regress.py --check` will refuse it - and only then for
+`18_displacement`.
+
+**Sub-agents: none deployed this run** (0 of the cap of 2). The slot went on the measurement above;
+recorded in BLOCKERS.md.
 
 ## The txt
 
@@ -169,21 +105,18 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dtopgap-reserve-01` | is the page-top ascent reserve (pgMar top vs source  | 07:29 | - | - |
-| `18_dnorpr-inherit-01` | does a run with no w:rPr in an auto-line paragraph ( | 07:30 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:00 → running · 33 min |
+| Slot window | 07:59 → 08:20 · 21 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 46 |
-| Longest silence | **21.8 min** — from 07:05:43, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **21 min of 29 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 53 |
+| Longest silence | **5.5 min** — from 08:09:24, after `attempt.py: recording an attempt` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **9 min of 20 = 44%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -191,9 +124,11 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `#####` |
-| fix - diagnose and change the engine | **21 min** | `###############` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `#######` |
+| build - compiling the engine | **4 min** | `#####` |
+| fix - diagnose and change the engine | **3 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

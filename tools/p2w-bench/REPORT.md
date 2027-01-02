@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-02 07:00
+# Fixer report - 2027-01-02 07:59
 
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 07:00 → running IST · 34 min**
+**02 Jan 2027 · slot 07:59 → 08:20 IST · 21 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 122 min |
+| Age of that measurement | 7 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (134 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (135 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
@@ -47,9 +47,13 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:28 | **reverted** | 0/None | attempt 132 (2 Jan, this run): TWO NEW CONSTRUCTS PROPOSED AND BOTH REFUTED BY MEASUREMENT, no engine change built. (A) THE PAGE-TOP ASCENT RESERVE: I read report-2col-table-spanning-both-columns' Google render (stored dy -5.09 on a 20 pt title) as Google placing the first baseline 0.773 em below th |
+| 08:18 | **reverted** | 0/244 | attempt 133 (2 Jan, this run): THE FOOTERGAP SHAVE IS THE CLASS'S BLOCK SHIFT - measured on two real Google renders of the tree's own docx bytes (docxml hash == the stored verdict's), and counted over all 44 solo-18 documents. 341_shipping_manifest: source leaves 200.7 pt between the last table row  |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Stage C, class `18_displacement`. Google refused 0 of 244 and LibreOffice refused 0 of 244, the
 > snapshot is CLEAR, and 44 documents fail `18_displacement` and nothing else. Google clean 48 of 244,
@@ -87,9 +91,8 @@
 > whole-page offset acquired below line 1 and Google's table-row pitch law. The stored `out_runs`
 > list is capped at 40 runs, which is why 30 of the 44 cannot be decided from the store at all —
 > lifting that cap for the 44 is the cheapest unblock available to the next run.
-
-### The run before this one said
-
+>
+>
 > No engine patch landed this run, and that is the honest headline. Google 48 of 244, LibreOffice 81 of
 > 244, refused 0 of 244 on both renderers, snapshot CLEAR, 44 documents still one check from clean.
 > One attempt on `18_displacement`, measured in Google and not landed, because it cleared nothing.
@@ -124,8 +127,8 @@
 > **Two sub-agents deployed**, both on questions this run could not answer alone: one decomposed the
 > 303 shift from a real render (finding committed), one separated the clean 48 from the solo-18 44 on
 > docx-visible features (finding committed).
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -140,21 +143,18 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dtopgap-reserve-01` | is the page-top ascent reserve (pgMar top vs source  | 07:29 | - | - |
-| `18_dnorpr-inherit-01` | does a run with no w:rPr in an auto-line paragraph ( | 07:30 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:00 → running · 34 min |
+| Slot window | 07:59 → 08:20 · 21 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 46 |
-| Longest silence | **21.8 min** — from 07:05:43, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **21 min of 29 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 53 |
+| Longest silence | **5.5 min** — from 08:09:24, after `attempt.py: recording an attempt` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **9 min of 20 = 44%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -162,9 +162,11 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `#####` |
-| fix - diagnose and change the engine | **21 min** | `###############` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `#######` |
+| build - compiling the engine | **4 min** | `#####` |
+| fix - diagnose and change the engine | **3 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -435,3 +435,39 @@ is not the count but the tail: `worst_here > 2.0` (a run more than twice its own
 class at all - a document needs BOTH, and the two arms have separate, measured scopes that both exclude
 303 (the face box needs `faceBoxNegOk` tallest sz <= 9 pt, 303's tallest is 13 pt; the spacer auto line
 needs no drawing, 303 carries one).
+
+## 18_displacement - 02 Jan, attempt 133: THE FOOTERGAP SHAVE IS THE BLOCK SHIFT, 3,280.7 pt OVER 29 OF THE 44
+
+- **MEASURED ON A REAL GOOGLE RENDER, and it is the largest term in the class.**
+  `FINDINGS/02JAN-ATT133-FOOTERGAP-SHAVE-IS-THE-44-DOC-BLOCK-SHIFT-02JAN-fixer.md`.
+  `341_shipping_manifest`: the source draws 200.7 pt between the last table row and the foot;
+  Google lays 27.6 pt, and the footer reads dy **-143.45**. The engine computes the right gap -
+  `beforeTw=3918` (195.9 pt) from `-Dp2w.debugGap` on the tree build - and then
+  `shaveLastGap()` (DocxWriter.java:3660-3695) gives **3450 tw** of it back (`FOOTERGAP grow=3450
+  gave=3450`), so `word/document.xml` carries `w:before="317"`. 3918 - 3450 = 468 = 317 + box.
+  That arm was built to clear a **page-count** refusal (its own comment names 320, 341, 360, 390)
+  and the page count is now 0 refused on both renderers.
+- **Reach: 29 of the 44 solo-18 documents, 65,613 tw = 3,280.7 pt in total** (`ConvertAll
+  -Dp2w.debugFlow=1` over all 44; FOOTERGAP attributed by the summary line that follows it).
+  Largest: table-with-no-header-row 4264, balance-sheet-and-profit-loss 4000, mobile-bill 3904,
+  eway-bill 3794, payslip-label-left-amount-right 3706, electricity-bill 3700,
+  salary-slip-corporate 3660, marksheet-subject-left-marks-right 3564, 320 3507, insurance 3496,
+  341 3450. **The whole exact-line family is 636.6 pt on the same 44** - this is five times it.
+- The other two terms on 341, both smaller and both known: the table row pitch is 13.5 against a
+  source 13.0 (+0.5 a row, 25 rows = 12.5 pt; ruled rows, insideH sz=3), and the head accumulates
+  +1.53 -> +17.62 over the three lines above the table.
+- `annual-review-2col-uneven-columns` is a clean **constant -4.17 pt** over all 44 runs with the
+  pitch exact, created in its four-line head block (source steps 5.84/4.16/32.00/14.00 against
+  Google's 6.43/3.28/27.83/16.58). Not a drift - one block shift, like the rest of the class.
+- Google's conversion is deterministic (two exports of the same bytes, identical baseline lists)
+  and the verdict re-collected from a fresh export reproduces the stored numbers exactly. The
+  store is not noise.
+- **NEXT, and it is one scoped gate:** gate the FOOTERGAP shave on the page fitting without it
+  (`autoTw + cellGrowTw <= pageBudgetTw`), then measure the 29 in Google for PAGE COUNT first (a
+  page-count refusal is a hard regression and `regress.py --check` will refuse it), then for
+  `18_displacement`. Not built this run: the slot ran out on the measurement.
+- CAVEAT to settle first: `gdisp.py` on the same 341 export reads max 146.59 pt over 254 matched,
+  the check reads worst_dy 328.26 over 304 matched - one of the extra 50 pairs is 328 pt out on a
+  page whose largest real displacement is 146.59. `worst_here > 2.0` can be set by a mispairing
+  alone.
+  recorded: 2026-01-02 09:30

@@ -286,11 +286,6 @@
  "context": "Stage C, class 18_displacement (Google 48/244 clean, LO 81/244, refused 0/0, snapshot CLEAR). THE ROW-PITCH LAW IS NOW MEASURED: Google lays a declared w:trHeight at laidTw(d)=(round(d/15)+1)*15 (one 0.75pt bucket above the declaration); the staircase excess is 449.6 pt over 648 rows across 43 of the 44 solo-18 docs, but removing it per row clears 0 of 44 (whole-doc subtraction 1, sign-aware 3 - all upper bounds). Do NOT build a row-pitch/staircase arm. The exact-line family ceiling is 1 of 44 (303_discharge_summary). What is left, measured: a constant whole-page offset of +5.5 pt median (IQR 0.2-13.0) on top of the staircase, and a page-foot trailing block (body paragraph after the last table, 89-97% of page height) at -83 to -192 pt. The huge single-run outliers (30-566 pt) are the verify_google _match greedy nearest pairing of repeated cell text (dy wraps by whole row pitches) - already proved NOT the cause of failure (18_dA-93, 31 Dec: 47 of 47 fail regardless of pairing). Findings: FINDINGS/18_drowstair-01-ROW-STAIRCASE-CEILING-IS-0-OF-44-PER-ROW-02JAN-agent.md and FINDINGS/18_dresid-02-01-THE-RESIDUAL-IS-A-CONSTANT-OFFSET-AND-A-PAGE-FOOT-BLOCK-THE-TAIL-MAY-BE-THE-MATCHER-02JAN-agent.md",
  "history": [
   {
-   "at": "17:36",
-   "how": "released",
-   "plan": ""
-  },
-  {
    "at": "19:53",
    "how": "released",
    "plan": ""
@@ -384,6 +379,11 @@
    "at": "07:36",
    "how": "released",
    "plan": ""
+  },
+  {
+   "at": "08:20",
+   "how": "released",
+   "plan": ""
   }
  ],
  "needs_human": [
@@ -397,10 +397,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. Stage C, class 18_displacement. Google 48 / LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. THE w:trHeight LAW IS NOW MEASURED AND THE ENGINE'S IS WRONG: Google lays round(d/15)*15 (nearest), the +1 bucket the engine's laidTw() carries is the table's insideH sz=3 rule (15 tw). Correcting it was attempt 130 - built, 63 docx moved, 12 of the 44 solo-18 - and REFUTED in Google on two real renders (365_recipe_card med_dy 1.2->6.1 n_out 17->40; 41_coloured_headings_white_bg med_dy 10.0->19.8 worst 15.0->33.5 and gained 23_line_pitch). The rung's 0.75 pt/row was COMPENSATING an unattributed offset - do NOT retry the row law alone. w:before IS honoured 1:1 at every value 1..300 tw (synthetic probe), so 365_recipe_card's 35-tw before that the real render did not apply has another cause and is still open. The real render of 365_recipe_card is fully decomposed in FINDINGS/18_d365-render-01: +4.18 pt/step = 2x(11pt space run x 1.1499) + 7.808 (155 tw before); the ingredient block is the engine's own declaration 14.0 against a 15.0 source pitch. Next: name and fix the +10..+20 pt offset (constant-offset decomposition could not attribute it to any docx-visible quantity) BEFORE any further row/spacer arm.",
  "next_class": "",
  "notes": [
-  {
-   "at": "15:21",
-   "text": "agent landed: 18_displacement / B -> FINDINGS/01JAN-18_DISPLACEMENT-ATT116-INLINED-PAGE-BREAK-CARRIER-IS-NOT-THE-TRIGGER-01JAN-fixer.md"
-  },
   {
    "at": "16:44",
    "text": "attempt 114 on 18_displacement -> reverted"
@@ -636,12 +632,16 @@
   {
    "at": "07:30",
    "text": "agent deployed: 18_displacement / norpr-inherit - does a run with no w:rPr in an auto-line paragraph (inherits 11pt docDefaults) o"
+  },
+  {
+   "at": "08:19",
+   "text": "attempt 120 on 18_displacement -> reverted (0/244 moved)"
   }
  ],
  "plan": "",
  "run": {
-  "started": "07:00",
-  "ended": "07:36",
+  "started": "07:59",
+  "ended": "08:20",
   "ended_how": "released"
  }
 }

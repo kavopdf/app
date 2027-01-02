@@ -19,8 +19,8 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 07:00 |
-| ended | 07:36 |
+| started | 07:59 |
+| ended | 08:20 |
 | how it ended | released |
 | plan | - |
 
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:32` agent deployed: 18_displacement / levers - which of the 44 solo 18_displacement documents each lever (exact-line spacer cha
 - `01:32` agent deployed: 18_displacement / wline - does Google honour w:line under lineRule=auto, and can it close the Google/Libre
 - `01:33` agent landed: 18_dlevers-01 /  -> FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md
 - `01:33` agent landed: 18_dwline-01 /  -> FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:28` attempt 120 on 18_displacement -> reverted
 - `07:29` agent deployed: 18_displacement / topgap-reserve - is the page-top ascent reserve (pgMar top vs source first baseline) a construct 
 - `07:30` agent deployed: 18_displacement / norpr-inherit - does a run with no w:rPr in an auto-line paragraph (inherits 11pt docDefaults) o
+- `08:19` attempt 120 on 18_displacement -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 

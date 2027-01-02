@@ -198,3 +198,6 @@
 | 02 Jan 06:14 | fixer | attempt 18_displacement -> reverted (1/44 moved) |
 | 02 Jan 07:00 | fixer | slot claimed - fixer running |
 | 02 Jan 07:28 | fixer | attempt 18_displacement -> reverted (0/? moved) |
+| 02 Jan 07:59 | fixer | slot claimed - fixer running |
+| 02 Jan 08:19 | fixer | attempt 18_displacement -> reverted (0/244 moved) |
+- 02 Jan 08:20 fixer released with 0 agent(s), fewer than the two the brief requires.

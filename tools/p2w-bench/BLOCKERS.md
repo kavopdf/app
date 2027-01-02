@@ -3810,3 +3810,11 @@ cron(action="resume", cron_id=...). No cron was created, paused, resumed or dele
 
 **STEP 5.** Not triggered: the last movement (google clean 47 -> 48, 2027-01-01 row) is under 24 h
 old.
+
+## 02 Jan 08:00 run - no sub-agent deployed (0 of the cap of 2)
+
+The slot went on the measurement that produced the run's finding: two Google renders of the tree's
+own bytes, an instrumented build of flowFromBox to locate the missing gap, and a `ConvertAll
+-Dp2w.debugFlow=1` pass over all 44 solo-`18_displacement` PDFs. Both sub-agent slots were still
+open when the work was finished and neither had a question left that the run could not answer
+itself. Recorded here rather than spent on a question with no measurement behind it.
