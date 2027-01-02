@@ -1,16 +1,13 @@
 {
- "agents": [
-  "18_ddejavu-face-box-01",
-  "18_dacquisition-point-01"
- ],
- "attempts": 2,
- "class": "18_displacement",
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "20:48",
- "ended_ts": 1798903121.74889,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "19:55",
- "started_ts": 1798899950.9167058
+ "started": "21:04",
+ "started_ts": 1798904044.3673863
 }
