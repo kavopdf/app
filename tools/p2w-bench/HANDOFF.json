@@ -390,10 +390,6 @@
  "next_class": "script-tamil-01",
  "notes": [
   {
-   "at": "01:28",
-   "text": "attempt 126: diagnosis only, two findings committed (Google honours w:line under auto; neither lever alone clears any of the 44 solo docs)"
-  },
-  {
    "at": "01:32",
    "text": "agent deployed: 18_displacement / levers - which of the 44 solo 18_displacement documents each lever (exact-line spacer cha"
   },
@@ -628,6 +624,10 @@
   {
    "at": "20:31",
    "text": "agent landed: 18_displacement / acquisition-point -> FINDINGS/02JAN-18D-ACQUISITION-POINT-DOES-NOT-CLUSTER-SPACER-23-AUTO-16-02JAN-agent.md"
+  },
+  {
+   "at": "20:43",
+   "text": "attempt 125 on 18_displacement -> reverted"
   }
  ],
  "plan": "",

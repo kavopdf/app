@@ -1,4 +1,3 @@
-| 28 Dec 04:22 | fixer | slot claimed - fixer running |
 | 28 Dec 04:47 | fixer | slot FORCED released - slot's attempt spent: defect-group-big:font attempt 9/10 measured and reverted (floating table with both narrowings: WORSE 5 / BETTER 0 / SAME 26 on the LibreOffice leg); the field floor-guard lead is |
 | 28 Dec 06:45 | classifier | slot claimed - classifier running |
 | 28 Dec 07:02 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 02 Jan 19:04 | fixer | slot claimed - fixer running |
 | 02 Jan 19:56 | fixer | slot claimed - fixer running |
 | 02 Jan 20:29 | fixer | attempt 18_displacement -> reverted (0/? moved) |
+| 02 Jan 20:43 | fixer | attempt 18_displacement -> reverted (0/? moved) |

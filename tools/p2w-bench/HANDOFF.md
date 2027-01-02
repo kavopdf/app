@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:38` agent deployed: 18_displacement / headerbefore - is the table-header cell w:before systematically too large over the 44 solo-18 d
 - `10:38` agent landed: 18_displacement / marksheetbefore -> FINDINGS/18_dmarksheetbefore-01-73-MARKSHEET-HEADER-WBEFORE-200-TO-120-CLEARS-IT-02JAN-agent.md
 - `10:38` agent landed: 18_displacement / headerbefore -> FINDINGS/18_dheaderbefore-01-HEADER-WBEFORE-NOT-SYSTEMATIC-NO-PREDICATE-02JAN-agent.md
 - `15:07` attempt 123 on 18_displacement -> reverted (30/43 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:31` agent deployed: 18_displacement / acquisition-point - where is the +10..+20 pt offset acquired on the 43 solo-18
 - `20:31` agent landed: 18_displacement / dejavu-face-box -> FINDINGS/02JAN-DEJAVUSANS-FACE-BOX-IS-1.2153-EM-NOT-1.2946-02JAN-agent.md
 - `20:31` agent landed: 18_displacement / acquisition-point -> FINDINGS/02JAN-18D-ACQUISITION-POINT-DOES-NOT-CLUSTER-SPACER-23-AUTO-16-02JAN-agent.md
+- `20:43` attempt 125 on 18_displacement -> reverted
 
 ## Where the rest of the state lives
 

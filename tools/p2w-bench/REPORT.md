@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 19:55 → running IST · 36 min**
+**02 Jan 2027 · slot 19:55 → running IST · 49 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **49** |
 | **Clean - every check offered, derived by truthnow.py** | **49** of 244 |
 | Engine the count describes | 2b499e4bd64c16df |
-| Age of that measurement | 303 min |
+| Age of that measurement | 316 min |
 | Clean across **all** engines | **49** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,10 +30,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.2 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_ddejavu-face-, 18_dacquisition- - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.4 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_ddejavu-face-, 18_dacquisition- - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (147 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (148 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
 | Regressions | **147** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -48,6 +48,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 20:29 | **reverted** | 0/None | attempt 144 (2 Jan, fixer 19:51): DIAGNOSIS ONLY, two sub-agent measurements, no engine change built. (A) DejaVuSans Google face box: the engine's table value 1.215 em is RIGHT and attempt 123's 1.2946 em is wrong. Measured from the stored verdicts with an adjacent-paragraph estimator (dy(b)-dy(a) = |
+| 20:43 | **reverted** | 0/None | attempt 145 (2 Jan, fixer 19:51): THE PITCH-EXACT FACE BOX ADMITTED ON AN EXACT-LINE-DOMINATED DOCUMENT (-Dp2w.faceboxAllDocs=1: autoBoxFaceDocOk = tallest<=18 && (autoDominant // flag)). Sub-agent acquisition-point measured that the face box is off on 41 of the 43 solo-18 because autoDominant() is  |
 
 ## Why nothing moved, in this run's own words
 
@@ -60,12 +61,16 @@
 > Sub-agent B localised the +10..+20 pt offset the class has never attributed. It does **not** cluster on one element: 23 of the 43 solo-18 acquire it at an empty `w:lineRule="exact"` spacer (mean excess +4.75 pt), **16 at a text paragraph with `w:lineRule="auto"` (mean +0.48 pt per paragraph, accumulated — the 1.15 em the engine subtracts from `w:before` against the 1.2153 em Google lays)**, 1 at an exact-line text paragraph, 1 at a `w:trHeight` row, 2 with no crossing in the model. The declared-flow model reproduces the stored out_runs dy to a median |residual| of 2.92 pt over 42 documents. The spacer construct's ceiling is **1 of 43** — zeroing it everywhere leaves only `table-with-no-header-row` with no out-of-tolerance text — which matches the 02 Jan ceiling analysis and closes the spacer arm that attempts 112/114/119/120/122/131 spent.
 >
 > **What that leaves for the next run.** The 16 auto-line acquisitions are the one unattributed term with a named mechanism: the face box (`autoBoxFaceEm`) is gated by `faceBoxOn = autoBoxFaceDocOk && pitchExact && ctx.prevPitchExact && (shift >= 4 || (faceBoxNegOk && shift <= -4))`, and `faceBoxNegOk` requires `tallestWrittenPt <= FACEBOX_NEG_MAX_PT` (9 pt, attempt 125). On a document whose tallest written size is above 9 pt the DejaVuSans negative shift (−9 tw at 7.2 pt) is switched off and the +0.48 pt/paragraph accumulates. Widening that cap was **not** measured this run and is the construct to take next.
+>
+> **Attempt 145 — the construct sub-agent B named, built and measured, and it is a loss.** Sub-agent B's 16 auto-line acquisitions have a mechanism already in the engine: the pitch-exact face box (`autoBoxFaceEm`, attempt 95/104/113) writes the reader's own line box into `w:before` instead of the 1.15 em guess, and it is gated by `autoBoxFaceDocOk = tallest <= 18 && autoDominant(documentXml)`. Counted off the built corpus, **`autoDominant` is false on 41 of the 43 solo-18 documents** — the class is the exact-line-spaced table-row family, so the engine's only pitch-exact mechanism for the auto branch is switched off on exactly the documents the class is about (autoBoxFaceDocOk true on 2 of 43). I opened the gate behind `-Dp2w.faceboxAllDocs=1`, built engine `e517ce593c09243b`, converted 244 of 244, **31 of 244 `word/document.xml` moved**, and measured all 31 in Google and LibreOffice (release `p2w-att145-facebox-alldocs-02jan`, suffix `att145fb2`, 31 of 31 scored, 0 refused).
+>
+> Result: **0 documents gained a check, 2 lost one** (`balance-sheet-and-profit-loss` 46 → 45 and `landscape-page-inside-portrait-document` 46 → 45, both `44_header_footer`). `med_dy` moved a median **+0.3 pt** and the wrong way on 19 of 31; `n_out` unchanged on 20 of 31. The face box is the right size for Google — sub-agent A confirmed DejaVuSans 1.2153 em — but the offset it removes is 0.48 pt at one paragraph on a page-wide 15 pt shift, so no verdict moves. Reverted: engine back to HEAD, corpus reconverted to the byte (0 of 244 differ), both stores restored, `regress.py --check` PASS.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-02 14:21** - 6.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-02 14:21** - 6.4 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -83,12 +88,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 19:55 → running · 36 min |
+| Slot window | 19:55 → running · 49 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 49 |
+| Tool beats | 56 |
 | Longest silence | **27.7 min** — from 20:00:52, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **27 min of 36 = 77%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **39 min of 48 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -97,8 +102,8 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **7 min** | `####` |
-| fix - diagnose and change the engine | **27 min** | `#################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| fix - diagnose and change the engine | **38 min** | `#################` |
+| record - attempt, handoff, class rows | **2 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
