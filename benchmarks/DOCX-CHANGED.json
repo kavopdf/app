@@ -1,24 +1,16 @@
 {
 "changed": [
-"25_signature_block_underscores_txtpos",
-"40_devanagari_shaping_font",
-"72_bank_statement_no_rules_right_amounts",
-"73_marksheet_subject_marks_grade",
-"itr-computation-with-slab-table",
-"table-with-no-header-row",
-"text-held-twice-shadow-text"
+"36_embedded_subset_font",
+"42_table_coloured_header_alternating_rows",
+"73_marksheet_subject_marks_grade"
 ],
 "unmeasured": [],
 "todo": [
-"25_signature_block_underscores_txtpos",
-"40_devanagari_shaping_font",
-"72_bank_statement_no_rules_right_amounts",
-"73_marksheet_subject_marks_grade",
-"itr-computation-with-slab-table",
-"table-with-no-header-row",
-"text-held-twice-shadow-text"
+"36_embedded_subset_font",
+"42_table_coloured_header_alternating_rows",
+"73_marksheet_subject_marks_grade"
 ],
 "of": 244,
-"at": "2027-01-02T05:10:25",
-"engine": "8eaed717a7692fbb"
+"at": "2027-01-02T08:37:37",
+"engine": "2b499e4bd64c16df"
 }
