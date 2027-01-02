@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_drowstair-01-01 | 18_displacement | rowstair-01 | Independently quantify the Google laid-height staircase term on the 44 | 03:13 | a number: documents cleared | landed | staircase excess 449.6pt over 648 rows across 43 docs, ~36% of mean |dy|, but per-row bucket tracking clears 0 of 44; Pearson(excess,med_dy)=0.12 |
-| 18_dresid-02-01 | 18_displacement | resid-02 | Find the dominant residual term on the 44 solo-18 docs after the stair | 03:17 | the shape and the top mechanism | landed | residual = constant page offset +5.5pt median + page-foot block (-83 to -192pt); the huge tail is the greedy nearest _match pairing repeated cell text to the wrong row (dy wraps by whole row pitches: 328.3 = 29.3 + 23x13.0) |
 | 18_dpage-foot trailing gap-01 | 18_displacement | page-foot trailing gap | whether the engine spends the page-foot gap before the trailing body p | 04:34 | 22:40 | landed | page-foot gap measured: gap is measured right then removed by the FOOTERGAP shave (3614-3672); suppressing it in the foot band moves the foot line -215.5 -> -1.01 pt and clears 1 of 6 in the LibreOffice leg, but only 2 of 196 Google out-runs are negative, so predicted Google clears 0 of 44 |
 | 18_dconstant page offset-01 | 18_displacement | constant page offset | where the per-document med_dy of +10..20 pt comes from and whether one | 04:34 | 22:50 | landed | dy_first -2.2..-4.8 pt on all 44 so the offset is acquired below line 1; slope median +0.028 pt/pt; no docx-visible quantity carries it (r with med_dy: pgMar top -0.018, box excess +0.099, sum trHeight -0.190, dy_first -0.129); uniform-shift optimistic ceiling 19 of 44 but no construct |
 | 18_dd365-render-01 | 18_displacement | d365-render | measure the REAL Google render of 365_recipe_card and name the term be | 05:35 | 05:20 | landed | FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dB-02 | 18_displacement | B | does the engine's 10-twip row rung explain the page-wide offset that f | 16:33 | 17:05 | running |  |
 | 18_drule-audit-01 | 18_displacement | rule-audit | is any of the 43 solo-18 documents convicted by 18_displacement's own  | 18:23 | a table of convicting clause per document | running |  |
 | 18_dsource-side-01 | 18_displacement | source-side | does any SOURCE-side feature separate the 43 solo-18 documents from th | 18:23 | a separating feature with numbers | running |  |
+| 18_dA-03 | 18_displacement | A | decompose the Google-only -4.24 pt offset on annual-review-2col-uneven | 19:43 | 19:15 | running |  |
+| 18_dB-03 | 18_displacement | B | does any docx-visible predicate separate the 6 clamp losers from the 1 | 19:43 | 19:55 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:47` agent deployed: 18_displacement / trheight-exact - does Google honour w:trHeight hRule=exact, and what row height does it lay
-- `08:47` agent landed: 18_displacement / declared-vs-source -> FINDINGS/18_ddeclared-vs-source-01-DECLARED-LAYOUT-IS-AT-THE-SOURCE-THE-DRIFT-IS-GOOGLE-ONLY-02JAN-agent.md
 - `08:47` agent landed: 18_displacement / trheight-exact -> FINDINGS/18_dtrheight-exact-01-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md
 - `09:46` agent deployed: 18_displacement / vertprof - complete per-run vertical profile of a live Google render on 3 solo-18 docs: the
 - `09:46` agent deployed: 18_displacement / compen - compensation ceiling: how many of the 44 clear if the three measured Google laws
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:19` attempt 124 on 18_displacement -> reverted (0/1 moved)
 - `18:23` agent deployed: 18_displacement / rule-audit - is any of the 43 solo-18 documents convicted by 18_displacement's own scoring ru
 - `18:23` agent deployed: 18_displacement / source-side - does any SOURCE-side feature separate the 43 solo-18 documents from the 49 clean
+- `19:43` agent deployed: 18_displacement / A - decompose the Google-only -4.24 pt offset on annual-review-2col-uneven-columns (
+- `19:43` agent deployed: 18_displacement / B - does any docx-visible predicate separate the 6 clamp losers from the 1 clamp gai
 
 ## Where the rest of the state lives
 

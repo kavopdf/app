@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-02 17:55
+# Fixer report - 2027-01-02 19:04
 
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 17:55 → 18:30 IST · 35 min**
+**02 Jan 2027 · slot 19:04 → running IST · 39 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **49** |
 | **Clean - every check offered, derived by truthnow.py** | **49** of 244 |
 | Engine the count describes | 2b499e4bd64c16df |
-| Age of that measurement | 184 min |
+| Age of that measurement | 255 min |
 | Clean across **all** engines | **49** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,8 +32,8 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (145 h ago) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (147 h ago) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
 | Regressions | **147** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -42,27 +42,31 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:13 | **reverted** | 0/11 | attempt 141 (2 Jan): THE SPACER-AUTO ANCHOR CAP WIDENED 2 -> 23 (DocxWriter.SPACER_AUTO_MAX_ANCHORS, :456). The landed arm (attempt 136) reaches only 1 of the 43 solo-18 documents because its scope is anchored-shape count <= 2; the cap was set from attempt 112's losers, whose lowest anchor count is  |
-| 18:19 | **reverted** | 0/1 | attempt 142 (2 Jan): THE SPACER-AUTO GAP FLOOR LOWERED 200 -> 164 TW (DocxWriter.SPACER_AUTO_MIN_GAP_TW, :466). The floor was set by attempt 135 above its worst measured loser (report-2col-table-spanning-both-columns, gap 163 tw, 19 -> 38 runs out); the two solo-18 documents just above it and inside |
+| 19:41 | **reverted** | None/None | attempt 143 (2 Jan, this run): THE LIBREOFFICE PROPORTIONAL-LINE CLAMP AT 50 % (w:line 120) WRITTEN INTO THE DOCX. A sub-agent decomposed annual-review-2col-uneven-columns (Google 41/42 failing only 18_displacement, LibreOffice 42/42 clean) and found the Google-only part: w:line under lineRule=auto  |
 
 ## Why nothing moved, in this run's own words
 
-> Stage C, class `18_displacement`. Google 49 of 244 clean, LibreOffice 81 of 244, page-count refusals 0 on both, snapshot CLEAR, .txt at its goal (243 of 244). Two attempts this run, attempts 141 and 142, and both were REFUTED by measurement. Nothing landed; the engine is back at HEAD (`2b499e4bd64c16df`), 244 of 244 reconverted, `regress.py --check` PASS.
+> Stage C, class `18_displacement`. Google 49 of 244 clean, LibreOffice 81 of 244, page-count refusals 0 on both, snapshot CLEAR, .txt at its goal (243 of 244). One attempt this run — attempt 143 — built, converted, measured in Google on 61 documents, and REFUTED. Nothing landed; the engine is back at HEAD (`2b499e4bd64c16df`), 244 of 244 reconverted, `regress.py --check` PASS.
 >
-> **What this run tested, and why.** The spacer-auto arm landed at attempt 136 reaches only 1 of the 43 solo-18 documents, because its scope is `anchored-shape count <= 2` AND `spacer gap > 200 tw` (`DocxWriter.java:456`, `:466`). Both numbers were set from a measured loser. I measured what happens when each is moved, one widening per attempt.
+> **What this run tested, and why.** I started from the two documents closest to clean: `annual-review-2col-uneven-columns` (41/42, failing only 18_displacement) and `report-2col-table-spanning-both-columns` (46/47). The first is **clean in LibreOffice (42/42) and fails only in Google**, with a constant −4.24 pt median offset: 42 of 44 runs out against a budget of 3, worst −6.91 pt on the 22 pt title. A sub-agent decomposed it to 0.01 pt and found a term nobody had written down.
 >
-> **Attempt 141 — the anchor cap, 2 → 23.** 23 is the largest value strictly below the lowest anchor count of attempt 112's losers (374_org_chart, 24). Built engine `3171704ec8300d4c`, 244 converted, 11 of 244 word/document.xml moved (4 solo-18). All 11 measured in Google AND LibreOffice (release `p2w-att142-anchorcap-02jan`, suffix `att142anchor`, 11/11 scored, 0 refused): 0 gained a check, 0 became clean, and **2 LOST `59_shape_anchor`** — `boq-tender-bill-of-quantities` (3 anchors) 45/47 → 44/47 and `two-tables-stacked-with-no-gap` (8 anchors) 46/47 → 45/47. LibreOffice unchanged on all 11. **The cap is not the conservative end of a gradient: the first anchor count above 2 already loses.** Attempt 112's boundary at `<= 2` is exact and no anchor-count widening exists.
+> **The law: LibreOffice clamps a proportional line spacing at 50 % (w:line 120) and Google does not.** Under `lineRule="auto"` the value of `w:line` is in 240ths of a line. The engine's floor line — the `b < 0` branch of the auto spacing emitter — writes `w:line = the pitch in twips`, so this document's header paragraphs carry `w:line="117"` (8.5 pt) and `w:line="82"` (7.5 pt). LibreOffice clamps both to 120 and lays 0.50 em; Google honours the fraction literally — 0.4875 and 0.3417 em — and lays the 7.5 pt line at 2.947 pt against LibreOffice's 4.312. Everything under that header stack then sits high in Google and only in Google. The Google-only part of the −4.24 is −1.49 pt; the rest (−2.48 at the first baseline, `w:pgMar/@w:top` 874 tw) is shared with LibreOffice, which is why LibreOffice is clean.
 >
-> **Attempt 142 — the gap floor, 200 → 164 tw.** The floor sits above attempt 135's worst loser (report-2col-table-spanning-both-columns, gap 163 tw). Only two solo-18 documents lie between 163 and 200 inside the anchor cap: 302_radiology_report (197) and 316_contract_with_schedules (167). Built engine `66983eb831338063`, 244 converted, **1 moved** (302 only). Measured (release `p2w-att142-gapfloor-02jan`, suffix `att142gap`): 302 41/42 → 41/42, LibreOffice 42/42 unchanged, **n_out 30 → 30** against a budget of 2 — but med_dy 12.6 → 7.7, worst_dy 21.0 → 16.1, worst_over_tolerance 9.22 → 7.06. The arm lifts the right way; one 9.85 pt spacer's 4.9 pt lift cannot close a 30-run page.
+> I verified the clamp myself rather than taking it: rewriting that document's 117 and 82 to 120 and rendering both through `soffice` + PyMuPDF leaves **all 45 LibreOffice baselines identical to 0.00 pt**. The clamp is LibreOffice-neutral **by construction** — LO already applies it — which makes this a rare shape: a Google-only lever that needs no compensation on the secondary leg.
 >
-> **Two sub-agents, both read-only, one positive finding.** The `18_displacement` rule audit: the count clause `n_out > max(2, ceil(0.05 n))` fires in all 43 solo-18 documents; **no document is convicted by the tail clause alone or by every_run_out alone**. One document is a count-clause false positive by the reader's standard — **`report-2col-table-spanning-both-columns`**: 90 runs, budget 5, n_out 19, worst displacement 5.09 pt on the 20 pt title (tolerance capped 4.5), largest excess over tolerance anywhere 2.05 pt, 14 of the 19 out runs exceed their tolerance by less than 1 pt, med_dy 1.7 pt (below the check's own 2 pt calibration knee). The check was NOT changed: 0.35 em is the calibrated rule and loosening it to pass one document is silencing a detector. Recorded in FINDINGS for whoever owns the calibration. The source-side separation agent: no source-side feature separates the 43 from the 49 clean — the only perfect separators (n_out, frac_out, n_bad_pages) are definitional, and the best genuine one is `runs_matched` (median 84 vs 24, threshold >= 34 gives 39/43 solo-18 and 40/49 clean, 9 clean false positives). The class is one continuum of tabular documents whose severity only the render reveals.
+> **Attempt 143 — the clamp written into the docx.** `DocxWriter.java`, the `b < 0` branch: `lineOut = Math.max(lineOut, 120)`, gated `-Dp2w.autoClamp120`. Built engine `3f34aa200a118439`, 244 of 244 converted, **61 of 244** `word/document.xml` moved (12 of the 43 solo-18). All 61 measured in Google through `gcheck.py` (release `p2w-att143-autoclamp-02jan`, suffix `att143ac`, 61 of 61 scored, 0 unmeasured).
 >
-> **Where the class stands.** 43 documents fail nothing but `18_displacement` and 186 fail it. Both scope boundaries of the one arm that has landed in this class are now measured rather than assumed: no anchor-cap widening and no gap-floor lowering exists. Written up in `FINDINGS/18_drule-audit-01-18_dsource-side-01-ATT141-142-SPACER-AUTO-SCOPE-BOUNDARIES-ARE-EXACT-02JAN-fixer.md`.
+> **Result: the document it was built for cleared, and the arm is still a loss.** `annual-review-2col-uneven-columns` went 41/42 → **42/42**, n_out 42 → 1 against a budget of 3 — exactly as the decomposition predicted. But Google clean went **49 → 46** and page-count refusals went **0 → 3**. Three clean documents were lost (`315_gazette_notification` 42/42 → 41/42, `70_magazine_drop_cap_photo_caption` 42/42 → 41/42, `checkbox-mixed-07` 42/42 → 39/42) and three page-count refusals were added (`78_mixed_english_devanagari_line` 2 sheets for a 1-sheet source, `legal-pleading-us-01` 3 for 2, `script-tamil-01` 2 for 1).
+>
+> **The narrowing was tested on the bytes and also fails.** The pre-clamp values separate the gain from the six clean-arm losers almost perfectly: the gain is `[82, 117]`, and every loser is a hairline spacer — 9, 12, 13, 25, 60. A floor of 80 (clamp a real proportional line, never a spacing device) therefore excludes all six. But recensused across the 61 moved documents, 27 carry a value ≥ 80, and in the measured full arm **ten** of those 27 changed verdict: 1 clean gain (annual-review), 3 check gains (`406_passport_mrz_page`, `delivery-challan`, `gst-invoice-with-qr-code` each lost `26_text_overlap`) and **6 documents worse** — `12_stamp_across_page_break` (+18_displacement), `374_org_chart` (+59_shape_anchor), `382_architecture_diagram` (+59_shape_anchor), `46_chart_coloured_labels_body_text` (+23_line_pitch), `newsletter-3col-header-footer` (+23_line_pitch), `payslip-label-left-amount-right` (+47_margins). No docx-visible cut separates those six from the gain: `374_org_chart` is a single value, 100, and it loses; annual-review is 82 and 117 and it gains. Under OWNERSHIP 4d (no document gets worse) the arm does not land in either form.
+>
+> **Where the class stands.** The clamp is real, it is Google-only and LibreOffice-neutral by construction, and it is the first lever found in this class that costs nothing on the secondary leg. What blocks it is not the law but the engine's use of `w:line` as a twip measure of a pitch under `lineRule="auto"`, which conflates a pitch in twips with a fraction of a line. Attempt 89's construct (`w:line = 240 × pitchTw / (r_face × size × 20)`) is the same question asked in the right units; its record — unscoped 8 gains / 3 losses, scoped to `pitchEm >= 0.90 && size >= 10` — is what a next run should re-read before re-taking it with the clamp in hand. Written up in `FINDINGS/02JAN-LO-CLAMPS-PROPORTIONAL-LINE-SPACING-AT-50PCT-AND-GOOGLE-DOES-NOT-02JAN-fixer.md`.
 
 ## The txt
 
@@ -79,19 +83,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_drule-audit-01` | is any of the 43 solo-18 documents convicted by 18_d | 18:23 | - | - |
-| `18_dsource-side-01` | does any SOURCE-side feature separate the 43 solo-18 | 18:23 | - | - |
+| `18_dA-03` | decompose the Google-only -4.24 pt offset on annual- | 19:43 | - | - |
+| `18_dB-03` | does any docx-visible predicate separate the 6 clamp | 19:43 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:55 → 18:30 · 35 min |
+| Slot window | 19:04 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 73 |
-| Longest silence | **6.1 min** — from 18:23:46, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **23 min of 35 = 67%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 21 |
+| Longest silence | **20.7 min** — from 19:06:09, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **35 min of 38 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -99,10 +103,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **13 min** | `##########` |
-| fix - diagnose and change the engine | **5 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
-| record - attempt, handoff, class rows | **3 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
