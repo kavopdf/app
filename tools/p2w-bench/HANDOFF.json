@@ -284,11 +284,6 @@
  "context": "Stage C, class 18_displacement (Google 48/244 clean, LO 81/244, refused 0/0, snapshot CLEAR). THE ROW-PITCH LAW IS NOW MEASURED: Google lays a declared w:trHeight at laidTw(d)=(round(d/15)+1)*15 (one 0.75pt bucket above the declaration); the staircase excess is 449.6 pt over 648 rows across 43 of the 44 solo-18 docs, but removing it per row clears 0 of 44 (whole-doc subtraction 1, sign-aware 3 - all upper bounds). Do NOT build a row-pitch/staircase arm. The exact-line family ceiling is 1 of 44 (303_discharge_summary). What is left, measured: a constant whole-page offset of +5.5 pt median (IQR 0.2-13.0) on top of the staircase, and a page-foot trailing block (body paragraph after the last table, 89-97% of page height) at -83 to -192 pt. The huge single-run outliers (30-566 pt) are the verify_google _match greedy nearest pairing of repeated cell text (dy wraps by whole row pitches) - already proved NOT the cause of failure (18_dA-93, 31 Dec: 47 of 47 fail regardless of pairing). Findings: FINDINGS/18_drowstair-01-ROW-STAIRCASE-CEILING-IS-0-OF-44-PER-ROW-02JAN-agent.md and FINDINGS/18_dresid-02-01-THE-RESIDUAL-IS-A-CONSTANT-OFFSET-AND-A-PAGE-FOOT-BLOCK-THE-TAIL-MAY-BE-THE-MATCHER-02JAN-agent.md",
  "history": [
   {
-   "at": "21:07",
-   "how": "released",
-   "plan": ""
-  },
-  {
    "at": "22:06",
    "how": "released",
    "plan": ""
@@ -380,6 +375,11 @@
   },
   {
    "at": "08:49",
+   "how": "released",
+   "plan": ""
+  },
+  {
+   "at": "09:48",
    "how": "released",
    "plan": ""
   }
@@ -639,7 +639,7 @@
  "plan": "",
  "run": {
   "started": "09:04",
-  "ended": null,
-  "ended_how": null
+  "ended": "09:48",
+  "ended_how": "released"
  }
 }
