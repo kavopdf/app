@@ -2,13 +2,14 @@
 
 Measured 2027-01-01 18:48 UTC. The numbers changed since the last run.
 
-TRUTH: 48 clean of 244 scored  (+1)
+TRUTH: 44 clean of 240 scored  (-4)
 
-Clean     48 of 244
+Clean     44 of 240
 Failing   196
 Refused   0
 Engine    dc5072e4
-Measured  18:48 UTC (22 min ago)
+Set aside 4 on another engine
+Measured  18:48 UTC (321 min ago)
 
 WARNING   the tree builds 67b68381
           this store is from an older engine
