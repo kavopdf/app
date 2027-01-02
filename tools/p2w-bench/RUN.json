@@ -1,16 +1,13 @@
 {
- "agents": [
-  "18_d303-decomp-01",
-  "18_dclean-vs-solo18-01"
- ],
+ "agents": [],
  "attempts": 1,
- "class": "18_displacement",
+ "class": "",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "05:54",
- "started_ts": 1798849499.6095405
+ "started": "07:00",
+ "started_ts": 1798853424.1237023
 }
