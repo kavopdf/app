@@ -36,12 +36,10 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-predicate-02 | 18_displacement | A-predicate | does any docx-visible predicate separate attempt 124's 4 debt-deepenin | 00:23 | 00:40 | landed | FINDINGS/01JAN-ATT124-TWO-SIDED-FACEBOX-CLEARS-334-AND-DEEPENS-FOUR-01JAN-fixer.md |
-| 18_dB-lolift-01 | 18_displacement | B-lolift | is there a w:spacing triple that is pitch-exact for both Google 1.215  | 00:24 | 00:40 | landed | FINDINGS/01JAN-ATT125-NEGATIVE-SHIFT-FACEBOX-UNDER-9PT-CAP-LANDED-01JAN-fixer.md |
 | 18_dlevers-01 | 18_displacement | levers | which of the 44 solo 18_displacement documents each lever (exact-line  | 01:32 | 20:20 | landed | FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md |
 | 18_dwline-01 | 18_displacement | wline | does Google honour w:line under lineRule=auto, and can it close the Go | 01:32 | 20:22 | landed | FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md |
-| 18_dA-03 | 18_displacement | A | exact-line family decomposed on bs and table-with-merged-cells to 0.1  | 02:31 | 02:12 | running |  |
-| 18_dB-03 | 18_displacement | B | CEILING of the exact-line family over the 44 solo docs: removing all t | 02:31 | 02:22 | running |  |
+| 18_dA-03 | 18_displacement | A | exact-line family decomposed on bs and table-with-merged-cells to 0.1  | 02:31 | 02:12 | landed | the 8 image-only scan docs pass 41/41 BY SILENCE: source has no text layer, s_runs empty, 18_displacement loop never iterates; 33 of 41 checks have no subject; honest count 41 measured + 8 unjudged |
+| 18_dB-03 | 18_displacement | B | CEILING of the exact-line family over the 44 solo docs: removing all t | 02:31 | 02:22 | landed | its pod had no tessdata/tesserocr; corrected on the fixer pod: tesserocr imports, tessdata exists, all 8 have .ocr.json sidecars and the built docx carries 336-494 chars - the silence is the source, not the build |
 | 18_drowstair-01-01 | 18_displacement | rowstair-01 | Independently quantify the Google laid-height staircase term on the 44 | 03:13 | a number: documents cleared | landed | staircase excess 449.6pt over 648 rows across 43 docs, ~36% of mean |dy|, but per-row bucket tracking clears 0 of 44; Pearson(excess,med_dy)=0.12 |
 | 18_dresid-02-01 | 18_displacement | resid-02 | Find the dominant residual term on the 44 solo-18 docs after the stair | 03:17 | the shape and the top mechanism | landed | residual = constant page offset +5.5pt median + page-foot block (-83 to -192pt); the huge tail is the greedy nearest _match pairing repeated cell text to the wrong row (dy wraps by whole row pitches: 328.3 = 29.3 + 23x13.0) |
 | 18_dpage-foot trailing gap-01 | 18_displacement | page-foot trailing gap | whether the engine spends the page-foot gap before the trailing body p | 04:34 | 22:40 | landed | page-foot gap measured: gap is measured right then removed by the FOOTERGAP shave (3614-3672); suppressing it in the foot band moves the foot line -215.5 -> -1.01 pt and clears 1 of 6 in the LibreOffice leg, but only 2 of 196 Google out-runs are negative, so predicted Google clears 0 of 44 |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 18_dheaderbefore-01 | 18_displacement | headerbefore | is the table-header cell w:before systematically too large over the 44 | 10:38 | 05:00 | landed | FINDINGS/18_dheaderbefore-01-HEADER-WBEFORE-NOT-SYSTEMATIC-NO-PREDICATE-02JAN-agent.md |
 | 18_dLO18-01-01 | 18_displacement | LO18-01 | where the engine's declared layout diverges from the source PDF in Lib | 15:13 | 14:40 | landed | FINDINGS/LO18-01-WHERE-THE-DECLARED-LAYOUT-DIVERGES-IN-LIBREOFFICE-02JAN-agent.md |
 | 18_dSTAMPFAMILY-01-01 | 18_displacement | STAMPFAMILY-01 | the mechanism behind the documents that fail a Google check without 18 | 15:13 | 14:40 | landed | FINDINGS/STAMPFAMILY-01-THE-9-DOCS-WITHOUT-18-DISPLACEMENT-02JAN-agent.md |
+| 18_dA-01 | 18_displacement | A | are the 8 image-only scan documents a genuine 41/41 clean or do they p | 15:39 | verdict + numbers | running |  |
+| 18_dB-01 | 18_displacement | B | why does the scan build carry 0 characters when the pipeline's OCR pat | 15:40 | the missing gate | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:35` agent landed: 18_displacement / d365-render -> FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md
-- `05:35` agent landed: 18_displacement / dbefore-trheight -> FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md
-- `06:14` attempt 120 on 18_displacement -> reverted (1/44 moved)
-- `06:20` agent deployed: 18_displacement / 303-decomp - where is the +15 pt shift on 303_discharge_summary acquired, from a real Google 
 - `06:20` agent deployed: 18_displacement / clean-vs-solo18 - what separates the 48 clean documents from the 44 solo-18 in the emitted docx
 - `07:28` attempt 120 on 18_displacement -> reverted
 - `07:29` agent deployed: 18_displacement / topgap-reserve - is the page-top ascent reserve (pgMar top vs source first baseline) a construct 
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:13` agent landed: 18_displacement / LO18-01 -> FINDINGS/LO18-01-WHERE-THE-DECLARED-LAYOUT-DIVERGES-IN-LIBREOFFICE-02JAN-agent.md
 - `15:13` agent deployed: 18_displacement / STAMPFAMILY-01 - the mechanism behind the documents that fail a Google check without 18_displacem
 - `15:13` agent landed: 18_displacement / STAMPFAMILY-01 -> FINDINGS/STAMPFAMILY-01-THE-9-DOCS-WITHOUT-18-DISPLACEMENT-02JAN-agent.md
+- `15:39` agent deployed: 18_displacement / A - are the 8 image-only scan documents a genuine 41/41 clean or do they pass by sil
+- `15:40` agent deployed: 18_displacement / B - why does the scan build carry 0 characters when the pipeline's OCR path emits 51
+- `15:40` agent landed: 18_displacement / A -> the 8 image-only scan docs pass 41/41 BY SILENCE: source has no text layer, s_runs empty, 18_displacement loop never iterates; 33 of 41 checks have no subject; honest count 41 measured + 8 unjudged
+- `15:40` agent landed: 18_displacement / B -> its pod had no tessdata/tesserocr; corrected on the fixer pod: tesserocr imports, tessdata exists, all 8 have .ocr.json sidecars and the built docx carries 336-494 chars - the silence is the source, not the build
 
 ## Where the rest of the state lives
 

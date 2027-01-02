@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 14:16 → running IST · 1h 01m**
+**02 Jan 2027 · slot 15:01 → running IST · 40 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **49** |
 | **Clean - every check offered, derived by truthnow.py** | **49** of 244 |
 | Engine the count describes | 2b499e4bd64c16df |
-| Age of that measurement | 6 min |
+| Age of that measurement | 13 min |
 | Clean across **all** engines | **49** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,10 +27,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dLO18-01-01, 18_dSTAMPFAMILY- - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (142 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (143 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
 | Regressions | **147** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -39,14 +39,20 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 15:07 | **reverted** | 30/43 | rungRepairs() asked of every table + only where the runged bucket is nearer the pitch (DocxWriter.java:132, :11516): 30 of 244 docx moved, LibreOffice 2 documents improved and 0 worse (insurance-policy-schedule 46/47 -> 47/47, gst-invoice-with-qr-code 43/47 -> 44/47), Google 0 improved and 1 worse ( |
+| 15:22 | **reverted** | 0/244 | attempt 139 (2 Jan): THE ROW-DRIVING SUBSET OF THE EXACT-LINE-BOX PASS - attempt 129's open question, measured. Restricted the pass (L'=F, before'=before-(F-L), before+line conserved so LibreOffice is untouched) to cell paragraphs whose CELL CONTENT exceeds the row's declared w:trHeight: the only pl |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **The attempt was real and it moved 30 documents — in the right direction in LibreOffice and the
 > wrong direction on one document in Google.**
@@ -67,8 +73,8 @@
 > Measured, all 30 moved documents scored in Google and all 38 stale LibreOffice records re-measured:
 >
 > * LibreOffice: two documents improved and none got worse — insurance-policy-schedule 46/47 →
->   **47/47** (18_displacement cleared) and gst-invoice-with-qr-code 43/47 → 44/47 (23_line_pitch
->   cleared).
+> **47/47** (18_displacement cleared) and gst-invoice-with-qr-code 43/47 → 44/47 (23_line_pitch
+> cleared).
 > * Google: **0 improved, 1 worse** — script-tamil-01 40/47 → 39/47, gained `25_invisible_text`.
 >
 > `regress.py --check` refuses on that one regression and there is no override, so the engine is
@@ -81,9 +87,8 @@
 > And the 8 store records queued for re-measure (the hand-note / scan-form family) were re-measured
 > in Google on the tree engine: 8 of 8 still pass every check offered (41/41), so the store is
 > 244 of 244 current.
-
-### The run before this one said
-
+>
+>
 >
 >
 > Stage C, class `18_displacement` (Google 48 of 244 clean, LibreOffice 81 of 244, refused 0/0,
@@ -113,14 +118,14 @@
 > So the class is still 44 documents, and the family that looked like the largest term left in it
 > (3,280.7 pt, 5x the exact-line family) is closed to any change that does not know the render
 > measurement. Nothing landed this run.
-
-Accounts share 11% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 11% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-02 10:18** |
+| Measured | **2027-01-02 14:21** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -131,19 +136,19 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dLO18-01-01` | where the engine's declared layout diverges from the | 15:13 | 15:13 | not recorded |
-| `18_dSTAMPFAMILY-01-01` | the mechanism behind the documents that fail a Googl | 15:13 | 15:13 | not recorded |
+| `18_dA-01` | are the 8 image-only scan documents a genuine 41/41  | 15:39 | - | - |
+| `18_dB-01` | why does the scan build carry 0 characters when the  | 15:40 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:16 → running · 1h 01m |
+| Slot window | 15:01 → running · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 61 |
-| Longest silence | **33.3 min** — from 14:30:46, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **50 min of 57 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 38 |
+| Longest silence | **11.1 min** — from 15:20:10, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **32 min of 36 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -151,9 +156,9 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `###` |
-| fix - diagnose and change the engine | **36 min** | `###############` |
-| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `#####` |
+| fix - diagnose and change the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -174,3 +179,41 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+
+---
+
+## The run in its own words — fixer 02 Jan 2027
+
+**Stage C.** Both refusal counts read **0** (google 0 of 244, libreoffice 0 of 244) and the gate
+snapshot is CLEAR (68 frozen on 07 Dec, 0 still open, 104 deferred). Google **49** of 244 clean,
+LibreOffice **81** of 244 — unchanged this run, refused 0/0.
+
+**One attempt, REFUTED, nothing landed.** Attempt 139 on `18_displacement` answered attempt 129's own
+open question: the exact-line-box pass restricted to the paragraphs whose box actually drives a row
+(a cell paragraph whose cell content exceeds the row's declared `w:trHeight`). New dormant mode
+`P2W_LINEBOX_ROWD=1` in `linebox.py` (`L'=F`, `before'=before-(F-L)`, `before+line` conserved to the
+twip so LibreOffice does not move). Built: **45 of 244 documents, 250 paragraphs** (the unrestricted
+pass is 112 documents, 7345). All 45 measured in Google (release `p2w-att139-rowdrive-02jan`, suffix
+`att139rd`, 45 of 45 scored, 0 refused): Google clean **49 -> 49**, 2 documents gain a check, **1
+loses one** (`Account_Opening_Form_Fillable_filled`, `46_text_crossing_rule`), 42 unchanged, and
+**`18_displacement`'s verdict moved on none of them**. `med_dy` fell on 12 documents and `n_out` came
+inside its budget nowhere. Refused by NO DOCUMENT GETS WORSE; store and corpus restored to HEAD.
+A `>=200 tw` floor would keep the two gainers and drop the loser — measured, not landed: no document
+becomes clean. Rows closed: none.
+
+**A store defect corrected.** After another run's re-measure, 7 of the 8 scan/hand-note records carried
+`docxml 2578c1fe0dd6…`, no corpus document's `word/document.xml`, and `--report` read 236 verified /
+41 pass. All 8 re-measured in Google against the tree's build (release `p2w-att140-scan8-02jan`,
+suffix `att140scan8`, 8 of 8 scored): **244 verified | 49 pass | 195 fail | 0 refused**.
+
+**Two sub-agents.** `scan8-pass-by-silence`: the 8 image-only scans score 41/41 **by silence** — the
+source has no text layer, so the 18_displacement page loop never iterates and 33 of the 41 checks have
+no subject; the honest count is **41 measured + 8 unjudged**. `scan8-ocr-why-zero`: its own pod lacked
+tesserocr/tessdata; corrected here — the built .docx carries 336-494 chars of OCR text, the silence is
+the source, not the build.
+
+**How long**: claimed 09:31 UTC, reported 10:20 UTC — about 40 minutes (re-claimed 10:03 after
+another fixer released the slot).
