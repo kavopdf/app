@@ -401,10 +401,6 @@
  "notes": [
   {
    "at": "14:21",
-   "text": "attempt 113 on 18_displacement -> reverted (0/244 moved)"
-  },
-  {
-   "at": "14:21",
    "text": "attempt 115: pStyle dropped on page-start headings, 11 docs moved, 0 gained, 0 lost, reverted"
   },
   {
@@ -638,6 +634,10 @@
   {
    "at": "05:35",
    "text": "agent landed: 18_displacement / dbefore-trheight -> FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md"
+  },
+  {
+   "at": "06:14",
+   "text": "attempt 120 on 18_displacement -> reverted (1/44 moved)"
   }
  ],
  "plan": "",

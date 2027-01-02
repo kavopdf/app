@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:23` agent deployed: 18_displacement / A-predicate - does any docx-visible predicate separate attempt 124's 4 debt-deepening document
 - `00:24` agent deployed: 18_displacement / B-lolift - is there a w:spacing triple that is pitch-exact for both Google 1.215 em and Lib
 - `00:24` agent landed: 18_displacement / A-predicate -> FINDINGS/01JAN-ATT124-TWO-SIDED-FACEBOX-CLEARS-334-AND-DEEPENS-FOUR-01JAN-fixer.md
 - `00:24` agent landed: 18_displacement / B-lolift -> FINDINGS/01JAN-ATT125-NEGATIVE-SHIFT-FACEBOX-UNDER-9PT-CAP-LANDED-01JAN-fixer.md
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:35` agent deployed: 18_displacement / dbefore-trheight - synthetic Google probes: is w:before honoured 1:1, and does w:trHeight bind when
 - `05:35` agent landed: 18_displacement / d365-render -> FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md
 - `05:35` agent landed: 18_displacement / dbefore-trheight -> FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md
+- `06:14` attempt 120 on 18_displacement -> reverted (1/44 moved)
 
 ## Where the rest of the state lives
 
