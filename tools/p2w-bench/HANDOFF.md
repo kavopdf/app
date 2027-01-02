@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 19:56 |
-| ended | 20:48 |
-| how it ended | released |
+| started | 21:04 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dd365-render-01 | 18_displacement | d365-render | measure the REAL Google render of 365_recipe_card and name the term be | 05:35 | 05:20 | landed | FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md |
-| 18_ddbefore-trheight-01 | 18_displacement | dbefore-trheight | synthetic Google probes: is w:before honoured 1:1, and does w:trHeight | 05:35 | 05:30 | landed | FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md |
 | 18_d303-decomp-01 | 18_displacement | 303-decomp | where is the +15 pt shift on 303_discharge_summary acquired, from a re | 06:20 | one named term with the arithmetic | running |  |
 | 18_dclean-vs-solo18-01 | 18_displacement | clean-vs-solo18 | what separates the 48 clean documents from the 44 solo-18 in the emitt | 06:20 | a predicate with counts | running |  |
 | 18_dtopgap-reserve-01 | 18_displacement | topgap-reserve | is the page-top ascent reserve (pgMar top vs source first baseline) a  | 07:29 | 07:35 | running |  |
@@ -50,27 +48,24 @@ unfinished work, not as a result.
 | 18_dheaderbefore-01 | 18_displacement | headerbefore | is the table-header cell w:before systematically too large over the 44 | 10:38 | 05:00 | landed | FINDINGS/18_dheaderbefore-01-HEADER-WBEFORE-NOT-SYSTEMATIC-NO-PREDICATE-02JAN-agent.md |
 | 18_dLO18-01-01 | 18_displacement | LO18-01 | where the engine's declared layout diverges from the source PDF in Lib | 15:13 | 14:40 | landed | FINDINGS/LO18-01-WHERE-THE-DECLARED-LAYOUT-DIVERGES-IN-LIBREOFFICE-02JAN-agent.md |
 | 18_dSTAMPFAMILY-01-01 | 18_displacement | STAMPFAMILY-01 | the mechanism behind the documents that fail a Google check without 18 | 15:13 | 14:40 | landed | FINDINGS/STAMPFAMILY-01-THE-9-DOCS-WITHOUT-18-DISPLACEMENT-02JAN-agent.md |
-| 18_dA-01 | 18_displacement | A | are the 8 image-only scan documents a genuine 41/41 clean or do they p | 15:39 | verdict + numbers | running |  |
-| 18_dB-01 | 18_displacement | B | why does the scan build carry 0 characters when the pipeline's OCR pat | 15:40 | the missing gate | running |  |
+| 18_dA-01 | 18_displacement | A | are the 8 image-only scan documents a genuine 41/41 clean or do they p | 15:39 | verdict + numbers | landed | row growth >0 on only 12 of 43, ratio 0.25-0.30; 31 of 43 no growth - row-fit construct clears 0 |
+| 18_dB-01 | 18_displacement | B | why does the scan build carry 0 characters when the pipeline's OCR pat | 15:40 | the missing gate | landed | 341's Google rows are 13.5 pt against the source's 13.00; 20 of 40 stored out_runs mispaired (worst_dy 328.26 = row 1 paired to row 24, 11.2x the true worst); positional pairing still FAILS 304/304 |
 | 18_dA-02 | 18_displacement | A | is there a docx-visible lever for the declared table row pitch, and ho | 16:33 | 16:52 | running |  |
 | 18_dB-02 | 18_displacement | B | does the engine's 10-twip row rung explain the page-wide offset that f | 16:33 | 17:05 | running |  |
 | 18_drule-audit-01 | 18_displacement | rule-audit | is any of the 43 solo-18 documents convicted by 18_displacement's own  | 18:23 | a table of convicting clause per document | running |  |
 | 18_dsource-side-01 | 18_displacement | source-side | does any SOURCE-side feature separate the 43 solo-18 documents from th | 18:23 | a separating feature with numbers | running |  |
 | 18_dA-03 | 18_displacement | A | decompose the Google-only -4.24 pt offset on annual-review-2col-uneven | 19:43 | 19:15 | running |  |
 | 18_dB-03 | 18_displacement | B | does any docx-visible predicate separate the 6 clamp losers from the 1 | 19:43 | 19:55 | running |  |
-| 18_ddejavu-face-box-01 | 18_displacement | dejavu-face-box | is the DejaVuSans Google face box 1.215 em or 1.2946 em | 20:31 | 20:25 | landed | FINDINGS/02JAN-DEJAVUSANS-FACE-BOX-IS-1.2153-EM-NOT-1.2946-02JAN-agent.md |
-| 18_dacquisition-point-01 | 18_displacement | acquisition-point | where is the +10..+20 pt offset acquired on the 43 solo-18 | 20:31 | 20:40 | landed | FINDINGS/02JAN-18D-ACQUISITION-POINT-DOES-NOT-CLUSTER-SPACER-23-AUTO-16-02JAN-agent.md |
+| 18_ddejavu-face-box-01 | 18_displacement | dejavu-face-box | is the DejaVuSans Google face box 1.215 em or 1.2946 em | 20:31 | 20:25 | landed | FINDINGS/18_ddejavu-face-box-01-DEJAVUSANS-FACE-BOX-IS-1.2153-EM-NOT-1.2946-02JAN-agent.md |
+| 18_dacquisition-point-01 | 18_displacement | acquisition-point | where is the +10..+20 pt offset acquired on the 43 solo-18 | 20:31 | 20:40 | landed | FINDINGS/18_dacquisition-point-01-18D-ACQUISITION-POINT-DOES-NOT-CLUSTER-SPACER-23-AUTO-16-02JAN-agent.md |
+| 18_dA-04 | 18_displacement | A | how much of the 18_displacement on the 43 solo-18 documents is table r | 21:31 | row-growth census + harness | running |  |
+| 18_dB-04 | 18_displacement | B | is 341_shipping_manifest's reported displacement real or the matcher p | 21:31 | reconstruction from the stored out_runs | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:38` agent landed: 18_displacement / marksheetbefore -> FINDINGS/18_dmarksheetbefore-01-73-MARKSHEET-HEADER-WBEFORE-200-TO-120-CLEARS-IT-02JAN-agent.md
-- `10:38` agent landed: 18_displacement / headerbefore -> FINDINGS/18_dheaderbefore-01-HEADER-WBEFORE-NOT-SYSTEMATIC-NO-PREDICATE-02JAN-agent.md
-- `15:07` attempt 123 on 18_displacement -> reverted (30/43 moved)
-- `15:13` agent deployed: 18_displacement / LO18-01 - where the engine's declared layout diverges from the source PDF in LibreOffice (
-- `15:13` agent landed: 18_displacement / LO18-01 -> FINDINGS/LO18-01-WHERE-THE-DECLARED-LAYOUT-DIVERGES-IN-LIBREOFFICE-02JAN-agent.md
 - `15:13` agent deployed: 18_displacement / STAMPFAMILY-01 - the mechanism behind the documents that fail a Google check without 18_displacem
 - `15:13` agent landed: 18_displacement / STAMPFAMILY-01 -> FINDINGS/STAMPFAMILY-01-THE-9-DOCS-WITHOUT-18-DISPLACEMENT-02JAN-agent.md
 - `15:39` agent deployed: 18_displacement / A - are the 8 image-only scan documents a genuine 41/41 clean or do they pass by sil
@@ -91,6 +86,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:31` agent landed: 18_displacement / dejavu-face-box -> FINDINGS/02JAN-DEJAVUSANS-FACE-BOX-IS-1.2153-EM-NOT-1.2946-02JAN-agent.md
 - `20:31` agent landed: 18_displacement / acquisition-point -> FINDINGS/02JAN-18D-ACQUISITION-POINT-DOES-NOT-CLUSTER-SPACER-23-AUTO-16-02JAN-agent.md
 - `20:43` attempt 125 on 18_displacement -> reverted
+- `21:28` attempt 125 on 18_displacement -> reverted (0/43 moved)
+- `21:31` agent deployed: 18_displacement / A - how much of the 18_displacement on the 43 solo-18 documents is table row growth 
+- `21:31` agent deployed: 18_displacement / B - is 341_shipping_manifest's reported displacement real or the matcher pairing rep
+- `21:32` agent landed: 18_displacement / A -> row growth >0 on only 12 of 43, ratio 0.25-0.30; 31 of 43 no growth - row-fit construct clears 0
+- `21:32` agent landed: 18_displacement / B -> 341's Google rows are 13.5 pt against the source's 13.00; 20 of 40 stored out_runs mispaired (worst_dy 328.26 = row 1 paired to row 24, 11.2x the true worst); positional pairing still FAILS 304/304
 
 ## Where the rest of the state lives
 

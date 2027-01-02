@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-02 19:55
+# Fixer report - 2027-01-02 21:04
 
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 19:55 → 20:48 IST · 52 min**
+**02 Jan 2027 · slot 21:04 → running IST · 29 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **49** |
 | **Clean - every check offered, derived by truthnow.py** | **49** of 244 |
 | Engine the count describes | 2b499e4bd64c16df |
-| Age of that measurement | 322 min |
+| Age of that measurement | 364 min |
 | Clean across **all** engines | **49** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,10 +30,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.5 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 7.2 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (148 h ago) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
 | Regressions | **147** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -47,10 +47,67 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:29 | **reverted** | 0/None | attempt 144 (2 Jan, fixer 19:51): DIAGNOSIS ONLY, two sub-agent measurements, no engine change built. (A) DejaVuSans Google face box: the engine's table value 1.215 em is RIGHT and attempt 123's 1.2946 em is wrong. Measured from the stored verdicts with an adjacent-paragraph estimator (dy(b)-dy(a) = |
-| 20:43 | **reverted** | 0/None | attempt 145 (2 Jan, fixer 19:51): THE PITCH-EXACT FACE BOX ADMITTED ON AN EXACT-LINE-DOMINATED DOCUMENT (-Dp2w.faceboxAllDocs=1: autoBoxFaceDocOk = tallest<=18 && (autoDominant // flag)). Sub-agent acquisition-point measured that the face box is off on 41 of the 43 solo-18 because autoDominant() is  |
+| 21:28 | **reverted** | 0/43 | attempt 146 (2 Jan, this run): DIAGNOSIS ONLY, no engine change, no document bytes moved. Three measurements, two levers closed and one instrument defect opened. (A) THE TABLE ROW-GROWTH MODEL IS A QUARTER, NOT THE CAUSE: modelled Google row height = max(w:trHeight, margins + max cell (w:before + ro |
 
 ## Why nothing moved, in this run's own words
+
+> Stage C, class `18_displacement`. Google refused 0 of 244, LibreOffice refused 0 of 244, snapshot
+> CLEAR, so Stage C is open — and 43 of the 244 documents fail exactly one check, that one. No other
+> class can make a document clean, so this class is the whole of the remaining .docx gap. Nothing
+> landed this run: no engine change, no document's bytes moved, Google 49 of 244 and LibreOffice 81
+> of 244 unchanged, .txt 243 of 244 at its goal.
+>
+> **Four measurements, three levers closed, one instrument defect opened.**
+>
+> **(A) The table row-growth model is a quarter of the gap, not the cause.** Google charges a cell
+> paragraph the face's 1.15 em line box whatever `w:lineRule` says, plus `w:before` 1:1; modelled over
+> the built corpus for all 43 documents, growth is positive on only 12 of them (table-with-merged-cells
+> 45.35 pt against a med_dy of 15.5, price-list-right-aligned 31.2 against 15.8, 41_coloured_headings
+> 12.0 against 10.0, eway-bill 6.9 against 27.1, purchase-order 5.5 against 9.6, 302_radiology 3.0
+> against 12.6) — a ratio of 0.25 to 0.30 — and **31 of the 43 have no row growth at all**. The "rows
+> grow 0.6 pt each" reading that attempt 129 took off one document does not generalise; a row-fit
+> construct would clear 0 documents. Sub-agent A built the harness, I ran it on the corpus.
+>
+> **(B) The partial exact-line-box raise is refuted by census before it is built.** `linebox.py` skips
+> a paragraph whose `w:before` cannot pay the whole surplus (`before >= surplus`); the untried variant
+> was to pay what it can. Census over the built corpus: it would move **13 of 244 documents, 119
+> paragraphs, and 0 of the 43**. A construct that reaches none of them cannot clear one.
+>
+> **(C) 21 of the 43 are out of reach of the line-box pass entirely.** Only 22 of the 43 carry a text
+> paragraph with `w:lineRule="exact"` below Google's 1.15 em floor that `w:before` can pay. The other
+> 21 carry none — 341_shipping_manifest has 300 text paragraphs, every one `w:line="146" exact` on a
+> 6 pt DejaVuSans run, and that face's Google floor is 1.2153 × 6 × 20 = 145.8 twips, *below* the
+> declaration, so the floor never fires and there is nothing to raise.
+>
+> **(D) The 18 matcher pairs repeated tokens with the wrong row.** Sub-agent B reconstructed
+> 341_shipping_manifest's Google render from the 40 stored `out_runs`; I verified its inputs on the
+> source PDF: `INNSA` and `LKCMB` appear 24 times each at a pitch of exactly 13.00 pt, `20'` 13 times,
+> and the 25 rows declare `w:trHeight 260` = 13.00 pt. 38 of the 40 stored dys fit one grid to 0.00 pt
+> residual: **Google lays the row pitch at 13.5 pt against the source's 13.0**, row 1 at +17.76 pt and
+> row 24 at +29.26. The same token carries both signs (+29.26 and −29.24), which no block displacement
+> can produce: `verify_google.py:6260` assigns source runs to render runs greedily by
+> `abs(dy) + abs(dx)` among same-text candidates, and a block shift larger than the row pitch locks a
+> source row onto a neighbouring occurrence. **Stored worst_dy 328.26 is source row 1 paired with
+> render row 24 — 11.2× the true worst; 20 of the 40 stored out_runs are mispaired.** The verdict does
+> not move: order-preserving pairing on the same render gives n_out 304 of 304 (stored 274), worst
+> 29.26, page still FAILS. So the check is right about the document and wrong about the number — and
+> every attempt on this class has steered by that number. Not applied: an order-preserving pairing
+> changes stored verdicts for every document with repeated cell text and the store can only be
+> re-measured through 244 Drive exports. Proposed for the next run with that re-measurement.
+>
+> **(E) The 0.5 pt per row is not `w:hRule`.** One document, measured in Google (release
+> `p2w-att146-hruleexact-02jan`, suffix `att146hr`): 341's 25 rows rewritten `w:hRule="exact"` give
+> 46/47, fail `18_displacement`, med_dy 20.8, worst 328.3, n_out 274 — **byte-identical to HEAD**.
+> Store restored to HEAD's bytes, `gverify.py --report` back to 244 verified / 49 clean / 0 refused.
+>
+> **What is left.** Google lays a table row 0.5 pt taller than it declares while LibreOffice lays it at
+> 13.0 exactly (LO's table is pitch-exact, +3.99 uniform) — a `w:trHeight` cut that fixes Google breaks
+> LO, the same two-renderer conflict as the face box. The 17.76 pt constant at the table top is the
+> empty-exact-spacer family, already scoped to 2 anchors / 200 tw (attempt 136 landed 1 clean;
+> widening to 23 anchors cost 59_shape_anchor on 2). The instrument defect in (D) is the one open item
+> no attempt has ever addressed, and it is the cheapest thing on this list to fix.
+
+### The run before this one said
 
 > Stage C, class `18_displacement`. Google 49 of 244 clean, LibreOffice 81 of 244, page-count refusals 0 on both, snapshot CLEAR, .txt 243 of 244. Two sub-agents were sent to two measured questions; one refuted the only actionable constant, the other named a mechanism — and the attempt built on that mechanism was refuted by a full Google and LibreOffice measurement of every document it moved.
 >
@@ -64,11 +121,13 @@
 >
 > Result: **0 documents gained a check, 2 lost one** (`balance-sheet-and-profit-loss` 46 → 45 and `landscape-page-inside-portrait-document` 46 → 45, both `44_header_footer`). `med_dy` moved a median **+0.3 pt** and the wrong way on 19 of 31; `n_out` unchanged on 20 of 31. The face box is the right size for Google — sub-agent A confirmed DejaVuSans 1.2153 em — but the offset it removes is 0.48 pt at one paragraph on a page-wide 15 pt shift, so no verdict moves. Reverted: engine back to HEAD, corpus reconverted to the byte (0 of 244 differ), both stores restored, `regress.py --check` PASS.
 
+Accounts share 23% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-02 14:21** - 6.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-02 14:21** - 7.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -79,19 +138,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_ddejavu-face-box-01` | is the DejaVuSans Google face box 1.215 em or 1.2946 | 20:31 | 20:31 | not recorded |
-| `18_dacquisition-point-01` | where is the +10..+20 pt offset acquired on the 43 s | 20:31 | 20:31 | not recorded |
+| `18_dA-04` | how much of the 18_displacement on the 43 solo-18 do | 21:31 | - | - |
+| `18_dB-04` | is 341_shipping_manifest's reported displacement rea | 21:31 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:55 → 20:48 · 52 min |
+| Slot window | 21:04 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 61 |
-| Longest silence | **27.7 min** — from 20:00:52, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **43 min of 52 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 62 |
+| Longest silence | **16.6 min** — from 21:11:14, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **19 min of 27 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -99,9 +158,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `####` |
-| fix - diagnose and change the engine | **38 min** | `#################` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `#######` |
+| fix - diagnose and change the engine | **16 min** | `#############` |
+| record - attempt, handoff, class rows | **2 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

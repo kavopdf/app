@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dd365-render-01",
-   "class": "18_displacement",
-   "angle": "d365-render",
-   "question": "measure the REAL Google render of 365_recipe_card and name the term behind its +4.18 pt/step METHOD ramp",
-   "expected": "05:20",
-   "deployed": "05:35",
-   "status": "landed",
-   "finding": "FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md",
-   "deployed_at": "2027-01-02T05:35",
-   "landed_at": "2027-01-02T05:35"
-  },
-  {
-   "id": "18_ddbefore-trheight-01",
-   "class": "18_displacement",
-   "angle": "dbefore-trheight",
-   "question": "synthetic Google probes: is w:before honoured 1:1, and does w:trHeight bind when the cell content is smaller",
-   "expected": "05:30",
-   "deployed": "05:35",
-   "status": "landed",
-   "finding": "FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md",
-   "deployed_at": "2027-01-02T05:35",
-   "landed_at": "2027-01-02T05:35"
-  },
-  {
    "id": "18_d303-decomp-01",
    "class": "18_displacement",
    "angle": "303-decomp",
@@ -169,9 +145,10 @@
    "question": "are the 8 image-only scan documents a genuine 41/41 clean or do they pass by silence",
    "expected": "verdict + numbers",
    "deployed": "15:39",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2027-01-02T15:39"
+   "status": "landed",
+   "finding": "row growth >0 on only 12 of 43, ratio 0.25-0.30; 31 of 43 no growth - row-fit construct clears 0",
+   "deployed_at": "2027-01-02T15:39",
+   "landed_at": "2027-01-02T21:32"
   },
   {
    "id": "18_dB-01",
@@ -180,9 +157,10 @@
    "question": "why does the scan build carry 0 characters when the pipeline's OCR path emits 517-718",
    "expected": "the missing gate",
    "deployed": "15:40",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2027-01-02T15:40"
+   "status": "landed",
+   "finding": "341's Google rows are 13.5 pt against the source's 13.00; 20 of 40 stored out_runs mispaired (worst_dy 328.26 = row 1 paired to row 24, 11.2x the true worst); positional pairing still FAILS 304/304",
+   "deployed_at": "2027-01-02T15:40",
+   "landed_at": "2027-01-02T21:32"
   },
   {
    "id": "18_dA-02",
@@ -273,6 +251,28 @@
    "finding": "FINDINGS/18_dacquisition-point-01-18D-ACQUISITION-POINT-DOES-NOT-CLUSTER-SPACER-23-AUTO-16-02JAN-agent.md",
    "deployed_at": "2027-01-02T20:31",
    "landed_at": "2027-01-02T20:31"
+  },
+  {
+   "id": "18_dA-04",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "how much of the 18_displacement on the 43 solo-18 documents is table row growth (cell 1.15 em box + w:before vs w:trHeight)",
+   "expected": "row-growth census + harness",
+   "deployed": "21:31",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-02T21:31"
+  },
+  {
+   "id": "18_dB-04",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "is 341_shipping_manifest's reported displacement real or the matcher pairing repeated tokens with the wrong row",
+   "expected": "reconstruction from the stored out_runs",
+   "deployed": "21:31",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-02T21:31"
   }
  ],
  "context": "Stage C, class 18_displacement. Google 49 of 244 clean, LibreOffice 81 of 244, page-count refused 0/0 both, snapshot CLEAR. THIS RUN: attempt 123 (139) REVERTED - rungRepairs() asked of every table and only where the runged bucket is nearer the page's pitch (DocxWriter.java:132 and :11516): 30 of 244 docx moved, LibreOffice 81 -> 82 clean (2 up, 0 down: insurance-policy-schedule 46/47 -> 47/47, gst-invoice-with-qr-code 43/47 -> 44/47), Google 0 improved and 1 WORSE (script-tamil-01 40/47 -> 39/47, gained 25_invisible_text). Refused, engine reverted, corpus reconverted at 2b499e4bd64c16df, store restored. THE RUNG IS THE CARRIER OF THE LIBREOFFICE ROW-PITCH SHORTFALL: sub-agent LO18-01 measured that LibreOffice honours the declaration and that the declared row pitch = trHeight/20 + (before[k+1]-before[k])/20 is 17.90 against a source 18.40 on electricity-bill table 1, marksheet-university-consolidated table 1 and salary-slip-corporate table 1 (0.50 pt per row, accumulating). Sub-agent STAMPFAMILY-01: the 7 documents that fail a Google check without 18_displacement are all w:txbxContent (anchored text box) text that Google does not export - 52 of 244 carry a text box with >=1 char, all 52 failing, no docx-visible predicate separates the 9. ALSO MEASURED, NEGATIVE: extending attempt 138's row-0 cell w:before cut from the FIRST table to ANY table admits exactly the same 4 documents (36, 42, 73_marksheet, two-tables-stacked-with-no-gap) - no new document. AND: 8 store records (hand-note-01..04, scan-form-clean-05, scan-form-shadow-06, scan-receipt-07, scan-tilted-08) are queued for re-measure because the corpus build emits an image-only docx (word/document.xml 2578c1fe for six of them) where the store measured an OCR-text docx; all 8 were clean.",
@@ -389,26 +389,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. 18_displacement: the LibreOffice leg is now measured and the rung is its carrier. A rung change that keeps script-tamil-01's 25_invisible_text is the open question - do NOT re-take attempt 123 unchanged. Do NOT extend attempt 138 to other tables (measured: same 4 documents). The 43 solo-18 Google documents have a measured compensation ceiling of 2 of 44 (73_marksheet landed, 303_discharge_summary left).",
  "next_class": "script-tamil-01",
  "notes": [
-  {
-   "at": "01:32",
-   "text": "agent deployed: 18_displacement / levers - which of the 44 solo 18_displacement documents each lever (exact-line spacer cha"
-  },
-  {
-   "at": "01:32",
-   "text": "agent deployed: 18_displacement / wline - does Google honour w:line under lineRule=auto, and can it close the Google/Libre"
-  },
-  {
-   "at": "01:33",
-   "text": "agent landed: 18_dlevers-01 /  -> FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md"
-  },
-  {
-   "at": "01:33",
-   "text": "agent landed: 18_dwline-01 /  -> FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md"
-  },
-  {
-   "at": "02:30",
-   "text": "attempt 119 on 18_displacement -> lead"
-  },
   {
    "at": "02:31",
    "text": "agent deployed: 18_displacement / A - exact-line family decomposed on bs and table-with-merged-cells to 0.1 pt (spacer"
@@ -628,6 +608,26 @@
   {
    "at": "20:43",
    "text": "attempt 125 on 18_displacement -> reverted"
+  },
+  {
+   "at": "21:28",
+   "text": "attempt 125 on 18_displacement -> reverted (0/43 moved)"
+  },
+  {
+   "at": "21:31",
+   "text": "agent deployed: 18_displacement / A - how much of the 18_displacement on the 43 solo-18 documents is table row growth "
+  },
+  {
+   "at": "21:31",
+   "text": "agent deployed: 18_displacement / B - is 341_shipping_manifest's reported displacement real or the matcher pairing rep"
+  },
+  {
+   "at": "21:32",
+   "text": "agent landed: 18_displacement / A -> row growth >0 on only 12 of 43, ratio 0.25-0.30; 31 of 43 no growth - row-fit construct clears 0"
+  },
+  {
+   "at": "21:32",
+   "text": "agent landed: 18_displacement / B -> 341's Google rows are 13.5 pt against the source's 13.00; 20 of 40 stored out_runs mispaired (worst_dy 328.26 = row 1 paired to row 24, 11.2x the true worst); positional pairing still FAILS 304/304"
   }
  ],
  "plan": "",

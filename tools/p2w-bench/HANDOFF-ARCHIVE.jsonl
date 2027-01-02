@@ -2686,3 +2686,10 @@
 {"_list": "notes", "_entry": {"at": "00:24", "text": "agent landed: 18_displacement / B-lolift -> FINDINGS/01JAN-ATT125-NEGATIVE-SHIFT-FACEBOX-UNDER-9PT-CAP-LANDED-01JAN-fixer.md"}}
 {"_list": "notes", "_entry": {"at": "01:27", "text": "attempt 119 on 18_displacement -> reverted (0/44 moved)"}}
 {"_list": "notes", "_entry": {"at": "01:28", "text": "attempt 126: diagnosis only, two findings committed (Google honours w:line under auto; neither lever alone clears any of the 44 solo docs)"}}
+{"_list": "notes", "_entry": {"at": "01:32", "text": "agent deployed: 18_displacement / levers - which of the 44 solo 18_displacement documents each lever (exact-line spacer cha"}}
+{"_list": "notes", "_entry": {"at": "01:32", "text": "agent deployed: 18_displacement / wline - does Google honour w:line under lineRule=auto, and can it close the Google/Libre"}}
+{"_list": "agents", "_entry": {"id": "18_dd365-render-01", "class": "18_displacement", "angle": "d365-render", "question": "measure the REAL Google render of 365_recipe_card and name the term behind its +4.18 pt/step METHOD ramp", "expected": "05:20", "deployed": "05:35", "status": "landed", "finding": "FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md", "deployed_at": "2027-01-02T05:35", "landed_at": "2027-01-02T05:35"}}
+{"_list": "notes", "_entry": {"at": "01:33", "text": "agent landed: 18_dlevers-01 /  -> FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md"}}
+{"_list": "agents", "_entry": {"id": "18_ddbefore-trheight-01", "class": "18_displacement", "angle": "dbefore-trheight", "question": "synthetic Google probes: is w:before honoured 1:1, and does w:trHeight bind when the cell content is smaller", "expected": "05:30", "deployed": "05:35", "status": "landed", "finding": "FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md", "deployed_at": "2027-01-02T05:35", "landed_at": "2027-01-02T05:35"}}
+{"_list": "notes", "_entry": {"at": "01:33", "text": "agent landed: 18_dwline-01 /  -> FINDINGS/02JAN-GOOGLE-HONOURS-W-LINE-UNDER-AUTO-02JAN-agent.md"}}
+{"_list": "notes", "_entry": {"at": "02:30", "text": "attempt 119 on 18_displacement -> lead"}}

@@ -18188,3 +18188,19 @@
 {"t": 1798905472.2774477, "ist": "21:27:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798905472.3277934, "ist": "21:27:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798905479.6969573, "ist": "21:27:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798905498.5083513, "ist": "21:28:18", "ev": "attempt", "d": "18_displacement -> reverted"}
+{"t": 1798905498.5290148, "ist": "21:28:18", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798905498.5514066, "ist": "21:28:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798905508.1993563, "ist": "21:28:28", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798905676.5333352, "ist": "21:31:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798905676.5562398, "ist": "21:31:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798905691.734995, "ist": "21:31:31", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798905691.785119, "ist": "21:31:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798905701.5755184, "ist": "21:31:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798905701.6053352, "ist": "21:31:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798905720.5018907, "ist": "21:32:00", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798905720.53376, "ist": "21:32:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798905730.1953347, "ist": "21:32:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798905730.2243533, "ist": "21:32:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798905790.7752137, "ist": "21:33:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798905818.8143828, "ist": "21:33:38", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
