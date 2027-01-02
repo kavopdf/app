@@ -471,3 +471,33 @@ needs no drawing, 303 carries one).
   page whose largest real displacement is 146.59. `worst_here > 2.0` can be set by a mispairing
   alone.
   recorded: 2026-01-02 09:30
+
+## 18_displacement - 02 Jan: THE DECLARED LAYOUT IS AT THE SOURCE; THE DRIFT IS GOOGLE-ONLY. AND hRule="exact" IS NOT AVAILABLE.
+
+Two sub-agent measurements, fixer run 02 Jan 08:16. Both NEGATIVE - they close two hypotheses the
+class has carried for weeks.
+
+**A - the engine's own declared layout is already at the source position.**
+FINDINGS/02JAN-DECLARED-LAYOUT-IS-AT-THE-SOURCE-THE-DRIFT-IS-GOOGLE-ONLY-02JAN-agent.md.
+Walked word/document.xml of all 44 solo-18 documents (42 of 44 docxml hashes equal the stored verdict's
+`docxml`) and compared the DECLARED baseline y (pgMar top + w:before + exact box `w:line/20` with baseline
+`0.8 x box`, auto box `w:line/240 x 1.15 x size` baseline `0.936 x size`, row height `max(w:trHeight,
+tallest cell)`) with the source PDF span `origin[1]` (PyMuPDF), 3368 matched runs:
+**pooled median (declared - source) = -1.72 pt, IQR -3.05..0.00, 24 of 44 within +-2 pt**,
+corr with the stored Google `med_dy` **+0.18**. Google's stored `med_dy` median on the same 44 is
+**+10.95 pt**. So the ~+11 pt is acquired IN GOOGLE, not in the declaration: a docx-side pitch fix
+moves the wrong thing. One exception: `table-with-merged-cells` declares +14.28 pt (Google +15.5) -
+there a docx-side fix would help both renderers. Not measured: pages 2-3 of the 3 multi-page docs,
+and `table-inside-two-column-page` (single-flow walk invalid on a 2-column page).
+
+**B - Google does not honour `w:trHeight hRule="exact"`.**
+FINDINGS/02JAN-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md.
+Synthetic probe rendered through Drive (2 documents, 32 rows, bordered `insideH sz=3` and borderless):
+    laid pt = max( round(trHeight_tw/15)*15/20 , content_pt )  + 0.75 pt if the row carries borders
+and it is **identical for `exact` and `atLeast` at every value** (to 0.0001 pt). A Google Doc exported
+back to .docx shows Google rewriting all 16 `w:hRule="exact"` to `w:hRule="atLeast"` - its model has no
+exact-row-height state. A row declared BELOW its content is not clipped either; it is laid at the
+content height. Consequence: the `hRule="exact"` arm pointed at by the 27 Nov note is not available,
+and the +0.75 pt border charge is unavoidable in Google. It also CONFIRMS the engine's own
+`laidTw(d) = (round(d/15)+1)*15` for bordered rows - attempt 130's "border-aware nearest bucket"
+correction went the wrong way, which is why 365_recipe_card went 1.2 -> 6.1 there.
