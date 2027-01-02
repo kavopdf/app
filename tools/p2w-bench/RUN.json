@@ -1,8 +1,5 @@
 {
- "agents": [
-  "18_dA-03",
-  "18_dB-03"
- ],
+ "agents": [],
  "attempts": 1,
  "class": "",
  "docs_improved": 0,
@@ -11,6 +8,6 @@
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "19:04",
- "started_ts": 1798896860.2194936
+ "started": "19:55",
+ "started_ts": 1798899950.9167058
 }
