@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 19:04 → running IST · 39 min**
+**02 Jan 2027 · slot 19:55 → running IST · 36 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **49** |
 | **Clean - every check offered, derived by truthnow.py** | **49** of 244 |
 | Engine the count describes | 2b499e4bd64c16df |
-| Age of that measurement | 254 min |
+| Age of that measurement | 303 min |
 | Clean across **all** engines | **49** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,7 +27,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.2 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_ddejavu-face-, 18_dacquisition- - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (147 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -39,37 +39,30 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 19:41 | **reverted** | None/None | attempt 143 (2 Jan, this run): THE LIBREOFFICE PROPORTIONAL-LINE CLAMP AT 50 % (w:line 120) WRITTEN INTO THE DOCX. A sub-agent decomposed annual-review-2col-uneven-columns (Google 41/42 failing only 18_displacement, LibreOffice 42/42 clean) and found the Google-only part: w:line under lineRule=auto  |
+| 20:29 | **reverted** | 0/None | attempt 144 (2 Jan, fixer 19:51): DIAGNOSIS ONLY, two sub-agent measurements, no engine change built. (A) DejaVuSans Google face box: the engine's table value 1.215 em is RIGHT and attempt 123's 1.2946 em is wrong. Measured from the stored verdicts with an adjacent-paragraph estimator (dy(b)-dy(a) = |
 
 ## Why nothing moved, in this run's own words
 
-> Stage C, class `18_displacement`. Google 49 of 244 clean, LibreOffice 81 of 244, page-count refusals 0 on both, snapshot CLEAR, .txt at its goal (243 of 244). One attempt this run — attempt 143 — built, converted, measured in Google on 61 documents, and REFUTED. Nothing landed; the engine is back at HEAD (`2b499e4bd64c16df`), 244 of 244 reconverted, `regress.py --check` PASS.
+> Stage C, class `18_displacement`. Google 49 of 244 clean, LibreOffice 81 of 244, page-count refusals 0 on both, snapshot CLEAR, .txt 243 of 244. No engine change was built this run: two sub-agents were sent to two measured questions and both came back with a refutation and a ceiling, so there was nothing to build.
 >
-> **What this run tested, and why.** I started from the two documents closest to clean: `annual-review-2col-uneven-columns` (41/42, failing only 18_displacement) and `report-2col-table-spanning-both-columns` (46/47). The first is **clean in LibreOffice (42/42) and fails only in Google**, with a constant −4.24 pt median offset: 42 of 44 runs out against a budget of 3, worst −6.91 pt on the 22 pt title. A sub-agent decomposed it to 0.01 pt and found a term nobody had written down.
+> **The class is at its measured ceiling and this run closed two more of its doors.**
 >
-> **The law: LibreOffice clamps a proportional line spacing at 50 % (w:line 120) and Google does not.** Under `lineRule="auto"` the value of `w:line` is in 240ths of a line. The engine's floor line — the `b < 0` branch of the auto spacing emitter — writes `w:line = the pitch in twips`, so this document's header paragraphs carry `w:line="117"` (8.5 pt) and `w:line="82"` (7.5 pt). LibreOffice clamps both to 120 and lays 0.50 em; Google honours the fraction literally — 0.4875 and 0.3417 em — and lays the 7.5 pt line at 2.947 pt against LibreOffice's 4.312. Everything under that header stack then sits high in Google and only in Google. The Google-only part of the −4.24 is −1.49 pt; the rest (−2.48 at the first baseline, `w:pgMar/@w:top` 874 tw) is shared with LibreOffice, which is why LibreOffice is clean.
+> Sub-agent A refuted the one constant that looked actionable. Attempt 123 had reported the residual per-line box on 342_packing_list as 1.2946 em "against DejaVuSans's 1.2153 em the face table carries", which would have made the engine's face table wrong and one constant change the lever. Measured properly — from the stored verdicts, with an adjacent-paragraph estimator that solves r_face out of dy(b) − dy(a) = w:before(b) + box(b) − source pitch, admitted only where the two paragraphs are adjacent, single-face, single-size and both in the stored out_runs — the table is right: **DejaVuSans 1.2153 em, n = 15 pairs over 6 documents, sd 0.0008, 95 % CI [1.2149, 1.2157]**. The estimator's control reproduces the rest of the accepted table to four decimals (TNR 1.1499, Arial 1.1500, Courier New 1.1329, DejaVuSerif 1.1997). 1.2946 was a block total on a 31 Dec build contaminated by an exact spacer's +3.03 pt over-charge. The counterfactual build (1.215 → 1.2946) moves 22 of 244 word/document.xml, 4 of the 43 solo-18 — **not built, the constant is refuted**.
 >
-> I verified the clamp myself rather than taking it: rewriting that document's 117 and 82 to 120 and rendering both through `soffice` + PyMuPDF leaves **all 45 LibreOffice baselines identical to 0.00 pt**. The clamp is LibreOffice-neutral **by construction** — LO already applies it — which makes this a rare shape: a Google-only lever that needs no compensation on the secondary leg.
+> Sub-agent B localised the +10..+20 pt offset the class has never attributed. It does **not** cluster on one element: 23 of the 43 solo-18 acquire it at an empty `w:lineRule="exact"` spacer (mean excess +4.75 pt), **16 at a text paragraph with `w:lineRule="auto"` (mean +0.48 pt per paragraph, accumulated — the 1.15 em the engine subtracts from `w:before` against the 1.2153 em Google lays)**, 1 at an exact-line text paragraph, 1 at a `w:trHeight` row, 2 with no crossing in the model. The declared-flow model reproduces the stored out_runs dy to a median |residual| of 2.92 pt over 42 documents. The spacer construct's ceiling is **1 of 43** — zeroing it everywhere leaves only `table-with-no-header-row` with no out-of-tolerance text — which matches the 02 Jan ceiling analysis and closes the spacer arm that attempts 112/114/119/120/122/131 spent.
 >
-> **Attempt 143 — the clamp written into the docx.** `DocxWriter.java`, the `b < 0` branch: `lineOut = Math.max(lineOut, 120)`, gated `-Dp2w.autoClamp120`. Built engine `3f34aa200a118439`, 244 of 244 converted, **61 of 244** `word/document.xml` moved (12 of the 43 solo-18). All 61 measured in Google through `gcheck.py` (release `p2w-att143-autoclamp-02jan`, suffix `att143ac`, 61 of 61 scored, 0 unmeasured).
->
-> **Result: the document it was built for cleared, and the arm is still a loss.** `annual-review-2col-uneven-columns` went 41/42 → **42/42**, n_out 42 → 1 against a budget of 3 — exactly as the decomposition predicted. But Google clean went **49 → 46** and page-count refusals went **0 → 3**. Three clean documents were lost (`315_gazette_notification` 42/42 → 41/42, `70_magazine_drop_cap_photo_caption` 42/42 → 41/42, `checkbox-mixed-07` 42/42 → 39/42) and three page-count refusals were added (`78_mixed_english_devanagari_line` 2 sheets for a 1-sheet source, `legal-pleading-us-01` 3 for 2, `script-tamil-01` 2 for 1).
->
-> **The narrowing was tested on the bytes and also fails.** The pre-clamp values separate the gain from the six clean-arm losers almost perfectly: the gain is `[82, 117]`, and every loser is a hairline spacer — 9, 12, 13, 25, 60. A floor of 80 (clamp a real proportional line, never a spacing device) therefore excludes all six. But recensused across the 61 moved documents, 27 carry a value ≥ 80, and in the measured full arm **ten** of those 27 changed verdict: 1 clean gain (annual-review), 3 check gains (`406_passport_mrz_page`, `delivery-challan`, `gst-invoice-with-qr-code` each lost `26_text_overlap`) and **6 documents worse** — `12_stamp_across_page_break` (+18_displacement), `374_org_chart` (+59_shape_anchor), `382_architecture_diagram` (+59_shape_anchor), `46_chart_coloured_labels_body_text` (+23_line_pitch), `newsletter-3col-header-footer` (+23_line_pitch), `payslip-label-left-amount-right` (+47_margins). No docx-visible cut separates those six from the gain: `374_org_chart` is a single value, 100, and it loses; annual-review is 82 and 117 and it gains. Under OWNERSHIP 4d (no document gets worse) the arm does not land in either form.
->
-> **Where the class stands.** The clamp is real, it is Google-only and LibreOffice-neutral by construction, and it is the first lever found in this class that costs nothing on the secondary leg. What blocks it is not the law but the engine's use of `w:line` as a twip measure of a pitch under `lineRule="auto"`, which conflates a pitch in twips with a fraction of a line. Attempt 89's construct (`w:line = 240 × pitchTw / (r_face × size × 20)`) is the same question asked in the right units; its record — unscoped 8 gains / 3 losses, scoped to `pitchEm >= 0.90 && size >= 10` — is what a next run should re-read before re-taking it with the clamp in hand. Written up in `FINDINGS/02JAN-LO-CLAMPS-PROPORTIONAL-LINE-SPACING-AT-50PCT-AND-GOOGLE-DOES-NOT-02JAN-fixer.md`.
+> **What that leaves for the next run.** The 16 auto-line acquisitions are the one unattributed term with a named mechanism: the face box (`autoBoxFaceEm`) is gated by `faceBoxOn = autoBoxFaceDocOk && pitchExact && ctx.prevPitchExact && (shift >= 4 || (faceBoxNegOk && shift <= -4))`, and `faceBoxNegOk` requires `tallestWrittenPt <= FACEBOX_NEG_MAX_PT` (9 pt, attempt 125). On a document whose tallest written size is above 9 pt the DejaVuSans negative shift (−9 tw at 7.2 pt) is switched off and the +0.48 pt/paragraph accumulates. Widening that cap was **not** measured this run and is the construct to take next.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-02 14:21** |
+| Measured | **2027-01-02 14:21** - 6.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -80,19 +73,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-03` | decompose the Google-only -4.24 pt offset on annual- | 19:43 | - | - |
-| `18_dB-03` | does any docx-visible predicate separate the 6 clamp | 19:43 | - | - |
+| `18_ddejavu-face-box-01` | is the DejaVuSans Google face box 1.215 em or 1.2946 | 20:31 | 20:31 | not recorded |
+| `18_dacquisition-point-01` | where is the +10..+20 pt offset acquired on the 43 s | 20:31 | 20:31 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:04 → running · 39 min |
+| Slot window | 19:55 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 21 |
-| Longest silence | **20.7 min** — from 19:06:09, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **35 min of 38 = 90%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 49 |
+| Longest silence | **27.7 min** — from 20:00:52, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **27 min of 36 = 77%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -100,8 +93,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| fix - diagnose and change the engine | **27 min** | `#################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 19:04 |
+| started | 19:56 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dpage-foot trailing gap-01 | 18_displacement | page-foot trailing gap | whether the engine spends the page-foot gap before the trailing body p | 04:34 | 22:40 | landed | page-foot gap measured: gap is measured right then removed by the FOOTERGAP shave (3614-3672); suppressing it in the foot band moves the foot line -215.5 -> -1.01 pt and clears 1 of 6 in the LibreOffice leg, but only 2 of 196 Google out-runs are negative, so predicted Google clears 0 of 44 |
-| 18_dconstant page offset-01 | 18_displacement | constant page offset | where the per-document med_dy of +10..20 pt comes from and whether one | 04:34 | 22:50 | landed | dy_first -2.2..-4.8 pt on all 44 so the offset is acquired below line 1; slope median +0.028 pt/pt; no docx-visible quantity carries it (r with med_dy: pgMar top -0.018, box excess +0.099, sum trHeight -0.190, dy_first -0.129); uniform-shift optimistic ceiling 19 of 44 but no construct |
 | 18_dd365-render-01 | 18_displacement | d365-render | measure the REAL Google render of 365_recipe_card and name the term be | 05:35 | 05:20 | landed | FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md |
 | 18_ddbefore-trheight-01 | 18_displacement | dbefore-trheight | synthetic Google probes: is w:before honoured 1:1, and does w:trHeight | 05:35 | 05:30 | landed | FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md |
 | 18_d303-decomp-01 | 18_displacement | 303-decomp | where is the +15 pt shift on 303_discharge_summary acquired, from a re | 06:20 | one named term with the arithmetic | running |  |
@@ -60,17 +58,14 @@ unfinished work, not as a result.
 | 18_dsource-side-01 | 18_displacement | source-side | does any SOURCE-side feature separate the 43 solo-18 documents from th | 18:23 | a separating feature with numbers | running |  |
 | 18_dA-03 | 18_displacement | A | decompose the Google-only -4.24 pt offset on annual-review-2col-uneven | 19:43 | 19:15 | running |  |
 | 18_dB-03 | 18_displacement | B | does any docx-visible predicate separate the 6 clamp losers from the 1 | 19:43 | 19:55 | running |  |
+| 18_ddejavu-face-box-01 | 18_displacement | dejavu-face-box | is the DejaVuSans Google face box 1.215 em or 1.2946 em | 20:31 | 20:25 | landed | FINDINGS/02JAN-DEJAVUSANS-FACE-BOX-IS-1.2153-EM-NOT-1.2946-02JAN-agent.md |
+| 18_dacquisition-point-01 | 18_displacement | acquisition-point | where is the +10..+20 pt offset acquired on the 43 solo-18 | 20:31 | 20:40 | landed | FINDINGS/02JAN-18D-ACQUISITION-POINT-DOES-NOT-CLUSTER-SPACER-23-AUTO-16-02JAN-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:47` agent landed: 18_displacement / trheight-exact -> FINDINGS/18_dtrheight-exact-01-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md
-- `09:46` agent deployed: 18_displacement / vertprof - complete per-run vertical profile of a live Google render on 3 solo-18 docs: the
-- `09:46` agent deployed: 18_displacement / compen - compensation ceiling: how many of the 44 clear if the three measured Google laws
-- `10:21` attempt 122 on 18_displacement -> kept
-- `10:38` agent deployed: 18_displacement / marksheetbefore - the exact vertical charge of 73_marksheet's table header row in Google and the o
 - `10:38` agent deployed: 18_displacement / headerbefore - is the table-header cell w:before systematically too large over the 44 solo-18 d
 - `10:38` agent landed: 18_displacement / marksheetbefore -> FINDINGS/18_dmarksheetbefore-01-73-MARKSHEET-HEADER-WBEFORE-200-TO-120-CLEARS-IT-02JAN-agent.md
 - `10:38` agent landed: 18_displacement / headerbefore -> FINDINGS/18_dheaderbefore-01-HEADER-WBEFORE-NOT-SYSTEMATIC-NO-PREDICATE-02JAN-agent.md
@@ -91,6 +86,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:23` agent deployed: 18_displacement / source-side - does any SOURCE-side feature separate the 43 solo-18 documents from the 49 clean
 - `19:43` agent deployed: 18_displacement / A - decompose the Google-only -4.24 pt offset on annual-review-2col-uneven-columns (
 - `19:43` agent deployed: 18_displacement / B - does any docx-visible predicate separate the 6 clamp losers from the 1 clamp gai
+- `20:29` attempt 125 on 18_displacement -> reverted
+- `20:31` agent deployed: 18_displacement / dejavu-face-box - is the DejaVuSans Google face box 1.215 em or 1.2946 em
+- `20:31` agent deployed: 18_displacement / acquisition-point - where is the +10..+20 pt offset acquired on the 43 solo-18
+- `20:31` agent landed: 18_displacement / dejavu-face-box -> FINDINGS/02JAN-DEJAVUSANS-FACE-BOX-IS-1.2153-EM-NOT-1.2946-02JAN-agent.md
+- `20:31` agent landed: 18_displacement / acquisition-point -> FINDINGS/02JAN-18D-ACQUISITION-POINT-DOES-NOT-CLUSTER-SPACER-23-AUTO-16-02JAN-agent.md
 
 ## Where the rest of the state lives
 
