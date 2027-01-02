@@ -1,4 +1,3 @@
-| 27 Dec 08:49 | fixer | attempt defect-group-big:font -> kept (4/244 moved) |
 | 27 Dec 10:02 | fixer | slot claimed - fixer running |
 | 27 Dec 11:57 | fixer | slot claimed - fixer running |
 | 27 Dec 13:32 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 02 Jan 06:14 | fixer | attempt 18_displacement -> reverted (1/44 moved) |
 | 02 Jan 07:00 | fixer | slot claimed - fixer running |
 | 02 Jan 07:28 | fixer | attempt 18_displacement -> reverted (0/? moved) |
+| 02 Jan 07:59 | fixer | slot claimed - fixer running |
