@@ -1,26 +1,5 @@
 [
  {
-  "agents": [
-   "18_dA-06",
-   "txtB-02"
-  ],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798589410.8721921,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "05:00",
-  "started_ts": 1798587036.2737014,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 39.6,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
   "agents": [],
   "attempts": 2,
   "class": "t01_word_accuracy",
@@ -1212,5 +1191,23 @@
   "ended_source": "its own release",
   "duration_min": 115.8,
   "produced_nothing": false
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798878522.4444935,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "13:00",
+  "started_ts": 1798875051.628589,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 57.8,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
