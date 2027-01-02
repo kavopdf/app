@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 6 min |
+| Age of that measurement | 27 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -29,8 +29,8 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (135 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (136 h ago) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -40,57 +40,47 @@
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 08:18 | **reverted** | 0/244 | attempt 133 (2 Jan, this run): THE FOOTERGAP SHAVE IS THE CLASS'S BLOCK SHIFT - measured on two real Google renders of the tree's own docx bytes (docxml hash == the stored verdict's), and counted over all 44 solo-18 documents. 341_shipping_manifest: source leaves 200.7 pt between the last table row  |
-
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### Why nothing moved, in this run's own words
-
-Stage C. Google refused 0 of 244 and LibreOffice refused 0 of 244, the snapshot is CLEAR, and 44
-documents fail `18_displacement` and nothing else. Google clean 48 of 244, LibreOffice clean 81 of
-244.
-
-**Nothing landed, and that is the honest headline.** One attempt was recorded (attempt 133) and it
-built no engine change, because the measurement it produced has to be checked against the page count
-before anything is gated on it.
-
-**The finding: the FOOTERGAP shave is the class's block shift, and it is 3,280.7 pt over 29 of the 44.**
-Two real Google renders of the tree's own `.docx` bytes (`gone.py`, docxml hash == the stored
-verdict's) put the largest term on the class in plain view. On `341_shipping_manifest` the source
-leaves 200.7 pt between the last table row and the foot, Google lays 27.6 pt, and the footer reads
-**dy -143.45**. Instrumenting `flowFromBox` (`-Dp2w.debugGap`, debug only, reverted) shows the engine
-computes the right gap - `beforeTw=3918` (195.9 pt) - and then `shaveLastGap()` gives **3450 tw** of
-it back (`FOOTERGAP grow=3450 gave=3450`), so the document carries `w:before="317"`. That arm was
-built to clear a **page-count** refusal, and the page count is now 0 refused on both renderers.
-`ConvertAll -Dp2w.debugFlow=1` over all 44 solo-18 PDFs: **29 of 44 documents are shaved, 65,613 tw
-= 3,280.7 pt in total**, median ~130 pt a document, against **636.6 pt** for the whole exact-line
-family the class has been worked on for 20 attempts. This term had never been counted.
-
-The other two terms on 341 are smaller and already known: row pitch 13.5 against a source 13.0
-(+0.5 a row, 25 rows = 12.5 pt), and a head block accumulating +1.53 -> +17.62. And
-`annual-review-2col-uneven-columns` is a constant **-4.17 pt** over all 44 runs with the pitch
-exact, created in its four-line head block - a block shift, not a drift.
-
-Two instrument facts came out of the same renders. Google's conversion is deterministic (two
-exports of the same bytes give identical baseline lists) and a verdict re-collected from the fresh
-export reproduces the stored numbers exactly, so the store is not noise. And `gdisp.py` reads max
-146.59 pt over 254 matched where the check reads `worst_dy 328.26` over 304 - one of the extra
-split-span/inside-run pairs is 328 pt out on a page whose largest real displacement is 146.59, and
-`worst_here > 2.0` can be set by a mispairing alone.
-
-**Next run, and it is one scoped gate:** gate the FOOTERGAP shave on the page fitting without it
-(`autoTw + cellGrowTw <= pageBudgetTw`), then measure the 29 in Google for **page count first** - a
-page-count refusal is a hard regression and `regress.py --check` will refuse it - and only then for
-`18_displacement`.
-
-**Sub-agents: none deployed this run** (0 of the cap of 2). The slot went on the measurement above;
-recorded in BLOCKERS.md.
+> Stage C. Google refused 0 of 244 and LibreOffice refused 0 of 244, the snapshot is CLEAR (68 frozen,
+> 0 still open, 104 deferred), and 44 documents fail `18_displacement` and nothing else. Google clean
+> 48 of 244, LibreOffice clean 81 of 244. The .txt half is at its goal: 243 of 244.
+>
+> **Nothing landed, and that is the honest headline.** One attempt was recorded (attempt 133) and it
+> built no engine change, because both of the measurements it produced came back negative and neither
+> leaves a construct to build. No patch was committed because none was found, not because none was
+> looked for.
+>
+> **A - the engine's own DECLARED layout is already at the source position, so the ~+11 pt is acquired
+> in Google, not in the .docx.** Walked `word/document.xml` of all 44 solo-18 documents (42 of 44
+> docxml hashes equal the stored verdict's) and compared the declared baseline y (pgMar top +
+> `w:before` + exact box `w:line/20` with baseline `0.8 x box`; auto box `w:line/240 x 1.15 x size`
+> with baseline `0.936 x size`; row height `max(w:trHeight, tallest cell)`) against the source PDF
+> span `origin[1]`, 3368 matched runs: **pooled median (declared - source) = -1.72 pt**, IQR
+> -3.05..0.00, **24 of 44 within +-2 pt**, correlation with the stored Google `med_dy` **+0.18**.
+> Google's stored `med_dy` median on the same 44 is **+10.95 pt**. Any further docx-side pitch arm is
+> therefore aimed at the wrong quantity. One exception: `table-with-merged-cells` declares +14.28 pt
+> (Google +15.5) - there a docx-side fix would help both renderers.
+>
+> **B - Google does not honour `w:trHeight hRule="exact"`, so that arm is closed.** A synthetic probe
+> rendered through Drive (2 documents, 32 rows, bordered `insideH sz=3` and borderless) gives
+>
+>     laid pt = max( round(trHeight_tw/15)*15/20 , content_pt )  +  0.75 pt if the row carries borders
+>
+> and it is identical for `exact` and `atLeast` at every value, to 0.0001 pt. A Google Doc round-tripped
+> back to `.docx` shows Google rewriting all 16 `w:hRule="exact"` to `w:hRule="atLeast"` - its model
+> has no exact-row-height state - and a row declared below its content is not clipped, it is laid at
+> the content height. It also CONFIRMS the engine's own `laidTw(d) = (round(d/15)+1)*15` for bordered
+> rows: attempt 130's "border-aware nearest bucket" correction went the wrong way, which is exactly
+> why `365_recipe_card` went 1.2 -> 6.1 there.
+>
+> What is left of the class, after this run, is the two arms already measured and already negative
+> alone: the empty-exact spacer charge (median 9.8 pt over the 44, 0 of 44 cleared) and the +0.75 pt
+> per-row border staircase (0 of 44 cleared per-row). The one construct family nobody has built -
+> carrying the table's horizontal rule on a zero-height paragraph BETWEEN rows so Google's border
+> charge leaves the `trHeight` box - is still untried and still predicted by its own 30 Dec reading to
+> clear nothing (303_discharge_summary 37 -> ~33 out against a budget of 3). The next run should not
+> re-run either of this run's two measurements; both are recorded in HYPOTHESES.md and in FINDINGS/.
 
 ## The txt
 
@@ -113,10 +103,10 @@ recorded in BLOCKERS.md.
 |:--|:--|
 | Slot window | 07:59 → 08:20 · 21 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 53 |
+| Tool beats | 76 |
 | Longest silence | **5.5 min** — from 08:09:24, after `attempt.py: recording an attempt` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **9 min of 20 = 44%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **9 min of 21 = 44%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -124,11 +114,10 @@ recorded in BLOCKERS.md.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `#######` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `########` |
 | build - compiling the engine | **4 min** | `#####` |
 | fix - diagnose and change the engine | **3 min** | `####` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -143,7 +132,7 @@ recorded in BLOCKERS.md.
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 104 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Stage C, class 18_displacement. Google 48 / LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. THE w:trHeight LAW IS NOW MEASURED AND THE ENGINE'S IS WRONG: Google lays round(d/15)*15 (nearest), the +1 bucket the engine's laidTw() carries is the table's insideH sz=3 rule (15 tw). Correcting it was attempt 130 - built, 63 docx moved, 12 of the 44 solo-18 - and REFUTED in Google on two real renders (365_recipe_card med_dy 1.2->6.1 n_out 17->40; 41_coloured_headings_white_bg med_dy 10.0->19.8 worst 15.0->33.5 and gained 23_line_pitch). The rung's 0.75 pt/row was COMPENSATING an unattributed offset - do NOT retry the row law alone. w:before IS honoured 1:1 at every value 1..300 tw (synthetic probe), so 365_recipe_card's 35-tw before that the real render did not apply has another cause and is still open. The real render of 365_recipe_card is fully decomposed in FINDINGS/18_d365-render-01: +4.18 pt/step = 2x(11pt space run x 1.1499) + 7.808 (155 tw before); the ingredient block is the engine's own declaration 14.0 against a 15.0 source pitch. Next: name and fix the +10..+20 pt offset (constant-offset decomposition could not attribute it to any docx-visible quantity) BEFORE any further row/spacer arm.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md. CORPUS: regress.py --check builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls). Stage C, class 18_displacement. Google 48 / LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. The .txt half is at its goal (243 of 244). TWO MEASUREMENTS LANDED 02 JAN (fixer run 08:16, attempt 133), BOTH NEGATIVE - do not redo them. (1) THE ENGINE'S DECLARED LAYOUT IS ALREADY AT THE SOURCE: declared baseline y vs the source PDF span over 3368 matched runs on the 44 solo-18 docs gives pooled median (declared - source) = -1.72 pt, IQR -3.05..0.00, 24 of 44 within +-2 pt, corr with the stored Google med_dy +0.18 - against Google's stored med_dy median +10.95 pt. The ~+11 pt is acquired IN GOOGLE; a docx-side pitch arm is aimed at the wrong quantity. Only exception: table-with-merged-cells declares +14.28 pt (Google +15.5). (2) GOOGLE DOES NOT HONOUR w:trHeight hRule=exact: synthetic Drive probe, 32 rows, bordered and borderless, laid pt = max(round(trHeight_tw/15)*15/20, content_pt) + 0.75 if the row carries borders, IDENTICAL for exact and atLeast to 0.0001 pt; a Google Doc round-tripped to .docx shows Google rewriting all 16 w:hRule=exact to atLeast. So the hRule=exact arm is closed, and the engine's own laidTw(d) = (round(d/15)+1)*15 IS CORRECT for bordered rows - that is why attempt 130's border-aware correction went the wrong way (365_recipe_card 1.2 -> 6.1). Do NOT retry the row law. WHAT IS LEFT of the class: the empty-exact spacer charge (median 9.8 pt over the 44, 0 of 44 cleared alone) and the +0.75 pt/row border staircase (0 of 44 cleared per-row). The one construct family never built is the table's horizontal rule carried on a zero-height paragraph BETWEEN rows (or a line shape) so the border charge leaves the trHeight box - still untried, and its own 30 Dec reading predicts it clears nothing (303_discharge_summary 37 -> ~33 out against a budget of 3). Findings: FINDINGS/02JAN-DECLARED-LAYOUT-IS-AT-THE-SOURCE-THE-DRIFT-IS-GOOGLE-ONLY-02JAN-agent.md and FINDINGS/02JAN-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md; both in HYPOTHESES.md.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
