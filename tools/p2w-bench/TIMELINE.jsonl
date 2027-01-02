@@ -17662,3 +17662,4 @@
 {"t": 1798875363.2540658, "ist": "13:06:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798875397.4238098, "ist": "13:06:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798877175.529161, "ist": "13:36:15", "ev": "beat", "d": "attempt 138: row-0 cell w:before cut, corpus reconvert"}
+{"t": 1798877194.3696465, "ist": "13:36:34", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
