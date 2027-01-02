@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_d417-frame-01 | 18_displacement | 417-frame | is 417's 12.35pt/line drift a line-order or line-pitch error, and is a | 20:23 | one measured mechanism plus a construct or none | landed | tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md |
-| 18_d334-residual-01 | 18_displacement | 334-residual | what is the 6.23pt left on 334 after attempt 111, and can a docx-visib | 20:23 | the terms with twip numbers and a construct or none | landed | tools/p2w-bench/FINDINGS/01JAN-FIXER-2010-TWO-READINGS-417-FRAME-AND-334-RESIDUAL-01JAN-fixer.md |
 | 18_dA-02 | 18_displacement | A | which declared vertical charge in the docx explains the stored med_dy  | 21:33 | 21:15 | landed | FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md |
 | 18_dB-02 | 18_displacement | B | what accounts for the residual dy after the pre-table spacer is put in | 21:33 | 21:25 | landed | FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md |
 | 18_dA-342offset-01 | 18_displacement | A-342offset | where does the 11.28 pt offset at 342_packing_list's table header row  | 22:35 | one line per term, the largest named | landed | tools/p2w-bench/FINDINGS/18_dA-342offset-01-342-OFFSET-DECOMPOSITION-agent.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dnorpr-inherit-01 | 18_displacement | norpr-inherit | does a run with no w:rPr in an auto-line paragraph (inherits 11pt docD | 07:30 | 07:55 | running |  |
 | 18_ddeclared-vs-source-01 | 18_displacement | declared-vs-source | does the engine's own declared layout already drift from the source PD | 08:46 | 08:52 | landed | FINDINGS/18_ddeclared-vs-source-01-DECLARED-LAYOUT-IS-AT-THE-SOURCE-THE-DRIFT-IS-GOOGLE-ONLY-02JAN-agent.md |
 | 18_dtrheight-exact-01 | 18_displacement | trheight-exact | does Google honour w:trHeight hRule=exact, and what row height does it | 08:47 | 09:05 | landed | FINDINGS/18_dtrheight-exact-01-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md |
+| 18_dvertprof-01 | 18_displacement | vertprof | complete per-run vertical profile of a live Google render on 3 solo-18 | 09:46 | 09:25 | running |  |
+| 18_dcompen-01 | 18_displacement | compen | compensation ceiling: how many of the 44 clear if the three measured G | 09:46 | 09:30 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:31` agent deployed: 18_displacement / A - exact-line family decomposed on bs and table-with-merged-cells to 0.1 pt (spacer
-- `02:31` agent deployed: 18_displacement / B - CEILING of the exact-line family over the 44 solo docs: removing all three terms
 - `03:13` agent deployed: 18_displacement / rowstair-01 - Independently quantify the Google laid-height staircase term on the 44 documents
 - `03:16` agent landed: 18_displacement / rowstair-01 -> staircase excess 449.6pt over 648 rows across 43 docs, ~36% of mean |dy|, but per-row bucket tracking clears 0 of 44; Pearson(excess,med_dy)=0.12
 - `03:17` agent deployed: 18_displacement / resid-02 - Find the dominant residual term on the 44 solo-18 docs after the staircase is re
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:47` agent deployed: 18_displacement / trheight-exact - does Google honour w:trHeight hRule=exact, and what row height does it lay
 - `08:47` agent landed: 18_displacement / declared-vs-source -> FINDINGS/18_ddeclared-vs-source-01-DECLARED-LAYOUT-IS-AT-THE-SOURCE-THE-DRIFT-IS-GOOGLE-ONLY-02JAN-agent.md
 - `08:47` agent landed: 18_displacement / trheight-exact -> FINDINGS/18_dtrheight-exact-01-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md
+- `09:46` agent deployed: 18_displacement / vertprof - complete per-run vertical profile of a live Google render on 3 solo-18 docs: the
+- `09:46` agent deployed: 18_displacement / compen - compensation ceiling: how many of the 44 clear if the three measured Google laws
 
 ## Where the rest of the state lives
 

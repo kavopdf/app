@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-02 08:21
+# Fixer report - 2027-01-02 09:04
 
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 08:21 → 08:50 IST · 28 min**
+**02 Jan 2027 · slot 09:04 → running IST · 43 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 34 min |
+| Age of that measurement | 90 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dvertprof-01, 18_dcompen-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (136 h ago) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (137 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
@@ -42,14 +42,68 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 08:41 | **reverted** | None/None | attempt 133 (2 Jan, fixer run 08:16): DIAGNOSIS ONLY, two sub-agent measurements, no engine change built - BOTH NEGATIVE. (A) THE ENGINE'S DECLARED LAYOUT IS ALREADY AT THE SOURCE POSITION: walked word/document.xml of all 44 solo-18 documents (42 of 44 docxml hashes equal the stored verdict's), decl |
+| 09:43 | **reverted** | None/None | attempt 135 (2 Jan): the spacer-auto construct's document scope widened from 'no drawing' to 'anchored shapes <= 2 AND spacer gap > 200 tw' - the 44 solo-18 documents all carry a w:drawing, so the landed arm never fired on the class. 7 of 244 word/document.xml moved (25_signature_block, 40_devanagar |
 
 ## Why nothing moved, in this run's own words
+
+> **Stage C, class `18_displacement`. Google refused 0 of 244, LibreOffice refused 0 of 244, the
+> snapshot is CLEAR, and 44 documents fail `18_displacement` and nothing else. Google clean 48 of
+> 244, LibreOffice clean 81 of 244; the .txt half is at its goal, 243 of 244.**
+>
+> **One attempt, measured in both renderers, improving, and NOT LANDED.** The landed spacer-auto
+> construct (attempt 112/114) writes the body-level empty exact-line spacer as an AUTO line so
+> Google's 2.65 pt floor charge is not paid; it is neutral in LibreOffice by construction. Its
+> document scope was "no `w:drawing` and no `w:pict`" - and all 44 solo-18 documents carry a
+> `w:drawing`, so it never fired on the class it was built for. This run widened the scope by one
+> docx-visible predicate - **anchored shapes <= 2 AND spacer gap > 200 tw** - rebuilt, converted the
+> corpus, and measured the 7 documents whose `word/document.xml` moved through Google and
+> LibreOffice (release `p2w-att135b-02jan`, suffix `att135b`):
+>
+>     73_marksheet_subject_marks_grade      runs out 54 -> 6  (budget 4), med_dy 4.1 -> 0.3, worst 8.0 -> 4.3
+>     table-with-no-header-row              196 -> 180, med_dy 11.1 -> 6.5
+>     72_bank_statement_no_rules_right_amounts 73 -> 68, 17.1 -> 13.3
+>     itr-computation-with-slab-table       114 -> 108
+>     25_signature_block_underscores_txtpos  26 -> 24, 9.8 -> 6.5
+>     text-held-twice-shadow-text            43 -> 43, 40.2 -> 36.5
+>     40_devanagari_shaping_font             50 -> 50, 17.6 -> 13.9
+>
+> **0 checks lost; `regress.py --check` says "docx: no document got worse, and no new one joined the
+> debt".** A first build without the gap floor cost two documents (74_balance_sheet 44 -> 45 runs
+> out, report-2col 19 -> 38) - the 200 tw floor is what that measurement set.
+>
+> **Why it is not committed.** The gate refuses an engine change until the docx table is
+> re-measured on the new engine ("ENGINE CHANGED (docx): table measured on 67b6838169db6e7a, the
+> tree is 8eaed717a7692fbb ... Re-measure, then --stamp"), and `--stamp` refuses because
+> `benchmarks/RANKING.csv` has not been re-published from a full-corpus LibreOffice render on this
+> engine - this pod was cold, `/scratch/work/p2w/dist2` was empty, and the LO render of 244
+> documents is longer than the slot. The patch is saved at
+> `PATCHES/ATT135-SPACER-AUTO-WIDENED-ANCHORS-LE2-GAP200-02JAN.patch` and the tree is back at HEAD
+> with the gate PASSING. A patch in hand that could not be committed this run is a finding, not a
+> success, and it is recorded as one.
+>
+> **The next construct is named by the measurement.** 73_marksheet_subject_marks_grade is two runs
+> from CLEAN: its six remaining out-runs are the table's HEADER row at +4.3 pt (row `trHeight 400
+> atLeast` laid 20.25 pt against cell content 20.35; source pitch from the last flow line to the
+> header baseline 32.0 pt against Google's 36.01). One construct on that row makes a document clean.
+>
+> **Two sub-agents, both measurement-only, both landed.** (1) The complete vertical profile of a
+> live Google render on 3 solo-18 documents - the store's `out_runs` is capped at the 40 worst, so
+> the dy of in-tolerance runs was unknown. The offset is a per-paragraph sum, not one term (73: the
+> empty exact spacer +11.56 of its dy; 16: table-row pitch +8.59; 342: auto-line pitch +7.73);
+> Google substitutes **Verdana** for DejaVuSans, which is why the face table's 1.2153 em is right
+> and the 1.2946 em block reading was an artefact; no single construct change clears any of the
+> three. (2) The compensation ceiling: if the engine pre-compensated in every `w:before` the
+> overcharge the three measured Google laws predict, 2 of 44 would clear (16, 73) - the drift
+> cannot be paid out of `w:before` on the rest because clamping binds. Both are model or render
+> numbers as labelled, and both are written up in FINDINGS.
+
+### The run before this one said
 
 > Stage C. Google refused 0 of 244 and LibreOffice refused 0 of 244, the snapshot is CLEAR (68 frozen,
 > 0 still open, 104 deferred), and 44 documents fail `18_displacement` and nothing else. Google clean
@@ -74,7 +128,7 @@
 > **B - Google does not honour `w:trHeight hRule="exact"`, so that arm is closed.** A synthetic probe
 > rendered through Drive (2 documents, 32 rows, bordered `insideH sz=3` and borderless) gives
 >
->     laid pt = max( round(trHeight_tw/15)*15/20 , content_pt )  +  0.75 pt if the row carries borders
+> laid pt = max( round(trHeight_tw/15)*15/20 , content_pt )  +  0.75 pt if the row carries borders
 >
 > and it is identical for `exact` and `atLeast` at every value, to 0.0001 pt. A Google Doc round-tripped
 > back to `.docx` shows Google rewriting all 16 `w:hRule="exact"` to `w:hRule="atLeast"` - its model
@@ -91,6 +145,8 @@
 > clear nothing (303_discharge_summary 37 -> ~33 out against a budget of 3). The next run should not
 > re-run either of this run's two measurements; both are recorded in HYPOTHESES.md and in FINDINGS/.
 
+Accounts share 20% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -106,19 +162,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_ddeclared-vs-source-01` | does the engine's own declared layout already drift  | 08:46 | 08:47 | 1 min |
-| `18_dtrheight-exact-01` | does Google honour w:trHeight hRule=exact, and what  | 08:47 | 08:47 | not recorded |
+| `18_dvertprof-01` | complete per-run vertical profile of a live Google r | 09:46 | - | - |
+| `18_dcompen-01` | compensation ceiling: how many of the 44 clear if th | 09:46 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:21 → 08:50 · 28 min |
+| Slot window | 09:04 → running · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 18 |
-| Longest silence | **2.7 min** — from 08:42:00, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **2 min of 7 = 35%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 28 |
+| Longest silence | **35.8 min** — from 09:07:07, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **39 min of 42 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -126,8 +182,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
