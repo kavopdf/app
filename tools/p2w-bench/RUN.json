@@ -1,16 +1,13 @@
 {
- "agents": [
-  "18_dA-01",
-  "18_dB-01"
- ],
- "attempts": 2,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1798885833.6689055,
+ "started": "16:00",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "15:01",
- "started_ts": 1798882315.8694592
+ "needs_human": 0
 }
