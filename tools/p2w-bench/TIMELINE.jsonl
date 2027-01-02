@@ -17186,3 +17186,7 @@
 {"t": 1798849672.8846192, "ist": "05:57:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798849692.2994206, "ist": "05:58:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798850499.445655, "ist": "06:11:39", "ev": "beat", "d": "stage C, 18_displacement: decomposing the +15pt uniform shift on 303 (sub-agent), reading clean-vs-solo18 signature"}
+{"t": 1798850670.4693844, "ist": "06:14:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798850672.907095, "ist": "06:14:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798850672.9509814, "ist": "06:14:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798850680.1377416, "ist": "06:14:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
