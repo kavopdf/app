@@ -3860,3 +3860,61 @@ paused, resumed or deleted.
 
 **STEP 5.** Not triggered: the last movement (google clean to 48, committed 01 Jan 18:51 UTC) is
 about 9 h old, under 24 h.
+
+## Watchdog pass, 02 Jan 2027 15:04 IST — moving; google clean 48 -> 49 today; one landed slot missing from RUN-HISTORY; slot live; no cron tool
+
+**Clean count (STEP 0).** truthnow.py: clean 49 of 244, engine 2b499e4bd64c16df, newest
+measurement 70 min old, CURRENT against the engine in the tree - no STALE line.
+
+**Stages (STEP 1).** health.py: measure-google done 244 of 244, 1.2 h; matrix done 244 of 244
+(3 of 244 on the engine in the tree), 1.2 h; classify superseded, 0.3 h; fix moving, 1 attempt
+in 3 h, 1.2 h; txt moving, 243 clean / 1 failing, 0.8 h. health.py --stalled exits 0: nothing
+is stopped.
+
+**Trend (STEP 2).** progress.py appended nothing (today's row existed) and warned the row
+disagreed with the live tables - google_clean stored 48 against 49 live. Ran progress.py
+--amend, which rewrote today's row naming what it used to say. 2027-01-01 -> 2027-01-02:
+docx open 161 -> 161 no change; txt failing 1 -> 1 no change; google 244 -> 244 no change;
+google clean 48 -> 49, +1. The mover is the 13:58 IST landing of attempt 138 (row-0 cell
+w:before cut, 73_marksheet 41/42 -> 42/42 in Google and LibreOffice, 3 of 244 docx moved).
+
+docx open has read 161 for three consecutive rows (12-31, 01-01, 01-02) and txt failing 1 for
+four (12-30 through 01-02). Fixer attempts beside them: ATTEMPTS.json 18_displacement 123
+attempts, status PARKED, last_attempt 2027-01-02T05:50Z, last_moved 1.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json newest records: 09:04 produced_nothing true
+(1 attempt, 0 documents improved, released the slot itself); 09:59 produced_nothing false
+(2 attempts, 7 documents improved, kept 1). The last two do not both carry produced_nothing,
+so no stall is recorded.
+
+**Missing record - an instrument gap, not repaired here.** RUN-HISTORY.json's newest closed
+record is the 09:59 -> 11:55 slot. The 13:01 slot that landed attempt 138 and freed the slot
+itself at 14:08 IST (commit 8f1f4f3e2 touched ROUND.json only) has no record in
+RUN-HISTORY.json, and the 14:16 fixer claim (commit 69e39ab2c) has none either. Effect: the
+one slot today that produced a document is invisible to the wasted-slot accounting, so a
+later pass reading "N produced_nothing in a row" off that file must check RUN-LOG.md first.
+Not written by this pass: a record for a run it did not observe would be invented evidence.
+What would fix it: round.py writing the run-history record on every release path, including
+the one the 13:01 slot used.
+
+**Instrument.** health.py reported the documents table STALE (docs-rank.py --check exit 1).
+Ran docs-rank.py: regenerated benchmarks/DOCS-RANKING-GOOGLE.md from the Google store;
+health.py now prints "documents table: up to date". Committed with this pass.
+
+**Phase (STEP 4 C).** round.py --phase: fix, round 1 of 3, 243 of 244 documents scored, 136
+open classes. Documents still fail, so round.py --reopen does not apply.
+
+**Slot (STEP 4 D).** ROUND.json fixer claim at 15:01 IST (commit d6b681730 "claim: fixer
+takes the slot"), 3 minutes before this pass started - the slot is held by a live run, so
+round.py --release-fixer --force was NOT called.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved
+by automation. STEP 3 and STEP 4 A/B did not run and could not. tool_search returned no cron
+operation. The exact calls that would have been made: cron(action="list");
+cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
+cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a
+stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+No cron was created, paused, resumed or deleted.
+
+**STEP 5.** Not triggered: google clean moved today (48 -> 49, committed 01 Jan 18:37 UTC =
+14:07 IST), well under 24 h old.
