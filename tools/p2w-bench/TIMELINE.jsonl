@@ -17918,3 +17918,6 @@
 {"t": 1798893137.2356296, "ist": "18:02:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798893144.8013563, "ist": "18:02:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798893285.4931788, "ist": "18:04:45", "ev": "beat", "d": "Stage C: censusing the spacer-auto scope on the 43 solo-18 docs"}
+{"t": 1798893772.9117737, "ist": "18:12:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798893772.940834, "ist": "18:12:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798893780.5907483, "ist": "18:13:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
