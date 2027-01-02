@@ -1,11 +1,20 @@
 {
- "agents": [],
+ "agents": [
+  "18_dcompen-02-01",
+  "18_d413-01-01"
+ ],
  "attempts": 1,
- "class": "",
- "docs_improved": 0,
+ "class": "18_displacement",
+ "counted": [
+  [
+   "18_displacement",
+   3
+  ]
+ ],
+ "docs_improved": 3,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "13:00",
