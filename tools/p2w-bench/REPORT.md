@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 19:55 → running IST · 49 min**
+**02 Jan 2027 · slot 19:55 → 20:48 IST · 52 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **49** |
 | **Clean - every check offered, derived by truthnow.py** | **49** of 244 |
 | Engine the count describes | 2b499e4bd64c16df |
-| Age of that measurement | 316 min |
+| Age of that measurement | 320 min |
 | Clean across **all** engines | **49** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.4 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries 18_ddejavu-face-, 18_dacquisition- - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 6.5 h ago vs nothing re-measures it on a schedule |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (148 h ago) |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -70,7 +70,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2027-01-02 14:21** - 6.4 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2027-01-02 14:21** - 6.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -88,12 +88,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 19:55 → running · 49 min |
+| Slot window | 19:55 → 20:48 · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
+| Tool beats | 61 |
 | Longest silence | **27.7 min** — from 20:00:52, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **39 min of 48 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **43 min of 52 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -101,7 +101,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `####` |
 | fix - diagnose and change the engine | **38 min** | `#################` |
 | record - attempt, handoff, class rows | **2 min** | `#` |
 ## Best results this round
