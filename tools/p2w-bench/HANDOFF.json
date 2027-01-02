@@ -640,10 +640,10 @@
    "text": "agent landed: 18_displacement / dbefore-trheight -> FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md"
   }
  ],
- "plan": "measure the unattributed +10..+20 pt offset on the 44 solo-18 docs with a real per-run Google render, not a model",
+ "plan": "",
  "run": {
-  "started": "05:38",
-  "ended": "05:39",
-  "ended_how": "released"
+  "started": "05:55",
+  "ended": null,
+  "ended_how": null
  }
 }
