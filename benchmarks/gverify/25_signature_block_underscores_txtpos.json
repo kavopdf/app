@@ -2,8 +2,8 @@
  "name": "25_signature_block_underscores_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-31T02:42:33",
- "docxml": "139f34f4102d542bebdc96fddcdb3ae026c735a98576f9d7e1c69da82e01ce0d",
+ "at": "2027-01-02T04:49:20",
+ "docxml": "d88bc853c0da6edc9b704ae7bc5dea9dec73f45e4a69acd8583715c448cb3b37",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -13,7 +13,7 @@
  "pages": 1,
  "displacement": {
   "med_dy": 9.8,
-  "worst_dy": 47.4,
+  "worst_dy": 51.1,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -26,95 +26,35 @@
     "n_out": 26,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 47.36,
-    "worst_over_tolerance": 16.91
+    "worst_pt": 51.1,
+    "worst_over_tolerance": 18.25
    }
   ],
   "n_out": 26,
   "out_runs": [
    {
-    "abs_pt": 47.36,
-    "dy": -47.36,
+    "abs_pt": 51.1,
+    "dy": -51.1,
     "size": 8.0,
     "text": "Sri Lakshmi Fabrics  \u2022  Agreement SLF/AG"
    },
    {
-    "abs_pt": 47.36,
-    "dy": -47.36,
+    "abs_pt": 51.1,
+    "dy": -51.1,
     "size": 8.0,
     "text": "Page 1"
    },
    {
-    "abs_pt": 19.23,
-    "dy": 19.23,
+    "abs_pt": 15.5,
+    "dy": 15.5,
     "size": 8.5,
     "text": "Authorised Signatory"
    },
    {
-    "abs_pt": 19.23,
-    "dy": 19.23,
+    "abs_pt": 15.5,
+    "dy": 15.5,
     "size": 8.5,
     "text": "Authorised Signatory"
-   },
-   {
-    "abs_pt": 16.53,
-    "dy": 16.53,
-    "size": 8.5,
-    "text": "Place: Erode"
-   },
-   {
-    "abs_pt": 16.53,
-    "dy": 16.53,
-    "size": 8.5,
-    "text": "Place: Coimbatore"
-   },
-   {
-    "abs_pt": 16.28,
-    "dy": 16.28,
-    "size": 8.5,
-    "text": "Date: 28-08-2025"
-   },
-   {
-    "abs_pt": 16.28,
-    "dy": 16.28,
-    "size": 8.5,
-    "text": "Date: 28-08-2025"
-   },
-   {
-    "abs_pt": 16.03,
-    "dy": 16.03,
-    "size": 8.5,
-    "text": "Name: R. Sundaram"
-   },
-   {
-    "abs_pt": 16.03,
-    "dy": 16.03,
-    "size": 8.5,
-    "text": "Name: S. Prakash"
-   },
-   {
-    "abs_pt": 15.83,
-    "dy": 15.83,
-    "size": 10.0,
-    "text": "________________________________________"
-   },
-   {
-    "abs_pt": 15.83,
-    "dy": 15.83,
-    "size": 10.0,
-    "text": "________________________________________"
-   },
-   {
-    "abs_pt": 15.23,
-    "dy": 15.23,
-    "size": 8.5,
-    "text": "Witness: K. Chinnasamy, No. 8, Surampatt"
-   },
-   {
-    "abs_pt": 15.12,
-    "dy": 15.12,
-    "size": 9.0,
-    "text": "______________________________"
    },
    {
     "abs_pt": 13.67,
@@ -129,6 +69,54 @@
     "text": "0.95"
    },
    {
+    "abs_pt": 12.8,
+    "dy": 12.8,
+    "size": 8.5,
+    "text": "Place: Erode"
+   },
+   {
+    "abs_pt": 12.8,
+    "dy": 12.8,
+    "size": 8.5,
+    "text": "Place: Coimbatore"
+   },
+   {
+    "abs_pt": 12.55,
+    "dy": 12.55,
+    "size": 8.5,
+    "text": "Date: 28-08-2025"
+   },
+   {
+    "abs_pt": 12.55,
+    "dy": 12.55,
+    "size": 8.5,
+    "text": "Date: 28-08-2025"
+   },
+   {
+    "abs_pt": 12.3,
+    "dy": 12.3,
+    "size": 8.5,
+    "text": "Name: R. Sundaram"
+   },
+   {
+    "abs_pt": 12.3,
+    "dy": 12.3,
+    "size": 8.5,
+    "text": "Name: S. Prakash"
+   },
+   {
+    "abs_pt": 12.1,
+    "dy": 12.1,
+    "size": 10.0,
+    "text": "________________________________________"
+   },
+   {
+    "abs_pt": 12.1,
+    "dy": 12.1,
+    "size": 10.0,
+    "text": "________________________________________"
+   },
+   {
     "abs_pt": 11.75,
     "dy": 11.75,
     "size": 9.5,
@@ -139,6 +127,18 @@
     "dy": 11.75,
     "size": 9.5,
     "text": "1.85"
+   },
+   {
+    "abs_pt": 11.5,
+    "dy": 11.5,
+    "size": 8.5,
+    "text": "Witness: K. Chinnasamy, No. 8, Surampatt"
+   },
+   {
+    "abs_pt": 11.39,
+    "dy": 11.39,
+    "size": 9.0,
+    "text": "______________________________"
    },
    {
     "abs_pt": 11.3,
@@ -190,6 +190,6 @@
    }
   ]
  },
- "engine": "9a9320bcf5d05b07",
+ "engine": "8eaed717a7692fbb",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

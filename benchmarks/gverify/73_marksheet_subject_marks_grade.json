@@ -2,8 +2,8 @@
  "name": "73_marksheet_subject_marks_grade",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-31T02:42:52",
- "docxml": "eb8fd8d61ee318b301b4bc3999f4f971cf8425c8f0f39eb2c9d2291e62f6c8d7",
+ "at": "2027-01-02T04:49:16",
+ "docxml": "192e28678ed88f357c550f346f35f16a048bc959d8b601deaf1e677b2cb79232",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -12,8 +12,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 4.1,
-  "worst_dy": 8.0,
+  "med_dy": 0.3,
+  "worst_dy": 4.3,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -23,257 +23,53 @@
    {
     "page": 1,
     "runs": 64,
-    "n_out": 54,
+    "n_out": 6,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 8.04,
-    "worst_over_tolerance": 2.55
+    "worst_pt": 4.3,
+    "worst_over_tolerance": 1.37
    }
   ],
-  "n_out": 54,
+  "n_out": 6,
   "out_runs": [
    {
-    "abs_pt": 8.04,
-    "dy": 8.04,
+    "abs_pt": 4.3,
+    "dy": 4.3,
     "size": 9.0,
     "text": "Code"
    },
    {
-    "abs_pt": 8.04,
-    "dy": 8.04,
+    "abs_pt": 4.3,
+    "dy": 4.3,
     "size": 9.0,
     "text": "Subject"
    },
    {
-    "abs_pt": 8.04,
-    "dy": 8.04,
+    "abs_pt": 4.3,
+    "dy": 4.3,
     "size": 9.0,
     "text": "Max"
    },
    {
-    "abs_pt": 8.04,
-    "dy": 8.04,
+    "abs_pt": 4.3,
+    "dy": 4.3,
     "size": 9.0,
     "text": "Secured"
    },
    {
-    "abs_pt": 8.04,
-    "dy": 8.04,
+    "abs_pt": 4.3,
+    "dy": 4.3,
     "size": 9.0,
     "text": "Grade"
    },
    {
-    "abs_pt": 8.04,
-    "dy": 8.04,
+    "abs_pt": 4.3,
+    "dy": 4.3,
     "size": 9.0,
     "text": "Result"
-   },
-   {
-    "abs_pt": 5.09,
-    "dy": 5.09,
-    "size": 9.0,
-    "text": "BCO-401"
-   },
-   {
-    "abs_pt": 5.09,
-    "dy": 5.09,
-    "size": 9.0,
-    "text": "Corporate Accounting"
-   },
-   {
-    "abs_pt": 5.09,
-    "dy": 5.09,
-    "size": 9.0,
-    "text": "100"
-   },
-   {
-    "abs_pt": 5.09,
-    "dy": 5.09,
-    "size": 9.0,
-    "text": "72"
-   },
-   {
-    "abs_pt": 5.09,
-    "dy": 5.09,
-    "size": 9.0,
-    "text": "B+"
-   },
-   {
-    "abs_pt": 5.09,
-    "dy": 5.09,
-    "size": 9.0,
-    "text": "PASS"
-   },
-   {
-    "abs_pt": 4.84,
-    "dy": 4.84,
-    "size": 9.0,
-    "text": "BCO-402"
-   },
-   {
-    "abs_pt": 4.84,
-    "dy": 4.84,
-    "size": 9.0,
-    "text": "Business Statistics"
-   },
-   {
-    "abs_pt": 4.84,
-    "dy": 4.84,
-    "size": 9.0,
-    "text": "100"
-   },
-   {
-    "abs_pt": 4.84,
-    "dy": 4.84,
-    "size": 9.0,
-    "text": "64"
-   },
-   {
-    "abs_pt": 4.84,
-    "dy": 4.84,
-    "size": 9.0,
-    "text": "B"
-   },
-   {
-    "abs_pt": 4.84,
-    "dy": 4.84,
-    "size": 9.0,
-    "text": "PASS"
-   },
-   {
-    "abs_pt": 4.59,
-    "dy": 4.59,
-    "size": 9.0,
-    "text": "BCO-403"
-   },
-   {
-    "abs_pt": 4.59,
-    "dy": 4.59,
-    "size": 9.0,
-    "text": "Income Tax Law and Practice"
-   },
-   {
-    "abs_pt": 4.59,
-    "dy": 4.59,
-    "size": 9.0,
-    "text": "100"
-   },
-   {
-    "abs_pt": 4.59,
-    "dy": 4.59,
-    "size": 9.0,
-    "text": "58"
-   },
-   {
-    "abs_pt": 4.59,
-    "dy": 4.59,
-    "size": 9.0,
-    "text": "C"
-   },
-   {
-    "abs_pt": 4.59,
-    "dy": 4.59,
-    "size": 9.0,
-    "text": "PASS"
-   },
-   {
-    "abs_pt": 4.34,
-    "dy": 4.34,
-    "size": 9.0,
-    "text": "BCO-404"
-   },
-   {
-    "abs_pt": 4.34,
-    "dy": 4.34,
-    "size": 9.0,
-    "text": "Cost and Management Accounting"
-   },
-   {
-    "abs_pt": 4.34,
-    "dy": 4.34,
-    "size": 9.0,
-    "text": "100"
-   },
-   {
-    "abs_pt": 4.34,
-    "dy": 4.34,
-    "size": 9.0,
-    "text": "81"
-   },
-   {
-    "abs_pt": 4.34,
-    "dy": 4.34,
-    "size": 9.0,
-    "text": "A"
-   },
-   {
-    "abs_pt": 4.34,
-    "dy": 4.34,
-    "size": 9.0,
-    "text": "PASS"
-   },
-   {
-    "abs_pt": 4.09,
-    "dy": 4.09,
-    "size": 9.0,
-    "text": "BCO-405"
-   },
-   {
-    "abs_pt": 4.09,
-    "dy": 4.09,
-    "size": 9.0,
-    "text": "Business Law"
-   },
-   {
-    "abs_pt": 4.09,
-    "dy": 4.09,
-    "size": 9.0,
-    "text": "100"
-   },
-   {
-    "abs_pt": 4.09,
-    "dy": 4.09,
-    "size": 9.0,
-    "text": "47"
-   },
-   {
-    "abs_pt": 4.09,
-    "dy": 4.09,
-    "size": 9.0,
-    "text": "D"
-   },
-   {
-    "abs_pt": 4.09,
-    "dy": 4.09,
-    "size": 9.0,
-    "text": "PASS"
-   },
-   {
-    "abs_pt": 3.84,
-    "dy": 3.84,
-    "size": 9.0,
-    "text": "BCO-406"
-   },
-   {
-    "abs_pt": 3.84,
-    "dy": 3.84,
-    "size": 9.0,
-    "text": "Computer Applications in Business"
-   },
-   {
-    "abs_pt": 3.84,
-    "dy": 3.84,
-    "size": 9.0,
-    "text": "50"
-   },
-   {
-    "abs_pt": 3.84,
-    "dy": 3.84,
-    "size": 9.0,
-    "text": "39"
    }
   ]
  },
- "engine": "9a9320bcf5d05b07",
+ "engine": "8eaed717a7692fbb",
  "checks_stamp": "sha1:7f52ee3e28ef4e46"
 }

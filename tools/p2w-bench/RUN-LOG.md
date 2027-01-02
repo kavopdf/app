@@ -1,4 +1,3 @@
-| 27 Dec 14:19 | fixer | slot claimed - fixer running |
 | 27 Dec 17:03 | fixer | slot claimed - fixer running |
 | 27 Dec 17:49 | fixer | attempt defect-group-big:column -> kept (2/244 moved) |
 | 27 Dec 17:58 | fixer | slot FORCED released - no reason given |
