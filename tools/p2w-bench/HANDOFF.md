@@ -19,25 +19,23 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 13:01 |
+| started | 14:16 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
 
-> Stage C, class 18_displacement (Google 48/244 clean, LO 81/244, refused 0/0, snapshot CLEAR). THE ROW-PITCH LAW IS NOW MEASURED: Google lays a declared w:trHeight at laidTw(d)=(round(d/15)+1)*15 (one 0.75pt bucket above the declaration); the staircase excess is 449.6 pt over 648 rows across 43 of the 44 solo-18 docs, but removing it per row clears 0 of 44 (whole-doc subtraction 1, sign-aware 3 - all upper bounds). Do NOT build a row-pitch/staircase arm. The exact-line family ceiling is 1 of 44 (303_discharge_summary). What is left, measured: a constant whole-page offset of +5.5 pt median (IQR 0.2-13.0) on top of the staircase, and a page-foot trailing block (body paragraph after the last table, 89-97% of page height) at -83 to -192 pt. The huge single-run outliers (30-566 pt) are the verify_google _match greedy nearest pairing of repeated cell text (dy wraps by whole row pitches) - already proved NOT the cause of failure (18_dA-93, 31 Dec: 47 of 47 fail regardless of pairing). Findings: FINDINGS/18_drowstair-01-ROW-STAIRCASE-CEILING-IS-0-OF-44-PER-ROW-02JAN-agent.md and FINDINGS/18_dresid-02-01-THE-RESIDUAL-IS-A-CONSTANT-OFFSET-AND-A-PAGE-FOOT-BLOCK-THE-TAIL-MAY-BE-THE-MATCHER-02JAN-agent.md
+> Stage C, class 18_displacement. Google 49 of 244 clean, LibreOffice 81 of 244, page-count refused 0/0 both, snapshot CLEAR. THIS RUN: attempt 123 (139) REVERTED - rungRepairs() asked of every table and only where the runged bucket is nearer the page's pitch (DocxWriter.java:132 and :11516): 30 of 244 docx moved, LibreOffice 81 -> 82 clean (2 up, 0 down: insurance-policy-schedule 46/47 -> 47/47, gst-invoice-with-qr-code 43/47 -> 44/47), Google 0 improved and 1 WORSE (script-tamil-01 40/47 -> 39/47, gained 25_invisible_text). Refused, engine reverted, corpus reconverted at 2b499e4bd64c16df, store restored. THE RUNG IS THE CARRIER OF THE LIBREOFFICE ROW-PITCH SHORTFALL: sub-agent LO18-01 measured that LibreOffice honours the declaration and that the declared row pitch = trHeight/20 + (before[k+1]-before[k])/20 is 17.90 against a source 18.40 on electricity-bill table 1, marksheet-university-consolidated table 1 and salary-slip-corporate table 1 (0.50 pt per row, accumulating). Sub-agent STAMPFAMILY-01: the 7 documents that fail a Google check without 18_displacement are all w:txbxContent (anchored text box) text that Google does not export - 52 of 244 carry a text box with >=1 char, all 52 failing, no docx-visible predicate separates the 9. ALSO MEASURED, NEGATIVE: extending attempt 138's row-0 cell w:before cut from the FIRST table to ANY table admits exactly the same 4 documents (36, 42, 73_marksheet, two-tables-stacked-with-no-gap) - no new document. AND: 8 store records (hand-note-01..04, scan-form-clean-05, scan-form-shadow-06, scan-receipt-07, scan-tilted-08) are queued for re-measure because the corpus build emits an image-only docx (word/document.xml 2578c1fe for six of them) where the store measured an OCR-text docx; all 8 were clean.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md. CORPUS: regress.py --check builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls). Stage C, class 18_displacement. Google 48 / LibreOffice 81 of 244, refused 0/0, snapshot CLEAR, .txt at goal 243/244. NOTHING LANDED THIS RUN: attempt 137 (the FOOTERGAP shave gate) was built, converted 244/244, all 33 moved documents measured in Google AND LibreOffice, and REVERTED - 0 better, 31 unchanged, 2 newly PAGE-COUNT REFUSED (07_stamp_over_table, 360_restaurant_menu). Engine back at 8eaed717a7692fbb. TWO SUB-AGENT FINDINGS CLOSE THE FOOTERGAP FAMILY: FINDINGS/18_dautotwundercount-01 - spacingTw() charges a table by w:trHeight and skips every w:before/w:line inside a w:tbl, so autoTw UNDER-COUNTS the row growth Google lays (+716 tw on 07, +2,116 on 360, +398 on 341, +333 on 320, -74 on 390); the shave is paying a real overflow, not double-counting it, and 341 also spills to 2 pages without it. FINDINGS/18_dfshavedose-01 - the dose is 1:1 in Google's flow; 341's minimum safe shave is 190 < D <= 250 tw (about 221) against the 3,450 the engine takes, 320 and mobile-bill need 0, and THE DOSE IS NOT DOCX-COMPUTABLE (the docx sum answers 0 tw needed on 27 of the 29 shaved documents; the render refutes it on 341). Do NOT remove the shave and do NOT gate it on autoTw alone. Still open from the 2 Jan 09:xx run: the 73_marksheet header w:before 200 -> 120 lever (1 of 44, no systematic predicate). Do NOT redo: attempt 133's two negative measurements (declared layout at source; Google lays hRule=exact as atLeast), the row-staircase arm (0 of 44 per row), the exact-line family ceiling (1 of 44), and the FOOTERGAP shave gate (2 refusals).
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. 18_displacement: the LibreOffice leg is now measured and the rung is its carrier. A rung change that keeps script-tamil-01's 25_invisible_text is the open question - do NOT re-take attempt 123 unchanged. Do NOT extend attempt 138 to other tables (measured: same 4 documents). The 43 solo-18 Google documents have a measured compensation ceiling of 2 of 44 (73_marksheet landed, 303_discharge_summary left).
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-342offset-01 | 18_displacement | A-342offset | where does the 11.28 pt offset at 342_packing_list's table header row  | 22:35 | one line per term, the largest named | landed | tools/p2w-bench/FINDINGS/18_dA-342offset-01-342-OFFSET-DECOMPOSITION-agent.md |
-| 18_dB-stairguard-01 | 18_displacement | B-stairguard | is there a docx-visible predicate that admits the staircase rung's gai | 22:35 | a predicate with its admission count over 244, or a measured negative | landed | tools/p2w-bench/FINDINGS/18_dB-stairguard-01-STAIRCASE-RUNG-GUARD-PREDICATE-agent.md |
 | 18_dA-predicate-02 | 18_displacement | A-predicate | does any docx-visible predicate separate attempt 124's 4 debt-deepenin | 00:23 | 00:40 | landed | FINDINGS/01JAN-ATT124-TWO-SIDED-FACEBOX-CLEARS-334-AND-DEEPENS-FOUR-01JAN-fixer.md |
 | 18_dB-lolift-01 | 18_displacement | B-lolift | is there a w:spacing triple that is pitch-exact for both Google 1.215  | 00:24 | 00:40 | landed | FINDINGS/01JAN-ATT125-NEGATIVE-SHIFT-FACEBOX-UNDER-9PT-CAP-LANDED-01JAN-fixer.md |
 | 18_dlevers-01 | 18_displacement | levers | which of the 44 solo 18_displacement documents each lever (exact-line  | 01:32 | 20:20 | landed | FINDINGS/02JAN-SOLO-18-NEITHER-LEVER-ALONE-CLEARS-ANY-02JAN-agent.md |
@@ -60,17 +58,14 @@ unfinished work, not as a result.
 | 18_dcompen-01 | 18_displacement | compen | compensation ceiling: how many of the 44 clear if the three measured G | 09:46 | 09:30 | running |  |
 | 18_dmarksheetbefore-01 | 18_displacement | marksheetbefore | the exact vertical charge of 73_marksheet's table header row in Google | 10:38 | 05:00 | landed | FINDINGS/18_dmarksheetbefore-01-73-MARKSHEET-HEADER-WBEFORE-200-TO-120-CLEARS-IT-02JAN-agent.md |
 | 18_dheaderbefore-01 | 18_displacement | headerbefore | is the table-header cell w:before systematically too large over the 44 | 10:38 | 05:00 | landed | FINDINGS/18_dheaderbefore-01-HEADER-WBEFORE-NOT-SYSTEMATIC-NO-PREDICATE-02JAN-agent.md |
+| 18_dLO18-01-01 | 18_displacement | LO18-01 | where the engine's declared layout diverges from the source PDF in Lib | 15:13 | 14:40 | landed | FINDINGS/LO18-01-WHERE-THE-DECLARED-LAYOUT-DIVERGES-IN-LIBREOFFICE-02JAN-agent.md |
+| 18_dSTAMPFAMILY-01-01 | 18_displacement | STAMPFAMILY-01 | the mechanism behind the documents that fail a Google check without 18 | 15:13 | 14:40 | landed | FINDINGS/STAMPFAMILY-01-THE-9-DOCS-WITHOUT-18-DISPLACEMENT-02JAN-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:34` agent deployed: 18_displacement / page-foot trailing gap - whether the engine spends the page-foot gap before the trailing body paragraph a
-- `04:34` agent deployed: 18_displacement / constant page offset - where the per-document med_dy of +10..20 pt comes from and whether one docx-visi
-- `05:32` attempt 120 on 18_displacement -> reverted
-- `05:35` agent deployed: 18_displacement / d365-render - measure the REAL Google render of 365_recipe_card and name the term behind its +
-- `05:35` agent deployed: 18_displacement / dbefore-trheight - synthetic Google probes: is w:before honoured 1:1, and does w:trHeight bind when
 - `05:35` agent landed: 18_displacement / d365-render -> FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md
 - `05:35` agent landed: 18_displacement / dbefore-trheight -> FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md
 - `06:14` attempt 120 on 18_displacement -> reverted (1/44 moved)
@@ -91,6 +86,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `10:38` agent deployed: 18_displacement / headerbefore - is the table-header cell w:before systematically too large over the 44 solo-18 d
 - `10:38` agent landed: 18_displacement / marksheetbefore -> FINDINGS/18_dmarksheetbefore-01-73-MARKSHEET-HEADER-WBEFORE-200-TO-120-CLEARS-IT-02JAN-agent.md
 - `10:38` agent landed: 18_displacement / headerbefore -> FINDINGS/18_dheaderbefore-01-HEADER-WBEFORE-NOT-SYSTEMATIC-NO-PREDICATE-02JAN-agent.md
+- `15:07` attempt 123 on 18_displacement -> reverted (30/43 moved)
+- `15:13` agent deployed: 18_displacement / LO18-01 - where the engine's declared layout diverges from the source PDF in LibreOffice (
+- `15:13` agent landed: 18_displacement / LO18-01 -> FINDINGS/LO18-01-WHERE-THE-DECLARED-LAYOUT-DIVERGES-IN-LIBREOFFICE-02JAN-agent.md
+- `15:13` agent deployed: 18_displacement / STAMPFAMILY-01 - the mechanism behind the documents that fail a Google check without 18_displacem
+- `15:13` agent landed: 18_displacement / STAMPFAMILY-01 -> FINDINGS/STAMPFAMILY-01-THE-9-DOCS-WITHOUT-18-DISPLACEMENT-02JAN-agent.md
 
 ## Where the rest of the state lives
 

@@ -995,57 +995,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 122,
+  "attempts": 123,
   "first_seen": null,
   "history": [
-   {
-    "at": "2027-01-01 12:02",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "fixer: 18_displacement attempt 114 KEPT - the table spacer's remainder in an AUTO line, scoped to a zero-drawing document"
-    },
-    "completed": 1,
-    "moved": 2,
-    "outcome": "kept",
-    "reason": "attempt 114 (1 Jan, this run): THE TABLE SPACER'S REMAINDER IN AN AUTO LINE, SCOPED TO A ZERO-DRAWING DOCUMENT. Attempt 112 measured the construct on all 131 spacer documents (Google clean 46 -> 48, 0 lost clean, LO 80 unchanged) and was refused for 22 documents that lost one check each, 21 of them 59_shape_anchor - and every loser carries drawings (306 95, 314 79, 322 77, 325 74, 326 88, 342 37, 344 58, 374 24, 375 456, 390 400) while the two gainers carry 0 and 14. This run's scope is read off the first-pass bytes: no w:drawing and no w:pict anywhere in the document (16 of 244; 2 of the 46 solo-18). Spacer emitted w:before = spacerTw - 27, w:line = 27, w:lineRule=auto (LO lays the sz=2 paragraph's natural 1.35 pt box, before+line = spacerTw to the twip, page sum unmoved). 2 of 244 word/document.xml moved (362_price_list_dense, 76_devanagari_table), both measured in Google and LibreOffice (release p2w-att114-spacerauto-nodrawing-01jan, suffix att114): 362 41/42 -> 42/42 CLEAN in Google AND 42/42 in LibreOffice; Google clean 46 -> 47 of 244; 76 45/47 unchanged in Google (med_dy 110.9 -> 107.2, 23_line_pitch and 18_displacement both stay) and 46/47 in LO; 0 checks lost, 0 refused. Engine 84eaae32edcc7944, 244/244 reconverted, docx table re-measured 243/243 on the tree engine, regress.py --stamp/--check PASS, txt gate PASS.",
-    "total": 244
-   },
-   {
-    "at": "2027-01-01 13:37",
-    "outcome": "reverted",
-    "reason": "attempt 115 (1 Jan, this run): ARIAL/TNR/COURIER NEW ADDED TO boxExactCellEm (the attempt-69 cell face-box arm, 9.5 pt cap, hairline cells only, em 1.1499 / 1.1328). Engine 4034b593022b3923, 244/244 converted, 21 of 244 word/document.xml moved, all 21 measured in Google (release p2w-att115-cellface-01jan, gverify --collect) and in LibreOffice: Google clean 47 -> 47 (0 gained, 0 lost), refused 0 -> 0; 4 checks gained, 2 lost (600 lost 59_shape_anchor, balance-sheet-and-profit-loss lost 23_line_pitch 46/47 -> 45/47); displacement improved on 12 of 21 (purchase-order med_dy 9.6 -> 3.1, table-with-rotated-header 16.7 -> 9.2, two-tables-stacked 14.5 -> 9.3) but 0 of the 9 one-check documents among the 21 went clean; LibreOffice share5 worse on 17 of 21 (electricity-bill 28.83 -> 36.30, purchase-order 18.44 -> 29.94, form16-part-b 3.74 -> 10.75). REFUTED: before+line == pitch does NOT make the arm LO-neutral (the baseline sits at the ascent inside the exact line box), and the residual on the 45 one-check documents is the block offset above the table (median 12.1 pt), not the in-cell pitch. Reverted to HEAD 84eaae32edcc7944."
-   },
-   {
-    "at": "2027-01-01 14:21",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "fixer: 18_displacement attempt 114 KEPT - the table spacer's remainder in an AUTO line, sc"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "attempt 115 (1 Jan, this run): THE HEADING STYLE IS NOT THE TRIGGER OF THE PAGE-START w:before LOSS. Measured on 417_rotate180_and_mirrored's own bytes: its two pages carry identical spacing (before 1227/787/347/347, line 13 exact) and the page-2 title sits exactly 61.35 pt (1227 tw) above the page-1 title - the whole of its w:before. Hypothesis: Google drops w:before on a heading-styled (w:pStyle HeadingN) paragraph that starts a page. Change: flowFromBox writes a page-start heading (ctx.newPage && pageNo>1) without w:pStyle and with w:outlineLvl instead (the runs already carry w:b and w:sz). Engine fcb675ddbcd045a5, 244/244 converted, 11 of 244 word/document.xml moved, all 11 measured in Google (release p2w-att115-headingpage-01jan, suffix att115, 11/11 scored): 0 documents gained a check, 0 lost, 0 became clean; 417 41/42 -> 41/42 with the SAME worst_dy 51.5 and n_out 8, 412 39/42 -> 39/42 identical (-48.81), 416, 602, 57, 323, 324 unchanged in failed-list; 59_landscape_mixed_portrait n_out 38 -> 32 and med 6.1 -> 4.9 (still failing 18+59); balance-sheet-and-profit-loss med -11.9 -> -17.4, worst 40.0 -> 45.6 and legal-indian-court-03 med -53.1 -> -55.3 (worse). Reverted: engine, corpus and both stores restored to HEAD 84eaae32edcc7944, regress.py --check PASS. What it proves: the heading style is NOT the discriminator. What is left: the two pages of 417 differ only in w:ind (1120 vs 7597) and in what precedes them (page 1 is the document's first paragraph; page 2 follows a break), and the corpus path inlines the break carrier into the last text paragraph (ConvertOne emits a separate carrier paragraph, the corpus build does not - that post-pass is still unidentified).",
-    "total": 244
-   },
-   {
-    "at": "2027-01-01 15:16",
-    "outcome": "reverted",
-    "reason": "attempt 116 (1 Jan, this run): THE INLINED PAGE-BREAK CARRIER IS NOT THE TRIGGER OF THE PAGE-START w:before LOSS EITHER. Found the post-pass attempt 115 left unidentified: merge-baseline-paragraphs.py (_merge_baselines) folded the engine's one-twip page-break carrier paragraph into the previous text paragraph - its _collapsed_line/_continues gates pass for the carrier (line=1 < 0.5*natural=12, before+line=1 < 0.75*24), so the engine's separate <w:p>..<w:br w:type=\"page\"/></w:p> became a run inside the last text paragraph (raw ConvertAll output of 417 has the separate carrier; the corpus build has it inline; 7 of 244 documents: 041122, 412, 416, 417, 602, Account_Opening_Form_Fillable_filled, Prakashan). Change: _has_page_break(p) added to merge-baseline-paragraphs.py, a break paragraph is never merged and nothing merged into it (same rule as an anchor). 244/244 reconverted (3.6 min), 7 of 244 word/document.xml moved, all 7 measured in Google (release p2w-att116-breakcarrier-01jan, suffix att116, 7/7 scored) and in LibreOffice (gverify --lo, 7/7): GOOGLE 47 clean -> 47 clean, every one of the 7 identical pass count and identical failed list (417 41/42 still failing 18_displacement, 412 39/42, 416 39/42, 602 39/42, 041122 26/47, Fillable 24/47, Prakashan 30/47); LO identical too (417 42/42, 412 42/42, 416 42/42, 602 41/42, 041122 29/47, Fillable 28/47, Prakashan 31/47); 0 documents gained a check, 0 lost, 0 refused. regress.py --check PASS. Reverted: merge-baseline-paragraphs.py restored from git, corpus restored to HEAD bytes, both stores restored, regress.py --check PASS. What it proves: the inlined carrier is NOT why 417's page-2 title sits 61.35 pt (1227 tw) above page-1's - separating the carrier changes Google's render of 417 by nothing. Next: the remaining difference between the two pages of 417 is w:ind (1120 vs 7597) and what precedes them (page 1 is the document's first paragraph; page 2 follows the break), and legal-pleading-us-01 (clean) has a separate carrier yet keeps its w:before - so the carrier is not the discriminator either."
-   },
-   {
-    "at": "2027-01-01 16:44",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "fixer: 18_displacement attempt 114 KEPT - the table spacer's remainder in an AUTO line, sc"
-    },
-    "completed": 1,
-    "moved": 13,
-    "outcome": "reverted",
-    "reason": "attempt 117 (1 Jan, this run): THE EXACT-LINE-BOX PASS AT CORPUS SCALE ON TODAY'S ENGINE. tools/p2w-bench/linebox.py enabled() P2W_LINEBOX default 0 -> 1, corpus rebuilt with the pass: 90 of 244 word/document.xml moved (5258 paragraphs). All 90 measured in GOOGLE through release p2w-att117-linebox-01jan (suffix att117, gcheck --build-from, 90 of 90 scored, 0 refused) and in LibreOffice. BEFORE (HEAD store) vs AFTER: 18 documents GAIN a check (13 of them 23_line_pitch, 41_coloured_headings_white_bg 18_displacement -> CLEAN), 10 documents LOSE one - 322_mutual_fund_factsheet 59_shape_anchor, 404_sudoku_grid 59_shape_anchor, 600_reviewed_invoice_with_annotations 59_shape_anchor, legal-lineno-table-04 59_shape_anchor, balance-sheet-and-profit-loss 23_line_pitch, 76_devanagari_table 47_margins, script-bengali-02 34a_span_size_match+60_text_column_right_edge, script-devanagari-heavy-08 25_invisible_text, script-tamil-01 25_invisible_text, script-telugu-03 34a_span_size_match. Google clean 47 -> 48 (1 completed), 0 refused. WHY IT DID NOT LAND: NO DOCUMENT GETS WORSE - 10 documents lose a check on 5 different checks, so no single scope predicate removes them; a face scope (Arial/TNR/Courier/DejaVu only) removes the 5 Indic losses and leaves 5 Latin ones. Reverted: store and corpus restored to HEAD, gverify --report back to 244 verified / 47 clean / 0 refused.",
-    "total": null
-   },
    {
     "at": "2027-01-01 17:01",
     "changed": {
@@ -1193,11 +1145,40 @@
     "at": "2027-01-02 09:43",
     "outcome": "reverted",
     "reason": "attempt 135 (2 Jan): the spacer-auto construct's document scope widened from 'no drawing' to 'anchored shapes <= 2 AND spacer gap > 200 tw' - the 44 solo-18 documents all carry a w:drawing, so the landed arm never fired on the class. 7 of 244 word/document.xml moved (25_signature_block, 40_devanagari, 72_bank_statement, 73_marksheet, itr-computation, table-with-no-header-row, text-held-twice), measured in Google AND LibreOffice via gone.py (release p2w-att135b-02jan, suffix att135b): 73_marksheet n_out 54 -> 6 (budget 4, two runs from CLEAN, med_dy 4.1 -> 0.3), table-with-no-header-row 196 -> 180, 72_bank 73 -> 68, itr 114 -> 108, 25_signature 26 -> 24, text-held 43 -> 43, 40_devanagari 50 -> 50; 0 checks lost, gate says 'docx: no document got worse'. A first build without the gap floor cost 74_balance_sheet (44 -> 45) and report-2col (19 -> 38) - that is what set the 200 tw floor. NOT LANDED: regress.py --check refuses an engine change until the docx table is re-measured on the new engine (rank.py needs the full-corpus LO render, dist2 empty on this cold pod); patch saved at PATCHES/ATT135-SPACER-AUTO-WIDENED-ANCHORS-LE2-GAP200-02JAN.patch, tree reverted to HEAD. Finding: FINDINGS/02JAN-ATT135-SPACER-AUTO-SCOPE-WIDENED-5-DOCS-IMPROVE-73-NOUT-54-TO-6-GATE-NEEDS-FULL-REMEASURE-02JAN-fixer.md"
+   },
+   {
+    "at": "2027-01-02 10:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer 02 Jan: attempt 135 LANDED - spacer-auto scope widened to documents with <=2 anchore"
+    },
+    "completed": 0,
+    "moved": 7,
+    "outcome": "kept",
+    "reason": "attempt 136 (2 Jan, this run): attempt 135's spacer-auto scope widening LANDED. Scope predicate: anchored shape count (wp:anchor) <= 2 AND spacer gap > 200 tw, on documents that carry a w:drawing (the 44 solo-18 documents all do, so attempt 112/114's !w:drawing scope never fired on the class). 7 of 244 word/document.xml moved: 73_marksheet n_out 54->6 (41/42 both, 2 runs from CLEAN), table-with-no-header-row 196->180, 72_bank_statement 73->68, 25_signature_block 26->24, itr-computation 114->108, text-held-twice 43->43, 40_devanagari 50->50. Google re-measured on all 7 (gcheck release p2w-att135b-02jan, suffix att135c-land), LO re-measured 243/243 on engine 8eaed717a7692fbb. 0 checks lost, no document worse. Google clean 48 of 244 (unchanged), LO 81 of 244 (unchanged), refused 0/0.",
+    "total": null
+   },
+   {
+    "at": "2027-01-02 11:20",
+    "outcome": "reverted",
+    "reason": "attempt 137 (2 Jan, fixer 10:55): THE FOOTERGAP SHAVE IS DOUBLE-COUNTED AFTER THE SCOPED REWRITE - and the gate that removes it is REFUTED by page count. Measured on 341_shipping_manifest's live Google render: after the rewrite the page's own model autoTw is 11755 tw (587.75 pt) and the render puts the last table row at 394.22 against the source 364.60, so the shaved footer at 421.83 sits at 594.33 pt = 11886 tw without the shave - i.e. autoTw plus the baseline offset inside the last box. The rewrite emits the cells with autoCellBoxes(), so the cell line box Google lays IS the box the rewrite charged: cellGrowTw (3450 tw here) is already inside autoTw and shaveLastGap charges it a second time. THE CHANGE: gate the shave on the rewritten page's own overrun (ownOverTw = max(0, autoTw - pageBudgetTw)) and cap shaveBudgetTw at it; -Dp2w.footgap=1 restores the old form. BUILT, corpus converted 244/244 (engine fcf32b2c0f817937), 33 word/document.xml moved, ALL 33 MEASURED IN GOOGLE AND LIBREOFFICE (release p2w-att137-footgap-02jan, suffix att137a): 0 documents better, 31 unchanged (46/47 both), 2 WORSE AND PAGE-COUNT REFUSED - 07_stamp_over_table 36/47 1 page -> 2 pages and 360_restaurant_menu 39/47 1 page -> 2 pages. Both fit the rewritten model (16181 and 15434 of 16836) and still overflow Google, so autoTw is NOT the Google height on every page and the gate cannot be made safe by a docx-visible predicate: written+extra is 19433 (07) and 16628 (360) against 16836 while the three that stayed 1 page read 11954/11904 (390), 12257/11904 (341), 16911/16836 (320) - no separation. On the documents that stayed 1 page the footer displacement is really fixed: 341 gdisp max 146.59 -> 80.69 pt. REVERTED; engine back at 8eaed717a7692fbb, corpus reconverted, gverify records restored to HEAD."
+   },
+   {
+    "at": "2027-01-02 13:58",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "attempt 138 (18_displacement): row-0 cell w:before cut (>=200 tw, content within 18 tw of "
+    },
+    "completed": 243,
+    "moved": 3,
+    "outcome": "kept",
+    "reason": "attempt 138: the row-0 cell w:before cut (>=200 tw and the row content within 18 tw of its w:trHeight floor) - 73_marksheet 41/42 -> 42/42 in Google and 42/42 in LibreOffice; 3 of 244 docx moved, 0 checks lost, no document worse; Google clean 48 -> 49, LO 81, refused 0/0",
+    "total": null
    }
   ],
-  "last": "02 Jan 07:28",
-  "last_attempt": "2027-01-02T04:13Z",
-  "last_engine": "749a18cfc",
+  "last": "02 Jan 13:58",
+  "last_attempt": "2027-01-02T05:50Z",
+  "last_engine": "66af696a8",
   "last_moved": 1,
   "last_moved_from": "google",
   "last_total": 44,
@@ -1337,14 +1318,17 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept",
+   "reverted",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "pending_moved": 10,
   "ratchet_at": "29 Dec 20:34",
   "ratchet_docs": 0,
-  "reason": "attempt 132 (2 Jan, this run): TWO NEW CONSTRUCTS PROPOSED AND BOTH REFUTED BY MEASUREMENT, no engine change built. (A) THE PAGE-TOP ASCENT RESERVE: I read report-2col-table-spanning-both-columns' Google render (stored dy -5.09 on a 20 pt title) as Google placing the first baseline 0.773 em below the pgMar top against the engine's 1.15 em reserve, and modelled a +delta page shift that cleared 2 of 44 (annual-review-2col-uneven-columns, report-2col-table-spanning-both-columns). Sub-agent 49MPG0RYHZ89592W22P2204BC6 measured the reserve over 84 documents (44 solo + 40 clean): the source's first baseline sits 1.138-1.143 em below pgMar top on BOTH sides (solo median 1.138, clean 1.137), the engine's own 1.15 em reproduces it to 0.4 pt on 33/44 solo and 29/40 clean, and 0.773 was that one document's own 5.09 pt displacement restated as a font metric (0.773 = 1.20 - 5.09/12). Shifting down by delta clears 0 of 44 and puts 15 of 40 measurable CLEAN documents at risk (63_three_column_brochure delta 7.39 against a -4.54 pt first line; 70_magazine_drop_cap_photo_caption delta 8.90 against -5.09). REFUTED, not built. Finding: FINDINGS/02JAN-TOPGAP-ASCENT-RESERVE-IS-NOT-A-CONSTRUCT-0-OF-44-02JAN-agent.md. (B) THE RPR-LESS RUN IN AN AUTO-LINE PARAGRAPH: 365_recipe_card's numbered-list METHOD paragraphs carry <w:r><w:t> </w:t><w:tab/></w:r> with no w:rPr, so it inherits docDefaults sz 22 (11 pt Calibri) while the paragraph's runs are sz 17 (8.5 pt); Google lays the auto line at 11x1.1499 = 12.65 pt against the engine's 9.77, measured 12.66 pt/line against a source 11.47 on the real render (18_dd365-render-01). Sub-agent 1QVPXGHD5Y8ZX9PWF29S4DASSR censused it: 30 of 244 documents, 55 paragraphs, of which 15 paragraphs / 9 documents carry the rPr-less run's TEXT (the rest hold a floating wp:anchor which lays no line box). Recomputing the stored verdicts: 0 of 244 verdicts change; 365_recipe_card goes 17 -> 6 out against a budget of 3 (still fails); the one touched clean document (334_patent_document) stays clean. The repair over-corrects - the pitch becomes 9.77 against a source 11.47, so 365's first METHOD item goes -0.42 -> -3.29 (out of its 2.975 pt tolerance) - because the engine's w:before compensation was solved against the 9.77 box it thought it had. Verdict: a wash, not built. Finding: FINDINGS/02JAN-NORPR-INHERITED-SIZE-IS-A-WASH-0-OF-244-VERDICTS-CHANGE-02JAN-agent.md.",
+  "reason": "attempt 138: the row-0 cell w:before cut (>=200 tw and the row content within 18 tw of its w:trHeight floor) - 73_marksheet 41/42 -> 42/42 in Google and 42/42 in LibreOffice; 3 of 244 docx moved, 0 checks lost, no document worse; Google clean 48 -> 49, LO 81, refused 0/0",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1446,14 +1430,16 @@
    "attempt 128 (2 Jan, this run): DIAGNOSIS ONLY, two sub-agent measurements, no engine change. (A) THE GOOGLE ROW-STAIRCASE CEILING IS 0 OF 44 per-row: laidTw(d) excess is 449.6 pt over 648 rows (36% of mean |dy|) but removing it per row clears none (1 by whole-document subtraction, 3 sign-aware, all upper bounds); Pearson(excess,med_dy)=0.12. (B) THE RESIDUAL IS A CONSTANT PAGE OFFSET (+5.5 pt median) PLUS A PAGE-FOOT TRAILING BLOCK (-83 to -192 pt), AND THE HUGE TAIL IS A MATCHER ARTIFACT: verify_google.py _match pairs a source run to the NEAREST unused render run of the same text, greedily, so a cell value repeated every row reports dy wrapped by whole row pitches (341_shipping_manifest INNSA 328.3 = 29.3 + 23 x 13.00). NEXT RUN: test a monotone y-ordered optimal assignment in _match on these documents.",
    "attempt 130 (2 Jan, this run): the laidTw law corrected to the border-aware nearest bucket (laidTw(d,rule)=round(d/15)*15+2*rule; the +1 bucket is the table's insideH sz=3 rule, refuted by a borderless probe table and by 41_coloured_headings' stored dy falling 0.70 pt/row). Built, corpus converted 244/244, 63 word/document.xml moved (12 of the 44 solo-18). MEASURED IN GOOGLE on two real renders, before and after: 365_recipe_card 18_displacement med_dy 1.2->6.1 n_out 17->40 worst 17.4->25.0; 41_coloured_headings_white_bg med_dy 10.0->19.8 worst 15.0->33.5 and GAINED 23_line_pitch. Both worse, 0 cleared. regress.py --check REFUSED (63 unmeasured + 50_invoice_coloured_total_row w:before-any 53 vs 52). REVERTED; corpus reconverted on 67b6838169db6e7a and both documents re-rendered and re-collected on the reverted bytes (365 1.2/17, 41 10.0/29). WHY: the rung's 0.75 pt/row was COMPENSATING the unattributed +10..+20 pt offset; making the row law exact without fixing the offset moved both documents the wrong way.",
    "attempt 131: the empty exact-line table spacer laid as an auto line, hand-applied to 303_discharge_summary (before=200/line=27 auto) and rendered in Google (release p2w-sp303-02jan, Drive copy 13XyiUOOgNwkOOeBNtyNLvZNQ-frYZDb2NchbAoSlhAY): med_dy 15.0 -> 9.5, worst_dy 15.65 -> 10.2, n_out 37 -> 37, 18_displacement still FAIL, 46/47 checks pass, no check lost. NOT LANDED: no clean gain on 303, and the unscoped arm costs 22 documents 59_shape_anchor (attempt 112).",
-   "attempt 132 (2 Jan, this run): TWO NEW CONSTRUCTS PROPOSED AND BOTH REFUTED BY MEASUREMENT, no engine change built. (A) THE PAGE-TOP ASCENT RESERVE: I read report-2col-table-spanning-both-columns' Google render (stored dy -5.09 on a 20 pt title) as Google placing the first baseline 0.773 em below the pgMar top against the engine's 1.15 em reserve, and modelled a +delta page shift that cleared 2 of 44 (annual-review-2col-uneven-columns, report-2col-table-spanning-both-columns). Sub-agent 49MPG0RYHZ89592W22P2204BC6 measured the reserve over 84 documents (44 solo + 40 clean): the source's first baseline sits 1.138-1.143 em below pgMar top on BOTH sides (solo median 1.138, clean 1.137), the engine's own 1.15 em reproduces it to 0.4 pt on 33/44 solo and 29/40 clean, and 0.773 was that one document's own 5.09 pt displacement restated as a font metric (0.773 = 1.20 - 5.09/12). Shifting down by delta clears 0 of 44 and puts 15 of 40 measurable CLEAN documents at risk (63_three_column_brochure delta 7.39 against a -4.54 pt first line; 70_magazine_drop_cap_photo_caption delta 8.90 against -5.09). REFUTED, not built. Finding: FINDINGS/02JAN-TOPGAP-ASCENT-RESERVE-IS-NOT-A-CONSTRUCT-0-OF-44-02JAN-agent.md. (B) THE RPR-LESS RUN IN AN AUTO-LINE PARAGRAPH: 365_recipe_card's numbered-list METHOD paragraphs carry <w:r><w:t> </w:t><w:tab/></w:r> with no w:rPr, so it inherits docDefaults sz 22 (11 pt Calibri) while the paragraph's runs are sz 17 (8.5 pt); Google lays the auto line at 11x1.1499 = 12.65 pt against the engine's 9.77, measured 12.66 pt/line against a source 11.47 on the real render (18_dd365-render-01). Sub-agent 1QVPXGHD5Y8ZX9PWF29S4DASSR censused it: 30 of 244 documents, 55 paragraphs, of which 15 paragraphs / 9 documents carry the rPr-less run's TEXT (the rest hold a floating wp:anchor which lays no line box). Recomputing the stored verdicts: 0 of 244 verdicts change; 365_recipe_card goes 17 -> 6 out against a budget of 3 (still fails); the one touched clean document (334_patent_document) stays clean. The repair over-corrects - the pitch becomes 9.77 against a source 11.47, so 365's first METHOD item goes -0.42 -> -3.29 (out of its 2.975 pt tolerance) - because the engine's w:before compensation was solved against the 9.77 box it thought it had. Verdict: a wash, not built. Finding: FINDINGS/02JAN-NORPR-INHERITED-SIZE-IS-A-WASH-0-OF-244-VERDICTS-CHANGE-02JAN-agent.md."
+   "attempt 132 (2 Jan, this run): TWO NEW CONSTRUCTS PROPOSED AND BOTH REFUTED BY MEASUREMENT, no engine change built. (A) THE PAGE-TOP ASCENT RESERVE: I read report-2col-table-spanning-both-columns' Google render (stored dy -5.09 on a 20 pt title) as Google placing the first baseline 0.773 em below the pgMar top against the engine's 1.15 em reserve, and modelled a +delta page shift that cleared 2 of 44 (annual-review-2col-uneven-columns, report-2col-table-spanning-both-columns). Sub-agent 49MPG0RYHZ89592W22P2204BC6 measured the reserve over 84 documents (44 solo + 40 clean): the source's first baseline sits 1.138-1.143 em below pgMar top on BOTH sides (solo median 1.138, clean 1.137), the engine's own 1.15 em reproduces it to 0.4 pt on 33/44 solo and 29/40 clean, and 0.773 was that one document's own 5.09 pt displacement restated as a font metric (0.773 = 1.20 - 5.09/12). Shifting down by delta clears 0 of 44 and puts 15 of 40 measurable CLEAN documents at risk (63_three_column_brochure delta 7.39 against a -4.54 pt first line; 70_magazine_drop_cap_photo_caption delta 8.90 against -5.09). REFUTED, not built. Finding: FINDINGS/02JAN-TOPGAP-ASCENT-RESERVE-IS-NOT-A-CONSTRUCT-0-OF-44-02JAN-agent.md. (B) THE RPR-LESS RUN IN AN AUTO-LINE PARAGRAPH: 365_recipe_card's numbered-list METHOD paragraphs carry <w:r><w:t> </w:t><w:tab/></w:r> with no w:rPr, so it inherits docDefaults sz 22 (11 pt Calibri) while the paragraph's runs are sz 17 (8.5 pt); Google lays the auto line at 11x1.1499 = 12.65 pt against the engine's 9.77, measured 12.66 pt/line against a source 11.47 on the real render (18_dd365-render-01). Sub-agent 1QVPXGHD5Y8ZX9PWF29S4DASSR censused it: 30 of 244 documents, 55 paragraphs, of which 15 paragraphs / 9 documents carry the rPr-less run's TEXT (the rest hold a floating wp:anchor which lays no line box). Recomputing the stored verdicts: 0 of 244 verdicts change; 365_recipe_card goes 17 -> 6 out against a budget of 3 (still fails); the one touched clean document (334_patent_document) stays clean. The repair over-corrects - the pitch becomes 9.77 against a source 11.47, so 365's first METHOD item goes -0.42 -> -3.29 (out of its 2.975 pt tolerance) - because the engine's w:before compensation was solved against the 9.77 box it thought it had. Verdict: a wash, not built. Finding: FINDINGS/02JAN-NORPR-INHERITED-SIZE-IS-A-WASH-0-OF-244-VERDICTS-CHANGE-02JAN-agent.md.",
+   "attempt 136 (2 Jan, this run): attempt 135's spacer-auto scope widening LANDED. Scope predicate: anchored shape count (wp:anchor) <= 2 AND spacer gap > 200 tw, on documents that carry a w:drawing (the 44 solo-18 documents all do, so attempt 112/114's !w:drawing scope never fired on the class). 7 of 244 word/document.xml moved: 73_marksheet n_out 54->6 (41/42 both, 2 runs from CLEAN), table-with-no-header-row 196->180, 72_bank_statement 73->68, 25_signature_block 26->24, itr-computation 114->108, text-held-twice 43->43, 40_devanagari 50->50. Google re-measured on all 7 (gcheck release p2w-att135b-02jan, suffix att135c-land), LO re-measured 243/243 on engine 8eaed717a7692fbb. 0 checks lost, no document worse. Google clean 48 of 244 (unchanged), LO 81 of 244 (unchanged), refused 0/0.",
+   "attempt 138: the row-0 cell w:before cut (>=200 tw and the row content within 18 tw of its w:trHeight floor) - 73_marksheet 41/42 -> 42/42 in Google and 42/42 in LibreOffice; 3 of 244 docx moved, 0 checks lost, no document worse; Google clean 48 -> 49, LO 81, refused 0/0"
   ],
   "requeues": 0,
   "reset_at": "2027-01-01T18:50Z",
   "skipped_at": "31 Dec 21:42",
   "state": "open",
   "status": "PARKED",
-  "suspect": 14,
+  "suspect": 16,
   "why": "re-opened 2027-01-01T18:50Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2027-01-01T17:35Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T19:00Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T18:59Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {

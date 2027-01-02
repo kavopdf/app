@@ -1,11 +1,10 @@
-# Fixer report - 2027-01-02 13:00
+# Fixer report - 2027-01-02 14:16
 
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 13:00 → running IST · 1h 05m**
+**02 Jan 2027 · slot 14:16 → running IST · 1h 02m**
 
-> **73_marksheet_subject_marks_grade** improved — 0.42 → 0.01. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -14,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **49** |
 | **Clean - every check offered, derived by truthnow.py** | **49** of 244 |
 | Engine the count describes | 2b499e4bd64c16df |
-| Age of that measurement | 10 min |
+| Age of that measurement | 7 min |
 | Clean across **all** engines | **49** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -31,10 +30,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_d413-01-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dLO18-01-01, 18_dSTAMPFAMILY- - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (141 h ago) |
-| Document-moves this run | **3** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (142 h ago) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
 | Regressions | **147** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -48,14 +47,48 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:58 | **kept** | 3/None | attempt 138: the row-0 cell w:before cut (>=200 tw and the row content within 18 tw of its w:trHeight floor) - 73_marksheet 41/42 -> 42/42 in Google and 42/42 in LibreOffice; 3 of 244 docx moved, 0 checks lost, no document worse; Google clean 48 -> 49, LO 81, refused 0/0 |
+| 15:07 | **reverted** | 30/43 | rungRepairs() asked of every table + only where the runged bucket is nearer the pitch (DocxWriter.java:132, :11516): 30 of 244 docx moved, LibreOffice 2 documents improved and 0 worse (insurance-policy-schedule 46/47 -> 47/47, gst-invoice-with-qr-code 43/47 -> 44/47), Google 0 improved and 1 worse ( |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> **The attempt was real and it moved 30 documents — in the right direction in LibreOffice and the
+> wrong direction on one document in Google.**
+>
+> Attempt 123 (this run's 139), class `18_displacement`. Two lines in `DocxWriter.java`
+> (`rungRepairs()` at :132 and its call site at :11516). The engine lowers a pitch-bound row's
+> `w:trHeight` by a 10-twip rung so that Google's 15-twip staircase lands the row on the page's
+> pitch, and it asked `rungRepairs()` — the only test of whether the rung actually lands on the
+> pitch — **only on a uniform grid**. On a mixed-height table the rung was taken unconditionally.
+> The change asks `rungRepairs()` of every table and requires the runged bucket to be the nearer of
+> the two to the pitch.
+>
+> Sub-agent `LO18-01` is why that is worth doing: LibreOffice honours the declaration, and the
+> declared row pitch `trHeight/20 + (before[k+1]-before[k])/20` is **17.90 pt against a source 18.40**
+> on electricity-bill table 1, marksheet-university-consolidated table 1 and salary-slip-corporate
+> table 1 — 0.50 pt per row, accumulating (electricity-bill dy −1.71 → −3.71 over four rows).
+>
+> Measured, all 30 moved documents scored in Google and all 38 stale LibreOffice records re-measured:
+>
+> * LibreOffice: two documents improved and none got worse — insurance-policy-schedule 46/47 →
+>   **47/47** (18_displacement cleared) and gst-invoice-with-qr-code 43/47 → 44/47 (23_line_pitch
+>   cleared).
+> * Google: **0 improved, 1 worse** — script-tamil-01 40/47 → 39/47, gained `25_invisible_text`.
+>
+> `regress.py --check` refuses on that one regression and there is no override, so the engine is
+> reverted, the corpus reconverted 244/244 at `2b499e4bd64c16df`, the store restored, the gate PASS.
+> Attempt recorded `reverted`, moved 30. The blocker is one document's `25_invisible_text`, and no
+> predicate tried here separates it.
+>
+> Also measured, negative: extending attempt 138's row-0 cell `w:before` cut from the FIRST table to
+> ANY table admits **exactly the same 4 documents** — no new document, so it was not built.
+> And the 8 store records queued for re-measure (the hand-note / scan-form family) were re-measured
+> in Google on the tree engine: 8 of 8 still pass every check offered (41/41), so the store is
+> 244 of 244 current.
 
 ### The run before this one said
 
+>
+>
 > Stage C, class `18_displacement` (Google 48 of 244 clean, LibreOffice 81 of 244, refused 0/0,
 > snapshot CLEAR, .txt at 243 of 244). One attempt this run, attempt 137, and it was REFUTED.
 >
@@ -84,6 +117,8 @@
 > (3,280.7 pt, 5x the exact-line family) is closed to any change that does not know the render
 > measurement. Nothing landed this run.
 
+Accounts share 11% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -99,19 +134,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dcompen-02-01` | what is the compensation ceiling over the 44 solo-18 | 14:03 | 14:03 | not recorded |
-| `18_d413-01-01` | what displaces both lines of 413/414/415 by 15.8-21. | 14:03 | 14:03 | not recorded |
+| `18_dLO18-01-01` | where the engine's declared layout diverges from the | 15:13 | 15:13 | not recorded |
+| `18_dSTAMPFAMILY-01-01` | the mechanism behind the documents that fail a Googl | 15:13 | 15:13 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:00 → running · 1h 05m |
+| Slot window | 14:16 → running · 1h 02m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 57 |
-| Longest silence | **29.6 min** — from 13:06:37, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **54 min of 63 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 61 |
+| Longest silence | **33.3 min** — from 14:30:46, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **50 min of 57 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -120,9 +155,8 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **8 min** | `###` |
-| build - compiling the engine | **2 min** | `#` |
-| fix - diagnose and change the engine | **20 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `###########` |
+| fix - diagnose and change the engine | **36 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `####` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -137,7 +171,7 @@
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 104 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Stage C, class 18_displacement. Google 49 / LibreOffice 81 of 244, refused 0/0, snapshot CLEAR, .txt at goal 243/244. ATTEMPT 138 LANDED (commit 66af696a8, engine 2b499e4bd64c16df): the row-0 cell w:before cut - every cell of the first table's first row has w:before >= 200 tw AND w:before + round(1.15*sz*20) - w:trHeight in (0, 18] tw -> cellBeforeTw -= 80 tw. 3 of 244 docx moved (36_embedded_subset_font, 42_table_coloured_header_alternating_rows, 73_marksheet_subject_marks_grade); 73_marksheet went 41/42 -> 42/42 in Google AND 42/42 in LibreOffice. Google clean 48 -> 49. THE 18-TW EXCESS BOUND IS A MEASUREMENT: without it 6 documents moved and LibreOffice went the wrong way on the three with a larger excess (79_inr_indian_digit_grouping_table 24 tw share5 2.12->5.29, legal-lineno-table-04 112 tw 1.58->2.09, 600_reviewed_invoice_with_annotations 173 tw 38.53->39.11) - those three were reverted. TWO SUB-AGENT FINDINGS: FINDINGS/18_dcompen-02-COMPENSATION-CEILING-2OF44-02JAN-agent.md - the compensation ceiling over the 44 solo-18 documents is 2 of 44 (303_discharge_summary, 73_marksheet) with L1 alone 0, L2 alone 1, L3 alone 0, L4 alone 0; L4 (w:trHeight bucket) is the largest term (359.8 pt of 977.5) and clears nothing. FINDINGS/18_d413-01-THE-TWO-LINE-DISPLACEMENT-OF-413-414-415-02JAN-agent.md - 413/414/415 are ALREADY CLEAN at HEAD (the 21 Dec overshoot CSV is stale); their hairline exact line box was the mechanism and the engine already writes the Arial auto box, and widening that predicate touches 68 of 244 with 21-28 worse in LibreOffice - do NOT widen it. NEXT: the class's nearest remaining document is 417_rotate180_and_mirrored (n_out 8, budget 2); the compensation family can clear at most one more (303_discharge_summary). What has worked twice (attempts 136 and 138) is a docx-visible predicate admitting a handful of documents plus a dose measured in a real Google render. Do NOT redo: the row-staircase arm (0 of 44 per row), the exact-line family ceiling (1 of 44), the FOOTERGAP shave gate (2 refusals), or widening the Arial auto box.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. 18_displacement: the LibreOffice leg is now measured and the rung is its carrier. A rung change that keeps script-tamil-01's 25_invisible_text is the open question - do NOT re-take attempt 123 unchanged. Do NOT extend attempt 138 to other tables (measured: same 4 documents). The 43 solo-18 Google documents have a measured compensation ceiling of 2 of 44 (73_marksheet landed, 303_discharge_summary left).
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

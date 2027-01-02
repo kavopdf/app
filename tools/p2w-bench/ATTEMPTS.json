@@ -1172,7 +1172,7 @@
     "completed": null,
     "moved": 30,
     "outcome": "reverted",
-    "reason": "rungRepairs() asked of every table + only where the runged bucket is nearer the pitch (DocxWriter.java:132, :11516): 30 of 244 docx moved, LibreOffice 81 -> 82 clean (2 up, 0 down), Google 0 improved and 1 worse (script-tamil-01 gained 25_invisible_text) - refused, reverted",
+    "reason": "rungRepairs() asked of every table + only where the runged bucket is nearer the pitch (DocxWriter.java:132, :11516): 30 of 244 docx moved, LibreOffice 2 documents improved and 0 worse (insurance-policy-schedule 46/47 -> 47/47, gst-invoice-with-qr-code 43/47 -> 44/47), Google 0 improved and 1 worse (script-tamil-01 40/47 -> 39/47, gained 25_invisible_text) - refused, reverted",
     "total": 43
    }
   ],
@@ -1442,7 +1442,8 @@
   "state": "open",
   "status": "PARKED",
   "suspect": 17,
-  "why": "re-opened 2027-01-01T18:50Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2027-01-01T17:35Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T19:00Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T18:59Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2027-01-01T18:50Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2027-01-01T17:35Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T19:00Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-31T18:59Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)",
+  "last_reason": null
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

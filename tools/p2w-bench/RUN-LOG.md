@@ -1,5 +1,3 @@
-| 27 Dec 17:58 | fixer | slot FORCED released - no reason given |
-| 27 Dec 18:18 | fixer | slot claimed - fixer running |
 | 27 Dec 18:59 | fixer | slot claimed - fixer running |
 | 27 Dec 20:51 | classifier | slot claimed - classifier running |
 | 27 Dec 21:12 | fixer | slot FORCED released - watchdog 21:1x pass: fixer claim 20:01:30 IST, no beat since 19:02:47 (70 min, past the 45-min stale window and the 25-min beacon contract, status.py LIKELY DEAD); the 20:52-21:06 fixer work was done  |
@@ -198,3 +196,5 @@
 | 02 Jan 09:59 | fixer | slot claimed - fixer running |
 | 02 Jan 10:21 | fixer | attempt 18_displacement -> kept (7/? moved) |
 | 02 Jan 13:01 | fixer | slot claimed - fixer running |
+| 02 Jan 14:16 | fixer | slot claimed - fixer running |
+| 02 Jan 15:07 | fixer | attempt 18_displacement -> reverted (30/43 moved) |
