@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| face-01 | face line-box em table |  |  | 17:01 |  | running |  |
-| cons-01 | constant offset cause |  |  | 17:03 |  | running |  |
 | 18_dA-topgap-01 | 18_displacement | A-topgap | does the page-top w:before on the page's first paragraph equal med_dy  | 17:54 | a census table and the count within 2 pt | landed | FINDINGS/01JAN-18_dA-topgap-01-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md |
 | 18_dB-blockshift-01 | 18_displacement | B-blockshift | what vertical quantity before the first text line accounts for the con | 17:54 | the construct and the number it predicts | landed | FINDINGS/01JAN-18_dB-blockshift-01-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md |
 | 18_dA-shapeanchor-01 | 18_displacement | A-shapeanchor | why does 59_shape_anchor flip when only text moves | 19:38 | 19:02 | landed | FINDINGS/01JAN-18_dA-shapeanchor-01-59_SHAPE_ANCHOR_PASSES_BY_SILENCE_ON_AN_UNJUDGED_PAGE-01JAN-agent.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dconstant page offset-01 | 18_displacement | constant page offset | where the per-document med_dy of +10..20 pt comes from and whether one | 04:34 | 22:50 | landed | dy_first -2.2..-4.8 pt on all 44 so the offset is acquired below line 1; slope median +0.028 pt/pt; no docx-visible quantity carries it (r with med_dy: pgMar top -0.018, box excess +0.099, sum trHeight -0.190, dy_first -0.129); uniform-shift optimistic ceiling 19 of 44 but no construct |
 | 18_dd365-render-01 | 18_displacement | d365-render | measure the REAL Google render of 365_recipe_card and name the term be | 05:35 | 05:20 | landed | FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md |
 | 18_ddbefore-trheight-01 | 18_displacement | dbefore-trheight | synthetic Google probes: is w:before honoured 1:1, and does w:trHeight | 05:35 | 05:30 | landed | FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md |
+| 18_d303-decomp-01 | 18_displacement | 303-decomp | where is the +15 pt shift on 303_discharge_summary acquired, from a re | 06:20 | one named term with the arithmetic | running |  |
+| 18_dclean-vs-solo18-01 | 18_displacement | clean-vs-solo18 | what separates the 48 clean documents from the 44 solo-18 in the emitt | 06:20 | a predicate with counts | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:24` agent deployed: 18_displacement / B-lolift - is there a w:spacing triple that is pitch-exact for both Google 1.215 em and Lib
-- `00:24` agent landed: 18_displacement / A-predicate -> FINDINGS/01JAN-ATT124-TWO-SIDED-FACEBOX-CLEARS-334-AND-DEEPENS-FOUR-01JAN-fixer.md
 - `00:24` agent landed: 18_displacement / B-lolift -> FINDINGS/01JAN-ATT125-NEGATIVE-SHIFT-FACEBOX-UNDER-9PT-CAP-LANDED-01JAN-fixer.md
 - `01:27` attempt 119 on 18_displacement -> reverted (0/44 moved)
 - `01:28` attempt 126: diagnosis only, two findings committed (Google honours w:line under auto; neither lever alone clears any of the 44 solo docs)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:35` agent landed: 18_displacement / d365-render -> FINDINGS/18_d365-render-01-REAL-GOOGLE-RENDER-OF-365-RECIPE-CARD-02JAN-agent.md
 - `05:35` agent landed: 18_displacement / dbefore-trheight -> FINDINGS/18_dbefore-trheight-probe-02JAN-agent.md
 - `06:14` attempt 120 on 18_displacement -> reverted (1/44 moved)
+- `06:20` agent deployed: 18_displacement / 303-decomp - where is the +15 pt shift on 303_discharge_summary acquired, from a real Google 
+- `06:20` agent deployed: 18_displacement / clean-vs-solo18 - what separates the 48 clean documents from the 44 solo-18 in the emitted docx
 
 ## Where the rest of the state lives
 

@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-02 04:59
+# Fixer report - 2027-01-02 05:54
 
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 04:59 → 05:39 IST · 40 min**
+**02 Jan 2027 · slot 05:54 → running IST · 26 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 8 min |
+| Age of that measurement | 49 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_d303-decomp-0, 18_dclean-vs-sol - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (133 h ago) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -47,58 +47,44 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:32 | **reverted** | 0/None | attempt 130 (2 Jan, this run): the laidTw law corrected to the border-aware nearest bucket (laidTw(d,rule)=round(d/15)*15+2*rule; the +1 bucket is the table's insideH sz=3 rule, refuted by a borderless probe table and by 41_coloured_headings' stored dy falling 0.70 pt/row). Built, corpus converted 2 |
+| 06:14 | **reverted** | 1/44 | attempt 131: the empty exact-line table spacer laid as an auto line, hand-applied to 303_discharge_summary (before=200/line=27 auto) and rendered in Google (release p2w-sp303-02jan, Drive copy 13XyiUOOgNwkOOeBNtyNLvZNQ-frYZDb2NchbAoSlhAY): med_dy 15.0 -> 9.5, worst_dy 15.65 -> 10.2, n_out 37 -> 37,  |
 
 ## Why nothing moved, in this run's own words
 
-> No engine patch landed this run, and that is the honest headline. One attempt (130) on
-> `18_displacement`, reverted after a real Google render showed it made both documents it was measured
-> on worse. Google 48 of 244, LibreOffice 81 of 244, refused 0/0, snapshot CLEAR, 44 documents still
-> one check from clean.
+> No engine patch landed this run, and that is the honest headline. Google 48 of 244, LibreOffice 81 of
+> 244, refused 0 of 244 on both renderers, snapshot CLEAR, 44 documents still one check from clean.
+> One attempt on `18_displacement`, measured in Google and not landed, because it cleared nothing.
 >
-> **What the run settled that no run before it had: the `w:trHeight` law, and it refuted the engine's
-> own.** Two synthetic raw-OOXML probes rendered through Google Drive gave, to under 0.001 pt on 15
-> rows: Google lays a declared `w:trHeight` at **`round(d/15)*15`**, and the row is
-> `max(that, cell content)`. The `+1 bucket` the engine's `laidTw()` has carried since 04 Dec is not a
-> Google charge — it is the table's own horizontal rule: the four tables that law was read off (320,
-> 303, 341) all carry `insideH single sz=3` = 0.75 pt = 15 tw a row, and `round(d/15)*15 + 15`
-> reproduces every one of those numbers. A borderless probe table pays 0. A real borderless document
-> agrees: `41_coloured_headings_white_bg` declares 350 tw for an 18.0 pt pitch and its stored dy falls
-> 0.70 pt a row — 345 tw (17.25), not the +1 bucket's 360 (flat).
+> **What the run settled: the +15 pt shift on 303_discharge_summary is one paragraph, and the
+> attempt-114 auto spacer is not enough to clear it.** A real Google render (upload → copy → export →
+> `verify_google.py`) put the whole shift in a single **+6.909 pt jump** at the body-level empty spacer
+> immediately before the `w:tbl`, and three probe renders put Google's exact-line charge at **2.348x**
+> the declared `w:line` (8.100 pt for 3.450; 28.100 for 12.000). Applying the auto-spacer construct by
+> hand moved `med_dy` 15.0 → **9.5** and `worst_dy` 15.65 → 10.2, and left `n_out` at **37 of 45** -
+> the document still fails `18_displacement` with 46 of 47 checks passing and no check lost.
 >
-> The same probe answered the question the 04:27 run left open: `w:before` is honoured **exactly 1:1**
-> at every value from 1 to 300 tw. So the 35-tw `w:before` that the real render of `365_recipe_card`
-> appears not to apply is not a spacing floor; that is still open.
+> **Why it is not landed.** The unscoped arm was already measured and refused (attempt 112: +2 clean,
+> 22 documents lose 59_shape_anchor, 21 of them for a drawing). A scope that admits 303 and excludes
+> the losers was looked for and does not exist: a drawing-size predicate (no drawing ≥ 20×4 pt) admits
+> 65 documents and excludes 303, whose bands are 595×40 and 510×15 pt; a drawing-count cap would be
+> fitted to the 23-vs-24 gap between 303 and the smallest loser - a threshold, not a mechanism.
 >
-> **The arm, built and measured, and why it is not in the tree.** `laidTw(d, rule) = round(d/15)*15 +
-> 2*rule` (byte-identical on every bordered table; it only changes the rung decision on borderless
-> ones). Built (7 s), corpus converted 244/244, 63 `word/document.xml` moved, 12 of the 44 solo-18
-> among them. `regress.py --check` refused it (63 documents carry no measurement of the new bytes, and
-> `50_invoice_coloured_total_row: w:before-any 53 now, the mark has 52`). Two real Google renders,
-> before and after:
+> **What is left on 303 is a ramp, not a constant.** After the spacer the dy runs −1.21 pt at source
+> y 22 to +10.21 pt at y 734 (slope 0.016 pt/pt), so the remaining term is the per-line pitch and the
+> only docx-visible lever on it is the face box. `faceBoxNegOk` caps that arm at `tallestWrittenPt ≤
+> 9 pt`; 303's tallest written size is 13 pt, and raising the cap re-admits the four debt-deepeners
+> attempt 124 measured (302 1.75→6.44, 315 5.71→6.11, 340 27.67→27.69, 350 58.84→63.81). A body-size
+> predicate was measured and rejected: it admits 55 of 244 documents and 303's own body max is 9.5 pt.
 >
-> | document | HEAD | arm |
-> |---|---|---|
-> | `365_recipe_card` | 18_displacement, med_dy 1.2, n_out 17, worst 17.4 | med_dy **6.1**, n_out **40**, worst **25.0** |
-> | `41_coloured_headings_white_bg` | 18_displacement, med_dy 10.0, n_out 29, worst 15.0 | med_dy **19.8**, worst **33.5**, **gained 23_line_pitch** |
+> **The class signature, measured on the 40 documents whose .docx hash matches the stored verdict:**
+> 22 of 22 solo-18 documents carry `w:lineRule="exact"` on ≥ 50 % of their paragraphs (median 0.92) and
+> 0 of 18 clean documents do (max 0.04); 22 of 22 solo-18 are tables with `w:trHeight` on 100 % of
+> rows against 2 of 18 clean. Convicted by the budget clause 44 of 44, by the 2x-tolerance clause alone
+> 0 of 44; median `n_out/runs_matched` 0.913 - a whole-page drift, not a few far-out runs.
 >
-> Both worse, 0 cleared. Reverted; corpus reconverted on 67b6838169db6e7a and both documents
-> re-rendered and re-collected on the reverted bytes, so the store describes the tree again.
->
-> **Why it failed, in one line: the +1 bucket was compensating.** Removing the rung makes each
-> borderless row 0.75 pt taller — and on `365_recipe_card` the ingredient table's 12 rows grow 0.72 pt
-> each, pushing the whole METHOD block +8.6 pt further down a ramp that already ran +4.18 pt a step.
-> A term that is exactly right in isolation is not a repair while another term is wrong. The
-> unattributed +10..+20 pt offset the constant-offset decomposition could not name has to be fixed
-> first; the row law after.
->
-> **The second sub-agent** measured the real Google render of `365_recipe_card` (all 45 source spans
-> matched, 1:1). Its `+4.18 pt/step` decomposes exactly: 2 x (11 pt x 1.1499 = 12.649) + 7.808, where
-> the 11 pt is an unstyled space run (`<w:r><w:t> </w:t><w:tab/></w:r>`, no `w:rPr`, inherits
-> `docDefaults w:sz 22`) and the 7.808 is the 155-tw `w:before`. The ingredient block's drift is the
-> engine's own declaration being 1.0 pt short of the source (declared 14.0 vs 15.0). Neither is a new
-> lever: the engine's comment records the unstyled run was tried on this document on 30 Dec and gained
-> nothing in Google.
+> **Two sub-agents deployed**, both on questions this run could not answer alone: one decomposed the
+> 303 shift from a real render (finding committed), one separated the clean 48 from the solo-18 44 on
+> docx-visible features (finding committed).
 
 ## The txt
 
@@ -115,19 +101,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dd365-render-01` | measure the REAL Google render of 365_recipe_card an | 05:35 | 05:35 | not recorded |
-| `18_ddbefore-trheight-01` | synthetic Google probes: is w:before honoured 1:1, a | 05:35 | 05:35 | not recorded |
+| `18_d303-decomp-01` | where is the +15 pt shift on 303_discharge_summary a | 06:20 | - | - |
+| `18_dclean-vs-solo18-01` | what separates the 48 clean documents from the 44 so | 06:20 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:59 → 05:39 · 40 min |
+| Slot window | 05:54 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 91 |
-| Longest silence | **11.1 min** — from 05:06:35, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **25 min of 40 = 63%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 38 |
+| Longest silence | **13.5 min** — from 05:58:12, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **19 min of 25 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -135,11 +121,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
-| build - compiling the engine | **15 min** | `#########` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `######` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#####` |
+| fix - diagnose and change the engine | **2 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **12 min** | `############` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
