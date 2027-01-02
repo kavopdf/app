@@ -1,9 +1,9 @@
-# Fixer report - 2027-01-02 16:00
+# Fixer report - 2027-01-02 17:55
 
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 16:00 → running IST · 34 min**
+**02 Jan 2027 · slot 17:55 → running IST · 32 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **49** |
 | **Clean - every check offered, derived by truthnow.py** | **49** of 244 |
 | Engine the count describes | 2b499e4bd64c16df |
-| Age of that measurement | 66 min |
+| Age of that measurement | 178 min |
 | Clean across **all** engines | **49** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,10 +30,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_drule-audit-0, 18_dsource-side- - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (143 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (145 h ago) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.38%** — mean 6.71 → 14.26 |
 | Regressions | **147** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -42,15 +42,29 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 16:12 | **reverted** | None/None | attempt 140 (2 Jan): THE TURNED / STAMP TEXT-BOX HOIST. Google's importer drops the text of a wps:txbx; the hoist that answers it is scoped rotDeg==0 && vert==null (DocxWriter.java:10049) and the stamp path sets ctx.inHoist=true around its anchor write (DocxWriter.java:9792). Added hoistRotOn() (-Dp |
+| 18:13 | **reverted** | 0/11 | attempt 141 (2 Jan): THE SPACER-AUTO ANCHOR CAP WIDENED 2 -> 23 (DocxWriter.SPACER_AUTO_MAX_ANCHORS, :456). The landed arm (attempt 136) reaches only 1 of the 43 solo-18 documents because its scope is anchored-shape count <= 2; the cap was set from attempt 112's losers, whose lowest anchor count is  |
+| 18:19 | **reverted** | 0/1 | attempt 142 (2 Jan): THE SPACER-AUTO GAP FLOOR LOWERED 200 -> 164 TW (DocxWriter.SPACER_AUTO_MIN_GAP_TW, :466). The floor was set by attempt 135 above its worst measured loser (report-2col-table-spanning-both-columns, gap 163 tw, 19 -> 38 runs out); the two solo-18 documents just above it and inside |
 
 ## Why nothing moved, in this run's own words
+
+> Stage C, class `18_displacement`. Google 49 of 244 clean, LibreOffice 81 of 244, page-count refusals 0 on both, snapshot CLEAR, .txt at its goal (243 of 244). Two attempts this run, attempts 141 and 142, and both were REFUTED by measurement. Nothing landed; the engine is back at HEAD (`2b499e4bd64c16df`), 244 of 244 reconverted, `regress.py --check` PASS.
+>
+> **What this run tested, and why.** The spacer-auto arm landed at attempt 136 reaches only 1 of the 43 solo-18 documents, because its scope is `anchored-shape count <= 2` AND `spacer gap > 200 tw` (`DocxWriter.java:456`, `:466`). Both numbers were set from a measured loser. I measured what happens when each is moved, one widening per attempt.
+>
+> **Attempt 141 — the anchor cap, 2 → 23.** 23 is the largest value strictly below the lowest anchor count of attempt 112's losers (374_org_chart, 24). Built engine `3171704ec8300d4c`, 244 converted, 11 of 244 word/document.xml moved (4 solo-18). All 11 measured in Google AND LibreOffice (release `p2w-att142-anchorcap-02jan`, suffix `att142anchor`, 11/11 scored, 0 refused): 0 gained a check, 0 became clean, and **2 LOST `59_shape_anchor`** — `boq-tender-bill-of-quantities` (3 anchors) 45/47 → 44/47 and `two-tables-stacked-with-no-gap` (8 anchors) 46/47 → 45/47. LibreOffice unchanged on all 11. **The cap is not the conservative end of a gradient: the first anchor count above 2 already loses.** Attempt 112's boundary at `<= 2` is exact and no anchor-count widening exists.
+>
+> **Attempt 142 — the gap floor, 200 → 164 tw.** The floor sits above attempt 135's worst loser (report-2col-table-spanning-both-columns, gap 163 tw). Only two solo-18 documents lie between 163 and 200 inside the anchor cap: 302_radiology_report (197) and 316_contract_with_schedules (167). Built engine `66983eb831338063`, 244 converted, **1 moved** (302 only). Measured (release `p2w-att142-gapfloor-02jan`, suffix `att142gap`): 302 41/42 → 41/42, LibreOffice 42/42 unchanged, **n_out 30 → 30** against a budget of 2 — but med_dy 12.6 → 7.7, worst_dy 21.0 → 16.1, worst_over_tolerance 9.22 → 7.06. The arm lifts the right way; one 9.85 pt spacer's 4.9 pt lift cannot close a 30-run page.
+>
+> **Two sub-agents, both read-only, one positive finding.** The `18_displacement` rule audit: the count clause `n_out > max(2, ceil(0.05 n))` fires in all 43 solo-18 documents; **no document is convicted by the tail clause alone or by every_run_out alone**. One document is a count-clause false positive by the reader's standard — **`report-2col-table-spanning-both-columns`**: 90 runs, budget 5, n_out 19, worst displacement 5.09 pt on the 20 pt title (tolerance capped 4.5), largest excess over tolerance anywhere 2.05 pt, 14 of the 19 out runs exceed their tolerance by less than 1 pt, med_dy 1.7 pt (below the check's own 2 pt calibration knee). The check was NOT changed: 0.35 em is the calibrated rule and loosening it to pass one document is silencing a detector. Recorded in FINDINGS for whoever owns the calibration. The source-side separation agent: no source-side feature separates the 43 from the 49 clean — the only perfect separators (n_out, frac_out, n_bad_pages) are definitional, and the best genuine one is `runs_matched` (median 84 vs 24, threshold >= 34 gives 39/43 solo-18 and 40/49 clean, 9 clean false positives). The class is one continuum of tabular documents whose severity only the render reveals.
+>
+> **Where the class stands.** 43 documents fail nothing but `18_displacement` and 186 fail it. Both scope boundaries of the one arm that has landed in this class are now measured rather than assumed: no anchor-cap widening and no gap-floor lowering exists. Written up in `FINDINGS/02JAN-ATT141-142-SPACER-AUTO-SCOPE-BOUNDARIES-ARE-EXACT-02JAN-fixer.md`.
+
+### The run before this one said
 
 > Stage C, class `18_displacement` (Google 49 of 244 clean, LibreOffice 81 of 244, refused 0/0 on both,
 > snapshot CLEAR, .txt 243 of 244). One attempt this run, attempt 140, and it was REFUTED; nothing landed.
@@ -102,9 +116,8 @@
 > rung, spacer exact line, face box, cell box, the turned text-box hoist). The one lever with a measured
 > LibreOffice effect — the 0.50 pt declared-pitch shortfall — is a Google-bucket trade already refused by
 > attempt 123 for script-tamil-01's `25_invisible_text`.
-
-### The run before this one said
-
+>
+>
 >
 >
 > **The attempt was real and it moved 30 documents — in the right direction in LibreOffice and the
@@ -173,8 +186,10 @@
 > measurement. Nothing landed this run.
 >
 > Accounts share 11% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 23% of their significant words - a different account (the cut is 50%).
 
-Accounts share 23% of their significant words - a different account (the cut is 50%).
+Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -191,19 +206,19 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dA-02` | is there a docx-visible lever for the declared table | 16:33 | - | - |
-| `18_dB-02` | does the engine's 10-twip row rung explain the page- | 16:33 | - | - |
+| `18_drule-audit-01` | is any of the 43 solo-18 documents convicted by 18_d | 18:23 | - | - |
+| `18_dsource-side-01` | does any SOURCE-side feature separate the 43 solo-18 | 18:23 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:00 → running · 34 min |
+| Slot window | 17:55 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 31 |
-| Longest silence | **19.0 min** — from 16:13:56, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **26 min of 32 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 61 |
+| Longest silence | **8.1 min** — from 18:04:45, after `Stage C: censusing the spacer-auto scope on the 43 solo-18 docs` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **19 min of 28 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -211,14 +226,9 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `#################` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 30 min, last heartbeat`
-- `attempt 140: rotated/stamp text-box hoist, measuring`
+| setup - claim, housekeeping, reading the gate | **11 min** | `#########` |
+| fix - diagnose and change the engine | **13 min** | `##########` |
+| record - attempt, handoff, class rows | **3 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

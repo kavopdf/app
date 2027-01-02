@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-03",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "exact-line family decomposed on bs and table-with-merged-cells to 0.1 pt (spacer 2.29x, hairline cell box r_face*size) - the over-charge is real and the page top is right",
-   "expected": "02:12",
-   "deployed": "02:31",
-   "status": "landed",
-   "finding": "the 8 image-only scan docs pass 41/41 BY SILENCE: source has no text layer, s_runs empty, 18_displacement loop never iterates; 33 of 41 checks have no subject; honest count 41 measured + 8 unjudged",
-   "deployed_at": "2027-01-02T02:31",
-   "landed_at": "2027-01-02T15:40"
-  },
-  {
-   "id": "18_dB-03",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "CEILING of the exact-line family over the 44 solo docs: removing all three terms clears 1 (303_discharge_summary) - the residual is a Google table-row-pitch law nobody has measured",
-   "expected": "02:22",
-   "deployed": "02:31",
-   "status": "landed",
-   "finding": "its pod had no tessdata/tesserocr; corrected on the fixer pod: tesserocr imports, tessdata exists, all 8 have .ocr.json sidecars and the built docx carries 336-494 chars - the silence is the source, not the build",
-   "deployed_at": "2027-01-02T02:31",
-   "landed_at": "2027-01-02T15:40"
-  },
-  {
    "id": "18_drowstair-01-01",
    "class": "18_displacement",
    "angle": "rowstair-01",
@@ -277,6 +253,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2027-01-02T16:33"
+  },
+  {
+   "id": "18_drule-audit-01",
+   "class": "18_displacement",
+   "angle": "rule-audit",
+   "question": "is any of the 43 solo-18 documents convicted by 18_displacement's own scoring rule rather than by a visible defect",
+   "expected": "a table of convicting clause per document",
+   "deployed": "18:23",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-02T18:23"
+  },
+  {
+   "id": "18_dsource-side-01",
+   "class": "18_displacement",
+   "angle": "source-side",
+   "question": "does any SOURCE-side feature separate the 43 solo-18 documents from the 49 clean ones",
+   "expected": "a separating feature with numbers",
+   "deployed": "18:23",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2027-01-02T18:23"
   }
  ],
  "context": "Stage C, class 18_displacement. Google 49 of 244 clean, LibreOffice 81 of 244, page-count refused 0/0 both, snapshot CLEAR. THIS RUN: attempt 123 (139) REVERTED - rungRepairs() asked of every table and only where the runged bucket is nearer the page's pitch (DocxWriter.java:132 and :11516): 30 of 244 docx moved, LibreOffice 81 -> 82 clean (2 up, 0 down: insurance-policy-schedule 46/47 -> 47/47, gst-invoice-with-qr-code 43/47 -> 44/47), Google 0 improved and 1 WORSE (script-tamil-01 40/47 -> 39/47, gained 25_invisible_text). Refused, engine reverted, corpus reconverted at 2b499e4bd64c16df, store restored. THE RUNG IS THE CARRIER OF THE LIBREOFFICE ROW-PITCH SHORTFALL: sub-agent LO18-01 measured that LibreOffice honours the declaration and that the declared row pitch = trHeight/20 + (before[k+1]-before[k])/20 is 17.90 against a source 18.40 on electricity-bill table 1, marksheet-university-consolidated table 1 and salary-slip-corporate table 1 (0.50 pt per row, accumulating). Sub-agent STAMPFAMILY-01: the 7 documents that fail a Google check without 18_displacement are all w:txbxContent (anchored text box) text that Google does not export - 52 of 244 carry a text box with >=1 char, all 52 failing, no docx-visible predicate separates the 9. ALSO MEASURED, NEGATIVE: extending attempt 138's row-0 cell w:before cut from the FIRST table to ANY table admits exactly the same 4 documents (36, 42, 73_marksheet, two-tables-stacked-with-no-gap) - no new document. AND: 8 store records (hand-note-01..04, scan-form-clean-05, scan-form-shadow-06, scan-receipt-07, scan-tilted-08) are queued for re-measure because the corpus build emits an image-only docx (word/document.xml 2578c1fe for six of them) where the store measured an OCR-text docx; all 8 were clean.",
@@ -393,18 +391,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. 18_displacement: the LibreOffice leg is now measured and the rung is its carrier. A rung change that keeps script-tamil-01's 25_invisible_text is the open question - do NOT re-take attempt 123 unchanged. Do NOT extend attempt 138 to other tables (measured: same 4 documents). The 43 solo-18 Google documents have a measured compensation ceiling of 2 of 44 (73_marksheet landed, 303_discharge_summary left).",
  "next_class": "script-tamil-01",
  "notes": [
-  {
-   "at": "21:35",
-   "text": "agent landed: 18_dB-02 /  -> FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md"
-  },
-  {
-   "at": "22:35",
-   "text": "agent deployed: 18_displacement / A-342offset - where does the 11.28 pt offset at 342_packing_list's table header row come from"
-  },
-  {
-   "at": "22:35",
-   "text": "agent landed: 18_displacement / A-342offset -> tools/p2w-bench/FINDINGS/01JAN-342-OFFSET-DECOMPOSITION-agent.md"
-  },
   {
    "at": "22:35",
    "text": "agent deployed: 18_displacement / B-stairguard - is there a docx-visible predicate that admits the staircase rung's gainers and e"
@@ -632,6 +618,18 @@
   {
    "at": "18:13",
    "text": "attempt 124 on 18_displacement -> reverted (0/11 moved)"
+  },
+  {
+   "at": "18:19",
+   "text": "attempt 124 on 18_displacement -> reverted (0/1 moved)"
+  },
+  {
+   "at": "18:23",
+   "text": "agent deployed: 18_displacement / rule-audit - is any of the 43 solo-18 documents convicted by 18_displacement's own scoring ru"
+  },
+  {
+   "at": "18:23",
+   "text": "agent deployed: 18_displacement / source-side - does any SOURCE-side feature separate the 43 solo-18 documents from the 49 clean"
   }
  ],
  "plan": "",

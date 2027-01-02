@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "18_drule-audit-01",
+  "18_dsource-side-01"
+ ],
  "attempts": 2,
  "class": "18_displacement",
  "docs_improved": 0,
