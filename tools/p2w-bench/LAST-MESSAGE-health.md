@@ -1,23 +1,23 @@
 # P2W Watchdog - Run Report
 
-**02 Jan 2027 · 09:11 IST**
+**02 Jan 2027 · 12:13 IST**
 
 > Nothing is stopped.
 
 ## Clean count
 
-truthnow.py: **clean 48 of 244** on engine 67b6838169db6e7a, newest measurement 08:17 IST.
+truthnow.py: **clean 48 of 244** on engine 8eaed717a7692fbb, newest measurement 10:19 IST.
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 0.8 h |
-| matrix | done | 244 of 244 (5 on the engine in the tree) | 0.8 h |
-| classify | superseded |  | 8.4 h |
-| fix | moving | 3 attempt(s) in 3 h | 0.3 h |
-| txt | moving | 243 clean, 1 failing | 3.6 h |
+| measure-google | done | 244 of 244 | 1.9 h |
+| matrix | done | 244 of 244 (7 on the engine in the tree) | 1.9 h |
+| classify | superseded |  | 11.4 h |
+| fix | moving | 3 attempt(s) in 3 h | 0.4 h |
+| txt | moving | 243 clean, 1 failing | 1.9 h |
 
 ## Trend
 
@@ -33,31 +33,35 @@ truthnow.py: **clean 48 of 244** on engine 67b6838169db6e7a, newest measurement 
 * Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
 * Nothing needed moving.
 
-## The slot
 
-round.py --phase: fix, round 1 of 3, 243 of 244 documents scored. The fixer claimed the slot at
-09:04 IST (commit "claim: fixer takes the slot"), minutes before this pass; the claim is fresh,
-so the slot is held by a live run and round.py --release-fixer --force was not called.
-round.py --reopen does not apply: the phase is fix and documents still fail.
+## Wasted slots (STEP 2b)
 
-## Wasted slots
+RUN-HISTORY.json: the last closed fixer run (started 09:59, ended 11:55, released the slot
+itself) is not wasted - two attempts, seven documents improved, one kept, produced_nothing
+false. It broke a run of twenty-one consecutive produced_nothing slots; the last of those was
+09:04 (one attempt, zero documents improved). The last two runs therefore do not both carry
+produced_nothing, so no stall is recorded. The clean count still read 48 to 48: the seven
+improved documents were partial check gains, not clean.
 
-RUN-HISTORY.json: twenty closed fixer runs in a row carry produced_nothing. The newest five:
-04:59 (released the slot itself, 1 attempt, 40.4 min, 0 documents improved), 05:54 (killed -
-never released the slot, 1 attempt, 20.0 min, 0), 07:00 (released the slot itself, 1 attempt,
-36.3 min, 0), 07:59 (released the slot itself, 2 attempts, 21.1 min, 0), 08:21 (released the
-slot itself, 1 attempt, 27.0 min, 0). Written up in BLOCKERS.md with the attempts and the
-minutes. The last run that improved a document was the one at 10:03 on 01 Jan.
+## Phase and slot
+
+round.py --phase: fix, round 1 of 3, 243 of 244 documents scored. Documents
+still fail, so round.py --reopen does not apply. ROUND.json: fixer.agents is empty and the
+last run released the slot itself at 11:55 IST, so no dead run holds the slot and
+round.py --release-fixer --force was not called.
 
 ## STEP 5
 
-Not triggered. The last movement was google clean to 48 (committed 01 Jan 18:51 UTC), about
-9 h old, under a day. What would trigger it: a day with no kept attempt that moves a document.
+Not triggered: the last clean movement (google clean to 48) was committed 01 Jan 18:51 UTC,
+about twelve hours ago, under a day. What would trigger it: a day with no kept attempt that
+moves a document.
 
 ## No cron tool
 
 This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.
-tool_search returned no cron operation in two searches. No cron was listed, paused, resumed,
-created or deleted this pass, and none was needed: the slot is held by a live run. The calls
-that are not available: cron list, cron runs for the fixer id in HEALTH-BRIEF, pause and
-resume on a stale next_fire_at, delete and create on a zombie run.
+STEP 3 and STEP 4 A/B did not run and could not. tool_search returned no cron operation. The
+exact calls that would have been made: cron(action="list"); cron(action="runs",
+cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
+cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...). No cron was
+created, paused, resumed or deleted.
