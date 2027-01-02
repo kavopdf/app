@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-02",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "which declared vertical charge in the docx explains the stored med_dy on the 45 solo documents",
-   "expected": "21:15",
-   "deployed": "21:33",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md",
-   "deployed_at": "2027-01-01T21:33",
-   "landed_at": "2027-01-01T21:35"
-  },
-  {
-   "id": "18_dB-02",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "what accounts for the residual dy after the pre-table spacer is put in the auto line",
-   "expected": "21:25",
-   "deployed": "21:33",
-   "status": "landed",
-   "finding": "FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md",
-   "deployed_at": "2027-01-01T21:33",
-   "landed_at": "2027-01-01T21:35"
-  },
-  {
    "id": "18_dA-342offset-01",
    "class": "18_displacement",
    "angle": "A-342offset",
@@ -279,6 +255,30 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2027-01-02T09:46"
+  },
+  {
+   "id": "18_dmarksheetbefore-01",
+   "class": "18_displacement",
+   "angle": "marksheetbefore",
+   "question": "the exact vertical charge of 73_marksheet's table header row in Google and the one docx-visible change that moves it 4 pt",
+   "expected": "05:00",
+   "deployed": "10:38",
+   "status": "landed",
+   "finding": "FINDINGS/18_dmarksheetbefore-01-73-MARKSHEET-HEADER-WBEFORE-200-TO-120-CLEARS-IT-02JAN-agent.md",
+   "deployed_at": "2027-01-02T10:38",
+   "landed_at": "2027-01-02T10:38"
+  },
+  {
+   "id": "18_dheaderbefore-01",
+   "class": "18_displacement",
+   "angle": "headerbefore",
+   "question": "is the table-header cell w:before systematically too large over the 44 solo-18 docs and is there a docx-visible predicate",
+   "expected": "05:00",
+   "deployed": "10:38",
+   "status": "landed",
+   "finding": "FINDINGS/18_dheaderbefore-01-HEADER-WBEFORE-NOT-SYSTEMATIC-NO-PREDICATE-02JAN-agent.md",
+   "deployed_at": "2027-01-02T10:38",
+   "landed_at": "2027-01-02T10:38"
   }
  ],
  "context": "Stage C, class 18_displacement (Google 48/244 clean, LO 81/244, refused 0/0, snapshot CLEAR). THE ROW-PITCH LAW IS NOW MEASURED: Google lays a declared w:trHeight at laidTw(d)=(round(d/15)+1)*15 (one 0.75pt bucket above the declaration); the staircase excess is 449.6 pt over 648 rows across 43 of the 44 solo-18 docs, but removing it per row clears 0 of 44 (whole-doc subtraction 1, sign-aware 3 - all upper bounds). Do NOT build a row-pitch/staircase arm. The exact-line family ceiling is 1 of 44 (303_discharge_summary). What is left, measured: a constant whole-page offset of +5.5 pt median (IQR 0.2-13.0) on top of the staircase, and a page-foot trailing block (body paragraph after the last table, 89-97% of page height) at -83 to -192 pt. The huge single-run outliers (30-566 pt) are the verify_google _match greedy nearest pairing of repeated cell text (dy wraps by whole row pitches) - already proved NOT the cause of failure (18_dA-93, 31 Dec: 47 of 47 fail regardless of pairing). Findings: FINDINGS/18_drowstair-01-ROW-STAIRCASE-CEILING-IS-0-OF-44-PER-ROW-02JAN-agent.md and FINDINGS/18_dresid-02-01-THE-RESIDUAL-IS-A-CONSTANT-OFFSET-AND-A-PAGE-FOOT-BLOCK-THE-TAIL-MAY-BE-THE-MATCHER-02JAN-agent.md",
@@ -395,26 +395,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md. CORPUS: regress.py --check builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls). Stage C, class 18_displacement. Google 48 / LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. The .txt half is at its goal (243 of 244). TWO MEASUREMENTS LANDED 02 JAN (fixer run 08:16, attempt 133), BOTH NEGATIVE - do not redo them. (1) THE ENGINE'S DECLARED LAYOUT IS ALREADY AT THE SOURCE: declared baseline y vs the source PDF span over 3368 matched runs on the 44 solo-18 docs gives pooled median (declared - source) = -1.72 pt, IQR -3.05..0.00, 24 of 44 within +-2 pt, corr with the stored Google med_dy +0.18 - against Google's stored med_dy median +10.95 pt. The ~+11 pt is acquired IN GOOGLE; a docx-side pitch arm is aimed at the wrong quantity. Only exception: table-with-merged-cells declares +14.28 pt (Google +15.5). (2) GOOGLE DOES NOT HONOUR w:trHeight hRule=exact: synthetic Drive probe, 32 rows, bordered and borderless, laid pt = max(round(trHeight_tw/15)*15/20, content_pt) + 0.75 if the row carries borders, IDENTICAL for exact and atLeast to 0.0001 pt; a Google Doc round-tripped to .docx shows Google rewriting all 16 w:hRule=exact to atLeast. So the hRule=exact arm is closed, and the engine's own laidTw(d) = (round(d/15)+1)*15 IS CORRECT for bordered rows - that is why attempt 130's border-aware correction went the wrong way (365_recipe_card 1.2 -> 6.1). Do NOT retry the row law. WHAT IS LEFT of the class: the empty-exact spacer charge (median 9.8 pt over the 44, 0 of 44 cleared alone) and the +0.75 pt/row border staircase (0 of 44 cleared per-row). The one construct family never built is the table's horizontal rule carried on a zero-height paragraph BETWEEN rows (or a line shape) so the border charge leaves the trHeight box - still untried, and its own 30 Dec reading predicts it clears nothing (303_discharge_summary 37 -> ~33 out against a budget of 3). Findings: FINDINGS/18_ddeclared-vs-source-01-DECLARED-LAYOUT-IS-AT-THE-SOURCE-THE-DRIFT-IS-GOOGLE-ONLY-02JAN-agent.md and FINDINGS/18_dtrheight-exact-01-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md; both in HYPOTHESES.md.",
  "next_class": "",
  "notes": [
-  {
-   "at": "17:54",
-   "text": "agent landed: 18_dA-topgap-01 /  -> FINDINGS/01JAN-TOP-GAP-IS-NOT-THE-OFFSET-ON-THE-45-SOLO-DOCS-01JAN-agent.md"
-  },
-  {
-   "at": "17:55",
-   "text": "agent landed: 18_dB-blockshift-01 /  -> FINDINGS/01JAN-BLOCK-SHIFT-IS-THE-PRE-TABLE-EXACT-SPACER-01JAN-agent.md"
-  },
-  {
-   "at": "18:10",
-   "text": "attempt 114 on 18_displacement -> reverted (0/28 moved)"
-  },
-  {
-   "at": "19:38",
-   "text": "agent deployed: 18_displacement / A-shapeanchor - why does 59_shape_anchor flip when only text moves"
-  },
-  {
-   "at": "19:38",
-   "text": "agent landed: 18_displacement / A-shapeanchor -> FINDINGS/01JAN-18_dA-shapeanchor-01-59_SHAPE_ANCHOR_PASSES_BY_SILENCE_ON_AN_UNJUDGED_PAGE-01JAN-agent.md"
-  },
   {
    "at": "19:40",
    "text": "agent deployed: 18_displacement / B-lineboxscope - can a paragraph-level docx predicate separate the pass gainers from its losers"
@@ -634,6 +614,26 @@
   {
    "at": "09:46",
    "text": "agent deployed: 18_displacement / compen - compensation ceiling: how many of the 44 clear if the three measured Google laws"
+  },
+  {
+   "at": "10:21",
+   "text": "attempt 122 on 18_displacement -> kept"
+  },
+  {
+   "at": "10:38",
+   "text": "agent deployed: 18_displacement / marksheetbefore - the exact vertical charge of 73_marksheet's table header row in Google and the o"
+  },
+  {
+   "at": "10:38",
+   "text": "agent deployed: 18_displacement / headerbefore - is the table-header cell w:before systematically too large over the 44 solo-18 d"
+  },
+  {
+   "at": "10:38",
+   "text": "agent landed: 18_displacement / marksheetbefore -> FINDINGS/18_dmarksheetbefore-01-73-MARKSHEET-HEADER-WBEFORE-200-TO-120-CLEARS-IT-02JAN-agent.md"
+  },
+  {
+   "at": "10:38",
+   "text": "agent landed: 18_displacement / headerbefore -> FINDINGS/18_dheaderbefore-01-HEADER-WBEFORE-NOT-SYSTEMATIC-NO-PREDICATE-02JAN-agent.md"
   }
  ],
  "plan": "",

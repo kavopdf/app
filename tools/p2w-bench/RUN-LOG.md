@@ -1,4 +1,3 @@
-| 27 Dec 17:03 | fixer | slot claimed - fixer running |
 | 27 Dec 17:49 | fixer | attempt defect-group-big:column -> kept (2/244 moved) |
 | 27 Dec 17:58 | fixer | slot FORCED released - no reason given |
 | 27 Dec 18:18 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 - 02 Jan 08:20 fixer released with 0 agent(s), fewer than the two the brief requires.
 | 02 Jan 09:04 | fixer | slot claimed - fixer running |
 | 02 Jan 09:59 | fixer | slot claimed - fixer running |
+| 02 Jan 10:21 | fixer | attempt 18_displacement -> kept (7/? moved) |

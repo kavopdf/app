@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 120,
+  "attempts": 122,
   "first_seen": null,
   "history": [
    {
@@ -1183,10 +1183,20 @@
     "outcome": "reverted",
     "reason": "attempt 132 (2 Jan, this run): TWO NEW CONSTRUCTS PROPOSED AND BOTH REFUTED BY MEASUREMENT, no engine change built. (A) THE PAGE-TOP ASCENT RESERVE: I read report-2col-table-spanning-both-columns' Google render (stored dy -5.09 on a 20 pt title) as Google placing the first baseline 0.773 em below the pgMar top against the engine's 1.15 em reserve, and modelled a +delta page shift that cleared 2 of 44 (annual-review-2col-uneven-columns, report-2col-table-spanning-both-columns). Sub-agent 49MPG0RYHZ89592W22P2204BC6 measured the reserve over 84 documents (44 solo + 40 clean): the source's first baseline sits 1.138-1.143 em below pgMar top on BOTH sides (solo median 1.138, clean 1.137), the engine's own 1.15 em reproduces it to 0.4 pt on 33/44 solo and 29/40 clean, and 0.773 was that one document's own 5.09 pt displacement restated as a font metric (0.773 = 1.20 - 5.09/12). Shifting down by delta clears 0 of 44 and puts 15 of 40 measurable CLEAN documents at risk (63_three_column_brochure delta 7.39 against a -4.54 pt first line; 70_magazine_drop_cap_photo_caption delta 8.90 against -5.09). REFUTED, not built. Finding: FINDINGS/02JAN-TOPGAP-ASCENT-RESERVE-IS-NOT-A-CONSTRUCT-0-OF-44-02JAN-agent.md. (B) THE RPR-LESS RUN IN AN AUTO-LINE PARAGRAPH: 365_recipe_card's numbered-list METHOD paragraphs carry <w:r><w:t> </w:t><w:tab/></w:r> with no w:rPr, so it inherits docDefaults sz 22 (11 pt Calibri) while the paragraph's runs are sz 17 (8.5 pt); Google lays the auto line at 11x1.1499 = 12.65 pt against the engine's 9.77, measured 12.66 pt/line against a source 11.47 on the real render (18_dd365-render-01). Sub-agent 1QVPXGHD5Y8ZX9PWF29S4DASSR censused it: 30 of 244 documents, 55 paragraphs, of which 15 paragraphs / 9 documents carry the rPr-less run's TEXT (the rest hold a floating wp:anchor which lays no line box). Recomputing the stored verdicts: 0 of 244 verdicts change; 365_recipe_card goes 17 -> 6 out against a budget of 3 (still fails); the one touched clean document (334_patent_document) stays clean. The repair over-corrects - the pitch becomes 9.77 against a source 11.47, so 365's first METHOD item goes -0.42 -> -3.29 (out of its 2.975 pt tolerance) - because the engine's w:before compensation was solved against the 9.77 box it thought it had. Verdict: a wash, not built. Finding: FINDINGS/02JAN-NORPR-INHERITED-SIZE-IS-A-WASH-0-OF-244-VERDICTS-CHANGE-02JAN-agent.md.",
     "total": null
+   },
+   {
+    "at": "2027-01-02 08:41",
+    "outcome": "reverted",
+    "reason": "attempt 133 (2 Jan, fixer run 08:16): DIAGNOSIS ONLY, two sub-agent measurements, no engine change built - BOTH NEGATIVE. (A) THE ENGINE'S DECLARED LAYOUT IS ALREADY AT THE SOURCE POSITION: walked word/document.xml of all 44 solo-18 documents (42 of 44 docxml hashes equal the stored verdict's), declared baseline y (pgMar top + w:before + exact box w:line/20 baseline 0.8xbox, auto box w:line/240*1.15*size baseline 0.936*size, row height max(w:trHeight, tallest cell)) against the source PDF span origin[1], 3368 matched runs: pooled median (declared - source) = -1.72 pt, IQR -3.05..0.00, 24 of 44 within +-2 pt, corr with the stored Google med_dy +0.18, against Google's stored med_dy median +10.95 pt on the same 44. So the ~+11 pt displacement is GOOGLE-ONLY - a docx-side pitch fix would move the wrong thing. One exception: table-with-merged-cells, declared +14.28 pt (Google +15.5). (B) GOOGLE DOES NOT HONOUR w:trHeight hRule=exact: synthetic probe rendered through Drive (2 docs, 32 rows, bordered and borderless): laid pt = max(round(trHeight_tw/15)*15/20, content_pt) + 0.75 if the row carries borders, IDENTICAL for exact and atLeast at every value (to 0.0001 pt); a Google Doc round-tripped back to .docx shows Google rewriting all 16 w:hRule=exact to atLeast - its model has no exact-row state; a row declared below its content is not clipped. So the hRule=exact arm the 27 Nov note points at is not available and the +0.75 pt border charge is unavoidable in Google. It also CONFIRMS the engine's laidTw(d)=(round(d/15)+1)*15 for bordered rows - attempt 130's border-aware correction went the wrong way, which explains 365_recipe_card 1.2->6.1. 0 of 44 would clear on either. Findings: FINDINGS/18_ddeclared-vs-source-01-DECLARED-LAYOUT-IS-AT-THE-SOURCE-THE-DRIFT-IS-GOOGLE-ONLY-02JAN-agent.md and FINDINGS/18_dtrheight-exact-01-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md. Google clean 48 of 244, LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. Two sub-agents deployed."
+   },
+   {
+    "at": "2027-01-02 09:43",
+    "outcome": "reverted",
+    "reason": "attempt 135 (2 Jan): the spacer-auto construct's document scope widened from 'no drawing' to 'anchored shapes <= 2 AND spacer gap > 200 tw' - the 44 solo-18 documents all carry a w:drawing, so the landed arm never fired on the class. 7 of 244 word/document.xml moved (25_signature_block, 40_devanagari, 72_bank_statement, 73_marksheet, itr-computation, table-with-no-header-row, text-held-twice), measured in Google AND LibreOffice via gone.py (release p2w-att135b-02jan, suffix att135b): 73_marksheet n_out 54 -> 6 (budget 4, two runs from CLEAN, med_dy 4.1 -> 0.3), table-with-no-header-row 196 -> 180, 72_bank 73 -> 68, itr 114 -> 108, 25_signature 26 -> 24, text-held 43 -> 43, 40_devanagari 50 -> 50; 0 checks lost, gate says 'docx: no document got worse'. A first build without the gap floor cost 74_balance_sheet (44 -> 45) and report-2col (19 -> 38) - that is what set the 200 tw floor. NOT LANDED: regress.py --check refuses an engine change until the docx table is re-measured on the new engine (rank.py needs the full-corpus LO render, dist2 empty on this cold pod); patch saved at PATCHES/ATT135-SPACER-AUTO-WIDENED-ANCHORS-LE2-GAP200-02JAN.patch, tree reverted to HEAD. Finding: FINDINGS/02JAN-ATT135-SPACER-AUTO-SCOPE-WIDENED-5-DOCS-IMPROVE-73-NOUT-54-TO-6-GATE-NEEDS-FULL-REMEASURE-02JAN-fixer.md"
    }
   ],
   "last": "02 Jan 07:28",
-  "last_attempt": "2027-01-01T23:00Z",
+  "last_attempt": "2027-01-02T04:13Z",
   "last_engine": "749a18cfc",
   "last_moved": 1,
   "last_moved_from": "google",
@@ -1322,6 +1332,8 @@
    "reverted",
    "lead",
    "lead",
+   "reverted",
+   "reverted",
    "reverted",
    "reverted",
    "reverted",

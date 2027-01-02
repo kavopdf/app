@@ -1,13 +1,22 @@
 {
- "agents": [],
- "attempts": 1,
- "class": "",
- "docs_improved": 0,
+ "agents": [
+  "18_dmarksheetbefore-01",
+  "18_dheaderbefore-01"
+ ],
+ "attempts": 2,
+ "class": "18_displacement",
+ "docs_improved": 7,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "09:59",
- "started_ts": 1798864171.1562164
+ "started_ts": 1798864171.1562164,
+ "counted": [
+  [
+   "18_displacement",
+   7
+  ]
+ ]
 }
