@@ -3980,3 +3980,47 @@ No cron was created, paused, resumed or deleted.
 
 **STEP 5.** Not triggered: google clean moved today (48 -> 49, attempt 138 landed 14:07 IST),
 under 24 h old.
+
+## Watchdog pass, 02 Jan 2027 21:04 IST — moving; clean 49 of 244; stall continues (last two closed slots produced nothing); slot live; no cron tool
+
+**Clean count (STEP 0).** truthnow.py: clean 49 of 244, engine 2b499e4bd64c16df, newest
+measurement 336 min old, CURRENT against the engine in the tree - no STALE line.
+
+**Stages (STEP 1).** health.py: measure-google done 244 of 244, 5.6 h; matrix done 244 of 244
+(11 of 244 on the engine in the tree), 5.6 h; classify superseded, 6.2 h; fix moving, 5 attempts
+in 3 h, 0.4 h; txt moving, 243 clean / 1 failing, 6.7 h. health.py --stalled exits 0: nothing is
+stopped. documents table: up to date.
+
+**Trend (STEP 2).** progress.py appended nothing - today's row (49 clean) already exists from the
+15:04 IST pass. 2027-01-01 -> 2027-01-02: docx open 161 -> 161 no change; txt failing 1 -> 1 no
+change; google 244 -> 244 no change; google clean 48 -> 49, +1. The unchanged rows, with the
+fixer's attempt count beside them: ATTEMPTS.json 18_displacement 125 attempts, parked,
+last_attempt 2027-01-02T14:11Z, last_moved 0; attempt 145 (15:17 UTC) reverted - 31 of 244 docx
+moved, 0 gained, 2 lost.
+
+**Wasted slots - STALL CONTINUES (STEP 2b).** RUN-HISTORY.json's last two closed records both
+carry produced_nothing true: 19:04 killed - never released the slot, 1 attempt, 0 documents
+improved, 22.5 min; 19:55 released the slot itself, 2 attempts, 0 documents improved, 52.8 min.
+Two in a row is the stall condition. The fixer is still claiming the slot, so this is a yield
+stall, not a stopped pipeline: health.py reports fix moving on attempt count in the last 3 h, not
+on documents improved.
+
+**Slot (STEP 4 D).** ROUND.json fixer claim at 15:34:04 UTC (21:04 IST, commit 735e5e371 "claim:
+fixer takes the slot"), 2.4 min before this pass started; fixer_last_beat 15:13:54 UTC (20:43
+IST), 22.6 min ago. The 19:55 run released the slot itself at 20:48, and a new claim took it at
+21:04, so the slot is held by a live run, not a dead one. round.py --release-fixer --force was
+NOT called.
+
+**Phase (STEP 4 C).** round.py --phase: fix, round 1 of 3. Documents still fail, so
+round.py --reopen does not apply (it refuses when the phase is not done).
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not: tool_search for cron list / pause /
+resume / delete / create returned no cron operation. The exact calls that would have been made:
+cron(action="list"); cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie
+cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then
+cron(action="resume", cron_id=...). No cron was created, paused, resumed or deleted.
+
+**STEP 5.** Not triggered: google clean moved today (48 -> 49, attempt 138 landed 14:07 IST),
+under 24 h old.
