@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **49** |
 | **Clean - every check offered, derived by truthnow.py** | **49** of 244 |
 | Engine the count describes | 2b499e4bd64c16df |
-| Age of that measurement | 182 min |
+| Age of that measurement | 183 min |
 | Clean across **all** engines | **49** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -59,7 +59,7 @@
 >
 > **Two sub-agents, both read-only, one positive finding.** The `18_displacement` rule audit: the count clause `n_out > max(2, ceil(0.05 n))` fires in all 43 solo-18 documents; **no document is convicted by the tail clause alone or by every_run_out alone**. One document is a count-clause false positive by the reader's standard — **`report-2col-table-spanning-both-columns`**: 90 runs, budget 5, n_out 19, worst displacement 5.09 pt on the 20 pt title (tolerance capped 4.5), largest excess over tolerance anywhere 2.05 pt, 14 of the 19 out runs exceed their tolerance by less than 1 pt, med_dy 1.7 pt (below the check's own 2 pt calibration knee). The check was NOT changed: 0.35 em is the calibrated rule and loosening it to pass one document is silencing a detector. Recorded in FINDINGS for whoever owns the calibration. The source-side separation agent: no source-side feature separates the 43 from the 49 clean — the only perfect separators (n_out, frac_out, n_bad_pages) are definitional, and the best genuine one is `runs_matched` (median 84 vs 24, threshold >= 34 gives 39/43 solo-18 and 40/49 clean, 9 clean false positives). The class is one continuum of tabular documents whose severity only the render reveals.
 >
-> **Where the class stands.** 43 documents fail nothing but `18_displacement` and 186 fail it. Both scope boundaries of the one arm that has landed in this class are now measured rather than assumed: no anchor-cap widening and no gap-floor lowering exists. Written up in `FINDINGS/02JAN-ATT141-142-SPACER-AUTO-SCOPE-BOUNDARIES-ARE-EXACT-02JAN-fixer.md`.
+> **Where the class stands.** 43 documents fail nothing but `18_displacement` and 186 fail it. Both scope boundaries of the one arm that has landed in this class are now measured rather than assumed: no anchor-cap widening and no gap-floor lowering exists. Written up in `FINDINGS/18_drule-audit-01-18_dsource-side-01-ATT141-142-SPACER-AUTO-SCOPE-BOUNDARIES-ARE-EXACT-02JAN-fixer.md`.
 
 ## The txt
 
