@@ -3818,3 +3818,45 @@ own bytes, an instrumented build of flowFromBox to locate the missing gap, and a
 -Dp2w.debugFlow=1` pass over all 44 solo-`18_displacement` PDFs. Both sub-agent slots were still
 open when the work was finished and neither had a question left that the run could not answer
 itself. Recorded here rather than spent on a question with no measurement behind it.
+
+## Watchdog pass, 02 Jan 2027 09:06 IST — nothing stopped; 20 closed fixer runs in a row produced nothing; trend flat; slot live; no cron tool
+
+**Clean count (STEP 0).** truthnow.py: clean 48 of 244 on engine 67b6838169db6e7a, newest
+measurement 53 min old, CURRENT against the engine in the tree - no STALE line.
+
+**Stages (STEP 1).** health.py: measure-google done 244 of 244, 0.8 h; matrix done 244 of 244
+(5 on the engine in the tree), 0.8 h; classify superseded, 8.4 h; fix moving, 3 attempt(s) in
+3 h, 0.3 h; txt moving, 243 clean, 1 failing, 3.5 h. health.py --stalled exits 0: nothing is
+stopped.
+
+**Trend (STEP 2).** progress.py: today's 2027-01-02 row already exists - nothing appended.
+2027-01-01 -> 2027-01-02: docx open 161 -> 161 no change; txt failing 1 -> 1 no change;
+google 244 -> 244 no change; google clean 48 -> 48 no change. All four flat. docx open has read
+161 for three consecutive rows (12-31, 01-01, 01-02) and txt failing has read 1 for four
+(12-30 through 01-02). Fixer's attempt count beside them: ATTEMPTS.json 18_displacement
+121 attempts, status PARKED, last attempt 02 Jan 03:11Z, last_moved 1.
+
+**Wasted slots (STEP 2b).** The last 20 closed fixer runs in RUN-HISTORY.json all carry
+produced_nothing: the newest five are 04:59 (released the slot itself, 1 attempt, 40.4 min),
+05:54 (killed - never released the slot, 1 attempt, 20.0 min), 07:00 (released the slot
+itself, 1 attempt, 36.3 min), 07:59 (released the slot itself, 2 attempts, 21.1 min), 08:21
+(released the slot itself, 1 attempt, 27.0 min). 0 documents improved in every one. That is 20
+consecutive wasted slots; the last run that improved a document was the 10:03 run on 01 Jan.
+
+**Phase (STEP 4 C).** round.py --phase: fix, round 1 of 3, 243 of 244 documents scored.
+Documents still fail, so round.py --reopen does not apply.
+
+**Slot (STEP 4 D).** ROUND.json fixer claim at 09:04 IST (commit 441e2546f "claim: fixer takes
+the slot"), minutes old and fresh - the slot is held by a live run, so round.py --release-fixer
+--force was NOT called.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. STEP 3 and STEP 4 A/B did not run and could not. tool_search returned no cron
+operation. The exact calls that would have been made: cron(action="list"); cron(action="runs",
+cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete", cron_id=...) then
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
+cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...). No cron was created,
+paused, resumed or deleted.
+
+**STEP 5.** Not triggered: the last movement (google clean to 48, committed 01 Jan 18:51 UTC) is
+about 9 h old, under 24 h.
