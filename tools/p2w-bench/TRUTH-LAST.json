@@ -1,7 +1,7 @@
 {
  "ok": true,
- "clean": 41,
- "scored": 236,
+ "clean": 49,
+ "scored": 244,
  "failing": 195,
  "engine": "dc5072e4a11656a6",
  "records": 244,
@@ -9,6 +9,6 @@
  "txt_failing": 1,
  "txt_measured": 244,
  "txt_unavailable": false,
- "measured_newest": "2027-01-02 08:26 UTC",
- "at": "2027-01-02 08:26 UTC"
+ "measured_newest": "2027-01-02 09:59 UTC",
+ "at": "2027-01-02 09:59 UTC"
 }
