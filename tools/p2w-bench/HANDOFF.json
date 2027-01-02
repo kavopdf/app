@@ -395,10 +395,6 @@
  "notes": [
   {
    "at": "21:35",
-   "text": "agent landed: 18_dA-02 /  -> FINDINGS/01JAN-CHARGES-TERM-CENSUS-45-SOLO-01JAN-agent.md"
-  },
-  {
-   "at": "21:35",
    "text": "agent landed: 18_dB-02 /  -> FINDINGS/01JAN-ATT122-RESIDUAL-01JAN-agent.md"
   },
   {
@@ -632,6 +628,10 @@
   {
    "at": "16:33",
    "text": "agent deployed: 18_displacement / B - does the engine's 10-twip row rung explain the page-wide offset that fails 18_di"
+  },
+  {
+   "at": "18:13",
+   "text": "attempt 124 on 18_displacement -> reverted (0/11 moved)"
   }
  ],
  "plan": "",
