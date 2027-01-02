@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 07:59 |
-| ended | still running |
-| how it ended | - |
+| started | 07:00 |
+| ended | 07:36 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
