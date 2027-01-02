@@ -107,9 +107,30 @@ def describe(now, before):
         L.append("Set aside %d on another engine" % now["set_aside_other_engine"])
     L.append("Measured  %s (%s min ago)" % (_when, _age))
     if now.get("engine_matches_tree") is False:
+        # THE WARNING MUST NOT SAY MORE THAN WAS CHECKED.
+        #
+        # Measured 02 Jan 2027: this report printed "WARNING the tree builds 8eaed717 / this store
+        # is from an older engine" beside "TRUTH: 48 clean of 244 scored" while truthnow.py and
+        # gverify.py read the SAME store as current on the engine in the tree. The stamp on the
+        # records is the majority engine; what decides whether the documents are the ones this
+        # tree emits is the word/document.xml byte proof, and it can only run on a pod that holds
+        # a built .docx. Three cases, three sentences - never one sentence for all three.
+        _bt = now.get("byte_current_total") or 0
+        _bc = now.get("byte_current") or 0
         L.append("")
-        L.append("WARNING   the tree builds %s" % (now.get("tree_engine", "") or "?")[:8])
-        L.append("          this store is from an older engine")
+        if _bt and _bc == _bt:
+            L.append("Tree      %s - all %d records match by word/document.xml byte proof"
+                     % ((now.get("tree_engine") or "?")[:8], _bt))
+        elif _bt:
+            L.append("WARNING   the tree builds %s" % (now.get("tree_engine", "") or "?")[:8])
+            L.append("          %d of %d records are current by word/document.xml byte proof; the "
+                     "rest carry an older engine stamp" % (_bc, _bt))
+        else:
+            L.append("Tree      %s - the engine stamp on these records is %s"
+                     % ((now.get("tree_engine") or "?")[:8], (now.get("engine") or "?")[:8]))
+            L.append("          the byte proof could not run on this pod (no built .docx here), so")
+            L.append("          this report cannot say whether the bytes moved - truthnow.py "
+                     "derives the current count")
     t = now.get("txt") or {}
     if t.get("unavailable"):
         L.append("  txt: no answer - %s" % t["unavailable"])
