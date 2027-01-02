@@ -478,7 +478,7 @@ Two sub-agent measurements, fixer run 02 Jan 08:16. Both NEGATIVE - they close t
 class has carried for weeks.
 
 **A - the engine's own declared layout is already at the source position.**
-FINDINGS/02JAN-DECLARED-LAYOUT-IS-AT-THE-SOURCE-THE-DRIFT-IS-GOOGLE-ONLY-02JAN-agent.md.
+FINDINGS/18_ddeclared-vs-source-01-DECLARED-LAYOUT-IS-AT-THE-SOURCE-THE-DRIFT-IS-GOOGLE-ONLY-02JAN-agent.md.
 Walked word/document.xml of all 44 solo-18 documents (42 of 44 docxml hashes equal the stored verdict's
 `docxml`) and compared the DECLARED baseline y (pgMar top + w:before + exact box `w:line/20` with baseline
 `0.8 x box`, auto box `w:line/240 x 1.15 x size` baseline `0.936 x size`, row height `max(w:trHeight,
@@ -491,7 +491,7 @@ there a docx-side fix would help both renderers. Not measured: pages 2-3 of the 
 and `table-inside-two-column-page` (single-flow walk invalid on a 2-column page).
 
 **B - Google does not honour `w:trHeight hRule="exact"`.**
-FINDINGS/02JAN-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md.
+FINDINGS/18_dtrheight-exact-01-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md.
 Synthetic probe rendered through Drive (2 documents, 32 rows, bordered `insideH sz=3` and borderless):
     laid pt = max( round(trHeight_tw/15)*15/20 , content_pt )  + 0.75 pt if the row carries borders
 and it is **identical for `exact` and `atLeast` at every value** (to 0.0001 pt). A Google Doc exported
