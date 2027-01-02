@@ -995,7 +995,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 122,
+  "attempts": 123,
   "first_seen": null,
   "history": [
    {
@@ -1174,10 +1174,15 @@
     "outcome": "kept",
     "reason": "attempt 136 (2 Jan, this run): attempt 135's spacer-auto scope widening LANDED. Scope predicate: anchored shape count (wp:anchor) <= 2 AND spacer gap > 200 tw, on documents that carry a w:drawing (the 44 solo-18 documents all do, so attempt 112/114's !w:drawing scope never fired on the class). 7 of 244 word/document.xml moved: 73_marksheet n_out 54->6 (41/42 both, 2 runs from CLEAN), table-with-no-header-row 196->180, 72_bank_statement 73->68, 25_signature_block 26->24, itr-computation 114->108, text-held-twice 43->43, 40_devanagari 50->50. Google re-measured on all 7 (gcheck release p2w-att135b-02jan, suffix att135c-land), LO re-measured 243/243 on engine 8eaed717a7692fbb. 0 checks lost, no document worse. Google clean 48 of 244 (unchanged), LO 81 of 244 (unchanged), refused 0/0.",
     "total": null
+   },
+   {
+    "at": "2027-01-02 11:20",
+    "outcome": "reverted",
+    "reason": "attempt 137 (2 Jan, fixer 10:55): THE FOOTERGAP SHAVE IS DOUBLE-COUNTED AFTER THE SCOPED REWRITE - and the gate that removes it is REFUTED by page count. Measured on 341_shipping_manifest's live Google render: after the rewrite the page's own model autoTw is 11755 tw (587.75 pt) and the render puts the last table row at 394.22 against the source 364.60, so the shaved footer at 421.83 sits at 594.33 pt = 11886 tw without the shave - i.e. autoTw plus the baseline offset inside the last box. The rewrite emits the cells with autoCellBoxes(), so the cell line box Google lays IS the box the rewrite charged: cellGrowTw (3450 tw here) is already inside autoTw and shaveLastGap charges it a second time. THE CHANGE: gate the shave on the rewritten page's own overrun (ownOverTw = max(0, autoTw - pageBudgetTw)) and cap shaveBudgetTw at it; -Dp2w.footgap=1 restores the old form. BUILT, corpus converted 244/244 (engine fcf32b2c0f817937), 33 word/document.xml moved, ALL 33 MEASURED IN GOOGLE AND LIBREOFFICE (release p2w-att137-footgap-02jan, suffix att137a): 0 documents better, 31 unchanged (46/47 both), 2 WORSE AND PAGE-COUNT REFUSED - 07_stamp_over_table 36/47 1 page -> 2 pages and 360_restaurant_menu 39/47 1 page -> 2 pages. Both fit the rewritten model (16181 and 15434 of 16836) and still overflow Google, so autoTw is NOT the Google height on every page and the gate cannot be made safe by a docx-visible predicate: written+extra is 19433 (07) and 16628 (360) against 16836 while the three that stayed 1 page read 11954/11904 (390), 12257/11904 (341), 16911/16836 (320) - no separation. On the documents that stayed 1 page the footer displacement is really fixed: 341 gdisp max 146.59 -> 80.69 pt. REVERTED; engine back at 8eaed717a7692fbb, corpus reconverted, gverify records restored to HEAD."
    }
   ],
   "last": "02 Jan 10:21",
-  "last_attempt": "2027-01-02T04:13Z",
+  "last_attempt": "2027-01-02T05:50Z",
   "last_engine": "bc6e13d05",
   "last_moved": 1,
   "last_moved_from": "google",
@@ -1319,7 +1324,8 @@
    "reverted",
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
