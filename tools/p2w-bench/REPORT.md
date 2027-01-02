@@ -1,10 +1,11 @@
-# Fixer report - 2027-01-02 09:04
+# Fixer report - 2027-01-02 09:59
 
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 09:04 → running IST · 43 min**
+**02 Jan 2027 · slot 09:59 → running IST · 45 min**
 
+> **7 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -12,8 +13,8 @@
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
-| Engine the count describes | 67b6838169db6e7a |
-| Age of that measurement | 90 min |
+| Engine the count describes | 8eaed717a7692fbb |
+| Age of that measurement | 26 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,10 +31,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 18_dvertprof-01, 18_dcompen-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 19 restamped row(s): 19 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (137 h ago) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-27T11:38:06 (138 h ago) |
+| Document-moves this run | **7** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-112.40%** — mean 6.71 → 14.26 |
 | Regressions | **148** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -42,15 +43,18 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 09:43 | **reverted** | None/None | attempt 135 (2 Jan): the spacer-auto construct's document scope widened from 'no drawing' to 'anchored shapes <= 2 AND spacer gap > 200 tw' - the 44 solo-18 documents all carry a w:drawing, so the landed arm never fired on the class. 7 of 244 word/document.xml moved (25_signature_block, 40_devanagar |
+| 10:21 | **kept** | 7/None | attempt 136 (2 Jan, this run): attempt 135's spacer-auto scope widening LANDED. Scope predicate: anchored shape count (wp:anchor) <= 2 AND spacer gap > 200 tw, on documents that carry a w:drawing (the 44 solo-18 documents all do, so attempt 112/114's !w:drawing scope never fired on the class). 7 of  |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **Stage C, class `18_displacement`. Google refused 0 of 244, LibreOffice refused 0 of 244, the
 > snapshot is CLEAR, and 44 documents fail `18_displacement` and nothing else. Google clean 48 of
@@ -65,13 +69,13 @@
 > corpus, and measured the 7 documents whose `word/document.xml` moved through Google and
 > LibreOffice (release `p2w-att135b-02jan`, suffix `att135b`):
 >
->     73_marksheet_subject_marks_grade      runs out 54 -> 6  (budget 4), med_dy 4.1 -> 0.3, worst 8.0 -> 4.3
->     table-with-no-header-row              196 -> 180, med_dy 11.1 -> 6.5
->     72_bank_statement_no_rules_right_amounts 73 -> 68, 17.1 -> 13.3
->     itr-computation-with-slab-table       114 -> 108
->     25_signature_block_underscores_txtpos  26 -> 24, 9.8 -> 6.5
->     text-held-twice-shadow-text            43 -> 43, 40.2 -> 36.5
->     40_devanagari_shaping_font             50 -> 50, 17.6 -> 13.9
+> 73_marksheet_subject_marks_grade      runs out 54 -> 6  (budget 4), med_dy 4.1 -> 0.3, worst 8.0 -> 4.3
+> table-with-no-header-row              196 -> 180, med_dy 11.1 -> 6.5
+> 72_bank_statement_no_rules_right_amounts 73 -> 68, 17.1 -> 13.3
+> itr-computation-with-slab-table       114 -> 108
+> 25_signature_block_underscores_txtpos  26 -> 24, 9.8 -> 6.5
+> text-held-twice-shadow-text            43 -> 43, 40.2 -> 36.5
+> 40_devanagari_shaping_font             50 -> 50, 17.6 -> 13.9
 >
 > **0 checks lost; `regress.py --check` says "docx: no document got worse, and no new one joined the
 > debt".** A first build without the gap floor cost two documents (74_balance_sheet 44 -> 45 runs
@@ -102,9 +106,8 @@
 > overcharge the three measured Google laws predict, 2 of 44 would clear (16, 73) - the drift
 > cannot be paid out of `w:before` on the rest because clamping binds. Both are model or render
 > numbers as labelled, and both are written up in FINDINGS.
-
-### The run before this one said
-
+>
+>
 > Stage C. Google refused 0 of 244 and LibreOffice refused 0 of 244, the snapshot is CLEAR (68 frozen,
 > 0 still open, 104 deferred), and 44 documents fail `18_displacement` and nothing else. Google clean
 > 48 of 244, LibreOffice clean 81 of 244. The .txt half is at its goal: 243 of 244.
@@ -144,14 +147,14 @@
 > charge leaves the `trHeight` box - is still untried and still predicted by its own 30 Dec reading to
 > clear nothing (303_discharge_summary 37 -> ~33 out against a budget of 3). The next run should not
 > re-run either of this run's two measurements; both are recorded in HYPOTHESES.md and in FINDINGS/.
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2027-01-02 05:24** |
+| Measured | **2027-01-02 10:18** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **243** (99.6%) |
 | Failing at least one check | **1** |
@@ -162,19 +165,19 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dvertprof-01` | complete per-run vertical profile of a live Google r | 09:46 | - | - |
-| `18_dcompen-01` | compensation ceiling: how many of the 44 clear if th | 09:46 | - | - |
+| `18_dmarksheetbefore-01` | the exact vertical charge of 73_marksheet's table he | 10:38 | 10:38 | not recorded |
+| `18_dheaderbefore-01` | is the table-header cell w:before systematically too | 10:38 | 10:38 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:04 → running · 43 min |
+| Slot window | 09:59 → running · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
-| Longest silence | **35.8 min** — from 09:07:07, after `pending.py: reading the pending gate` |
+| Tool beats | 44 |
+| Longest silence | **18.0 min** — from 10:03:15, after `Stage C open: reading 18_displacement evidence` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **39 min of 42 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **34 min of 43 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -182,8 +185,14 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `#################` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `18_displacement -> kept`
+- `landing committed; writing the report`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -198,7 +207,7 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 **Live stage now: C - new document fixing.** Google refused 0, LibreOffice refused 0 of 244, snapshot CLEAR, pending 104 (deferred, not blocking). Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md. CORPUS: regress.py --check builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls). Stage C, class 18_displacement. Google 48 / LibreOffice 81 of 244, refused 0/0, snapshot CLEAR. The .txt half is at its goal (243 of 244). TWO MEASUREMENTS LANDED 02 JAN (fixer run 08:16, attempt 133), BOTH NEGATIVE - do not redo them. (1) THE ENGINE'S DECLARED LAYOUT IS ALREADY AT THE SOURCE: declared baseline y vs the source PDF span over 3368 matched runs on the 44 solo-18 docs gives pooled median (declared - source) = -1.72 pt, IQR -3.05..0.00, 24 of 44 within +-2 pt, corr with the stored Google med_dy +0.18 - against Google's stored med_dy median +10.95 pt. The ~+11 pt is acquired IN GOOGLE; a docx-side pitch arm is aimed at the wrong quantity. Only exception: table-with-merged-cells declares +14.28 pt (Google +15.5). (2) GOOGLE DOES NOT HONOUR w:trHeight hRule=exact: synthetic Drive probe, 32 rows, bordered and borderless, laid pt = max(round(trHeight_tw/15)*15/20, content_pt) + 0.75 if the row carries borders, IDENTICAL for exact and atLeast to 0.0001 pt; a Google Doc round-tripped to .docx shows Google rewriting all 16 w:hRule=exact to atLeast. So the hRule=exact arm is closed, and the engine's own laidTw(d) = (round(d/15)+1)*15 IS CORRECT for bordered rows - that is why attempt 130's border-aware correction went the wrong way (365_recipe_card 1.2 -> 6.1). Do NOT retry the row law. WHAT IS LEFT of the class: the empty-exact spacer charge (median 9.8 pt over the 44, 0 of 44 cleared alone) and the +0.75 pt/row border staircase (0 of 44 cleared per-row). The one construct family never built is the table's horizontal rule carried on a zero-height paragraph BETWEEN rows (or a line shape) so the border charge leaves the trHeight box - still untried, and its own 30 Dec reading predicts it clears nothing (303_discharge_summary 37 -> ~33 out against a budget of 3). Findings: FINDINGS/18_ddeclared-vs-source-01-DECLARED-LAYOUT-IS-AT-THE-SOURCE-THE-DRIFT-IS-GOOGLE-ONLY-02JAN-agent.md and FINDINGS/18_dtrheight-exact-01-TRHEIGHT-HRULE-EXACT-IS-LAID-AS-ATLEAST-NO-ARM-02JAN-agent.md; both in HYPOTHESES.md.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. Stage C, class 18_displacement. Google 48 / LibreOffice 81 of 244, refused 0/0, snapshot CLEAR, .txt at goal 243/244. LANDED THIS RUN: attempt 136 = attempt 135's spacer-auto scope widening (anchored shapes <= 2 AND spacer gap > 200 tw), engine 8eaed717a7692fbb, commit bc6e13d05 - 7 of 244 word/document.xml moved, 0 checks lost, no document worse; Google clean 48 (unchanged), LO 81 (unchanged). The docx table was re-measured 243/243 on the new engine (rank.py) and all 7 moved documents were re-scored in Google (gcheck release p2w-att135b-02jan, suffix att135c-land); regress.py --check PASS, txt gate PASS. NEXT CONSTRUCT, measured by two sub-agents this run: 73_marksheet_subject_marks_grade is 41/42 with 18_displacement n_out 6 against a budget of 4, all six out-runs in the table HEADER row at +4.3 pt; its header cells carry w:before=200 twips and w:before is charged 1:1 by BOTH renderers, so 200 -> 120 twips moves the header baseline up exactly 4.000 pt in Google and in LibreOffice and is predicted to take the document to 42/42 (FINDINGS/18_dmarksheetbefore-01). BUT the census says this is a per-document value, not a systematic error: modal header-row cell w:before over the 44 solo-18 is 69 twips (3.45 pt), exactly 200 in ONE document, and the only docx-visible predicate that isolates it (w:before >= 200 on every row-0 cell) admits 1 of 44 and 11 of 244; no other solo-18 document is predicted to clear on this lever (FINDINGS/18_dheaderbefore-01). So a header-before arm needs a scope that admits 73_marksheet and is measured safe on the other 10 documents the predicate admits. Do NOT redo: attempt 133's two negative measurements (declared layout at source; Google lays hRule=exact as atLeast), the row-staircase arm (0 of 44 per row), the exact-line family ceiling (1 of 44).
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

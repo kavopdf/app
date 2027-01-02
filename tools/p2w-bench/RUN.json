@@ -3,8 +3,14 @@
   "18_dmarksheetbefore-01",
   "18_dheaderbefore-01"
  ],
- "attempts": 2,
+ "attempts": 1,
  "class": "18_displacement",
+ "counted": [
+  [
+   "18_displacement",
+   7
+  ]
+ ],
  "docs_improved": 7,
  "ended": null,
  "ended_ts": null,
@@ -12,11 +18,5 @@
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "09:59",
- "started_ts": 1798864171.1562164,
- "counted": [
-  [
-   "18_displacement",
-   7
-  ]
- ]
+ "started_ts": 1798864171.1562164
 }
