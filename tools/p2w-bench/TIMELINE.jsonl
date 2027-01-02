@@ -17539,3 +17539,6 @@
 {"t": 1798864348.1072369, "ist": "10:02:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798864395.8396938, "ist": "10:03:15", "ev": "beat", "d": "Stage C open: reading 18_displacement evidence"}
 {"t": 1798865476.071172, "ist": "10:21:16", "ev": "beat", "d": "attempt 135 landed; reading new clean count"}
+{"t": 1798865487.1709867, "ist": "10:21:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798865491.1360044, "ist": "10:21:31", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798865498.1483934, "ist": "10:21:38", "ev": "beat", "d": "attempt.py: recording an attempt"}
