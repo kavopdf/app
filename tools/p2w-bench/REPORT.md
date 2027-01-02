@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**02 Jan 2027 · slot 09:59 → running IST · 1h 54m**
+**02 Jan 2027 · slot 09:59 → 11:55 IST · 1h 55m**
 
 > **7 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
@@ -14,7 +14,7 @@
 | **Documents clean in Google (every applicable check)** | **48** |
 | **Clean - every check offered, derived by truthnow.py** | **48** of 244 |
 | Engine the count describes | 8eaed717a7692fbb |
-| Age of that measurement | 94 min |
+| Age of that measurement | 96 min |
 | Clean across **all** engines | **48** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **81** on the engine in the tree, **81** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -103,12 +103,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → running · 1h 54m |
+| Slot window | 09:59 → 11:55 · 1h 55m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 44 |
-| Longest silence | **18.0 min** — from 10:03:15, after `Stage C open: reading 18_displacement evidence` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **34 min of 43 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 49 |
+| Longest silence | **71.9 min** — from 10:42:44, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **106 min of 115 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -116,14 +116,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `####` |
 | measure or build - a conversion, screen or compile writes no beacon | **34 min** | `#################` |
 | other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `18_displacement -> kept`
 - `landing committed; writing the report`
+- `fixer released`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
