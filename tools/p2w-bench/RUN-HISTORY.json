@@ -1,22 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 2,
-  "docs_improved": 0,
-  "ended": "14:45",
-  "ended_ts": 1798622121.8884408,
-  "kept": 0,
-  "started": "14:07",
-  "started_ts": 1798619849.3853855,
-  "window_for_claim": 1798619849.3853855,
-  "class": "18_displacement",
-  "ended_how": "released the slot itself",
-  "ended_source": "its own release",
-  "duration_min": 37.9,
-  "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved"
- },
- {
   "agents": [
    "18_dA-08",
    "18_dB-06"
@@ -1207,5 +1190,26 @@
   "duration_min": 10.8,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "18_drule-audit-01",
+   "18_dsource-side-01"
+  ],
+  "attempts": 2,
+  "class": "18_displacement",
+  "docs_improved": 0,
+  "ended": "18:30",
+  "ended_ts": 1798894834.6545572,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "17:55",
+  "started_ts": 1798892712.9067476,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release",
+  "duration_min": 35.4,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
